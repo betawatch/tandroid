@@ -1,50 +1,91 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class jv3 implements llc {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+public final class jv3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    @Override // llc
-    public final void b(yd8 yd8Var, int i, int i2) {
-        yd8Var.O(i);
+    public jv3(String str) {
+        setName(str);
+        start();
     }
 
-    @Override // llc
-    public final int c(cc3 cc3Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = cc3Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
         }
-        if (z) {
-            return -1;
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                this.a.removeCallbacks(runnable);
+                return;
+            }
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((iv3) this.c.get(size)).b == runnable) {
+                    this.c.remove(size);
+                }
+            }
         }
-        throw new EOFException();
     }
 
-    @Override // llc
-    public final /* synthetic */ void e(int i, yd8 yd8Var) {
-        bxb.e(this, yd8Var, i);
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
     }
 
-    @Override // llc
-    public final int f(cc3 cc3Var, int i, boolean z) {
-        return c(cc3Var, i, z);
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                return this.a.postAtTime(runnable, max);
+            }
+            arrayList.add(new iv3(0, max, runnable));
+            return true;
+        }
     }
 
-    @Override // llc
-    public final void d(long j) {
-    }
-
-    @Override // llc
-    public final void g(gx4 gx4Var) {
-    }
-
-    @Override // llc
-    public final void a(long j, int i, int i2, int i3, klc klcVar) {
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new hv3());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                iv3 iv3Var = (iv3) this.c.get(i);
+                boolean z = iv3Var.a;
+                if (!z) {
+                    handler.postAtTime(iv3Var.b, iv3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(iv3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, iv3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

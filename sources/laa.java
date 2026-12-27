@@ -1,23 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class laa {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
-
-    public final boolean a() {
-        return this.a || this.b;
-    }
-
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-        } else {
-            this.a = true;
-            this.b = true;
-        }
-    }
+public final class laa extends x63 {
 }

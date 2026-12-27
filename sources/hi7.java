@@ -1,35 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hi7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ii7 b;
+    public final /* synthetic */ ri7 b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ hi7(ii7 ii7Var, byte b) {
+    public /* synthetic */ hi7(ri7 ri7Var, Context context, byte b) {
         this.a = b;
-        this.b = ii7Var;
+        this.b = ri7Var;
+        this.c = context;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ii7 ii7Var = this.b;
+        Context context = this.c;
+        ri7 ri7Var = this.b;
         switch (b) {
             case 0:
-                if (ii7Var.W != -1) {
-                    v28.f(ii7Var.Y.g0.x).j(ii7Var.W);
-                    ii7Var.W = -1;
-                    break;
-                }
-                break;
-            case 1:
-                ii7Var.Y.i();
+                ri7Var.g0.a(false);
+                an.h3(new hi7(ri7Var, context, (byte) 1));
                 break;
             default:
-                if (ii7Var.W != -1) {
-                    v28.f(ii7Var.Y.g0.x).j(ii7Var.W);
-                    ii7Var.W = -1;
+                if (an.G1(context)) {
+                    new w19(43, ri7Var.g0.J, context).show();
                     break;
                 }
                 break;

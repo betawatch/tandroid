@@ -1,109 +1,31 @@
 // default package
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ytc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ytc extends TLMethod {
+    public long secure_secret_id;
+    public TLRPC.TL_inputSecureValue value;
 
-    public ytc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a() {
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if ((Build.VERSION.SDK_INT < 28 ? new xr5() : new xtc()).k(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
-        }
-        this.a = true;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.saveSecureValue";
     }
 
-    @Override // java.lang.CharSequence
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override // java.lang.CharSequence
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override // android.text.Spannable
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override // android.text.Spannable
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override // java.lang.CharSequence
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override // java.lang.CharSequence
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream chars() {
-        return gk0.b(this.b);
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream codePoints() {
-        return gk0.c(this.b);
-    }
-
-    public ytc(Spannable spannable) {
-        this.b = spannable;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1986010339);
+        this.value.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.secure_secret_id);
     }
 }

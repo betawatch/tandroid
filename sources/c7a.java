@@ -1,28 +1,81 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class c7a {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public final float[] h = new float[4];
+    public float i;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class c7a implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ e7a a;
-
-    public c7a(e7a e7aVar) {
-        this.a = e7aVar;
+    public final void a(float f, float f2, float[] fArr) {
+        float f3 = this.a;
+        float f4 = f3 * f;
+        float f5 = this.b;
+        float f6 = f5 * f2;
+        float f7 = this.c;
+        float f8 = f * f7;
+        float f9 = this.d;
+        float f10 = f2 * f9;
+        if (f3 > 0.0f) {
+            f4 += 2.0f;
+        }
+        if (f5 > 0.0f) {
+            f6 += 2.0f;
+        }
+        if (f7 < 1.0f) {
+            f8 -= 2.0f;
+        }
+        if (f9 < 1.0f) {
+            f10 -= 2.0f;
+        }
+        float z = ayb.z(f10, f6, f8 - f4, 0.001f);
+        fArr[0] = ((f4 + f8) - z) / 2.0f;
+        fArr[1] = ((f6 + f10) - z) / 2.0f;
+        fArr[2] = z;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        rk4.b("[LivePlayer] connectionState = " + i);
-        e7a e7aVar = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    public final boolean b(c7a c7aVar) {
+        if (this.a == c7aVar.a && this.b == c7aVar.b && this.c == c7aVar.c && this.d == c7aVar.d && this.e == c7aVar.e && this.f == c7aVar.f && this.g == c7aVar.g && this.i == c7aVar.i) {
+            int i = 0;
+            while (true) {
+                float[] fArr = this.h;
+                if (i >= fArr.length) {
+                    return true;
+                }
+                if (fArr[i] != c7aVar.h[i]) {
+                    break;
+                }
+                i++;
+            }
         }
-        if (e7aVar.J == z2) {
-            return;
+        return false;
+    }
+
+    public final void c(c7a c7aVar) {
+        this.a = c7aVar.a;
+        this.b = c7aVar.b;
+        this.c = c7aVar.c;
+        this.d = c7aVar.d;
+        this.e = c7aVar.e;
+        this.f = c7aVar.f;
+        this.g = c7aVar.g;
+        float[] fArr = c7aVar.h;
+        float[] fArr2 = this.h;
+        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
+        this.i = c7aVar.i;
+    }
+
+    public final void d(float f, float[] fArr) {
+        int i = 0;
+        while (i < 4) {
+            this.h[i] = (fArr[i] * f) + (i == 0 ? 1.0f - f : 0.0f);
+            i++;
         }
-        e7aVar.J = z2;
-        cn.g3(new an6(e7aVar, (byte) 3));
     }
 }

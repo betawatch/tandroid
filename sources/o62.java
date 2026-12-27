@@ -1,62 +1,28 @@
 // default package
 
-import java.io.File;
-import java.util.Comparator;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o62 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e72 b;
+public final class o62 extends yh6 {
+    public final /* synthetic */ v52 r;
 
-    public /* synthetic */ o62(e72 e72Var, byte b) {
-        this.a = b;
-        this.b = e72Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o62(v52 v52Var, Context context) {
+        super(context);
+        this.r = v52Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        e72 e72Var = this.b;
-        x62 x62Var = (x62) obj;
-        x62 x62Var2 = (x62) obj2;
-        switch (b) {
-            case 0:
-                File file = x62Var.f;
-                if (file != null) {
-                    if (x62Var2.f == null) {
-                        return 1;
-                    }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != x62Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else {
-                        if (isDirectory || e72Var.t0) {
-                            return x62Var.f.getName().compareToIgnoreCase(x62Var2.f.getName());
-                        }
-                        long lastModified = x62Var.f.lastModified();
-                        long lastModified2 = x62Var2.f.lastModified();
-                        if (lastModified == lastModified2) {
-                            return 0;
-                        }
-                        if (lastModified <= lastModified2) {
-                            return 1;
-                        }
-                    }
-                }
-                return -1;
-            default:
-                if (e72Var.t0) {
-                    return x62Var.f.getName().compareToIgnoreCase(x62Var2.f.getName());
-                }
-                long lastModified3 = x62Var.f.lastModified();
-                long lastModified4 = x62Var2.f.lastModified();
-                if (lastModified3 == lastModified4) {
-                    return 0;
-                }
-                return lastModified3 > lastModified4 ? -1 : 1;
-        }
+    @Override // yh6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        z62 z62Var = (z62) this.r.V;
+        return de9.f(56.0f, z62Var.N.getPaddingTop() - z62Var.d.W.c, k);
+    }
+
+    @Override // yh6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

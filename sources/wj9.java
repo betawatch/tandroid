@@ -1,142 +1,91 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.Canvas;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getMessageReactionsList;
-import org.telegram.tlgen.TLMethod_messages_getMessageReadParticipants;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class wj9 extends FrameLayout {
-    public final nt4 a;
+    public final TextView a;
     public final TextView b;
-    public final df0 c;
-    public final ImageView d;
-    public final yg0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final qh7 s;
-    public int w;
-    public my2 x;
+    public final RadioButton c;
+    public boolean d;
 
-    public wj9(Context context, int i, qh7 qh7Var) {
+    public wj9(Context context, boolean z) {
         super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = qh7Var;
-        nt4 nt4Var = new nt4(context, null);
-        this.a = nt4Var;
-        nt4Var.e(d7c.A8, d7c.c6, -1);
-        nt4Var.setViewType(13);
-        nt4Var.setIsSingleCell(false);
-        addView(nt4Var, eff.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        f8c.X(textView, d7c.y8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, eff.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        df0 df0Var = new df0(context, false);
-        this.c = df0Var;
-        df0Var.setStyle(11);
-        df0Var.setAvatarsTextSize(cn.M(22.0f));
-        addView(df0Var, eff.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, eff.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        f8c.x(this, mutate, d7c.z8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        yg0 yg0Var = new yg0(context);
-        this.e = yg0Var;
-        addView(yg0Var, eff.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        df0Var.setAlpha(0.0f);
-        setBackground(d7c.L0(false));
-    }
-
-    public final void a() {
-        int i = this.f;
-        cq7 w1 = cq7.w1(i);
-        TLMethod_messages_getMessageReactionsList tLMethod_messages_getMessageReactionsList = new TLMethod_messages_getMessageReactionsList();
-        qh7 qh7Var = this.s;
-        tLMethod_messages_getMessageReactionsList.peer = w1.n1(qh7.E0(qh7Var.k));
-        tLMethod_messages_getMessageReactionsList.id = qh7Var.i1();
-        tLMethod_messages_getMessageReactionsList.limit = 3;
-        tLMethod_messages_getMessageReactionsList.reaction = null;
-        tLMethod_messages_getMessageReactionsList.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getMessageReactionsList, new qk5(this, (byte) 23), 64);
-    }
-
-    public List<vj9> getSeenUsers() {
-        return this.n;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        cq7 w1 = cq7.w1(i);
-        qh7 qh7Var = this.s;
-        TLRPC.Chat O0 = w1.O0(Long.valueOf(qh7Var.y0()));
-        TLRPC.ChatFull P0 = w1.P0(qh7Var.y0());
-        if (O0 == null || !qh7Var.a4() || !qh7Var.B4() || qh7Var.k3() || qh7Var.z4() || qh7Var.y4() || qh7Var.k.media_unread || qh7Var.R4() || ConnectionsManager.getInstance(i).getCurrentTime() - qh7Var.k.date >= 604800 || ((!fh2.n0(O0) && fh2.T(O0)) || P0 == null || P0.participants_count > cq7.w1(i).r4.c1.f() || (qh7Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            a();
-            return;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(an.M(20.0f));
+        if (z) {
+            qsd.O(radioButton, ord.x5, ord.y5, null);
+        } else {
+            qsd.O(radioButton, ord.a7, ord.b7, null);
         }
-        TLMethod_messages_getMessageReadParticipants tLMethod_messages_getMessageReadParticipants = new TLMethod_messages_getMessageReadParticipants();
-        tLMethod_messages_getMessageReadParticipants.msg_id = qh7Var.i1();
-        tLMethod_messages_getMessageReadParticipants.peer = cq7.w1(i).n1(qh7.E0(qh7Var.k));
-        TLRPC.Peer peer = qh7Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getMessageReadParticipants, new rl7((Object) this, peer != null ? peer.user_id : 0L, (Object) O0, (byte) 14), 64);
+        boolean z2 = qo6.a0;
+        addView(radioButton, tzg.d(22, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 0 : 20, 10.0f, z2 ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        if (z) {
+            qsd.X(textView, ord.d5, null);
+        } else {
+            qsd.X(textView, ord.A6, null);
+        }
+        g19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((qo6.a0 ? 5 : 3) | 16);
+        boolean z3 = qo6.a0;
+        addView(textView, tzg.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 23 : 61, 10.0f, z3 ? 61 : 23, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        if (z) {
+            qsd.X(textView2, ord.k5, null);
+        } else {
+            qsd.X(textView2, ord.t6, null);
+        }
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(qo6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setPadding(0, 0, 0, an.M(12.0f));
+        boolean z4 = qo6.a0;
+        addView(textView2, tzg.d(-2, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 17 : 61, 35.0f, z4 ? 61 : 17, 0.0f));
+    }
+
+    public final void a(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public final void b(String str, String str2, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setText(str2);
+        this.c.a(z2, false);
+        this.d = z;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(an.M(qo6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - an.M(qo6.a0 ? 60.0f : 0.0f), getHeight() - 1, ord.h0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
-        }
-        nt4 nt4Var = this.a;
-        if (nt4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        this.h = true;
-        nt4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        nt4Var.getLayoutParams().width = getMeasuredWidth();
-        nt4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(my2 my2Var) {
-        this.x = my2Var;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
     }
 }

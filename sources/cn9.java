@@ -1,31 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class cn9 extends tn9 {
-    public boolean E(un9 un9Var) {
-        return true;
+public final class cn9 extends kce {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        kce.h(new cn9());
     }
 
-    public String F(int i) {
-        return null;
-    }
-
-    public void G(un9 un9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(un9 un9Var) {
-        return un9Var.computeVerticalScrollOffset() / ((e() * un9Var.getChildAt(0).getMeasuredHeight()) - un9Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(un9 un9Var) {
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        it4 it4Var = new it4(context, null);
+        it4Var.setViewType(16);
+        it4Var.setMinimumHeight(an.M(48.0f));
+        return it4Var;
     }
 }

@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class w0 extends LinearLayout {
     public final /* synthetic */ byte a = 1;
@@ -18,14 +18,14 @@ public final class w0 extends LinearLayout {
     public final RectF c;
     public final RectF d;
     public final Paint e;
-    public final /* synthetic */ z6c f;
+    public final /* synthetic */ krd f;
     public final /* synthetic */ FrameLayout h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w0(z0 z0Var, Context context, z6c z6cVar) {
+    public w0(z0 z0Var, Context context, krd krdVar) {
         super(context);
         this.h = z0Var;
-        this.f = z6cVar;
+        this.f = krdVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();
@@ -40,7 +40,7 @@ public final class w0 extends LinearLayout {
         float f4;
         float f5;
         byte b = this.a;
-        z6c z6cVar = this.f;
+        krd krdVar = this.f;
         FrameLayout frameLayout = this.h;
         RectF rectF = this.b;
         RectF rectF2 = this.c;
@@ -49,21 +49,21 @@ public final class w0 extends LinearLayout {
         switch (b) {
             case 0:
                 z0 z0Var = (z0) frameLayout;
-                io ioVar = z0Var.s;
-                if (ioVar == null) {
+                go goVar = z0Var.s;
+                if (goVar == null) {
                     f = 1.0f;
                 } else {
-                    f = ioVar.f(false, z0Var.h >= 0 ? 1.0f : 0.0f);
+                    f = goVar.f(false, z0Var.h >= 0 ? 1.0f : 0.0f);
                 }
-                io ioVar2 = z0Var.n;
-                if (ioVar2 == null) {
+                go goVar2 = z0Var.n;
+                if (goVar2 == null) {
                     f2 = 0.0f;
                 } else {
                     int i = z0Var.h;
                     if (i < 0) {
                         i = z0Var.r;
                     }
-                    f2 = ioVar2.f(false, i);
+                    f2 = goVar2.f(false, i);
                 }
                 double d = f2;
                 float f6 = f2;
@@ -83,10 +83,10 @@ public final class w0 extends LinearLayout {
                     View childAt2 = getChildAt(ceil);
                     rectF2.set(childAt2.getLeft(), childAt2.getTop(), childAt2.getRight(), childAt2.getBottom());
                 }
-                cn.Z1(f7, rectF, rectF2, rectF3);
-                paint.setColor(d7c.q1(f * 0.1f, d7c.u0(d7c.xi, z6cVar)));
+                an.Z1(f7, rectF, rectF2, rectF3);
+                paint.setColor(ord.q1(f * 0.1f, ord.u0(ord.xi, krdVar)));
                 if (f > f3) {
-                    canvas.drawRoundRect(rectF3, cn.M(z0Var.e), cn.M(z0Var.e), paint);
+                    canvas.drawRoundRect(rectF3, an.M(z0Var.e), an.M(z0Var.e), paint);
                 }
                 int i2 = 0;
                 while (i2 < getChildCount()) {
@@ -103,11 +103,11 @@ public final class w0 extends LinearLayout {
                 super.dispatchDraw(canvas);
                 break;
             default:
-                scd scdVar = (scd) frameLayout;
-                float f8 = scdVar.f.f(false, scdVar.d);
+                jxe jxeVar = (jxe) frameLayout;
+                float f8 = jxeVar.f.f(false, jxeVar.d);
                 double d2 = f8;
                 int floor2 = (int) Math.floor(d2);
-                TextView[] textViewArr = scdVar.c;
+                TextView[] textViewArr = jxeVar.c;
                 int j = Utilities.j(floor2, textViewArr.length, 0);
                 int j2 = Utilities.j((int) Math.ceil(d2), textViewArr.length, 0);
                 if (j >= 0 && j < textViewArr.length) {
@@ -118,9 +118,9 @@ public final class w0 extends LinearLayout {
                     TextView textView2 = textViewArr[j2];
                     rectF2.set(textView2.getX(), textView2.getY(), textView2.getX() + textView2.getWidth(), textView2.getY() + textView2.getHeight());
                 }
-                cn.Z1(f8 - j, rectF, rectF2, rectF3);
-                paint.setColor(d7c.q1(0.1f, d7c.u0(d7c.xi, z6cVar)));
-                canvas.drawRoundRect(rectF3, cn.M(14.0f), cn.M(14.0f), paint);
+                an.Z1(f8 - j, rectF, rectF2, rectF3);
+                paint.setColor(ord.q1(0.1f, ord.u0(ord.xi, krdVar)));
+                canvas.drawRoundRect(rectF3, an.M(14.0f), an.M(14.0f), paint);
                 super.dispatchDraw(canvas);
                 break;
         }
@@ -138,7 +138,7 @@ public final class w0 extends LinearLayout {
                 int i6 = 0;
                 for (int i7 = 0; i7 < getChildCount(); i7++) {
                     View childAt = getChildAt(i7);
-                    childAt.setPadding(cn.M(10.0f), 0, cn.M(10.0f), 0);
+                    childAt.setPadding(an.M(10.0f), 0, an.M(10.0f), 0);
                     if (z) {
                         i4 = i2;
                         i3 = 0;
@@ -155,7 +155,7 @@ public final class w0 extends LinearLayout {
                 for (int i8 = 0; i8 < getChildCount(); i8++) {
                     View childAt2 = getChildAt(i8);
                     LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt2.getLayoutParams();
-                    childAt2.setPadding(cn.M(10.0f), 0, cn.M(10.0f), 0);
+                    childAt2.setPadding(an.M(10.0f), 0, an.M(10.0f), 0);
                     if (z2) {
                         if (z) {
                             layoutParams.width = 0;
@@ -181,10 +181,10 @@ public final class w0 extends LinearLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w0(scd scdVar, Context context, z6c z6cVar) {
+    public w0(jxe jxeVar, Context context, krd krdVar) {
         super(context);
-        this.h = scdVar;
-        this.f = z6cVar;
+        this.h = jxeVar;
+        this.f = krdVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();

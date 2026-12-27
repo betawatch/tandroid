@@ -1,61 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ji4 extends TextView implements w6c {
-    public final boolean a;
-    public final /* synthetic */ ki4 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ji4(ki4 ki4Var, Context context, boolean z) {
-        super(context);
-        this.b = ki4Var;
-        this.a = z;
-        setTextSize(14.0f);
-        setTypeface(cn.o());
-        setIncludeFontPadding(false);
-        setGravity(17);
-        setSingleLine();
-        setEllipsize(TextUtils.TruncateAt.END);
-        setPadding(cn.M(14.0f), 0, cn.M(14.0f), 0);
-        setMinWidth(cn.M(72.0f));
-        slf.b(this, 0.04f, 1.2f);
-        updateColors();
+public final class ji4 implements ax4 {
+    @Override // ax4
+    public final void a() {
+        ni4.b = SystemClock.elapsedRealtime();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        updateColors();
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        float f;
-        z6c z6cVar = this.b.a;
-        boolean z = this.a;
-        int u0 = d7c.u0(z ? d7c.xi : d7c.h6, z6cVar);
-        int u02 = d7c.u0(z ? d7c.Bi : d7c.h6, z6cVar);
-        setTextColor(isEnabled() ? u02 : d7c.q1(0.6f, u02));
-        setBackground(d7c.Z(cn.M(15.0f), z ? u0 : d7c.q1(0.1f, u0)));
-        int M = cn.M(15.0f);
-        if (z) {
-            f = 0.18f;
-            u0 = u02;
-        } else {
-            f = 0.25f;
+    @Override // ax4
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = ni4.b;
+        if (j != 0 && elapsedRealtime - j > 300000) {
+            ni4.c = elapsedRealtime;
         }
-        int q1 = d7c.q1(f, u0);
-        setForeground(d7c.h0(M, M, M, M, 0, q1, q1));
-        invalidate();
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+        ni4.b = 0L;
     }
 }

@@ -1,123 +1,121 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.security.keystore.KeyGenParameterSpec;
+import java.io.File;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyPairGenerator;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class js3 implements vwc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class js3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
 
-    public /* synthetic */ js3(ms3 ms3Var, boolean[] zArr, long j, ks3 ks3Var) {
-        this.c = ms3Var;
-        this.d = zArr;
-        this.b = j;
-        this.e = ks3Var;
+    public /* synthetic */ js3(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
+    @Override // java.lang.Runnable
+    public final void run() {
+        CountDownLatch e;
         byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.e;
-        Object obj4 = this.c;
-        Object obj5 = this.d;
+        KeyPairGenerator keyPairGenerator = null;
+        byte b2 = 2;
+        boolean z = this.b;
         switch (b) {
             case 0:
-                boolean[] zArr = (boolean[]) obj5;
-                ks3 ks3Var = (ks3) obj3;
-                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                ((ms3) obj4).b = -1;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                        cn.h3(new bk3(ks3Var, tL_composedMessageWithAI, (byte) 14), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
-                        break;
-                    } else {
-                        ks3Var.d(tL_error, null);
-                        break;
+                if (DictationAsr.X()) {
+                    if (du3.d() && (e = du3.e()) != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
                     }
+                    w9c f = du3.f(du3.a(), "tinypar");
+                    if (f != null) {
+                        DictationAsr.D().mkdirs();
+                        if (du3.c(f, new File(DictationAsr.D(), "tinypar.tpar"), z, null) > 0) {
+                            for (ys3 ys3Var : DictationAsr.k0()) {
+                                synchronized (ys3Var) {
+                                    DictationAsr.u0(ys3Var);
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-                break;
+                return;
             case 1:
-                i57 i57Var = (i57) obj4;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    rk4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    i57Var.l();
-                    if (i57.k((TL_aicompose.inputAiComposeStyle) i57Var.u1.f(j), inputaicomposestyle)) {
-                        i57Var.H1(j, inputaicomposestyle2);
-                        break;
+                KeyPairGenerator keyPairGenerator2 = dug.b;
+                if (keyPairGenerator2 == null) {
+                    try {
+                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
+                        dug.b = keyPairGenerator2;
+                    } catch (Exception e2) {
+                        mk4.g(e2, true);
                     }
                 }
-                break;
+                keyPairGenerator = keyPairGenerator2;
+                if (keyPairGenerator != null) {
+                    try {
+                        Locale locale = Locale.getDefault();
+                        Locale locale2 = Locale.ENGLISH;
+                        Locale.setDefault(locale2);
+                        Resources resources = a.b.getResources();
+                        Configuration configuration = resources.getConfiguration();
+                        configuration.setLocale(locale2);
+                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
+                        keyPairGenerator.generateKeyPair();
+                        Locale.setDefault(locale);
+                        Resources resources2 = a.b.getResources();
+                        Configuration configuration2 = resources2.getConfiguration();
+                        configuration2.setLocale(locale);
+                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
+                        an.h3(new js3(b2, z));
+                        return;
+                    } catch (InvalidAlgorithmParameterException e3) {
+                        mk4.g(e3, true);
+                        return;
+                    } catch (Exception e4) {
+                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
+                            return;
+                        }
+                        mk4.g(e4, true);
+                        return;
+                    }
+                }
+                return;
             case 2:
-                ndb ndbVar = (ndb) obj4;
-                ef efVar = (ef) obj5;
-                e85 e85Var = (e85) obj3;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (stargiftdepositpayload != null) {
-                    g56 g56Var = new g56(ndbVar, new boolean[1], efVar, e85Var, this.b, stargiftdepositpayload);
-                    yka ykaVar = new yka((Object) new Runnable[]{c.F(ndbVar.a).l(stargiftdepositpayload, new ym7(ykaVar, g56Var, (byte) 13))}, (Object) g56Var, (byte) 29);
-                    cn.h3(ykaVar, 5000L);
-                    break;
-                } else {
-                    efVar.dismiss();
-                    new b61(e85Var.c, ndbVar.K0).g0(tL_error3, false);
-                    break;
-                }
-            default:
-                boolean[] zArr2 = (boolean[]) obj5;
-                dn7 dn7Var = (dn7) obj4;
-                mnd mndVar = (mnd) obj3;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    cn.r(dn7Var);
-                    if (tL_messages_botWidgetQueryAnswer == null) {
-                        String str = tL_error4 != null ? tL_error4.text : "";
-                        mndVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
-                        break;
-                    } else {
-                        mndVar.b(0, gnd.C(tL_messages_botWidgetQueryAnswer.result), j);
-                        break;
+                e38.e().k(e38.S1, Boolean.valueOf(z));
+                return;
+            case 3:
+                Iterator it = il6.n.iterator();
+                while (it.hasNext()) {
+                    qhe qheVar = (qhe) it.next();
+                    if (qheVar != null) {
+                        qheVar.a(Boolean.valueOf(z));
                     }
                 }
-                break;
+                return;
+            case 4:
+                OpusDred.lambda$loadDocument$9(z);
+                return;
+            default:
+                e38.e().k(e38.w4, Boolean.FALSE, Boolean.valueOf(z));
+                return;
         }
-    }
-
-    public /* synthetic */ js3(i57 i57Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = i57Var;
-        this.b = j;
-        this.d = inputaicomposestyle;
-        this.e = inputaicomposestyle2;
-    }
-
-    public /* synthetic */ js3(ndb ndbVar, ef efVar, e85 e85Var, long j) {
-        this.c = ndbVar;
-        this.d = efVar;
-        this.e = e85Var;
-        this.b = j;
-    }
-
-    public /* synthetic */ js3(boolean[] zArr, dn7 dn7Var, mnd mndVar, long j) {
-        this.d = zArr;
-        this.c = dn7Var;
-        this.e = mndVar;
-        this.b = j;
     }
 }

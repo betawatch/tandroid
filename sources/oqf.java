@@ -1,28 +1,27 @@
 // default package
 
-import android.os.Build;
-import android.webkit.WebView;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class oqf {
-    public static InvocationHandler a() {
-        ClassLoader classLoader;
-        if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = hq.v();
-        } else {
-            try {
-                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
-                declaredMethod.setAccessible(true);
-                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
-            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                qac.k(e);
-                return null;
-            }
-        }
-        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
+    public static final ig4 a;
+    public static final ig4 b;
+    public static final ig4 c;
+    public static final ig4 d;
+    public static final ig4[] e;
+
+    static {
+        ig4 ig4Var = new ig4("client_side_logging", 1L);
+        ig4 ig4Var2 = new ig4("cxless_client_minimal", 1L);
+        a = ig4Var2;
+        ig4 ig4Var3 = new ig4("cxless_caf_control", 1L);
+        ig4 ig4Var4 = new ig4("module_flag_control", 1L);
+        b = ig4Var4;
+        ig4 ig4Var5 = new ig4("discovery_hint_supply", 1L);
+        ig4 ig4Var6 = new ig4("relay_casting_set_active_account", 1L);
+        ig4 ig4Var7 = new ig4("analytics_proto_enum_translation", 1L);
+        c = ig4Var7;
+        ig4 ig4Var8 = new ig4("integer_to_integer_map", 1L);
+        d = ig4Var8;
+        e = new ig4[]{ig4Var, ig4Var2, ig4Var3, ig4Var4, ig4Var5, ig4Var6, ig4Var7, ig4Var8, new ig4("relay_casting_set_remote_casting_mode", 1L), new ig4("get_relay_access_token", 1L), new ig4("get_cast_settings", 1L), new ig4("set_bundle_setting", 1L), new ig4("get_client_updated_info", 1L)};
     }
 }

@@ -1,106 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp8 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class tp8 implements ve, bl, eo9, m8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+    public final /* synthetic */ bq8 b;
 
-    public /* synthetic */ tp8(PhotoViewer photoViewer, byte b) {
+    public /* synthetic */ tp8(bq8 bq8Var, byte b) {
         this.a = b;
-        this.b = photoViewer;
+        this.b = bq8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // bl
+    public final void D(int i, int i2, boolean z) {
         byte b = this.a;
-        PhotoViewer photoViewer = this.b;
+        bq8 bq8Var = this.b;
         switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.l3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
             case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                CropAreaView cropAreaView = photoViewer.G1.b.a;
-                float V1 = cn.V1(photoViewer.c6, photoViewer.g6, photoViewer.n6);
-                float V12 = cn.V1(photoViewer.Z5, photoViewer.e6, photoViewer.n6);
-                float V13 = cn.V1(photoViewer.a6, photoViewer.f6, photoViewer.n6);
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.s0 = V1;
-                cropAreaView.t0 = V12;
-                cropAreaView.u0 = V13;
-                cropAreaView.invalidate();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.P1.q0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer.E2();
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                fs8 fs8Var = photoViewer.P1;
-                if (fs8Var != null) {
-                    fs8Var.H0.invalidate();
-                    break;
-                }
-                break;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.i9;
-                photoViewer.P1.q0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.i9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.i9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.b6 = floatValue;
-                fs8 fs8Var2 = photoViewer.P1;
-                if (fs8Var2 != null && Math.abs(floatValue - fs8Var2.C1) > 0.1f) {
-                    fs8Var2.C1 = floatValue;
-                    fs8Var2.s0(fs8Var2.m0, fs8Var2.n0, fs8Var2.o0, fs8Var2.r0, fs8Var2.s0);
-                }
-                photoViewer.i0.invalidate();
-                break;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.I0();
-                break;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.i9;
-                photoViewer.a1[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
+                bq8Var.r0(i, z);
                 break;
             default:
-                Drawable[] drawableArr15 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bq8Var.r0(i, z);
                 break;
+        }
+    }
+
+    @Override // eo9
+    public final boolean e(int i, View view) {
+        bq8 bq8Var = this.b;
+        if (bq8Var.c0) {
+            bq8Var.n0(view, bq8Var.N.e.get(i));
+            return true;
+        }
+        if (!(view instanceof uo8)) {
+            return false;
+        }
+        tp9 tp9Var = bq8Var.Z;
+        boolean z = !((uo8) view).d();
+        bq8Var.b0 = z;
+        tp9Var.d(i, view, z);
+        return false;
+    }
+
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        bq8 bq8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (bq8Var = this.b).q0) != null && o8Var.isShowing()) {
+            bq8Var.q0.d(true);
+        }
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        bq8 bq8Var = this.b;
+        aq8 aq8Var = bq8Var.x0;
+        if (aq8Var != null) {
+            aq8Var.a();
+        } else {
+            bq8Var.k0();
         }
     }
 }

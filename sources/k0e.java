@@ -1,8 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class k0e {
-    public static final a36 a = new a36("REMOVED_TASK", (byte) 2);
-    public static final a36 b = new a36("CLOSED_EMPTY", (byte) 2);
+public enum k0e extends u0e {
+    public k0e() {
+        super("BeforeDoctypeSystemIdentifier", 61);
+    }
+
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            eydVar.c = u0e.D0;
+            return;
+        }
+        if (d == '\'') {
+            eydVar.c = u0e.E0;
+            return;
+        }
+        pyd pydVar = u0e.a;
+        if (d == '>') {
+            eydVar.m(this);
+            eydVar.j();
+            eydVar.c = pydVar;
+        } else if (d != 65535) {
+            eydVar.m(this);
+            eydVar.c = u0e.G0;
+        } else {
+            eydVar.l(this);
+            eydVar.j();
+            eydVar.c = pydVar;
+        }
+    }
 }

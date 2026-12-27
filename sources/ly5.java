@@ -1,40 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.io.Closeable;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayDeque;
+import java.util.concurrent.Future;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ly5 extends iw6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
+public final class ly5 implements Closeable {
+    public final URL a;
+    public volatile Future b;
+    public Task c;
 
-    public /* synthetic */ ly5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+    public ly5(URL url) {
+        this.a = url;
     }
 
-    @Override // iw6
-    public final void a(hde hdeVar) {
-        switch (this.g) {
-            case 0:
-                hdeVar.i(this);
-                break;
-            default:
-                hdeVar.s(this);
-                break;
+    public final Bitmap a() {
+        byte[] a;
+        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
+        URL url = this.a;
+        if (isLoggable) {
+            Log.i("FirebaseMessaging", "Starting download of: " + url);
+        }
+        URLConnection openConnection = url.openConnection();
+        if (openConnection.getContentLength() > 1048576) {
+            po6.o("Content-Length exceeds max size of 1048576");
+            return null;
+        }
+        InputStream inputStream = openConnection.getInputStream();
+        try {
+            f81 f81Var = new f81(inputStream);
+            ArrayDeque arrayDeque = new ArrayDeque(20);
+            int i = 128;
+            int i2 = 0;
+            loop0: while (true) {
+                if (i2 < 2147483639) {
+                    int min = Math.min(i, 2147483639 - i2);
+                    byte[] bArr = new byte[min];
+                    arrayDeque.add(bArr);
+                    int i3 = 0;
+                    while (i3 < min) {
+                        int read = f81Var.read(bArr, i3, min - i3);
+                        if (read == -1) {
+                            a = s2g.a(arrayDeque, i2);
+                            break loop0;
+                        }
+                        i3 += read;
+                        i2 += read;
+                    }
+                    long j = i * (i < 4096 ? 4 : 2);
+                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+                } else {
+                    if (f81Var.read() != -1) {
+                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                    }
+                    a = s2g.a(arrayDeque, 2147483639);
+                }
+            }
+            if (inputStream != null) {
+                inputStream.close();
+            }
+            if (Log.isLoggable("FirebaseMessaging", 2)) {
+                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
+            }
+            if (a.length > 1048576) {
+                po6.o("Image exceeds max size of 1048576");
+                return null;
+            }
+            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
+            if (decodeByteArray == null) {
+                yz.b(url, "Failed to decode image: ");
+                return null;
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+            }
+            return decodeByteArray;
+        } finally {
         }
     }
 
-    @Override // iw6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.b.cancel(true);
     }
 }

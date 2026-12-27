@@ -1,64 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ct implements View.OnClickListener {
-    public final View a;
+public final class ct {
+    public final String a;
     public final String b;
-    public Method c;
-    public Context d;
+    public final ArrayList c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final sa7 h;
 
-    public ct(View view, String str) {
-        this.a = view;
-        this.b = str;
+    public ct(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, sa7 sa7Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.g = str6;
+        this.h = sa7Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context == null) {
-                    int id = view2.getId();
-                    if (id == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = k09.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
-                }
-                try {
-                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                        this.c = method;
-                        this.d = context;
-                        method2 = method;
-                        break;
-                    }
-                } catch (NoSuchMethodException unused) {
-                }
-                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
-            }
+    public static ct a(Context context, by5 by5Var, String str, String str2, ArrayList arrayList, sa7 sa7Var) {
+        String packageName = context.getPackageName();
+        String d = by5Var.d();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        String l = Build.VERSION.SDK_INT >= 28 ? Long.toString(packageInfo.getLongVersionCode()) : Integer.toString(packageInfo.versionCode);
+        String str3 = packageInfo.versionName;
+        if (str3 == null) {
+            str3 = "0.0";
         }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            fv3.f("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            fv3.f("Could not execute method for android:onClick", e2);
-        }
+        return new ct(str, str2, arrayList, d, packageName, l, str3, sa7Var);
     }
 }

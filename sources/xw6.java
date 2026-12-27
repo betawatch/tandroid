@@ -1,36 +1,43 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xw6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx6 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+public final /* synthetic */ class xw6 implements eo9, ve {
+    public final /* synthetic */ jx6 a;
 
-    public /* synthetic */ xw6(nx6 nx6Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = nx6Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    public /* synthetic */ xw6(jx6 jx6Var) {
+        this.a = jx6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        nx6 nx6Var = this.b;
-        switch (b) {
-            case 0:
-                nx6Var.n0(tLObject, tL_error);
-                break;
-            default:
-                nx6Var.getNotificationCenter().d(new xw6(nx6Var, tL_error, tLObject, (byte) 0));
-                break;
+    @Override // eo9
+    public final boolean e(int i, View view) {
+        jx6 jx6Var = this.a;
+        if ((i < jx6Var.H || i >= jx6Var.I) && (i < jx6Var.L || i >= jx6Var.M)) {
+            return false;
         }
+        ((gx6) view).y.callOnClick();
+        try {
+            view.performHapticFeedback(0, 2);
+            return true;
+        } catch (Exception unused) {
+            return true;
+        }
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        m4d m4dVar = new m4d();
+        jx6 jx6Var = this.a;
+        m4dVar.peer = jx6Var.getMessagesController().n1(-jx6Var.n);
+        long j = jx6Var.f;
+        if (j == jx6Var.getUserConfig().e()) {
+            m4dVar.admin_id = jx6Var.getMessagesController().u1(jx6Var.getUserConfig().f());
+        } else {
+            m4dVar.admin_id = jx6Var.getMessagesController().s1(j);
+        }
+        jx6Var.g0 = true;
+        jx6Var.getConnectionsManager().sendRequest(m4dVar, new uw6(jx6Var, (byte) 0));
     }
 }

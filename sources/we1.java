@@ -1,48 +1,89 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class we1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kub b;
+public final class we1 extends Drawable {
+    public final Paint a;
+    public float b;
+    public float c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final qj9 h;
+    public final cvb i;
+    public final /* synthetic */ cvb j;
 
-    public /* synthetic */ we1(kub kubVar, byte b) {
-        this.a = b;
-        this.b = kubVar;
+    public we1(cvb cvbVar, cvb cvbVar2) {
+        this.j = cvbVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = 1.0f;
+        this.i = cvbVar2;
+        qj9 qj9Var = new qj9(R.raw.chat_audio_record_delete_3, an.M(28.0f), an.M(28.0f), false, null);
+        this.h = qj9Var;
+        qj9Var.q0 = true;
+        paint.setColor(-2406842);
+        qj9Var.d0 = true;
+        qj9Var.M(-2406842, "Cup Red");
+        qj9Var.M(-2406842, "Box");
+        qj9Var.j();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kub kubVar = this.b;
-        switch (b) {
-            case 0:
-                kubVar.n();
-                break;
-            case 1:
-                kubVar.N0 = false;
-                kubVar.O0 = TLObject.FLAG_31;
-                kubVar.invalidate();
-                kubVar.V0.setVisibility(0);
-                kubVar.W0.setVisibility(0);
-                break;
-            default:
-                uub uubVar = kubVar.V1;
-                jub jubVar = uubVar.b1;
-                if (jubVar != null) {
-                    jubVar.S = false;
-                    jubVar.b();
-                    jub jubVar2 = uubVar.b1;
-                    jubVar2.m(0L);
-                    acc accVar = jubVar2.J;
-                    if (accVar != null) {
-                        accVar.setProgress(0L);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        boolean z = this.g;
+        qj9 qj9Var = this.h;
+        if (z) {
+            qj9Var.setAlpha((int) (this.b * 255.0f * this.c));
         }
+        int i = (int) (this.b * 255.0f * this.c);
+        Paint paint = this.a;
+        paint.setAlpha(i);
+        long currentTimeMillis = System.currentTimeMillis() - this.d;
+        if (this.e || this.g) {
+            float f = (currentTimeMillis / 600.0f) + this.b;
+            this.b = f;
+            if (f >= 1.0f) {
+                this.b = 1.0f;
+                this.e = false;
+            }
+        } else {
+            float f2 = this.b - (currentTimeMillis / 600.0f);
+            this.b = f2;
+            if (f2 <= 0.0f) {
+                this.b = 0.0f;
+                this.e = true;
+            }
+        }
+        this.d = System.currentTimeMillis();
+        qj9Var.setBounds(getBounds());
+        if (this.g) {
+            qj9Var.draw(canvas);
+        }
+        if (!this.g || !qj9Var.q()) {
+            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), an.M(5.0f), paint);
+        }
+        this.j.invalidate();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c = i / 255.0f;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

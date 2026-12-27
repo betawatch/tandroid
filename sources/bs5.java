@@ -1,127 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import j$.time.ZoneOffset;
-import j$.time.format.DateTimeFormatter;
-import j$.util.DateRetargetClass;
-import java.text.SimpleDateFormat;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final class bs5 {
-    public static final b09 b = new b09("fire-global");
-    public static final b09 c = new b09("fire-count");
-    public static final b09 d = new b09("last-used-date");
-    public final a86 a;
+    public final TextPaint a;
+    public final float b;
+    public final HashMap c;
+    public final RectF d;
+    public final RectF e;
+    public final Paint f;
+    public final ArrayList g;
+    public final float h;
 
-    public bs5(Context context, String str) {
-        this.a = new a86(context, "FirebaseHeartBeat".concat(str));
-    }
-
-    public static String c(long j) {
-        return Build.VERSION.SDK_INT >= 26 ? DateRetargetClass.toInstant(new Date(j)).atOffset(ZoneOffset.UTC).toLocalDateTime().format(DateTimeFormatter.ISO_LOCAL_DATE) : new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
-    }
-
-    public static b09 d(cx7 cx7Var, String str) {
-        for (Map.Entry entry : cx7Var.a().entrySet()) {
-            if (entry.getValue() instanceof Set) {
-                Iterator it = ((Set) entry.getValue()).iterator();
-                while (it.hasNext()) {
-                    if (str.equals((String) it.next())) {
-                        String str2 = ((b09) entry.getKey()).a;
-                        str2.getClass();
-                        return new b09(str2);
-                    }
-                }
-            }
-        }
-        return null;
-    }
-
-    public static void f(cx7 cx7Var, String str) {
-        b09 d2 = d(cx7Var, str);
-        if (d2 == null) {
-            return;
-        }
-        HashSet hashSet = new HashSet((Collection) hef.a(cx7Var, d2, new HashSet()));
-        hashSet.remove(str);
-        if (!hashSet.isEmpty()) {
-            cx7Var.d(d2, hashSet);
+    public bs5() {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = 1.0f;
+        this.c = new HashMap();
+        this.d = new RectF();
+        this.e = new RectF();
+        Paint paint = new Paint();
+        this.f = paint;
+        this.g = new ArrayList();
+        this.h = 1000.0f / an.r;
+        textPaint.setTypeface(an.o());
+        textPaint.setColor(-1);
+        int o = pxa.o();
+        if (o == 0) {
+            f = 0.25f;
+            this.b = 0.25f;
+        } else if (o != 1) {
+            f = 0.75f;
+            this.b = 0.75f;
         } else {
-            cx7Var.b();
-            cx7Var.a.remove(d2);
+            f = 0.5f;
+            this.b = 0.5f;
         }
-    }
-
-    public final synchronized void a() {
-        this.a.a(new j23(this));
-    }
-
-    public final synchronized ArrayList b() {
-        ArrayList arrayList;
-        arrayList = new ArrayList();
-        String c2 = c(System.currentTimeMillis());
-        for (Map.Entry entry : ((Map) she.a(new xc3(this.a, null, (byte) 1))).entrySet()) {
-            if (entry.getValue() instanceof Set) {
-                HashSet hashSet = new HashSet((Set) entry.getValue());
-                hashSet.remove(c2);
-                if (!hashSet.isEmpty()) {
-                    arrayList.add(new qc0(((b09) entry.getKey()).a, new ArrayList(hashSet)));
-                }
-            }
-        }
-        j(System.currentTimeMillis());
-        return arrayList;
-    }
-
-    public final synchronized void e() {
-        this.a.a(new z1(this, c(System.currentTimeMillis())));
-    }
-
-    public final synchronized boolean g(long j) {
-        return h(b, j);
-    }
-
-    public final synchronized boolean h(b09 b09Var, long j) {
-        if (c(((Long) this.a.b(b09Var, -1L)).longValue()).equals(c(j))) {
-            return false;
-        }
-        return true;
-    }
-
-    public final synchronized void i(long j, String str) {
-        try {
-            try {
-                String c2 = c(j);
-                str.getClass();
-                b09 b09Var = new b09(str);
-                this.a.a(new k63(this, c2, str, b09Var, (byte) 2));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            throw th;
-        }
-    }
-
-    public final synchronized void j(final long j) {
-        this.a.a(new a15() { // from class: as5
-            @Override // a15
-            public final Object invoke(Object obj) {
-                ((cx7) obj).c(bs5.b, Long.valueOf(j));
-                return null;
-            }
-        });
+        textPaint.setTextSize(an.M(f * 24.0f));
+        paint.setColor(-1);
     }
 }

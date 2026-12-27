@@ -1,16 +1,27 @@
 // default package
 
-import android.text.Spannable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class kmf {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
+    public static final Class a;
+    public static final boolean b;
+
+    static {
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        spannable.setSpan(obj, i, i2, 33);
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        b = cls2 != null;
+    }
+
+    public static boolean a() {
+        return (a == null || b) ? false : true;
     }
 }

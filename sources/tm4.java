@@ -1,61 +1,74 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class tm4 extends FrameLayout {
-    public float[] H;
-    public FrameLayout a;
-    public q4b b;
-    public q4b c;
-    public ImageView d;
-    public sm4 e;
-    public ac f;
-    public ac h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public o8 y;
+public final class tm4 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
-    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        while (frameLayout != frameLayout2) {
-            float y = frameLayout.getY() + f;
-            f2 += frameLayout.getX();
-            if (frameLayout instanceof ScrollView) {
-                y -= frameLayout.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout.getParent() instanceof View)) {
-                break;
-            }
-            frameLayout = (View) frameLayout.getParent();
-            if (!(frameLayout instanceof ViewGroup)) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public /* synthetic */ tm4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(127.0f), TLObject.FLAG_30));
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        switch (b) {
+            case 0:
+                if (!this.b && editable.length() > 32) {
+                    this.b = true;
+                    editable.delete(32, editable.length());
+                    an.E3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    this.b = false;
+                    break;
+                }
+                break;
+            default:
+                if (!this.b && editable.length() > 40) {
+                    this.b = true;
+                    editable.delete(40, editable.length());
+                    an.E3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
+                    this.b = false;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

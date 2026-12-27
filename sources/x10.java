@@ -3,76 +3,77 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class x10 extends jdb {
-    Path L0;
-    public final float[] M0;
-    public final /* synthetic */ short N0;
-    public final /* synthetic */ c20 O0;
+public final class x10 extends r85 {
+    public final RectF B0;
+    public final RectF C0;
+    Path D0;
+    public final /* synthetic */ a20 E0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public x10(c20 c20Var, Context context, z6c z6cVar, h00 h00Var, q30 q30Var, q30 q30Var2, q30 q30Var3, q30 q30Var4, q30 q30Var5, q30 q30Var6, int i) {
-        super(context, z6cVar, h00Var, q30Var, null, q30Var2, q30Var3, q30Var4, q30Var5, q30Var6);
-        this.O0 = c20Var;
-        this.N0 = i;
-        this.L0 = new Path();
-        this.M0 = new float[8];
+    public x10(a20 a20Var, Context context, int i, krd krdVar) {
+        super(i, krdVar, context);
+        this.E0 = a20Var;
+        this.B0 = new RectF();
+        this.C0 = new RectF();
+        this.D0 = new Path();
     }
 
-    @Override // jdb, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.L0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.b) {
-            return true;
+        a20 a20Var = this.E0;
+        v10 v10Var = a20Var.U1;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout) {
+            FrameLayout frameLayout2 = v10Var.b;
+            u10 u10Var = a20Var.S1;
+            RectF rectF = this.B0;
+            if (!ipe.c(frameLayout2, u10Var, rectF)) {
+                return true;
+            }
+            RectF rectF2 = this.C0;
+            if (!ipe.c(frameLayout, this, rectF2)) {
+                return true;
+            }
+            float centerX = rectF2.centerX() - an.M(40.0f);
+            float centerY = rectF2.centerY() - an.M(40.0f);
+            if (!rectF.isEmpty()) {
+                canvas.save();
+                canvas.clipPath(this.D0);
+                canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
+                de9.m(v10Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (v10Var.getWidth() / 2.0f), canvas);
+                v10Var.b(v10Var.getWidth() / 2.0f, an.M(104.0f), v10Var.getWidth(), v10Var.getHeight(), canvas);
+                v10Var.c(v10Var.getWidth() / 2.0f, an.M(104.0f), v10Var.getWidth(), v10Var.getHeight(), canvas);
+                canvas.restore();
+                canvas.save();
+                canvas.translate(centerX, centerY);
+                canvas.scale(an.M(80.0f) / rectF.width(), an.M(80.0f) / rectF.height());
+                v10Var.b.draw(canvas);
+                canvas.restore();
+            }
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // jdb
-    public final int getFinalHeight() {
-        return cn.M(this.N0);
-    }
-
-    @Override // jdb
-    public final float getRealHeight() {
-        return cn.M(this.N0);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        z10 z10Var = this.O0.W1;
-        if (z10Var != null) {
-            z10Var.invalidate();
-        }
-    }
-
-    @Override // jdb
-    public final void k(int i) {
-        this.O0.W1.setRibbonColor(i);
+        return drawChild;
     }
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        float M = cn.M(12.0f);
-        float[] fArr = this.M0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.L0.rewind();
-        this.L0.addRoundRect(0.0f, 0.0f, i, i2, this.M0, Path.Direction.CW);
+        this.D0.rewind();
+        RectF rectF = this.B0;
+        rectF.set(0.0f, 0.0f, i, i2);
+        rectF.inset(an.M(3.33f), an.M(4.0f));
+        this.D0.addRoundRect(rectF, an.M(11.0f), an.M(11.0f), Path.Direction.CW);
     }
 }

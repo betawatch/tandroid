@@ -1,320 +1,305 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.Color;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.StateSet;
-import android.util.TypedValue;
-import android.util.Xml;
-import java.lang.reflect.Array;
-import org.telegram.messenger.beta.R;
-import org.xmlpull.v1.XmlPullParserException;
+import android.os.Bundle;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class lr2 {
-    public static final ThreadLocal a = new ThreadLocal();
-
-    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
-        int next;
-        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
-        do {
-            next = xmlResourceParser.next();
-            if (next == 2) {
-                return b(resources, xmlResourceParser, asAttributeSet, theme);
-            }
-        } while (next != 1);
-        throw new XmlPullParserException("No start tag found");
-    }
+public final class lr2 {
+    public int a;
+    public final int b;
+    public final boolean c;
+    public Object d;
+    public final Cloneable e;
+    public Serializable f;
+    public Object g;
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:155:0x02a9  */
-    /* JADX WARN: Removed duplicated region for block: B:158:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x02bb  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x02ce  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x012a  */
-    /* JADX WARN: Type inference failed for: r0v0 */
-    /* JADX WARN: Type inference failed for: r0v2, types: [android.content.res.Resources] */
-    /* JADX WARN: Type inference failed for: r0v4 */
-    /* JADX WARN: Type inference failed for: r0v48 */
-    /* JADX WARN: Type inference failed for: r0v5 */
-    /* JADX WARN: Type inference failed for: r1v38, types: [java.lang.Object, java.lang.Object[]] */
-    /* JADX WARN: Type inference failed for: r4v2 */
-    /* JADX WARN: Type inference failed for: r4v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v9 */
-    /* JADX WARN: Type inference failed for: r9v19 */
-    /* JADX WARN: Type inference failed for: r9v20 */
-    /* JADX WARN: Type inference failed for: r9v5, types: [android.content.res.TypedArray] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ColorStateList b(Resources resources, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        int depth;
-        int color;
-        float f;
-        int attributeCount;
+    public lr2(uqg uqgVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
         int i;
-        char c;
-        int[] iArr;
         int i2;
-        int a2;
-        float f2;
-        int i3;
-        TypedValue typedValue;
-        ?? r0 = resources;
-        AttributeSet attributeSet2 = attributeSet;
-        Resources.Theme theme2 = theme;
-        String name = xmlResourceParser.getName();
-        if (!name.equals("selector")) {
-            throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid color state list tag " + name);
+        this.d = arrayList;
+        this.e = iArr;
+        this.f = iArr2;
+        Arrays.fill(iArr, 0);
+        Arrays.fill(iArr2, 0);
+        this.g = uqgVar;
+        int d = uqgVar.d();
+        this.a = d;
+        int c = uqgVar.c();
+        this.b = c;
+        this.c = z;
+        av3 av3Var = arrayList.isEmpty() ? null : (av3) arrayList.get(0);
+        if (av3Var == null || av3Var.a != 0 || av3Var.b != 0) {
+            av3 av3Var2 = new av3();
+            av3Var2.a = 0;
+            av3Var2.b = 0;
+            av3Var2.d = false;
+            av3Var2.c = 0;
+            av3Var2.e = false;
+            arrayList.add(0, av3Var2);
         }
-        boolean z = 1;
-        int depth2 = xmlResourceParser.getDepth() + 1;
-        int[][] iArr2 = new int[20][];
-        int[] iArr3 = new int[20];
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next == z || ((depth = xmlResourceParser.getDepth()) < depth2 && next == 3)) {
-                break;
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            av3 av3Var3 = (av3) arrayList.get(size);
+            int i3 = av3Var3.a;
+            int i4 = av3Var3.c;
+            int i5 = i3 + i4;
+            int i6 = av3Var3.b + i4;
+            if (this.c) {
+                while (d > i5) {
+                    if (iArr[d - 1] == 0) {
+                        d(d, c, size, false);
+                    }
+                    d--;
+                }
+                while (c > i6) {
+                    if (iArr2[c - 1] == 0) {
+                        d(d, c, size, true);
+                    }
+                    c--;
+                }
             }
-            if (next == 2 && depth <= depth2 && xmlResourceParser.getName().equals("item")) {
-                int[] iArr4 = ni9.a;
-                ?? obtainAttributes = theme2 == null ? r0.obtainAttributes(attributeSet2, iArr4) : theme2.obtainStyledAttributes(attributeSet2, iArr4, i4, i4);
-                int resourceId = obtainAttributes.getResourceId(i4, -1);
-                if (resourceId != -1) {
-                    ThreadLocal threadLocal = a;
-                    TypedValue typedValue2 = (TypedValue) threadLocal.get();
-                    if (typedValue2 == null) {
-                        typedValue = new TypedValue();
-                        threadLocal.set(typedValue);
-                    } else {
-                        typedValue = typedValue2;
-                    }
-                    r0.getValue(resourceId, typedValue, z);
-                    int i6 = typedValue.type;
-                    if (i6 < 28 || i6 > 31) {
-                        try {
-                            color = a(r0, r0.getXml(resourceId), theme2).getDefaultColor();
-                        } catch (Exception unused) {
-                            color = obtainAttributes.getColor(i4, -65281);
+            int i7 = 0;
+            while (true) {
+                int i8 = av3Var3.c;
+                i = av3Var3.a;
+                i2 = av3Var3.b;
+                if (i7 < i8) {
+                    int i9 = i + i7;
+                    int i10 = i2 + i7;
+                    int i11 = ((uqg) this.g).a(i9, i10) ? 1 : 2;
+                    iArr[i9] = (i10 << 5) | i11;
+                    iArr2[i10] = (i9 << 5) | i11;
+                    i7++;
+                }
+            }
+            size--;
+            d = i;
+            c = i2;
+        }
+    }
+
+    public static yu3 e(int i, ArrayList arrayList, boolean z) {
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            yu3 yu3Var = (yu3) arrayList.get(size);
+            if (yu3Var.a == i && yu3Var.c == z) {
+                arrayList.remove(size);
+                while (size < arrayList.size()) {
+                    ((yu3) arrayList.get(size)).b += z ? 1 : -1;
+                    size++;
+                }
+                return yu3Var;
+            }
+            size--;
+        }
+        return null;
+    }
+
+    public final mr2 a() {
+        int i;
+        i4h.p("Exactly one of sessionCommand and playerCommand should be set", (((vra) this.d) == null) != (this.a == -1));
+        if (((q06) this.f) == null) {
+            int i2 = this.a;
+            if (i2 != 1) {
+                if (i2 != 11 && i2 != 7) {
+                    i = 6;
+                    if (i2 != 6) {
+                        if (i2 == 12 || i2 == 9 || i2 == 8) {
+                            i = 3;
                         }
-                        f = !obtainAttributes.hasValue(z) ? obtainAttributes.getFloat(z, 1.0f) : obtainAttributes.hasValue(3) ? obtainAttributes.getFloat(3, 1.0f) : 1.0f;
-                        char c2 = z;
-                        float f3 = (Build.VERSION.SDK_INT >= 31 || !obtainAttributes.hasValue(2)) ? obtainAttributes.getFloat(4, -1.0f) : obtainAttributes.getFloat(2, -1.0f);
-                        obtainAttributes.recycle();
-                        attributeCount = attributeSet2.getAttributeCount();
-                        int[] iArr5 = new int[attributeCount];
-                        i = i4;
-                        int i7 = i;
-                        while (i < attributeCount) {
-                            int attributeNameResource = attributeSet2.getAttributeNameResource(i);
-                            if (attributeNameResource != 16843173 && attributeNameResource != 16843551 && attributeNameResource != R.attr.alpha && attributeNameResource != R.attr.lStar) {
-                                int i8 = i7 + 1;
-                                if (!attributeSet2.getAttributeBooleanValue(i, false)) {
-                                    attributeNameResource = -attributeNameResource;
-                                }
-                                iArr5[i7] = attributeNameResource;
-                                i7 = i8;
-                            }
-                            i++;
-                        }
-                        int[] trimStateSet = StateSet.trimStateSet(iArr5, i7);
-                        float f4 = 0.0f;
-                        float f5 = 100.0f;
-                        c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
-                        if (f == 1.0f || c != 0) {
-                            int b = igf.b((int) ((Color.alpha(color) * f) + 0.5f), 0, v28.d4);
-                            if (c == 0) {
-                                zc1 a3 = zc1.a(color);
-                                float f6 = a3.a;
-                                float f7 = a3.b;
-                                z4d z4dVar = z4d.k;
-                                if (f7 < 1.0d || Math.round(f3) <= 0.0d || Math.round(f3) >= 100.0d) {
-                                    iArr = trimStateSet;
-                                    i2 = depth2;
-                                    a2 = e43.a(f3);
-                                } else {
-                                    float min = f6 < 0.0f ? 0.0f : Math.min(360.0f, f6);
-                                    float f8 = f7;
-                                    char c3 = c2;
-                                    zc1 zc1Var = null;
-                                    while (true) {
-                                        if (Math.abs(f4 - f7) >= 0.4f) {
-                                            float f9 = 1000.0f;
-                                            iArr = trimStateSet;
-                                            float f10 = f5;
-                                            float f11 = 0.0f;
-                                            float f12 = 1000.0f;
-                                            zc1 zc1Var2 = null;
-                                            while (true) {
-                                                if (Math.abs(f11 - f10) <= 0.01f) {
-                                                    i2 = depth2;
-                                                    break;
-                                                }
-                                                float x = bs1.x(f10, f11, 2.0f, f11);
-                                                float f13 = f10;
-                                                int c4 = zc1.b(x, f8, min).c(z4d.k);
-                                                float b2 = e43.b(Color.red(c4));
-                                                float b3 = e43.b(Color.green(c4));
-                                                float b4 = e43.b(Color.blue(c4));
-                                                float[] fArr = e43.d[c2];
-                                                float f14 = (b3 * fArr[c2]) + (b2 * fArr[0]);
-                                                float f15 = fArr[2];
-                                                i2 = depth2;
-                                                float A = y50.A(b4, f15, f14, 100.0f);
-                                                float cbrt = A <= 0.008856452f ? A * 903.2963f : (((float) Math.cbrt(A)) * 116.0f) - 16.0f;
-                                                float abs = Math.abs(f3 - cbrt);
-                                                if (abs < 0.2f) {
-                                                    zc1 a4 = zc1.a(c4);
-                                                    f2 = cbrt;
-                                                    zc1 b5 = zc1.b(a4.c, a4.b, min);
-                                                    float f16 = a4.d - b5.d;
-                                                    float f17 = a4.e - b5.e;
-                                                    float f18 = a4.f - b5.f;
-                                                    float pow = (float) (Math.pow(Math.sqrt((f18 * f18) + (f17 * f17) + (f16 * f16)), 0.63d) * 1.41d);
-                                                    if (pow <= 1.0f) {
-                                                        f12 = pow;
-                                                        f9 = abs;
-                                                        zc1Var2 = a4;
-                                                    }
-                                                } else {
-                                                    f2 = cbrt;
-                                                }
-                                                if (f9 == 0.0f && f12 == 0.0f) {
-                                                    break;
-                                                }
-                                                if (f2 < f3) {
-                                                    f10 = f13;
-                                                    f11 = x;
-                                                } else {
-                                                    f10 = x;
-                                                }
-                                                depth2 = i2;
-                                            }
-                                            zc1 zc1Var3 = zc1Var2;
-                                            if (c3 == 0) {
-                                                if (zc1Var3 == null) {
-                                                    f7 = f8;
-                                                } else {
-                                                    zc1Var = zc1Var3;
-                                                    f4 = f8;
-                                                }
-                                                f8 = bs1.x(f7, f4, 2.0f, f4);
-                                                trimStateSet = iArr;
-                                                depth2 = i2;
-                                                f5 = 100.0f;
-                                            } else {
-                                                if (zc1Var3 != null) {
-                                                    a2 = zc1Var3.c(z4dVar);
-                                                    break;
-                                                }
-                                                f8 = bs1.x(f7, f4, 2.0f, f4);
-                                                trimStateSet = iArr;
-                                                depth2 = i2;
-                                                f5 = 100.0f;
-                                                c3 = 0;
-                                            }
-                                        } else {
-                                            iArr = trimStateSet;
-                                            i2 = depth2;
-                                            a2 = zc1Var == null ? e43.a(f3) : zc1Var.c(z4dVar);
-                                        }
-                                    }
-                                }
-                                color = a2;
-                            } else {
-                                iArr = trimStateSet;
-                                i2 = depth2;
-                            }
-                            color = (color & 16777215) | (b << 24);
-                        } else {
-                            iArr = trimStateSet;
-                            i2 = depth2;
-                        }
-                        i3 = i5 + 1;
-                        if (i3 > iArr3.length) {
-                            int[] iArr6 = new int[i5 <= 4 ? 8 : i5 << 1];
-                            System.arraycopy(iArr3, 0, iArr6, 0, i5);
-                            iArr3 = iArr6;
-                        }
-                        iArr3[i5] = color;
-                        if (i3 > iArr2.length) {
-                            ?? r1 = (Object[]) Array.newInstance(iArr2.getClass().getComponentType(), i5 > 4 ? i5 << 1 : 8);
-                            System.arraycopy(iArr2, 0, r1, 0, i5);
-                            iArr2 = r1;
-                        }
-                        iArr2[i5] = iArr;
-                        iArr2 = iArr2;
-                        attributeSet2 = attributeSet;
-                        theme2 = theme;
-                        i5 = i3;
-                        z = c2;
-                        depth2 = i2;
-                        i4 = 0;
-                        r0 = resources;
                     }
                 }
-                color = obtainAttributes.getColor(i4, -65281);
-                if (!obtainAttributes.hasValue(z)) {
-                }
-                char c22 = z;
-                if (Build.VERSION.SDK_INT >= 31) {
-                }
-                obtainAttributes.recycle();
-                attributeCount = attributeSet2.getAttributeCount();
-                int[] iArr52 = new int[attributeCount];
-                i = i4;
-                int i72 = i;
-                while (i < attributeCount) {
-                }
-                int[] trimStateSet2 = StateSet.trimStateSet(iArr52, i72);
-                float f42 = 0.0f;
-                float f52 = 100.0f;
-                if (f3 >= 0.0f) {
-                }
-                if (f == 1.0f) {
-                }
-                int b6 = igf.b((int) ((Color.alpha(color) * f) + 0.5f), 0, v28.d4);
-                if (c == 0) {
-                }
-                color = (color & 16777215) | (b6 << 24);
-                i3 = i5 + 1;
-                if (i3 > iArr3.length) {
-                }
-                iArr3[i5] = color;
-                if (i3 > iArr2.length) {
-                }
-                iArr2[i5] = iArr;
-                iArr2 = iArr2;
-                attributeSet2 = attributeSet;
-                theme2 = theme;
-                i5 = i3;
-                z = c22;
-                depth2 = i2;
-                i4 = 0;
-                r0 = resources;
+                i = 2;
             } else {
-                r0 = resources;
-                attributeSet2 = attributeSet;
-                theme2 = theme;
-                z = z;
-                depth2 = depth2;
-                i4 = 0;
+                i = 1;
             }
+            this.f = new q06(new int[]{i}, 1);
         }
-        int[] iArr7 = new int[i5];
-        int[][] iArr8 = new int[i5][];
-        System.arraycopy(iArr3, 0, iArr7, 0, i5);
-        System.arraycopy(iArr2, 0, iArr8, 0, i5);
-        return new ColorStateList(iArr8, iArr7);
+        return new mr2((vra) this.d, this.a, this.b, (Bundle) this.e, this.c, (q06) this.f, this.g);
+    }
+
+    public final void b(vk6 vk6Var) {
+        int i;
+        int[] iArr = (int[]) this.e;
+        ArrayList arrayList = (ArrayList) this.d;
+        uqg uqgVar = (uqg) this.g;
+        uj0 uj0Var = vk6Var instanceof uj0 ? (uj0) vk6Var : new uj0(vk6Var);
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = this.a;
+        int size = arrayList.size() - 1;
+        int i3 = this.b;
+        while (size >= 0) {
+            av3 av3Var = (av3) arrayList.get(size);
+            int i4 = av3Var.c;
+            int i5 = av3Var.a + i4;
+            int i6 = av3Var.b + i4;
+            boolean z = this.c;
+            int[] iArr2 = iArr;
+            if (i5 < i2) {
+                int i7 = i2 - i5;
+                if (z) {
+                    int i8 = i7 - 1;
+                    while (i8 >= 0) {
+                        int i9 = i5 + i8;
+                        int i10 = iArr2[i9];
+                        ArrayList arrayList3 = arrayList;
+                        int i11 = i10 & 31;
+                        uqg uqgVar2 = uqgVar;
+                        if (i11 == 0) {
+                            i = i8;
+                            boolean z2 = true;
+                            uj0Var.G0(i9, 1);
+                            int size2 = arrayList2.size();
+                            int i12 = 0;
+                            while (i12 < size2) {
+                                Object obj = arrayList2.get(i12);
+                                i12++;
+                                yu3 yu3Var = (yu3) obj;
+                                yu3Var.b--;
+                                z2 = true;
+                            }
+                        } else if (i11 == 4 || i11 == 8) {
+                            int i13 = i10 >> 5;
+                            i = i8;
+                            yu3 e = e(i13, arrayList2, false);
+                            uj0Var.y(i9, e.b - 1);
+                            if (i11 == 4) {
+                                int i14 = e.b - 1;
+                                uqgVar2.getClass();
+                                uj0Var.o1(i14, 1);
+                            }
+                        } else if (i11 != 16) {
+                            zwd.i(ayb.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                            return;
+                        } else {
+                            arrayList2.add(new yu3(i9, i9, true));
+                            i = i8;
+                        }
+                        i8 = i - 1;
+                        arrayList = arrayList3;
+                        uqgVar = uqgVar2;
+                    }
+                } else {
+                    uj0Var.G0(i5, i7);
+                }
+            }
+            ArrayList arrayList4 = arrayList;
+            uqg uqgVar3 = uqgVar;
+            if (i6 < i3) {
+                int i15 = i3 - i6;
+                if (z) {
+                    for (int i16 = i15 - 1; i16 >= 0; i16--) {
+                        int i17 = i6 + i16;
+                        int i18 = ((int[]) this.f)[i17];
+                        int i19 = i18 & 31;
+                        if (i19 == 0) {
+                            boolean z3 = true;
+                            uj0Var.h0(i5, 1);
+                            int size3 = arrayList2.size();
+                            int i20 = 0;
+                            while (i20 < size3) {
+                                Object obj2 = arrayList2.get(i20);
+                                i20++;
+                                ((yu3) obj2).b++;
+                                z3 = true;
+                            }
+                        } else if (i19 == 4 || i19 == 8) {
+                            uj0Var.y(e(i18 >> 5, arrayList2, true).b, i5);
+                            if (i19 == 4) {
+                                uqgVar3.getClass();
+                                uj0Var.o1(i5, 1);
+                            }
+                        } else {
+                            if (i19 != 16) {
+                                zwd.i(ayb.l(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
+                                return;
+                            }
+                            arrayList2.add(new yu3(i17, i5, false));
+                        }
+                    }
+                } else {
+                    uj0Var.h0(i5, i15);
+                }
+            }
+            while (true) {
+                i4--;
+                i2 = av3Var.a;
+                if (i4 >= 0) {
+                    int i21 = i2 + i4;
+                    if ((iArr2[i21] & 31) == 2) {
+                        uqgVar3.getClass();
+                        uj0Var.o1(i21, 1);
+                    }
+                }
+            }
+            i3 = av3Var.b;
+            size--;
+            iArr = iArr2;
+            arrayList = arrayList4;
+            uqgVar = uqgVar3;
+        }
+        uj0Var.a();
+    }
+
+    public final void c(to9 to9Var) {
+        b(new mgf((Object) to9Var, (byte) 4));
+    }
+
+    public final void d(int i, int i2, int i3, boolean z) {
+        int i4;
+        int i5;
+        int i6;
+        int[] iArr = (int[]) this.e;
+        int[] iArr2 = (int[]) this.f;
+        uqg uqgVar = (uqg) this.g;
+        if (z) {
+            i2--;
+            i5 = i;
+            i4 = i2;
+        } else {
+            i4 = i - 1;
+            i5 = i4;
+        }
+        while (i3 >= 0) {
+            av3 av3Var = (av3) ((ArrayList) this.d).get(i3);
+            int i7 = av3Var.a;
+            int i8 = av3Var.c;
+            int i9 = i7 + i8;
+            int i10 = av3Var.b + i8;
+            if (z) {
+                for (int i11 = i5 - 1; i11 >= i9; i11--) {
+                    if (uqgVar.b(i11, i4)) {
+                        i6 = uqgVar.a(i11, i4) ? 8 : 4;
+                        iArr2[i4] = (i11 << 5) | 16;
+                        iArr[i11] = (i4 << 5) | i6;
+                        return;
+                    }
+                }
+            } else {
+                for (int i12 = i2 - 1; i12 >= i10; i12--) {
+                    if (uqgVar.b(i4, i12)) {
+                        i6 = uqgVar.a(i4, i12) ? 8 : 4;
+                        int i13 = i - 1;
+                        iArr[i13] = (i12 << 5) | 16;
+                        iArr2[i12] = (i13 << 5) | i6;
+                        return;
+                    }
+                }
+            }
+            i5 = av3Var.a;
+            i2 = av3Var.b;
+            i3--;
+        }
+    }
+
+    public lr2() {
+        this.b = 0;
+        this.e = Bundle.EMPTY;
+        this.a = -1;
+        this.c = true;
     }
 }

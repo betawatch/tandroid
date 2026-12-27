@@ -1,186 +1,101 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Debug;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.utils.twidget.WidgetEngineService;
-import org.telegram.utils.twidget.z;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ebb implements Runnable {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ebb implements qhe {
+    public final /* synthetic */ geb a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ f31 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique e;
+    public final /* synthetic */ TL_wallet.nftItem f;
+    public final /* synthetic */ b85 g;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ String i;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        e j0;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                e T = LaunchActivity.T();
-                if ((T instanceof b4d) && (j0 = ((b4d) T).j0()) != null) {
-                    T = j0;
-                }
-                u51 Q = (T != null ? b61.b0(T) : b61.Y()).Q(R.raw.ic_delete, 36, uo6.M0(2131750094, null));
-                Q.u = true;
-                Q.j();
-                return;
-            case 1:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    ycd ycdVar = new ycd();
-                    ufd ufdVar = ycdVar.r0;
-                    if (ufdVar != null) {
-                        ufdVar.b(false);
-                    }
-                    if (ycdVar.o0) {
-                        ycdVar.Q0 = false;
-                        ycdVar.n0 = 1;
-                        eu1 eu1Var = ycdVar.A0;
-                        if (eu1Var != null) {
-                            eu1Var.setPosition(1);
+    public /* synthetic */ ebb(geb gebVar, long j, f31 f31Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, b85 b85Var, boolean z, String str) {
+        this.a = gebVar;
+        this.b = j;
+        this.c = f31Var;
+        this.d = j2;
+        this.e = tL_starGiftUnique;
+        this.f = nftitem;
+        this.g = b85Var;
+        this.h = z;
+        this.i = str;
+    }
+
+    @Override // qhe
+    public final void a(Object obj) {
+        qoc qocVar = (qoc) obj;
+        long max = Math.max(0L, this.b) + qocVar.amount;
+        geb gebVar = this.a;
+        long C = c.F(gebVar.a).C();
+        f31 f31Var = this.c;
+        qhe qheVar = null;
+        if (C < max) {
+            f31Var.b();
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gebVar.K0, gebVar.getContext());
+            String M0 = qo6.M0(2131742508, null);
+            df dfVar = alertDialog$Builder.a;
+            dfVar.V = M0;
+            dfVar.X = qo6.V(null, null, 2131742507, c.t(max, false));
+            alertDialog$Builder.g(qo6.M0(2131742506, null), null);
+            alertDialog$Builder.j(qo6.M0(2131742350, null), new cbb(gebVar, (byte) 1));
+            alertDialog$Builder.o();
+            return;
+        }
+        final long j = this.d;
+        TLRPC.User b2 = j > 0 ? kq7.w1(gebVar.a).b2(Long.valueOf(j)) : null;
+        final long e = mfe.h(gebVar.a).e();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
+        final TLRPC.Document document = tL_starGiftUnique.getDocument();
+        final int i = gebVar.a;
+        c F = c.F(i);
+        mn7 mn7Var = new mn7((Object) gebVar, (Object) f31Var, (Object) this.g, (byte) 13);
+        final boolean z = this.h;
+        final String str = this.i;
+        if (j == e) {
+            qheVar = new qhe() { // from class: qbb
+                @Override // qhe
+                public final void a(Object obj2) {
+                    boolean booleanValue = ((Boolean) obj2).booleanValue();
+                    TLRPC.Document document2 = document;
+                    if (!booleanValue) {
+                        if (z) {
+                            return;
                         }
+                        an.h3(new kta((Object) null, document2, qo6.a0(null, null, 2131749484, str), (byte) 17));
                     } else {
-                        ycdVar.Q0 = true;
+                        int i2 = i;
+                        sgb v = sgb.v(i2, false);
+                        long j2 = e;
+                        v.M(j2);
+                        u98.z(i2, tL_starGiftUnique.slug, false, null);
+                        an.h3(new kta(new vc7((byte) 3, j2), document2, qo6.M0(2131749980, null), (byte) 17));
                     }
-                    T2.presentFragment(ycdVar);
-                    return;
                 }
-                return;
-            case 2:
-                sz0.H.a();
-                return;
-            case 3:
-                e T3 = LaunchActivity.T();
-                if (T3 != null) {
-                    T3.presentFragment(new eib());
-                    return;
-                }
-                return;
-            case 4:
-                v28.f(yuc.w0).m(v28.y3, new Object[0]);
-                return;
-            case 5:
-                cq7.g1().edit().putInt("storydualhint", cq7.g1().getInt("storydualhint", 0) + 1).apply();
-                return;
-            case 6:
-                jzb.x = null;
-                return;
-            case 7:
-                SharedPreferences.Editor edit = cq7.g1().edit();
-                m6c.f = Boolean.TRUE;
-                edit.putBoolean("nothanos", true).apply();
-                return;
-            case 8:
-                SharedPreferences.Editor edit2 = cq7.g1().edit();
-                m6c.f = Boolean.TRUE;
-                edit2.putBoolean("nothanos", true).apply();
-                return;
-            case 9:
-                d7c.N = false;
-                d7c.B(false);
-                return;
-            case 10:
-                jmc.X = null;
-                HashMap hashMap = jmc.W;
-                ArrayList arrayList = new ArrayList(hashMap.values());
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    jmc.B((qh7) obj);
-                }
-                hashMap.clear();
-                return;
-            case 11:
-                if (VoIPService.getSharedState() != null) {
-                    VoIPService.getSharedState().acceptIncomingCall();
-                    return;
-                }
-                return;
-            case 12:
-                z6d.b();
-                return;
-            case 13:
-                a7d.d();
-                return;
-            case 14:
-                VoIPPreNotificationService.lambda$dismiss$5();
-                return;
-            case 15:
-                VoIPService.lambda$startConferenceGroupCall$38();
-                return;
-            case 16:
-                VoIPService.lambda$startOutgoingCall$6();
-                return;
-            case 17:
-                VoIPService.lambda$startGroupCall$27();
-                return;
-            case 18:
-                VoIPService.lambda$onDestroy$94();
-                return;
-            case 19:
-                VoIPService.lambda$acceptIncomingCall$97();
-                return;
-            case 20:
-                VoIPService.lambda$configureDeviceForCall$107();
-                return;
-            case 21:
-                PhotoViewer.r0().C(false, false);
-                return;
-            case 22:
-                return;
-            case 23:
-                break;
-            case 24:
-                gnd.i();
-                return;
-            default:
-                if (z.a()) {
-                    gnd.f.clear();
-                    Iterator it = gnd.a.values().iterator();
-                    while (it.hasNext()) {
-                        mnd mndVar = ((dnd) it.next()).v;
-                        if (mndVar != null && mndVar.e != null) {
-                            mndVar.n();
-                        }
+            };
+        } else if (!z) {
+            qheVar = new qhe() { // from class: pbb
+                @Override // qhe
+                public final void a(Object obj2) {
+                    Boolean bool = (Boolean) obj2;
+                    if (bool.booleanValue()) {
+                        sgb.v(i, false).M(e);
                     }
-                    return;
+                    boolean booleanValue = bool.booleanValue();
+                    String str2 = str;
+                    an.h3(new kta((Object) null, document, booleanValue ? an.X2(qo6.a0(null, null, 2131749764, str2, dm3.s(j))) : qo6.a0(null, null, 2131749484, str2), (byte) 17));
                 }
-                return;
+            };
         }
-        while (true) {
-            try {
-                synchronized (d5e.a) {
-                    while (d5e.b == 0) {
-                        d5e.a.wait();
-                    }
-                }
-                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
-                if (nativeHeapAllocatedSize > 419430400) {
-                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
-                    WidgetEngineService.exitNow(1);
-                }
-                Thread.sleep(500L);
-            } catch (InterruptedException unused) {
-                return;
-            }
-        }
-    }
-
-    public /* synthetic */ ebb(byte b) {
-        this.a = b;
-    }
-
-    private final void a() {
+        F.j(b2, this.f, qocVar, mn7Var, qheVar);
     }
 }

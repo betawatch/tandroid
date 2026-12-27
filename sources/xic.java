@@ -1,49 +1,37 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xic extends View {
-    public final HashMap a;
-    public final /* synthetic */ yic b;
+public final class xic extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TL_chatlists.TL_exportedChatlistInvite> invites;
+    public ArrayList<TLRPC.User> users;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xic(yic yicVar, Activity activity) {
-        super(activity);
-        this.b = yicVar;
-        this.a = new HashMap();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatlists.exportedInvites";
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        gjc gjcVar = this.b.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = cn.M(64.0f);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < gjcVar.b.size(); i5++) {
-            if (gjcVar.b.get(i5) != null && ((zic) gjcVar.b.get(i5)).c != null) {
-                String str = ((zic) gjcVar.b.get(i5)).c.title;
-                HashMap hashMap = this.a;
-                Boolean bool = (Boolean) hashMap.get(str);
-                if (bool == null) {
-                    bool = Boolean.valueOf(d7c.y0[0].measureText(str) <= ((float) (((size - cn.M(uo6.a0 ? 18.0f : (gjcVar.isInPreviewMode() ? 11 : 50) + 4)) - (uo6.a0 ? cn.M((gjcVar.isInPreviewMode() ? 11 : 50) + 13) : cn.M(22.0f))) - ((int) Math.ceil((double) d7c.F0.measureText("00:00"))))));
-                    hashMap.put(str, bool);
-                }
-                int M2 = cn.M((!bool.booleanValue() ? 20 : 0) + 64);
-                if (((zic) gjcVar.b.get(i5)).c.id == 1) {
-                    M = M2;
-                }
-                if (((zic) gjcVar.b.get(i5)).c.hidden) {
-                    i3++;
-                }
-                i4 += M2;
-            }
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((gjcVar.R.getMeasuredHeight() - gjcVar.R.getPaddingTop()) - gjcVar.R.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invites = Vector.deserialize(inputSerializedData, new b1c((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(279670215);
+        Vector.serialize(outputSerializedData, this.invites);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,6 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class occ extends mu9 {
+public final class occ extends x9c {
+    public String lang_code;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateLangPackTooLong";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.lang_code = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1180041828);
+        outputSerializedData.writeString(this.lang_code);
+    }
 }

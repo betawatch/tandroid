@@ -1,127 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class skd extends FrameLayout {
-    public static final /* synthetic */ int f = 0;
-    public final z6c a;
-    public final sr9 b;
-    public final RectF c;
-    public final RectF d;
-    private final Path e;
+public final class skd extends TLMethod {
+    public final /* synthetic */ byte a;
 
-    public skd(Context context, z6c z6cVar) {
-        super(context);
-        sr9 sr9Var = new sr9(this);
-        this.b = sr9Var;
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = new Path();
-        setWillNotDraw(false);
-        this.a = z6cVar;
-        int u0 = d7c.u0(d7c.Rl, z6cVar);
-        sr9Var.B = u0;
-        sr9Var.A = u0;
-        sr9Var.z = u0;
-        sr9Var.x = d7c.q1(0.1f, u0);
-        sr9Var.j = false;
-        sr9Var.i = false;
-        sr9Var.k();
+    public /* synthetic */ skd(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, width, height);
-        sr9 sr9Var = this.b;
-        float[] fArr = sr9Var.e;
-        float M = cn.M(10.0f);
-        fArr[7] = M;
-        fArr[6] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        float[] fArr2 = sr9Var.e;
-        float M2 = cn.M(10.0f);
-        fArr2[5] = M2;
-        fArr2[4] = M2;
-        fArr2[3] = M2;
-        fArr2[2] = M2;
-        this.e.rewind();
-        this.e.addRoundRect(rectF, fArr2, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.e);
-        this.b.e(canvas, rectF, 1.0f, false, false);
-        float M3 = cn.M(3.0f);
-        float height2 = getHeight();
-        RectF rectF2 = this.d;
-        rectF2.set(0.0f, 0.0f, M3, height2);
-        sr9Var.f(canvas, rectF2, 1.0f);
-        canvas.restore();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        brc brcVar;
+        switch (this.a) {
+            case 0:
+                if (236939414 != i) {
+                    brcVar = null;
+                } else {
+                    brcVar = new brc();
+                    brcVar.sessions = new ArrayList<>();
+                }
+                return (brc) TLObject.TLdeserialize("wallet.tonConnectSessions", brcVar, inputSerializedData, i, z);
+            default:
+                return (wqc) TLObject.TLdeserialize("wallet.proofChallenge", -1713105145 != i ? null : new wqc(), inputSerializedData, i, z);
+        }
     }
 
-    public void setWebPage(TLRPC.WebPage webPage) {
-        removeAllViews();
-        boolean z = webPage.photo != null;
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(1);
-        String str = webPage.site_name;
-        z6c z6cVar = this.a;
-        if (str != null) {
-            TextView textView = new TextView(getContext());
-            textView.setTypeface(cn.o());
-            textView.setText(webPage.site_name);
-            textView.setTextSize(1, 14.0f);
-            f8c.X(textView, d7c.Rl, z6cVar);
-            textView.setSingleLine(true);
-            textView.setEllipsize(TextUtils.TruncateAt.END);
-            linearLayout.addView(textView, eff.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "wallet.tonConnectGetSessions";
+            default:
+                return "wallet.getProofChallenge";
         }
-        if (webPage.title != null) {
-            TextView textView2 = new TextView(getContext());
-            textView2.setTypeface(cn.o());
-            textView2.setText(webPage.title);
-            textView2.setTextSize(1, 14.0f);
-            f8c.X(textView2, d7c.d5, z6cVar);
-            textView2.setSingleLine(true);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            linearLayout.addView(textView2, eff.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1476414098);
+                break;
+            default:
+                outputSerializedData.writeInt32(539354775);
+                break;
         }
-        if (webPage.description != null) {
-            TextView textView3 = new TextView(getContext());
-            textView3.setText(webPage.description);
-            textView3.setTextSize(1, 13.0f);
-            f8c.X(textView3, d7c.d5, z6cVar);
-            textView3.setMaxLines(4);
-            textView3.setEllipsize(TextUtils.TruncateAt.END);
-            linearLayout.addView(textView3, eff.o(-1, -2));
-        }
-        addView(linearLayout, eff.d(-1, -2.0f, 51, 0.0f, 0.0f, z ? 56.0f : 0.0f, 0.0f));
-        if (z) {
-            yg0 yg0Var = new yg0(getContext());
-            yg0Var.setRoundRadius(cn.M(6.0f));
-            int M = cn.M(6.0f);
-            int i = d7c.d5;
-            ShapeDrawable Z = d7c.Z(M, d7c.q1(0.08f, d7c.u0(i, z6cVar)));
-            b8c K = f8c.K(0.08f, i);
-            yg0Var.setBackground(Z);
-            f8c.j(yg0Var, Z, K, null, z6cVar);
-            addView(yg0Var, eff.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
-            TLRPC.PhotoSize y = mk4.y(webPage.photo.sizes, 40, false, null, false);
-            yg0Var.h(1, 0L, tz5.f(mk4.y(webPage.photo.sizes, cn.M(36.0f), false, y, true), webPage.photo), tz5.f(y, webPage.photo), webPage, "48_48", "48_48_b", null);
-        }
-        setPadding(cn.M(10.0f), cn.M(2.0f), cn.M(7.0f), cn.M(6.0f));
     }
 }

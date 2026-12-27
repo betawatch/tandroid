@@ -1,43 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class gv0 extends qh7 {
-    public TL_iv.RichMessage C3;
-    public final /* synthetic */ boolean D3;
-    public final /* synthetic */ TLRPC.BotInlineResult E3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gv0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rv0 b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gv0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
-        super(i, tL_message, true, true);
-        this.D3 = z;
-        this.E3 = botInlineResult;
+    public /* synthetic */ gv0(rv0 rv0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = rv0Var;
+        this.c = twoStepVerificationActivity;
     }
 
-    @Override // qh7
-    public final TL_iv.RichMessage H0() {
-        if (!this.D3) {
-            return super.H0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        rv0 rv0Var = this.b;
+        switch (b) {
+            case 0:
+                rv0Var.l0.setLoading(false);
+                rv0Var.presentFragment(twoStepVerificationActivity);
+                break;
+            default:
+                rv0Var.e0.setLoading(false);
+                rv0Var.presentFragment(twoStepVerificationActivity);
+                break;
         }
-        TL_iv.RichMessage richMessage = this.C3;
-        if (richMessage != null) {
-            return richMessage;
-        }
-        TL_iv.RichMessage n = gnd.n(gnd.w(this.K1, this.E3));
-        this.C3 = n;
-        return n;
-    }
-
-    @Override // qh7
-    public final boolean Z3() {
-        return false;
-    }
-
-    @Override // qh7
-    public final boolean a4() {
-        return false;
     }
 }

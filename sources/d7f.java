@@ -1,48 +1,45 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
 public abstract class d7f {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = vy3.d;
-        int i2 = xy3.a;
-        return j2;
+    public static final BlendMode[] a;
+
+    static {
+        BlendMode blendMode;
+        BlendMode blendMode2;
+        BlendMode blendMode3;
+        BlendMode blendMode4;
+        BlendMode blendMode5;
+        BlendMode blendMode6;
+        BlendMode blendMode7;
+        BlendMode blendMode8;
+        BlendMode blendMode9;
+        blendMode = BlendMode.SRC_OVER;
+        blendMode2 = BlendMode.SRC_IN;
+        blendMode3 = BlendMode.DST_IN;
+        blendMode4 = BlendMode.PLUS;
+        blendMode5 = BlendMode.SCREEN;
+        blendMode6 = BlendMode.OVERLAY;
+        blendMode7 = BlendMode.COLOR_DODGE;
+        blendMode8 = BlendMode.COLOR_BURN;
+        blendMode9 = BlendMode.SOFT_LIGHT;
+        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = vy3.d;
-        int i2 = xy3.a;
-        return j2;
-    }
-
-    public static final long c(int i, zy3 zy3Var) {
-        if (zy3Var.compareTo(zy3.d) > 0) {
-            return d(i, zy3Var);
+    public static void a(int i, Paint paint) {
+        BlendMode blendMode;
+        if (i > 0) {
+            BlendMode[] blendModeArr = a;
+            if (i < blendModeArr.length) {
+                blendMode = blendModeArr[i];
+                paint.setBlendMode(blendMode);
+            }
         }
-        return b(TimeUnit.NANOSECONDS.convert(i, zy3Var.a));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
-    
-        if (r5 > 4611686018427387903L) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long d(long j, zy3 zy3Var) {
-        TimeUnit timeUnit = zy3Var.a;
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
-        if ((-convert) <= j && j <= convert) {
-            return b(timeUnit2.convert(j, timeUnit));
-        }
-        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
-        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
-        convert2 = j2;
-        return a(convert2);
+        blendMode = null;
+        paint.setBlendMode(blendMode);
     }
 }

@@ -1,108 +1,94 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class cib extends g4d {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final z6c e;
-    public final long f;
-    public xn9 g;
-    public ia5 h;
-    public final ArrayList i = new ArrayList();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class cib extends neb {
+    public Paint[] r;
+    public final /* synthetic */ short s;
+    public final /* synthetic */ byte w;
 
-    public cib(Context context, int i, boolean z, long j, int i2, z6c z6cVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = z6cVar;
-        this.f = j;
-        i();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public cib(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
-    @Override // g4d
-    public final void b(View view, int i, int i2) {
-        xn9 xn9Var = this.g;
-        if (xn9Var != null) {
-            xn9Var.L(view);
+    @Override // neb
+    public final void a() {
+        int f;
+        float f2;
+        int i;
+        int i2;
+        meb mebVar = new meb(this.s);
+        this.a = mebVar;
+        mebVar.N = e38.p1;
+        int i3 = 0;
+        mebVar.L = false;
+        mebVar.G = false;
+        mebVar.J = true;
+        mebVar.H = true;
+        mebVar.I = false;
+        mebVar.m = true;
+        mebVar.h = true;
+        byte b = this.w;
+        if (b == 1) {
+            mebVar.k = an.M(24.0f);
         }
-    }
-
-    @Override // g4d
-    public final View d(int i) {
-        bib bibVar = new bib(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            bibVar.setClipChildren(false);
-            bibVar.setClipToPadding(false);
-            ptc ptcVar = bibVar.a;
-            ptcVar.setClipToPadding(false);
-            ptcVar.A1(cn.M(12.0f), cn.M(16.0f), false);
-            ptcVar.j3.r = false;
-            ptcVar.setCaptureSectionsDecoratorAllowed(true);
-            ptcVar.setOverScrollMode(0);
-            ia5 ia5Var = this.h;
-            if (ia5Var != null) {
-                ia5Var.b(ptcVar);
+        this.r = new Paint[b == 2 ? 40 : 20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i3 >= paintArr.length) {
+                break;
             }
-        }
-        return bibVar;
-    }
-
-    @Override // g4d
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override // g4d
-    public final CharSequence g(int i) {
-        int h = h(i);
-        return h != 0 ? h != 1 ? h != 2 ? "" : uo6.M0(2131744371, null) : uo6.M0(2131744372, null) : uo6.M0(2131744373, null);
-    }
-
-    @Override // g4d
-    public final int h(int i) {
-        if (i < 0) {
-            return 0;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return ((yrc) arrayList.get(i)).A;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = this.b;
-        if (j == 0) {
-            zfb v = zfb.v(i, this.c);
-            arrayList.add(yrc.F(0));
-            if (v.K(1)) {
-                arrayList.add(yrc.F(1));
+            paintArr[i3] = new Paint(1);
+            if (b == 2) {
+                if (i3 >= 20) {
+                    f2 = (i3 - 20) / 19.0f;
+                    i = -1005568;
+                    i2 = -2062336;
+                } else if (i3 % 5 == 0) {
+                    f = -2340;
+                } else {
+                    f2 = i3 / 19.0f;
+                    i = -10645;
+                    i2 = -20165;
+                }
+                f = gr2.f(f2, i, i2);
+            } else {
+                f = gr2.f(i3 / (this.r.length - 1), -371690, -14281);
             }
-            if (v.K(2)) {
-                arrayList.add(yrc.F(2));
-                return;
-            }
-            return;
+            this.r[i3].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+            i3++;
         }
-        fw0 g = fw0.g(i);
-        arrayList.add(yrc.F(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(yrc.F(1));
+        meb mebVar2 = this.a;
+        mebVar2.l = new v42(this, (byte) 10);
+        mebVar2.r = (byte) 17;
+        mebVar2.s = (byte) 18;
+        mebVar2.t = (byte) 19;
+        if (b == 2) {
+            mebVar2.M = true;
+            mebVar2.r = (byte) 9;
+            mebVar2.s = (byte) 11;
+            mebVar2.t = (byte) 13;
+            mebVar2.o = 1.6f;
+            mebVar2.x = (short) 1400;
+            mebVar2.y = (short) 1600;
+            mebVar2.K = true;
         }
-        if (g.k(j).a[2].isEmpty()) {
-            return;
-        }
-        arrayList.add(yrc.F(2));
+        mebVar2.P = ord.A6;
+        mebVar2.c();
+    }
+
+    @Override // neb
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

@@ -1,129 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.RelativeSizeSpan;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lm1 extends LinearLayout {
-    public final LinearLayout a;
-    public final LinearLayout[] b;
-    public final bo[] c;
-    public final TextView[] d;
-    public final TextView e;
-    public final DecimalFormat f;
+public final class lm1 {
+    public final wf2 a;
+    public final je0[] b;
+    public final ImageReceiver[] c;
+    public final TextPaint d;
+    public final CharSequence e;
+    public StaticLayout f;
+    public final boolean g;
+    public final Drawable h;
+    public final Paint i;
+    public final Paint j;
+    public final eod k;
+    public boolean l;
+    public boolean m;
+    public final p71 n;
+    public final TLObject o;
+    private Path p;
 
-    public lm1(Context context, z6c z6cVar) {
-        super(context);
-        this.b = new LinearLayout[2];
-        this.c = new bo[2];
-        this.d = new TextView[2];
-        setOrientation(1);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        addView(linearLayout, eff.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
-        for (int i = 0; i < 2; i++) {
-            this.b[i] = new LinearLayout(context);
-            this.b[i].setOrientation(0);
-            this.a.addView(this.b[i], eff.p(-1, -2, 1.0f, v28.D1));
-            this.c[i] = new bo(context);
-            this.c[i].setTypeface(cn.o());
-            this.c[i].setTextSize(1, 16.0f);
-            f8c.X(this.c[i], d7c.A6, z6cVar);
-            this.b[i].addView(this.c[i], eff.t(-2, -2, 80, 0, 0, 5, 0));
-            this.d[i] = new bo(context);
-            this.d[i].setTextSize(1, 11.5f);
-            f8c.X(this.d[i], d7c.s6, z6cVar);
-            this.b[i].addView(this.d[i], eff.r(-2, -2, 80));
+    public lm1(wf2 wf2Var, TLObject[] tLObjectArr, int i) {
+        TLObject tLObject;
+        this.d = new TextPaint(1);
+        this.i = new Paint(1);
+        this.j = new Paint(1);
+        new Paint(1);
+        this.a = wf2Var;
+        this.o = tLObjectArr[0];
+        this.n = new km1(wf2Var, wf2Var, (byte) 0);
+        this.c = new ImageReceiver[3];
+        this.b = new je0[3];
+        for (int i2 = 0; i2 < 3; i2++) {
+            this.c[i2] = new ImageReceiver(wf2Var);
+            this.c[i2].o0(wf2Var);
+            this.c[i2].p0(an.M(54.0f));
+            this.b[i2] = new je0((krd) null);
+            if (i2 >= tLObjectArr.length || (tLObject = tLObjectArr[i2]) == null) {
+                Paint paint = new Paint(1);
+                int[] iArr = {ord.s(ord.u0(ord.la, wf2Var.pc), ord.q1(0.5f, ord.u0(ord.s6, wf2Var.pc)))};
+                paint.setColor(iArr[0]);
+                this.c[i2].f0(new ud(wf2Var, iArr, paint));
+            } else {
+                this.b[i2].o(tLObject);
+                this.c[i2].T(tLObjectArr[i2], this.b[i2], null);
+            }
         }
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 13.0f);
-        f8c.X(textView, d7c.s6, z6cVar);
-        addView(textView, eff.t(-1, -2, 55, 22, 5, 22, 9));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.f = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+        if (wf2Var.R0) {
+            a();
+        }
+        this.d.setTextSize(an.M(11.0f));
+        boolean p = mfe.h(wf2Var.g6).p();
+        this.e = qo6.M0(p ? 2131747964 : 2131743303, null);
+        this.i.setStyle(Paint.Style.STROKE);
+        this.g = true;
+        this.h = p ? null : wf2Var.getContext().getResources().getDrawable(R.drawable.mini_switch_lock).mutate();
+        if (b(this.o) == null) {
+            this.k = null;
+        } else {
+            this.k = new eod(ayb.i(i, "+"), 9.33f, an.o());
+        }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void set(km1 km1Var) {
-        String str;
-        long j;
+    public static String b(TLObject tLObject) {
         int i;
-        int indexOf;
-        this.e.setText(km1Var.c);
-        int i2 = 0;
-        while (i2 < 2) {
-            if (i2 == 0) {
-                str = km1Var.b;
-                j = km1Var.e;
-            } else {
-                str = km1Var.h;
-                j = km1Var.j;
+        if (tLObject instanceof TLRPC.Chat) {
+            int i2 = ((TLRPC.Chat) tLObject).participants_count;
+            if (i2 > 1) {
+                return qo6.S(null, i2);
             }
-            LinearLayout[] linearLayoutArr = this.b;
-            if (i2 == 0 && !km1Var.a) {
-                linearLayoutArr[i2].setVisibility(8);
-            } else if (i2 != 1 || km1Var.g) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pl4.q(str, " "));
-                boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
-                TextView[] textViewArr = this.c;
-                if (equalsIgnoreCase) {
-                    String format = this.f.format(km1Var.d / 1.0E9d);
-                    int indexOf2 = format.indexOf(46);
-                    i = i2;
-                    if (indexOf2 >= 0) {
-                        spannableStringBuilder.append((CharSequence) uo6.E((long) Math.floor(km1Var.d / 1.0E9d), ' '));
-                        spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
-                    } else {
-                        spannableStringBuilder.append((CharSequence) format);
-                    }
-                    spannableStringBuilder = nm1.L(spannableStringBuilder, textViewArr[i].getPaint(), 1.05f, 0.0f, true);
-                } else {
-                    i = i2;
-                    if ("XTR".equalsIgnoreCase(str)) {
-                        if (i == 0) {
-                            spannableStringBuilder.append((CharSequence) uo6.E(km1Var.d, ' '));
-                        } else {
-                            spannableStringBuilder.append((CharSequence) eib.P0(km1Var.i, 0.8f, ' '));
-                        }
-                        spannableStringBuilder = eib.j1(false, spannableStringBuilder, 0.7f, null);
-                    } else {
-                        spannableStringBuilder.append((CharSequence) Long.toString(km1Var.d));
-                    }
-                }
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-                if ("TON".equalsIgnoreCase(str) && (indexOf = TextUtils.indexOf(spannableStringBuilder2, ".")) >= 0) {
-                    spannableStringBuilder2.setSpan(new RelativeSizeSpan(0.8125f), indexOf, spannableStringBuilder2.length(), 33);
-                }
-                linearLayoutArr[i].setVisibility(0);
-                textViewArr[i].setText(spannableStringBuilder2);
-                this.d[i].setText("≈" + yk0.h().e(j, km1Var.f));
-                i2 = i + 1;
-            } else {
-                linearLayoutArr[i2].setVisibility(8);
+        } else if ((tLObject instanceof TLRPC.User) && (i = ((TLRPC.User) tLObject).bot_active_users) > 1) {
+            return qo6.S(null, i);
+        }
+        return null;
+    }
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            ImageReceiver[] imageReceiverArr = this.c;
+            if (i >= imageReceiverArr.length) {
+                return;
             }
-            i = i2;
-            i2 = i + 1;
+            imageReceiverArr[i].H();
+            i++;
+        }
+    }
+
+    public lm1(wf2 wf2Var, TLObject tLObject) {
+        CharSequence charSequence;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.i = new Paint(1);
+        this.j = new Paint(1);
+        new Paint(1);
+        this.a = wf2Var;
+        this.o = tLObject;
+        this.n = new km1(wf2Var, wf2Var, (byte) 1);
+        ImageReceiver[] imageReceiverArr = {r3};
+        this.c = imageReceiverArr;
+        ImageReceiver imageReceiver = new ImageReceiver(wf2Var);
+        imageReceiver.o0(wf2Var);
+        imageReceiverArr[0].p0(an.M(54.0f));
+        if (wf2Var.R0) {
+            a();
+        }
+        je0[] je0VarArr = {r3};
+        this.b = je0VarArr;
+        je0 je0Var = new je0((krd) null);
+        je0Var.o(tLObject);
+        imageReceiverArr[0].T(tLObject, je0VarArr[0], null);
+        textPaint.setTextSize(an.M(11.0f));
+        if (tLObject instanceof TLRPC.Chat) {
+            charSequence = ((TLRPC.Chat) tLObject).title;
+        } else if (tLObject instanceof TLRPC.User) {
+            charSequence = zfe.r((TLRPC.User) tLObject);
+        } else {
+            charSequence = "";
+        }
+        try {
+            charSequence = p24.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0);
+        } catch (Exception unused) {
+        }
+        this.e = charSequence;
+        this.i.setStyle(Paint.Style.STROKE);
+        this.g = false;
+        this.h = wf2Var.getContext().getResources().getDrawable(R.drawable.mini_reply_user).mutate();
+        if (b(tLObject) == null) {
+            this.k = null;
+        } else {
+            this.k = new eod(b(tLObject), 9.33f, an.o());
         }
     }
 }

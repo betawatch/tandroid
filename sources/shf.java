@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class shf implements k68 {
-    public static final shf a = new shf();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class shf extends c4 {
+    public static final Parcelable.Creator<shf> CREATOR = new zgf((byte) 11);
+    public final long a;
+
+    public shf(long j) {
+        this.a = j;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final boolean equals(Object obj) {
+        return (obj instanceof shf) && this.a == ((shf) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        g6h.s(parcel, r);
     }
 }

@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class p21 {
-    public final q21 a;
-    public final String b;
+    public final String a;
+    public final int b;
     public final int c;
-    public final int d;
-    public i21 e;
-    public i21 f;
-    public int g;
-    public long h;
-    public boolean i;
+    public final byte[] d;
+    public final int e;
 
-    public p21(q21 q21Var, String str, int i, int i2) {
-        this.a = q21Var;
-        this.b = str;
-        this.c = i;
-        this.d = i2;
+    public p21(String str, int i, int i2, byte[] bArr, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = bArr;
+        this.e = i3;
     }
 }

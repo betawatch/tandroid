@@ -3,7 +3,7 @@ package org.telegram.ui.Components;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class h extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -24,23 +24,23 @@ public final class h extends AnimatorListenerAdapter {
         chatActivityEnterView.c2.setAlpha(1.0f);
         chatActivityEnterView.c2.setTranslationX(0.0f);
         l lVar = chatActivityEnterView.G2;
-        if (lVar != null && xwa.M < 3) {
+        if (lVar != null && pxa.M < 3) {
             ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
             chatActivityEnterView2.V4 = true;
             chatActivityEnterView2.W4 = System.currentTimeMillis();
         }
-        u02 u02Var = chatActivityEnterView.I0;
-        if (u02Var != null) {
-            u02Var.setAlpha(chatActivityEnterView.l0() ? 1.0f : 0.0f);
+        p02 p02Var = chatActivityEnterView.I0;
+        if (p02Var != null) {
+            p02Var.setAlpha(chatActivityEnterView.m0() ? 1.0f : 0.0f);
         }
         if (this.a) {
-            pm9 pm9Var = chatActivityEnterView.l1;
-            if (pm9Var != null) {
-                pm9Var.setVisibility(8);
+            jn9 jn9Var = chatActivityEnterView.l1;
+            if (jn9Var != null) {
+                jn9Var.setVisibility(8);
             }
-            rz1 rz1Var = chatActivityEnterView.i1;
-            if (rz1Var != null) {
-                rz1Var.setVisibility(8);
+            mz1 mz1Var = chatActivityEnterView.i1;
+            if (mz1Var != null) {
+                mz1Var.setVisibility(8);
             }
             chatActivityEnterView.d1();
         }

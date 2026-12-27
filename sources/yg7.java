@@ -1,165 +1,138 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yg7 implements z6c {
-    public final TextPaint a = new TextPaint();
-    public final TextPaint b = new TextPaint();
-    public final TextPaint c = new TextPaint();
-    public final mqa d = new mqa();
-    public final /* synthetic */ pc8 e;
+public final class yg7 extends FrameLayout {
+    public final Matrix a;
+    public final float[] b;
+    private final Path c;
+    public final /* synthetic */ kd8 d;
 
-    public yg7(pc8 pc8Var) {
-        this.e = pc8Var;
-        for (int i : k09.G(3)) {
-            this.d.i(i).c.a(-16777216);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yg7(kd8 kd8Var, Context context) {
+        super(context);
+        this.d = kd8Var;
+        this.a = new Matrix();
+        this.b = new float[8];
+        this.c = new Path();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        wf2 cell;
+        ImageReceiver photoImage;
+        kd8 kd8Var = this.d;
+        zg7 zg7Var = kd8Var.w0;
+        if (view != kd8Var.B0) {
+            return super.drawChild(canvas, view, j);
         }
-        this.a.setTextSize(cn.M(Math.max(16, xwa.S0) - 2));
-        this.b.setTextSize(cn.M(Math.max(16, xwa.S0) - 2));
-        this.c.setTextSize(cn.M(15.0f));
-        this.c.setTypeface(cn.o());
-    }
-
-    @Override // z6c
-    public final boolean a() {
-        return this.e.G0;
-    }
-
-    @Override // z6c
-    public final ColorFilter b() {
-        return d7c.p3;
-    }
-
-    @Override // z6c
-    public final Paint c(String str) {
-        str.getClass();
-        switch (str) {
-            case "paintChatActionText2":
-                return this.b;
-            case "paintChatBotButton":
-                return this.c;
-            case "paintChatActionText":
-                return this.a;
-            default:
-                return d7c.W0(str);
+        cell = kd8Var.getCell();
+        int i = 0;
+        if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
+            return false;
         }
-    }
-
-    @Override // z6c
-    public final mqa d() {
-        return this.d;
-    }
-
-    @Override // z6c
-    public final boolean e() {
-        return xwa.B0;
-    }
-
-    @Override // z6c
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override // z6c
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // z6c
-    public final Drawable getDrawable(String str) {
-        pc8 pc8Var = this.e;
-        yg7 yg7Var = pc8Var.I0;
-        if (str.equals("drawableMsgIn")) {
-            qg7 qg7Var = pc8Var.J0;
-            if (qg7Var != null) {
-                return qg7Var;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float max = Math.max(photoImage.Q0 / kd8Var.D0, photoImage.R0 / kd8Var.E0);
+        matrix.postScale((kd8Var.D0 / kd8Var.B0.getWidth()) * max, (kd8Var.E0 / kd8Var.B0.getHeight()) * max);
+        matrix.postTranslate((photoImage.q() + (cell.getX() + zg7Var.getX())) - ((kd8Var.D0 * max) / 2.0f), (photoImage.r() + (cell.getY() + zg7Var.getY())) - ((kd8Var.E0 * max) / 2.0f));
+        kd8Var.B0.setTransform(matrix);
+        canvas.save();
+        this.c.rewind();
+        an.P.set(cell.getX() + zg7Var.getX() + photoImage.O0, cell.getY() + zg7Var.getY() + photoImage.P0, photoImage.v() + cell.getX() + zg7Var.getX(), photoImage.w() + cell.getY() + zg7Var.getY());
+        while (true) {
+            int[] iArr = photoImage.a1;
+            int length = iArr.length;
+            float[] fArr = this.b;
+            if (i >= length) {
+                this.c.addRoundRect(an.P, fArr, Path.Direction.CW);
+                canvas.clipPath(this.c);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
             }
-            qg7 qg7Var2 = new qg7(0, false, false, yg7Var);
-            pc8Var.J0 = qg7Var2;
-            return qg7Var2;
+            int i2 = i << 1;
+            float f = iArr[i];
+            fArr[i2] = f;
+            fArr[i2 + 1] = f;
+            i++;
         }
-        if (str.equals("drawableMsgInSelected")) {
-            qg7 qg7Var3 = pc8Var.K0;
-            if (qg7Var3 != null) {
-                return qg7Var3;
-            }
-            qg7 qg7Var4 = new qg7(0, false, true, yg7Var);
-            pc8Var.K0 = qg7Var4;
-            return qg7Var4;
-        }
-        if (str.equals("drawableMsgOut")) {
-            qg7 qg7Var5 = pc8Var.L0;
-            if (qg7Var5 != null) {
-                return qg7Var5;
-            }
-            qg7 qg7Var6 = new qg7(0, true, false, yg7Var);
-            pc8Var.L0 = qg7Var6;
-            return qg7Var6;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            qg7 qg7Var7 = pc8Var.M0;
-            if (qg7Var7 != null) {
-                return qg7Var7;
-            }
-            qg7 qg7Var8 = new qg7(0, true, true, yg7Var);
-            pc8Var.M0 = qg7Var8;
-            return qg7Var8;
-        }
-        if (str.equals("drawableMsgInMedia")) {
-            qg7 qg7Var9 = pc8Var.N0;
-            if (qg7Var9 == null) {
-                qg7Var9 = new qg7(1, false, false, yg7Var);
-                pc8Var.N0 = qg7Var9;
-            }
-            qg7Var9.invalidateSelf();
-            return pc8Var.N0;
-        }
-        if (str.equals("drawableMsgInMediaSelected")) {
-            qg7 qg7Var10 = pc8Var.O0;
-            if (qg7Var10 != null) {
-                return qg7Var10;
-            }
-            qg7 qg7Var11 = new qg7(1, false, true, yg7Var);
-            pc8Var.O0 = qg7Var11;
-            return qg7Var11;
-        }
-        if (str.equals("drawableMsgOutMedia")) {
-            qg7 qg7Var12 = pc8Var.P0;
-            if (qg7Var12 != null) {
-                return qg7Var12;
-            }
-            qg7 qg7Var13 = new qg7(1, true, false, yg7Var);
-            pc8Var.P0 = qg7Var13;
-            return qg7Var13;
-        }
-        if (!str.equals("drawableMsgOutMediaSelected")) {
-            return d7c.R0(str);
-        }
-        qg7 qg7Var14 = pc8Var.Q0;
-        if (qg7Var14 != null) {
-            return qg7Var14;
-        }
-        qg7 qg7Var15 = new qg7(1, true, true, yg7Var);
-        pc8Var.Q0 = qg7Var15;
-        return qg7Var15;
     }
 
-    @Override // z6c
-    public final int h(int i) {
-        return this.e.H0.get(i, d7c.v0(null, i, false));
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        kd8 kd8Var = this.d;
+        zg7 zg7Var = kd8Var.w0;
+        int measuredWidth = zg7Var.getMeasuredWidth();
+        for (int i5 = 0; i5 < zg7Var.getChildCount(); i5++) {
+            View childAt = zg7Var.getChildAt(i5);
+            int left = childAt.getLeft();
+            childAt.getRight();
+            if (childAt instanceof wf2) {
+                wf2 wf2Var = (wf2) childAt;
+                left = childAt.getLeft() + wf2Var.getBoundsLeft();
+                childAt.getLeft();
+                wf2Var.getBoundsRight();
+            } else if (childAt instanceof zn1) {
+                zn1 zn1Var = (zn1) childAt;
+                left = childAt.getLeft() + zn1Var.getBoundsLeft();
+                childAt.getLeft();
+                zn1Var.getBoundsRight();
+            }
+            measuredWidth = Math.min(left, measuredWidth);
+        }
+        zg7Var.layout(-measuredWidth, 0, zg7Var.getMeasuredWidth() - measuredWidth, zg7Var.getMeasuredHeight());
+        TextureView textureView = kd8Var.B0;
+        if (textureView != null) {
+            textureView.layout(0, 0, getMeasuredWidth(), zg7Var.getMeasuredHeight());
+        }
     }
 
-    @Override // z6c
-    public final int j(int i) {
-        return h(i);
-    }
-
-    @Override // z6c
-    public final void i(int i, int i2) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int left;
+        int boundsRight;
+        kd8 kd8Var = this.d;
+        zg7 zg7Var = kd8Var.w0;
+        zg7Var.measure(i, 0);
+        TextureView textureView = kd8Var.B0;
+        if (textureView != null) {
+            textureView.measure(View.MeasureSpec.makeMeasureSpec(zg7Var.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(zg7Var.getMeasuredHeight(), TLObject.FLAG_30));
+        }
+        int measuredWidth = zg7Var.getMeasuredWidth();
+        int i3 = 0;
+        for (int i4 = 0; i4 < zg7Var.getChildCount(); i4++) {
+            View childAt = zg7Var.getChildAt(i4);
+            int left2 = childAt.getLeft();
+            int right = childAt.getRight();
+            if (childAt instanceof wf2) {
+                wf2 wf2Var = (wf2) childAt;
+                left2 = childAt.getLeft() + wf2Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = wf2Var.getBoundsRight();
+            } else if (childAt instanceof zn1) {
+                zn1 zn1Var = (zn1) childAt;
+                left2 = childAt.getLeft() + zn1Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = zn1Var.getBoundsRight();
+            } else {
+                measuredWidth = Math.min(left2, measuredWidth);
+                i3 = Math.max(right, i3);
+            }
+            right = boundsRight + left;
+            measuredWidth = Math.min(left2, measuredWidth);
+            i3 = Math.max(right, i3);
+        }
+        setMeasuredDimension(i3 - measuredWidth, zg7Var.getMeasuredHeight());
     }
 }

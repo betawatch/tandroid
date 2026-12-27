@@ -1,59 +1,47 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class w58 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+public final class w58 implements aa6 {
+    public final aa6 a;
+    public final yqa b;
 
-    public w58(qk0 qk0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
+    public w58(aa6 aa6Var) {
+        aa6Var.getClass();
+        this.a = aa6Var;
+        this.b = new yqa(aa6Var.d());
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        byte b2 = 2;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new p9a(runnable, b2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new p9a(runnable, b2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    @Override // aa6
+    public final void b(s50 s50Var, Object obj) {
+        if (obj != null) {
+            s50Var.j(this.a, obj);
+        } else {
+            s50Var.g();
         }
     }
 
-    public w58() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
+    @Override // aa6
+    public final Object c(bsh bshVar) {
+        if (bshVar.i()) {
+            return bshVar.l(this.a);
+        }
+        return null;
     }
 
-    public w58(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+    @Override // aa6
+    public final xqa d() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && w58.class == obj.getClass() && i46.a(this.a, ((w58) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

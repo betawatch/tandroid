@@ -1,40 +1,73 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gdb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jdb b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class gdb extends View {
+    public final udb a;
+    public final ImageReceiver b;
+    public final Drawable c;
 
-    public /* synthetic */ gdb(jdb jdbVar, byte b) {
-        this.a = b;
-        this.b = jdbVar;
+    public gdb(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        udb udbVar = new udb(this, starGift, 60, 0.27f);
+        this.a = udbVar;
+        udbVar.O = (byte) 3;
+        je0 je0Var = new je0((krd) null);
+        je0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.p0(an.M(30.0f));
+        imageReceiver.T(tLObject, je0Var, null);
+        Drawable mutate = context.getDrawable(R.drawable.chats_undo).mutate();
+        this.c = mutate;
+        qsd.x(this, mutate, ord.t6, null, PorterDuff.Mode.MULTIPLY);
+        mutate.setBounds(an.M(-12.0f), an.M(-12.0f), an.M(12.0f), an.M(12.0f));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jdb jdbVar = this.b;
-        switch (b) {
-            case 0:
-                jdbVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jdbVar.d(jdbVar.f0);
-                break;
-            case 1:
-                float y = y50.y((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                jdbVar.E0 = y;
-                FrameLayout frameLayout = jdbVar.b;
-                frameLayout.setScaleX(y);
-                frameLayout.setScaleY(jdbVar.E0);
-                jdbVar.invalidate();
-                break;
-            default:
-                jdbVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jdbVar.d(jdbVar.f0);
-                break;
-        }
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (an.M(156.0f) / 2);
+        int height = (getHeight() / 2) - an.M(30.0f);
+        int M = an.M(60.0f) + width;
+        int M2 = an.M(60.0f) + height;
+        udb udbVar = this.a;
+        udbVar.setBounds(width, height, M, M2);
+        udbVar.draw(canvas);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
+        this.c.draw(canvas);
+        canvas.restore();
+        float M3 = an.M(60.0f);
+        float M4 = an.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(an.M(96.0f) + width, height, M3, M4);
+        imageReceiver.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(100.0f), TLObject.FLAG_30));
     }
 }

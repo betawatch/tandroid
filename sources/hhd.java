@@ -1,37 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class hhd extends xrc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class hhd extends TLMethod {
+    public int flags;
+    public TLRPC.InputPeer peer;
+    public ArrayList<Integer> slots;
 
-    static {
-        xrc.h(new hhd());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ppc) TLObject.TLdeserialize("premium.myBoosts", -1696454430 != i ? null : new ppc(), inputSerializedData, i, z);
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ihd ihdVar = (ihd) view;
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) yrcVar.H;
-        ihdVar.getClass();
-        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-        if (tonconnectmanifest != null) {
-            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
-            if (webDocument != null) {
-                ihdVar.b.q(tz5.p(bkd.c(webDocument)), "28_28", null, tonconnectsession.manifest);
-            }
-            ihdVar.c.setText(tonconnectsession.manifest.name);
-            ihdVar.d.setText(cn.L0(tonconnectsession.manifest.url, false));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "premium.applyBoost";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1803396934);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serializeInt(outputSerializedData, this.slots);
         }
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new ihd(context, z6cVar);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

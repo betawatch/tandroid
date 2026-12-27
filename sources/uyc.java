@@ -1,29 +1,33 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoCapturerDevice b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class uyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public ArrayList<n4c> id = new ArrayList<>();
 
-    public /* synthetic */ uyc(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_Messages.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                break;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.getMessages";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1383294429);
+        this.channel.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

@@ -1,47 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class eoc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yoc b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ qh7 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    public /* synthetic */ eoc(yoc yocVar, String str, qh7 qh7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = yocVar;
-        this.c = str;
-        this.d = qh7Var;
-        this.e = j;
-        this.f = i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class eoc extends doc {
+    private int flags;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.paymentReceipt";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                yoc yocVar = this.b;
-                qh7 qh7Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                yef.b(str, new ioc(yocVar, qh7Var, j, i), new ioc(yocVar, qh7Var, j, i), false);
-                break;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                qh7 qh7Var2 = this.d;
-                qh7Var2.k.originalLanguage = str;
-                yoc yocVar2 = this.b;
-                yocVar2.getMessagesStorage().c2(this.e, qh7Var2.k);
-                yocVar2.x.remove(Integer.valueOf(this.f));
-                yocVar2.f(qh7Var2);
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.provider_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        this.invoice = TLRPC.TL_invoice.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.info = TLRPC.TL_paymentRequestedInfo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.shipping = (u8c) TLObject.TLdeserialize("shippingOption", -1239335713 != readInt32 ? null : new u8c(), inputSerializedData, readInt32, z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.tip_amount = inputSerializedData.readInt64(z);
+        }
+        this.currency = inputSerializedData.readString(z);
+        this.total_amount = inputSerializedData.readInt64(z);
+        this.credentials_title = inputSerializedData.readString(z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1891958275);
+        int flag = TLObject.setFlag(this.flags, 4, this.photo != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.info != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 2, this.shipping != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt64(this.provider_id);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        this.invoice.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.info.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.shipping.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt64(this.tip_amount);
+        }
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.total_amount);
+        outputSerializedData.writeString(this.credentials_title);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

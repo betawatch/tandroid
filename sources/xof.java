@@ -1,44 +1,78 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
+import android.os.Bundle;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xof {
-    public static v8g j;
-    public static final qxd k;
-    public final String a;
-    public final String b;
-    public final dof c;
-    public final f1b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+public abstract class xof {
+    public static final sr5 a = new sr5();
+    public static final ju7 b = new ju7();
+    public static final zn2 c = new zn2(26);
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new qxd(objArr);
+    public static final jba a(x63 x63Var) {
+        x63Var.getClass();
+        qba qbaVar = (qba) x63Var.b(a);
+        if (qbaVar == null) {
+            po6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
+            return null;
+        }
+        doe doeVar = (doe) x63Var.b(b);
+        if (doeVar == null) {
+            po6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
+            return null;
+        }
+        Bundle bundle = (Bundle) x63Var.b(c);
+        String str = (String) x63Var.b(ihh.e);
+        if (str == null) {
+            po6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
+            return null;
+        }
+        pba d = qbaVar.g().d();
+        lba lbaVar = d instanceof lba ? (lba) d : null;
+        if (lbaVar == null) {
+            dld.b("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
+            return null;
+        }
+        LinkedHashMap linkedHashMap = c(doeVar).b;
+        jba jbaVar = (jba) linkedHashMap.get(str);
+        if (jbaVar != null) {
+            return jbaVar;
+        }
+        Class[] clsArr = jba.f;
+        lbaVar.a();
+        Bundle bundle2 = lbaVar.c;
+        Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
+        Bundle bundle4 = lbaVar.c;
+        if (bundle4 != null) {
+            bundle4.remove(str);
+        }
+        Bundle bundle5 = lbaVar.c;
+        if (bundle5 != null && bundle5.isEmpty()) {
+            lbaVar.c = null;
+        }
+        jba a2 = j6h.a(bundle3, bundle);
+        linkedHashMap.put(str, a2);
+        return a2;
     }
 
-    public xof(Context context, f1b f1bVar, dof dofVar, String str) {
-        this.a = context.getPackageName();
-        this.b = yr2.a(context);
-        this.d = f1bVar;
-        this.c = dofVar;
-        mqf.A4();
-        this.g = str;
-        bw6.b0();
-        this.e = bw6.g0(new au7(this, (byte) 5));
-        bw6.b0();
-        f1bVar.getClass();
-        this.f = bw6.g0(new mof(f1bVar, (byte) 0));
-        qxd qxdVar = k;
-        this.h = qxdVar.containsKey(str) ? pz3.d(context, (String) qxdVar.get(str), false) : -1;
+    public static final void b(qba qbaVar) {
+        wf6 wf6Var = qbaVar.m().b;
+        if (wf6Var != wf6.b && wf6Var != wf6.c) {
+            po6.j("Failed requirement.");
+        } else if (qbaVar.g().d() == null) {
+            lba lbaVar = new lba(qbaVar.g(), (doe) qbaVar);
+            qbaVar.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", lbaVar);
+            qbaVar.m().a(new ln9(lbaVar, (byte) 2));
+        }
+    }
+
+    public static final mba c(doe doeVar) {
+        yhg yhgVar = new yhg();
+        coe f = doeVar.f();
+        x63 d = doeVar instanceof rq5 ? ((rq5) doeVar).d() : v63.b;
+        f.getClass();
+        d.getClass();
+        return (mba) new sh8(f, yhgVar, d).P(cq9.a(mba.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
     }
 }

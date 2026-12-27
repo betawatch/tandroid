@@ -1,25 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class b20 extends FrameLayout {
-    public final /* synthetic */ float a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b20(Context context, float f) {
-        super(context);
-        this.a = f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class b20 {
+    public static void a(AudioAttributes.Builder builder, boolean z) {
+        builder.setIsContentSpatialized(z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public static void b(AudioAttributes.Builder builder, int i) {
+        builder.setSpatializationBehavior(i);
     }
 }

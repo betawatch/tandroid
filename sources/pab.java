@@ -1,99 +1,75 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class pab implements Runnable {
+public final /* synthetic */ class pab implements qhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ndb b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ geb b;
 
-    public /* synthetic */ pab(ndb ndbVar, String str, byte b) {
+    public /* synthetic */ pab(geb gebVar, byte b) {
         this.a = b;
-        this.b = ndbVar;
-        this.c = str;
+        this.b = gebVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // qhe
+    public final void a(Object obj) {
+        TLRPC.Message message;
+        byte b = this.a;
+        geb gebVar = this.b;
+        switch (b) {
             case 0:
-                ndb ndbVar = this.b;
-                String str = this.c;
-                k31.w(ndbVar.getContext(), cq7.w1(ndbVar.a).r4.V1.f + str, false);
+                ((Boolean) obj).booleanValue();
+                gebVar.dismiss();
                 break;
             case 1:
-                ndb ndbVar2 = this.b;
-                String str2 = this.c;
-                k31.w(ndbVar2.getContext(), cq7.w1(ndbVar2.a).r4.V1.f + str2, false);
+                if (((Boolean) obj).booleanValue()) {
+                    gebVar.P0 = true;
+                }
+                gebVar.dismiss();
                 break;
             case 2:
-                ndb ndbVar3 = this.b;
-                String str3 = this.c;
-                k31.w(ndbVar3.getContext(), cq7.w1(ndbVar3.a).r4.V1.f + str3, false);
-                break;
-            case 3:
-                ndb ndbVar4 = this.b;
-                String str4 = this.c;
-                k31.w(ndbVar4.getContext(), cq7.w1(ndbVar4.a).r4.V1.f + str4, false);
-                break;
-            case 4:
-                ndb ndbVar5 = this.b;
-                String str5 = this.c;
-                long j = ndbVar5.R1;
-                ndbVar5.e2.setLoading(false);
-                if (!TextUtils.isEmpty(str5)) {
-                    ndbVar5.dismiss();
-                    e R = LaunchActivity.R();
-                    if (R != null) {
-                        if (R instanceof wx1) {
-                            wx1 wx1Var = (wx1) R;
-                            if (wx1Var.a() == j) {
-                                b61.b0(wx1Var).I(R.raw.gift, uo6.M0(2131744549, null), cn.W2(uo6.a0(null, null, 2131744547, im3.s(j)))).k(true);
-                                break;
-                            }
-                        }
-                        v28 f = v28.f(ndbVar5.a);
-                        Long valueOf = Long.valueOf(j);
-                        Boolean bool = Boolean.FALSE;
-                        f.k(6, valueOf, bool);
-                        v28.f(ndbVar5.a).k(5, Long.valueOf(j), bool);
-                        wx1 oa = wx1.oa(j);
-                        oa.whenFullyVisible(new xab(ndbVar5, oa, (byte) 5));
-                        R.presentFragment(oa);
-                        break;
-                    }
+                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
+                if (stargiftupgradepreview != null) {
+                    gebVar.s3 = stargiftupgradepreview.sample_attributes;
+                    gebVar.t3 = stargiftupgradepreview.prices;
+                    gebVar.u3 = stargiftupgradepreview.next_prices;
+                    gebVar.e2();
+                    break;
                 } else {
-                    ndbVar5.D2(0, true, null);
+                    gebVar.getClass();
                     break;
                 }
-                break;
-            case 5:
-                ndb ndbVar6 = this.b;
-                cn.g(this.c);
-                u51 k = ndbVar6.j().k(false);
-                k.u = true;
-                k.j();
-                break;
-            case 6:
-                ndb ndbVar7 = this.b;
-                String str6 = this.c;
-                ndbVar7.dismiss();
-                k31.u(ndbVar7.getContext(), "https://" + cq7.w1(ndbVar7.a).S2 + "/" + str6);
-                break;
-            case 7:
-                ndb ndbVar8 = this.b;
-                String str7 = this.c;
-                k31.w(ndbVar8.getContext(), cq7.w1(ndbVar8.a).r4.V1.f + str7, false);
-                break;
             default:
-                ndb ndbVar9 = this.b;
-                String str8 = this.c;
-                k31.w(ndbVar9.getContext(), cq7.w1(ndbVar9.a).r4.V1.f + str8, false);
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                gebVar.K2 = false;
+                gebVar.L2 = true;
+                if (savedStarGift != null) {
+                    gebVar.q3 = Boolean.valueOf(savedStarGift.unsaved);
+                    vh7 vh7Var = gebVar.E2;
+                    if (vh7Var != null && (message = vh7Var.k) != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                            boolean z = tL_messageActionStarGiftUnique.saved;
+                            boolean z2 = !savedStarGift.unsaved;
+                            if (z != z2) {
+                                tL_messageActionStarGiftUnique.saved = z2;
+                            }
+                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                            boolean z3 = tL_messageActionStarGift.saved;
+                            boolean z4 = !savedStarGift.unsaved;
+                            if (z3 != z4) {
+                                tL_messageActionStarGift.saved = z4;
+                            }
+                        }
+                        gebVar.l2(vh7Var, null);
+                        break;
+                    }
+                }
                 break;
         }
     }

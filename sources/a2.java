@@ -4,10 +4,10 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class a2 extends uj0 implements m11 {
-    public uj0 d;
+public abstract class a2 extends rj0 implements h11 {
+    public rj0 d;
     public final String e;
 
     public a2(String str) {
@@ -38,30 +38,30 @@ public abstract class a2 extends uj0 implements m11 {
         return wrap;
     }
 
-    @Override // m11
+    @Override // h11
     public void getBox(WritableByteChannel writableByteChannel) {
         writableByteChannel.write(e());
         d(writableByteChannel);
     }
 
-    @Override // m11
-    public final m03 getParent() {
+    @Override // h11
+    public final g03 getParent() {
         return this.d;
     }
 
-    @Override // m11
+    @Override // h11
     public long getSize() {
         long b = b();
         return b + (8 + b >= 4294967296L ? 16 : 8);
     }
 
-    @Override // m11
+    @Override // h11
     public final String getType() {
         return this.e;
     }
 
-    @Override // m11
-    public final void setParent(m03 m03Var) {
-        this.d = (uj0) m03Var;
+    @Override // h11
+    public final void setParent(g03 g03Var) {
+        this.d = (rj0) g03Var;
     }
 }

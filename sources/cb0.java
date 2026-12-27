@@ -1,44 +1,29 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class cb0 extends b43 {
-    public final List a;
-    public final String b;
+public final class cb0 extends x33 {
+    public final db0 a;
 
-    public cb0(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public cb0(db0 db0Var) {
+        this.a = db0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof b43)) {
+        if (!(obj instanceof x33)) {
             return false;
         }
-        cb0 cb0Var = (cb0) ((b43) obj);
-        if (!this.a.equals(cb0Var.a)) {
-            return false;
-        }
-        String str = cb0Var.b;
-        String str2 = this.b;
-        return str2 == null ? str == null : str2.equals(str);
+        return this.a.equals(((cb0) ((x33) obj)).a);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return y50.k(sb, this.b, "}");
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

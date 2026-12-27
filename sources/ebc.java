@@ -1,52 +1,37 @@
 // default package
 
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ebc extends g2 {
-    public static final /* synthetic */ sp4 f;
-    public static final /* synthetic */ sp4 h;
-    public List e;
+public final class ebc extends x9c {
+    public long channel_id;
+    public ArrayList<Integer> messages;
+    public int pts;
+    public int pts_count;
 
-    static {
-        hg4 hg4Var = new hg4(ebc.class, "TimeToSampleBox.java");
-        hg4Var.e(hg4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
-        f = hg4Var.e(hg4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
-        h = hg4Var.e(hg4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateDeleteChannelMessages";
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = rie.a(ldf.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new dbc(ldf.g(byteBuffer), ldf.g(byteBuffer)));
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.messages = Vector.deserializeInt(inputSerializedData, z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (dbc dbcVar : this.e) {
-            byteBuffer.putInt((int) dbcVar.a);
-            byteBuffer.putInt((int) dbcVar.b);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
-    }
-
-    public final String toString() {
-        qqa b = hg4.b(h, this, this);
-        ss9.a().getClass();
-        ss9.b(b);
-        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1020437742);
+        outputSerializedData.writeInt64(this.channel_id);
+        Vector.serializeInt(outputSerializedData, this.messages);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

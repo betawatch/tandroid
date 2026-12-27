@@ -7,11 +7,11 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes4.dex */
 public interface Map<K, V> {
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public final /* synthetic */ class -EL {
         public static /* synthetic */ void forEach(java.util.Map map, BiConsumer biConsumer) {
             if (map instanceof Map) {
@@ -91,7 +91,7 @@ public interface Map<K, V> {
 
     void replaceAll(BiFunction<? super K, ? super V, ? extends V> biFunction);
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public final /* synthetic */ class -CC {
         /* JADX WARN: Multi-variable type inference failed */
         public static Object $default$compute(java.util.Map map, Object obj, BiFunction biFunction) {

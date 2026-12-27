@@ -1,45 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o6c implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ String c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public /* synthetic */ o6c(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class o6c extends n6c {
+    public int g;
+    public byte[] p;
+    public byte[] salt1;
+    public byte[] salt2;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow";
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        boolean z = this.b;
-        ohd ohdVar = (ohd) obj;
-        switch (b) {
-            case 0:
-                if (ohdVar != null && z && d7c.vm.add(str)) {
-                    c7c c7cVar = d7c.I;
-                    b7c i = c7cVar != null ? c7cVar.i(false) : null;
-                    if (i != null && str.equals(i.o)) {
-                        d7c.t1(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (ohdVar != null && z && d7c.vm.add(str)) {
-                    c7c c7cVar2 = d7c.I;
-                    y6c y6cVar = c7cVar2 != null ? c7cVar2.m0 : null;
-                    if (y6cVar != null && str.equals(y6cVar.c)) {
-                        d7c.t1(true);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.salt1 = inputSerializedData.readByteArray(z);
+        this.salt2 = inputSerializedData.readByteArray(z);
+        this.g = inputSerializedData.readInt32(z);
+        this.p = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(982592842);
+        outputSerializedData.writeByteArray(this.salt1);
+        outputSerializedData.writeByteArray(this.salt2);
+        outputSerializedData.writeInt32(this.g);
+        outputSerializedData.writeByteArray(this.p);
     }
 }

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class lmf implements k68 {
-    public static final lmf a = new lmf();
+public abstract class lmf {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    static {
-        bxb.w(u9e.h(o9e.class, new j7e(1)));
-    }
-
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static String a(int i, byte[] bArr) {
+        int length = bArr.length;
+        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
+        int i2 = 0;
+        for (int i3 = 0; i3 < length; i3++) {
+            if (i > 0 && i3 % i == 0 && i2 > 0) {
+                cArr[i2] = '-';
+                i2++;
+            }
+            int i4 = i2 + 1;
+            byte b = bArr[i3];
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b & 240) >>> 4];
+            i2 += 2;
+            cArr[i4] = cArr2[b & 15];
         }
-        throw null;
+        return new String(cArr);
     }
 }

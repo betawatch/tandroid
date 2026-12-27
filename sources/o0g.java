@@ -1,31 +1,21 @@
 // default package
 
-import android.os.Parcel;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class o0g extends pqd {
-    public final hx5 Z(m68 m68Var, String str, int i, m68 m68Var2) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        u7e.b(R, m68Var2);
-        Parcel P = P(R, 2);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+public abstract class o0g {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    public final hx5 a0(m68 m68Var, String str, int i, m68 m68Var2) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        u7e.b(R, m68Var2);
-        Parcel P = P(R, 3);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
+        }
+        return Base64.encodeToString(bArr, 11);
     }
 }

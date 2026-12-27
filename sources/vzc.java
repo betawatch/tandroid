@@ -1,30 +1,31 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class vzc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vzc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public int seconds;
 
-    public vzc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayAdded(int i) {
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.toggleSlowMode";
     }
 
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayRemoved(int i) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-304832784);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.seconds);
     }
 }

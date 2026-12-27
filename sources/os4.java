@@ -1,41 +1,40 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class os4 extends jp {
-    public final /* synthetic */ byte e0;
-    public final /* synthetic */ Object f0;
+public final class os4 extends View {
+    public final /* synthetic */ byte a;
+    public final byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public os4(Runnable runnable) {
-        super(false, true, true, true, false);
-        this.e0 = (byte) 1;
-        this.f0 = runnable;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        Object obj = this.f0;
+    /* JADX WARN: Multi-variable type inference failed */
+    public os4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
         switch (b) {
-            case 0:
-                ((View) obj).invalidate();
-                break;
             case 1:
-                ((Runnable) obj).run();
+                this.b = i;
+                super(context);
                 break;
             default:
-                ((g7b) obj).invalidate();
+                this.b = i;
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ os4(View view, byte b) {
-        super(false, false, false, true, true);
-        this.e0 = b;
-        this.f0 = view;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.b), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.b), TLObject.FLAG_30));
+                break;
+        }
     }
 }

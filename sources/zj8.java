@@ -1,75 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zj8 extends ReplacementSpan {
+public final /* synthetic */ class zj8 implements jhe {
     public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ a38 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public zj8(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(d7c.q1(0.3f, d7c.v0(null, d7c.Yd, false)));
+    public /* synthetic */ zj8(a38 a38Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+        this.a = b;
+        this.d = a38Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
-    public final void a(int i) {
-        wj8 wj8Var = (wj8) this.c;
-        if (wj8Var != null) {
-            wj8Var.a = i / 2.0f;
-            wj8Var.d();
-            this.b = i;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // jhe
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.c;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        a38 a38Var = this.d;
         switch (b) {
             case 0:
-                wj8 wj8Var = (wj8) obj;
-                if (wj8Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    wj8Var.setBounds((int) (cn.M(3.0f) + f), i6 - this.b, (int) (f + cn.M(5.0f) + i7), i6 + i7);
-                    wj8Var.draw(canvas);
+                ((yk8) a38Var).P0((boolean[]) obj4, this.b, this.c, (wj8) obj3, (jdb) obj, (f31) obj2);
+                break;
+            default:
+                geb gebVar = (geb) a38Var;
+                g75 g75Var = (g75) obj3;
+                ((f31) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    pcb pcbVar = gebVar.O2;
+                    if (pcbVar != null) {
+                        pcbVar.a(this.b, this.c, g75Var != null);
+                    }
+                    if (g75Var != null) {
+                        an.h3(new y65(g75Var, (byte) 3));
+                        gebVar.P0 = true;
+                    }
+                    gebVar.dismiss();
                     break;
                 }
                 break;
-            default:
-                float M = ((i3 + i5) / 2.0f) + cn.M(1.33f);
-                float M2 = cn.M(6.66f);
-                RectF rectF = cn.P;
-                float f2 = M2 / 2.0f;
-                rectF.set(f, M - f2, this.b + f, M + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(d7c.q1(0.3f, d7c.v0(null, d7c.Yd, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
-                break;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return cn.M(3.0f) + cn.M(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public zj8(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = cn.M(21.0f);
-        this.c = z ? wj8.c(i, i2) : wj8.a(i, i2);
     }
 }

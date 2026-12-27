@@ -1,26 +1,30 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sh4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+public final /* synthetic */ class sh4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xh4 b;
 
-    public sh4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    public /* synthetic */ sh4(xh4 xh4Var, byte b) {
+        this.a = b;
+        this.b = xh4Var;
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        xh4 xh4Var = this.b;
+        switch (b) {
+            case 0:
+                xh4Var.a0 = false;
+                xh4Var.W = true;
+                xh4Var.h();
+                break;
+            default:
+                xh4Var.post(new sh4(xh4Var, b2));
+                break;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

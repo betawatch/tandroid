@@ -1,85 +1,87 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class gma implements ao1 {
-    @Override // ao1
-    public final boolean X0(do1 do1Var, float f, float f2) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class gma extends poe {
+    public boolean A0;
+    public final /* synthetic */ lma B0;
+    public final /* synthetic */ lma C0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gma(lma lmaVar, Context context) {
+        super(context);
+        this.C0 = lmaVar;
+        this.B0 = lmaVar;
+    }
+
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
+        }
+        if (this.A0 && this.B0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
         return false;
     }
 
-    @Override // ao1
-    public final long a() {
-        return 0L;
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
+        }
+        if (!this.A0 || this.B0.y > 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // ao1
-    public final long c() {
-        return 0L;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.C0.getCurrentTopOffset();
+        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
     }
 
-    @Override // ao1
-    public final boolean f() {
-        return true;
+    @Override // poe, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        lma lmaVar = this.C0;
+        currentTopOffset = lmaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = lmaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - lmaVar.d) > an.M(1.0f)) {
+            return false;
+        }
+        return A(motionEvent);
     }
 
-    @Override // ao1
-    public final e x() {
-        return null;
-    }
-
-    @Override // ao1
-    public final void A0(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // ao1
-    public final void l(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void p0(long j) {
-    }
-
-    @Override // ao1
-    public final void r(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void t0(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void y0(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void L(do1 do1Var, int i) {
-    }
-
-    @Override // ao1
-    public final void n(do1 do1Var, String str) {
-    }
-
-    @Override // ao1
-    public final void C0(yd2 yd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // ao1
-    public final void M0(do1 do1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // ao1
-    public final void p(do1 do1Var, int i, int i2) {
-    }
-
-    @Override // ao1
-    public final void K(do1 do1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // poe, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        lma lmaVar = this.C0;
+        currentTopOffset = lmaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = lmaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - lmaVar.d) > an.M(1.0f)) {
+            return false;
+        }
+        return B(motionEvent);
     }
 }

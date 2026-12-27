@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zm8 {
-    public final yd8 a = new yd8();
-    public final int[] b = new int[256];
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class zm8 extends gk7 {
+    @Override // org.telegram.ui.ActionBar.e
+    public final krd getResourceProvider() {
+        return new ua3();
+    }
+
+    @Override // gk7, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
+    }
 }

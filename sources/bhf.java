@@ -1,61 +1,40 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class bhf {
-    public static gt7 a(MappedByteBuffer mappedByteBuffer) {
-        long j;
-        ByteBuffer duplicate = mappedByteBuffer.duplicate();
-        duplicate.order(ByteOrder.BIG_ENDIAN);
-        duplicate.position(duplicate.position() + 4);
-        int i = duplicate.getShort() & 65535;
-        if (i > 100) {
-            fv3.e("Cannot read metadata.");
-            return null;
-        }
-        duplicate.position(duplicate.position() + 6);
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                j = -1;
-                break;
-            }
-            int i3 = duplicate.getInt();
-            duplicate.position(duplicate.position() + 4);
-            j = duplicate.getInt() & 4294967295L;
-            duplicate.position(duplicate.position() + 4);
-            if (1835365473 == i3) {
-                break;
-            }
-            i2++;
-        }
-        if (j != -1) {
-            duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
-            duplicate.position(duplicate.position() + 12);
-            long j2 = duplicate.getInt() & 4294967295L;
-            for (int i4 = 0; i4 < j2; i4++) {
-                int i5 = duplicate.getInt();
-                long j3 = duplicate.getInt() & 4294967295L;
-                duplicate.getInt();
-                if (1164798569 == i5 || 1701669481 == i5) {
-                    duplicate.position((int) (j3 + j));
-                    gt7 gt7Var = new gt7();
-                    duplicate.order(ByteOrder.LITTLE_ENDIAN);
-                    int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                    gt7Var.b = duplicate;
-                    gt7Var.a = position;
-                    int i6 = position - duplicate.getInt(position);
-                    gt7Var.c = i6;
-                    gt7Var.d = gt7Var.b.getShort(i6);
-                    return gt7Var;
-                }
-            }
-        }
-        fv3.e("Cannot read metadata.");
-        return null;
+public final class bhf extends c4 {
+    public static final Parcelable.Creator<bhf> CREATOR = new klf(15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.l(parcel, 4, this.c);
+        g6h.l(parcel, 5, this.d);
+        g6h.l(parcel, 6, this.e);
+        g6h.l(parcel, 7, this.f);
+        g6h.l(parcel, 8, this.h);
+        g6h.l(parcel, 9, this.n);
+        g6h.l(parcel, 10, this.r);
+        boolean z = this.s;
+        g6h.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        g6h.l(parcel, 12, this.w);
+        g6h.s(parcel, r);
     }
 }

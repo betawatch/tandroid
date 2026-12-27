@@ -1,65 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public abstract class s3d {
-    public static final tk a = new tk(18);
-    public static final tk b = new tk(19);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class s3d extends TLMethod {
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
 
-    public static void a(Canvas canvas, qj8 qj8Var, bi7 bi7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = qj8Var.getOutlineProvider();
-        if (canvas.isHardwareAccelerated() || Build.VERSION.SDK_INT < 24 || !qj8Var.getClipToOutline() || outlineProvider == null) {
-            bi7Var.a(canvas);
-            return;
-        }
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            if (c == null) {
-                c = new Path();
-                d = new Outline();
-                e = new Rect();
-            }
-            path = c;
-            outline = d;
-            rect = e;
-            outline.setEmpty();
-            rect.setEmpty();
-        } else {
-            path = new Path();
-            outline = new Outline();
-            rect = new Rect();
-        }
-        Path path2 = path;
-        outlineProvider.getOutline(qj8Var, outline);
-        path2.rewind();
-        if (outline.isEmpty() || !outline.getRect(rect)) {
-            bi7Var.a(canvas);
-            return;
-        }
-        float radius = outline.getRadius();
-        float f = rect.left;
-        float f2 = rect.top;
-        if (radius > 0.0f) {
-            path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-        } else {
-            path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-        }
-        int save = canvas.save();
-        canvas.clipPath(path2);
-        bi7Var.a(canvas);
-        canvas.restoreToCount(save);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.clearAllDrafts";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2119757468);
     }
 }

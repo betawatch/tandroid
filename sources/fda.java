@@ -1,30 +1,41 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fda implements View.OnClickListener {
-    public final /* synthetic */ i01 a;
+public final class fda implements nda {
+    public final /* synthetic */ yy2 a;
 
-    public fda(i01 i01Var) {
-        this.a = i01Var;
+    public fda(yy2 yy2Var) {
+        this.a = yy2Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        gda gdaVar = (gda) this.a.d;
-        for (int i = 0; i < gdaVar.e.size(); i++) {
-            qh7 qh7Var = (qh7) gdaVar.e.get(i);
-            boolean z = gdaVar.L;
-            int i2 = yuc.w0;
-            if (z) {
-                mk4.I(k5.a(i2).a).g(qh7Var.I0());
-            } else {
-                mk4.I(k5.a(i2).a).a0(qh7Var.I0(), qh7Var, 0, 0);
-                gx3.q(gdaVar.d).y();
-            }
+    @Override // nda
+    public final fv6 F() {
+        return null;
+    }
+
+    @Override // nda
+    public final fv6 H() {
+        return null;
+    }
+
+    @Override // nda
+    public final boolean J(int i) {
+        return true;
+    }
+
+    @Override // nda
+    public final void k(int i) {
+        yy2 yy2Var = this.a;
+        yy2Var.f();
+        if (i != 0) {
+            yy2Var.F();
         }
-        gdaVar.d(true);
+    }
+
+    @Override // nda
+    public final void L(ArrayList arrayList) {
     }
 }

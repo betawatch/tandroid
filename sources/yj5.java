@@ -1,11 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class yj5 {
-    public final /* synthetic */ ul5 a;
+import android.graphics.Paint;
+import android.view.ViewGroup;
 
-    public yj5(ul5 ul5Var) {
-        this.a = ul5Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yj5 extends Paint {
+    public final /* synthetic */ pl5 a;
+
+    public yj5(pl5 pl5Var) {
+        this.a = pl5Var;
+    }
+
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        ViewGroup viewGroup = this.a.b;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
     }
 }

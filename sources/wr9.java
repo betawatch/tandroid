@@ -1,47 +1,44 @@
 // default package
 
-import android.app.Activity;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class wr9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ z6c d;
-    public final /* synthetic */ qh7 e;
+    public final /* synthetic */ xr9 b;
 
-    public /* synthetic */ wr9(wx1 wx1Var, Activity activity, z6c z6cVar, qh7 qh7Var, byte b) {
+    public /* synthetic */ wr9(xr9 xr9Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
-        this.c = activity;
-        this.d = z6cVar;
-        this.e = qh7Var;
+        this.b = xr9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qh7 qh7Var = this.e;
-        z6c z6cVar = this.d;
-        Activity activity = this.c;
-        wx1 wx1Var = this.b;
-        byte b2 = 2;
+        xr9 xr9Var = this.b;
         switch (b) {
             case 0:
-                b61.b0(wx1Var).c(cn.R2(uo6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 3), z6cVar)).j();
-                wx1Var.ib(qh7Var);
-                wx1Var.kb(qh7Var);
+                ak7 ak7Var = xr9Var.x;
+                wr9 wr9Var = xr9Var.s;
+                if (wr9Var != null) {
+                    xr9Var.cancelRunnable(wr9Var);
+                    xr9Var.s = null;
+                }
+                xr9Var.cancelRunnable(ak7Var);
+                xr9Var.postRunnable(ak7Var);
                 break;
             case 1:
-                b61.b0(wx1Var).c(cn.R2(uo6.M0(2131754480, null), -1, 2, new p9(activity, b2), z6cVar)).j();
-                wx1Var.ib(qh7Var);
-                wx1Var.kb(qh7Var);
+                xr9Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    break;
+                }
                 break;
             default:
-                b61.b0(wx1Var).c(cn.R2(uo6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 4), z6cVar)).j();
-                wx1Var.ib(qh7Var);
-                wx1Var.kb(qh7Var);
+                xr9Var.s = null;
+                xr9Var.x.run();
                 break;
         }
     }

@@ -1,161 +1,38 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.util.Log;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import java.math.BigInteger;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xh3 implements tz6 {
-    public static xh3 h;
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
+public final class xh3 implements aha {
+    public final /* synthetic */ yh3 a;
 
-    public xh3() {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new c0c(this);
+    public xh3(yh3 yh3Var) {
+        this.a = yh3Var;
     }
 
-    public static xh3 c() {
-        xh3 xh3Var = h;
-        if (xh3Var != null) {
-            return xh3Var;
-        }
-        xh3 xh3Var2 = new xh3();
-        h = xh3Var2;
-        return xh3Var2;
+    @Override // aha
+    public final boolean c() {
+        return true;
     }
 
-    public static void e(String str) {
-        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
+    @Override // aha
+    public final boolean d() {
+        return false;
     }
 
-    public final lu8 a() {
-        ArrayList arrayList = (ArrayList) this.c;
-        for (int i = 0; i < arrayList.size(); i++) {
-            lu8 lu8Var = (lu8) arrayList.get(i);
-            if (lu8Var.g()) {
-                return lu8Var;
-            }
-        }
-        return null;
+    @Override // aha
+    public final zga e(long j) {
+        yh3 yh3Var = this.a;
+        long j2 = yh3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((yh3Var.d.i * j) / 1000000);
+        long j3 = yh3Var.c;
+        cha chaVar = new cha(j, ghe.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(yh3Var.f)).longValue() + j2) - 30000, yh3Var.b, j3 - 1));
+        return new zga(chaVar, chaVar);
     }
 
-    @Override // tz6
-    public final void b(ov8 ov8Var) {
-        tz6 tz6Var = (tz6) this.f;
-        if (tz6Var != null) {
-            tz6Var.b(ov8Var);
-            ov8Var = ((tz6) this.f).j();
-        }
-        ((lj2) this.c).b(ov8Var);
-    }
-
-    public final void d() {
-        ((c0c) this.e).j();
-    }
-
-    public final void f(qj0 qj0Var) {
-        tz6 tz6Var;
-        tz6 h2 = qj0Var.h();
-        if (h2 == null || h2 == (tz6Var = (tz6) this.f)) {
-            return;
-        }
-        if (tz6Var != null) {
-            throw new hd4(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
-        }
-        this.f = h2;
-        this.e = qj0Var;
-        h2.b((ov8) ((lj2) this.c).e);
-    }
-
-    public final void g(lu8 lu8Var, int i) {
-        e("dismissed, prevState=" + i);
-        ((ArrayList) this.c).remove(lu8Var);
-        c0c c0cVar = (c0c) this.e;
-        if (lu8Var == c0cVar.e) {
-            c0cVar.e = null;
-        }
-        if (lu8Var == c0cVar.f) {
-            mu8 mu8Var = c0cVar.g;
-            View view = c0cVar.h;
-            c0cVar.f = null;
-            c0cVar.g = null;
-            c0cVar.h = null;
-            f0c f0cVar = c0cVar.c;
-            if (f0cVar != null) {
-                f0cVar.a(null, null);
-            }
-            if (mu8Var != null) {
-                SurfaceTexture surfaceTexture = mu8Var.a;
-                mu8Var.a = null;
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                }
-            }
-            if (view != null) {
-                lu8Var.a.I(view);
-            }
-            LaunchActivity launchActivity = c0cVar.b;
-            if (launchActivity != null && c0cVar.i && cn.J1(launchActivity)) {
-                c0cVar.b.moveTaskToBack(false);
-            }
-            c0cVar.i = false;
-            gf6 gf6Var = c0cVar.d;
-            if (gf6Var != null) {
-                gf6Var.b(false);
-            }
-        }
-        d();
-    }
-
-    public final lu8 h(iu8 iu8Var) {
-        lu8 lu8Var = new lu8(this, iu8Var);
-        ((ArrayList) this.c).add(lu8Var);
-        e("register " + iu8Var);
-        d();
-        return lu8Var;
-    }
-
-    @Override // tz6
-    public final ov8 j() {
-        tz6 tz6Var = (tz6) this.f;
-        return tz6Var != null ? tz6Var.j() : (ov8) ((lj2) this.c).e;
-    }
-
-    @Override // tz6
-    public final long p() {
-        if (this.a) {
-            return ((lj2) this.c).p();
-        }
-        tz6 tz6Var = (tz6) this.f;
-        tz6Var.getClass();
-        return tz6Var.p();
-    }
-
-    @Override // tz6
-    public final boolean s() {
-        if (this.a) {
-            return false;
-        }
-        tz6 tz6Var = (tz6) this.f;
-        tz6Var.getClass();
-        return tz6Var.s();
-    }
-
-    public xh3(ie4 ie4Var, yzb yzbVar) {
-        this.d = ie4Var;
-        lj2 lj2Var = new lj2();
-        lj2Var.d = yzbVar;
-        lj2Var.e = ov8.d;
-        this.c = lj2Var;
-        this.a = true;
+    @Override // aha
+    public final long h() {
+        return (this.a.f * 1000000) / r5.d.i;
     }
 }

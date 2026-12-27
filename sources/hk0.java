@@ -1,57 +1,193 @@
 // default package
 
-import android.util.Log;
-import java.util.Locale;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class hk0 {
-    public int a;
-    public String b;
+    public static hk0 m;
+    public String a;
+    public int b;
     public String c;
+    public String d;
+    public long e;
+    public String f;
+    public boolean h;
+    public boolean j;
+    public float k;
+    public HttpGetFileTask l;
+    public boolean g = true;
+    public final fk0 i = new fk0(this, (byte) 0);
 
-    public hk0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
+    public hk0() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
+        this.a = sharedPreferences.getString("version", null);
+        this.b = sharedPreferences.getInt("versionCode", 0);
+        this.c = sharedPreferences.getString("changelog", null);
+        this.d = sharedPreferences.getString("path", null);
+        this.e = sharedPreferences.getLong("lastCheck", 0L);
+        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
+            this.a = null;
+            this.b = 0;
+            this.d = null;
+            this.c = null;
+            this.e = 0L;
+            f();
+        }
+    }
+
+    public static String c() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            mk4.g(e, true);
+            return "";
+        }
+    }
+
+    public static int d() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
+        } catch (Exception e) {
+            mk4.g(e, true);
+            return 0;
+        }
+    }
+
+    public static hk0 e() {
+        hk0 hk0Var = m;
+        if (hk0Var != null) {
+            return hk0Var;
+        }
+        hk0 hk0Var2 = new hk0();
+        m = hk0Var2;
+        return hk0Var2;
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        long j;
+        if (this.h) {
+            return;
+        }
+        if (this.g) {
+            z = true;
+        }
+        if (!z) {
+            long currentTimeMillis = System.currentTimeMillis() - this.e;
+            if (a.x) {
+                j = 86400000;
+            } else {
+                boolean z2 = a41.a;
+                j = 1200000;
             }
-            sb2.append("] ");
-            sb = sb2.toString();
+            if (currentTimeMillis < j) {
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            }
         }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        rjf.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
+        this.h = true;
+        this.g = false;
+        new qu5(new x0(this, runnable, (byte) 5)).execute("null");
     }
 
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    public final void b(boolean z) {
+        if (this.j || !TextUtils.isEmpty(this.d)) {
+            return;
+        }
+        final byte b = 1;
+        this.j = true;
+        this.k = 0.0f;
+        final byte b2 = 0;
+        e38.e().k(e38.a5, new Object[0]);
+        if (!TextUtils.isEmpty(this.f)) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new qhe(this) { // from class: gk0
+                public final /* synthetic */ hk0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // qhe
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    hk0 hk0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            an.h3(new y20(hk0Var, (File) obj, (byte) 9));
+                            break;
+                        default:
+                            hk0Var.k = ((Float) obj).floatValue();
+                            e38.e().k(e38.a5, new Object[0]);
+                            break;
+                    }
+                }
+            }, new qhe(this) { // from class: gk0
+                public final /* synthetic */ hk0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // qhe
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    hk0 hk0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            an.h3(new y20(hk0Var, (File) obj, (byte) 9));
+                            break;
+                        default:
+                            hk0Var.k = ((Float) obj).floatValue();
+                            e38.e().k(e38.a5, new Object[0]);
+                            break;
+                    }
+                }
+            }).setOverrideExtension("apk");
+            this.l = overrideExtension;
+            overrideExtension.execute(this.f);
+        } else if (z) {
+            this.j = false;
+        } else {
+            a(new fk0(this, (byte) 1), true);
         }
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
+    public final void f() {
+        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
+        if (TextUtils.isEmpty(this.a)) {
+            edit.remove("version");
+        } else {
+            edit.putString("version", this.a);
         }
-        return this.c.concat(str);
-    }
-
-    public hk0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+        if (TextUtils.isEmpty(this.c)) {
+            edit.remove("changelog");
+        } else {
+            edit.putString("changelog", this.c);
+        }
+        int i = this.b;
+        if (i == 0) {
+            edit.remove("versionCode");
+        } else {
+            edit.putInt("versionCode", i);
+        }
+        if (TextUtils.isEmpty(this.d)) {
+            edit.remove("path");
+        } else {
+            edit.putString("path", this.d);
+        }
+        long j = this.e;
+        if (j == 0) {
+            edit.remove("lastCheck");
+        } else {
+            edit.putLong("lastCheck", j);
+        }
+        edit.apply();
     }
 }

@@ -1,44 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v7g {
-    public final m4g a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class v7g implements t68 {
+    public static final v7g a = new v7g();
 
-    public v7g(m4g m4gVar, String str, Object[] objArr) {
-        this.a = m4gVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            }
-        }
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return (i & 4) == 4 ? 3 : 2;
+        throw null;
     }
 }

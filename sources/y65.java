@@ -1,73 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class y65 extends TextView {
-    public int a;
-    public float b;
-    public Typeface c;
-    public final Paint d;
-    public int e;
+public final /* synthetic */ class y65 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g75 b;
 
-    public y65(Context context) {
-        super(context);
-        this.a = -1;
-        Paint paint = new Paint();
-        this.d = paint;
-        this.e = -1;
-        setSingleLine();
-        setEllipsize(null);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    public /* synthetic */ y65(g75 g75Var, byte b) {
+        this.a = b;
+        this.b = g75Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        Layout layout = getLayout();
-        if (layout == null || layout.getLineCount() <= 0 || layout.getLineWidth(0) <= ((getWidth() - getPaddingLeft()) - getPaddingRight()) + 0.5f) {
-            super.draw(canvas);
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        int M = cn.M(18.0f);
-        int i = this.e;
-        Paint paint = this.d;
-        if (i != width) {
-            this.e = width;
-            paint.setShader(new LinearGradient(width - M, 0.0f, width, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
-        }
-        float f = width;
-        float f2 = height;
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f, f2, null);
-        super.draw(canvas);
-        canvas.drawRect(width - M, 0.0f, f, f2, paint);
-        canvas.restoreToCount(saveLayer);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        TextPaint paint = getPaint();
-        if (this.a < 0 || this.b != paint.getTextSize() || this.c != paint.getTypeface()) {
-            this.b = paint.getTextSize();
-            this.c = paint.getTypeface();
-            this.a = (int) Math.ceil((paint.measureText("abcdefghijklmnopqrstuvwxyz") / 26.0f) * 11.0f);
-        }
-        int paddingRight = getPaddingRight() + getPaddingLeft() + this.a;
-        if (getMeasuredWidth() > paddingRight) {
-            setMeasuredDimension(paddingRight, getMeasuredHeight());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g75 g75Var = this.b;
+        switch (b) {
+            case 0:
+                eaf eafVar = g75Var.q1;
+                wd2 wd2Var = g75Var.p1;
+                if (wd2Var != null) {
+                    wd2Var.d();
+                }
+                e75 e75Var = g75Var.B1;
+                if (e75Var != null) {
+                    e75Var.setTranslationY(-eafVar.d());
+                }
+                ip ipVar = g75Var.v1;
+                if (ipVar != null) {
+                    ipVar.setTranslationY(-eafVar.d());
+                }
+                g75Var.z0();
+                break;
+            case 1:
+                g75Var.B1.performClick();
+                break;
+            case 2:
+                g75Var.r1.v1();
+                break;
+            default:
+                g75Var.dismiss();
+                break;
         }
     }
 }

@@ -1,46 +1,58 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class b54 extends zq {
-    public final /* synthetic */ m54 c;
+public final class b54 extends View {
+    public ao a;
+    public ValueAnimator b;
+    public float c;
 
-    public b54(m54 m54Var) {
-        this.c = m54Var;
+    public TLRPC.Document getDocument() {
+        ao aoVar = this.a;
+        if (aoVar == null) {
+            return null;
+        }
+        TLRPC.Document document = aoVar.document;
+        if (document != null) {
+            return document;
+        }
+        return pn.e(mfe.w0, aoVar.getDocumentId());
     }
 
-    @Override // zq
-    public final int i(int i) {
-        TLRPC.StickerSet stickerSet;
-        m54 m54Var = this.c;
-        wh5 wh5Var = m54Var.w1;
-        z44 z44Var = m54Var.n1;
-        hy hyVar = m54Var.p1;
-        if (hyVar.getAdapter() == null || hyVar.getAdapter().d(i) != 1) {
-            return wh5Var.J;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(an.M(2.0f), an.M(2.0f), an.M(2.0f), an.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.b) != null) {
+                valueAnimator.removeAllListeners();
+                this.b.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.c;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.b = ofFloat;
+                ofFloat.addUpdateListener(new vu1(this, (byte) 24));
+                this.b.addListener(new qi2((Object) this, (byte) 21));
+                w50.p(5.0f, this.b);
+                this.b.setDuration(350L);
+                this.b.start();
+            }
         }
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = z44Var.c;
-            if (i2 >= arrayListArr.length) {
-                break;
-            }
-            int size = arrayListArr[i2].size();
-            if (z44Var.c.length > 1) {
-                size = Math.min(wh5Var.J << 1, size);
-            }
-            i3 += size + 2;
-            if (i < i3) {
-                break;
-            }
-            i2++;
-        }
-        ArrayList arrayList = z44Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) z44Var.b.get(i2);
-        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
     }
 }

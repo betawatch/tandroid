@@ -1,37 +1,31 @@
 // default package
 
-import org.telegram.utils.twidget.z;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lnd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mnd b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class lnd {
+    public final ig4[] a;
+    public final boolean b;
+    public final char c;
 
-    public /* synthetic */ lnd(mnd mndVar, byte b) {
-        this.a = b;
-        this.b = mndVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mnd mndVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = mndVar.e;
-                if (zVar != null) {
-                    zVar.f(mndVar.w);
-                    break;
-                }
-                break;
-            default:
-                z zVar2 = mndVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(mndVar.w);
-                    break;
-                }
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public lnd(ig4[] ig4VarArr, boolean z, int i) {
+        this.a = ig4VarArr;
+        boolean z2 = false;
+        if (ig4VarArr != null && z) {
+            z2 = true;
         }
+        this.b = z2;
+        this.c = i;
     }
+
+    public static knd b() {
+        knd kndVar = new knd();
+        kndVar.b = true;
+        kndVar.d = (char) 0;
+        return kndVar;
+    }
+
+    public abstract void c(sb5 sb5Var, TaskCompletionSource taskCompletionSource);
 }

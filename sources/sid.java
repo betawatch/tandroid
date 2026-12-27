@@ -1,187 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class sid extends tn9 {
-    public final Context c;
-    public final /* synthetic */ WallpapersListActivity d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class sid extends TLMethod {
+    private int flags;
+    public boolean forwards_first;
+    public int id;
+    public int limit;
+    public String offset;
+    public TLRPC.InputPeer peer;
+    public TLRPC.Reaction reaction;
 
-    public sid(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.d = wallpapersListActivity;
-        this.c = context;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stories.TL_storyReactionsList.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return vo9Var.f == 0;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.getStoryReactionsList";
     }
 
-    @Override // zn9
-    public final int b() {
-        return this.d.a;
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        int i2;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        i2 = wallpapersListActivity.uploadImageRow;
-        if (i == i2 || i == wallpapersListActivity.h || i == wallpapersListActivity.b || i == wallpapersListActivity.e) {
-            return 0;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1179482081);
+        int flag = TLObject.setFlag(this.flags, 4, this.forwards_first);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.reaction != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 2, this.offset != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reaction.serializeToStream(outputSerializedData);
         }
-        return (i == wallpapersListActivity.f || i == wallpapersListActivity.n) ? 3 : 2;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x014c, code lost:
-    
-        if (((int) (r6.h * 100.0f)) == ((int) (r13.Y * 100.0f))) goto L89;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x0122, code lost:
-    
-        if (r6.f == r13.X) goto L79;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x0130, code lost:
-    
-        if (r6.a == null) goto L83;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0155  */
-    @Override // zn9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(vo9 vo9Var, int i) {
-        int i2;
-        long j;
-        Object obj;
-        TLRPC.WallPaper wallPaper;
-        String str;
-        v3b v3bVar;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        ArrayList arrayList = wallpapersListActivity.e0;
-        int i3 = vo9Var.f;
-        View view = vo9Var.a;
-        if (i3 == 0) {
-            w3c w3cVar = (w3c) view;
-            i2 = wallpapersListActivity.uploadImageRow;
-            if (i == i2) {
-                w3cVar.o(R.drawable.msg_photos, uo6.M0(2131745212, null), true);
-                return;
-            }
-            if (i == wallpapersListActivity.b) {
-                w3cVar.o(R.drawable.msg_palette, uo6.M0(2131745094, null), false);
-                return;
-            }
-            if (i == wallpapersListActivity.e) {
-                w3cVar.k(uo6.M0(2131745669, null), false);
-                return;
-            } else {
-                if (i == wallpapersListActivity.h) {
-                    w3cVar.o(R.drawable.msg_background, "Choose from gallery", false);
-                    w3cVar.j(10);
-                    return;
-                }
-                return;
-            }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
         }
-        if (i3 != 2) {
-            if (i3 == 3) {
-                m4c m4cVar = (m4c) view;
-                if (i == wallpapersListActivity.f) {
-                    m4cVar.setText(uo6.M0(2131745666, null));
-                    return;
-                } else {
-                    if (i == wallpapersListActivity.n) {
-                        m4cVar.setText("Upload your own background for the channel.");
-                        return;
-                    }
-                    return;
-                }
-            }
-            return;
-        }
-        shd shdVar = (shd) view;
-        int i4 = i - wallpapersListActivity.c;
-        byte b = wallpapersListActivity.R;
-        int i5 = i4 * b;
-        shdVar.d(b, i5 == 0, i5 / b == wallpapersListActivity.d - 1);
-        for (int i6 = 0; i6 < wallpapersListActivity.R; i6++) {
-            int i7 = i5 + i6;
-            Object obj2 = i7 < arrayList.size() ? arrayList.get(i7) : null;
-            if (obj2 instanceof TLRPC.TL_wallPaper) {
-                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj2;
-                y6c y6cVar = d7c.I.m0;
-                obj = (wallpapersListActivity.S.equals(tL_wallPaper.slug) && (!wallpapersListActivity.S.equals(tL_wallPaper.slug) || (wallPaperSettings = tL_wallPaper.settings) == null || (wallpapersListActivity.T == d7c.a1(wallPaperSettings.background_color) && wallpapersListActivity.U == d7c.a1(tL_wallPaper.settings.second_background_color) && wallpapersListActivity.V == d7c.a1(tL_wallPaper.settings.third_background_color) && wallpapersListActivity.W == d7c.a1(tL_wallPaper.settings.fourth_background_color) && (wallpapersListActivity.U == 0 || wallpapersListActivity.V != 0 || wallpapersListActivity.X == cn.u1(tL_wallPaper.settings.rotation, false) || !tL_wallPaper.pattern || Math.abs(d7c.U0(((float) tL_wallPaper.settings.intensity) / 100.0f) - wallpapersListActivity.Y) <= 0.001f)))) ? tL_wallPaper : null;
-                j = tL_wallPaper.id;
-            } else {
-                j = 0;
-                if (obj2 instanceof qid) {
-                    qid qidVar = (qid) obj2;
-                    if (!"d".equals(qidVar.a) || (str = wallpapersListActivity.S) == null || !str.equals(qidVar.a)) {
-                        if (qidVar.b == wallpapersListActivity.T) {
-                            int i8 = qidVar.c;
-                            int i9 = wallpapersListActivity.U;
-                            if (i8 == i9) {
-                                if (qidVar.d == wallpapersListActivity.V) {
-                                    if (qidVar.e == wallpapersListActivity.W) {
-                                        if (i9 != 0) {
-                                        }
-                                        if ("c".equals(wallpapersListActivity.S)) {
-                                        }
-                                        if (!"c".equals(wallpapersListActivity.S)) {
-                                            if (TextUtils.equals(wallpapersListActivity.S, qidVar.a)) {
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        obj = null;
-                        wallPaper = qidVar.k;
-                        if (wallPaper != null) {
-                            j = wallPaper.id;
-                        }
-                    }
-                    obj = obj2;
-                    wallPaper = qidVar.k;
-                    if (wallPaper != null) {
-                    }
-                } else {
-                    obj = ((obj2 instanceof rid) && wallpapersListActivity.S.equals(((rid) obj2).a)) ? obj2 : null;
-                }
-            }
-            shdVar.e(obj2, wallpapersListActivity.r ? 1 : 0, i6, obj);
-            v3bVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (v3bVar.N()) {
-                shdVar.c(i6, wallpapersListActivity.i0.indexOfKey(j) >= 0, !wallpapersListActivity.j0);
-            } else {
-                shdVar.c(i6, false, !wallpapersListActivity.j0);
-            }
-        }
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View w3cVar;
-        Context context = this.c;
-        if (i == 0) {
-            w3cVar = new w3c(context);
-        } else if (i != 3) {
-            w3cVar = new v52(this, context, (byte) 1);
-            w3cVar.setTag(-33024);
-        } else {
-            w3cVar = new m4c(context);
-        }
-        return new en9(w3cVar);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

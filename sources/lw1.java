@@ -1,201 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lw1 implements zs8 {
-    public final TL_iv.RichMessage a;
-    public final ArrayList b;
-    public final qh7 c;
+public final /* synthetic */ class lw1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bx1 b;
+    public final /* synthetic */ vh7 c;
 
-    public lw1(TL_iv.RichMessage richMessage, ArrayList arrayList, qh7 qh7Var) {
-        this.a = richMessage;
-        this.b = arrayList;
-        this.c = qh7Var;
+    public /* synthetic */ lw1(bx1 bx1Var, vh7 vh7Var, byte b) {
+        this.a = b;
+        this.b = bx1Var;
+        this.c = vh7Var;
     }
 
-    @Override // zs8
-    public final boolean a(int i) {
-        if (i < 0) {
-            return false;
-        }
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            return false;
-        }
-        TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-        if (!(pageBlock instanceof TL_iv.pageBlockVideo)) {
-            return false;
-        }
-        TLRPC.Document b = cz.b(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-        if (b != null) {
-            return qh7.W4(b);
-        }
-        return false;
-    }
-
-    @Override // zs8
-    public final File b(int i) {
-        TLRPC.Document b;
-        TLRPC.PhotoSize y;
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-                TL_iv.RichMessage richMessage = this.a;
-                if (z) {
-                    TLRPC.Photo f = cz.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                    if (f != null && (y = mk4.y(f.sizes, cn.b1(false), false, null, false)) != null) {
-                        return cz.c(y);
-                    }
-                } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = cz.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                    return cz.c(b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vh7 vh7Var = this.c;
+        bx1 bx1Var = this.b;
+        switch (b) {
+            case 0:
+                rx1 rx1Var = bx1Var.a;
+                rx1Var.Gc = vh7Var.i1();
+                rx1Var.Hc = 0;
+                break;
+            case 1:
+                rx1 rx1Var2 = bx1Var.a;
+                rx1Var2.o6();
+                UndoView undoView = rx1Var2.R3;
+                if (undoView != null) {
+                    undoView.k(0L, (rx1Var2.e0.getVisibility() != 0 || rx1Var2.X.getVisibility() == 0) ? 17 : 16, vh7Var.F0(), null, null, new lw1(bx1Var, vh7Var, (byte) 2));
+                    break;
                 }
-            }
-        }
-        return null;
-    }
-
-    @Override // zs8
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = mk4.y(((TLRPC.Photo) d).sizes, cn.b1(false), false, null, false);
-        }
-        return mk4.t(null, d);
-    }
-
-    @Override // zs8
-    public final TLObject d(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            return null;
-        }
-        TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-        boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-        TL_iv.RichMessage richMessage = this.a;
-        if (z) {
-            return cz.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-        }
-        if (pageBlock instanceof TL_iv.pageBlockVideo) {
-            return cz.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-        }
-        return null;
-    }
-
-    @Override // zs8
-    public final boolean e(int i) {
-        return false;
-    }
-
-    @Override // zs8
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y = mk4.y(((TLRPC.Photo) tLObject).sizes, cn.b1(false), false, null, false);
-            if (y == null) {
-                iArr[0] = -1;
-                return null;
-            }
-            int i = y.size;
-            iArr[0] = i;
-            if (i == 0) {
-                iArr[0] = -1;
-            }
-            return y;
-        }
-        if (tLObject instanceof TLRPC.Document) {
-            TLRPC.Document document = (TLRPC.Document) tLObject;
-            TLRPC.PhotoSize y2 = mk4.y(document.thumbs, v28.q5, false, null, true);
-            if (y2 == null) {
-                y2 = mk4.y(document.thumbs, 90, false, null, false);
-            }
-            if (y2 != null) {
-                int i2 = y2.size;
-                iArr[0] = i2;
-                if (i2 == 0) {
-                    iArr[0] = -1;
+                break;
+            default:
+                rx1 rx1Var3 = bx1Var.a;
+                if (rx1Var3.y5()) {
+                    upa b2 = upa.b(vh7Var.F0(), rx1Var3.q6, rx1Var3.K5, rx1Var3.q4, null, false, null, null, null, true, 0, 0, null, false);
+                    b2.K = rx1Var3.h7();
+                    rx1Var3.getSendMessagesHelper().q0(b2);
+                    break;
                 }
-                return y2;
-            }
-            iArr[0] = -1;
+                break;
         }
-        return null;
-    }
-
-    @Override // zs8
-    public final Object g() {
-        return this.c;
-    }
-
-    @Override // zs8
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override // zs8
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override // zs8
-    public final void h(TL_iv.PageBlock pageBlock) {
-        s1a s1aVar = this.c.z2;
-        if (s1aVar != null) {
-            ArrayList arrayList = s1aVar.g;
-            if (pageBlock != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    o0a o0aVar = (o0a) arrayList.get(i);
-                    if (o0aVar instanceof f1a) {
-                        f1a f1aVar = (f1a) o0aVar;
-                        ArrayList arrayList2 = f1aVar.d0;
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((i0a) arrayList2.get(i2)).b == pageBlock) {
-                                int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = f1aVar.q0;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    f1aVar.q0 = null;
-                                }
-                                if (f1aVar.g0 == max && f1aVar.h0 == 0.0f) {
-                                    return;
-                                }
-                                f1aVar.g0 = max;
-                                f1aVar.h0 = 0.0f;
-                                f1aVar.i0 = false;
-                                f1aVar.j0 = false;
-                                View view = f1aVar.b0;
-                                if (view != null) {
-                                    view.invalidate();
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // zs8
-    public final CharSequence i(int i) {
-        return null;
-    }
-
-    @Override // zs8
-    public final int j() {
-        return this.b.size();
     }
 }

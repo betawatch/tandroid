@@ -1,37 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum ohf implements hbe {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class ohf {
+    public final /* synthetic */ lg1 a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ohf(int i) {
-        this.a = i;
+    public ohf(lg1 lg1Var) {
+        this.a = lg1Var;
     }
 
-    @Override // hbe
-    public final int zza() {
-        return this.a;
+    public final void a() {
+        lg1 lg1Var = this.a;
+        hkf hkfVar = lg1Var.e;
+        if (hkfVar != null) {
+            try {
+                fr9 fr9Var = lg1Var.j;
+                if (fr9Var != null) {
+                    fr9Var.u();
+                }
+                wjf wjfVar = (wjf) hkfVar;
+                Parcel R = wjfVar.R();
+                int i = hsf.a;
+                R.writeInt(0);
+                wjfVar.V(R, 1);
+            } catch (RemoteException e) {
+                lg1.m.a(e, "Unable to call %s on %s.", "onConnected", hkf.class.getSimpleName());
+            }
+            tee teeVar = lg1Var.l;
+            if (teeVar != null) {
+                jq2.K((jq2) teeVar.b, new qth(new kv8(3)));
+            }
+        }
     }
 }

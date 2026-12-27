@@ -1,35 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class gw9 extends xrc {
-    public static final /* synthetic */ int b = 0;
+public final class gw9 implements aqd {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+    public final /* synthetic */ Object c;
 
-    static {
-        xrc.h(new gw9());
+    public gw9(StaticLayout staticLayout, Rect rect) {
+        this.b = staticLayout;
+        this.c = rect;
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        hw9 hw9Var = (hw9) view;
-        mn0 mn0Var = (mn0) yrcVar.H;
-        zx9 zx9Var = (zx9) yrcVar.I;
-        hw9Var.a = mn0Var;
-        hw9Var.w = zx9Var;
-        hw9Var.x = uo6.a0;
-        hw9Var.c(mn0Var);
+    @Override // aqd
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (StaticLayout) obj;
+            default:
+                p8f p8fVar = (p8f) obj;
+                q8f q8fVar = p8fVar.h;
+                if (q8fVar != null) {
+                    return q8fVar;
+                }
+                q8f q8fVar2 = new q8f(p8fVar);
+                p8fVar.h = q8fVar2;
+                return q8fVar2;
+        }
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new hw9(context, z6cVar);
+    @Override // aqd
+    public final Rect c() {
+        switch (this.a) {
+            case 0:
+                return (Rect) this.c;
+            default:
+                return null;
+        }
     }
 
-    @Override // xrc
-    public final boolean f() {
-        return false;
+    @Override // aqd
+    public final CharSequence getPrefix() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // aqd
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((s3a) this.c).a0;
+        }
+    }
+
+    @Override // aqd
+    public final CharSequence getText() {
+        switch (this.a) {
+            case 0:
+                StaticLayout staticLayout = (StaticLayout) this.b;
+                if (staticLayout != null) {
+                    return staticLayout.getText();
+                }
+                return null;
+            default:
+                Layout a = a();
+                if (a != null) {
+                    return a.getText();
+                }
+                return null;
+        }
+    }
+
+    @Override // aqd
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                s3a s3aVar = (s3a) this.c;
+                return (s3aVar.Y - s3aVar.p0) + ((p8f) this.b).b;
+        }
+    }
+
+    @Override // aqd
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((s3a) this.c).Z + ((p8f) this.b).c;
+        }
+    }
+
+    public gw9(s3a s3aVar, p8f p8fVar) {
+        this.c = s3aVar;
+        this.b = p8fVar;
     }
 }

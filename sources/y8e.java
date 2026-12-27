@@ -1,51 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class y8e extends f9e {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ f9e w;
+public final /* synthetic */ class y8e implements zb6, yb6 {
+    public final /* synthetic */ l9e a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+    public final /* synthetic */ j9e c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y8e(f9e f9eVar, int i, int i2) {
-        super((byte) 4);
-        this.w = f9eVar;
-        this.r = i;
-        this.s = i2;
+    public /* synthetic */ y8e(l9e l9eVar, TL_stories.StoryItem storyItem, j9e j9eVar) {
+        this.a = l9eVar;
+        this.b = storyItem;
+        this.c = j9eVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        nsf.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // zb6
+    public final void a(String str) {
+        an.h3(new nbb((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 19));
     }
 
-    @Override // vqd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // vqd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // vqd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // f9e, java.util.List
-    /* renamed from: z */
-    public final f9e subList(int i, int i2) {
-        nsf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // yb6
+    public final void n(Exception exc) {
+        an.h3(new yob((Object) this.a, (Object) this.b, (Object) this.c, (byte) 21));
     }
 }

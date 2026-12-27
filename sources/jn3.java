@@ -1,198 +1,83 @@
 // default package
 
-import android.os.Bundle;
 import android.view.View;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.CheckBox;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jn3 implements View.OnClickListener {
+public final /* synthetic */ class jn3 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eq3 b;
+    public final /* synthetic */ zp3 b;
 
-    public /* synthetic */ jn3(eq3 eq3Var, byte b) {
+    public /* synthetic */ jn3(zp3 zp3Var, byte b) {
         this.a = b;
-        this.b = eq3Var;
+        this.b = zp3Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        to3 to3Var;
-        to3 to3Var2;
-        ArrayList arrayList;
-        int i = 0;
-        byte b = 1;
-        switch (this.a) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        zp3 zp3Var = this.b;
+        switch (b) {
             case 0:
-                eq3 eq3Var = this.b;
-                eq3Var.s5(true, false, true, false);
-                eq3Var.c0.b(true);
-                cn.h3(new en3(eq3Var, (byte) 24), 100L);
+                ArrayList arrayList = zp3Var.N2;
+                if (zp3Var.getParentActivity() == null) {
+                    break;
+                } else {
+                    boolean z = !arrayList.isEmpty();
+                    boolean z2 = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        long longValue = ((Long) arrayList.get(i)).longValue();
+                        if (z && longValue != zp3Var.getUserConfig().e()) {
+                            z = false;
+                        }
+                        if (dm3.B(longValue)) {
+                            z2 = false;
+                        }
+                        TLRPC.Chat O0 = zp3Var.getMessagesController().O0(Long.valueOf(-longValue));
+                        if (O0 != null && !yg2.B(O0)) {
+                            z2 = false;
+                        }
+                    }
+                    boolean z3 = zp3Var.G3() && zp3Var.N2();
+                    if (z3) {
+                        ArrayList arrayList2 = zp3Var.I2;
+                        int size = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                Object obj = arrayList2.get(i2);
+                                i2++;
+                                if (((t17) obj).b()) {
+                                    z3 = false;
+                                }
+                            }
+                        }
+                    }
+                    ArrayList arrayList3 = zp3Var.I2;
+                    boolean z4 = arrayList3 != null && arrayList3.size() > 1;
+                    y66 K = y66.K(zp3Var, view);
+                    K.l(R.drawable.msg_sendfile, qo6.M0(z4 ? 2131745191 : 2131745192, null), new zm3(zp3Var, (byte) 22), z3);
+                    K.b(R.drawable.input_notify_off, qo6.M0(2131745139, null), new zm3(zp3Var, (byte) 23), false);
+                    K.l(R.drawable.msg_calendar2, qo6.M0(z ? 2131745070 : 2131745421, null), new lfe((byte) 15, zp3Var, z), z2);
+                    K.c0();
+                    break;
+                }
                 break;
             case 1:
-                eq3 eq3Var2 = this.b;
-                if (eq3Var2.K0 && (to3Var = eq3Var2.I0) != null && !to3Var.g()) {
-                    eq3Var2.Z4(true, true);
-                    break;
-                } else {
-                    eq3Var2.t5();
-                    break;
-                }
+                zp3 zp3Var2 = this.b;
+                zp3Var2.S4(zp3Var2.N2, e38.o1, true, true, null);
                 break;
             case 2:
-                eq3 eq3Var3 = this.b;
-                if (eq3Var3.K0 && (to3Var2 = eq3Var3.I0) != null && !to3Var2.g()) {
-                    eq3Var3.Z4(true, true);
-                    break;
-                } else {
-                    eq3Var3.t5();
-                    break;
-                }
-                break;
-            case 3:
-                eq3 eq3Var4 = this.b;
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", eq3Var4.d3);
-                eq3Var4.presentFragment(new at2(bundle));
-                break;
-            case 4:
-                eq3 eq3Var5 = this.b;
-                ArrayList arrayList2 = eq3Var5.N2;
-                if (eq3Var5.H2 != null && !arrayList2.isEmpty()) {
-                    eq3Var5.R2 = false;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (i < arrayList2.size()) {
-                        arrayList3.add(ps7.a(((Long) arrayList2.get(i)).longValue(), 0L));
-                        i++;
-                    }
-                    eq3Var5.H2.t(eq3Var5, arrayList3, eq3Var5.G1.getFieldText(), false, eq3Var5.O2, eq3Var5.P2, eq3Var5.Q2, null);
-                    break;
-                }
-                break;
-            case 5:
-                this.b.H3(true);
-                break;
-            case 6:
-                this.b.finishPreviewFragment();
-                break;
-            case 7:
-                eq3 eq3Var6 = this.b;
-                eq3Var6.D0.setIsEditing(false);
-                eq3Var6.l5(false);
-                break;
-            case 8:
-                eq3 eq3Var7 = this.b;
-                eq3Var7.showDialog(new a19((e) eq3Var7, 2, true));
-                break;
-            case 9:
-                eq3 eq3Var8 = this.b;
-                eq3Var8.getContactsController().B();
-                eq3Var8.n5();
-                break;
-            case 10:
-                this.b.M4(view);
-                break;
-            case 11:
-                eq3 eq3Var9 = this.b;
-                if (eq3Var9.G3() && (arrayList = eq3Var9.I2) != null && !arrayList.isEmpty() && eq3Var9.getParentActivity() != null) {
-                    l17 l17Var = (l17) eq3Var9.I2.get(0);
-                    mo3 mo3Var = eq3Var9.G1;
-                    CharSequence fieldText = mo3Var != null ? mo3Var.getFieldText() : l17Var.a;
-                    ArrayList arrayList4 = eq3Var9.I2;
-                    int size = arrayList4.size();
-                    while (i < size) {
-                        Object obj = arrayList4.get(i);
-                        i++;
-                        ((l17) obj).a = fieldText;
-                    }
-                    PhotoViewer.r0().U1(null, eq3Var9, eq3Var9.getResourceProvider());
-                    PhotoViewer.r0().z7 = true;
-                    PhotoViewer.r0().A7 = fieldText;
-                    ArrayList arrayList5 = new ArrayList(eq3Var9.I2);
-                    boolean[] zArr = new boolean[eq3Var9.I2.size()];
-                    Arrays.fill(zArr, true);
-                    PhotoViewer.r0().p1(arrayList5, 0, 0, false, new hp3(eq3Var9, zArr), null);
-                    PhotoViewer r0 = PhotoViewer.r0();
-                    r0.i4 = true;
-                    CheckBox checkBox = r0.R0;
-                    if (checkBox != null) {
-                        checkBox.setVisibility(8);
-                    }
-                    PhotoViewer.CounterView counterView = r0.S0;
-                    if (counterView != null) {
-                        counterView.setVisibility(8);
-                        break;
-                    }
-                }
-                break;
-            case 12:
-                this.b.p4();
-                break;
-            case 13:
-                this.b.u4();
-                break;
-            case 14:
-                this.b.w4();
-                break;
-            case 15:
-                eq3 eq3Var10 = this.b;
-                eq3Var10.showDialog((h01) el.l(eq3Var10.getParentActivity(), uo6.M0(2131751161, null), uo6.M0(2131751166, null), null, new fn3(eq3Var10, (byte) 1), new en3(eq3Var10, (byte) 6), false, false, eq3Var10.getResourceProvider()).b);
-                break;
-            case 16:
-                this.b.z4();
-                break;
-            case 17:
-                this.b.A4();
-                break;
-            case 18:
-                eq3 eq3Var11 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment.n0 = true;
-                eq3Var11.presentFragment(premiumPreviewFragment);
-                cn.h3(new en3(eq3Var11, (byte) 20), 250L);
-                break;
-            case 19:
-                this.b.O4();
-                break;
-            case 20:
-                this.b.q4();
-                break;
-            case 21:
-                eq3 eq3Var12 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment2.n0 = true;
-                eq3Var12.presentFragment(premiumPreviewFragment2);
-                cn.h3(new en3(eq3Var12, (byte) 3), 250L);
-                break;
-            case 22:
-                eq3 eq3Var13 = this.b;
-                eq3Var13.presentFragment(new ba1());
-                cn.h3(new en3(eq3Var13, b), 250L);
-                break;
-            case 23:
-                this.b.N4();
-                break;
-            case 24:
-                this.b.D4();
-                break;
-            case 25:
-                this.b.r4();
-                break;
-            case 26:
-                eq3 eq3Var14 = this.b;
-                k31.u(eq3Var14.getParentActivity(), eq3Var14.getMessagesController().r4.D2.f);
-                break;
-            case 27:
-                this.b.s4();
+                zp3Var.M4(view);
                 break;
             default:
-                this.b.X3();
+                zp3Var.getContactsController().B();
+                zp3Var.n5();
                 break;
         }
+        return true;
     }
 }

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class c3f implements k68 {
-    public static final c3f a = new c3f();
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class c3f implements z2f {
+    public final /* synthetic */ WallpapersListActivity a;
+
+    public c3f(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // z2f
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        jud judVar = new jud(new h3f(file, file, ""), bitmap, false);
+        judVar.p1(0L);
+        this.a.presentFragment(judVar, z);
+    }
+
+    @Override // z2f
+    public final void a() {
     }
 }

@@ -1,21 +1,9 @@
 // default package
 
-import java.io.Closeable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class hke {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                b8f.a(th, th2);
-            }
-        }
-    }
+public interface hke {
+    jke a(Context context, lq2 lq2Var, boolean z, gl2 gl2Var);
 }

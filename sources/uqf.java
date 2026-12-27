@@ -1,164 +1,204 @@
 // default package
 
-import java.util.Arrays;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class uqf {
-    public static final uqf f = new uqf(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
-
-    public uqf(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
-    }
-
-    public static uqf b() {
-        return new uqf(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        if (!this.e) {
-            pod.b();
+public abstract class uqf {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                a(sb, i, str, it.next());
+            }
             return;
         }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
-        }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final void c(yce yceVar) {
-        if (this.a != 0) {
-            yceVar.getClass();
-            qaf qafVar = (qaf) yceVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    long longValue = ((Long) obj).longValue();
-                    qafVar.c(i3, 0);
-                    qafVar.d(longValue);
-                } else if (i4 == 1) {
-                    long longValue2 = ((Long) obj).longValue();
-                    qafVar.c(i3, 1);
-                    qafVar.j(longValue2);
-                } else if (i4 == 2) {
-                    yceVar.h(i3, (x9f) obj);
-                } else if (i4 == 3) {
-                    qafVar.c(i3, 3);
-                    ((uqf) obj).c(yceVar);
-                    qafVar.c(i3, 4);
-                } else if (i4 != 5) {
-                    qac.k(new ahf("Protocol message tag had invalid wire type."));
-                    return;
-                } else {
-                    int intValue = ((Integer) obj).intValue();
-                    qafVar.c(i3, 5);
-                    qafVar.l(intValue);
-                }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                a(sb, i, str, (Map.Entry) it2.next());
             }
+            return;
         }
-    }
-
-    public final int d() {
-        int n;
-        int i = this.d;
-        if (i != -1) {
-            return i;
-        }
+        sb.append('\n');
         int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            int i4 = this.b[i3];
-            int i5 = i4 >>> 3;
-            int i6 = i4 & 7;
-            if (i6 == 0) {
-                n = qaf.n(i5, ((Long) this.c[i3]).longValue());
-            } else if (i6 == 1) {
-                ((Long) this.c[i3]).getClass();
-                n = qaf.r(i5);
-            } else if (i6 == 2) {
-                n = qaf.i(i5, (x9f) this.c[i3]);
-            } else if (i6 == 3) {
-                i2 = ((uqf) this.c[i3]).d() + (qaf.m(i5) << 1) + i2;
-            } else {
-                if (i6 != 5) {
-                    wfa.q(new ahf("Protocol message tag had invalid wire type."));
-                    return 0;
-                }
-                ((Integer) this.c[i3]).getClass();
-                n = qaf.v(i5);
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            cpf cpfVar = cpf.c;
+            sb.append(geh.a(new cpf(((String) obj).getBytes(dvf.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof cpf) {
+            sb.append(": \"");
+            sb.append(geh.a((cpf) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof uuf) {
+            sb.append(" {");
+            b((uuf) obj, sb, i + 2);
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
             }
-            i2 = n + i2;
-        }
-        this.d = i2;
-        return i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof uqf)) {
-            return false;
-        }
-        uqf uqfVar = (uqf) obj;
-        int i = this.a;
-        if (i == uqfVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = uqfVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = uqfVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
+        } else {
+            if (!(obj instanceof Map.Entry)) {
+                sb.append(": ");
+                sb.append(obj.toString());
+                return;
+            }
+            sb.append(" {");
+            Map.Entry entry = (Map.Entry) obj;
+            int i4 = i + 2;
+            a(sb, i4, "key", entry.getKey());
+            a(sb, i4, "value", entry.getValue());
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
                 i2++;
             }
         }
-        return false;
+        sb.append("}");
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
+    
+        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
+    
+        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
+    
+        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
+    
+        r9 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void b(uuf uufVar, StringBuilder sb, int i) {
+        Object b;
+        String c;
+        boolean equals;
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        TreeSet treeSet = new TreeSet();
+        for (Method method : uufVar.getClass().getDeclaredMethods()) {
+            hashMap2.put(method.getName(), method);
+            if (method.getParameterTypes().length == 0) {
+                hashMap.put(method.getName(), method);
+                if (method.getName().startsWith("get")) {
+                    treeSet.add(method.getName());
+                }
+            }
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            Object obj = "";
+            String replaceFirst = str.replaceFirst("get", "");
+            boolean z = true;
+            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
+                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String n = sw2.n(4, 1, replaceFirst);
+                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
+                Method method2 = (Method) hashMap.get(str);
+                if (method2 != null && method2.getReturnType().equals(List.class)) {
+                    c = c(concat);
+                    b = uuf.b(method2, uufVar, new Object[0]);
+                    a(sb, i, c, b);
+                }
+            }
+            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
+                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String n2 = sw2.n(3, 1, replaceFirst);
+                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
+                Method method3 = (Method) hashMap.get(str);
+                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
+                    a(sb, i, c(concat2), uuf.b(method3, uufVar, new Object[0]));
+                }
+            }
+            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
+                if (replaceFirst.endsWith("Bytes")) {
+                    String n3 = sw2.n(5, 0, replaceFirst);
+                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
+                    }
+                }
+                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String substring = replaceFirst.substring(1);
+                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
+                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
+                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
+                if (method4 != null) {
+                    b = uuf.b(method4, uufVar, new Object[0]);
+                    if (method5 == null) {
+                        if (!(b instanceof Boolean)) {
+                            if (!(b instanceof Integer)) {
+                                if (!(b instanceof Float)) {
+                                    if (!(b instanceof Double)) {
+                                        if (!(b instanceof String)) {
+                                            if (b instanceof cpf) {
+                                                obj = cpf.c;
+                                            } else {
+                                                equals = !(b instanceof hlf) ? false : false;
+                                            }
+                                        }
+                                        equals = b.equals(obj);
+                                    }
+                                }
+                            }
+                        }
+                        if (equals) {
+                            z = false;
+                        }
+                    } else {
+                        z = ((Boolean) uuf.b(method5, uufVar, new Object[0])).booleanValue();
+                    }
+                    if (z) {
+                        c = c(concat3);
+                        a(sb, i, c, b);
+                    }
+                }
+            }
         }
-        return i6 + i3;
+        z9g z9gVar = uufVar.zzjp;
+        if (z9gVar != null) {
+            for (int i2 = 0; i2 < z9gVar.a; i2++) {
+                a(sb, i, String.valueOf(z9gVar.b[i2] >>> 3), z9gVar.c[i2]);
+            }
+        }
+    }
+
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 }

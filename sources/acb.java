@@ -1,82 +1,37 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class acb implements View.OnClickListener {
+public final /* synthetic */ class acb implements ve {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mcb b;
+    public final /* synthetic */ geb b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    public /* synthetic */ acb(mcb mcbVar, byte b) {
+    public /* synthetic */ acb(geb gebVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = mcbVar;
+        this.b = gebVar;
+        this.c = tL_starGiftUnique;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        kcb kcbVar;
+    @Override // ve
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        mcb mcbVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        geb gebVar = this.b;
         switch (b) {
             case 0:
-                if (mcbVar.T.getAlpha() >= 1.0f) {
-                    mcbVar.k0.run();
-                    break;
-                }
-                break;
-            case 1:
-                if (mcbVar.T.getAlpha() >= 1.0f) {
-                    mcbVar.k0.run();
-                    break;
-                }
-                break;
-            case 2:
-                mcbVar.c((ccb) view);
-                break;
-            case 3:
-                mcbVar.c((ccb) view);
+                f31 h = dfVar.h(-1, true, true);
+                h.d();
+                hfd hfdVar = new hfd();
+                hfdVar.stargift = gebVar.t1();
+                hfdVar.resell_amount = TL_stars.StarsAmount.ofStars(0L);
+                ConnectionsManager.getInstance(gebVar.a).sendRequest(hfdVar, new ui8((Object) gebVar, (Object) h, (Object) tL_starGiftUnique, (byte) 19));
                 break;
             default:
-                kcb kcbVar2 = (kcb) view;
-                if (!kcbVar2.n) {
-                    TL_stars.StarGift starGift = kcbVar2.r;
-                    if (starGift == null) {
-                        starGift = null;
-                    }
-                    boolean z = true;
-                    if (starGift != null && !kcbVar2.s) {
-                        kcbVar2.a(null, true);
-                        mcbVar.e(true);
-                        break;
-                    } else {
-                        int i = 0;
-                        while (true) {
-                            kcb[] kcbVarArr = mcbVar.n;
-                            if (i < kcbVarArr.length && (kcbVar = kcbVarArr[i]) != view) {
-                                if (kcbVar != null) {
-                                    TL_stars.StarGift starGift2 = kcbVar.r;
-                                    if (starGift2 == null) {
-                                        starGift2 = null;
-                                    }
-                                    if (starGift2 != null) {
-                                        z = false;
-                                    }
-                                }
-                                i++;
-                            }
-                        }
-                        mcbVar.j0.a(new ut9(mcbVar, kcbVar2, (byte) 18), Boolean.valueOf(z));
-                        break;
-                    }
-                } else {
-                    Runnable runnable = mcbVar.l0;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
+                g31.w(gebVar.getContext(), "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
                 break;
         }
     }

@@ -1,32 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class du0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iu0 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class du0 extends xrc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        xrc.h(new du0());
+    public /* synthetic */ du0(iu0 iu0Var, byte b) {
+        this.a = b;
+        this.b = iu0Var;
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        eu0 eu0Var = (eu0) view;
-        qoc qocVar = (qoc) yrcVar.H;
-        eu0Var.a.setText(qocVar.b);
-        eu0Var.b.setText(qocVar.c);
-        if (eu0Var.c != z) {
-            eu0Var.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        iu0 iu0Var = this.b;
+        switch (b) {
+            case 0:
+                iu0Var.t0();
+                break;
+            default:
+                iu0Var.getSendMessagesHelper().q0(upa.b("/start", iu0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                break;
         }
-        eu0Var.c = z;
-        eu0Var.setWillNotDraw(!z);
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new eu0(context);
     }
 }

@@ -1,28 +1,53 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_stories_getPeerStories;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class kpb {
-    public int a;
-    public View b;
+public final /* synthetic */ class kpb implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mpb b;
 
-    public kpb() {
-        ConnectionsManager.generateClassGuid();
+    public /* synthetic */ kpb(mpb mpbVar, byte b) {
+        this.a = b;
+        this.b = mpbVar;
     }
 
-    public final void a(long j, View view, ipb ipbVar) {
-        int i = yuc.w0;
-        this.a = i;
-        this.b = view;
-        cq7 w1 = cq7.w1(i);
-        w1.S1().g0(j, true);
-        view.invalidate();
-        TLMethod_stories_getPeerStories tLMethod_stories_getPeerStories = new TLMethod_stories_getPeerStories();
-        tLMethod_stories_getPeerStories.peer = cq7.w1(this.a).n1(j);
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_stories_getPeerStories, new ow2(this, j, view, ipbVar, w1, (byte) 3));
+    @Override // qhe
+    public final void a(Object obj) {
+        byte b = this.a;
+        mpb mpbVar = this.b;
+        switch (b) {
+            case 0:
+                urb urbVar = mpbVar.c;
+                urbVar.c0 = (TLRPC.Document) obj;
+                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
+                TLRPC.Document document = urbVar.c0;
+                int i = kq7.A5;
+                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                tL_inputDocument.id = document.id;
+                tL_inputDocument.access_hash = document.access_hash;
+                tL_inputDocument.file_reference = document.file_reference;
+                tL_inputFileStoryDocument.doc = tL_inputDocument;
+                mpbVar.c(tL_inputFileStoryDocument);
+                break;
+            default:
+                sje sjeVar = (sje) obj;
+                mpbVar.J = sjeVar;
+                mpbVar.I.r0 = sjeVar;
+                mpbVar.H = sjeVar.r / 1000;
+                if (!sjeVar.b()) {
+                    if (new File(mpbVar.I.r0.o).renameTo(new File(mpbVar.e))) {
+                        hk4.I(mpbVar.Q.a).k0(false, 33554432, mpbVar.e, false);
+                        break;
+                    }
+                } else {
+                    MediaController.x().e0(mpbVar.I, false, false, false);
+                    break;
+                }
+                break;
+        }
     }
 }

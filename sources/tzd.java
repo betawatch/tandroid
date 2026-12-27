@@ -1,34 +1,30 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tzd extends dyd {
-    public final /* synthetic */ xzd r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tzd(xzd xzdVar) {
-        super((byte) 2);
-        this.r = xzdVar;
+public enum tzd extends u0e {
+    public tzd() {
+        super("Comment", 46);
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        xzd xzdVar = this.r;
-        wxf.a(i, xzdVar.w);
-        Object[] objArr = xzdVar.s;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.w;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        uxd uxdVar = eydVar.n;
+        char i = in1Var.i();
+        if (i == 0) {
+            eydVar.m(this);
+            in1Var.a();
+            uxdVar.e.append((char) 65533);
+        } else if (i == '-') {
+            eydVar.a(u0e.o0);
+        } else {
+            if (i != 65535) {
+                uxdVar.e.append(in1Var.g('-', 0));
+                return;
+            }
+            eydVar.l(this);
+            eydVar.i();
+            eydVar.c = u0e.a;
+        }
     }
 }

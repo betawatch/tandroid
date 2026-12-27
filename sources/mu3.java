@@ -1,33 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mu3 implements Runnable {
+public final /* synthetic */ class mu3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vu3 b;
+    public final /* synthetic */ ru3 b;
 
-    public /* synthetic */ mu3(vu3 vu3Var, byte b) {
+    public /* synthetic */ mu3(ru3 ru3Var, byte b) {
         this.a = b;
-        this.b = vu3Var;
+        this.b = ru3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final void a(final float f) {
         byte b = this.a;
-        vu3 vu3Var = this.b;
+        final ru3 ru3Var = this.b;
         switch (b) {
             case 0:
-                vu3Var.h = true;
-                vu3Var.d(null);
-                break;
-            case 1:
-                vu3Var.d(null);
-                break;
-            case 2:
-                vu3Var.d(null);
+                final byte b2 = 0;
+                ru3Var.f.post(new Runnable() { // from class: lu3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        float f2 = f;
+                        ru3 ru3Var2 = ru3Var;
+                        switch (b3) {
+                            case 0:
+                                if (!ru3Var2.i) {
+                                    ru3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!ru3Var2.i) {
+                                    ru3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                vu3Var.f(2, "I recorded it this morning on my way to the office.");
+                final byte b3 = 1;
+                ru3Var.f.post(new Runnable() { // from class: lu3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        float f2 = f;
+                        ru3 ru3Var2 = ru3Var;
+                        switch (b32) {
+                            case 0:
+                                if (!ru3Var2.i) {
+                                    ru3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!ru3Var2.i) {
+                                    ru3Var2.d.g(f2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

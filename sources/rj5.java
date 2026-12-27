@@ -1,21 +1,11 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class rj5 extends q99 {
-    public final /* synthetic */ ul5 w1;
+public final class rj5 implements im5 {
+    public final /* synthetic */ pl5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rj5(ul5 ul5Var, LaunchActivity launchActivity, nk5 nk5Var, dl5 dl5Var, qj5 qj5Var) {
-        super(launchActivity, nk5Var, dl5Var, qj5Var);
-        this.w1 = ul5Var;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.w1.b.invalidate();
+    public rj5(pl5 pl5Var) {
+        this.a = pl5Var;
     }
 }

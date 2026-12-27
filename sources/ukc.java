@@ -1,30 +1,34 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ukc {
-    public static final ukc a;
-    public static final ukc b;
-    public static final ukc c;
-    public static final /* synthetic */ ukc[] d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        ukc ukcVar = new ukc("TOP", 0);
-        a = ukcVar;
-        ukc ukcVar2 = new ukc("LEFT", 1);
-        b = ukcVar2;
-        ukc ukcVar3 = new ukc("BOTTOM", 2);
-        c = ukcVar3;
-        d = new ukc[]{ukcVar, ukcVar2, ukcVar3};
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ukc extends TLObject {
+    public int pts;
+    public int pts_count;
+
+    public static ukc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ukc) TLObject.TLdeserialize("messages.affectedMessages", -2066640507 != i ? null : new ukc(), inputSerializedData, i, z);
     }
 
-    public static ukc valueOf(String str) {
-        return (ukc) Enum.valueOf(ukc.class, str);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.affectedMessages";
     }
 
-    public static ukc[] values() {
-        return (ukc[]) d.clone();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2066640507);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

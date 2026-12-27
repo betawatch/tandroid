@@ -1,27 +1,82 @@
 // default package
 
-import java.util.List;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class n93 {
-    public static final e81 c = new e81(new n61(2), gy7.b);
-    public static final n93 d;
-    public static final String e;
-    public static final String f;
-    public final zp9 a;
-    public final long b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class n93 extends DataSetObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        zv4 zv4Var = x06.b;
-        d = new n93(0L, zp9.e);
-        String str = swc.a;
-        e = "0";
-        f = "1";
+    public /* synthetic */ n93(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public n93(long j, List list) {
-        this.a = x06.x(c, list);
-        this.b = j;
+    @Override // android.database.DataSetObserver
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                izb izbVar = (izb) obj;
+                izbVar.a = true;
+                izbVar.notifyDataSetChanged();
+                break;
+            case 1:
+                sk6 sk6Var = (sk6) obj;
+                if (sk6Var.S.isShowing()) {
+                    sk6Var.f();
+                    break;
+                }
+                break;
+            case 2:
+                e99 e99Var = (e99) obj;
+                ProfileActivity profileActivity = e99Var.n;
+                int realCount = profileActivity.r0.getRealCount();
+                if (profileActivity.E0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.Q.I) {
+                    profileActivity.E0 = (byte) 1;
+                }
+                byte b2 = 0;
+                e99Var.a(false);
+                e99Var.b(1.0f);
+                if (profileActivity.u0 != null) {
+                    if (!profileActivity.W0.y()) {
+                        e99Var.c();
+                        break;
+                    } else {
+                        an.i3(new d99(e99Var, b2), 500L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ((poe) obj).f();
+                break;
+        }
+    }
+
+    @Override // android.database.DataSetObserver
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                izb izbVar = (izb) obj;
+                izbVar.a = false;
+                izbVar.notifyDataSetInvalidated();
+                break;
+            case 1:
+                ((sk6) obj).dismiss();
+                break;
+            case 2:
+            default:
+                super.onInvalidated();
+                break;
+            case 3:
+                ((poe) obj).f();
+                break;
+        }
     }
 }

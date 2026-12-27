@@ -1,118 +1,143 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fjc extends g76 {
-    public boolean e;
-    public final /* synthetic */ gjc f;
+public final /* synthetic */ class fjc implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    public fjc(gjc gjcVar) {
-        this.f = gjcVar;
+    public /* synthetic */ fjc(byte b) {
+        this.a = b;
     }
 
-    @Override // g76
-    public final void a(RecyclerView recyclerView, vo9 vo9Var) {
-        super.a(recyclerView, vo9Var);
-        vo9Var.a.setPressed(false);
-    }
-
-    @Override // g76
-    public final int f(RecyclerView recyclerView, vo9 vo9Var) {
-        gjc gjcVar = this.f;
-        ArrayList arrayList = gjcVar.b;
-        int m = g76.m(0, 0);
-        int b = vo9Var.b();
-        if (b >= 0 && b < arrayList.size() && ((zic) arrayList.get(b)).c != null && fh2.y(15, gjcVar.e())) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((zic) arrayList.get(b)).c;
-            if (gjcVar.e0.isEmpty()) {
-                View view = vo9Var.a;
-                if ((view instanceof djc) && tL_forumTopic.id == 1) {
-                    this.e = true;
-                    ((djc) view).setSliding(true);
-                    return g76.m(0, 4);
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        v9c v9cVar = null;
+        m3c m3cVar = null;
+        y8c y8cVar = null;
+        j2c j2cVar = null;
+        o1c o1cVar = null;
+        t7c t7cVar = null;
+        s7c s7cVar = null;
+        a6c a6cVar = null;
+        wjc wjcVar = null;
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_contact.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.TL_sponsoredPeer.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                if (-75283823 != i) {
+                    int i2 = v9c.a;
+                } else {
+                    v9cVar = new v9c();
+                    v9cVar.peers = new ArrayList<>();
                 }
-            }
-            if (tL_forumTopic.pinned) {
-                return g76.m(3, 0);
-            }
-        }
-        return m;
-    }
-
-    @Override // g76
-    public final boolean l() {
-        return !this.f.e0.isEmpty();
-    }
-
-    @Override // g76
-    public final boolean o(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2) {
-        int b;
-        gjc gjcVar = this.f;
-        ArrayList arrayList = gjcVar.b;
-        if (vo9Var.f != vo9Var2.f || (b = vo9Var2.b()) < 0 || b >= arrayList.size() || ((zic) arrayList.get(b)).c == null || !((zic) arrayList.get(b)).c.pinned) {
-            return false;
-        }
-        yic yicVar = gjcVar.r;
-        int b2 = vo9Var.b();
-        int b3 = vo9Var2.b();
-        gjc gjcVar2 = yicVar.d;
-        ArrayList arrayList2 = gjcVar2.b;
-        arrayList2.add(b3, (zic) arrayList2.remove(b2));
-        eo9 itemAnimator = gjcVar2.R.getItemAnimator();
-        vic vicVar = gjcVar2.M0;
-        if (itemAnimator != vicVar) {
-            gjcVar2.R.setItemAnimator(vicVar);
-        }
-        yicVar.j(b2, b3);
-        return true;
-    }
-
-    @Override // g76
-    public final void q(vo9 vo9Var, int i) {
-        gjc gjcVar = this.f;
-        if (i != 0) {
-            gjcVar.R.P0(false);
-            vo9Var.a.setPressed(true);
-            return;
-        }
-        ArrayList arrayList = gjcVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((zic) arrayList.get(i2)).c;
-            if (tL_forumTopic != null && tL_forumTopic.pinned) {
-                arrayList2.add(Integer.valueOf(tL_forumTopic.id));
-            }
-        }
-        gjcVar.getMessagesController().m4.x(arrayList2, gjcVar.a);
-    }
-
-    @Override // g76
-    public final void r(vo9 vo9Var) {
-        if (vo9Var != null) {
-            djc djcVar = (djc) vo9Var.a;
-            TLRPC.TL_forumTopic tL_forumTopic = djcVar.Q;
-            gjc gjcVar = this.f;
-            if (tL_forumTopic != null) {
-                gic gicVar = gjcVar.getMessagesController().m4;
-                long j = gjcVar.a;
-                TLRPC.TL_forumTopic tL_forumTopic2 = djcVar.Q;
-                gicVar.B(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
-            }
-            gjcVar.g1 = djcVar;
-            tic ticVar = gjcVar.R;
-            boolean z = !djcVar.Q.hidden;
-            int i = ejc.r3;
-            ticVar.K1(z, djcVar);
-            gjcVar.h1(true, true);
-            TLRPC.TL_forumTopic tL_forumTopic3 = djcVar.f5;
-            if (tL_forumTopic3 != null) {
-                djcVar.setTopicIcon(tL_forumTopic3);
-            }
+                return (v9c) TLObject.TLdeserialize("topPeerCategoryPeers", v9cVar, inputSerializedData, i, z);
+            case 3:
+                if (-1310347068 != i) {
+                    int i3 = wjc.a;
+                } else {
+                    wjcVar = new wjc();
+                }
+                return (wjc) TLObject.TLdeserialize("feed.hiddenChannel", wjcVar, inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_help_country.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_help_peerColorOption.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.RecentMeUrl.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.StickerSetCovered.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.TL_availableReaction.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.TL_chatAdminWithInvites.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.TL_chatInviteImporter.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.DialogFilter.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                if (1653379620 != i) {
+                    int i4 = a6c.a;
+                } else {
+                    a6cVar = new a6c();
+                }
+                return (a6c) TLObject.TLdeserialize("missingInvitee", a6cVar, inputSerializedData, i, z);
+            case 14:
+                return TLRPC.TL_messageViews.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.savedDialog.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                if (-911191137 != i) {
+                    int i5 = s7c.a;
+                } else {
+                    s7cVar = new s7c();
+                }
+                return (s7c) TLObject.TLdeserialize("searchResultsCalendarPeriod", s7cVar, inputSerializedData, i, z);
+            case 17:
+                if (2137295719 != i) {
+                    int i6 = t7c.a;
+                } else {
+                    t7cVar = new t7c();
+                }
+                return (t7c) TLObject.TLdeserialize("searchResultPosition", t7cVar, inputSerializedData, i, z);
+            case 18:
+                return r7c.a(inputSerializedData, i, z);
+            case 19:
+                if (-177732982 != i) {
+                    int i7 = o1c.a;
+                } else {
+                    o1cVar = new o1c();
+                }
+                return (o1c) TLObject.TLdeserialize("bankCardOpenUrl", o1cVar, inputSerializedData, i, z);
+            case 20:
+                if (429997937 != i) {
+                    int i8 = j2c.a;
+                } else {
+                    j2cVar = new j2c();
+                }
+                return (j2c) TLObject.TLdeserialize("connectedBotStarRef", j2cVar, inputSerializedData, i, z);
+            case 21:
+                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                if (-753154979 != i) {
+                    int i9 = y8c.a;
+                } else {
+                    y8cVar = new y8c();
+                }
+                return (y8c) TLObject.TLdeserialize("starGiftActiveAuctionState", y8cVar, inputSerializedData, i, z);
+            case 23:
+                return TL_stars.TL_StarGiftAuctionAcquiredGift.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return toc.a(inputSerializedData, i, z);
+            case 26:
+                return TL_payments.starRefProgram.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_phone.groupCallDonor.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                if (-2132064081 != i) {
+                    int i10 = m3c.a;
+                } else {
+                    m3cVar = new m3c();
+                }
+                return (m3c) TLObject.TLdeserialize("groupCallStreamChannel", m3cVar, inputSerializedData, i, z);
+            default:
+                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

@@ -1,77 +1,35 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bk4 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hk4 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ bk4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public /* synthetic */ bk4(hk4 hk4Var, TLRPC.Document document, boolean z, byte b) {
+        this.a = b;
+        this.b = hk4Var;
+        this.c = document;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Document document = this.c;
+        hk4 hk4Var = this.b;
+        switch (b) {
             case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            rk4.g(e, true);
-                        }
-                        try {
-                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            rk4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            rk4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        rk4.g(e4, true);
-                    }
-                }
-                if (i == 2) {
-                    sz5.z().f();
-                    break;
-                }
+                hk4Var.g0(document, z);
                 break;
             default:
-                cq7.w1(this.b).p4(this.c, true);
+                hk4Var.d0(document, z);
                 break;
         }
-    }
-
-    public /* synthetic */ bk4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
     }
 }

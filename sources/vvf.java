@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vvf implements cvf {
-    public final kf6 a;
-    public final luf b;
+public final class vvf implements t68 {
+    public static final vvf a = new vvf();
 
-    public vvf(Context context, luf lufVar) {
-        this.b = lufVar;
-        r81 r81Var = r81.e;
-        fpc.b(context);
-        dpc c = fpc.a().c(r81Var);
-        if (r81.d.contains(new pa4("json"))) {
-            new kf6(new opf(c, (byte) 4));
-        }
-        this.a = new kf6(new opf(c, (byte) 5));
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
-    @Override // cvf
-    public final void a(tz tzVar) {
-        this.b.getClass();
-        ((epc) this.a.get()).a(tzVar.b ? jc0.a(tzVar.l()) : new jc0(null, tzVar.l(), v29.b, null), new qac((byte) 10));
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

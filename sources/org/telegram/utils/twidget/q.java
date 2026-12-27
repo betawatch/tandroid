@@ -1,8 +1,8 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class q implements ind, umd {
+public final /* synthetic */ class q implements x7f, i7f {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ int c;
@@ -13,12 +13,12 @@ public final /* synthetic */ class q implements ind, umd {
         this.c = i;
     }
 
-    @Override // umd
+    @Override // i7f
     public final void a(byte[] bArr) {
         ((WidgetEngineBackend) this.b).lambda$signal$3(this.c, bArr);
     }
 
-    @Override // ind
+    @Override // x7f
     public final Object run() {
         byte b = this.a;
         int i = this.c;

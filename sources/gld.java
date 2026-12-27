@@ -1,92 +1,63 @@
 // default package
 
-import android.util.Base64;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gld implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kld b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class gld extends neb {
+    public Paint[] r;
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ boolean w;
 
-    public /* synthetic */ gld(kld kldVar, byte b) {
-        this.a = b;
-        this.b = kldVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public gld(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
-    private final void a() {
-        kld kldVar = this.b;
-        kldVar.g();
-        synchronized (kldVar.a) {
-            if (kldVar.u) {
+    @Override // neb
+    public final void a() {
+        meb mebVar = new meb(this.s);
+        this.a = mebVar;
+        mebVar.N = e38.q1;
+        int i = 0;
+        mebVar.L = false;
+        mebVar.G = false;
+        mebVar.J = true;
+        mebVar.H = true;
+        mebVar.I = false;
+        mebVar.m = true;
+        mebVar.h = true;
+        if (this.w) {
+            mebVar.k = an.M(24.0f);
+        }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i >= paintArr.length) {
+                meb mebVar2 = this.a;
+                mebVar2.l = new v42(this, (byte) 11);
+                mebVar2.r = (byte) 17;
+                mebVar2.s = (byte) 18;
+                mebVar2.t = (byte) 19;
+                mebVar2.P = ord.A6;
+                mebVar2.c();
                 return;
             }
-            cn.h3(new gld(kldVar, (byte) 2), 1000L);
+            paintArr[i] = new Paint(1);
+            this.r[i].setColorFilter(new PorterDuffColorFilter(gr2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+            i++;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
-    
-        return;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                kld kldVar = this.b;
-                c86 c86Var = kldVar.p;
-                if (c86Var != null) {
-                    try {
-                        if (!wld.c.b()) {
-                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                        }
-                        c86Var.a.postMessage("{\"t\":\"close\"}");
-                    } catch (Exception unused) {
-                    }
-                }
-                kldVar.g();
-                return;
-            case 1:
-                this.b.c();
-                return;
-            case 2:
-                this.b.e();
-                return;
-            case 3:
-                a();
-                return;
-            default:
-                kld kldVar2 = this.b;
-                while (true) {
-                    synchronized (kldVar2.a) {
-                        c86 c86Var2 = kldVar2.p;
-                        if (!kldVar2.u && c86Var2 != null && kldVar2.r && !kldVar2.n.isEmpty()) {
-                            byte[] bArr = (byte[]) kldVar2.n.removeFirst();
-                            kldVar2.w -= bArr.length;
-                            try {
-                                if (!kldVar2.q) {
-                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
-                                    if (!wld.c.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    c86Var2.a.postMessage(str);
-                                } else {
-                                    if (!wld.a.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    c86Var2.a.postMessageWithPayload(new k11(new lkd(bArr)));
-                                }
-                            } catch (Exception e) {
-                                rk4.g(e, true);
-                                kldVar2.h();
-                                return;
-                            }
-                        }
-                    }
-                }
-                break;
-        }
+    @Override // neb
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

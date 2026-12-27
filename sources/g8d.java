@@ -1,138 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g8d extends View {
-    public StaticLayout a;
-    public final RectF b;
-    public final Paint c;
-    public final Paint d;
-    public String e;
-    public final TextPaint f;
-    public int h;
-    public boolean n;
-    public final Drawable r;
-    public final z5d s;
+public final class g8d extends TLMethod {
+    public TLRPC.MessagesFilter filter;
+    private int flags;
+    public int limit;
+    public int offset_id;
+    public TLRPC.InputPeer peer;
+    public TLRPC.InputPeer saved_peer_id;
 
-    public g8d(Activity activity) {
-        super(activity);
-        this.b = new RectF();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = 4;
-        this.n = false;
-        this.s = new z5d(this, (byte) 9);
-        textPaint.setTextSize(cn.M(15.0f));
-        textPaint.setColor(-1);
-        paint.setColor(mr2.p(-1, v28.F3));
-        paint2.setColor(mr2.p(-1, v28.m1));
-        Drawable drawable = activity.getDrawable(R.drawable.calls_decline);
-        this.r = drawable;
-        drawable.setBounds(0, 0, cn.M(24.0f), cn.M(24.0f));
-    }
-
-    public final void a() {
-        z5d z5dVar = this.s;
-        removeCallbacks(z5dVar);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        String h0 = cn.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
-        String str = this.e;
-        if (str == null || !str.equals(h0)) {
-            this.e = h0;
-            if (this.a == null) {
-                requestLayout();
-            }
-            String str2 = this.e;
-            TextPaint textPaint = this.f;
-            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        postDelayed(z5dVar, 300L);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        StaticLayout staticLayout = this.a;
-        int i = 0;
-        int M = staticLayout == null ? 0 : cn.M(21.0f) + staticLayout.getWidth();
-        canvas.save();
-        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
-        canvas.save();
-        if (this.n) {
-            canvas.translate(-cn.M(7.0f), -cn.M(3.0f));
-            this.r.draw(canvas);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        inc incVar;
+        if (1404185519 != i) {
+            incVar = null;
         } else {
-            canvas.translate(0.0f, (getMeasuredHeight() - cn.M(11.0f)) / 2.0f);
-            while (i < 4) {
-                int i2 = i + 1;
-                Paint paint = i2 > this.h ? this.d : this.c;
-                float f = i;
-                float O = cn.O(4.16f) * f;
-                float O2 = cn.O(2.75f) * (3 - i);
-                float O3 = cn.O(2.75f) + (cn.O(4.16f) * f);
-                float M2 = cn.M(11.0f);
-                RectF rectF = this.b;
-                rectF.set(O, O2, O3, M2);
-                canvas.drawRoundRect(rectF, cn.O(0.7f), cn.O(0.7f), paint);
-                i = i2;
-            }
+            incVar = new inc();
+            incVar.positions = new ArrayList<>();
         }
-        canvas.restore();
-        if (staticLayout != null) {
-            canvas.translate(cn.M(21.0f), 0.0f);
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
+        return (inc) TLObject.TLdeserialize("messages.searchResultsPositions", incVar, inputSerializedData, i, z);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
-        } else {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(15.0f));
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getSearchResultsPositions";
     }
 
-    public void setSignalBarCount(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (getVisibility() != i) {
-            if (i == 0) {
-                this.e = "00:00";
-                String str = this.e;
-                TextPaint textPaint = this.f;
-                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                a();
-            } else {
-                this.e = null;
-                this.a = null;
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1669386480);
+        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
-        super.setVisibility(i);
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

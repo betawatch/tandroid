@@ -1,32 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class oc0 extends mf4 {
-    public final Integer a;
+import java.util.ArrayList;
 
-    public oc0(Integer num) {
-        this.a = num;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class oc0 {
+    public final String a;
+    public final ArrayList b;
+
+    public oc0(String str, ArrayList arrayList) {
+        if (str == null) {
+            yaf.i("Null userAgent");
+            throw null;
+        }
+        this.a = str;
+        this.b = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof mf4)) {
+        if (!(obj instanceof oc0)) {
             return false;
         }
-        Integer num = this.a;
-        oc0 oc0Var = (oc0) ((mf4) obj);
-        return num == null ? oc0Var.a == null : num.equals(oc0Var.a);
+        oc0 oc0Var = (oc0) obj;
+        return this.a.equals(oc0Var.a) && this.b.equals(oc0Var.b);
     }
 
     public final int hashCode() {
-        Integer num = this.a;
-        return 1000003 ^ (num == null ? 0 : num.hashCode());
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

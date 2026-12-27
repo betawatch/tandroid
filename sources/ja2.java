@@ -1,43 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ja2 extends ci6 {
-    public final /* synthetic */ a62 r;
+public final class ja2 implements TextWatcher {
+    public final /* synthetic */ ia2 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ma2 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ja2(a62 a62Var, Context context) {
-        super(context);
-        this.r = a62Var;
+    public ja2(ma2 ma2Var, ia2 ia2Var, int i) {
+        this.c = ma2Var;
+        this.a = ia2Var;
+        this.b = i;
     }
 
-    @Override // ci6
-    public final int k(int i, View view) {
-        int i2;
-        ta2 ta2Var = (ta2) this.r.V;
-        if (ta2Var.k1) {
-            i = -1;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        oa2 oa2Var = (oa2) this.c.e;
+        ia2 ia2Var = this.a;
+        if (ia2Var.getTag() != null) {
+            return;
         }
-        int k = super.k(i, view);
-        if (ta2Var.k1) {
-            k += cn.M(160.0f);
+        int i = this.b;
+        int i2 = i == 11 ? oa2Var.C0 : oa2Var.B0;
+        pp9 N = oa2Var.O.N(i2);
+        if (N != null && oa2Var.R != null) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            p24.l(editable, ia2Var.getEditField().getPaint().getFontMetricsInt(), false);
+            oa2Var.R.setDirection(1);
+            oa2Var.R.setDelegate(ia2Var);
+            oa2Var.R.setTranslationY(N.a.getY());
+            oa2Var.R.e();
         }
-        if (!ta2Var.k1) {
-            k = hd9.f(7.0f, ta2Var.g1 - ta2Var.d.W.c, k);
+        if (i == 11) {
+            oa2Var.g0 = editable;
+        } else {
+            oa2Var.f0 = editable;
         }
-        if (ta2Var.k1 && k == 0 && (i2 = ta2Var.l1) >= 0) {
-            ta2Var.z0(i2);
-            ta2Var.l1 = -1;
+        if (N != null) {
+            oa2Var.x0(i2, N.a);
         }
-        ta2Var.k1 = false;
-        return k;
+        oa2Var.i0();
     }
 
-    @Override // ci6
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

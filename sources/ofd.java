@@ -1,66 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ofd extends LinearLayout implements w6c {
-    public final z6c a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ofd extends TLMethod {
+    public byte[] g_a;
+    public long key_fingerprint;
+    public o4c peer;
+    public TL_phone.PhoneCallProtocol protocol;
 
-    public ofd(Context context, z6c z6cVar) {
-        super(context);
-        setOrientation(0);
-        this.a = z6cVar;
-        setPadding(cn.M(20.0f), 0, cn.M(13.0f), 0);
-        LinearLayout j = hd9.j(context, 1);
-        j.setPadding(0, cn.M(10.0f), 0, cn.M(10.0f));
-        addView(j, eff.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(cn.r1("fonts/rmono.ttf"));
-        TextView l = hd9.l(j, textView, eff.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = l;
-        l.setTextSize(1, 14.0f);
-        j.addView(l, eff.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.attach_arrow_right);
-        addView(imageView, eff.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kpc.a(inputSerializedData, i, z);
     }
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.t6));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.confirmCall";
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        int i = d7c.A6;
-        z6c z6cVar = this.a;
-        this.b.setTextColor(d7c.u0(i, z6cVar));
-        int i2 = d7c.t6;
-        this.c.setTextColor(d7c.u0(i2, z6cVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(d7c.u0(i2, z6cVar), PorterDuff.Mode.SRC_IN));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(788404002);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.g_a);
+        outputSerializedData.writeInt64(this.key_fingerprint);
+        this.protocol.serializeToStream(outputSerializedData);
     }
 }

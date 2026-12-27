@@ -1,57 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ihd extends FrameLayout implements w6c {
-    public final z6c a;
-    public final yg0 b;
-    public final TextView c;
-    public final TextView d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ihd extends TLMethod {
+    private int flags;
+    public boolean gifts;
+    public int limit;
+    public String offset;
+    public TLRPC.InputPeer peer;
 
-    public ihd(Context context, z6c z6cVar) {
-        super(context);
-        this.a = z6cVar;
-        yg0 yg0Var = new yg0(context);
-        this.b = yg0Var;
-        yg0Var.setRoundRadius(cn.M(10.0f));
-        addView(yg0Var, eff.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, eff.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView l = hd9.l(linearLayout, textView, eff.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, eff.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        updateColors();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        mpc mpcVar;
+        if (-2030542532 != i) {
+            mpcVar = null;
+        } else {
+            mpcVar = new mpc();
+            mpcVar.boosts = new ArrayList<>();
+            mpcVar.users = new ArrayList<>();
+        }
+        return (mpc) TLObject.TLdeserialize("premium.boostsList", mpcVar, inputSerializedData, i, z);
     }
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.t6));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "premium.getBoostsList";
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(58.0f), TLObject.FLAG_30));
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        int i = d7c.A6;
-        z6c z6cVar = this.a;
-        this.c.setTextColor(d7c.u0(i, z6cVar));
-        this.d.setTextColor(d7c.u0(d7c.t6, z6cVar));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1626764896);
+        int flag = TLObject.setFlag(this.flags, 1, this.gifts);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

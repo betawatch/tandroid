@@ -1,22 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class d90 implements k68 {
-    public static final d90 a = new d90();
-    public static final hj4 b = hj4.c("processName");
-    public static final hj4 c = hj4.c("pid");
-    public static final hj4 d = hj4.c("importance");
-    public static final hj4 e = hj4.c("defaultProcess");
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-    @Override // la4
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class d90 implements t68 {
+    public static final d90 a = new d90();
+    public static final cj4 b = cj4.c("timestamp");
+    public static final cj4 c = cj4.c(TeXSymbolParser.TYPE_ATTR);
+    public static final cj4 d = cj4.c("app");
+    public static final cj4 e = cj4.c("device");
+    public static final cj4 f = cj4.c("log");
+    public static final cj4 g = cj4.c("rollouts");
+
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        n43 n43Var = (n43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, ((xb0) n43Var).a);
-        xb0 xb0Var = (xb0) n43Var;
-        l68Var.e(c, xb0Var.b);
-        l68Var.e(d, xb0Var.c);
-        l68Var.d(e, xb0Var.d);
+        o43 o43Var = (o43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.g(b, ((lb0) o43Var).a);
+        lb0 lb0Var = (lb0) o43Var;
+        u68Var.a(c, lb0Var.b);
+        u68Var.a(d, lb0Var.c);
+        u68Var.a(e, lb0Var.d);
+        u68Var.a(f, lb0Var.e);
+        u68Var.a(g, lb0Var.f);
     }
 }

@@ -1,21 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class bnc extends rh3 {
-    public final /* synthetic */ onc F;
+public final class bnc extends zmc {
+    public int count;
 
-    public bnc(onc oncVar) {
-        this.F = oncVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.savedDialogsNotModified";
     }
 
-    @Override // rh3
-    public final void O() {
-        this.F.b.invalidate();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
     }
 
-    @Override // rh3
-    public final void P(vo9 vo9Var) {
-        this.F.b.invalidate();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1071681560);
+        outputSerializedData.writeInt32(this.count);
     }
 }

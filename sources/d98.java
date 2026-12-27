@@ -1,63 +1,61 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashMap;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d98 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g98 b;
+public final /* synthetic */ class d98 implements Runnable {
+    public final /* synthetic */ uab H;
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ krd e;
+    public final /* synthetic */ qhe f;
+    public final /* synthetic */ x51 h;
+    public final /* synthetic */ long n;
+    public final /* synthetic */ TLRPC.TL_textWithEntities r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ Runnable w;
+    public final /* synthetic */ Runnable x;
+    public final /* synthetic */ d99 y;
 
-    public /* synthetic */ d98(g98 g98Var, byte b) {
-        this.a = b;
-        this.b = g98Var;
+    public /* synthetic */ d98(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, krd krdVar, qhe qheVar, x51 x51Var, long j2, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, Runnable runnable, Runnable runnable2, d99 d99Var, uab uabVar) {
+        this.a = context;
+        this.b = i;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+        this.e = krdVar;
+        this.f = qheVar;
+        this.h = x51Var;
+        this.n = j2;
+        this.r = tL_textWithEntities;
+        this.s = z;
+        this.w = runnable;
+        this.x = runnable2;
+        this.y = d99Var;
+        this.H = uabVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        g98 g98Var = this.b;
-        switch (b) {
-            case 0:
-                TextView textView = g98Var.t1;
-                d76 I = d76.I(g98Var.c, g98Var.K0, textView);
-                int[] iArr = g98.y1;
-                for (int i = 0; i < 6; i++) {
-                    int i2 = iArr[i];
-                    I.h(new pr7((Object) g98Var, i2, (byte) 7), uo6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == g98Var.w1);
-                }
-                I.Y(5);
-                g98Var.x0(textView, I, true);
-                break;
-            case 1:
-                g98 g98Var2 = this.b;
-                d81 d81Var = g98Var2.u1;
-                if (d81Var.h0 && !d81Var.U) {
-                    if (cq7.w1(g98Var2.a).B2()) {
-                        i5.b(g98Var2.a);
-                        break;
-                    } else {
-                        cn.x1(g98Var2.q1);
-                        long j = g98Var2.v1;
-                        int i3 = g98Var2.w1;
-                        d81Var.setLoading(true);
-                        int i4 = g98Var2.a;
-                        String str = g98Var2.k1.slug;
-                        s08 s08Var = new s08(g98Var2, j, i3, (byte) 1);
-                        HashMap hashMap = j88.a;
-                        epa.B(i4);
-                        long D = epa.D();
-                        qs7 a0 = qs7.a0(i4);
-                        a0.a.b(new qg2(a0, D, str, j, i3, s08Var));
-                        break;
-                    }
-                }
-                break;
-            default:
-                ycd.Y0(g98Var.a, g98Var.K0, g98Var.getContext());
-                break;
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        Context context = this.a;
+        int i = this.b;
+        long j = this.n;
+        TLRPC.TL_textWithEntities tL_textWithEntities = this.r;
+        boolean z = this.s;
+        krd krdVar = this.e;
+        qhe qheVar = this.f;
+        x51 x51Var = this.h;
+        l98 l98Var = new l98(context, i, j, tL_textWithEntities, z, krdVar, qheVar, x51Var, this.w, this.x, this.y, this.H);
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        Boolean valueOf = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
+        qheVar.a(Boolean.TRUE);
+        red redVar = new red();
+        redVar.slug = tL_starGiftUnique.slug;
+        ConnectionsManager.getInstance(i).sendRequest(redVar, new gd5(qheVar, i, context, krdVar, x51Var, valueOf, this.d, l98Var));
     }
 }

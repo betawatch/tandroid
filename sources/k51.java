@@ -1,66 +1,57 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class k51 extends FrameLayout {
-    public final io a;
-    public final io b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final /* synthetic */ l51 f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class k51 extends l41 {
+    public final tj9 a;
+    public final ip b;
+    public final ip c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k51(l51 l51Var, Activity activity) {
-        super(activity);
-        this.f = l51Var;
-        k93 k93Var = k93.h;
-        this.a = new io(320L, this, k93Var);
-        this.b = new io(320L, this, k93Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(cn.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public k51(Context context, krd krdVar) {
+        super(context, krdVar);
+        int i = ord.qj;
+        getThemedColor(i);
+        setBackground(getThemedColor(ord.oj));
+        tj9 tj9Var = new tj9(context);
+        this.a = tj9Var;
+        tj9Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(tj9Var, tzg.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        getThemedColor(ord.pj);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tzg.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        ip ipVar = new ip(context, true, true, true);
+        this.b = ipVar;
+        ipVar.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        qsd.U(ipVar, i, krdVar);
+        ipVar.setTextSize(an.M(14.0f));
+        ipVar.setTypeface(an.o());
+        ipVar.setEllipsizeByGradient(true);
+        linearLayout.addView(ipVar, tzg.o(-1, 20));
+        ip ipVar2 = new ip(context, true, true, true);
+        this.c = ipVar2;
+        ipVar2.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        qsd.U(ipVar2, i, krdVar);
+        ipVar2.setTypeface(Typeface.SANS_SERIF);
+        ipVar2.setTextSize(an.M(13.0f));
+        ipVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(ipVar2, tzg.o(-1, 18));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        l51 l51Var = this.f;
-        float f = this.a.f(false, l51Var.a);
-        float e = this.b.e(l51Var.a >= 1.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float O = width - cn.O(13.0f);
-        float O2 = height - cn.O(13.0f);
-        float O3 = cn.O(13.0f) + width;
-        float O4 = cn.O(13.0f) + height;
-        RectF rectF = this.d;
-        rectF.set(O, O2, O3, O4);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i = 0; i < 4; i++) {
-            kg4 kg4Var = rm2.h;
-            kg4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
-            max += kg4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
-        }
-        int q1 = d7c.q1((1.0f - e) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(q1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, f) * (-360.0f), false, paint);
-        if (f < 1.0f && e < 1.0f) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+    @Override // u41
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    }
+
+    @Override // u41
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

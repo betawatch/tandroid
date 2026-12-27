@@ -1,39 +1,24 @@
 // default package
 
-import java.util.Set;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class n06 extends lr {
-    public final yp9 D() {
-        if (this.b == 0) {
-            return yp9.r;
+public abstract class n06 {
+    public static int b(int i, int i2) {
+        if (i2 < 0) {
+            po6.j("cannot store more than MAX_VALUE elements");
+            return 0;
         }
-        return new yp9(this.b, (Object[]) this.c);
+        if (i2 <= i) {
+            return i;
+        }
+        int i3 = i + (i >> 1) + 1;
+        if (i3 < i2) {
+            i3 = Integer.highestOneBit(i2 - 1) << 1;
+        }
+        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
     }
 
-    public final void E(Object obj, Object obj2) {
-        super.x(obj, obj2);
-    }
-
-    public final void F(Set set) {
-        super.y(set);
-    }
-
-    @Override // lr
-    public final b16 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // lr
-    public final lr x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // lr
-    public final lr y(Set set) {
-        super.y(set);
-        return this;
-    }
+    public abstract n06 a(Object obj);
 }

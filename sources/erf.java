@@ -1,22 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class erf extends c4 {
-    public static final Parcelable.Creator<erf> CREATOR = new grf((byte) 4);
-    public final byte[] a;
+public final class erf implements t68 {
+    public static final erf a = new erf();
 
-    public erf(byte[] bArr) {
-        this.a = bArr;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.c(parcel, 1, this.a);
-        nlf.s(parcel, r);
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

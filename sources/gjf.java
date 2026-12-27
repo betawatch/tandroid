@@ -1,6 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gjf extends pqd implements x8f {
+public final class gjf {
+    public final Context a;
+    public final String b;
+    public final whf c;
+    public final kg1 d;
+    public final oof e;
+
+    public gjf(Context context, kg1 kg1Var, oof oofVar) {
+        String g;
+        boolean isEmpty = DesugarCollections.unmodifiableList(kg1Var.b).isEmpty();
+        String str = kg1Var.a;
+        if (isEmpty) {
+            g = f3g.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(kg1Var.b);
+            if (str == null) {
+                po6.j("applicationId cannot be null");
+                throw null;
+            }
+            if (unmodifiableList == null) {
+                po6.j("namespaces cannot be null");
+                throw null;
+            }
+            g = x5b.g(new x5b(str, unmodifiableList));
+        }
+        this.c = new whf(this);
+        this.a = context.getApplicationContext();
+        g4h.f(g);
+        this.b = g;
+        this.d = kg1Var;
+        this.e = oofVar;
+    }
 }

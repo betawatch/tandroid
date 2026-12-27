@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class rv3 implements Runnable {
-    public final boolean a;
-    public final hz5 b;
+public abstract class rv3 {
+    public static final di3 a = di3.d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rv3(int i, hz5 hz5Var) {
-        this.a = i;
-        this.b = hz5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.b.run();
+    static {
+        int i = zce.c;
     }
 }

@@ -1,65 +1,56 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class dp8 implements xn8 {
-    public final /* synthetic */ ra2 a;
+public final class dp8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public fp8 c;
+    public AnimatorSet d;
+    public ak7 e;
 
-    public dp8(ra2 ra2Var) {
-        this.a = ra2Var;
-    }
-
-    public final void a() {
-        wx1 wx1Var;
-        TLRPC.Chat chat;
-        gp8 gp8Var = (gp8) this.a.e;
-        if (!gp8Var.M || (wx1Var = gp8Var.Y) == null || (chat = wx1Var.e) == null || fh2.N(chat) || !chat.slowmode_enabled || gp8Var.a0 == 2) {
-            return;
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
         }
-        el.r0(gp8Var, uo6.M0(2131744837, null), uo6.M0(2131744830, null), null);
-        if (gp8Var.a0 == 1) {
-            gp8Var.a0 = (byte) 2;
-        }
-    }
-
-    @Override // xn8
-    public final void c(yn8 yn8Var) {
-        boolean z;
-        int intValue = ((Integer) yn8Var.getTag()).intValue();
-        gp8 gp8Var = (gp8) this.a.e;
-        b17 b17Var = gp8Var.N;
-        int i = -1;
-        if (b17Var != null) {
-            l17 l17Var = (l17) b17Var.e.get(intValue);
-            boolean containsKey = gp8Var.b.containsKey(Integer.valueOf(l17Var.C));
-            z = !containsKey;
-            if (!containsKey && gp8Var.L > 0 && gp8Var.b.size() >= gp8Var.L) {
-                a();
-                return;
-            }
-            if (gp8Var.e && !containsKey) {
-                i = gp8Var.c.size();
-            }
-            yn8Var.e(i, z, true);
-            gp8Var.i0(intValue, l17Var);
+        an.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
         } else {
-            cn.x1(gp8Var.getParentActivity().getCurrentFocus());
-            p17 p17Var = (p17) gp8Var.f.get(intValue);
-            boolean containsKey2 = gp8Var.b.containsKey(p17Var.B);
-            z = !containsKey2;
-            if (!containsKey2 && gp8Var.L > 0 && gp8Var.b.size() >= gp8Var.L) {
-                a();
-                return;
-            }
-            if (gp8Var.e && !containsKey2) {
-                i = gp8Var.c.size();
-            }
-            yn8Var.e(i, z, true);
-            gp8Var.i0(intValue, p17Var);
+            textView2.setText(String.valueOf((int) f));
         }
-        gp8Var.v0(z ? 1 : 2);
-        gp8Var.w0.n();
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        fp8 fp8Var = this.c;
+        fp8Var.h = i;
+        fp8Var.n = (byte) 100;
+        fp8Var.a((int) f, false);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setSeekBarDelegate(ep8 ep8Var) {
+        this.c.setDelegate(new il8((Object) this, (Object) ep8Var, (byte) 5));
+    }
+
+    @Override // android.view.View
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
     }
 }

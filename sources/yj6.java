@@ -1,70 +1,52 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class yj6 implements fa6 {
-    public final fa6 a;
-    public final xj6 b;
+public final class yj6 implements Comparable {
+    public final Object a;
+    public int b;
+    public final bie c;
+    public final bie d;
+    public final cie e;
+    public final bie f;
+    public boolean h = false;
 
-    public yj6(fa6 fa6Var) {
-        cwb cwbVar = cwb.a;
-        this.a = fa6Var;
-        this.b = new xj6(cwb.b, fa6Var.d());
+    public yj6(int i, Object obj, boolean z) {
+        this.a = obj;
+        this.b = i;
+        this.d = new bie(z ? 1.0f : 0.0f);
+        this.c = new bie(i);
+        this.e = new cie();
+        this.f = new bie(0.0f);
+        a(false);
     }
 
-    @Override // fa6
-    public final void b(u50 u50Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        xj6 xj6Var = this.b;
-        u50 a = u50Var.a(xj6Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(xj6Var, i, cwb.a, key);
-            i += 2;
-            a.i(xj6Var, i2, this.a, value);
-        }
-        a.l(xj6Var);
-    }
-
-    @Override // fa6
-    public final Object c(l7g l7gVar) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        l7g a = l7gVar.a(d());
-        while (true) {
-            int b = a.b(d());
-            if (b == -1) {
-                a.o(d());
-                return linkedHashMap;
-            }
-            int i = b + size;
-            LinkedHashMap linkedHashMap2 = linkedHashMap;
-            cwb cwbVar = cwb.a;
-            xj6 xj6Var = this.b;
-            Object k = a.k(xj6Var, i, cwbVar, null);
-            int b2 = a.b(xj6Var);
-            if (b2 == i + 1) {
-                boolean containsKey = linkedHashMap2.containsKey(k);
-                fa6 fa6Var = this.a;
-                linkedHashMap2.put(k, (!containsKey || (fa6Var.d().e() instanceof t29)) ? a.k(xj6Var, b2, fa6Var, null) : a.k(xj6Var, b2, fa6Var, fy6.a(linkedHashMap2, k)));
-            } else {
-                wfa.n(y50.h(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
-            }
+    public final void a(boolean z) {
+        this.c.c(z);
+        this.d.c(z);
+        this.e.c(z);
+        this.f.c(z);
+        Object obj = this.a;
+        if (obj instanceof cie) {
+            ((cie) obj).c(z);
         }
     }
 
-    @Override // fa6
-    public final fqa d() {
-        return this.b;
+    public final RectF b() {
+        cie cieVar = this.e;
+        RectF rectF = cieVar.e;
+        rectF.set(cieVar.a.a, cieVar.b.a, cieVar.c.a, cieVar.d.a);
+        return rectF;
+    }
+
+    public final float c() {
+        return x0h.a(this.d.a, 0.0f, 1.0f);
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.b, ((yj6) obj).b);
     }
 }

@@ -1,32 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hn3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eq3 b;
+public final /* synthetic */ class hn3 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ zp3 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ HashSet f;
 
-    public /* synthetic */ hn3(eq3 eq3Var, byte b) {
-        this.a = b;
-        this.b = eq3Var;
+    public /* synthetic */ hn3(zp3 zp3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = zp3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        eq3 eq3Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                eq3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                eq3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                this.b.g4(this.d, this.c, this.e, this.f);
                 break;
             default:
-                eq3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                this.b.S4(this.c, this.d, false, this.e, this.f);
                 break;
         }
+    }
+
+    public /* synthetic */ hn3(zp3 zp3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = zp3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

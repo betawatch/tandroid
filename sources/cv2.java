@@ -1,12 +1,146 @@
 // default package
 
-import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.window.OnBackInvokedDispatcher;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class cv2 {
-    public static OnBackInvokedDispatcher a(Activity activity) {
-        return activity.getOnBackInvokedDispatcher();
+public class cv2 extends Dialog implements fg6, qba {
+    public hg6 a;
+    public final rz b;
+    public final a88 c;
+
+    public cv2(Context context, int i) {
+        super(context, i);
+        this.b = new rz(this);
+        this.c = new a88(new xc2(this, (byte) 15));
+    }
+
+    public static final void b(cv2 cv2Var) {
+        super.onBackPressed();
+    }
+
+    public final void a() {
+        Window window = getWindow();
+        window.getClass();
+        View decorView = window.getDecorView();
+        decorView.getClass();
+        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
+        Window window2 = getWindow();
+        window2.getClass();
+        View decorView2 = window2.getDecorView();
+        decorView2.getClass();
+        decorView2.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
+        Window window3 = getWindow();
+        window3.getClass();
+        View decorView3 = window3.getDecorView();
+        decorView3.getClass();
+        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
+    }
+
+    @Override // android.app.Dialog
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.addContentView(view, layoutParams);
+    }
+
+    @Override // qba
+    public final nq g() {
+        return (nq) this.b.d;
+    }
+
+    @Override // fg6
+    public final hg6 m() {
+        hg6 hg6Var = this.a;
+        if (hg6Var != null) {
+            return hg6Var;
+        }
+        hg6 hg6Var2 = new hg6(this);
+        this.a = hg6Var2;
+        return hg6Var2;
+    }
+
+    @Override // android.app.Dialog
+    public final void onBackPressed() {
+        this.c.a();
+    }
+
+    @Override // android.app.Dialog
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        if (Build.VERSION.SDK_INT >= 33) {
+            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
+            onBackInvokedDispatcher.getClass();
+            a88 a88Var = this.c;
+            a88Var.getClass();
+            a88Var.e = onBackInvokedDispatcher;
+            a88Var.b(a88Var.g);
+        }
+        this.b.g(bundle);
+        hg6 hg6Var = this.a;
+        if (hg6Var == null) {
+            hg6Var = new hg6(this);
+            this.a = hg6Var;
+        }
+        hg6Var.e(vf6.ON_CREATE);
+    }
+
+    @Override // android.app.Dialog
+    public final Bundle onSaveInstanceState() {
+        Bundle onSaveInstanceState = super.onSaveInstanceState();
+        onSaveInstanceState.getClass();
+        this.b.h(onSaveInstanceState);
+        return onSaveInstanceState;
+    }
+
+    @Override // android.app.Dialog
+    public final void onStart() {
+        super.onStart();
+        hg6 hg6Var = this.a;
+        if (hg6Var == null) {
+            hg6Var = new hg6(this);
+            this.a = hg6Var;
+        }
+        hg6Var.e(vf6.ON_RESUME);
+    }
+
+    @Override // android.app.Dialog
+    public void onStop() {
+        hg6 hg6Var = this.a;
+        if (hg6Var == null) {
+            hg6Var = new hg6(this);
+            this.a = hg6Var;
+        }
+        hg6Var.e(vf6.ON_DESTROY);
+        this.a = null;
+        super.onStop();
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(View view) {
+        view.getClass();
+        a();
+        super.setContentView(view);
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(int i) {
+        a();
+        super.setContentView(i);
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.setContentView(view, layoutParams);
     }
 }

@@ -1,48 +1,41 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class wjb {
-    public final mt4 a;
-    public sh6 b;
-    public final int c;
-    public final /* synthetic */ xjb d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class wjb extends bm2 {
+    public static final /* synthetic */ zo4 h;
+    public static final /* synthetic */ zo4 n;
+    public long[] f;
 
-    public wjb(xjb xjbVar, int i) {
-        this.d = xjbVar;
-        this.c = i;
-        mt4 mt4Var = new mt4(xjbVar.getContext());
-        mt4Var.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        mt4Var.e = textPaint;
-        mt4Var.f = new Paint(1);
-        Paint paint = new Paint(1);
-        mt4Var.h = paint;
-        Paint paint2 = new Paint(1);
-        mt4Var.n = paint2;
-        mt4Var.x = cn.M(35.0f);
-        mt4Var.y = cn.M(22.0f);
-        mt4Var.H = cn.M(8.0f);
-        mt4Var.I = cn.M(3.5f);
-        mt4Var.J = new RectF();
-        mt4Var.K = 0.0f;
-        textPaint.setTextSize(cn.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(cn.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(cn.M(2.0f));
-        this.a = mt4Var;
-        mt4Var.setPadding(cn.M(16.0f), 0, cn.M(16.0f), 0);
-        xjbVar.h.addView(mt4Var);
-        xjbVar.n.add(this);
+    static {
+        cg4 cg4Var = new cg4(wjb.class, "StaticChunkOffsetBox.java");
+        h = cg4Var.e(cg4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = cg4Var.e(cg4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    }
+
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = g3g.a(ayg.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = ayg.g(byteBuffer);
+        }
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

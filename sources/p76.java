@@ -1,42 +1,57 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class p76 implements Iterator {
-    public static final p76 a;
-    public static final /* synthetic */ p76[] b;
+public final class p76 extends x1 {
+    public final o76 a = new o76();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
 
-    static {
-        p76 p76Var = new p76("INSTANCE", 0);
-        a = p76Var;
-        b = new p76[]{p76Var};
+    public p76(int i) {
+        this.c = i;
     }
 
-    public static p76 valueOf(String str) {
-        return (p76) Enum.valueOf(p76.class, str);
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
     }
 
-    public static p76[] values() {
-        return (p76[]) b.clone();
+    @Override // x1
+    public final void d() {
+        this.a.g = this.b.toString();
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
+    @Override // x1
+    public final en0 e() {
+        return this.a;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        tjf.p("no calls to next() since the last call to remove()", false);
+    @Override // x1
+    public final zo2 h(cw3 cw3Var) {
+        int i;
+        int i2 = cw3Var.e;
+        String str = cw3Var.a;
+        int length = str.length();
+        if (cw3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 >= length) {
+                    i = length - i2;
+                    break;
+                }
+                if ('$' != str.charAt(i3)) {
+                    i = i3 - i2;
+                    break;
+                }
+                i3++;
+            }
+            int i4 = this.c;
+            if (i == i4 && j3h.b(' ', str, i2 + i4, length) == length) {
+                return new zo2(-1, -1, true);
+            }
+        }
+        return zo2.a(cw3Var.b);
     }
 }

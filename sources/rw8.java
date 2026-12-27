@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class rw8 extends tx4 {
-    public final kbc f;
+public final class rw8 implements hke {
+    public static final ozb a = q7h.a(new d70((byte) 6));
 
-    public rw8(lbc lbcVar) {
-        super(lbcVar);
-        this.f = new kbc();
-    }
-
-    @Override // tx4, lbc
-    public final ibc f(int i, ibc ibcVar, boolean z) {
-        lbc lbcVar = this.e;
-        ibc f = lbcVar.f(i, ibcVar, z);
-        if (!lbcVar.m(f.c, this.f, 0L).a()) {
-            f.f = true;
-            return f;
+    @Override // hke
+    public final jke a(Context context, lq2 lq2Var, boolean z, gl2 gl2Var) {
+        try {
+            Class cls = (Class) a.get();
+            Object newInstance = cls.getConstructor(null).newInstance(null);
+            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
+            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
+            invoke.getClass();
+            return ((hke) invoke).a(context, lq2Var, z, gl2Var);
+        } catch (Exception e) {
+            throw new ake(e);
         }
-        Object obj = ibcVar.a;
-        Object obj2 = ibcVar.b;
-        int i2 = ibcVar.c;
-        long j = ibcVar.d;
-        long j2 = ibcVar.e;
-        ha haVar = ha.c;
-        f.h(obj, obj2, i2, j, j2, true);
-        return f;
     }
 }

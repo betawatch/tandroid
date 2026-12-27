@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jae implements k68 {
-    public static final jae a = new jae();
+import android.animation.ValueAnimator;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jae implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ nae c;
+
+    public jae(nae naeVar, int i) {
+        this.c = naeVar;
+        this.b = i;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        nae naeVar = this.c;
+        naeVar.R = true;
+        naeVar.n.scrollBy(0, floatValue - this.a);
+        naeVar.R = false;
+        this.a = floatValue;
     }
 }

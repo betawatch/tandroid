@@ -1,46 +1,44 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hz1 implements jt0, we, p04, m8 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final /* synthetic */ class hz1 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ a38 c;
 
-    public /* synthetic */ hz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public /* synthetic */ hz1(a38 a38Var, boolean z, byte b) {
+        this.a = b;
+        this.c = a38Var;
+        this.b = z;
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView;
-        p02 p02Var;
-        float f = ChatActivityEnterView.s9;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (p02Var = (chatActivityEnterView = this.a).R0) != null && p02Var.isShowing()) {
-            chatActivityEnterView.R0.dismiss();
-        }
-    }
-
-    @Override // p04
-    public final void u() {
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.I0.f();
-        y12 y12Var = chatActivityEnterView.R3;
-        if (y12Var != null) {
-            y12Var.V0(chatActivityEnterView.I0.getTextToUse());
-        }
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.V();
-        u02 u02Var = chatActivityEnterView.I0;
-        if (u02Var != null) {
-            u02Var.setText("");
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.b;
+        a38 a38Var = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) a38Var;
+                float f = ChatActivityEnterView.s9;
+                boolean z2 = sd.b(chatActivityEnterView.U, chatActivityEnterView.n()) != null;
+                if (z2 || z) {
+                    an.i3(new py1(chatActivityEnterView, z2, (byte) 0), 180L);
+                    break;
+                }
+            default:
+                lvb lvbVar = (lvb) a38Var;
+                lvbVar.E2 = false;
+                lvbVar.b1.x(7, true);
+                if (z) {
+                    lvbVar.p(true);
+                    break;
+                }
+                break;
         }
     }
 }

@@ -18,11 +18,11 @@ import androidx.core.widget.NestedScrollView;
 import java.lang.ref.WeakReference;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class fe {
     public final Context a;
-    public final ff b;
+    public final ef b;
     public final Window c;
     public CharSequence d;
     public AlertController$RecycleListView e;
@@ -49,14 +49,14 @@ public final class fe {
     public int t = -1;
     public final h6 A = new h6(this, 1);
 
-    public fe(Context context, ff ffVar, Window window) {
+    public fe(Context context, ef efVar, Window window) {
         this.a = context;
-        this.b = ffVar;
+        this.b = efVar;
         this.c = window;
         de deVar = new de();
-        deVar.b = new WeakReference(ffVar);
+        deVar.b = new WeakReference(efVar);
         this.z = deVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, qi9.e, R.attr.alertDialogStyle, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, lj9.e, R.attr.alertDialogStyle, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);
@@ -66,7 +66,7 @@ public final class fe {
         this.y = obtainStyledAttributes.getBoolean(6, true);
         obtainStyledAttributes.getDimensionPixelSize(1, 0);
         obtainStyledAttributes.recycle();
-        ffVar.c().c(1);
+        efVar.c().c(1);
     }
 
     public static boolean a(View view) {

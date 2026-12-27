@@ -1,22 +1,9 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class n57 extends IOException {
-    public final qc3 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
-
-    public n57(qc3 qc3Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = qc3Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
-    }
+public interface n57 {
+    void c(String str, ArrayList arrayList);
 }

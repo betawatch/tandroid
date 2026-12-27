@@ -1,49 +1,30 @@
 // default package
 
-import android.location.Location;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import com.google.android.gms.location.LocationRequest;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hc5 implements OnCompleteListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ my2 b;
+public final class hc5 implements sv5 {
+    public LocationRequest a;
 
-    public /* synthetic */ hc5(my2 my2Var, byte b) {
-        this.a = b;
-        this.b = my2Var;
+    public final void a() {
+        this.a.c = 1000L;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        byte b = this.a;
-        my2 my2Var = this.b;
-        switch (b) {
-            case 0:
-                if (task.getException() == null) {
-                    my2Var.accept((Location) task.getResult());
-                    break;
-                }
-                break;
-            default:
-                try {
-                    task.getResult(cq.class);
-                    my2Var.accept(0);
-                    break;
-                } catch (cq e) {
-                    int statusCode = e.getStatusCode();
-                    if (statusCode == 6) {
-                        my2Var.accept(1);
-                        return;
-                    } else {
-                        if (statusCode == 8502) {
-                            my2Var.accept(2);
-                            return;
-                        }
-                        return;
-                    }
-                }
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

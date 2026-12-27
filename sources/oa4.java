@@ -1,260 +1,125 @@
 // default package
 
-import android.media.CamcorderProfile;
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
-import android.os.Build;
-import android.util.Range;
-import android.util.Size;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class oa4 {
-    public static final mu a = new mu();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class oa4 extends View {
+    public e4a a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final RectF e;
+    public final Drawable f;
+    public final String h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
 
-    public static int a(int i, int i2) {
-        if (i % 10 != 1) {
-            return Math.round(i / i2) * i2;
-        }
-        return (int) (Math.floor(i / i2) * i2);
+    public oa4(Activity activity) {
+        super(activity);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new RectF();
+        this.n = -761748;
+        this.r = an.M(26.0f);
+        this.s = e38.d4;
+        this.w = 0;
+        Drawable mutate = getContext().getDrawable(R.drawable.calls_decline).mutate();
+        this.f = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        paint.setTextSize(an.M(18.0f));
+        paint.setTypeface(an.o());
+        Paint.Align align = Paint.Align.CENTER;
+        paint.setTextAlign(align);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setTextSize(an.M(18.0f));
+        paint2.setTypeface(an.o());
+        paint2.setTextAlign(align);
+        paint2.setColor(-16777216);
+        setLayerType(2, null);
+        setClickable(true);
+        this.h = qo6.M0(2131751964, null);
     }
 
-    public static int b(MediaCodecInfo mediaCodecInfo, String str, int i) {
-        int i2 = -1;
-        for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : mediaCodecInfo.getCapabilitiesForType(str).profileLevels) {
-            if (codecProfileLevel.profile == i) {
-                i2 = Math.max(i2, codecProfileLevel.level);
-            }
-        }
-        return i2;
-    }
-
-    public static int c(MediaCodecInfo mediaCodecInfo, String str, int i) {
-        MediaCodecInfo.AudioCapabilities audioCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getAudioCapabilities();
-        audioCapabilities.getClass();
-        int[] supportedSampleRates = audioCapabilities.getSupportedSampleRates();
-        int i2 = 0;
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (supportedSampleRates != null) {
-            int length = supportedSampleRates.length;
-            while (i2 < length) {
-                int i4 = supportedSampleRates[i2];
-                if (Math.abs(i4 - i) < Math.abs(i3 - i)) {
-                    i3 = i4;
-                }
-                i2++;
-            }
-            return i3;
-        }
-        Range<Integer>[] supportedSampleRateRanges = audioCapabilities.getSupportedSampleRateRanges();
-        int length2 = supportedSampleRateRanges.length;
-        while (i2 < length2) {
-            int intValue = supportedSampleRateRanges[i2].clamp(Integer.valueOf(i)).intValue();
-            if (Math.abs(intValue - i) < Math.abs(i3 - i)) {
-                i3 = intValue;
-            }
-            i2++;
-        }
-        return i3;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0031, code lost:
-    
-        if (r6.equals("video/hevc") == false) goto L19;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static zp9 d(int i, String str) {
-        char c = 2;
-        Integer valueOf = Integer.valueOf(TLObject.FLAG_12);
-        str.getClass();
-        switch (str.hashCode()) {
-            case -1851077871:
-                if (str.equals("video/dolby-vision")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662735862:
-                if (str.equals("video/av01")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662541442:
-                break;
-            case 1331836730:
-                if (str.equals("video/avc")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1599127257:
-                if (str.equals("video/x-vnd.on2.vp9")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        switch (c) {
-            case 0:
-                if (i == 7) {
-                    return x06.u(256);
-                }
-                break;
-            case 1:
-                if (i == 7) {
-                    return x06.u(2);
-                }
-                if (i == 6) {
-                    return x06.u(valueOf);
-                }
-                break;
-            case 2:
-                if (i == 7) {
-                    return x06.u(2);
-                }
-                if (i == 6) {
-                    return x06.u(valueOf);
-                }
-                break;
-            case 3:
-                if (i == 7) {
-                    return x06.u(16);
-                }
-                break;
-            case 4:
-                if (i == 7 || i == 6) {
-                    return x06.v(valueOf, Integer.valueOf(TLObject.FLAG_13));
-                }
-        }
-        zv4 zv4Var = x06.b;
-        return zp9.e;
-    }
-
-    public static synchronized x06 e(String str) {
-        x06 q;
-        synchronized (oa4.class) {
-            j();
-            mu muVar = a;
-            String c = ife.c(str);
-            Collection collection = (Collection) muVar.e.get(c);
-            if (collection == null) {
-                collection = muVar.m();
-            }
-            List list = (List) collection;
-            q = x06.q(list instanceof RandomAccess ? new i3(muVar, c, list, null) : new m3(muVar, c, list, (m3) null));
-        }
-        return q;
-    }
-
-    public static zp9 f(String str, rq2 rq2Var) {
-        if (Build.VERSION.SDK_INT < 33 || rq2Var == null) {
-            zv4 zv4Var = x06.b;
-            return zp9.e;
-        }
-        x06 e = e(str);
-        fle.b(4, "initialCapacity");
-        Object[] objArr = new Object[4];
-        int i = 0;
-        for (int i2 = 0; i2 < e.size(); i2++) {
-            MediaCodecInfo mediaCodecInfo = (MediaCodecInfo) e.get(i2);
-            if (!mediaCodecInfo.isAlias() && h(mediaCodecInfo, str, rq2Var)) {
-                int i3 = i + 1;
-                int b = r06.b(objArr.length, i3);
-                if (b > objArr.length) {
-                    objArr = Arrays.copyOf(objArr, b);
-                }
-                objArr[i] = mediaCodecInfo;
-                i = i3;
-            }
-        }
-        return x06.o(i, objArr);
-    }
-
-    public static Size g(MediaCodecInfo mediaCodecInfo, String str, int i, int i2) {
-        MediaCodecInfo.VideoCapabilities videoCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getVideoCapabilities();
-        videoCapabilities.getClass();
-        int widthAlignment = videoCapabilities.getWidthAlignment();
-        int heightAlignment = videoCapabilities.getHeightAlignment();
-        int a2 = a(i, widthAlignment);
-        int a3 = a(i2, heightAlignment);
-        if (i(mediaCodecInfo, str, a2, a3)) {
-            return new Size(a2, a3);
-        }
-        float[] fArr = {0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.6666667f, 0.6f, 0.55f, 0.5f, 0.4f, 0.33333334f, 0.25f};
-        for (int i3 = 0; i3 < 13; i3++) {
-            float f = fArr[i3];
-            int a4 = a(Math.round(i * f), widthAlignment);
-            int a5 = a(Math.round(i2 * f), heightAlignment);
-            if (i(mediaCodecInfo, str, a4, a5)) {
-                return new Size(a4, a5);
-            }
-        }
-        int intValue = videoCapabilities.getSupportedHeightsFor(videoCapabilities.getSupportedWidths().clamp(Integer.valueOf(i)).intValue()).clamp(Integer.valueOf(i2)).intValue();
-        if (intValue != i2) {
-            i = a((int) Math.round((i * intValue) / i2), widthAlignment);
-            i2 = a(intValue, heightAlignment);
-        }
-        if (i(mediaCodecInfo, str, i, i2)) {
-            return new Size(i, i2);
-        }
-        return null;
-    }
-
-    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, rq2 rq2Var) {
-        if (str.equals("video/dolby-vision") || mediaCodecInfo.getCapabilitiesForType(str).isFeatureSupported("hdr-editing") || (rq2Var.c == 7 && Build.VERSION.SDK_INT >= 35 && mediaCodecInfo.getCapabilitiesForType(str).isFeatureSupported("hlg-editing"))) {
-            zp9 d = d(rq2Var.c, str);
-            for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : mediaCodecInfo.getCapabilitiesForType(str).profileLevels) {
-                if (d.contains(Integer.valueOf(codecProfileLevel.profile))) {
-                    return true;
-                }
-            }
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
         return false;
     }
 
-    public static boolean i(MediaCodecInfo mediaCodecInfo, String str, int i, int i2) {
-        MediaCodecInfo.VideoCapabilities videoCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getVideoCapabilities();
-        videoCapabilities.getClass();
-        if (videoCapabilities.isSizeSupported(i, i2)) {
-            return true;
+    @Override // android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        e4a e4aVar = this.a;
+        if (e4aVar != null) {
+            e4aVar.setState(getDrawableState());
         }
-        if (i == 1920 && i2 == 1080) {
-            return CamcorderProfile.hasProfile(6);
-        }
-        if (i == 3840 && i2 == 2160) {
-            return CamcorderProfile.hasProfile(8);
-        }
-        return false;
     }
 
-    public static synchronized void j() {
-        synchronized (oa4.class) {
-            if (a.l() == 0) {
-                for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
-                    if (mediaCodecInfo.isEncoder()) {
-                        for (String str : mediaCodecInfo.getSupportedTypes()) {
-                            a.n(ife.c(str), mediaCodecInfo);
-                        }
-                    }
-                }
-            }
+    @Override // android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        e4a e4aVar = this.a;
+        if (e4aVar != null) {
+            e4aVar.jumpToCurrentState();
         }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        int i = this.n;
+        Paint paint = this.b;
+        paint.setColor(i);
+        float width2 = getWidth();
+        float height2 = getHeight();
+        RectF rectF = this.e;
+        rectF.set(0.0f, 0.0f, width2, height2);
+        float f = this.r;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        Drawable drawable = this.f;
+        drawable.setBounds((int) (width - (drawable.getIntrinsicWidth() / 2.0f)), (int) (height - (drawable.getIntrinsicHeight() / 2)), (int) ((drawable.getIntrinsicWidth() / 2) + width), (int) ((drawable.getIntrinsicHeight() / 2) + height));
+        drawable.setAlpha(this.s);
+        drawable.draw(canvas);
+        int i2 = this.w;
+        Paint paint2 = this.c;
+        paint2.setAlpha(i2);
+        int i3 = (this.w / e38.d4) * 38;
+        Paint paint3 = this.d;
+        paint3.setAlpha(i3);
+        String str = this.h;
+        canvas.drawText(str, width, an.M(6.0f) + height, paint2);
+        canvas.drawText(str, width, height + an.M(6.0f), paint3);
+        if (this.a == null) {
+            e4a W = ord.W(ord.v0(null, ord.c6, false), 8, 8);
+            this.a = W;
+            W.setCallback(this);
+        }
+        this.a.setBounds(0, 0, getWidth(), getHeight());
+        this.a.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.a == drawable || super.verifyDrawable(drawable);
     }
 }

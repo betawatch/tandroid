@@ -1,51 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wv1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
+public final class wv1 extends ViewOutlineProvider {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ wv1(epa epaVar, qh7 qh7Var) {
-        this.a = (byte) 2;
-        this.b = qh7Var;
+    public wv1(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                qh7Var.q = false;
-                break;
-            case 1:
-                jmc.f(qh7Var);
-                break;
-            case 2:
-                if (qh7Var != null && (message = qh7Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                i70 i70Var = (i70) d7c.Y4.remove(qh7Var);
-                if (i70Var != null) {
-                    i70Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                v28.f(qh7Var.K1).k(v28.C1, qh7Var);
-                break;
-        }
-    }
-
-    public /* synthetic */ wv1(qh7 qh7Var, byte b) {
-        this.a = b;
-        this.b = qh7Var;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        float f = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
+        outline.setAlpha(0.28f);
     }
 }

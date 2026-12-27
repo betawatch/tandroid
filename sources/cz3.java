@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class cz3 {
     public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
+    public final int b;
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public xy3 h;
+    public n11 i;
 
-    public cz3(int i, boolean z, byte[] bArr, byte[] bArr2) {
+    public cz3(int i, int i2) {
         this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+        this.b = i2;
     }
 }

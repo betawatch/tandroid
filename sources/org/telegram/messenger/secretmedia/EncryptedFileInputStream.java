@@ -5,7 +5,7 @@ import java.io.FileInputStream;
 import java.io.RandomAccessFile;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class EncryptedFileInputStream extends FileInputStream {
     private static final int MODE_CBC = 1;
@@ -66,18 +66,18 @@ public class EncryptedFileInputStream extends FileInputStream {
         return super.skip(j);
     }
 
-    public static void decryptBytesWithKeyFile(byte[] bArr, int i, int i2, vfa vfaVar) {
-        Utilities.b(bArr, vfaVar.a, vfaVar.b, i, i2, 0, 0);
+    public static void decryptBytesWithKeyFile(byte[] bArr, int i, int i2, nga ngaVar) {
+        Utilities.b(bArr, ngaVar.a, ngaVar.b, i, i2, 0, 0);
     }
 
-    public EncryptedFileInputStream(File file, vfa vfaVar) {
+    public EncryptedFileInputStream(File file, nga ngaVar) {
         super(file);
         byte[] bArr = new byte[32];
         this.key = bArr;
         this.iv = new byte[16];
         this.currentMode = 1;
-        System.arraycopy(vfaVar.a, 0, bArr, 0, 32);
-        byte[] bArr2 = vfaVar.b;
+        System.arraycopy(ngaVar.a, 0, bArr, 0, 32);
+        byte[] bArr2 = ngaVar.b;
         byte[] bArr3 = this.iv;
         System.arraycopy(bArr2, 0, bArr3, 0, bArr3.length);
     }

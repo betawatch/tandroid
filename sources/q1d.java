@@ -1,27 +1,29 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class q1d extends qr2 {
-    public final /* synthetic */ r1d H;
+public final class q1d extends TLMethod {
+    public boolean enabled;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q1d(r1d r1dVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.H = r1dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        r1d r1dVar = this.H;
-        boolean z = r1dVar.n;
-        float f = r1dVar.U;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
-        } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.toggleTopPeers";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2062238246);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

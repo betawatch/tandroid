@@ -1,123 +1,49 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
+import android.content.Context;
 import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class isb extends na {
-    public byte c;
-    public BitmapDrawable d;
-    public CharSequence e;
-    public CharSequence f;
-    public TLRPC.User g;
-    public TLRPC.Chat h;
-    public byte i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public int o;
-    public int p;
-    public byte q;
+public final class isb extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public isb(int i, boolean z) {
-        super(i, z);
-        this.p = -1;
+    static {
+        kce.h(new isb());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static isb b(String str, CharSequence charSequence, int i) {
-        isb isbVar = new isb(9, false);
-        isbVar.e = str;
-        isbVar.f = charSequence;
-        isbVar.q = i;
-        return isbVar;
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        jsb jsbVar = (jsb) view;
+        Object obj = lceVar.H;
+        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
+        View.OnClickListener onClickListener = lceVar.E;
+        ip ipVar = jsbVar.e;
+        ImageView imageView = jsbVar.b;
+        ImageView imageView2 = jsbVar.c;
+        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
+        imageView.setAlpha(z2 ? 1.0f : 0.0f);
+        imageView.setScaleX(z2 ? 1.0f : 0.4f);
+        imageView.setScaleY(z2 ? 1.0f : 0.4f);
+        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
+        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
+        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
+        ip ipVar2 = jsbVar.d;
+        if (z2) {
+            ipVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
+            ipVar.c(webPage.description, false, true);
+        } else {
+            ipVar2.c(jsbVar.h, false, true);
+            ipVar.c(jsbVar.n, false, true);
+        }
+        jsbVar.f.setOnClickListener(onClickListener);
     }
 
-    public static isb c() {
-        return new isb(0, false);
-    }
-
-    public static isb d() {
-        isb isbVar = new isb(-1, false);
-        isbVar.o = -1;
-        return isbVar;
-    }
-
-    public static isb e() {
-        return new isb(1, false);
-    }
-
-    public static isb f() {
-        return new isb(2, false);
-    }
-
-    public static isb g(CharSequence charSequence) {
-        isb isbVar = new isb(6, false);
-        isbVar.e = charSequence;
-        return isbVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static isb h(int i, int i2, boolean z) {
-        isb isbVar = new isb(3, false);
-        isbVar.i = i;
-        isbVar.k = z;
-        isbVar.j = i2;
-        return isbVar;
-    }
-
-    public static isb i(TLRPC.User user, boolean z, boolean z2) {
-        isb isbVar = new isb(3, true);
-        isbVar.g = user;
-        isbVar.k = z;
-        isbVar.l = z2;
-        return isbVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || isb.class != obj.getClass()) {
-            return false;
-        }
-        isb isbVar = (isb) obj;
-        int i = this.a;
-        if (i != isbVar.a) {
-            return false;
-        }
-        if (i == -1 && (this.o != isbVar.o || this.p != isbVar.p)) {
-            return false;
-        }
-        if (i == 3 && (this.g != isbVar.g || this.h != isbVar.h || this.i != isbVar.i || this.j != isbVar.j || this.k != isbVar.k || this.m != isbVar.m || this.n != isbVar.n)) {
-            return false;
-        }
-        if (i == 0 && this.c != isbVar.c) {
-            return false;
-        }
-        if (i == 2 && !TextUtils.equals(this.e, isbVar.e)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.e, isbVar.e)) {
-            return false;
-        }
-        int i2 = this.a;
-        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, isbVar.e) && TextUtils.equals(this.f, isbVar.f))) {
-            return false;
-        }
-        if (this.a == 6 && (!TextUtils.equals(this.e, isbVar.e) || this.c != isbVar.c)) {
-            return false;
-        }
-        if (this.a == 7 && (this.c != isbVar.c || !TextUtils.equals(this.e, isbVar.e) || this.k != isbVar.k)) {
-            return false;
-        }
-        if (this.a != 9 || (this.q == isbVar.q && this.d == isbVar.d && TextUtils.equals(this.e, isbVar.e) && TextUtils.equals(this.f, isbVar.f))) {
-            return this.a != 10 || this.q == isbVar.q;
-        }
-        return false;
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new jsb(context);
     }
 }

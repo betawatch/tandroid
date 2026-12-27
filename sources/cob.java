@@ -1,46 +1,42 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_stories_getAllStories;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cob implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class cob extends no9 {
+    public final Activity c;
+    public final /* synthetic */ dob d;
 
-    public /* synthetic */ cob(uob uobVar, boolean z, TLMethod_stories_getAllStories tLMethod_stories_getAllStories, boolean z2) {
-        this.d = uobVar;
-        this.b = z;
-        this.e = tLMethod_stories_getAllStories;
-        this.c = z2;
+    public cob(dob dobVar, Activity activity) {
+        this.d = dobVar;
+        this.c = activity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                cn.g3(new hb7((uob) obj2, this.b, (TLMethod_stories_getAllStories) obj, tLObject, this.c));
-                break;
-            default:
-                cn.g3(new sn7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
-                break;
-        }
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        return false;
     }
 
-    public /* synthetic */ cob(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
+    @Override // to9
+    public final int b() {
+        return this.d.c.size();
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        du duVar = (du) pp9Var.a;
+        ArrayList arrayList = this.d.c;
+        duVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
+    }
+
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        du duVar = new du(this.c, false);
+        duVar.setLayoutParams(new bp9(-1, an.M(82.0f)));
+        return new yn9(duVar);
     }
 }

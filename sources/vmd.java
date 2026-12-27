@@ -1,256 +1,73 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorSpace;
-import android.graphics.HardwareRenderer;
-import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.hardware.HardwareBuffer;
-import android.media.Image;
-import android.media.ImageReader;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class vmd extends xmd {
-    public final RenderNode e;
-    public Bitmap f;
-    public Paint g;
-    public Rect h;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vmd extends TextView {
+    public static final /* synthetic */ int d = 0;
+    public final wmd a;
+    public boolean b;
+    public boolean c;
 
-    public vmd(int i, int i2, int i3, int i4, String str) {
-        super(i, i2, i3, i4);
-        RenderNode renderNode = new RenderNode(str);
-        this.e = renderNode;
-        renderNode.setPosition(i, i2, i3, i4);
+    public vmd(wmd wmdVar, String str) {
+        super(wmdVar.getContext());
+        this.a = wmdVar;
+        krd krdVar = wmdVar.a;
+        setPadding(an.M(12.66f), an.M(9.33f), an.M(12.66f), an.M(9.33f));
+        qsd.X(this, ord.A6, krdVar);
+        setTypeface(an.o());
+        setTextSize(1, 14.0f);
+        setText(str);
     }
 
-    @Override // xmd
-    public final Canvas a() {
-        return this.e.beginRecording(this.c - this.a, this.d - this.b);
-    }
-
-    @Override // xmd
-    public final void b() {
-        this.e.discardDisplayList();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0173  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0196  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x01af  */
-    /* JADX WARN: Removed duplicated region for block: B:54:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x0151  */
-    @Override // xmd
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(Canvas canvas, float f) {
-        long j;
-        long j2;
-        Paint paint;
-        Rect rect;
-        Bitmap bitmap;
-        HardwareRenderer hardwareRenderer;
-        ImageReader imageReader;
-        Image acquireNextImage;
-        if (this.e.hasDisplayList()) {
-            if (canvas.isHardwareAccelerated()) {
-                this.e.setAlpha(f);
-                canvas.drawRenderNode(this.e);
-                return;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.b;
+        wmd wmdVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = an.M(10.0f);
+            float[] fArr = wmdVar.c;
+            float f = wmdVar.h;
+            float f2 = this.b ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            fArr[3] = 0.0f;
+            fArr[2] = 0.0f;
+            fArr[5] = 0.0f;
+            fArr[4] = 0.0f;
+            if (!this.c) {
+                M = 0.0f;
             }
-            if (f > 0.0f) {
-                int i = this.c;
-                int i2 = this.a;
-                long j3 = i - i2;
-                int i3 = this.d;
-                int i4 = this.b;
-                long j4 = i3 - i4;
-                if (j3 <= 0 || j4 <= 0 || j3 > 2147483647L || j4 > 2147483647L) {
-                    return;
-                }
-                if (this.f == null) {
-                    double d = j3;
-                    double d2 = j4;
-                    double min = Math.min(Math.min(1.0d, Math.sqrt(1.6777216E7d / (d * d2))), 8192.0d / Math.max(j3, j4));
-                    int max = (int) Math.max(1.0d, Math.floor(d * min));
-                    int max2 = (int) Math.max(1.0d, Math.floor(d2 * min));
-                    RenderNode renderNode = this.e;
-                    float f2 = max / j3;
-                    float f3 = max2 / j4;
-                    if (max <= 0 || max2 <= 0) {
-                        j = j3;
-                        j2 = j4;
-                    } else {
-                        j = j3;
-                        try {
-                            imageReader = ImageReader.newInstance(max, max2, 1, 1, 768L);
-                            try {
-                                try {
-                                    hardwareRenderer = new HardwareRenderer();
-                                    try {
-                                        hardwareRenderer.setOpaque(false);
-                                        hardwareRenderer.setSurface(imageReader.getSurface());
-                                        yx1.l();
-                                        j2 = j4;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        j2 = j4;
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    j2 = j4;
-                                    imageReader = imageReader;
-                                    hardwareRenderer = null;
-                                    try {
-                                        rk4.g(th, true);
-                                        if (hardwareRenderer != null) {
-                                            hardwareRenderer.destroy();
-                                        }
-                                        if (imageReader != null) {
-                                            imageReader.close();
-                                        }
-                                        bitmap = null;
-                                        this.f = bitmap;
-                                        if (bitmap == null) {
-                                        }
-                                        paint = this.g;
-                                        if (paint == null) {
-                                        }
-                                        paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
-                                        if (this.f.getWidth() != j) {
-                                        }
-                                        rect = this.h;
-                                        if (rect == null) {
-                                        }
-                                        rect.set(i2, i4, i, i3);
-                                        canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
-                                    } catch (Throwable th3) {
-                                        if (hardwareRenderer != null) {
-                                            hardwareRenderer.destroy();
-                                        }
-                                        if (imageReader != null) {
-                                            imageReader.close();
-                                        }
-                                        throw th3;
-                                    }
-                                }
-                                try {
-                                    RenderNode renderNode2 = new RenderNode("widget-sandbox-software");
-                                    renderNode2.setPosition(0, 0, max, max2);
-                                    RecordingCanvas beginRecording = renderNode2.beginRecording(max, max2);
-                                    beginRecording.scale(f2, f3);
-                                    beginRecording.translate(-i2, -i4);
-                                    renderNode.setAlpha(1.0f);
-                                    beginRecording.drawRenderNode(renderNode);
-                                    renderNode2.endRecording();
-                                    hardwareRenderer.setContentRoot(renderNode2);
-                                    hardwareRenderer.createRenderRequest().setWaitForPresent(true).syncAndDraw();
-                                    acquireNextImage = imageReader.acquireNextImage();
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    imageReader = imageReader;
-                                    rk4.g(th, true);
-                                    if (hardwareRenderer != null) {
-                                    }
-                                    if (imageReader != null) {
-                                    }
-                                    bitmap = null;
-                                    this.f = bitmap;
-                                    if (bitmap == null) {
-                                    }
-                                    paint = this.g;
-                                    if (paint == null) {
-                                    }
-                                    paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
-                                    if (this.f.getWidth() != j) {
-                                    }
-                                    rect = this.h;
-                                    if (rect == null) {
-                                    }
-                                    rect.set(i2, i4, i, i3);
-                                    canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
-                                }
-                            } catch (Throwable th5) {
-                                th = th5;
-                                j2 = j4;
-                            }
-                        } catch (Throwable th6) {
-                            th = th6;
-                            j2 = j4;
-                            hardwareRenderer = null;
-                            imageReader = null;
-                        }
-                        if (acquireNextImage != null) {
-                            try {
-                                HardwareBuffer hardwareBuffer = acquireNextImage.getHardwareBuffer();
-                                if (hardwareBuffer != null) {
-                                    try {
-                                        Bitmap wrapHardwareBuffer = Bitmap.wrapHardwareBuffer(hardwareBuffer, ColorSpace.get(ColorSpace.Named.SRGB));
-                                        bitmap = wrapHardwareBuffer == null ? null : wrapHardwareBuffer.copy(Bitmap.Config.ARGB_8888, false);
-                                        hardwareRenderer.destroy();
-                                        imageReader.close();
-                                        this.f = bitmap;
-                                        if (bitmap == null) {
-                                            return;
-                                        }
-                                    } finally {
-                                        hardwareBuffer.close();
-                                    }
-                                }
-                            } finally {
-                                acquireNextImage.close();
-                            }
-                        }
-                        hardwareRenderer.destroy();
-                        imageReader.close();
-                    }
-                    bitmap = null;
-                    this.f = bitmap;
-                    if (bitmap == null) {
-                    }
-                } else {
-                    j = j3;
-                    j2 = j4;
-                }
-                paint = this.g;
-                if (paint == null) {
-                    paint = new Paint(2);
-                    this.g = paint;
-                }
-                paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
-                if (this.f.getWidth() != j && this.f.getHeight() == j2) {
-                    canvas.drawBitmap(this.f, i2, i4, this.g);
-                    return;
-                }
-                rect = this.h;
-                if (rect == null) {
-                    rect = new Rect();
-                    this.h = rect;
-                }
-                rect.set(i2, i4, i, i3);
-                canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
-            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = wmdVar.b;
+            path.rewind();
+            RectF rectF = an.P;
+            rectF.set(f, f, getWidth() + f, ((this.c ? -1 : 1) * f) + getHeight());
+            path2 = wmdVar.b;
+            path2.addRoundRect(rectF, wmdVar.c, Path.Direction.CW);
+            path3 = wmdVar.b;
+            canvas2.drawPath(path3, wmdVar.d);
+            path4 = wmdVar.b;
+            canvas2.drawPath(path4, wmdVar.e);
+        } else {
+            float f3 = wmdVar.h;
+            float f4 = wmdVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f3, f3, getWidth() + f4, getHeight() + f4, wmdVar.d);
+            float f5 = wmdVar.h;
+            canvas2.drawRect(f5, f5, getWidth() + f4, getHeight() + f4, wmdVar.e);
         }
-    }
-
-    @Override // xmd
-    public final void d() {
-        this.e.endRecording();
-    }
-
-    @Override // xmd
-    public final boolean e() {
-        return this.e.hasDisplayList();
-    }
-
-    @Override // xmd
-    public final void f() {
-        long j = this.c - this.a;
-        long j2 = this.d - this.b;
-        this.e.setUseCompositingLayer(j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608, null);
+        super.onDraw(canvas2);
     }
 }

@@ -1,109 +1,108 @@
 // default package
 
-import android.app.Dialog;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class n01 extends Dialog {
-    public final z01 a;
-    public final m01 b;
-    public final l01 c;
-    public final Paint d;
-    public boolean e;
+public final class n01 extends oe4 {
+    public final RectF o;
+    public final Rect p;
+    public final /* synthetic */ p01 q;
 
-    public n01(z01 z01Var) {
-        super(z01Var.d().getContext(), R.style.TransparentDialog);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = z01Var;
-        a11 d = z01Var.d();
-        l01 l01Var = new l01(this, getContext());
-        this.c = l01Var;
-        paint.setColor(d7c.v0(null, d7c.U6, false));
-        m01 m01Var = new m01(d);
-        this.b = m01Var;
-        setContentView(m01Var, new ViewGroup.LayoutParams(-1, -1));
-        m01Var.addView(l01Var, eff.e(-1, -2, 80));
-        m01Var.setClipToPadding(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n01(p01 p01Var, p01 p01Var2) {
+        super(p01Var2);
+        this.q = p01Var;
+        this.o = new RectF();
+        this.p = new Rect();
     }
 
-    public static void a(z01 z01Var) {
-        e T = LaunchActivity.T();
-        if (T != null) {
-            if (cn.S1() || z01Var.i() || cn.w1(T)) {
-                n01 n01Var = new n01(z01Var);
-                if (z01Var.k(n01Var)) {
-                    m01 m01Var = n01Var.b;
-                    View view = (View) m01Var.a;
-                    cn.F2(view);
-                    m01Var.addView(view, eff.e(-1, -1, v28.D1));
+    @Override // oe4
+    public final int g(float f, float f2) {
+        m01 c;
+        p01 p01Var = this.q;
+        if (!p01Var.b) {
+            return -1;
+        }
+        ArrayList<o01> tabs = p01Var.getTabs();
+        if (tabs.isEmpty() || (c = p01Var.c(tabs.get(0))) == null) {
+            return -1;
+        }
+        float c2 = c.c();
+        RectF rectF = this.o;
+        p01Var.d(rectF, c2);
+        Rect bounds = c.l.getBounds();
+        if (bounds.isEmpty() || !bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
+            return rectF.contains(f, f2) ? 1 : -1;
+        }
+        return 2;
+    }
+
+    @Override // oe4
+    public final void h(ArrayList arrayList) {
+        p01 p01Var = this.q;
+        if (p01Var.b) {
+            ArrayList<o01> tabs = p01Var.getTabs();
+            if (tabs.isEmpty() || p01Var.c(tabs.get(0)) == null) {
+                return;
+            }
+            arrayList.add(1);
+            arrayList.add(2);
+        }
+    }
+
+    @Override // oe4
+    public final boolean k(int i, int i2) {
+        if (i2 == 16) {
+            p01 p01Var = this.q;
+            ArrayList<o01> tabs = p01Var.getTabs();
+            if (!tabs.isEmpty()) {
+                o01 o01Var = tabs.get(0);
+                if (i == 1) {
+                    p01Var.b();
+                    return true;
+                }
+                if (i == 2) {
+                    p01Var.g(o01Var, new wo0((byte) 2));
+                    return true;
                 }
             }
         }
+        return false;
     }
 
-    public static /* synthetic */ WindowInsets c(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-        if (Build.VERSION.SDK_INT < 30) {
-            return windowInsets.consumeSystemWindowInsets();
+    @Override // oe4
+    public final void l(int i, v4 v4Var) {
+        p01 p01Var = this.q;
+        ArrayList<o01> tabs = p01Var.getTabs();
+        o01 o01Var = tabs.isEmpty() ? null : tabs.get(0);
+        m01 c = o01Var == null ? null : p01Var.c(o01Var);
+        v4Var.i("android.widget.Button");
+        v4Var.b(s4.e);
+        Rect rect = this.p;
+        if (c == null) {
+            rect.set(0, 0, 1, 1);
+            v4Var.h(rect);
+            v4Var.j("");
+            v4Var.p(false);
+            return;
         }
-        windowInsets2 = WindowInsets.CONSUMED;
-        return windowInsets2;
-    }
-
-    public final void b() {
-        this.a.k(null);
-        if (this.e) {
-            this.e = false;
-            try {
-                super.dismiss();
-            } catch (Exception e) {
-                rk4.g(e, true);
-            }
-        }
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        this.a.a(false);
-    }
-
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.addFlags(-2147483392);
+        float c2 = c.c();
+        RectF rectF = this.o;
+        p01Var.d(rectF, c2);
+        String b = o01Var.b() != null ? o01Var.b() : "";
+        if (i != 2) {
+            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            v4Var.h(rect);
+            v4Var.j(TextUtils.isEmpty(b) ? qo6.M0(2131747382, null) : w50.k(new StringBuilder(qo6.M0(2131747382, null)), ", ", b));
         } else {
-            window.addFlags(-2147417856);
+            Rect bounds = c.l.getBounds();
+            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
+            v4Var.h(rect);
+            v4Var.j(TextUtils.isEmpty(b) ? qo6.M0(2131751964, null) : w50.k(new StringBuilder(qo6.M0(2131751964, null)), ", ", b));
         }
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        cn.m(attributes);
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        m01 m01Var = this.b;
-        m01Var.setFitsSystemWindows(true);
-        m01Var.setSystemUiVisibility(1792);
-        m01Var.setPadding(0, 0, 0, 0);
-        m01Var.setOnApplyWindowInsetsListener(new vu((byte) 1));
     }
 }

@@ -1,24 +1,53 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class wi9 extends ImageReceiver {
-    public final /* synthetic */ yi9 Q1;
+public abstract class wi9 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final vi9 c;
+    public static final vi9 d;
+    public static final vi9 e;
+    public static final vi9 f;
+    public static final vi9 g;
+    public static final vi9 h;
+    public static final vi9 i;
+    public static final vi9 j;
+    public static final vi9 k;
+    public static final vi9 l;
+    public static final vi9 m;
+    public static final vi9 n;
+    public static final vi9 o;
+    public static final vi9 p;
+    public static final vi9 q;
+    public static final vi9 r;
+    public static final vi9 s;
+    public static final vi9 t;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wi9(yi9 yi9Var) {
-        super(null);
-        this.Q1 = yi9Var;
-    }
-
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.Q1.c();
-        }
-        return super.g0(drawable, str, i, z, i2);
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = xi9.j(new DecelerateInterpolator(), 0, 240, 240, false);
+        d = xi9.j(linearInterpolator, 0, 240, 240, false);
+        e = xi9.j(new DecelerateInterpolator(), e38.w3, 240, 240, false);
+        f = xi9.j(new d93(0.7f, -0.6f, 0.4f, 1.0f), 0, e38.d3, 560, false);
+        g = xi9.j(new d93(0.7f, -0.6f, 0.4f, 1.0f), e38.d3, 400, 560, true);
+        h = xi9.j(new DecelerateInterpolator(), 0, e38.f2, 560, false);
+        i = xi9.j(new DecelerateInterpolator(), e38.n3, 425, 560, false);
+        d93 d93Var = d93.h;
+        j = xi9.j(d93Var, 0, e38.q5, 560, false);
+        k = xi9.j(d93Var, 40, e38.q5, 560, false);
+        l = xi9.j(new DecelerateInterpolator(), 0, e38.Y3, 560, false);
+        m = xi9.j(d93Var, 0, 460, 560, false);
+        n = xi9.j(d93Var, 0, e38.v5, 560, false);
+        o = xi9.j(new DecelerateInterpolator(), e38.f2, e38.Y3, 560, false);
+        p = xi9.j(new DecelerateInterpolator(), e38.d3, 480, 560, false);
+        q = xi9.j(d93Var, 60, e38.q5, 560, false);
+        r = xi9.j(d93Var, 90, 380, 560, false);
+        s = xi9.j(d93Var, e38.u1, 440, 560, false);
+        t = xi9.j(new DecelerateInterpolator(), e38.d3, 460, 560, false);
     }
 }

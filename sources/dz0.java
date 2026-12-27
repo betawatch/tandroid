@@ -1,82 +1,36 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class dz0 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class dz0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ iy0 c;
+    public final /* synthetic */ nz0 d;
 
-    public /* synthetic */ dz0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dz0(nz0 nz0Var, int i, int i2, iy0 iy0Var) {
+        this.d = nz0Var;
+        this.a = i;
+        this.b = i2;
+        this.c = iy0Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        byte b = this.a;
-        Object[] objArr = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                view.removeOnLayoutChangeListener(this);
-                rz0 rz0Var = (rz0) obj;
-                ws0 ws0Var = rz0Var.r0;
-                iz0 iz0Var = rz0Var.x;
-                iz0Var.setSwipeOffsetY(iz0Var.getHeight());
-                rz0Var.f.setAlpha(1.0f);
-                if (rz0Var.L0 != Float.MAX_VALUE) {
-                    iz0Var.setSwipeOffsetAnimationDisallowed(true);
-                    iz0Var.setOffsetY(rz0Var.L0);
-                    iz0Var.setSwipeOffsetAnimationDisallowed(false);
-                }
-                rz0Var.H.l(true, true);
-                rp rpVar = new rp((int[]) null);
-                rpVar.d();
-                if (rz0Var.K0 || rz0Var.p()) {
-                    iz0Var.e(iz0Var.getTopActionBarOffsetY() + (-iz0Var.getOffsetY()), false, new pu0(rpVar, (byte) 7));
-                } else {
-                    h8b h8bVar = new h8b((Object) iz0Var, (pt4) r52.f0, 0.0f);
-                    i8b i8bVar = new i8b(0.0f);
-                    i8bVar.a(0.75f);
-                    i8bVar.b(500.0f);
-                    h8bVar.m = i8bVar;
-                    h8bVar.a(new cz0(rpVar, objArr == true ? 1 : 0));
-                    h8bVar.h();
-                }
-                iz0Var.O = true;
-                if (rz0Var.i0 && ws0Var != null) {
-                    ws0Var.setAlpha(0.0f);
-                    ws0Var.animate().alpha(1.0f).setDuration(220L).start();
-                    break;
-                }
-                break;
-            case 1:
-                ((e71) obj).t0();
-                break;
-            default:
-                SearchView searchView = (SearchView) obj;
-                SearchView.SearchAutoComplete searchAutoComplete = searchView.J;
-                View view2 = searchView.R;
-                if (view2.getWidth() > 1) {
-                    Resources resources = searchView.getContext().getResources();
-                    int paddingLeft = searchView.L.getPaddingLeft();
-                    Rect rect = new Rect();
-                    boolean a = y4d.a(searchView);
-                    int dimensionPixelSize = searchView.j0 ? resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_icon_width) + resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_text_padding_left) : 0;
-                    searchAutoComplete.getDropDownBackground().getPadding(rect);
-                    int i9 = rect.left;
-                    searchAutoComplete.setDropDownHorizontalOffset(a ? -i9 : paddingLeft - (i9 + dimensionPixelSize));
-                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + dimensionPixelSize) - paddingLeft);
-                    break;
-                }
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = gr2.f(1.0f, this.a, this.b);
+        nz0 nz0Var = this.d;
+        nz0Var.V = f;
+        nz0Var.h();
+        mz0 mz0Var = nz0Var.f;
+        mz0Var.invalidate();
+        kz0 kz0Var = nz0Var.b0;
+        kz0Var.setBackgroundColor(nz0Var.V);
+        iy0 iy0Var = this.c;
+        iy0Var.b(kz0Var, 1.0f);
+        nz0Var.a = iy0Var.a(ord.rj);
+        mz0Var.invalidate();
     }
 }

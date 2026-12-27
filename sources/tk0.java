@@ -1,34 +1,46 @@
 // default package
 
-import java.util.Collections;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tk0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yk0 b;
+    public final /* synthetic */ AtomicInteger b;
+    public final /* synthetic */ AtomicInteger c;
+    public final /* synthetic */ h57 d;
 
-    public /* synthetic */ tk0(yk0 yk0Var, byte b) {
+    public /* synthetic */ tk0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, h57 h57Var, byte b) {
         this.a = b;
-        this.b = yk0Var;
+        this.b = atomicInteger;
+        this.c = atomicInteger2;
+        this.d = h57Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        yk0 yk0Var = this.b;
+        h57 h57Var = this.d;
+        AtomicInteger atomicInteger = this.c;
+        AtomicInteger atomicInteger2 = this.b;
         switch (b) {
             case 0:
-                yk0Var.getClass();
-                try {
-                    yk0Var.o(Collections.singletonList(yk0.k), new uk0(yk0Var, (byte) 0));
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && h57Var != null) {
+                    h57Var.run();
                     break;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
                 }
+                break;
+            case 1:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && h57Var != null) {
+                    h57Var.run();
+                    break;
+                }
+                break;
             default:
-                yk0Var.q();
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && h57Var != null) {
+                    h57Var.run();
+                    break;
+                }
                 break;
         }
     }

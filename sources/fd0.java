@@ -1,41 +1,45 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class fd0 {
-    public final do2 a;
-    public final HashMap b;
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public fd0(do2 do2Var, HashMap hashMap) {
-        this.a = do2Var;
-        this.b = hashMap;
-    }
-
-    public final long a(v29 v29Var, long j, int i) {
-        long u = j - this.a.u();
-        gd0 gd0Var = (gd0) this.b.get(v29Var);
-        long j2 = gd0Var.a;
-        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), u), gd0Var.b);
+    public fd0(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof fd0)) {
-            return false;
+        if (obj instanceof fd0) {
+            fd0 fd0Var = (fd0) obj;
+            if (this.a == fd0Var.a && this.b == fd0Var.b && this.c == fd0Var.c) {
+                return true;
+            }
         }
-        fd0 fd0Var = (fd0) obj;
-        return this.a.equals(fd0Var.a) && this.b.equals(fd0Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.a;
+        long j2 = this.b;
+        int i = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        long j3 = this.c;
+        return i ^ ((int) ((j3 >>> 32) ^ j3));
     }
 
     public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
+        sb.append(this.a);
+        sb.append(", elapsedRealtime=");
+        sb.append(this.b);
+        sb.append(", uptimeMillis=");
+        return qz6.q(sb, this.c, "}");
     }
 }

@@ -1,22 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public abstract class fbf {
-    public abstract void b();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class fbf extends scf {
+    public final /* synthetic */ IBinder h;
+    public final /* synthetic */ fra n;
 
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
+    public fbf(fra fraVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = fraVar;
     }
 
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    @Override // scf
+    public final void b() {
+        hbf hbfVar = (hbf) this.n.b;
+        hbfVar.n = (IInterface) hbfVar.i.a(this.h);
+        qcf qcfVar = hbfVar.b;
+        int i = 0;
+        qcfVar.b("linkToDeath", new Object[0]);
+        try {
+            hbfVar.n.asBinder().linkToDeath(hbfVar.k, 0);
+        } catch (RemoteException e) {
+            qcfVar.a(e, "linkToDeath failed", new Object[0]);
+        }
+        hbfVar.g = false;
+        ArrayList arrayList = hbfVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        hbfVar.d.clear();
     }
 }

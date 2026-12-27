@@ -1,135 +1,162 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pl9 {
+public final class pl9 extends fp9 {
     public boolean a;
     public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
-    public long g;
-    public long h;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final /* synthetic */ vl9 e;
 
-    public static pl9 b(String str) {
-        if (str == null) {
-            str = "";
-        }
-        pl9 pl9Var = new pl9();
-        if (!str.startsWith("animated_")) {
-            pl9Var.f = str;
-            pl9Var.h = str.hashCode();
-            return pl9Var;
-        }
-        try {
-            long parseLong = Long.parseLong(str.substring(9));
-            pl9Var.g = parseLong;
-            pl9Var.h = parseLong;
-            return pl9Var;
-        } catch (Exception unused) {
-            pl9Var.f = str;
-            pl9Var.h = str.hashCode();
-            return pl9Var;
-        }
+    public pl9(vl9 vl9Var) {
+        this.e = vl9Var;
     }
 
-    public static pl9 c(TLRPC.TL_availableReaction tL_availableReaction) {
-        pl9 pl9Var = new pl9();
-        pl9Var.f = tL_availableReaction.reaction;
-        pl9Var.h = r3.hashCode();
-        return pl9Var;
+    public static ValueAnimator c(float f, float f2, gy2 gy2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
+        duration.addUpdateListener(new d79(gy2Var, (byte) 13));
+        duration.addListener(new e59((Object) runnable, (byte) 7));
+        duration.start();
+        return duration;
     }
 
-    public static pl9 d(TLRPC.Reaction reaction) {
-        pl9 pl9Var = new pl9();
-        if (reaction instanceof TLRPC.TL_reactionPaid) {
-            pl9Var.a = true;
-            return pl9Var;
-        }
-        if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            pl9Var.f = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
-            pl9Var.h = r3.hashCode();
-            return pl9Var;
-        }
-        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-            long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
-            pl9Var.g = j;
-            pl9Var.h = j;
-        }
-        return pl9Var;
-    }
-
-    public static pl9 e(TLRPC.TL_availableEffect tL_availableEffect) {
-        pl9 pl9Var = new pl9();
-        pl9Var.b = true;
-        long j = tL_availableEffect.id;
-        pl9Var.c = j;
-        pl9Var.e = tL_availableEffect.effect_animation_id == 0;
-        pl9Var.g = tL_availableEffect.effect_sticker_id;
-        pl9Var.h = j;
-        pl9Var.d = tL_availableEffect.premium_required;
-        pl9Var.f = tL_availableEffect.emoticon;
-        return pl9Var;
-    }
-
-    public final pl9 a() {
-        String W;
-        long j = this.g;
-        return (j == 0 || (W = qh7.W(rn.e(yuc.w0, j), null, null)) == null) ? this : b(W);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && pl9.class == obj.getClass()) {
-            pl9 pl9Var = (pl9) obj;
-            if (this.g == pl9Var.g && Objects.equals(this.f, pl9Var.f)) {
-                return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // fp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        vl9 vl9Var = this.e;
+        uj2 uj2Var = vl9Var.d0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        final byte b = 1;
+        boolean z = uj2Var.K0() != 0;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-        }
-        return false;
-    }
+            float f = vl9Var.r;
+            float f2 = z ? 1.0f : 0.0f;
+            final Object[] objArr3 = objArr2 == true ? 1 : 0;
+            gy2 gy2Var = new gy2(this) { // from class: nl9
+                public final /* synthetic */ pl9 b;
 
-    public final boolean f(TLRPC.Reaction reaction) {
-        return reaction instanceof TLRPC.TL_reactionEmoji ? TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f) : (reaction instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == this.g;
-    }
+                {
+                    this.b = this;
+                }
 
-    public final TLRPC.Reaction g() {
-        if (this.a) {
-            return new TLRPC.TL_reactionPaid();
-        }
-        if (this.f != null) {
-            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-            tL_reactionEmoji.emoticon = this.f;
-            return tL_reactionEmoji;
-        }
-        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
-        tL_reactionCustomEmoji.document_id = this.g;
-        return tL_reactionCustomEmoji;
-    }
+                @Override // gy2
+                public final void accept(Object obj) {
+                    byte b2 = objArr3;
+                    pl9 pl9Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            vl9 vl9Var2 = pl9Var.e;
+                            Paint paint = vl9Var2.h;
+                            float floatValue = f3.floatValue();
+                            vl9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            vl9Var2.invalidate();
+                            break;
+                        default:
+                            vl9 vl9Var3 = pl9Var.e;
+                            Paint paint2 = vl9Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            vl9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            vl9Var3.invalidate();
+                            break;
+                    }
+                }
+            };
+            final Object[] objArr4 = objArr == true ? 1 : 0;
+            this.c = c(f, f2, gy2Var, new Runnable(this) { // from class: ol9
+                public final /* synthetic */ pl9 b;
 
-    public final int hashCode() {
-        return Objects.hash(this.f, Long.valueOf(this.g));
-    }
+                {
+                    this.b = this;
+                }
 
-    public final String toString() {
-        TLRPC.Document e;
-        if (!TextUtils.isEmpty(this.f)) {
-            return this.f;
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = objArr4;
+                    pl9 pl9Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            pl9Var.c = null;
+                            break;
+                        default:
+                            pl9Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.a = z;
         }
-        long j = this.g;
-        if (j != 0 && (e = rn.e(yuc.w0, j)) != null) {
-            return qh7.W(e, null, null);
+        boolean z2 = uj2Var.M0() != vl9Var.e0.b() - 1;
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            this.d = c(vl9Var.s, z2 ? 1.0f : 0.0f, new gy2(this) { // from class: nl9
+                public final /* synthetic */ pl9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // gy2
+                public final void accept(Object obj) {
+                    byte b2 = b;
+                    pl9 pl9Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            vl9 vl9Var2 = pl9Var.e;
+                            Paint paint = vl9Var2.h;
+                            float floatValue = f3.floatValue();
+                            vl9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            vl9Var2.invalidate();
+                            break;
+                        default:
+                            vl9 vl9Var3 = pl9Var.e;
+                            Paint paint2 = vl9Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            vl9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            vl9Var3.invalidate();
+                            break;
+                    }
+                }
+            }, new Runnable(this) { // from class: ol9
+                public final /* synthetic */ pl9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    pl9 pl9Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            pl9Var.c = null;
+                            break;
+                        default:
+                            pl9Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.b = z2;
         }
-        StringBuilder sb = new StringBuilder("VisibleReaction{");
-        sb.append(this.g);
-        sb.append(", ");
-        return y50.k(sb, this.f, "}");
     }
 }

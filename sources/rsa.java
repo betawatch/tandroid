@@ -1,34 +1,193 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rsa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ssa b;
+import android.os.Bundle;
+import j$.util.Objects;
 
-    public /* synthetic */ rsa(ssa ssaVar, byte b) {
-        this.a = b;
-        this.b = ssaVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class rsa {
+    public static final yw8 k;
+    public static final rsa l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public static final String q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public final yw8 a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final long g;
+    public final long h;
+    public final long i;
+    public final long j;
+
+    static {
+        yw8 yw8Var = new yw8(null, 0, null, null, 0, 0L, 0L, -1, -1);
+        k = yw8Var;
+        l = new rsa(yw8Var, false, -9223372036854775807L, -9223372036854775807L, 0L, 0, 0L, -9223372036854775807L, -9223372036854775807L, 0L);
+        String str = ghe.a;
+        m = "0";
+        n = "1";
+        o = "2";
+        p = "3";
+        q = "4";
+        r = "5";
+        s = "6";
+        t = "7";
+        u = "8";
+        v = "9";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        byte b = this.a;
-        ssa ssaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = ssaVar.b.text;
-                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = uo6.M0(2131751028, null) + "\n" + ssaVar.b.text;
-                } else {
-                    str = uo6.M0(2131754704, null);
-                }
-                el.r0(ssaVar.c, uo6.M0(2131753848, null), str, null);
-                break;
-            default:
-                el.r0(ssaVar.c, uo6.M0(2131753848, null), uo6.M0(2131751028, null), null);
-                break;
+    public rsa(yw8 yw8Var, boolean z, long j, long j2, long j3, int i, long j4, long j5, long j6, long j7) {
+        i4h.f(z == (yw8Var.h != -1));
+        this.a = yw8Var;
+        this.b = z;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = i;
+        this.g = j4;
+        this.h = j5;
+        this.i = j6;
+        this.j = j7;
+    }
+
+    public final rsa a(boolean z, boolean z2) {
+        yw8 yw8Var;
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        long j6;
+        if (z && z2) {
+            return this;
         }
+        yw8 b = this.a.b(z, z2);
+        int i = 0;
+        boolean z3 = z && this.b;
+        if (z) {
+            j = this.d;
+            long j7 = this.e;
+            i = this.f;
+            j4 = this.g;
+            j2 = this.h;
+            j3 = this.i;
+            yw8Var = b;
+            j5 = this.j;
+            j6 = j7;
+        } else {
+            yw8Var = b;
+            j = -9223372036854775807L;
+            j2 = -9223372036854775807L;
+            j3 = -9223372036854775807L;
+            j4 = 0;
+            j5 = 0;
+            j6 = 0;
+        }
+        return new rsa(yw8Var, z3, this.c, j, j6, i, j4, j2, j3, j5);
+    }
+
+    public final Bundle b(int i) {
+        Bundle bundle = new Bundle();
+        yw8 yw8Var = this.a;
+        if (i < 3 || !k.a(yw8Var)) {
+            bundle.putBundle(m, yw8Var.c(i));
+        }
+        boolean z = this.b;
+        if (z) {
+            bundle.putBoolean(n, z);
+        }
+        long j = this.c;
+        if (j != -9223372036854775807L) {
+            bundle.putLong(o, j);
+        }
+        long j2 = this.d;
+        if (j2 != -9223372036854775807L) {
+            bundle.putLong(p, j2);
+        }
+        long j3 = this.e;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(q, j3);
+        }
+        int i2 = this.f;
+        if (i2 != 0) {
+            bundle.putInt(r, i2);
+        }
+        long j4 = this.g;
+        if (j4 != 0) {
+            bundle.putLong(s, j4);
+        }
+        long j5 = this.h;
+        if (j5 != -9223372036854775807L) {
+            bundle.putLong(t, j5);
+        }
+        long j6 = this.i;
+        if (j6 != -9223372036854775807L) {
+            bundle.putLong(u, j6);
+        }
+        long j7 = this.j;
+        if (i >= 3 && j7 == 0) {
+            return bundle;
+        }
+        bundle.putLong(v, j7);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || rsa.class != obj.getClass()) {
+            return false;
+        }
+        rsa rsaVar = (rsa) obj;
+        return this.c == rsaVar.c && this.a.equals(rsaVar.a) && this.b == rsaVar.b && this.d == rsaVar.d && this.e == rsaVar.e && this.f == rsaVar.f && this.g == rsaVar.g && this.h == rsaVar.h && this.i == rsaVar.i && this.j == rsaVar.j;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Boolean.valueOf(this.b));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("SessionPositionInfo {PositionInfo {mediaItemIndex=");
+        yw8 yw8Var = this.a;
+        sb.append(yw8Var.b);
+        sb.append(", periodIndex=");
+        sb.append(yw8Var.e);
+        sb.append(", positionMs=");
+        sb.append(yw8Var.f);
+        sb.append(", contentPositionMs=");
+        sb.append(yw8Var.g);
+        sb.append(", adGroupIndex=");
+        sb.append(yw8Var.h);
+        sb.append(", adIndexInAdGroup=");
+        sb.append(yw8Var.i);
+        sb.append("}, isPlayingAd=");
+        sb.append(this.b);
+        sb.append(", eventTimeMs=");
+        sb.append(this.c);
+        sb.append(", durationMs=");
+        sb.append(this.d);
+        sb.append(", bufferedPositionMs=");
+        sb.append(this.e);
+        sb.append(", bufferedPercentage=");
+        sb.append(this.f);
+        sb.append(", totalBufferedDurationMs=");
+        sb.append(this.g);
+        sb.append(", currentLiveOffsetMs=");
+        sb.append(this.h);
+        sb.append(", contentDurationMs=");
+        sb.append(this.i);
+        sb.append(", contentBufferedPositionMs=");
+        return qz6.q(sb, this.j, "}");
     }
 }

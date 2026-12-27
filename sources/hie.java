@@ -1,80 +1,39 @@
 // default package
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class hie extends AbstractCollection implements Serializable {
-    public static final Object[] a = new Object[0];
+public final /* synthetic */ class hie implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ OutputSerializedData b;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public /* synthetic */ hie(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int c(Object[] objArr);
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int g();
-
-    public int h() {
-        return 0;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public abstract Object[] l();
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] l = l();
-            if (l != null) {
-                return Arrays.copyOfRange(l, h(), g(), objArr.getClass());
-            }
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
-        } else if (length > size) {
-            objArr[size] = null;
+    @Override // qhe
+    public final void a(Object obj) {
+        byte b = this.a;
+        OutputSerializedData outputSerializedData = this.b;
+        switch (b) {
+            case 0:
+                outputSerializedData.writeString((String) obj);
+                break;
+            case 1:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                break;
+            case 2:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                break;
+            case 3:
+                ((TLEnum) obj).serializeToStream(outputSerializedData);
+                break;
+            default:
+                outputSerializedData.writeByteArray((byte[]) obj);
+                break;
         }
-        c(objArr);
-        return objArr;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
     }
 }

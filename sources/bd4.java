@@ -1,74 +1,37 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.metrics.LogSessionId;
-import j$.util.Objects;
-import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class bd4 extends cd4 {
-    public final ma7 Z;
-    public final LogSessionId a0;
-    public boolean b0;
+public interface bd4 {
+    void C(byte[] bArr, ex8 ex8Var);
 
-    public bd4(ma7 ma7Var, nl2 nl2Var, mz mzVar, LogSessionId logSessionId) {
-        super(1, nl2Var, mzVar);
-        this.Z = ma7Var;
-        this.a0 = logSessionId;
-    }
+    boolean D(String str, byte[] bArr);
 
-    @Override // cd4
-    public final boolean L() {
-        ze3 b = this.O.b();
-        if (b != null) {
-            if (!this.b0) {
-                if (this.P.e()) {
-                    ByteBuffer byteBuffer = b.c;
-                    byteBuffer.getClass();
-                    byteBuffer.limit(0);
-                    b.addFlag(4);
-                    this.Q = this.O.g();
-                    return false;
-                }
-                ByteBuffer d = this.P.d();
-                if (d != null) {
-                    b.b(d.limit());
-                    b.c.put(d).flip();
-                    xf3 xf3Var = this.P;
-                    MediaCodec.BufferInfo bufferInfo = xf3Var.g(false) ? xf3Var.a : null;
-                    bufferInfo.getClass();
-                    b.e = bufferInfo.presentationTimeUs;
-                    b.setFlags(bufferInfo.flags);
-                    this.P.j();
-                    this.b0 = true;
-                }
-            }
-            if (this.O.g()) {
-                this.b0 = false;
-                return true;
-            }
-        }
-        return false;
-    }
+    Map a(byte[] bArr);
 
-    @Override // cd4
-    public final void M(gx4 gx4Var) {
-        tjf.f(!U(gx4Var));
-        LogSessionId logSessionId = this.a0;
-        ma7 ma7Var = this.Z;
-        xf3 b = ((h73) ma7Var.b).b(ue.d(gx4Var), gx4Var, null, false, logSessionId);
-        ma7Var.c = b.c();
-        this.P = b;
-    }
+    ad4 c();
 
-    @Override // cd4
-    public final boolean U(gx4 gx4Var) {
-        return Objects.equals(gx4Var.t, "audio/raw") && swc.P(gx4Var.Q);
-    }
+    p05 f(byte[] bArr);
 
-    @Override // qj0
-    public final String i() {
-        return "ExoAssetLoaderAudioRenderer";
-    }
+    byte[] g();
+
+    void k(byte[] bArr, byte[] bArr2);
+
+    void p(byte[] bArr);
+
+    void release();
+
+    void s(mgf mgfVar);
+
+    byte[] t(byte[] bArr, byte[] bArr2);
+
+    void v(byte[] bArr);
+
+    zc4 y(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int z();
 }

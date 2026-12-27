@@ -1,37 +1,23 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class uxd extends vb5 {
-    @Override // dj0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        return queryLocalInterface instanceof wwd ? (wwd) queryLocalInterface : new wwd(iBinder);
+public final class uxd extends b76 {
+    public final StringBuilder e;
+
+    public uxd() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
     }
 
-    @Override // dj0
-    public final int i() {
-        return 12600000;
+    @Override // b76
+    public final b76 s() {
+        b76.t(this.e);
+        return this;
     }
 
-    @Override // dj0
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override // dj0
-    public final boolean x() {
-        return true;
+    @Override // b76
+    public final String toString() {
+        return "<!--" + this.e.toString() + "-->";
     }
 }

@@ -1,41 +1,40 @@
 // default package
 
-import android.util.Log;
-import java.io.Writer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class nr6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nr6 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xu6 b;
 
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
-        }
+    public /* synthetic */ nr6(xu6 xu6Var, byte b) {
+        this.a = b;
+        this.b = xu6Var;
     }
 
-    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        a();
-    }
-
-    @Override // java.io.Writer, java.io.Flushable
-    public final void flush() {
-        a();
-    }
-
-    @Override // java.io.Writer
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xu6 xu6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xu6Var.c.setAlpha(floatValue);
+                xu6Var.c.setTranslationY((1.0f - floatValue) * an.M(230.0f));
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xu6Var.c.setAlpha(floatValue2);
+                xu6Var.c.setTranslationY((1.0f - floatValue2) * an.M(230.0f));
+                break;
+            default:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                xu6Var.Z.setScaleX(f);
+                xu6Var.Z.setScaleY(f);
+                xu6Var.Z.setAlpha(floatValue3);
+                break;
         }
     }
 }

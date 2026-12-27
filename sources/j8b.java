@@ -1,96 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class j8b extends CharacterStyle {
-    public final Paint a;
-    private final Path b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class j8b extends f8b {
+    public final List a;
 
-    public j8b() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-    }
-
-    public static void a(Canvas canvas, Layout layout) {
-        CharSequence text;
-        Layout layout2 = layout;
-        if (layout2 == null || (text = layout2.getText()) == null || !(text instanceof Spanned)) {
-            return;
-        }
-        Spanned spanned = (Spanned) text;
-        j8b[] j8bVarArr = (j8b[]) spanned.getSpans(0, spanned.length(), j8b.class);
-        if (j8bVarArr == null || j8bVarArr.length == 0) {
-            return;
-        }
-        int i = 0;
-        while (i < j8bVarArr.length) {
-            j8b j8bVar = j8bVarArr[i];
-            int spanStart = spanned.getSpanStart(j8bVar);
-            int spanEnd = spanned.getSpanEnd(j8bVar);
-            int lineForOffset = layout2.getLineForOffset(spanStart);
-            int lineForOffset2 = layout2.getLineForOffset(spanEnd);
-            int i2 = lineForOffset;
-            while (i2 <= lineForOffset2) {
-                float lineBottom = layout2.getLineBottom(i2) - cn.M(1.0f);
-                float primaryHorizontal = layout2.getPrimaryHorizontal(i2 == lineForOffset ? spanStart : layout2.getLineStart(i2));
-                float primaryHorizontal2 = layout2.getPrimaryHorizontal(i2 == lineForOffset2 ? spanEnd : layout2.getLineEnd(i2) - 1);
-                j8bVar.getClass();
-                float M = cn.M(1.33f);
-                float M2 = cn.M(10.0f);
-                float M3 = cn.M(2.0f);
-                Paint paint = j8bVar.a;
-                Spanned spanned2 = spanned;
-                j8b[] j8bVarArr2 = j8bVarArr;
-                int i3 = i;
-                paint.setColor(d7c.v0(null, d7c.xi, false));
-                paint.setStrokeWidth(M);
-                j8bVar.b.rewind();
-                j8bVar.b.moveTo(primaryHorizontal, lineBottom);
-                float f = primaryHorizontal;
-                while (f < primaryHorizontal2) {
-                    j8bVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
-                    f += M2;
-                    j8bVar.b.quadTo(jz6.c(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
-                    spanStart = spanStart;
-                    spanEnd = spanEnd;
-                }
-                int i4 = spanStart;
-                int i5 = spanEnd;
-                if (f > primaryHorizontal2) {
-                    canvas.save();
-                    float f2 = M / 2.0f;
-                    canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
-                    canvas.drawPath(j8bVar.b, paint);
-                    canvas.restore();
-                } else {
-                    canvas.drawPath(j8bVar.b, paint);
-                }
-                i2++;
-                layout2 = layout;
-                spanned = spanned2;
-                j8bVarArr = j8bVarArr2;
-                i = i3;
-                spanStart = i4;
-                spanEnd = i5;
-            }
-            i++;
-            layout2 = layout;
-        }
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
+    public j8b(ArrayList arrayList) {
+        this.a = DesugarCollections.unmodifiableList(arrayList);
     }
 }

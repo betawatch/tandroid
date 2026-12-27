@@ -1,30 +1,10 @@
 // default package
 
-import androidx.car.app.model.Action;
-import androidx.car.app.model.ActionStrip;
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import androidx.car.app.model.ListTemplate;
-import java.util.ArrayList;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xk6 {
-    public final boolean a;
-    public final ItemList b;
-    public final ArrayList c;
-    public final CarText d;
-    public final Action e;
-    public final ActionStrip f;
-    public final ArrayList g;
-
-    public xk6(ListTemplate listTemplate) {
-        this.a = listTemplate.isLoading();
-        this.e = listTemplate.getHeaderAction();
-        this.d = listTemplate.getTitle();
-        this.b = listTemplate.getSingleList();
-        this.c = new ArrayList(listTemplate.getSectionedLists());
-        this.f = listTemplate.getActionStrip();
-        this.g = new ArrayList(listTemplate.getActions());
-    }
+public interface xk6 extends Future {
+    void b(Runnable runnable, Executor executor);
 }

@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ae5 implements vwc {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ae5 implements jhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vwc b;
+    public final /* synthetic */ jhe b;
 
-    public /* synthetic */ ae5(vwc vwcVar, byte b) {
+    public /* synthetic */ ae5(jhe jheVar, byte b) {
         this.a = b;
-        this.b = vwcVar;
+        this.b = jheVar;
     }
 
-    @Override // vwc
+    @Override // jhe
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        vwc vwcVar = this.b;
+        jhe jheVar = this.b;
         switch (b) {
             case 0:
-                vwcVar.a((ue5) obj, (String) obj2);
+                jheVar.a((re5) obj, (String) obj2);
                 break;
             default:
-                vwcVar.a((Long) obj, (Boolean) obj2);
+                jheVar.a((Long) obj, (Boolean) obj2);
                 break;
         }
     }

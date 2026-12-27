@@ -1,377 +1,331 @@
 // default package
 
-import android.util.Log;
-import java.util.List;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ll1 extends bzb implements o15 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class ll1 extends wh0 {
+    public final /* synthetic */ byte i;
+    public final Object j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ll1(Object obj, Object obj2, v13 v13Var, byte b) {
-        super(2, v13Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+    public ll1() {
+        this.i = (byte) 0;
+        this.j = new SparseArray();
     }
 
-    @Override // ki0
-    public final v13 create(Object obj, v13 v13Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
+    @Override // wh0
+    public final b50 a(b50 b50Var) {
+        switch (this.i) {
             case 0:
-                ll1 ll1Var = new ll1((ml1) obj2, v13Var, (byte) 0);
-                ll1Var.c = obj;
-                return ll1Var;
-            case 1:
-                ll1 ll1Var2 = new ll1((ml1) obj2, v13Var, (byte) 1);
-                ll1Var2.c = obj;
-                return ll1Var2;
-            case 2:
-                ll1 ll1Var3 = new ll1((bma) obj2, v13Var, (byte) 2);
-                ll1Var3.c = obj;
-                return ll1Var3;
-            case 3:
-                ll1 ll1Var4 = new ll1((List) obj2, v13Var, (byte) 3);
-                ll1Var4.c = obj;
-                return ll1Var4;
-            case 4:
-                return new ll1((o15) this.c, (nb3) obj2, v13Var, (byte) 4);
-            case 5:
-                ll1 ll1Var5 = new ll1((rd3) obj2, v13Var, (byte) 5);
-                ll1Var5.c = obj;
-                return ll1Var5;
-            case 6:
-                return new ll1((a86) this.c, (a15) obj2, v13Var, (byte) 6);
-            case 7:
-                ll1 ll1Var6 = new ll1((qq9) obj2, v13Var, (byte) 7);
-                ll1Var6.c = obj;
-                return ll1Var6;
+                boolean a = yzf.a(b50Var);
+                int i = b50Var.b;
+                if (!a) {
+                    throw new e50(b50Var);
+                }
+                ml1 ml1Var = (ml1) ((SparseArray) this.j).get(i);
+                if (ml1Var != null) {
+                    return ml1Var.e ? b50.e : new b50(b50Var.a, ml1Var.b, b50Var.c);
+                }
+                throw new e50(kl4.p(i, "No mixing matrix set for input channel count=", ". Please call putChannelMixingMatrix() with the appropriate matrix."), b50Var);
             default:
-                ll1 ll1Var7 = new ll1((hv4) obj2, v13Var, (byte) 8);
-                ll1Var7.c = obj;
-                return ll1Var7;
+                return b50Var;
         }
     }
 
-    @Override // o15
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        etc etcVar = etc.a;
-        switch (b) {
-            case 0:
-                return ((ll1) create((y49) obj, (v13) obj2)).invokeSuspend(etcVar);
+    @Override // wh0
+    public final void b() {
+        switch (this.i) {
             case 1:
-                return ((ll1) create((hv4) obj, (v13) obj2)).invokeSuspend(etcVar);
-            case 2:
-                return ((ll1) create((q23) obj, (v13) obj2)).invokeSuspend(etcVar);
-            case 3:
-                return ((ll1) create((uc3) obj, (v13) obj2)).invokeSuspend(etcVar);
-            case 4:
-                return ((ll1) create((q23) obj, (v13) obj2)).invokeSuspend(etcVar);
-            case 5:
-                return ((ll1) create((gg7) obj, (v13) obj2)).invokeSuspend(etcVar);
-            case 6:
-                return ((ll1) create((q23) obj, (v13) obj2)).invokeSuspend(etcVar);
-            case 7:
-                return ((ll1) create((JSONObject) obj, (v13) obj2)).invokeSuspend(etcVar);
-            default:
-                return ((ll1) create(obj, (v13) obj2)).invokeSuspend(etcVar);
+                m();
+                break;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:174:0x0253, code lost:
-    
-        if (r0 == r6) goto L148;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:175:0x0260, code lost:
-    
-        r0 = r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:181:0x025e, code lost:
-    
-        if (r0 != r6) goto L147;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00fb  */
-    /* JADX WARN: Removed duplicated region for block: B:52:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00d5  */
-    /* JADX WARN: Type inference failed for: r7v0, types: [v13] */
-    /* JADX WARN: Type inference failed for: r7v7 */
-    @Override // ki0
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00b0  */
+    @Override // f50
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object invokeSuspend(Object obj) {
-        Object invoke;
-        Object tu9Var;
-        Object a;
-        Boolean bool;
-        Double d;
-        Integer num;
-        Integer num2;
-        Double d2;
-        Boolean bool2;
-        byte b = this.a;
-        Object obj2 = etc.a;
-        Object obj3 = this.d;
-        byte b2 = 1;
-        r23 r23Var = r23.a;
-        Integer num3 = 0;
-        r7 = null;
-        Integer num4 = null;
-        switch (b) {
+    public final void f(ByteBuffer byteBuffer) {
+        float f;
+        lle lleVar;
+        float f2;
+        float f3;
+        switch (this.i) {
             case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        blf.b(obj);
-                        return obj2;
-                    }
-                    qac.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                blf.b(obj);
-                y49 y49Var = (y49) this.c;
-                ml1 ml1Var = (ml1) obj3;
-                this.b = true;
-                switch (ml1Var.d) {
-                    case 0:
-                        invoke = ((dd3) ml1Var.e).invoke(y49Var, this);
-                        break;
-                    default:
-                        invoke = ((gv4) ml1Var.e).e(new rpa(y49Var), this);
-                        if (invoke != r23Var) {
-                            invoke = obj2;
-                            break;
-                        }
-                        break;
-                }
-                return invoke == r23Var ? r23Var : obj2;
-            case 1:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        blf.b(obj);
-                        return obj2;
-                    }
-                    qac.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                blf.b(obj);
-                hv4 hv4Var = (hv4) this.c;
-                this.b = true;
-                Object e = ((gv4) ((ml1) obj3).e).e(hv4Var, this);
-                if (e != r23Var) {
-                    e = obj2;
-                }
-                return e == r23Var ? r23Var : obj2;
-            case 2:
-                boolean z3 = this.b;
-                try {
-                    if (!z3) {
-                        blf.b(obj);
-                        bma bmaVar = (bma) obj3;
-                        this.b = true;
-                        if (bmaVar.a(this, obj2) == r23Var) {
-                            return r23Var;
-                        }
-                    } else {
-                        if (!z3) {
-                            qac.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        blf.b(obj);
-                    }
-                    tu9Var = obj2;
-                } catch (Throwable th) {
-                    tu9Var = new tu9(th);
-                }
-                if (tu9Var instanceof tu9) {
-                    obj2 = new rm1(uu9.a(tu9Var));
-                }
-                return new tm1(obj2);
-            case 3:
-                boolean z4 = this.b;
-                if (!z4) {
-                    blf.b(obj);
-                    uc3 uc3Var = (uc3) this.c;
-                    this.b = true;
-                    return ey6.c.p((List) obj3, uc3Var, this) == r23Var ? r23Var : obj2;
-                }
-                if (z4) {
-                    blf.b(obj);
-                    return obj2;
-                }
-                qac.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            case 4:
-                boolean z5 = this.b;
-                if (z5) {
-                    if (z5) {
-                        blf.b(obj);
-                        return obj;
-                    }
-                    qac.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                blf.b(obj);
-                o15 o15Var = (o15) this.c;
-                Object obj4 = ((nb3) obj3).b;
-                this.b = true;
-                Object invoke2 = o15Var.invoke(obj4, this);
-                return invoke2 == r23Var ? r23Var : invoke2;
-            case 5:
-                boolean z6 = this.b;
-                if (!z6) {
-                    blf.b(obj);
-                    gg7 gg7Var = (gg7) this.c;
-                    this.b = true;
-                    return ((rd3) obj3).d(gg7Var, this) == r23Var ? r23Var : obj2;
-                }
-                if (z6) {
-                    blf.b(obj);
-                    return obj2;
-                }
-                qac.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            case 6:
-                a86 a86Var = (a86) this.c;
-                ThreadLocal threadLocal = a86Var.b;
-                boolean z7 = this.b;
-                try {
-                    if (z7) {
-                        if (!z7) {
-                            qac.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        blf.b(obj);
-                        a = obj;
-                        return (cx7) a;
-                    }
-                    blf.b(obj);
-                    Object obj5 = threadLocal.get();
-                    Boolean bool3 = Boolean.TRUE;
-                    if (n46.a(obj5, bool3)) {
-                        qac.g("Don't call JavaDataStorage.edit() from within an existing edit() callback.\nThis causes deadlocks, and is generally indicative of a code smell.\nInstead, either pass around the initial `MutablePreferences` instance, or don't do everything in a single callback. ");
-                        return null;
-                    }
-                    threadLocal.set(bool3);
-                    zz8 zz8Var = a86Var.c;
-                    zc3 zc3Var = new zc3((a15) obj3, num3, (byte) 2);
-                    this.b = true;
-                    a = zz8Var.a(new yz8(zc3Var, num3, b2), this);
-                    if (a == r23Var) {
-                        return r23Var;
-                    }
-                    return (cx7) a;
-                } finally {
-                    threadLocal.set(Boolean.FALSE);
-                }
-                threadLocal.set(Boolean.FALSE);
-            case 7:
-                qq9 qq9Var = (qq9) obj3;
-                boolean z8 = this.b;
-                if (z8) {
-                    if (z8) {
-                        blf.b(obj);
-                        return obj2;
-                    }
-                    qac.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                blf.b(obj);
-                JSONObject jSONObject = (JSONObject) this.c;
-                Log.d("FirebaseSessions", "Fetched settings: " + jSONObject);
-                if (jSONObject.has("app_quality")) {
-                    Object obj6 = jSONObject.get("app_quality");
-                    obj6.getClass();
-                    JSONObject jSONObject2 = (JSONObject) obj6;
-                    try {
-                        bool2 = jSONObject2.has("sessions_enabled") ? (Boolean) jSONObject2.get("sessions_enabled") : null;
-                        try {
-                            d2 = jSONObject2.has("sampling_rate") ? (Double) jSONObject2.get("sampling_rate") : null;
-                            try {
-                                num2 = jSONObject2.has("session_timeout_seconds") ? (Integer) jSONObject2.get("session_timeout_seconds") : null;
-                                try {
-                                    if (jSONObject2.has("cache_duration")) {
-                                        num4 = (Integer) jSONObject2.get("cache_duration");
-                                    }
-                                } catch (JSONException e2) {
-                                    e = e2;
-                                    jhe.a(Log.e("FirebaseSessions", "Error parsing the configs remotely fetched: ", e));
-                                    num = num2;
-                                    d = d2;
-                                    bool = bool2;
-                                    num3 = num4;
-                                    vta vtaVar = qq9Var.e;
-                                    if (num3 == 0) {
-                                    }
-                                    qq9Var.a.getClass();
-                                    hra hraVar = new hra(bool, d, num, new Integer(r4), new Long(cbc.a().c));
-                                    this.b = true;
-                                    if (vtaVar.c(hraVar, this) != r23Var) {
-                                    }
-                                }
-                            } catch (JSONException e3) {
-                                e = e3;
-                                num2 = null;
-                            }
-                        } catch (JSONException e4) {
-                            e = e4;
-                            num2 = null;
-                            d2 = null;
-                        }
-                    } catch (JSONException e5) {
-                        e = e5;
-                        num2 = null;
-                        d2 = null;
-                        bool2 = null;
-                    }
-                    num = num2;
-                    d = d2;
-                    bool = bool2;
-                    num3 = num4;
-                } else {
-                    bool = null;
-                    d = null;
-                    num = null;
-                }
-                vta vtaVar2 = qq9Var.e;
-                int intValue = num3 == 0 ? num3.intValue() : qq9.g;
-                qq9Var.a.getClass();
-                hra hraVar2 = new hra(bool, d, num, new Integer(intValue), new Long(cbc.a().c));
-                this.b = true;
-                return vtaVar2.c(hraVar2, this) != r23Var ? r23Var : obj2;
+                ml1 ml1Var = (ml1) ((SparseArray) this.j).get(this.b.b);
+                ml1Var.getClass();
+                int remaining = byteBuffer.remaining() / this.b.d;
+                ByteBuffer l = l(this.c.d * remaining);
+                yzf.c(byteBuffer, this.b, l, this.c, ml1Var, remaining, false);
+                l.flip();
+                return;
             default:
-                boolean z9 = this.b;
-                if (!z9) {
-                    blf.b(obj);
-                    Object obj7 = this.c;
-                    this.b = true;
-                    return ((hv4) obj3).c(obj7, this) == r23Var ? r23Var : obj2;
+                int remaining2 = byteBuffer.remaining();
+                if (remaining2 != 0) {
+                    q3a q3aVar = (q3a) this.j;
+                    String str = ghe.a;
+                    ByteBuffer order = byteBuffer.asReadOnlyBuffer().order(byteBuffer.order());
+                    gc9 gc9Var = ((rle) q3aVar.f).P;
+                    float f4 = 0.0f;
+                    int i = 0;
+                    if (gc9Var != null && order != f50.a) {
+                        int i2 = gc9Var.e;
+                        int i3 = i2 != 4 ? i2 == 2 ? 2 : 0 : 4;
+                        if (gc9Var.f != null && i3 != 0) {
+                            ByteBuffer order2 = order.duplicate().order(ByteOrder.LITTLE_ENDIAN);
+                            int remaining3 = order2.remaining() / (gc9Var.d * i3);
+                            int position = order2.position();
+                            gc9Var.a.lock();
+                            try {
+                                if (gc9Var.b > 0) {
+                                    for (int i4 = 0; i4 < remaining3; i4++) {
+                                        float f5 = 0.0f;
+                                        int i5 = 0;
+                                        while (true) {
+                                            int i6 = gc9Var.d;
+                                            if (i5 < i6) {
+                                                f5 += i3 == 2 ? order2.getShort(position) / 32768.0f : order2.getFloat(position);
+                                                position += i3;
+                                                i5++;
+                                            } else {
+                                                gc9Var.a(f5 / i6);
+                                            }
+                                        }
+                                    }
+                                    f = 32768.0f;
+                                    rle rleVar = (rle) q3aVar.f;
+                                    lleVar = rleVar.O;
+                                    if (lleVar != null) {
+                                        if (order == f50.a || !rleVar.M) {
+                                            rleVar.g0.postDelayed(new g8e(q3aVar, (byte) 19), 80L);
+                                        } else if (lleVar.d()) {
+                                            int limit = order.limit();
+                                            if (limit > 8192) {
+                                                ((rle) q3aVar.f).g0.removeCallbacksAndMessages(null);
+                                                ((rle) q3aVar.f).O.m(false, null);
+                                            } else {
+                                                ((ByteBuffer) q3aVar.e).put(order);
+                                                int i7 = q3aVar.a + limit;
+                                                q3aVar.a = i7;
+                                                if (i7 >= 1024) {
+                                                    ((ByteBuffer) q3aVar.e).position(0);
+                                                    for (int i8 = 0; i8 < 1024; i8++) {
+                                                        ((float[]) q3aVar.d)[i8] = ((ByteBuffer) q3aVar.e).getShort() / f;
+                                                    }
+                                                    ((ByteBuffer) q3aVar.e).rewind();
+                                                    q3aVar.a = 0;
+                                                    ux4 ux4Var = (ux4) q3aVar.c;
+                                                    float[] fArr = (float[]) q3aVar.d;
+                                                    if (fArr.length != 1024) {
+                                                        f2 = 0.0f;
+                                                        f3 = 1.0f;
+                                                    } else {
+                                                        for (int i9 = 0; i9 < 1024; i9++) {
+                                                            ux4Var.a[i9] = fArr[ux4Var.f[i9]];
+                                                            ux4Var.b[i9] = 0.0f;
+                                                        }
+                                                        int i10 = 1;
+                                                        while (i10 < ux4Var.a.length) {
+                                                            float f6 = ux4Var.h[i10];
+                                                            float f7 = ux4Var.g[i10];
+                                                            float f8 = f4;
+                                                            int i11 = i;
+                                                            float f9 = 1.0f;
+                                                            while (i11 < i10) {
+                                                                float f10 = f4;
+                                                                int i12 = i11;
+                                                                while (true) {
+                                                                    float[] fArr2 = ux4Var.a;
+                                                                    if (i12 < fArr2.length) {
+                                                                        int i13 = i12 + i10;
+                                                                        float f11 = fArr2[i13];
+                                                                        float[] fArr3 = ux4Var.b;
+                                                                        float f12 = fArr3[i13];
+                                                                        float f13 = (f9 * f11) - (f8 * f12);
+                                                                        float f14 = (f11 * f8) + (f12 * f9);
+                                                                        fArr2[i13] = fArr2[i12] - f13;
+                                                                        fArr3[i13] = fArr3[i12] - f14;
+                                                                        fArr2[i12] = fArr2[i12] + f13;
+                                                                        fArr3[i12] = fArr3[i12] + f14;
+                                                                        i12 += i10 << 1;
+                                                                    }
+                                                                }
+                                                                float f15 = (f9 * f6) - (f8 * f7);
+                                                                f8 = (f8 * f6) + (f9 * f7);
+                                                                i11++;
+                                                                f9 = f15;
+                                                                f4 = f10;
+                                                            }
+                                                            i10 <<= 1;
+                                                            i = 0;
+                                                        }
+                                                        f2 = f4;
+                                                        f3 = 1.0f;
+                                                        int i14 = 0;
+                                                        while (true) {
+                                                            float[] fArr4 = ux4Var.c;
+                                                            if (i14 < fArr4.length) {
+                                                                float f16 = ux4Var.a[i14];
+                                                                float f17 = ux4Var.b[i14];
+                                                                fArr4[i14] = (float) Math.sqrt((f17 * f17) + (f16 * f16));
+                                                                i14++;
+                                                            } else if (ux4Var.e == 1) {
+                                                                int length = fArr4.length / ux4Var.d.length;
+                                                                for (int i15 = 0; i15 < ux4Var.d.length; i15++) {
+                                                                    float f18 = f2;
+                                                                    int i16 = 0;
+                                                                    while (i16 < length) {
+                                                                        int i17 = (i15 * length) + i16;
+                                                                        float[] fArr5 = ux4Var.c;
+                                                                        if (i17 < fArr5.length) {
+                                                                            f18 += fArr5[i17];
+                                                                            i16++;
+                                                                        }
+                                                                    }
+                                                                    ux4Var.d[i15] = f18 / (i16 + 1);
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    float f19 = f2;
+                                                    for (int i18 = 0; i18 < 1024; i18++) {
+                                                        ux4 ux4Var2 = (ux4) q3aVar.c;
+                                                        float f20 = ux4Var2.a[i18];
+                                                        float f21 = ux4Var2.b[i18];
+                                                        float sqrt = ((float) Math.sqrt((f21 * f21) + (f20 * f20))) / 30.0f;
+                                                        if (sqrt > f3) {
+                                                            sqrt = f3;
+                                                        } else if (sqrt < f2) {
+                                                            sqrt = f2;
+                                                        }
+                                                        f19 += sqrt * sqrt;
+                                                    }
+                                                    float sqrt2 = (float) Math.sqrt(f19 / 1024.0f);
+                                                    float[] fArr6 = new float[7];
+                                                    fArr6[6] = sqrt2;
+                                                    int i19 = 0;
+                                                    if (sqrt2 < 0.4f) {
+                                                        while (i19 < 7) {
+                                                            fArr6[i19] = f2;
+                                                            i19++;
+                                                        }
+                                                    } else {
+                                                        while (i19 < 6) {
+                                                            int i20 = e38.z2 * i19;
+                                                            ux4 ux4Var3 = (ux4) q3aVar.c;
+                                                            float f22 = ux4Var3.a[i20];
+                                                            float f23 = ux4Var3.b[i20];
+                                                            float sqrt3 = (float) (Math.sqrt((f23 * f23) + (f22 * f22)) / 30.0d);
+                                                            fArr6[i19] = sqrt3;
+                                                            if (sqrt3 > f3) {
+                                                                fArr6[i19] = f3;
+                                                            } else if (sqrt3 < f2) {
+                                                                fArr6[i19] = f2;
+                                                            }
+                                                            i19++;
+                                                        }
+                                                    }
+                                                    if (System.currentTimeMillis() - q3aVar.b >= 64) {
+                                                        q3aVar.b = System.currentTimeMillis();
+                                                        ((rle) q3aVar.f).g0.postDelayed(new mge(q3aVar, fArr6, (byte) 14), 130L);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    l(remaining2).put(byteBuffer).flip();
+                                    return;
+                                }
+                                gc9Var.g += remaining3;
+                                gc9Var.k = 0;
+                                gc9Var.l = 0;
+                                gc9Var.m = 0.0d;
+                                gc9Var.a.unlock();
+                            } finally {
+                                gc9Var.a.unlock();
+                            }
+                        }
+                    }
+                    f = 32768.0f;
+                    rle rleVar2 = (rle) q3aVar.f;
+                    lleVar = rleVar2.O;
+                    if (lleVar != null) {
+                    }
+                    l(remaining2).put(byteBuffer).flip();
+                    return;
                 }
-                if (z9) {
-                    blf.b(obj);
-                    return obj2;
-                }
-                qac.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
+                return;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ll1(Object obj, v13 v13Var, byte b) {
-        super(2, v13Var);
-        this.a = b;
-        this.d = obj;
+    @Override // wh0
+    public final void j() {
+        switch (this.i) {
+            case 1:
+                m();
+                break;
+        }
+    }
+
+    @Override // wh0
+    public final void k() {
+        switch (this.i) {
+            case 1:
+                m();
+                break;
+        }
+    }
+
+    public final void m() {
+        if (isActive()) {
+            q3a q3aVar = (q3a) this.j;
+            b50 b50Var = this.b;
+            int i = b50Var.a;
+            int i2 = b50Var.b;
+            int i3 = b50Var.c;
+            gc9 gc9Var = ((rle) q3aVar.f).P;
+            if (gc9Var != null) {
+                ReentrantLock reentrantLock = gc9Var.a;
+                reentrantLock.lock();
+                try {
+                    fc9 fc9Var = gc9Var.f;
+                    if (fc9Var == null || gc9Var.c != i) {
+                        gc9Var.f = new fc9(i / 512.0d);
+                    } else {
+                        fc9Var.b = 0;
+                        fc9Var.i = 0;
+                        fc9Var.j = false;
+                        fc9Var.p = 0.0f;
+                        fc9Var.o = 0.0f;
+                        fc9Var.q = false;
+                        fc9Var.w = 0;
+                        fc9Var.x = null;
+                        fc9Var.z = Double.NEGATIVE_INFINITY;
+                    }
+                    gc9Var.c = i;
+                    gc9Var.d = Math.max(1, i2);
+                    gc9Var.e = i3;
+                    gc9Var.g = 0L;
+                    gc9Var.k = 0;
+                    gc9Var.l = 0;
+                    gc9Var.m = 0.0d;
+                    gc9Var.i = Double.NaN;
+                    int i4 = gc9Var.h + 1;
+                    gc9Var.h = i4;
+                    an.h3(new xr7((Object) gc9Var, i4, (byte) 13));
+                } finally {
+                    reentrantLock.unlock();
+                }
+            }
+        }
+    }
+
+    public ll1(q3a q3aVar) {
+        this.i = (byte) 1;
+        this.j = q3aVar;
     }
 }

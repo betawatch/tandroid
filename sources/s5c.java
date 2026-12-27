@@ -1,46 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s5c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t5c b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class s5c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public ArrayList<TL_keyboard.KeyboardButton> buttons;
 
-    public /* synthetic */ s5c(t5c t5cVar, byte b) {
-        this.a = b;
-        this.b = t5cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "keyboardButtonRow";
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t5c t5cVar = this.b;
-        switch (b) {
-            case 0:
-                t5cVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.invalidate();
-                break;
-            case 1:
-                t5cVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.invalidate();
-                break;
-            case 2:
-                t5cVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.s = floatValue;
-                t5cVar.x = (int) ((t5cVar.h * floatValue) + 0.0f);
-                t5cVar.invalidate();
-                break;
-            default:
-                t5cVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.y = t5cVar.r + ((int) Math.ceil((t5cVar.n - r0) * r4));
-                t5cVar.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.buttons = Vector.deserialize(inputSerializedData, new b1c((byte) 3), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(TL_keyboard.TL_keyboardInlineButtonRow_layer228.constructor);
+        Vector.serialize(outputSerializedData, this.buttons);
     }
 }

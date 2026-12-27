@@ -1,103 +1,166 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class cta extends AbstractSet {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cta implements RequestDelegate {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.add(obj);
-        }
+    public /* synthetic */ cta(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.addAll(collection);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public void clear() {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                super.clear();
-                return;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.remove(obj);
-        }
-    }
-
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final SessionsActivity sessionsActivity = this.b;
+        switch (b) {
             case 0:
-                collection.getClass();
-                if (collection instanceof h16) {
-                    collection = ((fq9) ((h16) collection)).o();
-                }
-                boolean z = false;
-                if (!(collection instanceof Set) || collection.size() <= size()) {
-                    Iterator it = collection.iterator();
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                } else {
-                    Iterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        if (collection.contains(it2.next())) {
-                            it2.remove();
-                            z = true;
+                an.h3(new yja(sessionsActivity, (byte) 12));
+                break;
+            case 1:
+                final byte b3 = 1;
+                an.h3(new Runnable() { // from class: eta
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b4) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        sw2.v(null, 2131754238, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        sw2.v(null, 2131743328, x51.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    sw2.v(null, 2131754243, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    sw2.v(null, 2131754243, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
                         }
                     }
+                });
+                for (int i = 0; i < 4; i++) {
+                    mfe h = mfe.h(i);
+                    if (h.o()) {
+                        h.d = false;
+                        h.u(false);
+                        kq7.w1(i).r4(pxa.e, pxa.f);
+                        ConnectionsManager.getInstance(i).setUserId(h.e());
+                    }
                 }
-                return z;
-            case 1:
-                throw new UnsupportedOperationException();
+                break;
             case 2:
-                return rsf.a(this, collection);
+                final byte b4 = 2;
+                an.h3(new Runnable() { // from class: eta
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        sw2.v(null, 2131754238, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        sw2.v(null, 2131743328, x51.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    sw2.v(null, 2131754243, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    sw2.v(null, 2131754243, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                for (int i2 = 0; i2 < 4; i2++) {
+                    mfe h2 = mfe.h(i2);
+                    if (h2.o()) {
+                        h2.d = false;
+                        h2.u(false);
+                        kq7.w1(i2).r4(pxa.e, pxa.f);
+                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
+                    }
+                }
+                break;
             default:
-                return vsf.a(this, collection);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
+                an.h3(new Runnable() { // from class: eta
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        sw2.v(null, 2131754238, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        sw2.v(null, 2131743328, x51.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    sw2.v(null, 2131754243, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    sw2.v(null, 2131754243, x51.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.x0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

@@ -1,18 +1,29 @@
 // default package
 
-import android.graphics.Path;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class i5c extends Path {
-    private Path a;
+public final class i5c extends h5c {
+    public long access_hash;
+    public long id;
 
-    public i5c(Path path) {
-        this.a = path;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputTheme";
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1012306921);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

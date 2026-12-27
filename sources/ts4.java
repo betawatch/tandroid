@@ -1,91 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ts4 {
-    public boolean c;
-    public int e;
-    public long h;
-    public final rs4 i;
-    public ss4 a = new ss4();
-    public ss4 b = new ss4();
-    public long d = -9223372036854775807L;
-    public float f = -1.0f;
-    public float g = -1.0f;
+public final class ts4 extends nwb {
+    public vs4 n;
+    public k11 o;
 
-    public ts4(rs4 rs4Var) {
-        this.i = rs4Var;
-    }
-
-    public final long a() {
-        if (!this.a.a()) {
-            return -9223372036854775807L;
+    @Override // nwb
+    public final boolean c(te8 te8Var, long j, l8b l8bVar) {
+        byte[] bArr = te8Var.a;
+        vs4 vs4Var = this.n;
+        if (vs4Var == null) {
+            vs4 vs4Var2 = new vs4(17, bArr);
+            this.n = vs4Var2;
+            bx4 a = vs4Var2.c(Arrays.copyOfRange(bArr, 9, te8Var.c), null).a();
+            a.r = vt7.n("audio/ogg");
+            l8bVar.b = new cx4(a);
+            return true;
         }
-        ss4 ss4Var = this.a;
-        long j = ss4Var.e;
-        if (j == 0) {
-            return 0L;
-        }
-        return ss4Var.f / j;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0044, code lost:
-    
-        if ((r5 == 0 ? false : r0.g[(int) ((r5 - 1) % 15)]) != false) goto L17;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(long j) {
-        if (j == this.d) {
-            return;
-        }
-        this.h++;
-        this.a.b(j);
-        if (this.a.a()) {
-            this.c = false;
-        } else if (this.d != -9223372036854775807L) {
-            if (this.c) {
-                ss4 ss4Var = this.b;
-                long j2 = ss4Var.d;
+        byte b = bArr[0];
+        if ((b & Byte.MAX_VALUE) != 3) {
+            if (b != -1) {
+                return true;
             }
-            this.b.c();
-            this.b.b(this.d);
-            this.c = true;
-            this.b.b(j);
+            k11 k11Var = this.o;
+            if (k11Var != null) {
+                k11Var.a = j;
+                l8bVar.c = k11Var;
+            }
+            ((cx4) l8bVar.b).getClass();
+            return false;
         }
-        if (this.c && this.b.a()) {
-            ss4 ss4Var2 = this.a;
-            this.a = this.b;
-            this.b = ss4Var2;
-            this.c = false;
-        }
-        this.d = j;
-        this.e = this.a.a() ? 0 : this.e + 1;
-        c();
+        us4 b2 = jug.b(te8Var);
+        vs4 vs4Var3 = new vs4(vs4Var.a, vs4Var.b, vs4Var.c, vs4Var.d, vs4Var.e, vs4Var.g, vs4Var.h, vs4Var.j, b2, vs4Var.l);
+        this.n = vs4Var3;
+        k11 k11Var2 = new k11();
+        k11Var2.c = vs4Var3;
+        k11Var2.d = b2;
+        k11Var2.a = -1L;
+        k11Var2.b = -1L;
+        this.o = k11Var2;
+        return true;
     }
 
-    public final void c() {
-        float f;
-        boolean a = this.a.a();
-        if (a) {
-            f = (float) (1.0E9d / (this.a.e != 0 ? r1.f / r2 : 0L));
-        } else {
-            f = this.f;
-        }
-        float f2 = this.g;
-        if (f != f2) {
-            if (f != -1.0f) {
-                if (f2 != -1.0f) {
-                    if (Math.abs(f - f2) < ((!a || this.a.f < 5000000000L) ? 1.0f : 0.1f)) {
-                        return;
-                    }
-                }
-            } else if (this.e < 30) {
-                return;
-            }
-            this.g = f;
-            this.i.g(f);
+    @Override // nwb
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = null;
+            this.o = null;
         }
     }
 }

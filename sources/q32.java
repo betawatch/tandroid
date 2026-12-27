@@ -1,86 +1,132 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class q32 extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y42 b;
+public final class q32 extends b14 {
+    public boolean g0;
+    public int h0;
+    public int i0;
+    public ValueAnimator j0;
+    public final /* synthetic */ t42 k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q32(y42 y42Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = y42Var;
+    public q32(t42 t42Var, Context context, c42 c42Var, krd krdVar) {
+        super(context, c42Var, null, 1, true, krdVar);
+        this.k0 = t42Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.draw(canvas);
-                y42 y42Var = this.b;
-                oa5 oa5Var = y42Var.f1;
-                if (oa5Var != null) {
-                    canvas.save();
-                    canvas.translate(-getLeft(), -getTop());
-                    y42Var.e4.a(canvas, y42Var.i3);
-                    canvas.translate(getLeft(), getTop());
-                    oa5Var.draw(canvas);
-                    y42Var.g1.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
+    @Override // b14
+    public final void c() {
+        this.k0.P1.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.g0) {
+            o04 editText = this.k0.Q1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new em(this, editText, (byte) 8));
+            ValueAnimator valueAnimator = this.j0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.j0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(d93.f);
+            ofFloat.start();
+            this.g0 = false;
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // b14
+    public final void f() {
+        super/*m00*/.dismiss();
+    }
+
+    @Override // b14
+    public final void g() {
+        super.g();
+        j94 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.A0 = false;
+            emojiView.z2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.k0.W.e);
         }
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.hasOverlappingRendering();
+    @Override // b14
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.k0.n1;
+        if (eVar instanceof rx1) {
+            rx1.M6(menu, ((rx1) eVar).h, true, true, true, true);
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                y42 y42Var = this.b;
-                String format = String.format("%d", Integer.valueOf(Math.max(1, y42Var.K1.getSelectedItemsCount())));
-                TextPaint textPaint = y42Var.V1;
-                int max = Math.max(cn.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), cn.M(24.0f));
-                int measuredWidth = getMeasuredWidth() / 2;
-                int i = d7c.w5;
-                z6c z6cVar = y42Var.a;
-                textPaint.setColor(mr2.p(d7c.u0(i, z6cVar), (int) (((y42Var.h2 * 0.42d) + 0.58d) * Color.alpha(r6))));
-                Paint paint = y42Var.X1;
-                paint.setColor(d7c.u0(d7c.b5, z6cVar));
-                RectF rectF = y42Var.W1;
-                int i2 = max / 2;
-                rectF.set(measuredWidth - i2, 0.0f, i2 + measuredWidth, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), paint);
-                paint.setColor(d7c.u0(d7c.Q9, z6cVar));
-                rectF.set(cn.M(2.0f) + r8, cn.M(2.0f), r4 - cn.M(2.0f), getMeasuredHeight() - cn.M(2.0f));
-                canvas.drawRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (r3 / 2), cn.M(16.2f), textPaint);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        t42 t42Var = this.k0;
+        q32 q32Var = t42Var.Q1;
+        if (!t42Var.D2) {
+            if (motionEvent.getX() <= q32Var.getEditText().getLeft() || motionEvent.getX() >= q32Var.getEditText().getRight() || motionEvent.getY() <= q32Var.getEditText().getTop() || motionEvent.getY() >= q32Var.getEditText().getBottom()) {
+                t42Var.A0(q32Var.getEditText(), false);
+            } else {
+                t42Var.A0(q32Var.getEditText(), true);
+            }
         }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.k0.l1();
+    }
+
+    @Override // b14
+    public final void r() {
+        this.k0.i1();
+    }
+
+    @Override // b14
+    public final void t(int i, int i2) {
+        t42 t42Var = this.k0;
+        n32 n32Var = t42Var.P1;
+        boolean z = false;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.g0 = false;
+        } else {
+            this.g0 = true;
+            this.h0 = getEditText().getMeasuredHeight();
+            this.i0 = getEditText().getScrollY();
+            invalidate();
+        }
+        if (!t42Var.k1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
+            }
+            t42Var.Z0(z);
+        }
+        t42Var.d3 = n32Var.getTop() + t42Var.r3.a + t42Var.c3;
+        n32Var.invalidate();
+        t42Var.l1();
+    }
+
+    @Override // b14
+    public final void x() {
+        this.k0.t3 = true;
     }
 }

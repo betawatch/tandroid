@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class CommonWalletObject extends c4 {
-    public static final Parcelable.Creator<CommonWalletObject> CREATOR = new q7e(5);
+    public static final Parcelable.Creator<CommonWalletObject> CREATOR = new gsf(5);
     public String H;
     public boolean J;
     public String a;
@@ -19,7 +19,7 @@ public class CommonWalletObject extends c4 {
     public String h;
     public String n;
     public int r;
-    public zac w;
+    public ovd w;
     public String y;
     public ArrayList s = new ArrayList();
     public ArrayList x = new ArrayList();
@@ -30,30 +30,30 @@ public class CommonWalletObject extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.l(parcel, 4, this.c);
-        nlf.l(parcel, 5, this.d);
-        nlf.l(parcel, 6, this.e);
-        nlf.l(parcel, 7, this.f);
-        nlf.l(parcel, 8, this.h);
-        nlf.l(parcel, 9, this.n);
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.l(parcel, 4, this.c);
+        g6h.l(parcel, 5, this.d);
+        g6h.l(parcel, 6, this.e);
+        g6h.l(parcel, 7, this.f);
+        g6h.l(parcel, 8, this.h);
+        g6h.l(parcel, 9, this.n);
         int i2 = this.r;
-        nlf.q(parcel, 10, 4);
+        g6h.q(parcel, 10, 4);
         parcel.writeInt(i2);
-        nlf.p(parcel, 11, this.s);
-        nlf.k(parcel, 12, this.w, i);
-        nlf.p(parcel, 13, this.x);
-        nlf.l(parcel, 14, this.y);
-        nlf.l(parcel, 15, this.H);
-        nlf.p(parcel, 16, this.I);
+        g6h.p(parcel, 11, this.s);
+        g6h.k(parcel, 12, this.w, i);
+        g6h.p(parcel, 13, this.x);
+        g6h.l(parcel, 14, this.y);
+        g6h.l(parcel, 15, this.H);
+        g6h.p(parcel, 16, this.I);
         boolean z = this.J;
-        nlf.q(parcel, 17, 4);
+        g6h.q(parcel, 17, 4);
         parcel.writeInt(z ? 1 : 0);
-        nlf.p(parcel, 18, this.K);
-        nlf.p(parcel, 19, this.L);
-        nlf.p(parcel, 20, this.M);
-        nlf.s(parcel, r);
+        g6h.p(parcel, 18, this.K);
+        g6h.p(parcel, 19, this.L);
+        g6h.p(parcel, 20, this.M);
+        g6h.s(parcel, r);
     }
 }

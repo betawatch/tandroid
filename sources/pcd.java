@@ -1,34 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class pcd extends xrc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class pcd extends TLMethod {
+    public int offer_msg_id;
 
-    static {
-        xrc.h(new pcd());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return roc.a(inputSerializedData, i, z);
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ((qcd) view).a(yrcVar.k, yrcVar.m, yrcVar.n);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.acceptStarGiftOnchainOffer";
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new qcd(context, z6cVar);
-    }
-
-    @Override // xrc
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // xrc
-    public final boolean g() {
-        return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-71655714);
+        outputSerializedData.writeInt32(this.offer_msg_id);
     }
 }

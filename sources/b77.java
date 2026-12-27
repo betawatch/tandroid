@@ -1,18 +1,7 @@
 // default package
 
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$ControllerCallback;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class b77 extends MediaRouter2$ControllerCallback {
-    public final /* synthetic */ g77 a;
-
-    public b77(g77 g77Var) {
-        this.a = g77Var;
-    }
-
-    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
-        this.a.r(routingController);
-    }
+public interface b77 extends qqa {
+    void w(c77 c77Var);
 }

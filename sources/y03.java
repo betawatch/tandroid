@@ -1,37 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y03 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n13 b;
+import android.view.ViewGroup;
 
-    public /* synthetic */ y03(n13 n13Var, byte b) {
-        this.a = b;
-        this.b = n13Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class y03 extends o8 {
+    public final /* synthetic */ d13 p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y03(d13 d13Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = d13Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n13 n13Var = this.b;
-        switch (b) {
-            case 0:
-                n13Var.c0 = null;
-                break;
-            case 1:
-                n13Var.A.f0(null);
-                kd8 kd8Var = n13Var.C;
-                if (kd8Var != null) {
-                    kd8Var.a();
-                    n13Var.z.removeView(n13Var.C);
-                    n13Var.C = null;
-                    break;
-                }
-                break;
-            default:
-                n13Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(k93.h).start();
-                break;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        h13 h13Var = this.p.a;
+        h13Var.k = null;
+        h13Var.K = false;
+        if (h13Var.R) {
+            h13Var.b();
         }
     }
 }

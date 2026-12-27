@@ -1,36 +1,38 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class np0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SpannableStringBuilder b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ TLRPC.Chat b;
 
-    public /* synthetic */ np0(SpannableStringBuilder spannableStringBuilder, byte b) {
-        this.a = b;
-        this.b = spannableStringBuilder;
+    public /* synthetic */ np0(geb gebVar, TLRPC.Chat chat) {
+        this.b = chat;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
+        TLRPC.Chat chat = this.b;
         switch (b) {
             case 0:
-                b61 Y = b61.Y();
-                if (Y != null) {
-                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
+                if (chat != null) {
+                    ti0 ti0Var = new ti0();
+                    ti0Var.a = true;
+                    LaunchActivity.R().showAsSheet(new fr0(-chat.id), ti0Var);
                     break;
                 }
                 break;
             default:
-                u51 I = j88.h().I(R.raw.contact_check, uo6.M0(2131749427, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
+                geb.h2(elb.m0(chat, true));
                 break;
         }
+    }
+
+    public /* synthetic */ np0(TLRPC.Chat chat) {
+        this.b = chat;
     }
 }

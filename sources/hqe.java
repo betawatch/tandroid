@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hqe implements k68 {
-    public static final hqe a = new hqe();
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hqe implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yqe b;
+    public final /* synthetic */ VoIPService c;
+
+    public /* synthetic */ hqe(yqe yqeVar, VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = yqeVar;
+        this.c = voIPService;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        VoIPService voIPService = this.c;
+        yqe yqeVar = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new jqe(yqeVar, (byte) 8));
+                int i = yqeVar.P;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    break;
+                }
+                break;
+            default:
+                an.h3(new jqe(yqeVar, (byte) 10));
+                int i2 = yqeVar.P;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
+                }
+                break;
         }
-        throw null;
     }
 }

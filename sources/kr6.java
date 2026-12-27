@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class kr6 {
-    public final long a;
-    public final jr6 b;
+import java.util.logging.Logger;
 
-    public kr6(long j, jr6 jr6Var) {
-        this.a = j;
-        this.b = jr6Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class kr6 {
+    public static kr6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            yl ylVar = new yl((byte) 0);
+            ylVar.b = simpleName;
+            return ylVar;
+        }
+        String simpleName2 = cls.getSimpleName();
+        yl ylVar2 = new yl((byte) 1);
+        ylVar2.b = Logger.getLogger(simpleName2);
+        return ylVar2;
     }
+
+    public abstract void b(String str);
 }

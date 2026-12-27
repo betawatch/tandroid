@@ -1,63 +1,58 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.Set;
-import java.util.UUID;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import androidx.mediarouter.app.MediaRouteButton;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jg1 implements yp {
-    public final CastDevice a;
-    public final x8g b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class jg1 extends MediaRouteButton {
+    public boolean a;
 
-    public /* synthetic */ jg1(ma7 ma7Var) {
-        this.a = (CastDevice) ma7Var.b;
-        this.b = (x8g) ma7Var.c;
-        this.c = (Bundle) ma7Var.d;
+    public final void a() {
+        boolean b = b();
+        if (this.a != b) {
+            this.a = b;
+            c(b);
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
-    
-        if (r3 == r1) goto L24;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final boolean b() {
+        Field declaredField;
+        try {
+            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
+            declaredField.setAccessible(true);
+        } catch (Exception unused) {
         }
-        if (!(obj instanceof jg1)) {
-            return false;
-        }
-        jg1 jg1Var = (jg1) obj;
-        if (lif.a(this.a, jg1Var.a)) {
-            Bundle bundle = jg1Var.c;
-            Bundle bundle2 = this.c;
-            if (bundle2 != null && bundle != null) {
-                if (bundle2.size() == bundle.size()) {
-                    Set<String> keySet = bundle2.keySet();
-                    if (keySet.containsAll(bundle.keySet())) {
-                        for (String str : keySet) {
-                            if (!lif.a(bundle2.get(str), bundle.get(str))) {
-                                break;
-                            }
-                        }
-                        if (lif.a(this.d, jg1Var.d)) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
+        return ((Integer) declaredField.get(this)).intValue() > 0;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    public abstract void c(boolean z);
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        a();
+    }
+
+    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
     }
 }

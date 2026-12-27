@@ -1,77 +1,40 @@
 // default package
 
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import android.widget.EditText;
+import android.graphics.Rect;
+import android.text.method.TransformationMethod;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class c64 implements TextWatcher {
-    public final EditText a;
-    public b64 b;
-    public boolean c = true;
+public final class c64 implements TransformationMethod {
+    public final TransformationMethod a;
 
-    public c64(EditText editText) {
-        this.a = editText;
+    public c64(TransformationMethod transformationMethod) {
+        this.a = transformationMethod;
     }
 
-    public static void a(EditText editText, int i) {
-        int length;
-        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
-            Editable editableText = editText.getEditableText();
-            int selectionStart = Selection.getSelectionStart(editableText);
-            int selectionEnd = Selection.getSelectionEnd(editableText);
-            i44 a = i44.a();
-            if (editableText == null) {
-                length = 0;
-            } else {
-                a.getClass();
-                length = editableText.length();
-            }
-            a.e(0, length, editableText);
-            if (selectionStart < 0) {
-                if (selectionEnd >= 0) {
-                    Selection.setSelection(editableText, selectionEnd);
-                }
-            } else if (selectionEnd >= 0) {
-                Selection.setSelection(editableText, selectionStart, selectionEnd);
-            } else {
-                Selection.setSelection(editableText, selectionStart);
-            }
+    @Override // android.text.method.TransformationMethod
+    public final CharSequence getTransformation(CharSequence charSequence, View view) {
+        if (view.isInEditMode()) {
+            return charSequence;
         }
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            charSequence = transformationMethod.getTransformation(charSequence, view);
+        }
+        if (charSequence == null || f44.a().b() != 1) {
+            return charSequence;
+        }
+        f44 a = f44.a();
+        a.getClass();
+        return a.e(0, charSequence.length(), charSequence);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        EditText editText = this.a;
-        if (editText.isInEditMode() || !this.c || i44.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
-            return;
+    @Override // android.text.method.TransformationMethod
+    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
         }
-        int b = i44.a().b();
-        if (b != 0) {
-            if (b == 1) {
-                i44.a().e(i, i3 + i, (Spannable) charSequence);
-                return;
-            } else if (b != 3) {
-                return;
-            }
-        }
-        i44 a = i44.a();
-        b64 b64Var = this.b;
-        if (b64Var == null) {
-            b64Var = new b64(editText);
-            this.b = b64Var;
-        }
-        a.f(b64Var);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

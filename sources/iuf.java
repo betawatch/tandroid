@@ -1,49 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class iuf extends y5g {
-    private static final iuf zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private g6g zzi;
-    private g6g zzj;
-    private String zzk;
+public final class iuf extends crf {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    static {
-        iuf iufVar = new iuf();
-        zzb = iufVar;
-        y5g.e(iuf.class, iufVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    public iuf(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    public iuf() {
-        u7g u7gVar = u7g.d;
-        this.zzi = u7gVar;
-        this.zzj = u7gVar;
-        this.zzk = "";
+    @Override // java.util.List
+    public final Object get(int i) {
+        bdh.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // y5g
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", mqf.n, "zzf", "zzg", zt7.n, "zzh", "zzi", b0g.class, "zzj", b0g.class, "zzk"});
-        }
-        if (i2 == 3) {
-            return new iuf();
-        }
-        if (i2 == 4) {
-            return new a0f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // lqf
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
     }
 }

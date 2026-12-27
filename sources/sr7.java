@@ -1,115 +1,67 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sr7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qs7 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ js7 d;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
 
-    public /* synthetic */ sr7(qs7 qs7Var, long j, js7 js7Var, byte b) {
-        this.a = b;
-        this.b = qs7Var;
-        this.c = j;
-        this.d = js7Var;
+    public /* synthetic */ sr7(at7 at7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.e = at7Var;
+        this.b = j;
+        this.d = z;
+        this.f = inputPeer;
+        this.c = j2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
+        TLRPC.PeerSettings peerSettings;
         byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        final js7 js7Var = this.d;
-        long j = this.c;
-        qs7 qs7Var = this.b;
-        Object[] objArr = 0;
-        final byte b2 = 1;
+        TLObject tLObject = this.f;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = qs7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
-                        final int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : 0;
-                        sQLiteCursor.dispose();
-                        cn.g3(new Runnable() { // from class: xq7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b3 = b2;
-                                int i = intValue;
-                                js7 js7Var2 = js7Var;
-                                switch (b3) {
-                                    case 0:
-                                        js7Var2.a(i);
-                                        break;
-                                    default:
-                                        js7Var2.a(i);
-                                        break;
-                                }
-                            }
-                        });
-                    } catch (Exception e) {
-                        qs7Var.p(e, true);
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    }
-                    sQLiteCursor.dispose();
-                    return;
-                } catch (Throwable th) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th;
-                }
+                ((at7) obj).getMessagesController().R3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
+                break;
             default:
-                try {
-                    try {
-                        if (qs7Var.N.f(j) == null) {
-                            sQLiteCursor = qs7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
-                            r7 = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : -1;
-                            sQLiteCursor.dispose();
+                sgb sgbVar = (sgb) obj;
+                int i = sgbVar.a;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j = this.b;
+                    long j2 = this.c;
+                    if (j == 0) {
+                        TLRPC.UserFull c2 = kq7.w1(i).c2(j2);
+                        if (c2 != null && (peerSettings = c2.settings) != null) {
+                            peerSettings.flags &= -16385;
+                            peerSettings.charge_paid_message_stars = 0L;
                         }
-                        final Object[] objArr2 = objArr == true ? 1 : 0;
-                        cn.g3(new Runnable() { // from class: xq7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b3 = objArr2;
-                                int i = r2;
-                                js7 js7Var2 = js7Var;
-                                switch (b3) {
-                                    case 0:
-                                        js7Var2.a(i);
-                                        break;
-                                    default:
-                                        js7Var2.a(i);
-                                        break;
-                                }
-                            }
-                        });
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    } catch (Exception e2) {
-                        qs7Var.p(e2, true);
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
+                        kq7.w1(i).c4.edit().putLong(qz6.m(j2, "dialog_bar_paying_"), 0L).apply();
+                        kq7.w1(i).n3(kq7.w1(i).b2(Long.valueOf(j2)), kq7.w1(i).O0(Long.valueOf(-j2)), true);
+                        b03.r(i).D(true);
+                        e38.f(i).k(e38.U3, Long.valueOf(j2));
+                        break;
+                    } else {
+                        sgbVar.a0(-j, j2, this.d);
+                        break;
                     }
-                    sQLiteCursor.dispose();
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th2;
                 }
+                break;
         }
+    }
+
+    public /* synthetic */ sr7(sgb sgbVar, TLObject tLObject, long j, long j2, boolean z) {
+        this.e = sgbVar;
+        this.f = tLObject;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
     }
 }

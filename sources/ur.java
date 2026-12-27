@@ -1,30 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.view.ViewTreeObserver;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ur extends qx4 {
-    public final /* synthetic */ ds s;
-    public final /* synthetic */ gs w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ur(gs gsVar, gs gsVar2, ds dsVar) {
-        super(gsVar2);
-        this.w = gsVar;
-        this.s = dsVar;
-    }
-
-    @Override // qx4
-    public final i2b b() {
-        return this.s;
-    }
-
-    @Override // qx4
-    public final boolean c() {
-        gs gsVar = this.w;
-        if (gsVar.getInternalPopup().a()) {
-            return true;
-        }
-        gsVar.f.m(xr.b(gsVar), xr.a(gsVar));
-        return true;
+public abstract class ur {
+    public static void a(ViewTreeObserver viewTreeObserver, ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener) {
+        viewTreeObserver.removeOnGlobalLayoutListener(onGlobalLayoutListener);
     }
 }

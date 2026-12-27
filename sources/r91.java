@@ -1,54 +1,10 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class r91 extends h01 {
-    public static final /* synthetic */ int l1 = 0;
-    public final /* synthetic */ byte k1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r91(int i, z6c z6cVar, Context context, boolean z) {
-        super(i, z6cVar, context, z);
-        this.k1 = (byte) 2;
-    }
-
-    @Override // h01
-    public final boolean B() {
-        switch (this.k1) {
-            case 0:
-                return false;
-            default:
-                return super.B();
-        }
-    }
-
-    @Override // h01
-    public final void l0() {
-        switch (this.k1) {
-            case 2:
-                super.l0();
-                try {
-                    int u0 = d7c.u0(d7c.b5, this.K0);
-                    if (this.I0 != u0) {
-                        F(u0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-                break;
-            default:
-                super.l0();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r91(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
-    }
+public final class r91 {
+    public long a;
+    public final ArrayList b = new ArrayList();
 }

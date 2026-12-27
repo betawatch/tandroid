@@ -1,36 +1,43 @@
 // default package
 
 import j$.util.Objects;
+import java.util.Collection;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class e16 extends wtc {
-    public int b;
-    public Object c;
-    public final /* synthetic */ wtc d;
-
-    public e16(wtc wtcVar) {
-        super((byte) 0);
-        this.d = wtcVar;
+public final class e16 extends m06 {
+    @Override // n06
+    public final /* bridge */ /* synthetic */ n06 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
+    public final void g(Collection collection) {
+        collection.getClass();
+        d(collection);
+    }
+
+    public final f16 h() {
         int i = this.b;
-        if (i <= 0) {
-            g68 g68Var = (g68) this.d.next();
-            this.c = g68Var.a;
-            i = g68Var.a();
-            this.b = i;
+        if (i == 0) {
+            int i2 = f16.c;
+            return ar9.s;
         }
-        this.b = i - 1;
-        Object obj = this.c;
+        Object[] objArr = this.a;
+        if (i != 1) {
+            f16 p = f16.p(i, objArr);
+            this.b = p.size();
+            this.c = true;
+            return p;
+        }
+        Object obj = objArr[0];
         Objects.requireNonNull(obj);
-        return obj;
+        int i3 = f16.c;
+        return new t5b(obj);
     }
 }

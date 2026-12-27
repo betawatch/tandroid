@@ -1,68 +1,150 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class z11 extends FrameLayout {
-    public final byte a;
-    public final ImageView b;
-    public final ImageView c;
-    public final y11 d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z11 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q21 b;
 
-    public z11(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, eff.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
-        y11 y11Var = new y11(context, true, null, (byte) 0);
-        this.d = y11Var;
-        y11Var.setReportChanges(true);
-        y11Var.setDelegate(new bw6(this));
-        y11Var.setImportantForAccessibility(2);
-        addView(y11Var, eff.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        addView(imageView2, eff.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
-        imageView.setImageResource(R.drawable.msg_brightness_low);
-        imageView2.setImageResource(R.drawable.msg_brightness_high);
-        this.a = (byte) 48;
+    public /* synthetic */ z11(q21 q21Var, byte b) {
+        this.a = b;
+        this.b = q21Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = d7c.g6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        f8c.s(this.b, i, null, mode);
-        f8c.s(this.c, i, null, mode);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(this.a), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle);
-    }
-
-    public void setProgress(float f) {
-        this.d.setProgress(f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        q21 q21Var = this.b;
+        switch (b) {
+            case 0:
+                q21Var.m = null;
+                if (q21Var.c == 1) {
+                    q21Var.y();
+                    break;
+                }
+                break;
+            case 1:
+                q21Var.O = null;
+                q21Var.u();
+                break;
+            case 2:
+                q21Var.O = null;
+                q21Var.u();
+                break;
+            case 3:
+                q21Var.O = null;
+                q21Var.u();
+                break;
+            case 4:
+                q21 q21Var2 = this.b;
+                gc4[] gc4VarArr = q21Var2.z;
+                q21Var2.n = null;
+                byte b2 = q21Var2.c;
+                if (b2 != 4) {
+                    TreeMap treeMap = q21Var2.d;
+                    if (b2 == 2 && q21Var2.t) {
+                        gc4 gc4Var = gc4VarArr[q21Var2.y ? 1 : 0];
+                        if (q21Var2.o(gc4Var)) {
+                            long h = q21Var2.a.h();
+                            if (q21Var2.F) {
+                                ArrayList arrayList = new ArrayList(treeMap.values());
+                                int size = arrayList.size();
+                                int i2 = 0;
+                                while (i2 < size) {
+                                    Object obj = arrayList.get(i2);
+                                    i2++;
+                                    g21 g21Var = (g21) obj;
+                                    ArrayList arrayList2 = new ArrayList();
+                                    for (o21 o21Var : g21Var.k.values()) {
+                                        n21 l = q21Var2.l(o21Var.a);
+                                        if (o21Var.d != null && l != null && o21Var.c > 0) {
+                                            arrayList2.add(o21Var);
+                                        }
+                                    }
+                                    int size2 = arrayList2.size();
+                                    int i3 = i;
+                                    while (i3 < size2) {
+                                        int i4 = i3 + 1;
+                                        o21 o21Var2 = (o21) arrayList2.get(i3);
+                                        n21 l2 = q21Var2.l(o21Var2.a);
+                                        gc4 gc4Var2 = gc4VarArr[q21Var2.y ? 1 : 0];
+                                        long j = o21Var2.g;
+                                        int i5 = size2;
+                                        int i6 = o21Var2.c;
+                                        l2.getClass();
+                                        int a = q21Var2.a(gc4Var2, h, j, i6, 0, g21Var.a);
+                                        if (a >= 0) {
+                                            q21Var2.g(o21Var2);
+                                            o21Var2.c = a;
+                                            q21Var2.r(g21Var, o21Var2);
+                                        }
+                                        i3 = i4;
+                                        size2 = i5;
+                                        i = 0;
+                                    }
+                                }
+                            } else {
+                                ArrayList arrayList3 = new ArrayList();
+                                for (g21 g21Var2 : treeMap.values()) {
+                                    if (g21Var2.c != null && g21Var2.b > 1) {
+                                        arrayList3.add(g21Var2);
+                                    }
+                                }
+                                int size3 = arrayList3.size();
+                                while (i < size3) {
+                                    Object obj2 = arrayList3.get(i);
+                                    i++;
+                                    g21 g21Var3 = (g21) obj2;
+                                    int a2 = q21Var2.a(gc4Var, h, g21Var3.f, g21Var3.b, 1, g21Var3.a);
+                                    if (a2 >= 0) {
+                                        g21Var3.c.cancel();
+                                        g21Var3.c = null;
+                                        q21Var2.v--;
+                                        g21Var3.b = a2;
+                                        q21Var2.p(g21Var3);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    q21Var2.B();
+                    break;
+                }
+                break;
+            case 5:
+                q21Var.l = null;
+                q21Var.w();
+                break;
+            case 6:
+                if (q21Var.c == 0) {
+                    q21Var.a.a("start");
+                    q21Var.y();
+                    break;
+                }
+                break;
+            default:
+                f21 f21Var = q21Var.a;
+                if (q21Var.c == 3) {
+                    long h2 = f21Var.h() - q21Var.o;
+                    f21Var.a("rejoined after " + h2 + " ms");
+                    if (h2 > 30000) {
+                        q21Var.e(false);
+                        q21.d(q21Var.l);
+                        q21Var.l = null;
+                        q21Var.y();
+                        break;
+                    } else {
+                        q21Var.c = (byte) 2;
+                        q21Var.e = q21Var.b();
+                        q21Var.w();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

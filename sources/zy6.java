@@ -1,99 +1,138 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zy6 {
-    public static final zy6 j = new zy6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final zy6 k = new zy6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final zy6 l = new zy6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final zy6 m = new zy6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final double h;
-    public final double i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class zy6 extends TextView {
+    public final Matrix a;
+    public LinearGradient b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public long h;
+    public final m46 n;
+    public boolean r;
+    public int s;
 
-    public zy6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
-        this.a = d5;
-        this.b = d6;
-        this.c = d7;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = d8;
-        this.i = d9;
+    public zy6(Context context) {
+        super(context);
+        this.a = new Matrix();
+        this.n = new m46(this, (byte) 25);
     }
 
-    public static zy6 a(ByteBuffer byteBuffer) {
-        double d = ldf.d(byteBuffer);
-        double d2 = ldf.d(byteBuffer);
-        double c = ldf.c(byteBuffer);
-        return new zy6(d, d2, ldf.d(byteBuffer), ldf.d(byteBuffer), c, ldf.c(byteBuffer), ldf.c(byteBuffer), ldf.d(byteBuffer), ldf.d(byteBuffer));
+    public final void a() {
+        float min = Math.min(an.M(10.0f) / this.c, 0.49f);
+        int currentTextColor = getCurrentTextColor();
+        int i = 1048575 & currentTextColor;
+        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
+        if (this.d) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        this.b.setLocalMatrix(this.a);
+        invalidate();
     }
 
-    public final void b(ByteBuffer byteBuffer) {
-        odf.b(byteBuffer, this.d);
-        odf.b(byteBuffer, this.e);
-        odf.a(byteBuffer, this.a);
-        odf.b(byteBuffer, this.f);
-        odf.b(byteBuffer, this.g);
-        odf.a(byteBuffer, this.b);
-        odf.b(byteBuffer, this.h);
-        odf.b(byteBuffer, this.i);
-        odf.a(byteBuffer, this.c);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        int measuredWidth = getMeasuredWidth();
+        int M = an.M(40.0f);
+        float f = this.f;
+        float f2 = measuredWidth;
+        float a = f < f2 ? x0h.a(f / an.M(10.0f), 0.0f, 1.0f) : 0.0f;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float M2 = an.M(10.0f);
+        float f3 = this.c;
+        matrix.postScale(kl4.z(1.0f, a, M2 / f3, 1.0f), 1.0f, f3, 0.0f);
+        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
+        matrix.postTranslate(this.f, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        canvas.save();
+        canvas.translate(-this.f, 0.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+        if (measuredWidth > 0) {
+            float f4 = this.f;
+            if (f4 > 0.0f && f4 + getWidth() > f2 && this.d && this.e) {
+                float f5 = -this.f;
+                float f6 = M;
+                matrix.postTranslate(f5 - ((f5 + f2) + f6), 0.0f);
+                this.b.setLocalMatrix(matrix);
+                canvas.save();
+                canvas.translate((-this.f) + f2 + f6, 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+            }
+        }
+        boolean z2 = ((double) this.f) < 1.0E-4d;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.h;
+        long min = (j == 0 || z2) ? 16L : Math.min(uptimeMillis - j, 120L);
+        this.h = uptimeMillis;
+        boolean z3 = this.d;
+        m46 m46Var = this.n;
+        if ((z3 && this.e) || !z2) {
+            float B = w50.B(min, 1000.0f, an.M(60.0f), this.f);
+            this.f = B;
+            if (B > measuredWidth + M) {
+                an.r(m46Var);
+                this.r = false;
+                this.e = false;
+                this.f = 0.0f;
+            }
+            invalidate();
+        }
+        if (!this.d || this.e || (z = this.r) || z) {
+            return;
+        }
+        this.r = true;
+        an.i3(m46Var, 1500L);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || zy6.class != obj.getClass()) {
-            return false;
-        }
-        zy6 zy6Var = (zy6) obj;
-        return Double.compare(zy6Var.d, this.d) == 0 && Double.compare(zy6Var.e, this.e) == 0 && Double.compare(zy6Var.f, this.f) == 0 && Double.compare(zy6Var.g, this.g) == 0 && Double.compare(zy6Var.h, this.h) == 0 && Double.compare(zy6Var.i, this.i) == 0 && Double.compare(zy6Var.a, this.a) == 0 && Double.compare(zy6Var.b, this.b) == 0 && Double.compare(zy6Var.c, this.c) == 0;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(0, i2);
+        this.c = View.MeasureSpec.getSize(i);
+        this.d = getMeasuredWidth() > this.c - this.s;
+        a();
     }
 
-    public final int hashCode() {
-        long doubleToLongBits = Double.doubleToLongBits(this.a);
-        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
-        int i = (((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)));
-        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
-        int i2 = (i * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)));
-        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
-        int i3 = (i2 * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)));
-        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
-        int i4 = (i3 * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)));
-        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
-        int i5 = (i4 * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)));
-        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
-        int i6 = (i5 * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)));
-        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
-        int i7 = (i6 * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)));
-        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
-        return (i7 * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    public void setCustomPaddingRight(int i) {
+        this.s = i;
+        boolean z = getMeasuredWidth() > this.c - this.s;
+        this.d = z;
+        if (z) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        invalidate();
     }
 
-    public final String toString() {
-        if (equals(j)) {
-            return "Rotate 0°";
-        }
-        if (equals(k)) {
-            return "Rotate 90°";
-        }
-        if (equals(l)) {
-            return "Rotate 180°";
-        }
-        if (equals(m)) {
-            return "Rotate 270°";
-        }
-        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        an.r(this.n);
+        this.r = false;
+        this.e = false;
+        this.f = 0.0f;
+    }
+
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        a();
     }
 }

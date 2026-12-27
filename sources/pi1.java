@@ -1,220 +1,182 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pi1 extends wi1 {
-    public final phd b0;
-    public final /* synthetic */ yi1 c0;
+public final class pi1 implements wn1 {
+    public final /* synthetic */ ri1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pi1(yi1 yi1Var, Context context) {
-        super(yi1Var, context);
-        this.c0 = yi1Var;
-        this.b0 = new phd();
+    public pi1(ri1 ri1Var) {
+        this.a = ri1Var;
     }
 
-    @Override // j5b
-    public final void M(Drawable drawable) {
-        phd phdVar = this.b0;
-        ab5 c = phdVar.c(drawable);
-        phdVar.a(c);
-        Typeface typeface = cn.a;
-        yi1 yi1Var = this.c0;
-        yi1Var.a.a = c;
-        n22 n22Var = yi1Var.a0;
-        if (n22Var != null) {
-            n22Var.invalidate();
+    @Override // wn1
+    public final boolean Y0(zn1 zn1Var, float f, float f2) {
+        ui1 ui1Var = this.a.n;
+        int i = ui1.U0;
+        return ui1Var.U0(zn1Var, 0.0f, 0.0f);
+    }
+
+    @Override // wn1
+    public final long a() {
+        return -this.a.n.f.id;
+    }
+
+    @Override // wn1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // wn1
+    public final void c0(long j) {
+        int i;
+        int i2;
+        ui1 ui1Var = this.a.n;
+        if (j < 0) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            i2 = ((e) ui1Var).currentAccount;
+            if (kq7.w1(i2).C(bundle, ui1Var, null, null)) {
+                ui1Var.presentFragment(new rx1(bundle), true);
+                return;
+            }
+            return;
+        }
+        i = ((e) ui1Var).currentAccount;
+        if (j != mfe.h(i).e()) {
+            Bundle j2 = qz6.j(j, "user_id");
+            ui1Var.R0(j2, j);
+            ProfileActivity profileActivity = new ProfileActivity(j2, null);
+            profileActivity.V3(0);
+            ui1Var.presentFragment(profileActivity);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        tq4 tq4Var = tq4.f;
-        if (tq4Var == null || !tq4Var.a) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        ne0 ne0Var = (ne0) tq4.q().d;
-        if (ne0Var == null) {
-            return true;
-        }
-        ne0Var.onTouchEvent(motionEvent);
+    @Override // wn1
+    public final boolean i() {
         return true;
     }
 
-    @Override // j5b, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qh7 qh7Var = MediaController.x().y0;
-        if (qh7Var == null || !qh7Var.s4() || qh7Var.T == 0) {
+    @Override // wn1
+    public final void p(zn1 zn1Var) {
+        ui1 ui1Var = this.a.n;
+        vh7 messageObject = zn1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            uk1 uk1Var = new uk1(a());
+            uk1Var.p0 = ui1Var;
+            ui1Var.presentFragment(uk1Var);
             return;
         }
-        long E0 = qh7.E0(qh7Var.k);
-        yi1 yi1Var = this.c0;
-        if (E0 == (-yi1Var.f.id)) {
-            MediaController.x().o0(yi1Var.V0(false), yi1Var.i0, yi1Var.h0, true);
+        PhotoViewer.s0().U1(null, ui1Var, null);
+        TLRPC.PhotoSize y = hk4.y(messageObject.p0, 640, false, null, false);
+        if (y == null) {
+            PhotoViewer.s0().m1(messageObject, null, 0L, 0L, 0L, ui1Var.G0);
+        } else {
+            PhotoViewer.s0().l1(y.location, oz5.i(y, messageObject.k.action.photo), ui1Var.G0);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
-    @Override // j5b, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        a aVar;
-        a aVar2;
-        int i11;
-        a aVar3;
-        a aVar4;
-        a aVar5;
-        a aVar6;
-        int childCount = getChildCount();
-        int i12 = 0;
-        while (true) {
-            yi1 yi1Var = this.c0;
-            if (i12 >= childCount) {
-                yi1Var.p1();
-                K();
+    @Override // wn1
+    public final void w0(zn1 zn1Var) {
+        ui1 ui1Var = this.a.n;
+        if (ui1Var.w != null) {
+            ViewParent parent = zn1Var.getParent();
+            cw cwVar = ui1Var.w;
+            if (parent == cwVar) {
+                cwVar.getClass();
+                int U = RecyclerView.U(zn1Var);
+                if (U != -1) {
+                    ui1Var.I.g(U);
+                }
+            }
+        }
+    }
+
+    @Override // wn1
+    public final e y() {
+        return this.a.n;
+    }
+
+    @Override // wn1
+    public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        int i;
+        ui1 ui1Var = this.a.n;
+        if (ui1Var.F0) {
+            return;
+        }
+        Object obj = ui1Var.D0.containsKey(tL_chatInviteExported.link) ? ui1Var.D0.get(tL_chatInviteExported.link) : null;
+        if (obj != null) {
+            if (obj instanceof slc) {
+                ui1Var.m1((slc) obj, ui1Var.E0);
+                return;
+            } else {
+                sw2.v(null, 2131748552, x51.b0(ui1Var), R.raw.linkbroken, 36);
                 return;
             }
-            View childAt = getChildAt(i12);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight = childAt.getMeasuredHeight();
-                int i13 = layoutParams.gravity;
-                if (i13 == -1) {
-                    i13 = 51;
-                }
-                int i14 = i13 & v28.w1;
-                int i15 = i13 & 7;
-                if (i15 == 1) {
-                    i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i15 != 5) {
-                    i7 = layoutParams.leftMargin;
-                    if (i14 == 16) {
-                        if (i14 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                            aVar4 = ((e) yi1Var).actionBar;
-                            if (childAt != aVar4) {
-                                aVar5 = ((e) yi1Var).actionBar;
-                                if (aVar5.getVisibility() == 0) {
-                                    aVar6 = ((e) yi1Var).actionBar;
-                                    i10 += aVar6.getMeasuredHeight();
-                                }
-                            }
-                        } else if (i14 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = (i4 - i2) - measuredHeight;
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        if (childAt == yi1Var.L) {
-                            int M = cn.M(24.0f);
-                            aVar2 = ((e) yi1Var).actionBar;
-                            if (aVar2.getVisibility() == 0) {
-                                aVar3 = ((e) yi1Var).actionBar;
-                                i11 = aVar3.getMeasuredHeight() / 2;
-                            } else {
-                                i11 = 0;
-                            }
-                            i10 -= M - i11;
-                        } else {
-                            aVar = ((e) yi1Var).actionBar;
-                            if (childAt == aVar) {
-                                i10 -= getPaddingTop();
-                            } else if (childAt == this.P || childAt == yi1Var.a0) {
-                                i10 = 0;
-                            } else if (childAt == yi1Var.w) {
-                                i10 = -yi1Var.e;
-                            }
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                    } else {
-                        i8 = (((i4 - i2) - measuredHeight) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    if (childAt == yi1Var.L) {
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                } else {
-                    i5 = i3 - measuredWidth;
-                    i6 = layoutParams.rightMargin;
-                }
-                i7 = i5 - i6;
-                if (i14 == 16) {
-                }
-                i10 = i8 - i9;
-                if (childAt == yi1Var.L) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-            }
-            i12++;
         }
+        j6d j6dVar = new j6d();
+        j6dVar.peer = ui1Var.getMessagesController().n1(-ui1Var.f.id);
+        j6dVar.link = tL_chatInviteExported.link;
+        ui1Var.F0 = true;
+        final boolean[] zArr = new boolean[1];
+        df dfVar = new df(3, null, ui1Var.getParentActivity());
+        dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: oi1
+            @Override // android.content.DialogInterface.OnCancelListener
+            public final void onCancel(DialogInterface dialogInterface) {
+                pi1.this.a.n.F0 = false;
+                zArr[0] = true;
+            }
+        });
+        dfVar.r(300L);
+        int sendRequest = ui1Var.getConnectionsManager().sendRequest(j6dVar, new rw0((Object) this, (Object) tL_chatInviteExported, (Object) zArr, (Object) dfVar, (byte) 2));
+        ConnectionsManager connectionsManager = ui1Var.getConnectionsManager();
+        i = ((e) ui1Var).classGuid;
+        connectionsManager.bindRequestToGuid(sendRequest, i);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        a aVar4;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        yi1 yi1Var = this.c0;
-        ab5 ab5Var = yi1Var.a.a;
-        if (ab5Var instanceof eb5) {
-            eb5 eb5Var = (eb5) ab5Var;
-            eb5Var.h = size;
-            eb5Var.n = size2;
-        }
-        setMeasuredDimension(size, size2);
-        int paddingTop = size2 - getPaddingTop();
-        aVar = ((e) yi1Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        aVar2 = ((e) yi1Var).actionBar;
-        int measuredHeight = aVar2.getMeasuredHeight();
-        aVar3 = ((e) yi1Var).actionBar;
-        if (aVar3.getVisibility() == 0) {
-            paddingTop -= measuredHeight;
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                aVar4 = ((e) yi1Var).actionBar;
-                if (childAt != aVar4) {
-                    if (childAt == yi1Var.w || childAt == yi1Var.n) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(cn.M(10.0f), View.MeasureSpec.getSize(i2)) + (yi1Var.e << 1), TLObject.FLAG_30));
-                    } else if (childAt == yi1Var.L) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(paddingTop, TLObject.FLAG_30));
-                    } else {
-                        measureChildWithMargins(childAt, i, 0, i2, 0);
-                    }
-                }
-            }
-        }
+    @Override // wn1
+    public final void h0(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void k(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void x0(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void G(zn1 zn1Var, int i) {
+    }
+
+    @Override // wn1
+    public final void m(zn1 zn1Var, String str) {
+    }
+
+    @Override // wn1
+    public final void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // wn1
+    public final void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // wn1
+    public final void o(zn1 zn1Var, int i, int i2) {
+    }
+
+    @Override // wn1
+    public final void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

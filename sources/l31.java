@@ -1,36 +1,41 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class l31 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public qkd d;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        qkd qkdVar = new qkd();
-        this.d = qkdVar;
-        qkdVar.readParams(inputSerializedData, z);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class l31 extends p31 {
+    @Override // p31
+    public final float a() {
+        return 1.0f;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    @Override // p31
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // p31
+    public final int d() {
+        return R.raw.photo_eraser;
+    }
+
+    @Override // p31
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // p31
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskEraser";
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
+        if (i == 1) {
+            return "compositeWithMaskEraser";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

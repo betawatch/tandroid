@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class dpe implements k68 {
-    public static final dpe a = new dpe();
+import java.util.ArrayList;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface dpe {
+    boolean S(int i);
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void T1();
+
+    void X0(ArrayList arrayList);
+
+    void a(float f);
+
+    boolean b();
+
+    void d(int i, boolean z);
+
+    void k();
 }

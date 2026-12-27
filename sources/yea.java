@@ -1,43 +1,26 @@
 // default package
 
+import android.app.Activity;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yea implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bfa b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yea extends rq3 {
+    public final /* synthetic */ gp3 o0;
 
-    public /* synthetic */ yea(bfa bfaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = bfaVar;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yea(gp3 gp3Var, oo9 oo9Var, Activity activity, int i, int i2) {
+        super(oo9Var, activity, i, i2, false, null);
+        this.o0 = gp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        bfa bfaVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    qh7 qh7Var = new qh7(bfaVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    qh7Var.C0 = true;
-                    bfaVar.getSendMessagesHelper().j0(0L, qh7Var, true);
-                }
-                break;
-            default:
-                bfaVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    qh7 qh7Var2 = (qh7) bfaVar.getMessagesController().Y.f(((Long) arrayList.get(i2)).longValue());
-                    if (qh7Var2 != null) {
-                        qh7Var2.Z = true;
-                    }
-                }
-                break;
-        }
+    @Override // wde
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        super.O(z);
+        xea xeaVar = this.o0.r0;
+        xeaVar.e(this.f0 || this.g0 || (arrayList = this.Z) == null || !arrayList.isEmpty(), z);
+        xeaVar.d.setText(qo6.M0(2131747736, null));
+        xeaVar.e.setVisibility(8);
     }
 }

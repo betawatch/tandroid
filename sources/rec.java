@@ -1,14 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum rec extends hgc {
-    public rec() {
-        super("ScriptDataDoubleEscapeEnd", 32);
+public final class rec extends x9c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateRecentStickers";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hgc.a(rdcVar, mn1Var, hgc.O, hgc.V);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1706939360);
     }
 }

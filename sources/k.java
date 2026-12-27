@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,37 +19,37 @@ public final /* synthetic */ class k implements Runnable {
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                cn.x1(editTextBoldCursor);
+                an.x1(editTextBoldCursor);
                 break;
             case 1:
                 editTextBoldCursor.requestFocus();
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
             case 2:
                 editTextBoldCursor.requestFocus();
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
             case 3:
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
             case 4:
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
             case 5:
                 editTextBoldCursor.requestFocus();
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
             case 6:
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
             case 7:
                 editTextBoldCursor.requestFocus();
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
             default:
                 editTextBoldCursor.requestFocus();
                 editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                cn.I3(editTextBoldCursor);
+                an.J3(editTextBoldCursor);
                 break;
         }
     }

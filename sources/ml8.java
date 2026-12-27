@@ -1,102 +1,108 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Bitmap;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ml8 implements r36 {
-    public final /* synthetic */ jm8 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ml8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fn8 b;
 
-    public ml8(jm8 jm8Var) {
-        this.a = jm8Var;
+    public /* synthetic */ ml8(fn8 fn8Var, byte b) {
+        this.a = b;
+        this.b = fn8Var;
     }
 
-    @Override // r36
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // r36
-    public final boolean B() {
-        return false;
-    }
-
-    @Override // r36
-    public final boolean D(int[] iArr) {
-        return false;
-    }
-
-    @Override // r36
-    public final void L(l17 l17Var, bzc bzcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        k5 accountInstance3;
-        jm8 jm8Var = this.a;
-        TL_stories.StoryItem storyItem = jm8Var.s1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = false;
+        fn8 fn8Var = this.b;
+        switch (b) {
+            case 0:
+                fn8Var.b0(true);
+                break;
+            case 1:
+                fn8Var.R0(false);
+                kq7.g1().edit().putInt("taptostorysoundhint", kq7.g1().getInt("taptostorysoundhint", 0) + 1).apply();
+                break;
+            case 2:
+                fn8Var.N1.setVisibility(8);
+                break;
+            case 3:
+                if (!fn8Var.n0.K0) {
+                    fn8Var.d3 = null;
+                    if (fn8Var.l0 == null) {
+                        ns5 ns5Var = new ns5(fn8Var.getContext(), 3);
+                        ns5Var.p(1.0f, -22.0f);
+                        fn8Var.l0 = ns5Var;
+                        ns5Var.i(gr2.p(gr2.f(0.13f, -16777216, -1), 240));
+                        ns5 ns5Var2 = fn8Var.l0;
+                        ns5Var2.b0 = false;
+                        ns5Var2.v(qo6.M0(2131745963, null));
+                        fn8Var.l0.setPadding(an.M(8.0f), 0, an.M(8.0f), an.M(1.0f));
+                        fn8Var.G0.addView(fn8Var.l0, tzg.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, fn8Var.b2 ? 0.0f : 56.0f));
+                    }
+                    fn8Var.l0.y();
+                    pxa.I(true);
+                    break;
+                }
+                break;
+            case 4:
+                fn8Var.E0();
+                break;
+            case 5:
+                ((vvb) fn8Var.u1).b(true);
+                break;
+            case 6:
+                fn8Var.B0();
+                break;
+            case 7:
+                fn8Var.o3 = 0L;
+                yl8 yl8Var = fn8Var.F1;
+                if (yl8Var != null) {
+                    yl8Var.R(true);
+                    fn8Var.F1.Q2();
+                    fn8Var.b0(true);
+                    break;
+                }
+                break;
+            case 8:
+                Activity X = an.X(fn8Var.getContext());
+                if (X != null) {
+                    wi8 wi8Var = new wi8(fn8Var, X, (byte) 4);
+                    ewb ewbVar = ((vvb) fn8Var.u1).d;
+                    dwb dwbVar = ewbVar.D0;
+                    if (dwbVar != null) {
+                        z = dwbVar.release(wi8Var);
+                        ewbVar.D0 = null;
+                    }
+                    if (!z) {
+                        an.i3(wi8Var, 80L);
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                ewb ewbVar2 = ((vvb) fn8Var.u1).d;
+                ewbVar2.l1 = false;
+                ewbVar2.U();
+                break;
+            case 10:
+                fn8Var.y0(null);
+                break;
+            case 11:
+                ewb ewbVar3 = fn8Var.n0;
+                if (ewbVar3 != null) {
+                    ewbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                    break;
+                }
+                break;
+            default:
+                fn8Var.x3 = true;
+                fn8Var.setActive(false);
+                break;
         }
-        storyItem.dialogId = jm8Var.f1;
-        if (l17Var.b) {
-            accountInstance3 = jm8Var.getAccountInstance();
-            String str = l17Var.I;
-            epa.a0(l17Var.x, i, jm8Var.f1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, bzcVar, l17Var.a, str, null, l17Var.n, null, storyItem, z, false, l17Var.M);
-        } else if (l17Var.h != null) {
-            accountInstance2 = jm8Var.getAccountInstance();
-            epa.Y(accountInstance2, l17Var.h, l17Var.c, null, jm8Var.f1, null, null, null, l17Var.n, l17Var.r, null, l17Var.x, null, bzcVar, z, i, false, l17Var.a, null, 0L, j, 0L, null);
-        } else if (l17Var.I != null) {
-            accountInstance = jm8Var.getAccountInstance();
-            epa.Y(accountInstance, l17Var.I, l17Var.c, null, jm8Var.f1, null, null, null, l17Var.n, l17Var.r, null, l17Var.x, null, bzcVar, z, i, false, l17Var.a, null, 0L, j, 0L, null);
-        }
-        jm8Var.U(j <= 0);
-    }
-
-    @Override // r36
-    public final boolean O() {
-        return false;
-    }
-
-    @Override // r36
-    public final boolean T(int[] iArr) {
-        return false;
-    }
-
-    @Override // r36
-    public final void Z(ArrayList arrayList) {
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Bitmap) obj).recycle();
-        }
-    }
-
-    @Override // r36
-    public final float g() {
-        return 0.0f;
-    }
-
-    @Override // r36
-    public final int getClassGuid() {
-        return this.a.d2;
-    }
-
-    @Override // r36
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override // r36
-    public final Activity getParentActivity() {
-        return cn.X(this.a.getContext());
-    }
-
-    @Override // r36
-    public final void u(Bitmap bitmap) {
     }
 }

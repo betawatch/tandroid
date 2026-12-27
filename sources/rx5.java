@@ -1,36 +1,26 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public enum rx5 {
+    c(-15431455, "BLUE"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public interface rx5 extends IInterface {
-    void A(long j, boolean z);
+    public final int a;
+    public final int b;
 
-    void D(long j, float f);
-
-    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, tx5 tx5Var);
-
-    void H(long j);
-
-    void K(long j, int i, float f, float f2, int i2);
-
-    void L();
-
-    void M(long j, byte[] bArr);
-
-    void k(long j, float f, boolean z, boolean z2, boolean z3);
-
-    void l(long j, long j2, int i, byte[] bArr);
-
-    void r(long j);
-
-    void s(long j, byte[] bArr);
-
-    void u(long j, byte[] bArr);
-
-    void v(IBinder iBinder);
-
-    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
+    rx5(int i, String str) {
+        this.a = r2;
+        this.b = i;
+    }
 }

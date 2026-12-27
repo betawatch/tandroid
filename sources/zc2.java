@@ -1,35 +1,42 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zc2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ id2 b;
+public final class zc2 extends hod {
+    public final /* synthetic */ byte e0 = 0;
 
-    public /* synthetic */ zc2(id2 id2Var, byte b) {
-        this.a = b;
-        this.b = id2Var;
+    public zc2(b99 b99Var, Context context, krd krdVar) {
+        super(18, krdVar, context, false, false);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        id2 id2Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new hr1(id2Var, tL_error, tLObject, (byte) 14));
-                break;
+    @Override // hod
+    public final int e(int i) {
+        switch (this.e0) {
             case 1:
-                cn.g3(new bd2(id2Var, (byte) 2));
-                break;
-            default:
-                id2Var.getClass();
-                cn.g3(new bd2(id2Var, (byte) 3));
+                RectF rectF = ProfileActivity.o7;
                 break;
         }
+        return i;
+    }
+
+    @Override // hod, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.e0) {
+            case 0:
+                canvas.drawLine(qo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, ord.h0);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    public /* synthetic */ zc2(Context context) {
+        super(context);
     }
 }

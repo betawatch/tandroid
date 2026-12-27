@@ -1,212 +1,439 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class kb9 {
-    public final double a;
-    public int b;
-    public int i;
-    public boolean j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public float p;
-    public boolean q;
-    public double r;
-    public double s;
-    public int t;
-    public int u;
-    public double v;
-    public int w;
-    public float[] x;
-    public double y;
-    public double[] c = new double[1024];
-    public float[] d = new float[1024];
-    public float[] e = new float[1024];
-    public float[] f = new float[1024];
-    public float[] g = new float[1024];
-    public float[] h = new float[1024];
-    public double z = Double.NEGATIVE_INFINITY;
-    public final double[] A = new double[3];
-    public final float[] B = new float[3];
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public kb9(double d) {
-        this.a = d;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class kb9 extends FrameLayout implements a38 {
+    public final LinearLayout H;
+    public final TextView I;
+    public final TextView J;
+    public final z71 K;
+    public ArrayList L;
+    public boolean M;
+    public final uya a;
+    public final int b;
+    public final krd c;
+    public boolean d;
+    public jgb e;
+    public final za f;
+    public boolean h;
+    public int n;
+    public final FrameLayout r;
+    public final LinearLayout s;
+    public final TextView w;
+    public final TextView x;
+    public final FrameLayout y;
 
-    public static float a(float[] fArr, double d) {
-        int i;
-        int floor = (int) Math.floor(d);
-        if (floor < 0 || (i = floor + 1) >= fArr.length) {
-            return 0.0f;
+    public kb9(uya uyaVar, int i, krd krdVar) {
+        super(uyaVar.getContext());
+        this.n = an.q.y;
+        Context context = uyaVar.getContext();
+        this.a = uyaVar;
+        this.b = i;
+        this.c = krdVar;
+        za zaVar = new za(context, i, new hz8(this, (byte) 6), new db9(this), new db9(this), krdVar, uyaVar);
+        this.f = zaVar;
+        zaVar.j3.r = false;
+        zaVar.setSelectorType(9);
+        zaVar.setSelectorDrawableColor(0);
+        zaVar.setClipToPadding(false);
+        zaVar.setClipChildren(false);
+        addView(zaVar, tzg.e(-1, -1, e38.D1));
+        h();
+        zaVar.l(new cm1(this, uyaVar, (byte) 8));
+        gb9 gb9Var = new gb9(uyaVar);
+        gb9Var.m = false;
+        gb9Var.C = false;
+        gb9Var.o(d93.h);
+        gb9Var.n(350L);
+        zaVar.setItemAnimator(gb9Var);
+        new e76(new hb9(this, uyaVar)).h(zaVar);
+        View view = this.r;
+        if (view != null) {
+            removeView(view);
         }
-        float f = (float) (d - floor);
-        return (fArr[i] * f) + ((1.0f - f) * fArr[floor]);
-    }
-
-    public static double e(double d) {
-        double min = Math.min(d / 0.08d, 1.0d);
-        double d2 = min * min;
-        return Math.exp((-Math.max(d - 0.08d, 0.0d)) / 0.28d) * (3.0d - (min * 2.0d)) * d2;
-    }
-
-    public static float g(float f, float f2, double d, double d2, double d3) {
-        float exp = (float) (1.0d - Math.exp((-1.0d) / (d * d3)));
-        float exp2 = (float) (1.0d - Math.exp((-1.0d) / (d2 * d3)));
-        float f3 = f2 - f;
-        if (f2 <= f) {
-            exp = exp2;
+        View view2 = this.y;
+        if (view2 != null) {
+            removeView(view2);
         }
-        return (f3 * exp) + f;
-    }
+        final byte b = 1;
+        if (uyaVar.d != this.e) {
+            this.r = null;
+            this.w = null;
+            this.x = null;
+            this.s = null;
+            this.y = new FrameLayout(getContext());
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.H = linearLayout;
+            linearLayout.setOrientation(1);
+            this.y.addView(this.H, tzg.e(-2, -2, 17));
+            TextView textView = new TextView(getContext());
+            this.I = textView;
+            textView.setTextSize(1, 20.0f);
+            this.I.setTypeface(an.o());
+            qsd.X(this.I, ord.A6, krdVar);
+            this.I.setText(qo6.M0(2131750123, null));
+            this.H.addView(this.I, tzg.t(-2, -2, 1, 0, 0, 0, 0));
+            TextView textView2 = new TextView(getContext());
+            this.J = textView2;
+            textView2.setTextSize(1, 14.0f);
+            qsd.X(this.J, ord.s6, krdVar);
+            this.J.setText(qo6.M0(2131750124, null));
+            this.H.addView(this.J, tzg.t(-2, -2, 1, 0, 10, 0, 0));
+            z71 z71Var = new z71(krdVar, getContext(), true);
+            this.K = z71Var;
+            z71Var.i(qo6.M0(2131750125, null), false, true);
+            this.H.addView(this.K, tzg.t(e38.d3, 44, 1, 0, 19, 0, 12));
+            this.K.setOnClickListener(new View.OnClickListener(this) { // from class: cb9
+                public final /* synthetic */ kb9 b;
 
-    public final int b(double d) {
-        int i = this.b;
-        if (i == 0) {
-            return -1;
-        }
-        int i2 = 0;
-        if (d < this.c[0]) {
-            return -1;
-        }
-        int i3 = i - 1;
-        while (i2 < i3) {
-            int i4 = ((i2 + i3) + 1) / 2;
-            if (this.c[i4] <= d) {
-                i2 = i4;
-            } else {
-                i3 = i4 - 1;
-            }
-        }
-        return i2;
-    }
+                {
+                    this.b = this;
+                }
 
-    public final int c(double d) {
-        return this.t + ((int) Math.floor(((d - this.s) / this.r) + 1.0E-9d));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00d1  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00d3  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(double d, jb9 jb9Var) {
-        int b;
-        int i;
-        double[] dArr;
-        float[] fArr;
-        int i2;
-        float f;
-        float min;
-        double d2 = 0.0d;
-        jb9Var.c = 0.0d;
-        jb9Var.b = 0.0d;
-        jb9Var.a = 0.0d;
-        jb9Var.f = 0;
-        if (!this.q || (b = b(d)) < 0 || (i = b + 1) >= this.i) {
-            return false;
-        }
-        double[] dArr2 = this.c;
-        double d3 = dArr2[b];
-        double d4 = 1.0d;
-        float min2 = (float) Math.min(Math.max((d - d3) / Math.max(dArr2[i] - d3, 1.0E-6d), 0.0d), 1.0d);
-        float[] fArr2 = this.g;
-        float f2 = 1.0f;
-        float f3 = 1.0f - min2;
-        jb9Var.b = (fArr2[i] * min2) + (fArr2[b] * f3);
-        float[] fArr3 = this.h;
-        jb9Var.c = (fArr3[i] * min2) + (fArr3[b] * f3);
-        int c = c(d);
-        double d5 = this.c[0];
-        int i3 = c - 2;
-        int i4 = 0;
-        while (true) {
-            dArr = this.A;
-            fArr = this.B;
-            if (i3 > c) {
-                break;
-            }
-            double d6 = d2;
-            double d7 = d4;
-            int i5 = c;
-            double d8 = ((i3 - this.t) * this.r) + this.s;
-            if (d8 < d5) {
-                f = f2;
-            } else {
-                dArr[i4] = d8;
-                boolean z = ((i3 % 4) + 4) % 4 == this.u;
-                float[] fArr4 = this.x;
-                if (fArr4 != null) {
-                    double d9 = (d8 - this.y) * this.a;
-                    if (d9 >= d6 && d9 < fArr4.length - 1) {
-                        f = 1.0f;
-                        min = Math.min(Math.max(a(fArr4, d9), Math.max(a(this.x, d9 - d7), a(this.x, d9 + d7))), 1.0f);
-                        fArr[i4] = bxb.A(min, 0.45f, 0.55f, !z ? f : 0.7f);
-                        i4++;
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view3) {
+                    byte b2 = b;
+                    kb9 kb9Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            jgb jgbVar = kb9Var.e;
+                            if (jgbVar != null) {
+                                if (!jgbVar.e || jgbVar.g != 783) {
+                                    jgbVar.g = 783;
+                                    jgbVar.e = true;
+                                    jgbVar.k(true);
+                                    break;
+                                }
+                            }
+                            break;
+                        default:
+                            kb9Var.a.a();
+                            break;
                     }
                 }
-                f = f2;
-                min = 0.5f;
-                fArr[i4] = bxb.A(min, 0.45f, 0.55f, !z ? f : 0.7f);
-                i4++;
+            });
+            addView(this.y, tzg.d(-1, -1.0f, e38.D1, 0.0f, -12.0f, 0.0f, 0.0f));
+            zaVar.setEmptyView(this.y);
+            LinearLayout linearLayout2 = this.H;
+            if (linearLayout2 != null) {
+                linearLayout2.setVisibility(uyaVar.e.h() ? (byte) 0 : (byte) 8);
+                return;
             }
-            i3++;
-            f2 = f;
-            d2 = d6;
-            d4 = d7;
-            c = i5;
+            return;
         }
-        double d10 = d4;
-        if (i4 == 0) {
-            return true;
+        this.y = null;
+        this.I = null;
+        this.J = null;
+        this.K = null;
+        this.H = null;
+        this.r = new FrameLayout(getContext());
+        LinearLayout linearLayout3 = new LinearLayout(getContext());
+        this.s = linearLayout3;
+        linearLayout3.setOrientation(1);
+        this.r.addView(this.s, tzg.e(-2, -2, 17));
+        vg0 vg0Var = new vg0(getContext());
+        vg0Var.setImageDrawable(new qj9(R.raw.utyan_empty, an.M(120.0f), an.M(120.0f)));
+        this.s.addView(vg0Var, tzg.t(e38.E1, e38.E1, 1, 0, 0, 0, 0));
+        TextView textView3 = new TextView(getContext());
+        this.w = textView3;
+        textView3.setTextSize(1, 17.0f);
+        this.w.setTypeface(an.o());
+        qsd.X(this.w, ord.A6, krdVar);
+        this.w.setText(qo6.M0(2131746233, null));
+        this.s.addView(this.w, tzg.t(-2, -2, 1, 0, 12, 0, 0));
+        TextView textView4 = new TextView(getContext());
+        this.x = textView4;
+        textView4.setTextSize(1, 14.0f);
+        TextView textView5 = this.x;
+        int i2 = ord.xi;
+        qsd.X(textView5, i2, krdVar);
+        this.x.setText(qo6.M0(2131746234, null));
+        this.x.setOnClickListener(new View.OnClickListener(this) { // from class: cb9
+            public final /* synthetic */ kb9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b2 = r2;
+                kb9 kb9Var = this.b;
+                switch (b2) {
+                    case 0:
+                        jgb jgbVar = kb9Var.e;
+                        if (jgbVar != null) {
+                            if (!jgbVar.e || jgbVar.g != 783) {
+                                jgbVar.g = 783;
+                                jgbVar.e = true;
+                                jgbVar.k(true);
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        kb9Var.a.a();
+                        break;
+                }
+            }
+        });
+        this.x.setPadding(an.M(10.0f), an.M(4.0f), an.M(10.0f), an.M(4.0f));
+        qsd.R(this.x, ord.W(ord.q1(0.1f, ord.u0(i2, krdVar)), 4, 4), null, qsd.K(0.1f, i2), krdVar);
+        m6h.a(this.x);
+        this.s.addView(this.x, tzg.t(-2, -2, 1, 0, 8, 0, 0));
+        addView(this.r, tzg.e(-1, -1, e38.D1));
+        zaVar.setEmptyView(this.r);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setReordering(boolean z) {
+        za zaVar;
+        if (this.h != z) {
+            this.h = z;
+            if (z) {
+                jgb jgbVar = this.e;
+                this.L = jgbVar != null ? new ArrayList(jgbVar.l) : null;
+            }
+            uya uyaVar = this.a;
+            boolean h = uyaVar.h();
+            s1b s1bVar = uyaVar.e0;
+            s1bVar.setReorderSaveShown(h);
+            s1bVar.L1(true);
+            s1bVar.W0();
+            int i = 0;
+            while (true) {
+                zaVar = this.f;
+                if (i >= zaVar.getChildCount()) {
+                    break;
+                }
+                View childAt = zaVar.getChildAt(i);
+                if (childAt instanceof r85) {
+                    ((r85) childAt).e(z, true);
+                }
+                i++;
+            }
+            wde wdeVar = zaVar.j3;
+            if (wdeVar != null) {
+                wdeVar.T();
+            }
         }
-        int i6 = i4 - 1;
-        double d11 = (jb9Var.c * 0.65d) + 0.35d;
-        double d12 = d - dArr[i6];
-        double d13 = fArr[i6] * d11;
-        jb9Var.f = 0;
-        int i7 = 0;
-        while (i7 < 3 && (i2 = i6 - i7) >= 0) {
-            jb9Var.d[i7] = d - dArr[i2];
-            jb9Var.e[i7] = fArr[i2] * d11;
-            jb9Var.f++;
-            i7++;
-            i6 = i6;
-            d12 = d12;
+    }
+
+    public final void b() {
+        rb9 rb9Var;
+        if (this.h) {
+            jgb jgbVar = this.e;
+            if (jgbVar != null && jgbVar.l(this.L)) {
+                jgb jgbVar2 = this.e;
+                ArrayList arrayList = this.L;
+                ArrayList arrayList2 = jgbVar2.l;
+                jgbVar2.q = null;
+                if (arrayList != null) {
+                    ArrayList arrayList3 = new ArrayList(arrayList2);
+                    ArrayList arrayList4 = new ArrayList(arrayList2.size());
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= arrayList3.size()) {
+                                break;
+                            }
+                            if (sgb.h(savedStarGift, (TL_stars.SavedStarGift) arrayList3.get(i2))) {
+                                arrayList4.add((TL_stars.SavedStarGift) arrayList3.remove(i2));
+                                break;
+                            }
+                            i2++;
+                        }
+                    }
+                    arrayList4.addAll(arrayList3);
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList4);
+                }
+                boolean z = this.d;
+                uya uyaVar = this.a;
+                if (z) {
+                    uyaVar.e.o(this.e.d);
+                    uyaVar.f(true);
+                }
+                e eVar = uyaVar.a;
+                if ((eVar instanceof ProfileActivity) && (rb9Var = ((ProfileActivity) eVar).z0) != null) {
+                    rb9Var.c();
+                }
+                wde wdeVar = this.f.j3;
+                if (wdeVar != null) {
+                    wdeVar.O(true);
+                }
+            }
+            this.L = null;
+            setReordering(false);
         }
-        int i8 = i6;
-        double d14 = d12;
-        double e = e(d14) * d13;
-        if (i8 > 0) {
-            e += e(d14 + this.r) * fArr[i4 - 2] * d11;
+    }
+
+    public final /* synthetic */ void c() {
+        setReordering(true);
+    }
+
+    public final /* synthetic */ void d() {
+        setReordering(true);
+    }
+
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.M3 && objArr[1] == this.e) {
+            g(true);
+            if (this.e == null || !isAttachedToWindow()) {
+                return;
+            }
+            za zaVar = this.f;
+            if (zaVar.canScrollVertically(1)) {
+                for (int i3 = 0; i3 < zaVar.getChildCount(); i3++) {
+                    if (!(zaVar.getChildAt(i3) instanceof it4)) {
+                    }
+                }
+                return;
+            }
+            this.e.a();
         }
-        jb9Var.a = Math.min(e, d10);
-        return true;
+    }
+
+    public final /* synthetic */ void e() {
+        setReordering(true);
     }
 
     public final void f() {
-        if (!this.j) {
+        if (this.h) {
+            jgb jgbVar = this.e;
+            if (jgbVar != null) {
+                ArrayList arrayList = this.L;
+                jgbVar.q = null;
+                if (arrayList == null || jgbVar.l(arrayList)) {
+                    jgbVar.q();
+                }
+            }
+            this.L = null;
+            setReordering(false);
+        }
+    }
+
+    public final void g(boolean z) {
+        wde wdeVar;
+        za zaVar = this.f;
+        if (zaVar == null || (wdeVar = zaVar.j3) == null) {
             return;
         }
-        while (true) {
-            int i = this.i;
-            if (i >= this.b) {
-                return;
+        boolean canScrollVertically = zaVar.canScrollVertically(-1);
+        wdeVar.O(z);
+        if (canScrollVertically) {
+            return;
+        }
+        zaVar.B0(0);
+    }
+
+    public float getTabsHeight() {
+        za zaVar = this.f;
+        float y = zaVar.getY();
+        for (int i = 0; i < zaVar.getChildCount(); i++) {
+            View childAt = zaVar.getChildAt(i);
+            int U = RecyclerView.U(childAt);
+            if (childAt instanceof r85) {
+                if (U == 0) {
+                    return Math.max(0.0f, childAt.getY() + y);
+                }
+            } else if (U == 0) {
+                return Math.max(0.0f, (childAt.getAlpha() * childAt.getHeight()) + childAt.getY() + y);
             }
-            float f = this.o;
-            float f2 = this.d[i];
-            float f3 = this.k;
-            this.o = g(f, Math.min(Math.max((f2 - f3) / Math.max(this.l - f3, 0.001f), 0.0f), 1.0f), 0.02d, 0.18d, this.a);
-            float f4 = this.p;
-            float f5 = this.e[i];
-            float f6 = this.m;
-            float g = g(f4, Math.min(Math.max((f5 - f6) / Math.max(this.n - f6, 0.001f), 0.0f), 1.0f), 0.05d, 0.4d, this.a);
-            this.p = g;
-            this.g[i] = this.o;
-            this.h[i] = g;
-            this.i++;
+        }
+        return 0.0f;
+    }
+
+    public final void h() {
+        uya uyaVar = this.a;
+        setClipChildren(uyaVar.Q == 0);
+        za zaVar = this.f;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) zaVar.getLayoutParams();
+        int i = marginLayoutParams.topMargin;
+        int i2 = -uyaVar.Q;
+        if (i != i2 || marginLayoutParams.bottomMargin != (-uyaVar.R)) {
+            marginLayoutParams.topMargin = i2;
+            marginLayoutParams.bottomMargin = -uyaVar.R;
+            zaVar.setLayoutParams(marginLayoutParams);
+        }
+        zaVar.setPadding(an.M(9.0f), uyaVar.Q + uyaVar.P, an.M(9.0f), an.M(86.0f) + uyaVar.R);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        e38.f(this.b).b(this, e38.M3);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        e38.f(this.b).n(this, e38.M3);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setVisibleHeight(this.n);
+    }
+
+    public void setHasTabs(boolean z) {
+        if (this.M == z) {
+            return;
+        }
+        this.M = z;
+        za zaVar = this.f;
+        boolean canScrollVertically = zaVar.canScrollVertically(-1);
+        zaVar.j3.O(true);
+        if (!canScrollVertically) {
+            zaVar.B0(0);
+        }
+        this.a.s();
+    }
+
+    public void setVisibleHeight(int i) {
+        this.n = i;
+        float l = Utilities.l(an.B1(i, an.M(150.0f), an.M(220.0f)));
+        float V1 = an.V1(0.6f, 1.0f, l);
+        LinearLayout linearLayout = this.s;
+        if (linearLayout != null) {
+            linearLayout.setAlpha(l);
+            this.s.setScaleX(V1);
+            this.s.setScaleY(V1);
+        }
+        FrameLayout frameLayout = this.r;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((-(getMeasuredHeight() - this.n)) / 2.0f);
+        }
+        LinearLayout linearLayout2 = this.H;
+        if (linearLayout2 != null) {
+            linearLayout2.setAlpha(l);
+            this.H.setScaleX(V1);
+            this.H.setScaleY(V1);
+        }
+        FrameLayout frameLayout2 = this.y;
+        if (frameLayout2 != null) {
+            frameLayout2.setTranslationY((-(getMeasuredHeight() - this.n)) / 2.0f);
         }
     }
 }

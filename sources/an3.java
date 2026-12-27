@@ -1,34 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class an3 implements Runnable {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class an3 implements qhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bn3 b;
+    public final /* synthetic */ zp3 b;
 
-    public /* synthetic */ an3(bn3 bn3Var, byte b) {
+    public /* synthetic */ an3(zp3 zp3Var, byte b) {
         this.a = b;
-        this.b = bn3Var;
+        this.b = zp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qhe
+    public final void a(Object obj) {
         byte b = this.a;
-        bn3 bn3Var = this.b;
+        zp3 zp3Var = this.b;
         switch (b) {
             case 0:
-                to3 to3Var = bn3Var.f0;
-                ValueAnimator valueAnimator = to3Var.n0;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                }
-                to3Var.o0 = null;
+                zp3Var.T1 = (Long) obj;
+                zp3Var.y5();
                 break;
             default:
-                bn3Var.x = false;
-                bn3Var.invalidate();
+                zp3Var.y4((TL_account.TL_birthday) obj);
                 break;
         }
     }

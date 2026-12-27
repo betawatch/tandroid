@@ -1,67 +1,34 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class i3d extends k3d {
-    public static i3d d;
-    public static final f6g e = new f6g(29);
-    public final Application c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class i3d extends TLMethod {
+    public ArrayList<String> keys = new ArrayList<>();
+    public String lang_code;
+    public String lang_pack;
 
-    public i3d(Application application) {
-        super((byte) 0);
-        this.c = application;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b1c((byte) 4));
     }
 
-    @Override // k3d
-    public final g3d a(Class cls) {
-        Application application = this.c;
-        if (application != null) {
-            return b(cls, application);
-        }
-        bid.c("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "langpack.getStrings";
     }
 
-    public final g3d b(Class cls, Application application) {
-        if (!dn.class.isAssignableFrom(cls)) {
-            return tef.a(cls);
-        }
-        try {
-            g3d g3dVar = (g3d) cls.getConstructor(Application.class).newInstance(application);
-            g3dVar.getClass();
-            return g3dVar;
-        } catch (IllegalAccessException e2) {
-            ou9.f("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (InstantiationException e3) {
-            ou9.f("Cannot create an instance of ", cls, e3);
-            return null;
-        } catch (NoSuchMethodException e4) {
-            ou9.f("Cannot create an instance of ", cls, e4);
-            return null;
-        } catch (InvocationTargetException e5) {
-            ou9.f("Cannot create an instance of ", cls, e5);
-            return null;
-        }
-    }
-
-    @Override // k3d, j3d
-    public final g3d h(Class cls, d73 d73Var) {
-        d73Var.getClass();
-        if (this.c != null) {
-            return a(cls);
-        }
-        Application application = (Application) d73Var.b(e);
-        if (application != null) {
-            return b(cls, application);
-        }
-        if (!dn.class.isAssignableFrom(cls)) {
-            return tef.a(cls);
-        }
-        to6.k("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-269862909);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
+        Vector.serializeString(outputSerializedData, this.keys);
     }
 }

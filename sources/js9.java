@@ -1,161 +1,200 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public class js9 extends Fragment {
-    public static final /* synthetic */ int b = 0;
-    public ap8 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class js9 extends Drawable implements Animator.AnimatorListener {
+    public final Context a;
+    public ColorFilter b;
+    public Drawable d;
+    public Drawable e;
+    public ValueAnimator f;
+    public boolean r;
+    public int c = 0;
+    public float h = 1.0f;
+    public final ArrayList n = new ArrayList();
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final is9 Companion = new is9();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            is9.a(activity);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = js9.b;
-            hs9.a(activity, ag6.ON_CREATE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = js9.b;
-            hs9.a(activity, ag6.ON_RESUME);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = js9.b;
-            hs9.a(activity, ag6.ON_START);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = js9.b;
-            hs9.a(activity, ag6.ON_DESTROY);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = js9.b;
-            hs9.a(activity, ag6.ON_PAUSE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = js9.b;
-            hs9.a(activity, ag6.ON_STOP);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
+    public js9(Context context) {
+        this.a = context;
     }
 
-    public final void a(ag6 ag6Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            hs9.a(activity, ag6Var);
+    public final void a(int i, boolean z) {
+        if (this.c == i) {
+            return;
         }
+        b(this.a.getDrawable(i).mutate(), z);
+        this.c = i;
     }
 
-    @Override // android.app.Fragment
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(ag6.ON_CREATE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        a(ag6.ON_DESTROY);
-        this.a = null;
-    }
-
-    @Override // android.app.Fragment
-    public final void onPause() {
-        super.onPause();
-        a(ag6.ON_PAUSE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        ap8 ap8Var = this.a;
-        if (ap8Var != null) {
-            ((w49) ap8Var.b).a();
+    public final void b(Drawable drawable, boolean z) {
+        if (drawable == null) {
+            this.d = null;
+            this.e = null;
+            invalidateSelf();
+            return;
         }
-        a(ag6.ON_RESUME);
+        if (getBounds() == null || getBounds().isEmpty()) {
+            z = false;
+        }
+        Drawable drawable2 = this.d;
+        if (drawable == drawable2) {
+            drawable2.setColorFilter(this.b);
+            return;
+        }
+        this.c = 0;
+        this.e = drawable2;
+        this.d = drawable;
+        drawable.setColorFilter(this.b);
+        c(this.d, getBounds());
+        c(this.e, getBounds());
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.f.cancel();
+        }
+        if (!z) {
+            this.h = 1.0f;
+            this.e = null;
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new d79(this, (byte) 15));
+        this.f.addListener(this);
+        this.f.setDuration(150L);
+        this.f.start();
     }
 
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        ap8 ap8Var = this.a;
-        if (ap8Var != null) {
-            w49 w49Var = (w49) ap8Var.b;
-            int i = w49Var.a + 1;
-            w49Var.a = i;
-            if (i == 1 && w49Var.d) {
-                w49Var.f.e(ag6.ON_START);
-                w49Var.d = false;
+    public final void c(Drawable drawable, Rect rect) {
+        int height;
+        int intrinsicHeight;
+        int width;
+        int intrinsicWidth;
+        if (drawable == null) {
+            return;
+        }
+        if (this.r) {
+            drawable.setBounds(rect);
+            return;
+        }
+        if (drawable.getIntrinsicHeight() < 0) {
+            height = rect.top;
+            intrinsicHeight = rect.bottom;
+        } else {
+            height = ((rect.height() - drawable.getIntrinsicHeight()) / 2) + rect.top;
+            intrinsicHeight = drawable.getIntrinsicHeight() + height;
+        }
+        if (drawable.getIntrinsicWidth() < 0) {
+            width = rect.left;
+            intrinsicWidth = rect.right;
+        } else {
+            width = ((rect.width() - drawable.getIntrinsicWidth()) / 2) + rect.left;
+            intrinsicWidth = drawable.getIntrinsicWidth() + width;
+        }
+        drawable.setBounds(width, height, intrinsicWidth, intrinsicHeight);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        if (this.h == 1.0f || this.d == null) {
+            Drawable drawable = this.d;
+            if (drawable != null) {
+                drawable.setAlpha(e38.d4);
+                this.d.draw(canvas);
+            }
+        } else {
+            canvas.save();
+            float f = this.h;
+            canvas.scale(f, f, centerX, centerY);
+            this.d.setAlpha((int) (this.h * 255.0f));
+            this.d.draw(canvas);
+            canvas.restore();
+        }
+        float f2 = this.h;
+        if (f2 == 1.0f || this.e == null) {
+            Drawable drawable2 = this.e;
+            if (drawable2 != null) {
+                drawable2.setAlpha(e38.d4);
+                this.e.draw(canvas);
+                return;
+            }
+            return;
+        }
+        float f3 = 1.0f - f2;
+        canvas.save();
+        canvas.scale(f3, f3, centerX, centerY);
+        this.e.setAlpha((int) (f3 * 255.0f));
+        this.e.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        ArrayList arrayList = this.n;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((View) arrayList.get(i)).invalidate();
             }
         }
-        a(ag6.ON_START);
     }
 
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        a(ag6.ON_STOP);
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.e = null;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        c(this.d, rect);
+        c(this.e, rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b = colorFilter;
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
+        Drawable drawable2 = this.e;
+        if (drawable2 != null) {
+            drawable2.setColorFilter(colorFilter);
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

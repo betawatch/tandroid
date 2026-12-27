@@ -1,38 +1,28 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g13 extends o8 {
-    public final /* synthetic */ j13 p;
+public final class g13 extends LinearLayout {
+    public final vg0 a;
+    public final i5b b;
+    public final krd c;
+    public TLRPC.StickerSetCovered d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g13(j13 j13Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = j13Var;
-    }
-
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        n13 n13Var = this.p.a;
-        n13Var.k = null;
-        n13Var.K = false;
-        if (n13Var.R) {
-            n13Var.b();
-        }
-        View view = n13Var.h;
-        if (view != null) {
-            if (view instanceof nlb) {
-                ((nlb) view).setScaled(false);
-            } else if (view instanceof klb) {
-                ((klb) view).setScaled(false);
-            } else if (view instanceof r13) {
-                ((r13) view).setScaled(false);
-            }
-            n13Var.h = null;
-        }
+    public g13(Context context, krd krdVar) {
+        super(context);
+        this.c = krdVar;
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        i5b i5bVar = new i5b(context);
+        this.b = i5bVar;
+        i5bVar.setTextSize(16);
+        i5bVar.setTextColor(-1);
+        setOrientation(0);
+        addView(vg0Var, tzg.t(24, 24, 17, 17, 0, 17, 0));
+        addView(i5bVar, tzg.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

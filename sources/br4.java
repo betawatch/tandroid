@@ -1,48 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class br4 extends p60 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public br4(int i, String str) {
-        super(str, r0);
-        String str2;
-        switch (i) {
-            case 55501:
-                str2 = "The carrier associated with this SIM is not supported.";
-                break;
-            case 55502:
-                str2 = "Invalid digital credential response.";
-                break;
-            case 55503:
-                str2 = "Integrity check failed in an unexpected place.";
-                break;
-            case 55504:
-                str2 = "Preflight check failed - we could not mint a digital credentials request on the server.";
-                break;
-            case 55505:
-                str2 = "The API is not supported - this API with the specified parameters is not intended to be called at this time.";
-                break;
-            case 55506:
-                str2 = "The Android Credential Manager has failed unexpectedly.";
-                break;
-            case 55507:
-                str2 = "Invalid test number ID(s) - might be empty, expired or duplicated.";
-                break;
-            case 55508:
-                str2 = "Test session already enabled - `enableTestSession` should only be called once.";
-                break;
-            case 55509:
-                str2 = "An Activity context is required to call this API.";
-                break;
-            default:
-                str2 = "An unexpected error has occurred.";
-                break;
+public final class br4 {
+    public final yf1 a;
+
+    public br4(yf1 yf1Var) {
+        this.a = yf1Var;
+    }
+
+    public final void a() {
+        yf1 yf1Var = this.a;
+        Boolean bool = Boolean.TRUE;
+        mb3 mb3Var = (mb3) yf1Var.b;
+        synchronized (mb3Var) {
+            mb3Var.f = false;
+            mb3Var.g = bool;
+            SharedPreferences.Editor edit = mb3Var.a.edit();
+            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
+            edit.apply();
+            synchronized (mb3Var.c) {
+                try {
+                    boolean a = mb3Var.a();
+                    boolean z = mb3Var.e;
+                    if (a) {
+                        if (!z) {
+                            mb3Var.d.trySetResult(null);
+                            mb3Var.e = true;
+                        }
+                    } else if (z) {
+                        mb3Var.d = new TaskCompletionSource();
+                        mb3Var.e = false;
+                    }
+                } finally {
+                }
+            }
         }
-        Throwable th = new Throwable(str2);
-        rjf.g(str, "Detail message must not be empty");
+    }
+
+    public final void b(String str, String str2) {
+        yf1 yf1Var = this.a;
+        ((y43) ((ta7) yf1Var.n).b).a(new p33(yf1Var, str, str2, (byte) 0));
     }
 }

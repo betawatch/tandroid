@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ewe implements k68 {
-    public static final ewe a = new ewe();
+import android.text.TextUtils;
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ewe implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z71 b;
+    public final /* synthetic */ d01 c;
+    public final /* synthetic */ krd d;
+
+    public /* synthetic */ ewe(z71 z71Var, d01 d01Var, krd krdVar, byte b) {
+        this.a = b;
+        this.b = z71Var;
+        this.c = d01Var;
+        this.d = krdVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // qhe
+    public final void a(Object obj) {
+        byte b = this.a;
+        krd krdVar = this.d;
+        d01 d01Var = this.c;
+        z71 z71Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                z71Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new x51(d01Var.H, krdVar).f0(str, false);
+                    break;
+                } else {
+                    d01Var.dismiss();
+                    break;
+                }
+            default:
+                z71Var.setLoading(false);
+                if (str == null) {
+                    d01Var.dismiss();
+                    break;
+                } else {
+                    new x51(d01Var.H, krdVar).f0(str, false);
+                    break;
+                }
         }
-        throw null;
     }
 }

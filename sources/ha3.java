@@ -1,55 +1,35 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
+import android.os.Bundle;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ha3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ka3 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class ha3 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public /* synthetic */ ha3(ka3 ka3Var, byte b) {
-        this.a = b;
-        this.b = ka3Var;
+    static {
+        String str = ghe.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View view;
-        byte b = this.a;
-        ka3 ka3Var = this.b;
-        switch (b) {
-            case 0:
-                if (ka3Var.b == null && (view = ka3Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        ka3Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = ka3Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || ka3Var.e) {
-                        try {
-                            ka3Var.performHapticFeedback(3, 2);
-                            ka3Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        ka3Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        ka3Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (ka3Var.f) {
-                            ka3Var.postDelayed(ka3Var.h, 50L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                ka3Var.n = false;
-                ka3Var.f = true;
-                ka3Var.h.run();
-                break;
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
+        return bundle2;
     }
 }

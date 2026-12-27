@@ -1,66 +1,50 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class d9d {
-    public boolean d;
-    public boolean e;
-    public int[] f;
-    public int g;
-    public int h;
-    public Rect i;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public final int[] a = new int[4];
-    public int j = -1;
-    public int k = -1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class d9d extends TLMethod {
+    public TLRPC.InputUser bot;
+    private int flags;
+    public TLRPC.InputPeer peer;
+    public long query_id;
+    public TLRPC.InputReplyTo reply_to;
+    public TLRPC.InputPeer send_as;
+    public boolean silent;
 
-    public static int a(int[] iArr, int i) {
-        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static int c(int i, int i2) {
-        return (i & 16777215) | ((i2 * 17) << 24);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.prolongWebView";
     }
 
-    public final void b(bh1 bh1Var, boolean z, Rect rect, int[] iArr) {
-        int i;
-        int i2;
-        int width = rect.width();
-        int height = rect.height();
-        int i3 = !z ? 1 : 0;
-        int i4 = i3 * width;
-        while (true) {
-            int i5 = 0;
-            do {
-                int i6 = 0;
-                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
-                    if (bh1Var.b() < 4) {
-                        i = -1;
-                        i2 = 0;
-                        break;
-                    }
-                    i6 = (i6 << 4) | bh1Var.f(4);
-                }
-                i = i6 & 3;
-                i2 = i6 < 4 ? width : i6 >> 2;
-                int min = Math.min(i2, width - i5);
-                if (min > 0) {
-                    int i8 = i4 + min;
-                    Arrays.fill(iArr, i4, i8, this.a[i]);
-                    i5 += min;
-                    i4 = i8;
-                }
-            } while (i5 < width);
-            i3 += 2;
-            if (i3 >= height) {
-                return;
-            }
-            i4 = i3 * width;
-            bh1Var.c();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1328014717);
+        int flag = TLObject.setFlag(this.flags, 32, this.silent);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.reply_to != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, TLObject.FLAG_13, this.send_as != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.query_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reply_to.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.send_as.serializeToStream(outputSerializedData);
         }
     }
 }

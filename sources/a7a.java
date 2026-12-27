@@ -1,36 +1,45 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_phone_getGroupParticipants;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a7a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final /* synthetic */ e7a a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class a7a extends Drawable {
+    public Paint a;
 
-    public /* synthetic */ a7a(e7a e7aVar) {
-        this.a = e7aVar;
+    public final void a(Canvas canvas, Path path) {
+        canvas.save();
+        if (Build.VERSION.SDK_INT >= 26) {
+            canvas.clipOutPath(path);
+        } else {
+            canvas.clipPath(path, Region.Op.DIFFERENCE);
+        }
+        canvas.drawPath(path, this.a);
+        canvas.restore();
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        e7a e7aVar = this.a;
-        if (e7aVar.S == null) {
-            return;
-        }
-        TLMethod_phone_getGroupParticipants tLMethod_phone_getGroupParticipants = new TLMethod_phone_getGroupParticipants();
-        tLMethod_phone_getGroupParticipants.call = e7aVar.f;
-        tLMethod_phone_getGroupParticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = jz6.f(iArr[i], i, 1, tLMethod_phone_getGroupParticipants.sources);
-        }
-        ConnectionsManager.getInstance(e7aVar.e).sendRequest(tLMethod_phone_getGroupParticipants, new rl7((Object) e7aVar, (Object) iArr, j, (byte) 15));
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - an.M(1.0f), (getBounds().width() - an.M(8.0f)) / 2.0f, this.a);
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
-    public final void run(int i, String str) {
-        this.a.s(i, str);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

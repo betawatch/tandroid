@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zze implements k68 {
-    public static final zze a = new zze();
+import org.telegram.messenger.beta.R;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zze implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f0f b;
+
+    public /* synthetic */ zze(f0f f0fVar, byte b) {
+        this.a = b;
+        this.b = f0fVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // qhe
+    public final void a(Object obj) {
+        byte b = this.a;
+        f0f f0fVar = this.b;
+        switch (b) {
+            case 0:
+                f0fVar.p0((qhe) obj);
+                break;
+            case 1:
+                String str = (String) obj;
+                if (str == null) {
+                    q51 I = x51.b0(f0fVar).I(R.raw.contact_check, qo6.M0(2131742632, null), qo6.M0(2131742630, null));
+                    I.j = 5000;
+                    I.j();
+                    f0fVar.a.j3.O(true);
+                    break;
+                } else {
+                    x51.b0(f0fVar).f0(str, false);
+                    break;
+                }
+            default:
+                f0fVar.m0((Boolean) obj);
+                break;
         }
-        throw null;
     }
 }

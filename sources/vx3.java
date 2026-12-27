@@ -1,198 +1,151 @@
 // default package
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class vx3 {
-    public final int a;
-    public final ArrayList b = new ArrayList();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vx3 extends FrameLayout {
+    public yw5 a;
+    public ActionBarLayout b;
     public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public File g;
+    public final Paint d;
+    public w9f e;
+    public t26 f;
+    public t26 h;
 
-    public vx3(int i) {
-        this.a = i;
-        if (this.e || this.f) {
-            return;
-        }
-        this.f = true;
-        rx3 rx3Var = new rx3(this, (byte) 0);
-        qs7 a0 = qs7.a0(i);
-        a0.a.b(new jn7((Object) a0, true, (Object) rx3Var, (byte) 18));
+    public vx3(Activity activity) {
+        super(activity);
+        this.d = new Paint(1);
+        t26 t26Var = t26.e;
+        this.f = t26Var;
+        this.h = t26Var;
+        ux3 ux3Var = new ux3((Object) this, (byte) 0);
+        WeakHashMap weakHashMap = sne.a;
+        kne.i(this, ux3Var);
+        setSystemUiVisibility(1280);
     }
 
-    public final void a(ux3 ux3Var) {
-        String str;
-        StringBuilder sb;
-        long j;
-        int i = this.a;
-        qs7 a0 = qs7.a0(i);
-        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
-        sb2.append(ux3Var.a);
-        sb2.append(" (edit=");
-        sb2.append(ux3Var.G);
-        if (ux3Var.G) {
-            StringBuilder sb3 = new StringBuilder(", storyId=");
-            sb3.append(ux3Var.H);
-            sb3.append(", ");
-            if (ux3Var.J != 0) {
-                sb = new StringBuilder("documentId=");
-                j = ux3Var.J;
-            } else {
-                sb = new StringBuilder("photoId=");
-                j = ux3Var.K;
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        w9f w9fVar = this.e;
+        if (w9fVar != null) {
+            if ((view instanceof ActionBarLayout) || view.getTag() == null) {
+                sne.b(view, w9fVar);
             }
-            sb.append(j);
-            sb3.append(sb.toString());
-            sb3.append(", expireDate=");
-            sb3.append(ux3Var.L);
-            str = sb3.toString();
-        } else {
-            str = "";
         }
-        sb2.append(str);
-        sb2.append(", now=");
-        sb2.append(System.currentTimeMillis());
-        sb2.append(")");
-        rk4.b(sb2.toString());
-        a0.a.b(new tx3(a0, ux3Var, (byte) 1));
-        v28.f(i).k(v28.H5, new Object[0]);
     }
 
-    public final void b(crb crbVar) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(crbVar);
-        c(arrayList);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ActionBarLayout actionBarLayout = this.b;
+        if (actionBarLayout != null && actionBarLayout.getParent() == this) {
+            this.b.P(canvas, this);
+        }
+        super.dispatchDraw(canvas);
     }
 
-    public final void c(ArrayList arrayList) {
-        byte b;
-        String str;
-        StringBuilder sb;
-        long j;
-        if (arrayList != null) {
-            ArrayList arrayList2 = new ArrayList();
-            int i = 0;
-            while (true) {
-                b = 1;
-                if (i >= arrayList.size()) {
-                    break;
+    public Paint getInternalNavbarPaint() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return ((ActionBarLayout) this.a).i();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = true;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                try {
+                    childAt.layout(layoutParams.leftMargin, layoutParams.topMargin + getPaddingTop(), layoutParams.leftMargin + childAt.getMeasuredWidth(), layoutParams.topMargin + childAt.getMeasuredHeight() + getPaddingTop());
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    boolean z2 = a41.a;
+                    throw e;
                 }
-                crb crbVar = (crb) arrayList.get(i);
-                if (crbVar != null) {
-                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(crbVar.b);
-                    sb2.append(" (edit=");
-                    sb2.append(crbVar.g);
-                    if (crbVar.g) {
-                        StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(crbVar.f);
-                        sb3.append(", ");
-                        if (crbVar.H != 0) {
-                            sb = new StringBuilder("documentId=");
-                            j = crbVar.H;
-                        } else {
-                            sb = new StringBuilder("photoId=");
-                            j = crbVar.I;
-                        }
-                        sb.append(j);
-                        sb3.append(sb.toString());
-                        sb3.append(", expireDate=");
-                        sb3.append(crbVar.J);
-                        str = sb3.toString();
-                    } else {
-                        str = "";
-                    }
-                    sb2.append(str);
-                    sb2.append(", now=");
-                    sb2.append(System.currentTimeMillis());
-                    sb2.append(")");
-                    rk4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(crbVar.b));
-                    crbVar.i(true);
+            }
+        }
+        this.c = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        t26 t26Var = this.f;
+        int i3 = (size - t26Var.a) - t26Var.c;
+        int i4 = (size2 - t26Var.b) - t26Var.d;
+        Point point = an.q;
+        point.x = i3;
+        point.y = i4;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - layoutParams.leftMargin) - layoutParams.rightMargin, TLObject.FLAG_30);
+                int i6 = layoutParams.height;
+                int makeMeasureSpec2 = i6 > 0 ? View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec((size2 - layoutParams.topMargin) - layoutParams.bottomMargin, TLObject.FLAG_30);
+                if ((childAt instanceof ActionBarLayout) && ((ActionBarLayout) childAt).h0()) {
+                    childAt.forceLayout();
                 }
-                i++;
+                childAt.measure(makeMeasureSpec, makeMeasureSpec2);
             }
-            if (arrayList2.isEmpty()) {
-                return;
-            }
-            this.b.removeAll(arrayList);
-            int i2 = this.a;
-            qs7 a0 = qs7.a0(i2);
-            a0.a.b(new o71(a0, arrayList2, b));
-            v28.f(i2).k(v28.H5, new Object[0]);
         }
     }
 
-    public final void d(crb crbVar) {
-        if (crbVar == null) {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
             return;
         }
-        e(crbVar);
-        ArrayList arrayList = this.b;
-        arrayList.remove(crbVar);
-        byte b = 0;
-        if (!crbVar.w) {
-            arrayList.add(0, crbVar);
-        }
-        ux3 ux3Var = new ux3(crbVar);
-        int i = this.a;
-        qs7 a0 = qs7.a0(i);
-        a0.a.b(new tx3(a0, ux3Var, b));
-        v28.f(i).k(v28.H5, new Object[0]);
+        super.requestLayout();
     }
 
-    public final void e(crb crbVar) {
-        if (crbVar == null) {
-            return;
-        }
-        if (crbVar.b == 0) {
-            crbVar.b = Utilities.b.nextLong();
-        }
-        crbVar.d = System.currentTimeMillis();
-        crbVar.c = true;
-        boolean z = crbVar.M;
-        File file = crbVar.L;
-        if (z) {
-            crbVar.L = f(file);
-        } else if (file != null) {
-            File w = crb.w(this.a, crbVar.K ? "mp4" : "jpg");
-            try {
-                cn.E(crbVar.L, w);
-                crbVar.L = f(w);
-                crbVar.M = true;
-            } catch (IOException e) {
-                rk4.g(e, true);
-            }
-        }
-        crbVar.Z0 = f(crbVar.Z0);
-        crbVar.P0 = f(crbVar.P0);
-        crbVar.O0 = f(crbVar.O0);
+    public void setActionBarLayout(ActionBarLayout actionBarLayout) {
+        this.b = actionBarLayout;
     }
 
-    public final File f(File file) {
-        if (file == null) {
-            return null;
-        }
-        if (this.g == null) {
-            File file2 = new File(mk4.B(4), "drafts");
-            this.g = file2;
-            if (!file2.exists()) {
-                this.g.mkdir();
+    public void setInternalNavigationBarColor(int i) {
+        Paint paint = this.d;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidate();
+            int childCount = getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                getChildAt(i2).invalidate();
             }
         }
-        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
-            File file3 = new File(this.g, file.getName());
-            if (file.renameTo(file3)) {
-                return file3;
-            }
-        }
-        return file;
+    }
+
+    public void setParentActionBarLayout(yw5 yw5Var) {
+        this.a = yw5Var;
     }
 }

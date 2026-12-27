@@ -1,61 +1,25 @@
 // default package
 
 import android.content.Context;
-import android.media.session.MediaSession;
 import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class ba7 {
-    public final MediaSession a;
-    public final aa7 b;
-    public final ka7 c;
-    public final Bundle e;
-    public sv8 g;
-    public ArrayList h;
-    public m67 i;
-    public byte j;
-    public int k;
-    public y97 l;
-    public mb7 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+public final class ba7 {
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final ab7 a;
+    public x97 b;
 
-    public ba7(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        aa7 aa7Var = new aa7(this);
-        this.b = aa7Var;
-        this.c = new ka7(a.getSessionToken(), aa7Var);
-        this.e = bundle;
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final y97 b() {
-        y97 y97Var;
-        synchronized (this.d) {
-            y97Var = this.l;
+    public ba7(Context context, String str, zw8 zw8Var, tq9 tq9Var, tq9 tq9Var2, tq9 tq9Var3, wph wphVar, Bundle bundle, Bundle bundle2, qm0 qm0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (hashMap.containsKey(str)) {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
+            }
+            hashMap.put(str, this);
         }
-        return y97Var;
-    }
-
-    public mb7 c() {
-        mb7 mb7Var;
-        synchronized (this.d) {
-            mb7Var = this.m;
-        }
-        return mb7Var;
-    }
-
-    public void d(mb7 mb7Var) {
-        synchronized (this.d) {
-            this.m = mb7Var;
-        }
+        this.a = new ab7(this, context, str, zw8Var, tq9Var, tq9Var2, tq9Var3, wphVar, bundle, bundle2, qm0Var);
     }
 }

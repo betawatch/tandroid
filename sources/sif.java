@@ -1,33 +1,60 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class sif {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
+public final class sif extends cjf {
+    public final transient cjf r;
+
+    public sif(cjf cjfVar) {
+        super((byte) 3);
+        this.r = cjfVar;
     }
 
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2 = b & 255;
-        int i3 = b & 3;
-        if (i3 != 0) {
-            i = 2;
-            if (i3 != 1 && i3 != 2) {
-                i = b2 & 63;
-            }
-        } else {
-            i = 1;
+    @Override // cjf, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        cjf cjfVar = this.r;
+        iih.a(i, cjfVar.size());
+        return cjfVar.get((cjfVar.size() - 1) - i);
+    }
+
+    @Override // cjf, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        int i4 = i2 >> 3;
-        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
+        return -1;
+    }
+
+    @Override // cjf, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // cjf
+    public final cjf y() {
+        return this.r;
+    }
+
+    @Override // cjf, java.util.List
+    /* renamed from: z */
+    public final cjf subList(int i, int i2) {
+        cjf cjfVar = this.r;
+        iih.b(i, i2, cjfVar.size());
+        return cjfVar.subList(cjfVar.size() - i2, cjfVar.size() - i).y();
     }
 }

@@ -1,48 +1,32 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.WallpapersListActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xqc implements in9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class xqc extends TLObject {
+    public ArrayList<Integer> dcs;
+    public String token;
 
-    public /* synthetic */ xqc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.secretPhraseParts";
     }
 
-    @Override // in9
-    public final void d(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((TwoStepVerificationActivity) obj).r0(i);
-                break;
-            case 1:
-                ((WallpapersListActivity) obj).L0(i);
-                break;
-            default:
-                tid tidVar = (tid) obj;
-                String M0 = uo6.M0(2131753692, null);
-                StringBuilder l = y50.l(M0, " ");
-                String[] strArr = WallpapersListActivity.n0;
-                l.append(uo6.M0(WallpapersListActivity.o0[i], strArr[i]));
-                SpannableString spannableString = new SpannableString(l.toString());
-                spannableString.setSpan(new ForegroundColorSpan(d7c.v0(null, d7c.v8, false)), M0.length(), spannableString.length(), 33);
-                WallpapersListActivity wallpapersListActivity = tidVar.I;
-                wallpapersListActivity.N.setSearchFieldCaption(spannableString);
-                wallpapersListActivity.N.setSearchFieldHint(null);
-                wallpapersListActivity.N.P("", true);
-                tidVar.n = strArr[i];
-                tidVar.E("", true);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.token = inputSerializedData.readString(z);
+        this.dcs = Vector.deserializeInt(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-422514943);
+        outputSerializedData.writeString(this.token);
+        Vector.serializeInt(outputSerializedData, this.dcs);
     }
 }

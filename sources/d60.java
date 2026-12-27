@@ -1,40 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class d60 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ la7 b;
-    public final /* synthetic */ we3 c;
+    public final /* synthetic */ sa7 b;
+    public final /* synthetic */ yhg c;
 
-    public /* synthetic */ d60(la7 la7Var, we3 we3Var, byte b) {
+    public /* synthetic */ d60(sa7 sa7Var, yhg yhgVar, byte b) {
         this.a = b;
-        this.b = la7Var;
-        this.c = we3Var;
+        this.b = sa7Var;
+        this.c = yhgVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        yhg yhgVar = this.c;
+        sa7 sa7Var = this.b;
+        switch (b) {
             case 0:
-                la7 la7Var = this.b;
-                we3 we3Var = this.c;
-                synchronized (we3Var) {
-                }
-                h60 h60Var = (h60) la7Var.c;
-                String str = swc.a;
-                lf3 lf3Var = ((sd4) h60Var).a.s;
-                pl R = lf3Var.R((qc7) lf3Var.d.e);
-                lf3Var.V(R, 1013, new hf3(R, we3Var, (byte) 19));
+                f60 f60Var = (f60) sa7Var.c;
+                String str = ghe.a;
+                ff3 ff3Var = ((nd4) f60Var).a.s;
+                nl U = ff3Var.U();
+                ff3Var.V(U, 1032, new ef3(U, yhgVar, (byte) 11));
                 break;
             default:
-                la7 la7Var2 = this.b;
-                we3 we3Var2 = this.c;
-                h60 h60Var2 = (h60) la7Var2.c;
-                String str2 = swc.a;
-                lf3 lf3Var2 = ((sd4) h60Var2).a.s;
-                pl U = lf3Var2.U();
-                lf3Var2.V(U, 1007, new hf3(U, we3Var2, (byte) 14));
+                f60 f60Var2 = (f60) sa7Var.c;
+                String str2 = ghe.a;
+                ff3 ff3Var2 = ((nd4) f60Var2).a.s;
+                nl U2 = ff3Var2.U();
+                ff3Var2.V(U2, 1031, new bf3(U2, yhgVar, (byte) 24));
                 break;
         }
     }

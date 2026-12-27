@@ -1,38 +1,29 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class cbb implements Runnable {
+public final /* synthetic */ class cbb implements ve {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ndb b;
-    public final /* synthetic */ wx1 c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ geb b;
 
-    public /* synthetic */ cbb(ndb ndbVar, wx1 wx1Var, long j, byte b) {
+    public /* synthetic */ cbb(geb gebVar, byte b) {
         this.a = b;
-        this.b = ndbVar;
-        this.c = wx1Var;
-        this.d = j;
+        this.b = gebVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ve
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        long j = this.d;
-        wx1 wx1Var = this.c;
-        ndb ndbVar = this.b;
+        geb gebVar = this.b;
         switch (b) {
             case 0:
-                u51 I = b61.b0(wx1Var).I(R.raw.forward, uo6.M0(2131749763, null), cn.W2(uo6.a0(null, null, 2131749764, ndbVar.r1(), im3.s(j))));
-                I.u = true;
-                I.j();
+                gebVar.X1();
+                break;
+            case 1:
+                pxe.Y0(gebVar.a, gebVar.K0, gebVar.getContext());
                 break;
             default:
-                u51 I2 = b61.b0(wx1Var).I(R.raw.forward, uo6.M0(2131749763, null), cn.W2(uo6.a0(null, null, 2131749764, ndbVar.r1(), im3.s(j))));
-                I2.u = true;
-                I2.j();
+                gebVar.X1();
                 break;
         }
     }

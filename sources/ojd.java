@@ -1,44 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ojd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vv b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-    public /* synthetic */ ojd(vv vvVar, byte b) {
-        this.a = b;
-        this.b = vvVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ojd extends TLMethod {
+    public byte[] file_token;
+    public byte[] request_token;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new cld((byte) 7));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vv vvVar = this.b;
-        switch (b) {
-            case 0:
-                boolean z = vvVar.d0;
-                ad adVar = vvVar.f0;
-                if (!z) {
-                    adVar.clearFocus();
-                    cn.x1(adVar);
-                    break;
-                } else {
-                    adVar.requestFocus();
-                    cn.I3(adVar);
-                    break;
-                }
-            default:
-                vvVar.E0 = true;
-                if (vvVar.getParent() != null) {
-                    vvVar.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                try {
-                    vvVar.performHapticFeedback(0, 1);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "upload.reuploadCdnFile";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1691921240);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeByteArray(this.request_token);
     }
 }

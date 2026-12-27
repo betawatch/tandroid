@@ -1,85 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class z86 extends tn9 {
-    public final Context c;
-    public final /* synthetic */ a96 d;
+public final /* synthetic */ class z86 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d96 b;
+    public final /* synthetic */ boolean c;
 
-    public z86(a96 a96Var, Context context) {
-        this.d = a96Var;
-        this.c = context;
+    public /* synthetic */ z86(d96 d96Var, boolean z, byte b) {
+        this.a = b;
+        this.b = d96Var;
+        this.c = z;
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return true;
-    }
-
-    @Override // zn9
-    public final int b() {
-        return this.d.r1.size();
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        TLObject O0;
-        String str;
-        a96 a96Var = this.d;
-        long F1 = qh7.F1((TLRPC.Peer) a96Var.r1.get(i));
-        int i2 = a96Var.a;
-        if (F1 > 0) {
-            O0 = cq7.w1(i2).b2(Long.valueOf(F1));
-            str = uo6.M0(2131742794, null);
-        } else {
-            O0 = cq7.w1(i2).O0(Long.valueOf(-F1));
-            str = null;
-        }
-        int i3 = a96Var.u1;
-        View view = vo9Var.a;
-        if (i3 == 0) {
-            ((mwa) view).c(F1, F1 == qh7.F1(a96Var.v1), null);
-        } else {
-            ((ip5) view).e(O0, null, str, i != b() - 1);
-        }
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View ip5Var;
-        int i2 = this.d.u1;
-        if (i2 == 0) {
-            ip5Var = new mwa(2, null, this.c);
-            ip5Var.setLayoutParams(new ho9(cn.M(80.0f), cn.M(100.0f)));
-        } else {
-            ip5Var = new ip5(2, 0, null, this.c, false, i2 == 2);
-        }
-        return new en9(ip5Var);
-    }
-
-    @Override // zn9
-    public final void y(vo9 vo9Var) {
-        vo9Var.b();
-        long F1 = qh7.F1(this.d.v1);
-        View view = vo9Var.a;
-        if (!(view instanceof ip5)) {
-            mwa mwaVar = (mwa) view;
-            mwaVar.b(F1 == mwaVar.getCurrentDialog(), false);
-        } else {
-            ip5 ip5Var = (ip5) view;
-            Object object = ip5Var.getObject();
-            ip5Var.c(F1 == (object != null ? object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : ((TLRPC.User) object).id : 0L), false);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.c;
+        d96 d96Var = this.b;
+        switch (b) {
+            case 0:
+                d96.A0(d96Var.getContext(), d96Var.m1, d96Var.r1, z);
+                break;
+            default:
+                d96.A0(d96Var.getContext(), d96Var.m1, d96Var.r1, z);
+                break;
         }
     }
 }

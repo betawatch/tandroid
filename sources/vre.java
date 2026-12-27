@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.media.MediaPlayer;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vre implements k68 {
-    public static final vre a = new vre();
-
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
-    }
-
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public final /* synthetic */ class vre implements MediaPlayer.OnPreparedListener {
+    @Override // android.media.MediaPlayer.OnPreparedListener
+    public final void onPrepared(MediaPlayer mediaPlayer) {
+        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
     }
 }

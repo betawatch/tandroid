@@ -1,25 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kw {
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public final /* synthetic */ lw c;
-
-    public kw(lw lwVar) {
-        this.c = lwVar;
+public final class kw extends View {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(0.0f, 0.0f, getMeasuredWidth(), 0.0f, o.w1);
     }
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
-        }
-        return 1000.0f / f;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(4.0f) + 1);
     }
 }

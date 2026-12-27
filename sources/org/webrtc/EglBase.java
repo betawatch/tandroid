@@ -4,7 +4,7 @@ import android.graphics.SurfaceTexture;
 import android.view.Surface;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
 public interface EglBase {
     public static final int[] CONFIG_PIXEL_BUFFER;
@@ -17,7 +17,7 @@ public interface EglBase {
     public static final int EGL_RECORDABLE_ANDROID = 12610;
     public static final Object lock = new Object();
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class ConfigBuilder {
         private boolean hasAlphaChannel;
         private boolean isRecordable;
@@ -69,7 +69,7 @@ public interface EglBase {
 
         public ConfigBuilder setOpenGlesVersion(int i) {
             if (i < 1 || i > 3) {
-                to6.k(pl4.p(i, "OpenGL ES version ", " not supported"));
+                po6.j(kl4.p(i, "OpenGL ES version ", " not supported"));
                 return null;
             }
             this.openGlesVersion = i;
@@ -82,14 +82,14 @@ public interface EglBase {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public interface Context {
         public static final long NO_CONTEXT = 0;
 
         long getNativeEglContext();
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public interface EglConnection extends RefCounted {
     }
 

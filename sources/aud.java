@@ -1,173 +1,143 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class aud {
-    public static final f4b a = new f4b(0);
-    public static Locale b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class aud extends View {
+    public eod a;
+    public eod b;
+    public boolean c;
+    public final go d;
+    public final e4a e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public final gra r;
+    public final /* synthetic */ jud s;
 
-    public static String a(Context context, int i) {
-        Resources resources = context.getResources();
-        switch (i) {
-            case 1:
-                return resources.getString(R.string.common_google_play_services_install_title);
-            case 2:
-                return resources.getString(R.string.common_google_play_services_update_title);
-            case 3:
-                return resources.getString(R.string.common_google_play_services_enable_title);
-            case 4:
-            case 6:
-            case 18:
-                return null;
-            case 5:
-                Log.e("GoogleApiAvailability", "An invalid account was specified when connecting. Please provide a valid account.");
-                return f(context, "common_google_play_services_invalid_account_title");
-            case 7:
-                Log.e("GoogleApiAvailability", "Network error occurred. Please retry request later.");
-                return f(context, "common_google_play_services_network_error_title");
-            case 8:
-                Log.e("GoogleApiAvailability", "Internal error occurred. Please see logs for detailed information");
-                return null;
-            case 9:
-                Log.e("GoogleApiAvailability", "Google Play services is invalid. Cannot recover.");
-                return null;
-            case 10:
-                Log.e("GoogleApiAvailability", "Developer error occurred. Please see logs for detailed information");
-                return null;
-            case 11:
-                Log.e("GoogleApiAvailability", "The application is not licensed to the user.");
-                return null;
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 19:
-            default:
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 22);
-                sb.append("Unexpected error code ");
-                sb.append(i);
-                Log.e("GoogleApiAvailability", sb.toString());
-                return null;
-            case 16:
-                Log.e("GoogleApiAvailability", "One of the API components you attempted to connect to is not available.");
-                return null;
-            case 17:
-                Log.e("GoogleApiAvailability", "The specified account could not be signed in.");
-                return f(context, "common_google_play_services_sign_in_failed_title");
-            case 20:
-                Log.e("GoogleApiAvailability", "The current user profile is restricted and could not use authenticated features.");
-                return f(context, "common_google_play_services_restricted_profile_title");
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aud(jud judVar, Context context) {
+        super(context);
+        this.s = judVar;
+        this.d = new go(this, 0L, 350L, d93.h);
+        e4a W = ord.W(285212671, 8, 8);
+        this.e = W;
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        this.r = new gra(judVar.a);
+        W.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        an.i(colorMatrix, 0.35f);
+        an.p2(colorMatrix, 0.9f);
+        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
     }
 
-    public static String b(Context context, int i) {
-        Resources resources = context.getResources();
-        String d = d(context);
-        if (i == 1) {
-            return resources.getString(R.string.common_google_play_services_install_text, d);
+    public final CharSequence a() {
+        eod eodVar = this.a;
+        if (eodVar != null) {
+            return eodVar.i();
         }
-        if (i == 2) {
-            return q5f.a(context) ? resources.getString(R.string.common_google_play_services_wear_update_text) : resources.getString(R.string.common_google_play_services_update_text, d);
-        }
-        if (i == 3) {
-            return resources.getString(R.string.common_google_play_services_enable_text, d);
-        }
-        if (i == 5) {
-            return e(context, "common_google_play_services_invalid_account_text", d);
-        }
-        if (i == 7) {
-            return e(context, "common_google_play_services_network_error_text", d);
-        }
-        if (i == 9) {
-            return resources.getString(R.string.common_google_play_services_unsupported_text, d);
-        }
-        if (i == 20) {
-            return e(context, "common_google_play_services_restricted_profile_text", d);
-        }
-        switch (i) {
-            case 16:
-                return e(context, "common_google_play_services_api_unavailable_text", d);
-            case 17:
-                return e(context, "common_google_play_services_sign_in_failed_text", d);
-            case 18:
-                return resources.getString(R.string.common_google_play_services_updating_text, d);
-            default:
-                return resources.getString(R.string.common_google_play_services_unknown_issue, d);
-        }
+        return null;
     }
 
-    public static String c(Context context, int i) {
-        Resources resources = context.getResources();
-        return i != 1 ? i != 2 ? i != 3 ? resources.getString(android.R.string.ok) : resources.getString(R.string.common_google_play_services_enable_button) : resources.getString(R.string.common_google_play_services_update_button) : resources.getString(R.string.common_google_play_services_install_button);
-    }
-
-    public static String d(Context context) {
-        String packageName = context.getPackageName();
-        try {
-            Context context2 = cqd.a(context).a;
-            return context2.getPackageManager().getApplicationLabel(context2.getPackageManager().getApplicationInfo(packageName, 0)).toString();
-        } catch (PackageManager.NameNotFoundException | NullPointerException unused) {
-            String str = context.getApplicationInfo().name;
-            return TextUtils.isEmpty(str) ? packageName : str;
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new eod(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
         }
-    }
-
-    public static String e(Context context, String str, String str2) {
-        Resources resources = context.getResources();
-        String f = f(context, str);
-        if (f == null) {
-            f = resources.getString(R.string.common_google_play_services_unknown_issue);
+        this.c = z2;
+        if (!z) {
+            this.d.g(z2, true);
         }
-        return String.format(resources.getConfiguration().locale, f, str2);
+        invalidate();
     }
 
-    public static String f(Context context, String str) {
-        Resources resources;
-        f4b f4bVar = a;
-        synchronized (f4bVar) {
-            Locale locale = x0f.a(context.getResources().getConfiguration()).a.get(0);
-            if (!locale.equals(b)) {
-                f4bVar.clear();
-                b = locale;
+    public final void c(CharSequence charSequence) {
+        this.a = new eod(charSequence, 14.0f, an.o());
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        jud judVar = this.s;
+        ztd ztdVar = judVar.C0;
+        gra graVar = this.r;
+        ord.H1(this, ztdVar, graVar);
+        Paint paint = this.f;
+        graVar.a(paint, 1.0f);
+        canvas.drawRoundRect(rectF, height, height, paint);
+        if (judVar.R1) {
+            float f = judVar.s1;
+            if (f > 0.0f) {
+                int p = gr2.p(-16777216, (int) (f * 255.0f * judVar.t1));
+                Paint paint2 = this.n;
+                paint2.setColor(p);
+                canvas.drawRoundRect(rectF, height, height, paint2);
             }
-            String str2 = (String) f4bVar.get(str);
-            if (str2 != null) {
-                return str2;
-            }
-            int i = uc5.e;
-            try {
-                resources = context.getPackageManager().getResourcesForApplication("com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException unused) {
-                resources = null;
-            }
-            if (resources != null) {
-                int identifier = resources.getIdentifier(str, "string", "com.google.android.gms");
-                if (identifier == 0) {
-                    StringBuilder sb = new StringBuilder(str.length() + 18);
-                    sb.append("Missing resource: ");
-                    sb.append(str);
-                    Log.w("GoogleApiAvailability", sb.toString());
-                } else {
-                    String string = resources.getString(identifier);
-                    if (!TextUtils.isEmpty(string)) {
-                        f4bVar.put(str, string);
-                        return string;
-                    }
-                    StringBuilder sb2 = new StringBuilder(str.length() + 20);
-                    sb2.append("Got empty resource: ");
-                    sb2.append(str);
-                    Log.w("GoogleApiAvailability", sb2.toString());
-                }
-            }
-            return null;
         }
+        Paint paint3 = this.h;
+        paint3.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint3);
+        float e = this.d.e(this.c);
+        eod eodVar = this.a;
+        if (eodVar != null) {
+            eodVar.p = getWidth() - an.M(14.0f);
+            eodVar.c((getWidth() - this.a.j()) / 2.0f, ((an.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (an.M(7.0f) * e), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(e, e, getWidth() / 2.0f, (getHeight() / 2.0f) + an.M(11.0f));
+            eod eodVar2 = this.b;
+            eodVar2.p = getWidth() - an.M(14.0f);
+            eodVar2.c((getWidth() - this.b.j()) / 2.0f, an.M(11.0f) + (0.0f * an.M(24.0f)) + (getHeight() / 2.0f), 1.0f, ord.q1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        e4a e4aVar = this.e;
+        e4aVar.setBounds(0, 0, width, height2);
+        e4aVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        e4a e4aVar = this.e;
+        if (action == 0) {
+            e4aVar.setHotspot(motionEvent.getX(), motionEvent.getY());
+            e4aVar.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                e4aVar.setState(StateSet.NOTHING);
+            }
+            z = false;
+        }
+        return super.onTouchEvent(motionEvent) || z;
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e || super.verifyDrawable(drawable);
     }
 }

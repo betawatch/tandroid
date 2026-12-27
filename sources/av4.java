@@ -1,14 +1,11 @@
 // default package
 
-import android.view.animation.Interpolator;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public interface av4 {
+    void a(int i, int i2, int i3);
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class av4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+    void b(int i, int i2, int i3);
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
-    }
+    int c(int i, int i2);
 }

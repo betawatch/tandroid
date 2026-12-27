@@ -1,28 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.io.Serializable;
+import java.util.AbstractSequentialList;
+import java.util.List;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class hl6 {
-    public final Object a;
-    public l61 b = new l61();
-    public boolean c;
-    public boolean d;
+public final class hl6 extends AbstractSequentialList implements Serializable {
+    public final List a;
+    public final g15 b;
 
-    public hl6(Object obj) {
-        this.a = obj;
+    public hl6(List list, g15 g15Var) {
+        list.getClass();
+        this.a = list;
+        this.b = g15Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || hl6.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((hl6) obj).a);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new fl6(this, this.a.listIterator(i), (byte) 1);
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
     }
 }

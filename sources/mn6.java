@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class mn6 {
-    public final byte a;
-    public final int b;
+import java.io.IOException;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mn6(int i, long j) {
-        tjf.f(j >= 0);
-        this.a = i;
-        this.b = (int) j;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface mn6 {
+    void G(pn6 pn6Var, long j, long j2);
+
+    nn6 N0(pn6 pn6Var, long j, long j2, IOException iOException, int i);
+
+    void p(pn6 pn6Var, long j, long j2, boolean z);
+
+    void w0(pn6 pn6Var, long j, long j2, int i);
 }

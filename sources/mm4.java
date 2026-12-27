@@ -1,72 +1,45 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mm4 implements RequestDelegate {
+public final class mm4 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bn4 b;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewTreeObserver.OnPreDrawListener d;
+    public final /* synthetic */ ViewGroup e;
 
-    public /* synthetic */ mm4(bn4 bn4Var, byte b) {
+    public /* synthetic */ mm4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
         this.a = b;
-        this.b = bn4Var;
+        this.e = viewGroup;
+        this.c = view;
+        this.b = frameLayout;
+        this.d = onPreDrawListener;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
         byte b = this.a;
-        final bn4 bn4Var = this.b;
+        View view = this.c;
+        ViewGroup viewGroup = this.e;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                cn.g3(new Runnable() { // from class: nm4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        bn4 bn4Var2 = bn4Var;
-                        switch (b3) {
-                            case 0:
-                                bn4Var2.I = 0;
-                                if (tL_error2 == null) {
-                                    yw2.v(null, 2131750665, b61.b0(bn4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                bn4Var2.n0(tL_error2);
-                                break;
-                        }
-                    }
-                });
+                ((um4) viewGroup).y = null;
+                ya1 ya1Var = (ya1) view;
+                ya1Var.animate().cancel();
+                ya1Var.animate().alpha(0.0f).setDuration(150L).setListener(new qi2(this, (byte) 29));
                 break;
             default:
-                bn4Var.getClass();
-                final byte b3 = 1;
-                cn.g3(new Runnable() { // from class: nm4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        bn4 bn4Var2 = bn4Var;
-                        switch (b32) {
-                            case 0:
-                                bn4Var2.I = 0;
-                                if (tL_error2 == null) {
-                                    yw2.v(null, 2131750665, b61.b0(bn4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                bn4Var2.n0(tL_error2);
-                                break;
-                        }
-                    }
-                });
+                ((ji6) viewGroup).s = null;
+                ya1 ya1Var2 = (ya1) view;
+                ya1Var2.animate().cancel();
+                ya1Var2.animate().alpha(0.0f).setDuration(150L).setListener(new jo4(this, (byte) 21));
                 break;
         }
     }

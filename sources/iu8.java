@@ -1,95 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface iu8 {
-    boolean A0();
+public final class iu8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ju8 b;
 
-    boolean B();
+    public /* synthetic */ iu8(ju8 ju8Var, byte b) {
+        this.a = b;
+        this.b = ju8Var;
+    }
 
-    boolean D0();
-
-    void E(Rect rect);
-
-    boolean E0();
-
-    void F0(int i);
-
-    View H(LaunchActivity launchActivity);
-
-    void I(View view);
-
-    boolean N();
-
-    void O(View view);
-
-    View Q();
-
-    boolean R();
-
-    void S(mu8 mu8Var);
-
-    int T();
-
-    void W();
-
-    int Y();
-
-    void Z(float f);
-
-    void a();
-
-    boolean a0();
-
-    boolean b0();
-
-    void c(long j);
-
-    ew8 c0();
-
-    boolean d0();
-
-    boolean g();
-
-    void g0();
-
-    long getDuration();
-
-    void i();
-
-    void j0(View view);
-
-    long k();
-
-    void l(View view);
-
-    void n0();
-
-    int p();
-
-    int q0();
-
-    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
-
-    boolean s();
-
-    o5a s0();
-
-    float t0();
-
-    void u0(int i, ArrayList arrayList);
-
-    boolean y();
-
-    boolean z(boolean z, float f, lga lgaVar);
-
-    void z0(Canvas canvas, int i, int i2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ju8 ju8Var = this.b;
+        switch (b) {
+            case 0:
+                ju8Var.a.n.setVisibility(8);
+                break;
+            default:
+                ju8Var.a.h.setVisibility(8);
+                break;
+        }
+    }
 }

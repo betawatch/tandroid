@@ -1,104 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.graphics.Color;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class mo0 implements zn0 {
-    public final z6c a;
-    public lo0 b;
-    public lo0 c;
-    public lo0 d;
-    public lo0 e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+public final class mo0 extends jo0 {
+    public final /* synthetic */ krd s;
 
-    public mo0(z6c z6cVar) {
-        this.a = z6cVar;
-        float O = cn.O(1.0f);
-        float O2 = cn.O(0.33333334f);
-        this.n = O;
-        this.r = O2;
-        float O3 = cn.O(1.0f);
-        float O4 = cn.O(0.6666667f);
-        this.f = O3;
-        this.h = O4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mo0(krd krdVar, krd krdVar2) {
+        super(krdVar);
+        this.s = krdVar2;
     }
 
-    @Override // zn0
-    public int A1() {
-        return a(this.b);
+    @Override // jo0, wn0
+    public final int E1() {
+        krd krdVar = this.s;
+        return ord.h1(krdVar) ? ord.u0(ord.ra, krdVar) : a(this.b);
     }
 
-    @Override // zn0
-    public int E0() {
-        return a(this.d);
-    }
-
-    @Override // zn0
-    public final float I0() {
-        return -1.0f;
-    }
-
-    @Override // zn0
-    public final float J0() {
-        return -1.0f;
-    }
-
-    public final int a(lo0 lo0Var) {
-        boolean z = false;
-        if (lo0Var == null) {
-            return 0;
+    @Override // jo0, wn0
+    public final int G0() {
+        int a = a(this.d);
+        krd krdVar = this.s;
+        if (!ord.h1(krdVar) || Color.alpha(ord.u0(ord.qa, krdVar)) == 0) {
+            return a;
         }
-        z6c z6cVar = this.a;
-        if ((z6cVar instanceof ab3) || (z6cVar == null ? d7c.I.o() : z6cVar.a())) {
-            z = true;
-        }
-        return lo0Var.n(z6cVar, z);
-    }
-
-    public float b() {
-        return this.r;
-    }
-
-    public float c() {
-        return this.n;
-    }
-
-    public final void d(int i, int i2) {
-        this.b = new ko0(i2, i, (byte) 0);
-    }
-
-    public final void e(int i, int i2) {
-        this.d = new ko0(i2, i, (byte) 0);
-    }
-
-    public final void f(int i, int i2) {
-        this.c = new ko0(i2, i, (byte) 0);
-    }
-
-    @Override // zn0
-    public final int i() {
-        return a(this.e);
-    }
-
-    @Override // zn0
-    public int j0() {
-        return a(this.c);
-    }
-
-    @Override // zn0
-    public float k1() {
-        return 0.0f;
-    }
-
-    @Override // zn0
-    public int l1() {
         return 0;
     }
 
-    @Override // zn0
-    public int x0() {
+    @Override // jo0
+    public final float b() {
+        return ord.h1(this.s) ? an.O(1.0f) : this.r;
+    }
+
+    @Override // jo0
+    public final float c() {
+        return ord.h1(this.s) ? an.O(2.25f) : this.n;
+    }
+
+    @Override // jo0, wn0
+    public final int m0() {
+        int a = a(this.c);
+        krd krdVar = this.s;
+        if (!ord.h1(krdVar) || Color.alpha(ord.u0(ord.qa, krdVar)) == 0) {
+            return a;
+        }
+        return 0;
+    }
+
+    @Override // jo0, wn0
+    public final float o1() {
+        return an.O(0.6f);
+    }
+
+    @Override // jo0, wn0
+    public final int p1() {
+        krd krdVar = this.s;
+        if (ord.h1(krdVar)) {
+            return ord.u0(ord.sa, krdVar);
+        }
+        return 0;
+    }
+
+    @Override // jo0, wn0
+    public final int z0() {
+        krd krdVar = this.s;
+        if (ord.h1(krdVar)) {
+            return ord.u0(ord.qa, krdVar);
+        }
         return 0;
     }
 }

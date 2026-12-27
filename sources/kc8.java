@@ -1,38 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kc8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bl9 b;
-
-    public /* synthetic */ kc8(bl9 bl9Var, byte b) {
-        this.a = b;
-        this.b = bl9Var;
+public final class kc8 extends no9 {
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        return true;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        bl9 bl9Var = this.b;
-        switch (b) {
-            case 0:
-                cn.F2(bl9Var);
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                bl9Var.P0.e();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                bl9Var.U = null;
-                bl9Var.r0 = 0.0f;
-                bl9Var.p0 = null;
-                bl9Var.invalidate();
-                break;
+    @Override // to9
+    public final int b() {
+        return jc8.a().size();
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        zb8 zb8Var = (zb8) pp9Var.a;
+        jc8 jc8Var = (jc8) jc8.a().get(i);
+        zb8Var.getClass();
+        zb8Var.setTypeface(jc8Var.b());
+        String str = jc8Var.c;
+        if (str == null) {
+            str = qo6.N0(jc8Var.b);
         }
+        zb8Var.setText(str);
+    }
+
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        zb8 zb8Var = new zb8(viewGroup.getContext());
+        zb8Var.setLayoutParams(new bp9(-1, -2));
+        return new yn9(zb8Var);
     }
 }

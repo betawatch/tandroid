@@ -1,64 +1,177 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ri9 extends uv6 {
-    public final byte[] c;
-    public final int d;
-    public final int e;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ri9 extends LinearLayout implements hrd {
+    public final /* synthetic */ byte a = 0;
+    public final krd b;
+    public final TextView c;
+    public final View d;
+    public final TextView e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ri9(int i, int i2, int[] iArr) {
-        super(i, i2);
-        int i3 = i * i2;
-        if (iArr.length < i3) {
-            to6.k("Pixel array length is less than width * height");
-            throw null;
+    public ri9(Activity activity, int i, long j, String str, krd krdVar) {
+        super(activity);
+        byte b = 0;
+        setOrientation(1);
+        this.b = krdVar;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(an.o());
+        textView.setTextAlignment(4);
+        textView.setLineSpacing(an.M(1.66f), 1.0f);
+        textView.setGravity(17);
+        qi9 qi9Var = new qi9(activity, b);
+        this.d = qi9Var;
+        qi9Var.setTextAlignment(4);
+        qi9Var.setGravity(17);
+        qi9Var.setTextSize(1, 12.0f);
+        qi9Var.setLineSpacing(an.M(2.0f), 1.0f);
+        qi9Var.setGravity(1);
+        tj9 tj9Var = new tj9(activity);
+        tj9Var.setScaleType(ImageView.ScaleType.CENTER);
+        tj9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        qi9Var.setMaxWidth(an.M(160.0f));
+        int i2 = 22;
+        if (i == 9) {
+            tj9Var.setImageResource(R.drawable.large_greeting);
+            textView.setText(qo6.M0(2131742242, null));
+            qi9Var.setText(qo6.M0(2131742243, null));
+            qi9Var.setMaxWidth(Math.min(an.M(160.0f), ns5.a(qi9Var.getText(), qi9Var.getPaint())));
+        } else if ("hello".equalsIgnoreCase(str)) {
+            tj9Var.setImageResource(R.drawable.large_greeting);
+            textView.setText(qo6.M0(2131752708, null));
+            qi9Var.setText(qo6.M0(2131752709, null));
+            qi9Var.setMaxWidth(Math.min(an.M(160.0f), ns5.a(qi9Var.getText(), qi9Var.getPaint())));
+        } else if ("away".equalsIgnoreCase(str)) {
+            tj9Var.setImageResource(R.drawable.large_away);
+            textView.setText(qo6.M0(2131752776, null));
+            qi9Var.setText(qo6.M0(2131752777, null));
+            qi9Var.setMaxWidth(Math.min(an.M(160.0f), ns5.a(qi9Var.getText(), qi9Var.getPaint())));
+        } else {
+            if (i == 5) {
+                tj9Var.setImageResource(R.drawable.large_quickreplies);
+                oi9 c = pi9.f(mfe.w0).c(j);
+                String str2 = c == null ? str : c.b;
+                textView.setText(qo6.M0(2131752610, null));
+                qi9Var.setMaxWidth(an.M(208.0f));
+                qi9Var.setTextAlignment(2);
+                qi9Var.setGravity(3);
+                qi9Var.setText(an.X2(qo6.a0(null, null, 2131752612, str2)));
+                qi9Var.setPadding(an.M(28.0f), 0, 0, 0);
+                qi9 qi9Var2 = new qi9(activity, b);
+                this.e = qi9Var2;
+                qi9Var2.setMaxWidth(an.M(208.0f));
+                qi9Var2.setTextAlignment(2);
+                qi9Var2.setGravity(3);
+                qi9Var2.setTextSize(1, 13.0f);
+                qi9Var2.setText(an.X2(qo6.M0(2131752611, null)));
+                qi9Var2.setPadding(an.M(28.0f), 0, 0, 0);
+            }
+            i2 = 12;
         }
-        byte[] bArr = new byte[i3];
-        for (int i4 = 0; i4 < i3; i4++) {
-            int i5 = iArr[i4];
-            bArr[i4] = (byte) (((((i5 >> 16) & v28.d4) + ((i5 >> 7) & 510)) + (i5 & v28.d4)) / 4);
+        int i3 = i2;
+        addView(tj9Var, tzg.t(78, 78, 49, 20, 17, 20, 9));
+        addView(textView, tzg.t(-2, -2, 49, 20, 0, 20, 6));
+        addView(qi9Var, tzg.t(-2, -2, 49, i3, 0, i3, ((qi9) this.e) == null ? 19 : 9));
+        View view = (qi9) this.e;
+        if (view != null) {
+            addView(view, tzg.t(-2, -2, 49, 12, 0, 12, 19));
         }
-        this.c = bArr;
-        this.d = i;
-        this.e = i2;
+        updateColors();
     }
 
-    @Override // uv6
-    public final byte[] a() {
-        byte[] bArr = this.c;
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.d;
-        if (i == i3 && i2 == this.e) {
-            return bArr;
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                hashSet.add(Integer.valueOf(ord.A6));
+                break;
         }
-        int i4 = i * i2;
-        byte[] bArr2 = new byte[i4];
-        if (i == i3) {
-            System.arraycopy(bArr, 0, bArr2, 0, i4);
-            return bArr2;
-        }
-        int i5 = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
-            i5 += i3;
-        }
-        return bArr2;
     }
 
-    @Override // uv6
-    public final byte[] b(int i, byte[] bArr) {
-        if (i < 0 || i >= this.b) {
-            to6.k(bxb.i(i, "Requested row is outside the image: "));
-            return null;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(48.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        int i2 = this.a;
-        if (bArr == null || bArr.length < i2) {
-            bArr = new byte[i2];
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        byte b = this.a;
+        TextView textView = this.e;
+        TextView textView2 = this.c;
+        krd krdVar = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                qi9 qi9Var = (qi9) view;
+                if (textView2 != null && qi9Var != null) {
+                    int i = ord.Tc;
+                    textView2.setTextColor(ord.u0(i, krdVar));
+                    qi9Var.setTextColor(ord.u0(i, krdVar));
+                    qi9 qi9Var2 = (qi9) textView;
+                    if (qi9Var2 != null) {
+                        qi9Var2.setTextColor(ord.u0(i, krdVar));
+                        break;
+                    }
+                }
+                break;
+            default:
+                int i2 = ord.A6;
+                ((ImageView) view).setColorFilter(new PorterDuffColorFilter(ord.u0(i2, krdVar), PorterDuff.Mode.SRC_IN));
+                textView2.setTextColor(ord.u0(i2, krdVar));
+                textView.setTextColor(ord.q1(0.75f, ord.u0(i2, krdVar)));
+                break;
         }
-        System.arraycopy(this.c, i * this.d, bArr, 0, i2);
-        return bArr;
+    }
+
+    private final void a(HashSet hashSet) {
+    }
+
+    public ri9(Context context, qw9 qw9Var, krd krdVar) {
+        super(context);
+        this.b = krdVar;
+        setOrientation(0);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, tzg.t(42, 42, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setGravity(5);
+        addView(textView, tzg.t(-2, -2, 19, 8, 0, 0, 0));
+        addView(new Space(context), tzg.p(0, -2, 1.0f, e38.D1));
+        addView(textView2, tzg.t(-2, -2, 21, 8, 0, 0, 0));
+        imageView.setImageResource(qw9Var.a);
+        textView.setText(qw9Var.b);
+        textView2.setText((CharSequence) qw9Var.c.get(0));
+        updateColors();
     }
 }

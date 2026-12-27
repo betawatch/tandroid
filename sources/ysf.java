@@ -1,33 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class ysf {
-    public vae a(age ageVar) {
-        return (vae) abe.d.getAndSet(ageVar, vae.d);
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        ysf.class.getClassLoader();
     }
 
-    public dbe b(age ageVar) {
-        return (dbe) abe.c.getAndSet(ageVar, dbe.c);
-    }
-
-    public void c(dbe dbeVar, dbe dbeVar2) {
-        abe.b.lazySet(dbeVar, dbeVar2);
-    }
-
-    public void d(dbe dbeVar, Thread thread) {
-        abe.a.lazySet(dbeVar, thread);
-    }
-
-    public boolean e(age ageVar, vae vaeVar, vae vaeVar2) {
-        return zsf.a(abe.d, ageVar, vaeVar, vaeVar2);
-    }
-
-    public boolean f(jbe jbeVar, Object obj, Object obj2) {
-        return zsf.a(abe.e, jbeVar, obj, obj2);
-    }
-
-    public boolean g(jbe jbeVar, dbe dbeVar, dbe dbeVar2) {
-        return zsf.a(abe.c, jbeVar, dbeVar, dbeVar2);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

@@ -1,42 +1,46 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class u91 {
-    public long a;
-    public int b;
-    public long c;
-    public final SparseArray d = new SparseArray();
+public final class u91 extends w81 {
+    public final /* synthetic */ v91 i0;
 
-    public u91(long j) {
-        this.a = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u91(v91 v91Var, Context context) {
+        super(context, 11, w81.d0, 0, w81.e0);
+        this.i0 = v91Var;
     }
 
-    public final void a(ea1 ea1Var, int i) {
-        SparseArray sparseArray = this.d;
-        v91 v91Var = (v91) sparseArray.get(i, null);
-        if (v91Var == null) {
-            v91Var = new v91();
-            sparseArray.put(i, v91Var);
-        }
-        long j = ea1Var.c;
-        v91Var.a += j;
-        this.c += j;
-        this.b++;
-        v91Var.b.add(ea1Var);
-    }
-
-    public final void b(ea1 ea1Var) {
-        v91 v91Var = (v91) this.d.get(ea1Var.d, null);
-        if (v91Var == null || !v91Var.b.remove(ea1Var)) {
+    @Override // w81
+    public final void c(int i, boolean z) {
+        x91 x91Var = (x91) this.i0.f;
+        if (!z) {
+            x91Var.b.u1();
             return;
         }
-        long j = v91Var.a;
-        long j2 = ea1Var.c;
-        v91Var.a = j - j2;
-        this.c -= j2;
-        this.b--;
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 < x91Var.j0.size()) {
+                s91 s91Var = (s91) x91Var.j0.get(i3);
+                if (s91Var != null && s91Var.a == 11 && s91Var.f == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            } else {
+                break;
+            }
+        }
+        if (i2 >= 0) {
+            x91Var.b.l1(new uf(i2, (byte) 3), 0, true);
+        } else {
+            x91Var.b.u1();
+        }
     }
 }

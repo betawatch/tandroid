@@ -1,35 +1,57 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xm4 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class xm4 implements ve, eo9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ zn4 b;
 
-    public /* synthetic */ xm4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ xm4(zn4 zn4Var, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = zn4Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // eo9
+    public final boolean e(int i, View view) {
+        zn4 zn4Var = this.b;
+        rn4 rn4Var = (rn4) zn4Var.T.get(i);
+        if (rn4Var == null || !(view instanceof jfe)) {
+            return false;
+        }
+        jfe jfeVar = (jfe) view;
+        zn4Var.J0(rn4Var, jfeVar.getName(), jfeVar.getCurrentObject(), rn4Var.g);
+        return true;
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        zn4 zn4Var = this.b;
         switch (b) {
             case 0:
-                cn.x1(editTextBoldCursor);
+                zn4Var.E0();
                 break;
             case 1:
-                cn.x1(editTextBoldCursor);
+            default:
+                zn4Var.finishFragment();
                 break;
             case 2:
-                cn.x1(editTextBoldCursor);
+                byte b2 = 3;
+                df dfVar2 = null;
+                if (zn4Var.getParentActivity() != null) {
+                    df dfVar3 = new df(3, null, zn4Var.getParentActivity());
+                    dfVar3.m0 = false;
+                    dfVar3.show();
+                    dfVar2 = dfVar3;
+                }
+                hcd hcdVar = new hcd();
+                hcdVar.id = zn4Var.r.a;
+                zn4Var.getConnectionsManager().sendRequest(hcdVar, new l34(zn4Var, dfVar2, b2));
                 break;
-            default:
-                cn.x1(editTextBoldCursor);
+            case 3:
+                zn4Var.E0();
                 break;
         }
     }

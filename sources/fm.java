@@ -1,60 +1,85 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.concurrent.Callable;
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+import org.webrtc.TextureBufferImpl;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fm implements jz3 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fm implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ fm(float f, View view, Runnable runnable) {
-        this.c = runnable;
-        this.d = view;
-        this.b = f;
+    public /* synthetic */ fm(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // jz3
-    public final void a(h8b h8bVar, boolean z, float f, float f2) {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        VideoFrame.I420Buffer lambda$toI420$1;
         byte b = this.a;
-        Object obj = this.d;
-        float f3 = this.b;
-        Object obj2 = this.c;
+        boolean z = true;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = (Runnable) obj2;
-                View view = (View) obj;
-                if (runnable != null) {
-                    runnable.run();
+                try {
+                    return (Boolean) ((km) obj).run();
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return Boolean.FALSE;
                 }
-                view.setTranslationX(f3);
-                view.setTag(R.id.spring_tag, null);
-                view.setTag(R.id.spring_was_translation_x_tag, null);
-                break;
-            default:
-                o35 o35Var = (o35) obj2;
-                l35 l35Var = (l35) obj;
-                n35 n35Var = o35Var.k1;
-                if (!z) {
-                    n35Var.setTranslationY(f3);
-                    n35Var.O = false;
-                    o35Var.m1 = null;
-                    o35Var.n1 = null;
-                    if (l35Var != null) {
-                        l35Var.run();
-                        break;
+            case 1:
+                n33 n33Var = (n33) ((yf1) obj).f;
+                n33Var.getClass();
+                ta7.t();
+                sa7 sa7Var = n33Var.c;
+                tl4 tl4Var = (tl4) sa7Var.c;
+                String str = (String) sa7Var.b;
+                if (new File((File) tl4Var.c, str).exists()) {
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
+                    new File((File) ((tl4) sa7Var.c).c, str).delete();
+                } else if (n33Var.e() == null || !n33Var.j.c()) {
+                    z = false;
                 }
-                break;
+                return Boolean.valueOf(z);
+            case 2:
+                return new x76((JsReplyProxyBoundaryInterface) obj);
+            case 3:
+                ff1 ff1Var = (ff1) ((ti4) obj).c;
+                fi3 fi3Var = (fi3) ff1Var.a;
+                rua ruaVar = (rua) ff1Var.c;
+                String str2 = fi3Var.b;
+                ta7.w();
+                try {
+                    HashMap d = fi3.d(ruaVar);
+                    t63 t63Var = new t63(str2, d);
+                    t63Var.w("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    t63Var.w("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    fi3.c(t63Var, ruaVar);
+                    String concat = "Requesting settings from ".concat(str2);
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", concat, null);
+                    }
+                    String str3 = "Settings query params were: " + d;
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", str3, null);
+                    }
+                    return fi3Var.e(t63Var.n());
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
+                    return null;
+                }
+            default:
+                lambda$toI420$1 = ((TextureBufferImpl) obj).lambda$toI420$1();
+                return lambda$toI420$1;
         }
-    }
-
-    public /* synthetic */ fm(o35 o35Var, float f, l35 l35Var) {
-        this.c = o35Var;
-        this.b = f;
-        this.d = l35Var;
     }
 }

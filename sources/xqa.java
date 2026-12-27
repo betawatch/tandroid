@@ -1,22 +1,27 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class xqa implements View.OnLongClickListener {
-    public final /* synthetic */ TLRPC.TL_authorization a;
-    public final /* synthetic */ bra b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface xqa {
+    String a();
 
-    public xqa(bra braVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = braVar;
-        this.a = tL_authorization;
-    }
+    boolean c();
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        this.b.z0(this.a.country);
-        return true;
-    }
+    int d(String str);
+
+    q6h e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    xqa i(int i);
+
+    boolean isInline();
 }

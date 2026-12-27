@@ -1,29 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jh3 {
+    public pp9 a;
+    public pp9 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jh3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rh3 b;
-
-    public /* synthetic */ jh3(rh3 rh3Var, vo9 vo9Var, byte b) {
-        this.a = b;
-        this.b = rh3Var;
+    public jh3(pp9 pp9Var, pp9 pp9Var2, int i, int i2, int i3, int i4) {
+        this.a = pp9Var;
+        this.b = pp9Var2;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        rh3 rh3Var = this.b;
-        switch (b) {
-            case 0:
-                rh3Var.Q();
-                break;
-            default:
-                rh3Var.M();
-                break;
-        }
+    public final String toString() {
+        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
     }
 }

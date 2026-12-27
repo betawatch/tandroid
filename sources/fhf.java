@@ -1,33 +1,37 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class fhf {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((mlc) obj).a.g.t;
-            if (lt7.m(str2)) {
-                return "video/mp4";
-            }
-            if (lt7.i(str2)) {
-                z = true;
-            } else if (lt7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+public final class fhf extends c4 {
+    public static final Parcelable.Creator<fhf> CREATOR = new klf(16);
+    public final String a;
+
+    public fhf(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return z ? "audio/mp4" : str != null ? str : "application/mp4";
+        if (obj instanceof fhf) {
+            return pg1.d(this.a, ((fhf) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.s(parcel, r);
     }
 }

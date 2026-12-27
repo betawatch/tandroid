@@ -1,34 +1,52 @@
 // default package
 
-import org.webrtc.AudioTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mk8 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class mk8 extends oud {
+    public final /* synthetic */ byte N = 1;
 
-    public /* synthetic */ mk8(long j, String str, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = str;
+    public /* synthetic */ mk8(Context context, yw5 yw5Var, int i) {
+        super(context, yw5Var, i);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
+    public final /* synthetic */ void c(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.N) {
             case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
+                if (!canvas.isHardwareAccelerated()) {
+                    joe.a(canvas, this, new gi7(this, (byte) 12));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
             default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+                super.draw(canvas);
+                break;
         }
+    }
+
+    @Override // oud, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.N) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ mk8(Context context, yw5 yw5Var, int i, long j, krd krdVar) {
+        super(context, yw5Var, i, j, krdVar);
     }
 }

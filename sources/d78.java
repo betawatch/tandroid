@@ -1,27 +1,27 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d78 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f78 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class d78 {
-    public static final d78 a = new d78();
-
-    public final OnBackInvokedCallback a(y05 y05Var) {
-        y05Var.getClass();
-        return new vq(y05Var, (byte) 1);
+    public /* synthetic */ d78(f78 f78Var, byte b) {
+        this.a = b;
+        this.b = f78Var;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f78 f78Var = this.b;
+        switch (b) {
+            case 0:
+                f78Var.k0();
+                break;
+            default:
+                f78Var.j0();
+                break;
+        }
     }
 }

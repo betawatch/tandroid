@@ -1,306 +1,42 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class sg0 extends GradientDrawable {
-    public final int[] a;
-    public final ru b;
-    public final ru c;
-    public final ru d;
-    public final ArrayList e;
-    public final Paint f;
-    public boolean g;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class sg0 extends c26 {
+    public static final Pattern e = Pattern.compile("`+");
+    public static final Pattern f = Pattern.compile("^`+");
 
-    public sg0(GradientDrawable.Orientation orientation, int[] iArr) {
-        super(orientation, iArr);
-        this.b = new ru(0);
-        this.c = new ru(0);
-        this.d = new ru(0);
-        this.e = new ArrayList();
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.g = false;
-        setDither(true);
-        this.a = iArr;
-        paint.setDither(true);
-    }
-
-    public static GradientDrawable.Orientation c(int i) {
-        return i != 0 ? i != 90 ? i != 135 ? i != 180 ? i != 225 ? i != 270 ? i != 315 ? GradientDrawable.Orientation.BL_TR : GradientDrawable.Orientation.BR_TL : GradientDrawable.Orientation.RIGHT_LEFT : GradientDrawable.Orientation.TR_BL : GradientDrawable.Orientation.TOP_BOTTOM : GradientDrawable.Orientation.TL_BR : GradientDrawable.Orientation.LEFT_RIGHT : GradientDrawable.Orientation.BOTTOM_TOP;
-    }
-
-    public static Rect d(GradientDrawable.Orientation orientation, int i, int i2) {
-        Rect rect = new Rect();
-        switch (qg0.a[orientation.ordinal()]) {
-            case 1:
-                int i3 = i / 2;
-                rect.left = i3;
-                rect.top = 0;
-                rect.right = i3;
-                rect.bottom = i2;
-                break;
-            case 2:
-                rect.left = i;
-                rect.top = 0;
-                rect.right = 0;
-                rect.bottom = i2;
-                break;
-            case 3:
-                rect.left = i;
-                int i4 = i2 / 2;
-                rect.top = i4;
-                rect.right = 0;
-                rect.bottom = i4;
-                break;
-            case 4:
-                rect.left = i;
-                rect.top = i2;
-                rect.right = 0;
-                rect.bottom = 0;
-                break;
-            case 5:
-                int i5 = i / 2;
-                rect.left = i5;
-                rect.top = i2;
-                rect.right = i5;
-                rect.bottom = 0;
-                break;
-            case 6:
-                rect.left = 0;
-                rect.top = i2;
-                rect.right = i;
-                rect.bottom = 0;
-                break;
-            case 7:
-                rect.left = 0;
-                int i6 = i2 / 2;
-                rect.top = i6;
-                rect.right = i;
-                rect.bottom = i6;
-                break;
-            default:
-                rect.left = 0;
-                rect.top = 0;
-                rect.right = i;
-                rect.bottom = i2;
-                break;
-        }
-        return rect;
-    }
-
-    public final void a() {
-        if (this.g) {
-            return;
-        }
-        for (int size = this.e.size() - 1; size >= 0; size--) {
-            nv3 nv3Var = Utilities.e;
-            Runnable[] runnableArr = (Runnable[]) this.e.remove(size);
-            nv3Var.getClass();
-            for (Runnable runnable : runnableArr) {
-                nv3Var.a(runnable);
-            }
-        }
-        for (int i = this.b.c - 1; i >= 0; i--) {
-            Bitmap bitmap = (Bitmap) this.b.g(i);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
-        this.c.clear();
-        this.d.clear();
-        this.g = true;
-    }
-
-    public final rg0 b(Canvas canvas, final ViewGroup viewGroup) {
-        if (this.g) {
-            super.draw(canvas);
+    @Override // c26
+    public final ew6 b() {
+        String a;
+        String a2 = a(f);
+        if (a2 == null) {
             return null;
         }
-        Rect bounds = getBounds();
-        int width = (int) (bounds.width() * 0.5f);
-        int height = (int) (bounds.height() * 0.5f);
-        ru ruVar = this.b;
-        int i = ruVar.c;
-        int i2 = 0;
-        while (true) {
-            ru ruVar2 = this.d;
-            if (i2 >= i) {
-                rg0 rg0Var = (rg0) ruVar2.remove(viewGroup);
-                if (rg0Var != null) {
-                    rg0Var.dispose();
-                }
-                e46 e46Var = new e46(width, height);
-                ruVar.put(e46Var, null);
-                this.c.put(e46Var, Boolean.TRUE);
-                final og0 g = g(new e46[]{e46Var}, new pg0(this, viewGroup), 0L);
-                rg0 rg0Var2 = (rg0) ruVar2.put(viewGroup, new rg0() { // from class: mg0
-                    @Override // rg0
-                    public final void dispose() {
-                        sg0.this.d.remove(viewGroup);
-                        g.dispose();
-                    }
-                });
-                super.draw(canvas);
-                return rg0Var2;
+        int i = this.d;
+        do {
+            a = a(e);
+            if (a == null) {
+                this.d = i;
+                return e(a2);
             }
-            e46 e46Var2 = (e46) ruVar.f(i2);
-            if (e46Var2.a == width && e46Var2.b == height) {
-                Bitmap bitmap = (Bitmap) ruVar.i(i2);
-                if (bitmap != null) {
-                    canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
-                } else {
-                    super.draw(canvas);
-                }
-                return (rg0) ruVar2.get(viewGroup);
+        } while (!a.equals(a2));
+        go2 go2Var = new go2((byte) 0);
+        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
+        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
+            int length = replace.length();
+            if (j3h.b(' ', replace, 0, length) != length) {
+                replace = sw2.n(1, 1, replace);
             }
-            i2++;
         }
+        go2Var.h = replace;
+        return go2Var;
     }
 
-    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap;
-        Boolean bool;
-        if (this.g) {
-            super.draw(canvas);
-            return;
-        }
-        Rect bounds = getBounds();
-        int width = bounds.width();
-        int height = bounds.height();
-        ru ruVar = this.b;
-        int i = ruVar.c;
-        float f = Float.MAX_VALUE;
-        Bitmap bitmap2 = null;
-        for (int i2 = 0; i2 < i; i2++) {
-            e46 e46Var = (e46) ruVar.f(i2);
-            float f2 = f;
-            float sqrt = (float) Math.sqrt(Math.pow(height - e46Var.b, 2.0d) + Math.pow(width - e46Var.a, 2.0d));
-            if (sqrt >= f2 || (bitmap = (Bitmap) ruVar.i(i2)) == null || ((bool = (Boolean) this.c.get(e46Var)) != null && bool.booleanValue())) {
-                f = f2;
-            } else {
-                bitmap2 = bitmap;
-                f = sqrt;
-            }
-        }
-        if (bitmap2 != null) {
-            canvas.drawBitmap(bitmap2, (Rect) null, bounds, this.f);
-        } else {
-            super.draw(canvas);
-        }
-    }
-
-    public final /* synthetic */ void e(Runnable[] runnableArr, Bitmap bitmap, e46 e46Var, int i, vfe[] vfeVarArr) {
-        ArrayList arrayList = this.e;
-        if (!arrayList.contains(runnableArr)) {
-            if (bitmap != null) {
-                bitmap.recycle();
-                return;
-            }
-            return;
-        }
-        ru ruVar = this.b;
-        if (bitmap != null) {
-            ruVar.put(e46Var, bitmap);
-        } else {
-            ruVar.remove(e46Var);
-            this.c.remove(e46Var);
-        }
-        runnableArr[i] = null;
-        boolean z = true;
-        if (runnableArr.length > 1) {
-            for (Runnable runnable : runnableArr) {
-                if (runnable != null) {
-                    break;
-                }
-            }
-        }
-        z = false;
-        if (!z) {
-            arrayList.remove(runnableArr);
-        }
-        vfe vfeVar = vfeVarArr[0];
-        if (vfeVar != null) {
-            vfeVar.b(e46Var.a, e46Var.b);
-            if (z) {
-                return;
-            }
-            vfeVarArr[0].a();
-            vfeVarArr[0] = null;
-        }
-    }
-
-    public final og0 f(wvd wvdVar, vfe vfeVar, long j) {
-        e46[] e46VarArr = (e46[]) wvdVar.b;
-        if (!this.g) {
-            ArrayList arrayList = new ArrayList(e46VarArr.length);
-            for (e46 e46Var : e46VarArr) {
-                ru ruVar = this.b;
-                if (!ruVar.containsKey(e46Var)) {
-                    ruVar.put(e46Var, null);
-                    arrayList.add(e46Var);
-                }
-            }
-            if (!arrayList.isEmpty()) {
-                return g((e46[]) arrayList.toArray(new e46[0]), vfeVar, j);
-            }
-        }
-        return null;
-    }
-
-    public final void finalize() {
-        try {
-            a();
-        } finally {
-            super.finalize();
-        }
-    }
-
-    public final og0 g(e46[] e46VarArr, vfe vfeVar, long j) {
-        sg0 sg0Var;
-        if (e46VarArr.length == 0) {
-            return null;
-        }
-        vfe[] vfeVarArr = {vfeVar};
-        Runnable[] runnableArr = new Runnable[e46VarArr.length];
-        this.e.add(runnableArr);
-        int i = 0;
-        while (i < e46VarArr.length) {
-            e46 e46Var = e46VarArr[i];
-            if (e46Var.a == 0 || e46Var.b == 0) {
-                sg0Var = this;
-            } else {
-                nv3 nv3Var = Utilities.e;
-                sg0Var = this;
-                ng0 ng0Var = new ng0(sg0Var, e46Var, runnableArr, i, vfeVarArr);
-                runnableArr[i] = ng0Var;
-                nv3Var.c(ng0Var, j);
-            }
-            i++;
-            this = sg0Var;
-        }
-        return new og0(this, vfeVarArr, runnableArr, e46VarArr);
-    }
-
-    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        this.f.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        super.setColorFilter(colorFilter);
-        this.f.setColorFilter(colorFilter);
+    @Override // c26
+    public final char c() {
+        return '`';
     }
 }

@@ -1,87 +1,37 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
+import android.util.Log;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class rjf {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        to6.k(str);
+public final class rjf extends iif {
+    public final /* synthetic */ byte i;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rjf(sh8 sh8Var, String str, Object obj, byte b) {
+        super(sh8Var, str, obj);
+        this.i = b;
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    @Override // iif
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (jth.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (jth.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
         }
-        qe8.d();
-    }
-
-    public static void c(boolean z, String str, Object... objArr) {
-        if (!z) {
-            throw new IllegalArgumentException(String.format(str, objArr));
-        }
-    }
-
-    public static void d(Handler handler) {
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            String name = myLooper != null ? myLooper.getThread().getName() : "null current looper";
-            String name2 = handler.getLooper().getThread().getName();
-            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + String.valueOf(name2).length() + 35 + 1);
-            jz6.w(sb, "Must be called on ", name2, " thread, but got ", name);
-            qac.i(sb, ".");
-        }
-    }
-
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
-        }
-        qac.g(str);
-    }
-
-    public static void f(String str) {
-        if (TextUtils.isEmpty(str)) {
-            to6.k("Given String is empty or null");
-        }
-    }
-
-    public static void g(String str, String str2) {
-        if (TextUtils.isEmpty(str)) {
-            to6.k(str2);
-        }
-    }
-
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
-        }
-        pod.j("null reference");
-    }
-
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        pod.j(str);
-    }
-
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        qac.g(str);
-    }
-
-    public static void k(boolean z) {
-        if (z) {
-            return;
-        }
-        qac.e();
     }
 }

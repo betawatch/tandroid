@@ -1,38 +1,42 @@
 // default package
 
+import android.os.Build;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ra8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ta8 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ra8 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = TLObject.FLAG_31;
 
-    public /* synthetic */ ra8(ta8 ta8Var, byte b) {
-        this.a = b;
-        this.b = ta8Var;
+    public ra8(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ta8 ta8Var = this.b;
-        switch (b) {
-            case 0:
-                ta8Var.invalidate();
-                ta8Var.b();
-                break;
-            default:
-                ArrayList arrayList = ta8Var.e;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((vi9) obj).y(true);
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
+                int i = this.c;
+                if (i != Integer.MIN_VALUE) {
+                    launchActivity.setRequestedOrientation(i);
+                    this.c = TLObject.FLAG_31;
+                    return;
                 }
-                arrayList.clear();
-                break;
+                return;
+            }
+            if (this.c == Integer.MIN_VALUE) {
+                this.c = launchActivity.getRequestedOrientation();
+            }
+            if (launchActivity.getRequestedOrientation() != 1) {
+                launchActivity.setRequestedOrientation(1);
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 }

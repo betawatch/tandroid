@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum dec extends hgc {
-    public dec() {
-        super("ScriptDataEscapeStart", 19);
+public final class dec extends x9c {
+    public long channel_id;
+    public int read_max_id;
+    public int top_msg_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateReadChannelDiscussionOutbox";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        if (!mn1Var.m('-')) {
-            rdcVar.c = hgc.f;
-        } else {
-            rdcVar.f('-');
-            rdcVar.a(hgc.N);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.top_msg_id = inputSerializedData.readInt32(z);
+        this.read_max_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1767677564);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.top_msg_id);
+        outputSerializedData.writeInt32(this.read_max_id);
     }
 }

@@ -1,69 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.media.MediaRouter;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface cw8 {
-    void A(tlc tlcVar);
+public final class cw8 extends d97 {
+    public final MediaRouter.RouteInfo a;
 
-    void B(int i, dw8 dw8Var, dw8 dw8Var2);
+    public cw8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
+    }
 
-    void C(l67 l67Var);
+    @Override // d97
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
+    }
 
-    void D(l67 l67Var);
-
-    void E(lbc lbcVar, int i);
-
-    void F(hd4 hd4Var);
-
-    void G(hd4 hd4Var);
-
-    void H(zp9 zp9Var);
-
-    void I(int i, boolean z);
-
-    void K(ov8 ov8Var);
-
-    void L(aw8 aw8Var);
-
-    void M(ct7 ct7Var);
-
-    void N(int i, int i2);
-
-    void P(boolean z);
-
-    void b(a2d a2dVar);
-
-    void c(int i);
-
-    void d(bw8 bw8Var);
-
-    void e(boolean z);
-
-    void f(int i);
-
-    void g(int i);
-
-    void h(int i);
-
-    void j(boolean z);
-
-    void l(e20 e20Var);
-
-    void n(qlc qlcVar);
-
-    void onRenderedFirstFrame();
-
-    void p(boolean z);
-
-    void q(int i, boolean z);
-
-    void r(float f);
-
-    void s(int i, d67 d67Var);
-
-    void u(int i);
-
-    void w(boolean z);
-
-    void y(n93 n93Var);
+    @Override // d97
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
+    }
 }

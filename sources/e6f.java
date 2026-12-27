@@ -1,122 +1,41 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.io.BufferedOutputStream;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class e6f extends duc {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e6f(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // duc
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // duc
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // duc
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!s6f.g) {
-                    s6f.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    s6f.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
+public final class e6f extends BufferedOutputStream {
+    public final void a(d6f d6fVar) {
+        byte[] bArr;
+        write((d6fVar.a ? 128 : 0) | (d6fVar.b ? 64 : 0) | (d6fVar.c ? 32 : 0) | (d6fVar.d ? 16 : 0) | (d6fVar.e & 15));
+        byte[] bArr2 = d6fVar.g;
+        int length = bArr2 == null ? 0 : bArr2.length;
+        write(length <= 125 ? length | 128 : length <= 65535 ? e38.c4 : 255);
+        byte[] bArr3 = d6fVar.g;
+        int length2 = bArr3 == null ? 0 : bArr3.length;
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & e38.d4), (byte) (length2 & e38.d4)};
+            } else {
+                bArr = new byte[8];
+                for (int i = 7; i >= 0; i--) {
+                    bArr[i] = (byte) (length2 & e38.d4);
+                    length2 >>>= 8;
                 }
-            default:
-                if (!s6f.g) {
-                    s6f.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    s6f.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+            }
+            write(bArr);
         }
-    }
-
-    @Override // duc
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!s6f.g) {
-                    s6f.d(obj, j, b);
-                    break;
-                } else {
-                    s6f.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!s6f.g) {
-                    s6f.d(obj, j, b);
-                    break;
-                } else {
-                    s6f.c(obj, j, b);
-                    break;
-                }
+        byte[] bArr4 = new byte[4];
+        zt7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = d6fVar.g;
+        if (bArr5 == null) {
+            return;
         }
-    }
-
-    @Override // duc
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i2 = 0; i2 < bArr5.length; i2++) {
+            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & e38.d4);
         }
-    }
-
-    @Override // duc
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // duc
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!s6f.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!s6f.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return s6f.k(obj, j);
+        write(bArr6);
     }
 }

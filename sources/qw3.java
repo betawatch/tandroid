@@ -1,44 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qw3 implements fa6 {
-    public static final qw3 a = new qw3();
-    public static final u29 b = new u29("kotlin.Double", t29.c);
+import org.telegram.messenger.beta.R;
 
-    @Override // fa6
-    public final void b(u50 u50Var, Object obj) {
-        double doubleValue = ((Number) obj).doubleValue();
-        an1 an1Var = (an1) ((l61) u50Var.b).c;
-        if (u50Var.a) {
-            u50Var.k(String.valueOf(doubleValue));
-        } else {
-            an1Var.c(String.valueOf(doubleValue));
-        }
-        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
-            throw new u96("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) pef.b(-1, an1Var.toString())));
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qw3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ww3 b;
+
+    public /* synthetic */ qw3(ww3 ww3Var, byte b) {
+        this.a = b;
+        this.b = ww3Var;
     }
 
-    @Override // fa6
-    public final Object c(l7g l7gVar) {
-        rlc rlcVar = (rlc) l7gVar.d;
-        String k = rlcVar.k();
-        try {
-            double parseDouble = Double.parseDouble(k);
-            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
-                return Double.valueOf(parseDouble);
-            }
-            rlc.m(rlcVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
-            throw null;
-        } catch (IllegalArgumentException unused) {
-            rlc.m(rlcVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
-            throw null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ww3 ww3Var = this.b;
+        switch (b) {
+            case 0:
+                ww3Var.b();
+                break;
+            case 1:
+                ww3Var.e = false;
+                tw3 tw3Var = ww3Var.s;
+                if (tw3Var != null) {
+                    tw3Var.a(true);
+                    ww3Var.s = null;
+                }
+                vw3 vw3Var = ww3Var.n;
+                if (vw3Var != null) {
+                    vw3Var.a();
+                }
+                ww3Var.c = false;
+                ww3Var.d();
+                break;
+            default:
+                if (ww3Var.c && ww3Var.r != null) {
+                    ww3Var.n.b(R.raw.error, 3500, qo6.N0("VideoConvertFail"));
+                    ww3Var.c = false;
+                    ww3Var.d();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // fa6
-    public final fqa d() {
-        return b;
     }
 }

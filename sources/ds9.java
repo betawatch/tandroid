@@ -1,34 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ds9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fs9 b;
+import java.util.ArrayList;
 
-    public /* synthetic */ ds9(fs9 fs9Var, byte b) {
-        this.a = b;
-        this.b = fs9Var;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ds9 implements Comparable {
+    public long b = -9223372036854775807L;
+    public final ArrayList a = new ArrayList();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fs9 fs9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = fs9Var.a;
-                gs9 gs9Var = fs9Var.w;
-                if (i != 0) {
-                    gs9Var.onBackPressed();
-                    break;
-                } else {
-                    gs9Var.dismiss();
-                    break;
-                }
-            default:
-                cn.I3(fs9Var.n.d);
-                break;
-        }
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.b, ((ds9) obj).b);
     }
 }

@@ -1,598 +1,885 @@
 // default package
 
-import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.util.SparseArray;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hoa implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ epa b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.Message e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ qh7 h;
-    public final /* synthetic */ HashMap n;
-    public final /* synthetic */ String r;
-    public final /* synthetic */ TLMethod s;
+    public final /* synthetic */ byte a = 5;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ hoa(epa epaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, qh7 qh7Var, String str, HashMap hashMap, boolean z, TLMethod tLMethod) {
-        this.b = epaVar;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = qh7Var;
-        this.r = str;
-        this.n = hashMap;
-        this.c = z;
-        this.s = tLMethod;
+    public /* synthetic */ hoa(uk2 uk2Var, TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
+        this.b = uk2Var;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.n = iArr;
+        this.h = arrayList;
+        this.e = z;
+        this.f = user;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:221:0x068a  */
-    /* JADX WARN: Type inference failed for: r6v13 */
-    /* JADX WARN: Type inference failed for: r6v14, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r6v24 */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v81 */
-    /* JADX WARN: Type inference failed for: r6v9, types: [boolean, int] */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x01e5  */
+    /* JADX WARN: Type inference failed for: r1v4 */
+    /* JADX WARN: Type inference failed for: r1v5, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r1v82 */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        TLRPC.Message message;
-        TLRPC.Message message2;
-        qh7 qh7Var;
-        TLRPC.Message message3;
+        TLRPC.TL_error tL_error;
+        ?? r1;
+        TLMethod tLMethod;
         int i;
-        ?? r6;
         boolean z;
-        epa epaVar;
+        wpa wpaVar;
         String str;
         int i2;
-        int i3;
         boolean z2;
-        boolean z3;
-        int i4;
-        ?? r62;
-        TLRPC.Updates updates;
-        int i5;
-        boolean z4;
-        epa epaVar2;
-        boolean z5;
-        String str2;
-        ArrayList<TLRPC.Update> arrayList;
+        wpa wpaVar2;
+        TLRPC.Message message;
+        final ArrayList arrayList;
+        final int[] iArr;
+        int i3;
+        final vh7 vh7Var;
         ArrayList arrayList2;
-        TLRPC.MessageReplyHeader messageReplyHeader;
-        long j;
+        final int i4;
+        wpa wpaVar3;
+        ArrayList arrayList3;
+        TLRPC.Message message2;
+        TLRPC.Message message3;
+        boolean z3;
+        TLMethod tLMethod2;
+        TLRPC.TL_error tL_error2;
+        ArrayList arrayList4;
+        int i5;
+        String N1;
         int i6;
-        ArrayList<TLRPC.Update> arrayList3;
-        epa epaVar3;
-        boolean z6;
-        boolean z7;
+        TLRPC.MessageReplyHeader messageReplyHeader;
+        ArrayList arrayList5;
+        byte b;
+        fv6 fv6Var;
+        wpa wpaVar4;
+        ArrayList arrayList6;
+        boolean z4;
+        int i7;
+        boolean z5;
+        byte b2 = 8;
+        boolean z6 = true;
         switch (this.a) {
             case 0:
-                epa epaVar4 = this.b;
-                TLRPC.TL_error tL_error = this.d;
-                TLRPC.Message message4 = this.e;
-                TLObject tLObject = this.f;
-                qh7 qh7Var2 = this.h;
-                String str3 = this.r;
-                HashMap hashMap = this.n;
-                boolean z8 = this.c;
-                TLMethod tLMethod = this.s;
-                if (tL_error != null) {
-                    el.c0(epaVar4.currentAccount, tL_error, null, tLMethod, new Object[0]);
-                    epaVar4.h0(message4.id, z8);
-                    epaVar4.k0(qh7Var2);
-                    break;
-                } else {
-                    String str4 = message4.attachPath;
-                    TLRPC.Updates updates2 = (TLRPC.Updates) tLObject;
-                    ArrayList<TLRPC.Update> arrayList4 = updates2.updates;
-                    for (int i7 = 0; i7 < arrayList4.size(); i7++) {
-                        TLRPC.Update update = arrayList4.get(i7);
-                        if (update instanceof TL_update.TL_updateEditMessage) {
-                            message2 = ((TL_update.TL_updateEditMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
-                            message2 = ((TL_update.TL_updateEditChannelMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateNewScheduledMessage) {
-                            message2 = ((TL_update.TL_updateNewScheduledMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateQuickReplyMessage) {
-                            vh9.f(epaVar4.currentAccount).j(update, qh7.N1(message4), qh7.M1(message4));
-                            message2 = ((TL_update.TL_updateQuickReplyMessage) update).message;
-                        }
-                        message = message2;
-                        if (message != null) {
-                            sz5.S(message);
-                            epaVar4.y0(qh7Var2, message, message.id, Collections.singletonList(str3), false, -1, hashMap);
-                        }
-                        Utilities.d.b(new moa(epaVar4, updates2, message4, z8, (byte) 1));
-                        break;
-                    }
-                    message = null;
-                    if (message != null) {
-                    }
-                    Utilities.d.b(new moa(epaVar4, updates2, message4, z8, (byte) 1));
-                }
-            default:
-                epa epaVar5 = this.b;
-                boolean z9 = this.c;
-                TLRPC.TL_error tL_error2 = this.d;
-                TLRPC.Message message5 = this.e;
-                TLObject tLObject2 = this.f;
-                qh7 qh7Var3 = this.h;
-                HashMap hashMap2 = this.n;
-                String str5 = this.r;
-                TLMethod tLMethod2 = this.s;
-                if (tL_error2 == null) {
-                    int i8 = message5.id;
-                    ArrayList arrayList5 = new ArrayList();
-                    boolean z10 = message5.date == 2147483646;
-                    if (tLObject2 instanceof TLRPC.TL_updateShortSentMessage) {
-                        TLRPC.TL_updateShortSentMessage tL_updateShortSentMessage = (TLRPC.TL_updateShortSentMessage) tLObject2;
-                        i2 = i8;
-                        epaVar5.y0(qh7Var3, null, tL_updateShortSentMessage.id, Collections.singletonList(null), false, -1, hashMap2);
-                        epa epaVar6 = epaVar5;
-                        int s1 = qh7Var3.s1();
-                        int i9 = tL_updateShortSentMessage.id;
-                        message5.id = i9;
-                        message5.local_id = i9;
-                        message5.date = tL_updateShortSentMessage.date;
-                        message5.entities = tL_updateShortSentMessage.entities;
-                        message5.out = tL_updateShortSentMessage.out;
-                        if ((tL_updateShortSentMessage.flags & 33554432) != 0) {
-                            message5.ttl_period = tL_updateShortSentMessage.ttl_period;
-                            message5.flags |= 33554432;
-                        }
-                        TLRPC.MessageMedia messageMedia = tL_updateShortSentMessage.media;
-                        if (messageMedia != null) {
-                            message5.media = messageMedia;
-                            message5.flags |= 512;
-                            sz5.S(message5);
-                        }
-                        TLRPC.MessageMedia messageMedia2 = tL_updateShortSentMessage.media;
-                        if (((messageMedia2 instanceof TLRPC.TL_messageMediaGame) || (messageMedia2 instanceof TLRPC.TL_messageMediaInvoice)) && !TextUtils.isEmpty(tL_updateShortSentMessage.message)) {
-                            message5.message = tL_updateShortSentMessage.message;
-                        }
-                        if (!message5.entities.isEmpty()) {
-                            message5.flags |= 128;
-                        }
-                        Integer num = (Integer) epaVar6.getMessagesController().V.get(Long.valueOf(message5.dialog_id));
-                        if (num == null) {
-                            num = Integer.valueOf(epaVar6.getMessagesStorage().U(message5.dialog_id, message5.out));
-                            epaVar6.getMessagesController().V.put(Long.valueOf(message5.dialog_id), num);
-                        }
-                        message5.unread = num.intValue() < message5.id;
-                        Utilities.d.b(new yka(epaVar6, tL_updateShortSentMessage, (byte) 1));
-                        arrayList5.add(message5);
-                        i4 = s1;
-                        qh7Var = qh7Var3;
-                        z3 = false;
-                        i3 = 2;
-                        z2 = false;
-                        epaVar3 = epaVar6;
-                    } else {
-                        i2 = i8;
-                        epa epaVar7 = epaVar5;
-                        if (tLObject2 instanceof TLRPC.Updates) {
-                            TLRPC.Updates updates3 = (TLRPC.Updates) tLObject2;
-                            ArrayList<TLRPC.Update> arrayList6 = updates3.updates;
-                            ArrayList arrayList7 = new ArrayList();
-                            boolean z11 = z9;
-                            jv6 jv6Var = null;
-                            TLRPC.Message message6 = null;
-                            int i10 = 0;
-                            while (i10 < arrayList6.size()) {
-                                TLRPC.Update update2 = arrayList6.get(i10);
-                                TLRPC.Updates updates4 = updates3;
-                                if (update2 instanceof TL_update.TL_updateNewMessage) {
-                                    TL_update.TL_updateNewMessage tL_updateNewMessage = (TL_update.TL_updateNewMessage) update2;
-                                    TLRPC.Message message7 = tL_updateNewMessage.message;
-                                    z5 = z11;
-                                    if (message7.action != null) {
-                                        arrayList = arrayList6;
-                                        arrayList2 = arrayList7;
-                                        str2 = str5;
-                                        z11 = z5;
-                                        i10++;
-                                        arrayList6 = arrayList;
-                                        updates3 = updates4;
-                                        arrayList7 = arrayList2;
-                                        str5 = str2;
+                wpa wpaVar5 = (wpa) this.b;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.c;
+                TLObject tLObject = (TLObject) this.d;
+                boolean z7 = this.e;
+                ArrayList arrayList7 = (ArrayList) this.h;
+                ArrayList arrayList8 = (ArrayList) this.n;
+                TLMethod tLMethod3 = (TLMethod) this.f;
+                if (tL_error3 == null) {
+                    SparseArray sparseArray = new SparseArray();
+                    fv6 fv6Var2 = new fv6();
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ArrayList<x9c> arrayList9 = updates.updates;
+                    ArrayList arrayList10 = new ArrayList();
+                    final boolean z8 = z7;
+                    int i8 = 0;
+                    fv6 fv6Var3 = null;
+                    wpa wpaVar6 = wpaVar5;
+                    while (i8 < arrayList9.size()) {
+                        x9c x9cVar = arrayList9.get(i8);
+                        if (x9cVar instanceof scc) {
+                            scc sccVar = (scc) x9cVar;
+                            fv6Var2.k(sccVar.random_id, Integer.valueOf(sccVar.id));
+                            arrayList9.remove(i8);
+                            i8--;
+                            tLMethod2 = tLMethod3;
+                            arrayList4 = arrayList10;
+                            z3 = z7;
+                            sparseArray = sparseArray;
+                            i6 = 1;
+                            tL_error2 = tL_error3;
+                        } else {
+                            SparseArray sparseArray2 = sparseArray;
+                            if (x9cVar instanceof edc) {
+                                edc edcVar = (edc) x9cVar;
+                                TLRPC.Message message4 = edcVar.message;
+                                sparseArray = sparseArray2;
+                                sparseArray.put(message4.id, message4);
+                                z3 = z7;
+                                Utilities.d.b(new ona(wpaVar6, edcVar, (byte) 1));
+                                arrayList9.remove(i8);
+                                i8--;
+                                tLMethod2 = tLMethod3;
+                                tL_error2 = tL_error3;
+                                arrayList4 = arrayList10;
+                            } else {
+                                z3 = z7;
+                                sparseArray = sparseArray2;
+                                if (x9cVar instanceof ddc) {
+                                    ddc ddcVar = (ddc) x9cVar;
+                                    TLRPC.TL_message b3 = kb4.b(ddcVar.message);
+                                    sparseArray.put(b3.id, b3);
+                                    arrayList10.add(ddcVar.message);
+                                    arrayList9.remove(i8);
+                                    i8--;
+                                    tLMethod2 = tLMethod3;
+                                    tL_error2 = tL_error3;
+                                    arrayList4 = arrayList10;
+                                    wpaVar6 = wpaVar6;
+                                } else if (x9cVar instanceof bdc) {
+                                    bdc bdcVar = (bdc) x9cVar;
+                                    long W1 = kq7.W1(bdcVar);
+                                    TLRPC.Chat O0 = wpaVar6.getMessagesController().O0(Long.valueOf(W1));
+                                    if (!(O0 == null || O0.megagroup) || (messageReplyHeader = bdcVar.message.reply_to) == null || (messageReplyHeader.reply_to_top_id == 0 && messageReplyHeader.reply_to_msg_id == 0)) {
+                                        tLMethod2 = tLMethod3;
+                                        tL_error2 = tL_error3;
+                                        arrayList5 = arrayList10;
+                                        b = 1;
                                     } else {
-                                        arrayList5.add(message7);
-                                        str2 = str5;
-                                        Utilities.d.b(new wma(epaVar7, tL_updateNewMessage, (byte) 0));
-                                        arrayList6.remove(i10);
-                                        i10--;
-                                        arrayList = arrayList6;
-                                        z11 = z5;
-                                        message6 = message7;
-                                        arrayList2 = arrayList7;
-                                        i10++;
-                                        arrayList6 = arrayList;
-                                        updates3 = updates4;
-                                        arrayList7 = arrayList2;
-                                        str5 = str2;
-                                    }
-                                } else {
-                                    z5 = z11;
-                                    str2 = str5;
-                                    if (update2 instanceof TL_update.TL_updateNewEphemeralMessage) {
-                                        TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage = (TL_update.TL_updateNewEphemeralMessage) update2;
-                                        TLRPC.TL_message b = ob4.b(tL_updateNewEphemeralMessage.message);
-                                        arrayList5.add(b);
-                                        arrayList7.add(tL_updateNewEphemeralMessage.message);
-                                        arrayList6.remove(i10);
-                                        i10--;
-                                        message6 = b;
-                                        arrayList = arrayList6;
-                                        arrayList2 = arrayList7;
-                                    } else {
-                                        if (update2 instanceof TL_update.TL_updateNewChannelMessage) {
-                                            TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = (TL_update.TL_updateNewChannelMessage) update2;
-                                            ArrayList arrayList8 = arrayList7;
-                                            long W1 = cq7.W1(tL_updateNewChannelMessage);
-                                            TLRPC.Chat O0 = epaVar7.getMessagesController().O0(Long.valueOf(W1));
-                                            if (!(O0 == null || O0.megagroup) || (messageReplyHeader = tL_updateNewChannelMessage.message.reply_to) == null || (messageReplyHeader.reply_to_top_id == 0 && messageReplyHeader.reply_to_msg_id == 0)) {
-                                                j = W1;
-                                            } else {
-                                                if (jv6Var == null) {
-                                                    jv6Var = new jv6();
-                                                }
-                                                j = W1;
-                                                long E0 = qh7.E0(tL_updateNewChannelMessage.message);
-                                                SparseArray sparseArray = (SparseArray) jv6Var.f(E0);
-                                                if (sparseArray == null) {
-                                                    sparseArray = new SparseArray();
-                                                    jv6Var.k(E0, sparseArray);
-                                                }
-                                                TLRPC.MessageReplyHeader messageReplyHeader2 = tL_updateNewChannelMessage.message.reply_to;
-                                                int i11 = messageReplyHeader2.reply_to_top_id;
-                                                if (i11 == 0) {
-                                                    i11 = messageReplyHeader2.reply_to_msg_id;
-                                                }
-                                                TLRPC.MessageReplies messageReplies = (TLRPC.MessageReplies) sparseArray.get(i11);
-                                                if (messageReplies == null) {
-                                                    messageReplies = new TLRPC.TL_messageReplies();
-                                                    sparseArray.put(i11, messageReplies);
-                                                }
-                                                TLRPC.Peer peer = tL_updateNewChannelMessage.message.from_id;
-                                                if (peer != null) {
-                                                    messageReplies.recent_repliers.add(0, peer);
-                                                }
-                                                messageReplies.replies++;
-                                            }
-                                            jv6 jv6Var2 = jv6Var;
-                                            TLRPC.Message message8 = tL_updateNewChannelMessage.message;
-                                            arrayList5.add(message8);
-                                            Utilities.d.b(new xma(epaVar7, tL_updateNewChannelMessage, (byte) 0));
-                                            arrayList6.remove(i10);
-                                            int i12 = i10 - 1;
-                                            if (tL_updateNewChannelMessage.message.pinned) {
-                                                arrayList3 = arrayList6;
-                                                long j2 = j;
-                                                i6 = i12;
-                                                arrayList2 = arrayList8;
-                                                message6 = message8;
-                                                Utilities.d.b(new yma(epaVar7, tL_updateNewChannelMessage, j2, (byte) 0));
-                                            } else {
-                                                i6 = i12;
-                                                arrayList3 = arrayList6;
-                                                arrayList2 = arrayList8;
-                                                message6 = message8;
-                                            }
-                                            arrayList = arrayList3;
-                                            jv6Var = jv6Var2;
-                                            i10 = i6;
-                                        } else {
-                                            arrayList = arrayList6;
-                                            arrayList2 = arrayList7;
-                                            if (update2 instanceof TL_update.TL_updateNewScheduledMessage) {
-                                                TL_update.TL_updateNewScheduledMessage tL_updateNewScheduledMessage = (TL_update.TL_updateNewScheduledMessage) update2;
-                                                int i13 = 0;
-                                                while (true) {
-                                                    if (i13 < arrayList5.size()) {
-                                                        if (((TLRPC.Message) arrayList5.get(i13)).id == tL_updateNewScheduledMessage.message.id) {
-                                                            arrayList5.remove(i13);
-                                                        } else {
-                                                            i13++;
-                                                        }
-                                                    }
-                                                }
-                                                TLRPC.Message message9 = tL_updateNewScheduledMessage.message;
-                                                arrayList5.add(message9);
-                                                arrayList.remove(i10);
-                                                i10--;
-                                                z11 = true;
-                                                message6 = message9;
-                                                i10++;
-                                                arrayList6 = arrayList;
-                                                updates3 = updates4;
-                                                arrayList7 = arrayList2;
-                                                str5 = str2;
-                                            } else if (update2 instanceof TL_update.TL_updateQuickReplyMessage) {
-                                                vh9.f(epaVar7.currentAccount).j(update2, qh7.N1(qh7Var3.k), qh7.M1(qh7Var3.k));
-                                                TLRPC.Message message10 = ((TL_update.TL_updateQuickReplyMessage) update2).message;
-                                                arrayList5.add(message10);
-                                                arrayList.remove(i10);
-                                                i10--;
-                                                message6 = message10;
-                                            } else if (update2 instanceof TL_update.TL_updateDeleteScheduledMessages) {
-                                                TL_update.TL_updateDeleteScheduledMessages tL_updateDeleteScheduledMessages = (TL_update.TL_updateDeleteScheduledMessages) update2;
-                                                if (qh7.E0(qh7Var3.k) == im3.n(tL_updateDeleteScheduledMessages.peer)) {
-                                                    ArrayList<Integer> arrayList9 = tL_updateDeleteScheduledMessages.messages;
-                                                    int size = arrayList9.size();
-                                                    int i14 = 0;
-                                                    while (i14 < size) {
-                                                        Integer num2 = arrayList9.get(i14);
-                                                        i14++;
-                                                        int intValue = num2.intValue();
-                                                        ArrayList<Integer> arrayList10 = arrayList9;
-                                                        int i15 = 0;
-                                                        while (true) {
-                                                            if (i15 >= arrayList5.size()) {
-                                                                break;
-                                                            } else if (((TLRPC.Message) arrayList5.get(i15)).id == intValue) {
-                                                                arrayList5.remove(i15);
-                                                            } else {
-                                                                i15++;
-                                                            }
-                                                        }
-                                                        arrayList9 = arrayList10;
-                                                    }
-                                                    arrayList.remove(i10);
-                                                    i10--;
-                                                }
-                                            }
+                                        if (fv6Var3 == null) {
+                                            fv6Var3 = new fv6();
                                         }
-                                        z11 = false;
-                                        i10++;
-                                        arrayList6 = arrayList;
-                                        updates3 = updates4;
-                                        arrayList7 = arrayList2;
-                                        str5 = str2;
+                                        tLMethod2 = tLMethod3;
+                                        tL_error2 = tL_error3;
+                                        long E0 = vh7.E0(bdcVar.message);
+                                        SparseArray sparseArray3 = (SparseArray) fv6Var3.f(E0);
+                                        if (sparseArray3 == null) {
+                                            sparseArray3 = new SparseArray();
+                                            fv6Var3.k(E0, sparseArray3);
+                                        }
+                                        TLRPC.MessageReplyHeader messageReplyHeader2 = bdcVar.message.reply_to;
+                                        int i9 = messageReplyHeader2.reply_to_top_id;
+                                        if (i9 == 0) {
+                                            i9 = messageReplyHeader2.reply_to_msg_id;
+                                        }
+                                        TLRPC.MessageReplies messageReplies = (TLRPC.MessageReplies) sparseArray3.get(i9);
+                                        if (messageReplies == null) {
+                                            messageReplies = new TLRPC.TL_messageReplies();
+                                            sparseArray3.put(i9, messageReplies);
+                                        }
+                                        TLRPC.Peer peer = bdcVar.message.from_id;
+                                        if (peer != null) {
+                                            arrayList5 = arrayList10;
+                                            messageReplies.recent_repliers.add(0, peer);
+                                        } else {
+                                            arrayList5 = arrayList10;
+                                        }
+                                        b = 1;
+                                        messageReplies.replies++;
                                     }
-                                    z11 = z5;
-                                    i10++;
-                                    arrayList6 = arrayList;
-                                    updates3 = updates4;
-                                    arrayList7 = arrayList2;
-                                    str5 = str2;
-                                }
-                            }
-                            TLRPC.Updates updates5 = updates3;
-                            ArrayList<TLRPC.Update> arrayList11 = arrayList6;
-                            ArrayList arrayList12 = arrayList7;
-                            boolean z12 = z11;
-                            String str6 = str5;
-                            if (arrayList12.isEmpty()) {
-                                r62 = 1;
-                            } else {
-                                r62 = 1;
-                                epaVar7.getMessagesStorage().j1(arrayList12, true);
-                            }
-                            if (jv6Var != null) {
-                                epaVar7.getMessagesStorage().e1(null, null, jv6Var, r62);
-                                v28 notificationCenter = epaVar7.getNotificationCenter();
-                                Object[] objArr = new Object[4];
-                                objArr[0] = null;
-                                objArr[r62] = null;
-                                i3 = 2;
-                                objArr[2] = jv6Var;
-                                objArr[3] = Boolean.TRUE;
-                                notificationCenter.k(80, objArr);
-                            } else {
-                                i3 = 2;
-                            }
-                            TLRPC.Message message11 = message6;
-                            if (message11 != null) {
-                                qh7.E0(message11);
-                                if (z10 && message11.date != 2147483646) {
-                                    z12 = false;
-                                }
-                                sz5.S(message11);
-                                if (!z12) {
-                                    Integer num3 = (Integer) epaVar7.getMessagesController().V.get(Long.valueOf(message11.dialog_id));
-                                    if (num3 == null) {
-                                        num3 = Integer.valueOf(epaVar7.getMessagesStorage().U(message11.dialog_id, message11.out));
-                                        epaVar7.getMessagesController().V.put(Long.valueOf(message11.dialog_id), num3);
+                                    fv6 fv6Var4 = fv6Var3;
+                                    TLRPC.Message message5 = bdcVar.message;
+                                    sparseArray.put(message5.id, message5);
+                                    Utilities.d.b(new pna(wpaVar6, bdcVar, b));
+                                    arrayList9.remove(i8);
+                                    int i10 = i8 - 1;
+                                    if (bdcVar.message.pinned) {
+                                        wpa wpaVar7 = wpaVar6;
+                                        fv6Var = fv6Var4;
+                                        arrayList4 = arrayList5;
+                                        wpaVar4 = wpaVar7;
+                                        Utilities.d.b(new qna(wpaVar7, bdcVar, W1, (byte) 1));
+                                    } else {
+                                        fv6Var = fv6Var4;
+                                        arrayList4 = arrayList5;
+                                        wpaVar4 = wpaVar6;
                                     }
-                                    message11.unread = num3.intValue() < message11.id;
-                                }
-                                TLRPC.Message message12 = qh7Var3.k;
-                                message12.post_author = message11.post_author;
-                                if ((message11.flags & 33554432) != 0) {
-                                    message12.ttl_period = message11.ttl_period;
-                                    message12.flags |= 33554432;
-                                }
-                                message12.entities = message11.entities;
-                                int i16 = message11.quick_reply_shortcut_id;
-                                message12.quick_reply_shortcut_id = i16;
-                                if (i16 != 0) {
-                                    message12.flags |= TLObject.FLAG_30;
-                                }
-                                updates = updates5;
-                                epaVar7.y0(qh7Var3, message11, message11.id, Collections.singletonList(str6), false, -1, hashMap2);
-                                qh7Var = qh7Var3;
-                                epaVar2 = epaVar7;
-                                i5 = qh7Var.s1();
-                                message5.id = message11.id;
-                                z4 = false;
-                            } else {
-                                qh7Var = qh7Var3;
-                                updates = updates5;
-                                if (e41.a) {
-                                    StringBuilder sb = new StringBuilder();
-                                    for (int i17 = 0; i17 < arrayList11.size(); i17++) {
-                                        sb.append(arrayList11.get(i17).getClass().getSimpleName());
-                                        sb.append(", ");
+                                    i8 = i10;
+                                    fv6Var3 = fv6Var;
+                                    wpaVar6 = wpaVar4;
+                                } else {
+                                    tLMethod2 = tLMethod3;
+                                    tL_error2 = tL_error3;
+                                    arrayList4 = arrayList10;
+                                    if (x9cVar instanceof gdc) {
+                                        TLRPC.Message message6 = ((gdc) x9cVar).message;
+                                        sparseArray.put(message6.id, message6);
+                                        arrayList9.remove(i8);
+                                        i8--;
+                                        i6 = 1;
+                                        z8 = true;
+                                    } else {
+                                        wpaVar6 = wpaVar6;
+                                        if (x9cVar instanceof bec) {
+                                            pi9 f = pi9.f(wpaVar6.currentAccount);
+                                            if (arrayList7.isEmpty()) {
+                                                N1 = null;
+                                                i5 = 0;
+                                            } else {
+                                                i5 = 0;
+                                                N1 = vh7.N1(((vh7) arrayList7.get(0)).k);
+                                            }
+                                            f.j(x9cVar, N1, (arrayList7.isEmpty() ? null : Integer.valueOf(vh7.M1(((vh7) arrayList7.get(i5)).k))).intValue());
+                                            TLRPC.Message message7 = ((bec) x9cVar).message;
+                                            sparseArray.put(message7.id, message7);
+                                            arrayList9.remove(i8);
+                                            i8--;
+                                        }
                                     }
-                                    rk4.b("can't find message in updates " + ((Object) sb));
                                 }
-                                i5 = 0;
-                                z4 = true;
-                                epaVar2 = epaVar7;
+                                i6 = 1;
                             }
-                            z2 = z12;
-                            Utilities.d.b(new zma(epaVar2, updates, (byte) 0));
-                            i4 = i5;
-                            z3 = z4;
-                            epaVar3 = epaVar2;
-                        } else {
-                            qh7Var = qh7Var3;
-                            i3 = 2;
+                            i6 = 1;
+                            z8 = false;
+                        }
+                        i8 += i6;
+                        tL_error3 = tL_error2;
+                        tLMethod3 = tLMethod2;
+                        arrayList10 = arrayList4;
+                        z7 = z3;
+                        wpaVar6 = wpaVar6;
+                    }
+                    tLMethod = tLMethod3;
+                    ArrayList arrayList11 = arrayList10;
+                    final boolean z9 = z7;
+                    i = 2;
+                    tL_error = tL_error3;
+                    if (!arrayList11.isEmpty()) {
+                        wpaVar6.getMessagesStorage().k1(arrayList11, true);
+                    }
+                    char c = 3;
+                    char c2 = 4;
+                    if (fv6Var3 != null) {
+                        wpaVar6.getMessagesStorage().f1(null, null, fv6Var3, true);
+                        i2 = 0;
+                        wpaVar6.getNotificationCenter().k(80, null, null, fv6Var3, Boolean.TRUE);
+                    } else {
+                        i2 = 0;
+                    }
+                    int[] iArr2 = new int[1];
+                    iArr2[i2] = i2;
+                    final int[] iArr3 = {i2};
+                    final ArrayList arrayList12 = new ArrayList();
+                    int i11 = 0;
+                    wpa wpaVar8 = wpaVar6;
+                    while (i11 < arrayList7.size()) {
+                        vh7 vh7Var2 = (vh7) arrayList7.get(i11);
+                        String str2 = (String) arrayList8.get(i11);
+                        TLRPC.Message message8 = vh7Var2.k;
+                        int i12 = message8.id;
+                        char c3 = c;
+                        ArrayList arrayList13 = new ArrayList();
+                        char c4 = c2;
+                        wpa wpaVar9 = wpaVar8;
+                        Integer num = (Integer) fv6Var2.f(message8.random_id);
+                        if (num == null || (message = (TLRPC.Message) sparseArray.get(num.intValue())) == null) {
+                            wpaVar2 = wpaVar9;
                             z2 = z9;
-                            z3 = false;
-                            i4 = 0;
-                            epaVar3 = epaVar7;
-                        }
-                    }
-                    if ((qh7.r1(message5) instanceof TLRPC.TL_messageMediaGeoLive) && message5.via_bot_id == 0 && TextUtils.isEmpty(message5.via_bot_name)) {
-                        pq6 locationController = epaVar3.getLocationController();
-                        ArrayList arrayList13 = locationController.b;
-                        jv6 jv6Var3 = locationController.a;
-                        oq6 oq6Var = new oq6();
-                        i = i3;
-                        oq6Var.a = message5.dialog_id;
-                        oq6Var.b = message5.id;
-                        TLRPC.MessageMedia messageMedia3 = message5.media;
-                        oq6Var.d = messageMedia3.period;
-                        int i18 = messageMedia3.proximity_notification_radius;
-                        oq6Var.f = i18;
-                        oq6Var.g = i18;
-                        int i19 = locationController.currentAccount;
-                        oq6Var.e = i19;
-                        z6 = z3;
-                        oq6Var.h = new qh7(i19, message5, false, false);
-                        if (oq6Var.d == Integer.MAX_VALUE) {
-                            oq6Var.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                            z = true;
+                            Utilities.d.b(new rna(wpaVar2, updates, (byte) 1));
+                            r1 = z2;
+                            wpaVar = wpaVar2;
                         } else {
-                            oq6Var.c = locationController.getConnectionsManager().getCurrentTime() + oq6Var.d;
-                        }
-                        oq6 oq6Var2 = (oq6) jv6Var3.f(oq6Var.a);
-                        jv6Var3.k(oq6Var.a, oq6Var);
-                        if (oq6Var2 != null) {
-                            arrayList13.remove(oq6Var2);
-                        }
-                        arrayList13.add(oq6Var);
-                        locationController.l(oq6Var, 0);
-                        locationController.w = SystemClock.elapsedRealtime() - 25000;
-                        cn.g3(new h56(locationController, oq6Var2, oq6Var, (byte) 24));
-                    } else {
-                        z6 = z3;
-                        i = i3;
-                    }
-                    if (z6) {
-                        z7 = z9;
-                        message3 = message5;
-                    } else {
-                        epaVar3.getStatsController().i(a.f(), 1, 1);
-                        message5.send_state = 0;
-                        message5.errorNewPriceStars = 0L;
-                        message5.errorAllowedPriceStars = 0L;
-                        if (z9 != z2) {
-                            ArrayList arrayList14 = new ArrayList();
-                            arrayList14.add(Integer.valueOf(i2));
-                            ArrayList arrayList15 = new ArrayList();
-                            arrayList15.add(new qh7(qh7Var.K1, qh7Var.k, true, true));
-                            z7 = z9;
-                            message3 = message5;
-                            epaVar3.getMessagesStorage().a.b(new oh1(epaVar3, arrayList5, z9, z2, message5, arrayList14, arrayList15, i2));
-                        } else {
-                            boolean z13 = z9;
-                            message3 = message5;
-                            int i20 = i2;
-                            v28 notificationCenter2 = epaVar3.getNotificationCenter();
-                            Integer valueOf = Integer.valueOf(i20);
+                            vh7.E0(message);
+                            arrayList13.add(message);
+                            if ((message.flags & 33554432) != 0) {
+                                TLRPC.Message message9 = vh7Var2.k;
+                                arrayList = arrayList13;
+                                message9.ttl_period = message.ttl_period;
+                                message9.flags |= 33554432;
+                            } else {
+                                arrayList = arrayList13;
+                            }
+                            if (tLMethod instanceof TLRPC.TL_messages_sendMedia) {
+                                vh7 vh7Var3 = (vh7) arrayList7.get(0);
+                                vh7Var = vh7Var2;
+                                int i13 = message.id;
+                                ArrayList arrayList14 = arrayList8;
+                                i4 = i12;
+                                HashMap<String, String> hashMap = message.params;
+                                iArr = iArr2;
+                                i3 = i11;
+                                arrayList3 = arrayList12;
+                                message2 = message;
+                                wpaVar3 = wpaVar9;
+                                message3 = message8;
+                                wpaVar3.y0(vh7Var3, message2, i13, arrayList14, false, -1, hashMap);
+                                arrayList2 = arrayList14;
+                            } else {
+                                iArr = iArr2;
+                                i3 = i11;
+                                vh7Var = vh7Var2;
+                                arrayList2 = arrayList8;
+                                i4 = i12;
+                                wpaVar3 = wpaVar9;
+                                arrayList3 = arrayList12;
+                                message2 = message;
+                                message3 = message8;
+                                wpaVar3.y0(vh7Var, message2, message2.id, Collections.singletonList(str2), false, -1, message2.params);
+                            }
+                            final int s1 = vh7Var.s1();
+                            message3.id = message2.id;
+                            int i14 = message2.quick_reply_shortcut_id;
+                            message3.quick_reply_shortcut_id = i14;
+                            if (i14 != 0) {
+                                message3.flags |= TLObject.FLAG_30;
+                            }
+                            final long j = message2.grouped_id;
+                            if (!z9) {
+                                Integer num2 = (Integer) wpaVar3.getMessagesController().V.get(Long.valueOf(message2.dialog_id));
+                                if (num2 == null) {
+                                    num2 = Integer.valueOf(wpaVar3.getMessagesStorage().V(message2.dialog_id, message2.out));
+                                    wpaVar3.getMessagesController().V.put(Long.valueOf(message2.dialog_id), num2);
+                                }
+                                message2.unread = num2.intValue() < message2.id;
+                            }
+                            iArr[0] = iArr[0] + 1;
+                            arrayList3.add(Integer.valueOf(i4));
+                            wpaVar3.getStatsController().i(a.f(), 1, 1);
+                            message3.send_state = 0;
+                            message3.errorAllowedPriceStars = 0L;
+                            message3.errorNewPriceStars = 0L;
+                            e38 notificationCenter = wpaVar3.getNotificationCenter();
+                            Integer valueOf = Integer.valueOf(i4);
                             Integer valueOf2 = Integer.valueOf(message3.id);
                             Long valueOf3 = Long.valueOf(message3.dialog_id);
-                            Integer valueOf4 = Integer.valueOf(i4);
-                            Boolean valueOf5 = Boolean.valueOf(z13);
+                            Long valueOf4 = Long.valueOf(j);
+                            Integer valueOf5 = Integer.valueOf(s1);
+                            Boolean valueOf6 = Boolean.valueOf(z8);
+                            arrayList12 = arrayList3;
+                            final wpa wpaVar10 = wpaVar3;
+                            Object[] objArr = new Object[7];
+                            objArr[0] = valueOf;
+                            objArr[1] = valueOf2;
+                            objArr[2] = message3;
+                            objArr[c3] = valueOf3;
+                            objArr[c4] = valueOf4;
+                            objArr[5] = valueOf5;
+                            objArr[6] = valueOf6;
+                            notificationCenter.k(21, objArr);
+                            e38 notificationCenter2 = wpaVar10.getNotificationCenter();
+                            Integer valueOf7 = Integer.valueOf(i4);
+                            Integer valueOf8 = Integer.valueOf(message3.id);
+                            Long valueOf9 = Long.valueOf(message3.dialog_id);
+                            Long valueOf10 = Long.valueOf(j);
+                            Integer valueOf11 = Integer.valueOf(s1);
+                            Boolean valueOf12 = Boolean.valueOf(z8);
                             Object[] objArr2 = new Object[7];
-                            objArr2[0] = valueOf;
-                            objArr2[1] = valueOf2;
-                            objArr2[i] = message3;
-                            objArr2[3] = valueOf3;
-                            objArr2[4] = 0L;
-                            objArr2[5] = valueOf4;
-                            objArr2[6] = valueOf5;
-                            notificationCenter2.k(21, objArr2);
-                            v28 notificationCenter3 = epaVar3.getNotificationCenter();
-                            Integer valueOf6 = Integer.valueOf(i20);
-                            Integer valueOf7 = Integer.valueOf(message3.id);
-                            Long valueOf8 = Long.valueOf(message3.dialog_id);
-                            Integer valueOf9 = Integer.valueOf(i4);
-                            Boolean valueOf10 = Boolean.valueOf(z13);
-                            Object[] objArr3 = new Object[7];
-                            objArr3[0] = valueOf6;
-                            objArr3[1] = valueOf7;
-                            objArr3[i] = message3;
-                            objArr3[3] = valueOf8;
-                            objArr3[4] = 0L;
-                            objArr3[5] = valueOf9;
-                            objArr3[6] = valueOf10;
-                            notificationCenter3.k(22, objArr3);
-                            epaVar3.getMessagesStorage().a.b(new ana(epaVar3, z13, message3, i20, arrayList5, i4));
-                            z7 = z13;
+                            objArr2[0] = valueOf7;
+                            objArr2[1] = valueOf8;
+                            objArr2[2] = message3;
+                            objArr2[c3] = valueOf9;
+                            objArr2[c4] = valueOf10;
+                            objArr2[5] = valueOf11;
+                            objArr2[6] = valueOf12;
+                            notificationCenter2.k(22, objArr2);
+                            jv3 jv3Var = wpaVar10.getMessagesStorage().a;
+                            final SparseArray sparseArray4 = sparseArray;
+                            final TLRPC.Message message10 = message3;
+                            wpaVar8 = wpaVar10;
+                            jv3Var.b(new Runnable() { // from class: apa
+                                /* JADX WARN: Multi-variable type inference failed */
+                                /* JADX WARN: Removed duplicated region for block: B:7:0x0061  */
+                                /* JADX WARN: Type inference failed for: r1v2 */
+                                /* JADX WARN: Type inference failed for: r1v5 */
+                                /* JADX WARN: Type inference failed for: r1v6 */
+                                @Override // java.lang.Runnable
+                                /*
+                                    Code decompiled incorrectly, please refer to instructions dump.
+                                */
+                                public final void run() {
+                                    ?? r12;
+                                    boolean z10;
+                                    final TLRPC.Message message11 = message10;
+                                    boolean p5 = vh7.p5(message11);
+                                    final boolean z11 = z8;
+                                    if (p5) {
+                                        r12 = 9;
+                                    } else {
+                                        if (message11.quick_reply_shortcut_id == 0 && message11.quick_reply_shortcut == null) {
+                                            z10 = z11;
+                                            final wpa wpaVar11 = wpa.this;
+                                            at7 messagesStorage = wpaVar11.getMessagesStorage();
+                                            long j2 = message11.random_id;
+                                            long F1 = vh7.F1(message11.peer_id);
+                                            final int i15 = i4;
+                                            boolean z12 = z10;
+                                            messagesStorage.g2(j2, F1, Integer.valueOf(i15), message11.id, 0, z12 ? 1 : 0, message11.quick_reply_shortcut_id);
+                                            wpaVar11.getMessagesStorage().o1(arrayList, true, false, false, 0, false, z12 ? 1 : 0, message11.quick_reply_shortcut_id);
+                                            if (vh7.q3(message11)) {
+                                                long F12 = vh7.F1(message11.peer_id);
+                                                ArrayList arrayList15 = new ArrayList(1);
+                                                arrayList15.add(Integer.valueOf(message11.id));
+                                                wpaVar11.getMessagesStorage().T0(F12, arrayList15, false, false, z12 ? 1 : 0, (int) vh7.g2(wpaVar11.currentAccount, message11, 0));
+                                                wpaVar11.getMessagesStorage().X1(F12, -F12, arrayList15, null);
+                                                an.h3(new ina(wpaVar11, F12, arrayList15, (byte) 0));
+                                            }
+                                            final int[] iArr4 = iArr3;
+                                            final int[] iArr5 = iArr;
+                                            final boolean z13 = z9;
+                                            final vh7 vh7Var4 = vh7Var;
+                                            final SparseArray sparseArray5 = sparseArray4;
+                                            final ArrayList arrayList16 = arrayList12;
+                                            final long j3 = j;
+                                            final int i16 = s1;
+                                            an.h3(new Runnable() { // from class: jna
+                                                @Override // java.lang.Runnable
+                                                public final void run() {
+                                                    boolean z14;
+                                                    int i17;
+                                                    int[] iArr6 = iArr4;
+                                                    int i18 = iArr6[0] + 1;
+                                                    iArr6[0] = i18;
+                                                    int i19 = iArr5[0];
+                                                    wpa wpaVar12 = wpa.this;
+                                                    boolean z15 = z13;
+                                                    boolean z16 = z11;
+                                                    if (i18 != i19 || z15 == z16) {
+                                                        z14 = z16;
+                                                    } else {
+                                                        long E02 = vh7.E0(vh7Var4.k);
+                                                        if (z16) {
+                                                            SparseArray sparseArray6 = sparseArray5;
+                                                            if (sparseArray6.size() > 1) {
+                                                                i17 = sparseArray6.keyAt(0);
+                                                                z14 = z16;
+                                                                wpaVar12.getMessagesController().Z(arrayList16, null, null, E02, false, z15 ? 1 : 0, false, 0L, null, 0, (z14 || z15) ? false : true, i17);
+                                                            }
+                                                        }
+                                                        i17 = 0;
+                                                        z14 = z16;
+                                                        wpaVar12.getMessagesController().Z(arrayList16, null, null, E02, false, z15 ? 1 : 0, false, 0L, null, 0, (z14 || z15) ? false : true, i17);
+                                                    }
+                                                    q57 mediaDataController = wpaVar12.getMediaDataController();
+                                                    TLRPC.Message message12 = message11;
+                                                    mediaDataController.y0(message12.dialog_id);
+                                                    e38 notificationCenter3 = wpaVar12.getNotificationCenter();
+                                                    int i20 = i15;
+                                                    Integer valueOf13 = Integer.valueOf(i20);
+                                                    Integer valueOf14 = Integer.valueOf(message12.id);
+                                                    Long valueOf15 = Long.valueOf(message12.dialog_id);
+                                                    long j4 = j3;
+                                                    Long valueOf16 = Long.valueOf(j4);
+                                                    int i21 = i16;
+                                                    notificationCenter3.k(e38.J, valueOf13, valueOf14, message12, valueOf15, valueOf16, Integer.valueOf(i21), Boolean.valueOf(z14));
+                                                    wpaVar12.getNotificationCenter().k(e38.K, Integer.valueOf(i20), Integer.valueOf(message12.id), message12, Long.valueOf(message12.dialog_id), Long.valueOf(j4), Integer.valueOf(i21), Boolean.valueOf(z14));
+                                                    wpaVar12.c0(i20);
+                                                    wpaVar12.h0(i20, z15);
+                                                }
+                                            });
+                                        }
+                                        r12 = 5;
+                                    }
+                                    z10 = r12;
+                                    final wpa wpaVar112 = wpa.this;
+                                    at7 messagesStorage2 = wpaVar112.getMessagesStorage();
+                                    long j22 = message11.random_id;
+                                    long F13 = vh7.F1(message11.peer_id);
+                                    final int i152 = i4;
+                                    boolean z122 = z10;
+                                    messagesStorage2.g2(j22, F13, Integer.valueOf(i152), message11.id, 0, z122 ? 1 : 0, message11.quick_reply_shortcut_id);
+                                    wpaVar112.getMessagesStorage().o1(arrayList, true, false, false, 0, false, z122 ? 1 : 0, message11.quick_reply_shortcut_id);
+                                    if (vh7.q3(message11)) {
+                                    }
+                                    final int[] iArr42 = iArr3;
+                                    final int[] iArr52 = iArr;
+                                    final boolean z132 = z9;
+                                    final vh7 vh7Var42 = vh7Var;
+                                    final SparseArray sparseArray52 = sparseArray4;
+                                    final ArrayList arrayList162 = arrayList12;
+                                    final long j32 = j;
+                                    final int i162 = s1;
+                                    an.h3(new Runnable() { // from class: jna
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            boolean z14;
+                                            int i17;
+                                            int[] iArr6 = iArr42;
+                                            int i18 = iArr6[0] + 1;
+                                            iArr6[0] = i18;
+                                            int i19 = iArr52[0];
+                                            wpa wpaVar12 = wpa.this;
+                                            boolean z15 = z132;
+                                            boolean z16 = z11;
+                                            if (i18 != i19 || z15 == z16) {
+                                                z14 = z16;
+                                            } else {
+                                                long E02 = vh7.E0(vh7Var42.k);
+                                                if (z16) {
+                                                    SparseArray sparseArray6 = sparseArray52;
+                                                    if (sparseArray6.size() > 1) {
+                                                        i17 = sparseArray6.keyAt(0);
+                                                        z14 = z16;
+                                                        wpaVar12.getMessagesController().Z(arrayList162, null, null, E02, false, z15 ? 1 : 0, false, 0L, null, 0, (z14 || z15) ? false : true, i17);
+                                                    }
+                                                }
+                                                i17 = 0;
+                                                z14 = z16;
+                                                wpaVar12.getMessagesController().Z(arrayList162, null, null, E02, false, z15 ? 1 : 0, false, 0L, null, 0, (z14 || z15) ? false : true, i17);
+                                            }
+                                            q57 mediaDataController = wpaVar12.getMediaDataController();
+                                            TLRPC.Message message12 = message11;
+                                            mediaDataController.y0(message12.dialog_id);
+                                            e38 notificationCenter3 = wpaVar12.getNotificationCenter();
+                                            int i20 = i152;
+                                            Integer valueOf13 = Integer.valueOf(i20);
+                                            Integer valueOf14 = Integer.valueOf(message12.id);
+                                            Long valueOf15 = Long.valueOf(message12.dialog_id);
+                                            long j4 = j32;
+                                            Long valueOf16 = Long.valueOf(j4);
+                                            int i21 = i162;
+                                            notificationCenter3.k(e38.J, valueOf13, valueOf14, message12, valueOf15, valueOf16, Integer.valueOf(i21), Boolean.valueOf(z14));
+                                            wpaVar12.getNotificationCenter().k(e38.K, Integer.valueOf(i20), Integer.valueOf(message12.id), message12, Long.valueOf(message12.dialog_id), Long.valueOf(j4), Integer.valueOf(i21), Boolean.valueOf(z14));
+                                            wpaVar12.c0(i20);
+                                            wpaVar12.h0(i20, z15);
+                                        }
+                                    });
+                                }
+                            });
+                            i11 = i3 + 1;
+                            c = c3;
+                            iArr2 = iArr;
+                            c2 = c4;
+                            arrayList8 = arrayList2;
                         }
                     }
-                    z = z6;
-                    epaVar = epaVar3;
-                    r6 = z7;
+                    z2 = z9;
+                    z = false;
+                    wpaVar2 = wpaVar8;
+                    Utilities.d.b(new rna(wpaVar2, updates, (byte) 1));
+                    r1 = z2;
+                    wpaVar = wpaVar2;
                 } else {
-                    qh7Var = qh7Var3;
-                    epa epaVar8 = epaVar5;
-                    message3 = message5;
+                    tL_error = tL_error3;
+                    r1 = z7;
+                    tLMethod = tLMethod3;
                     i = 2;
-                    r6 = z9;
-                    el.c0(epaVar8.currentAccount, tL_error2, null, tLMethod2, new Object[0]);
+                    dl.c0(wpaVar5.currentAccount, tL_error, null, tLMethod, new Object[0]);
                     z = true;
-                    epaVar = epaVar8;
+                    wpaVar = wpaVar5;
                 }
                 if (z) {
-                    epaVar.getMessagesStorage().Q0(r6, message3);
-                    message3.send_state = i;
-                    if (tL_error2 != null && (str = tL_error2.text) != null && str.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
-                        zfb.v(epaVar.currentAccount, false);
-                        message3.errorAllowedPriceStars = zfb.l(tLMethod2);
-                        message3.errorNewPriceStars = Long.parseLong(tL_error2.text.substring(23));
-                        zfb.v(epaVar.currentAccount, false).e0(Arrays.asList(qh7Var));
-                        epaVar.getMessagesStorage().c2(qh7.E0(message3), message3);
+                    int i15 = 0;
+                    while (i15 < arrayList7.size()) {
+                        vh7 vh7Var4 = (vh7) arrayList7.get(i15);
+                        TLRPC.Message message11 = vh7Var4.k;
+                        wpaVar.getMessagesStorage().R0(r1, message11);
+                        int i16 = i;
+                        message11.send_state = i16;
+                        if (r1 == 0 && tL_error != null && (str = tL_error.text) != null && str.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
+                            sgb.v(wpaVar.currentAccount, false);
+                            message11.errorAllowedPriceStars = sgb.l(tLMethod);
+                            message11.errorNewPriceStars = Long.parseLong(tL_error.text.substring(23));
+                            sgb.v(wpaVar.currentAccount, false).e0(Arrays.asList(vh7Var4));
+                            wpaVar.getMessagesStorage().d2(vh7.E0(message11), message11);
+                        }
+                        wpaVar.getNotificationCenter().k(23, Integer.valueOf(message11.id));
+                        wpaVar.c0(message11.id);
+                        wpaVar.h0(message11.id, r1);
+                        i15++;
+                        i = i16;
                     }
-                    epaVar.getNotificationCenter().k(23, Integer.valueOf(message3.id));
-                    epaVar.c0(message3.id);
-                    epaVar.h0(message3.id, r6);
                     break;
                 }
+                break;
+            case 1:
+                wpa wpaVar11 = (wpa) this.b;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) this.c;
+                TLRPC.Message message12 = (TLRPC.Message) this.h;
+                TLObject tLObject2 = (TLObject) this.d;
+                vh7 vh7Var5 = (vh7) this.n;
+                boolean z10 = this.e;
+                TLMethod tLMethod4 = (TLMethod) this.f;
+                if (tL_error4 == null) {
+                    String str3 = message12.attachPath;
+                    TLRPC.Updates updates2 = (TLRPC.Updates) tLObject2;
+                    ArrayList<x9c> arrayList15 = updates2.updates;
+                    message12.send_state = 0;
+                    ArrayList arrayList16 = new ArrayList();
+                    arrayList16.add(message12);
+                    wpaVar11.getMessagesStorage().o1(arrayList16, false, true, false, 0, false, 0, 0L);
+                    u2e u2eVar = wpaVar11.getMessagesController().m4;
+                    TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) u2eVar.e.f(u2e.q(message12.id, -message12.dialog_id));
+                    if (tL_forumTopic != null) {
+                        tL_forumTopic.topMessage = message12;
+                        u2eVar.z(-message12.dialog_id, true);
+                    }
+                    Utilities.d.b(new fpa(wpaVar11, updates2, message12, z10, (byte) 0));
+                    break;
+                } else {
+                    dl.c0(wpaVar11.currentAccount, tL_error4, null, tLMethod4, new Object[0]);
+                    wpaVar11.h0(message12.id, z10);
+                    wpaVar11.k0(vh7Var5);
+                    break;
+                }
+            case 2:
+                ((uk2) this.b).l0((TLRPC.TL_error) this.c, (TLObject) this.d, (int[]) this.n, (ArrayList) this.h, this.e, (TLRPC.User) this.f);
+                break;
+            case 3:
+                s35 s35Var = (s35) this.b;
+                o35 o35Var = (o35) this.c;
+                boolean z11 = this.e;
+                int[] iArr4 = (int[]) this.d;
+                o35 o35Var2 = (o35) this.h;
+                r35[] r35VarArr = (r35[]) this.n;
+                Object[] objArr3 = (Object[]) this.f;
+                ArrayList arrayList17 = s35Var.c;
+                s35Var.f = false;
+                if (o35Var != null && (z11 || iArr4.length > 0)) {
+                    if (o35Var2 != null) {
+                        s35Var.d = o35Var;
+                    }
+                    for (int i17 = 0; i17 < r35VarArr.length; i17++) {
+                        if (arrayList17.contains(r35VarArr[i17])) {
+                            r35 r35Var = r35VarArr[i17];
+                            Object obj = objArr3[i17];
+                            r35Var.a(o35Var, iArr4);
+                        }
+                    }
+                    for (r35 r35Var2 : (r35[]) arrayList17.toArray(new r35[0])) {
+                        int i18 = 0;
+                        while (true) {
+                            if (i18 >= r35VarArr.length) {
+                                i18 = -1;
+                            } else if (r35VarArr[i18] != r35Var2) {
+                                i18++;
+                            }
+                        }
+                        if (i18 < 0 && arrayList17.contains(r35Var2)) {
+                            r35Var2.a(o35Var, iArr4);
+                        }
+                    }
+                }
+                s35Var.e();
+                break;
+            case 4:
+                ie7 ie7Var = (ie7) this.b;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) this.c;
+                TLObject tLObject3 = (TLObject) this.d;
+                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.h;
+                boolean z12 = this.e;
+                TLRPC.User user = (TLRPC.User) this.n;
+                v8d v8dVar = (v8d) this.f;
+                int i19 = ie7Var.k;
+                ArrayList arrayList18 = ie7Var.e;
+                e eVar = ie7Var.g;
+                if (eVar != null && eVar.getParentActivity() != null) {
+                    if (tL_error5 != null) {
+                        dl.c0(i19, tL_error5, eVar, v8dVar, new Object[0]);
+                        break;
+                    } else {
+                        TLRPC.TL_updates tL_updates = (TLRPC.TL_updates) tLObject3;
+                        if (!tL_updates.chats.isEmpty()) {
+                            kq7.w1(i19).j3(0, tL_updates.chats.get(0).id, true);
+                        }
+                        int i20 = 0;
+                        while (true) {
+                            if (i20 < arrayList18.size()) {
+                                if (((TLRPC.TL_chatInviteImporter) arrayList18.get(i20)).user_id == tL_chatInviteImporter.user_id) {
+                                    arrayList18.remove(i20);
+                                } else {
+                                    i20++;
+                                }
+                            }
+                        }
+                        be7 be7Var = ie7Var.f;
+                        ie7 ie7Var2 = be7Var.c;
+                        int i21 = 0;
+                        while (true) {
+                            arrayList6 = ie7Var2.c;
+                            if (i21 < arrayList6.size()) {
+                                z4 = z6;
+                                ie7 ie7Var3 = ie7Var2;
+                                int i22 = i21;
+                                if (((TLRPC.TL_chatInviteImporter) arrayList6.get(i21)).user_id == tL_chatInviteImporter.user_id) {
+                                    i7 = i22;
+                                } else {
+                                    i21 = i22 + 1;
+                                    ie7Var2 = ie7Var3;
+                                    z6 = z4;
+                                }
+                            } else {
+                                z4 = z6;
+                                i7 = -1;
+                            }
+                        }
+                        if (i7 >= 0) {
+                            arrayList6.remove(i7);
+                            be7Var.s((!be7Var.c.B ? 1 : 0) + i7);
+                            if (arrayList6.isEmpty()) {
+                                z5 = z4;
+                                be7Var.s(z5 ? 1 : 0);
+                                ie7Var.f(ie7Var.t, false, z5);
+                                if (z12) {
+                                    c51 c51Var = new c51(eVar.getParentActivity(), eVar.getResourceProvider());
+                                    vg0 vg0Var = c51Var.a;
+                                    vg0Var.setRoundRadius(an.M(15.0f));
+                                    vg0Var.g(user, new je0(0, user));
+                                    String k = zfe.k(user, true);
+                                    String a0 = ie7Var.a ? qo6.a0("HasBeenAddedToChannel", null, 2131749006, k) : qo6.a0("HasBeenAddedToGroup", null, 2131749005, k);
+                                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
+                                    int indexOf = a0.indexOf(k);
+                                    spannableStringBuilder.setSpan(new ice(an.o()), indexOf, k.length() + indexOf, 18);
+                                    c51Var.b.setText(spannableStringBuilder);
+                                    if (arrayList18.isEmpty()) {
+                                        q51.g(eVar, c51Var, 2750).j();
+                                    } else {
+                                        q51.f(ie7Var.h, c51Var, 2750).j();
+                                    }
+                                }
+                                s6 y = eVar.getActionBar().y();
+                                if (!TextUtils.isEmpty(ie7Var.t) && ie7Var.l) {
+                                    y.i(0).setVisibility(arrayList18.isEmpty() ? 8 : 0);
+                                    break;
+                                }
+                            }
+                        }
+                        z5 = z4;
+                        ie7Var.f(ie7Var.t, false, z5);
+                        if (z12) {
+                        }
+                        s6 y2 = eVar.getActionBar().y();
+                        if (!TextUtils.isEmpty(ie7Var.t)) {
+                        }
+                    }
+                }
+                break;
+            case 5:
+                c4b c4bVar = (c4b) this.b;
+                TLObject tLObject4 = (TLObject) this.d;
+                TL_account.inputSimStatus inputsimstatus = (TL_account.inputSimStatus) this.h;
+                rx9 rx9Var = (rx9) this.n;
+                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) this.c;
+                boolean z13 = this.e;
+                String str4 = (String) this.f;
+                String str5 = "none";
+                if (tLObject4 instanceof TLRPC.Updates) {
+                    Utilities.d.b(new ixa((Object) c4bVar, inputsimstatus.matched_subscription_id, tLObject4, (Object) str5, (byte) 5));
+                    rx9Var.a("ok");
+                    break;
+                } else {
+                    String str6 = tL_error6 != null ? tL_error6.text : null;
+                    c4bVar.v("confirmSimBindNative error " + str6);
+                    Utilities.d.b(new kta(b2, c4bVar, tL_error6, str5));
+                    if (!"SIM_BIND_STORE_FAILED".equals(str6) || !z13) {
+                        if ("SIM_BIND_STRONG_PRIMARY_EXISTS".equals(str6)) {
+                            rx9Var.a("strong_primary");
+                            break;
+                        } else if (!"SIM_BIND_NATIVE_REJECTED".equals(str6) && !"SIM_BIND_UNAVAILABLE".equals(str6)) {
+                            if (str6 == null) {
+                                str6 = "error";
+                            }
+                            rx9Var.a(str6);
+                            break;
+                        } else {
+                            rx9Var.a("fallback");
+                            break;
+                        }
+                    } else {
+                        c4bVar.u(null);
+                        Utilities.d.c(new l69(c4bVar, str4, inputsimstatus, rx9Var), 2000L);
+                        break;
+                    }
+                }
+            case 6:
+                File file = (File) this.b;
+                ArrayList arrayList19 = (ArrayList) this.h;
+                e eVar2 = (e) this.c;
+                rx1 rx1Var = (rx1) this.d;
+                TLRPC.Document document = (TLRPC.Document) this.n;
+                boolean z14 = this.e;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.f;
+                arrayList19.add(new t17(0, file.getAbsolutePath(), 0, false, 0, 0));
+                PhotoViewer.s0().U1(eVar2.getParentActivity(), null, eVar2.getResourceProvider());
+                PhotoViewer.s0().p1(arrayList19, 0, 11, false, new rnb(), rx1Var);
+                PhotoViewer.s0().V(document, z14 ? document : null, false, null);
+                h13.e().T = z14 ? tL_messages_stickerSet : null;
+                break;
+            default:
+                ((ybe) this.b).B0((TLRPC.TL_error) this.c, this.e, (TLObject) this.d, (byte[]) this.h, (String) this.n, (TL_account.passwordInputSettings) this.f);
                 break;
         }
     }
 
-    public /* synthetic */ hoa(epa epaVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, qh7 qh7Var, HashMap hashMap, String str, TLMethod tLMethod) {
-        this.b = epaVar;
-        this.c = z;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = qh7Var;
-        this.n = hashMap;
-        this.r = str;
-        this.s = tLMethod;
+    public /* synthetic */ hoa(s35 s35Var, o35 o35Var, boolean z, int[] iArr, o35 o35Var2, r35[] r35VarArr, o35 o35Var3, Object[] objArr) {
+        this.b = s35Var;
+        this.c = o35Var;
+        this.e = z;
+        this.d = iArr;
+        this.h = o35Var2;
+        this.n = r35VarArr;
+        this.f = objArr;
+    }
+
+    public /* synthetic */ hoa(ie7 ie7Var, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, v8d v8dVar) {
+        this.b = ie7Var;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.h = tL_chatInviteImporter;
+        this.e = z;
+        this.n = user;
+        this.f = v8dVar;
+    }
+
+    public /* synthetic */ hoa(wpa wpaVar, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, ArrayList arrayList, ArrayList arrayList2, TLMethod tLMethod) {
+        this.b = wpaVar;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = z;
+        this.h = arrayList;
+        this.n = arrayList2;
+        this.f = tLMethod;
+    }
+
+    public /* synthetic */ hoa(wpa wpaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, vh7 vh7Var, String str, HashMap hashMap, boolean z, TLMethod tLMethod) {
+        this.b = wpaVar;
+        this.c = tL_error;
+        this.h = message;
+        this.d = tLObject;
+        this.n = vh7Var;
+        this.e = z;
+        this.f = tLMethod;
+    }
+
+    public /* synthetic */ hoa(c4b c4bVar, TLObject tLObject, TL_account.inputSimStatus inputsimstatus, rx9 rx9Var, TLRPC.TL_error tL_error, boolean z, String str) {
+        this.b = c4bVar;
+        this.d = tLObject;
+        this.h = inputsimstatus;
+        this.n = rx9Var;
+        this.c = tL_error;
+        this.e = z;
+        this.f = str;
+    }
+
+    public /* synthetic */ hoa(ybe ybeVar, TLRPC.TL_error tL_error, boolean z, TLObject tLObject, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings) {
+        this.b = ybeVar;
+        this.c = tL_error;
+        this.e = z;
+        this.d = tLObject;
+        this.h = bArr;
+        this.n = str;
+        this.f = passwordinputsettings;
+    }
+
+    public /* synthetic */ hoa(File file, ArrayList arrayList, e eVar, rx1 rx1Var, TLRPC.Document document, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.b = file;
+        this.h = arrayList;
+        this.c = eVar;
+        this.d = rx1Var;
+        this.n = document;
+        this.e = z;
+        this.f = tL_messages_stickerSet;
     }
 }

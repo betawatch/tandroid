@@ -1,29 +1,281 @@
 // default package
 
-import org.webrtc.RenderSynchronizer;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RenderSynchronizer b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class yq9 extends x06 {
+    public static final yq9 h = new yq9(null, new Object[0], 0);
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient int f;
 
-    public /* synthetic */ yq9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
+    public yq9(Object obj, Object[] objArr, int i) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                renderSynchronizer.lambda$registerListener$1();
-                break;
-            default:
-                renderSynchronizer.lambda$new$0();
-                break;
+    public static yq9 j(int i, Object[] objArr, jr jrVar) {
+        if (i == 0) {
+            return h;
         }
+        if (i == 1) {
+            Objects.requireNonNull(objArr[0]);
+            Objects.requireNonNull(objArr[1]);
+            return new yq9(null, objArr, 1);
+        }
+        i4h.m(i, objArr.length >> 1);
+        Object k = k(objArr, i, f16.o(i), 0);
+        if (k instanceof Object[]) {
+            Object[] objArr2 = (Object[]) k;
+            w06 w06Var = (w06) objArr2[2];
+            if (jrVar == null) {
+                throw w06Var.a();
+            }
+            jrVar.d = w06Var;
+            Object obj = objArr2[0];
+            int intValue = ((Integer) objArr2[1]).intValue();
+            objArr = Arrays.copyOf(objArr, intValue << 1);
+            k = obj;
+            i = intValue;
+        }
+        return new yq9(k, objArr, i);
+    }
+
+    public static Object k(Object[] objArr, int i, int i2, int i3) {
+        int i4;
+        w06 w06Var = null;
+        int i5 = 1;
+        if (i == 1) {
+            Objects.requireNonNull(objArr[i3]);
+            Objects.requireNonNull(objArr[i3 ^ 1]);
+            return null;
+        }
+        int i6 = i2 - 1;
+        if (i2 <= 128) {
+            byte[] bArr = new byte[i2];
+            Arrays.fill(bArr, (byte) -1);
+            int i7 = 0;
+            for (int i8 = 0; i8 < i; i8++) {
+                int i9 = (i8 << 1) + i3;
+                int i10 = (i7 << 1) + i3;
+                Object obj = objArr[i9];
+                Objects.requireNonNull(obj);
+                Object obj2 = objArr[i9 ^ 1];
+                Objects.requireNonNull(obj2);
+                int a = awg.a(obj.hashCode());
+                while (true) {
+                    int i11 = a & i6;
+                    int i12 = bArr[i11] & 255;
+                    if (i12 == 255) {
+                        bArr[i11] = (byte) i10;
+                        if (i7 < i8) {
+                            objArr[i10] = obj;
+                            objArr[i10 ^ 1] = obj2;
+                        }
+                        i7++;
+                    } else {
+                        if (obj.equals(objArr[i12])) {
+                            int i13 = i12 ^ 1;
+                            Object obj3 = objArr[i13];
+                            Objects.requireNonNull(obj3);
+                            w06Var = new w06(obj, obj2, obj3);
+                            objArr[i13] = obj2;
+                            break;
+                        }
+                        a = i11 + 1;
+                    }
+                }
+            }
+            return i7 == i ? bArr : new Object[]{bArr, Integer.valueOf(i7), w06Var};
+        }
+        if (i2 <= 32768) {
+            short[] sArr = new short[i2];
+            Arrays.fill(sArr, (short) -1);
+            int i14 = 0;
+            for (int i15 = 0; i15 < i; i15++) {
+                int i16 = (i15 << 1) + i3;
+                int i17 = (i14 << 1) + i3;
+                Object obj4 = objArr[i16];
+                Objects.requireNonNull(obj4);
+                Object obj5 = objArr[i16 ^ 1];
+                Objects.requireNonNull(obj5);
+                int a2 = awg.a(obj4.hashCode());
+                while (true) {
+                    int i18 = a2 & i6;
+                    int i19 = sArr[i18] & 65535;
+                    if (i19 == 65535) {
+                        sArr[i18] = (short) i17;
+                        if (i14 < i15) {
+                            objArr[i17] = obj4;
+                            objArr[i17 ^ 1] = obj5;
+                        }
+                        i14++;
+                    } else {
+                        if (obj4.equals(objArr[i19])) {
+                            int i20 = i19 ^ 1;
+                            Object obj6 = objArr[i20];
+                            Objects.requireNonNull(obj6);
+                            w06Var = new w06(obj4, obj5, obj6);
+                            objArr[i20] = obj5;
+                            break;
+                        }
+                        a2 = i18 + 1;
+                    }
+                }
+            }
+            return i14 == i ? sArr : new Object[]{sArr, Integer.valueOf(i14), w06Var};
+        }
+        int[] iArr = new int[i2];
+        Arrays.fill(iArr, -1);
+        int i21 = 0;
+        int i22 = 0;
+        while (i21 < i) {
+            int i23 = (i21 << 1) + i3;
+            int i24 = (i22 << 1) + i3;
+            Object obj7 = objArr[i23];
+            Objects.requireNonNull(obj7);
+            Object obj8 = objArr[i23 ^ i5];
+            Objects.requireNonNull(obj8);
+            int a3 = awg.a(obj7.hashCode());
+            while (true) {
+                int i25 = a3 & i6;
+                int i26 = iArr[i25];
+                if (i26 == -1) {
+                    iArr[i25] = i24;
+                    if (i22 < i21) {
+                        objArr[i24] = obj7;
+                        objArr[i24 ^ 1] = obj8;
+                    }
+                    i22++;
+                    i4 = i5;
+                } else {
+                    i4 = i5;
+                    if (obj7.equals(objArr[i26])) {
+                        int i27 = i26 ^ 1;
+                        Object obj9 = objArr[i27];
+                        Objects.requireNonNull(obj9);
+                        w06Var = new w06(obj7, obj8, obj9);
+                        objArr[i27] = obj8;
+                        break;
+                    }
+                    a3 = i25 + 1;
+                    i5 = i4;
+                }
+            }
+            i21++;
+            i5 = i4;
+        }
+        int i28 = i5;
+        if (i22 == i) {
+            return iArr;
+        }
+        Integer valueOf = Integer.valueOf(i22);
+        Object[] objArr2 = new Object[3];
+        objArr2[0] = iArr;
+        objArr2[i28] = valueOf;
+        objArr2[2] = w06Var;
+        return objArr2;
+    }
+
+    public static Object l(Object obj, Object[] objArr, int i, int i2, Object obj2) {
+        if (obj2 == null) {
+            return null;
+        }
+        if (i == 1) {
+            Object obj3 = objArr[i2];
+            Objects.requireNonNull(obj3);
+            if (!obj3.equals(obj2)) {
+                return null;
+            }
+            Object obj4 = objArr[i2 ^ 1];
+            Objects.requireNonNull(obj4);
+            return obj4;
+        }
+        if (obj == null) {
+            return null;
+        }
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length - 1;
+            int a = awg.a(obj2.hashCode());
+            while (true) {
+                int i3 = a & length;
+                int i4 = bArr[i3] & 255;
+                if (i4 == 255) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i4])) {
+                    return objArr[i4 ^ 1];
+                }
+                a = i3 + 1;
+            }
+        } else if (obj instanceof short[]) {
+            short[] sArr = (short[]) obj;
+            int length2 = sArr.length - 1;
+            int a2 = awg.a(obj2.hashCode());
+            while (true) {
+                int i5 = a2 & length2;
+                int i6 = sArr[i5] & 65535;
+                if (i6 == 65535) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i6])) {
+                    return objArr[i6 ^ 1];
+                }
+                a2 = i5 + 1;
+            }
+        } else {
+            int[] iArr = (int[]) obj;
+            int length3 = iArr.length - 1;
+            int a3 = awg.a(obj2.hashCode());
+            while (true) {
+                int i7 = a3 & length3;
+                int i8 = iArr[i7];
+                if (i8 == -1) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i8])) {
+                    return objArr[i8 ^ 1];
+                }
+                a3 = i7 + 1;
+            }
+        }
+    }
+
+    @Override // x06
+    public final f16 c() {
+        return new vq9(this, this.e, 0, this.f);
+    }
+
+    @Override // x06
+    public final f16 d() {
+        return new wq9(this, new xq9(0, this.f, this.e));
+    }
+
+    @Override // x06
+    public final o06 e() {
+        return new xq9(1, this.f, this.e);
+    }
+
+    @Override // x06
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // x06, java.util.Map
+    public final Object get(Object obj) {
+        Object l = l(this.d, this.e, this.f, 0, obj);
+        if (l == null) {
+            return null;
+        }
+        return l;
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return this.f;
     }
 }

@@ -1,91 +1,130 @@
 // default package
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.widget.CheckBox;
 import android.widget.ImageButton;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class o87 extends j87 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final h6 H;
-    public final /* synthetic */ p87 I;
-    public final View z;
+public final class o87 extends cr {
+    public l97 H;
+    public final long I;
+    public long J;
+    public final c1 K;
+    public final n97 f;
+    public final p77 h;
+    public final Context n;
+    public f97 r;
+    public ArrayList s;
+    public n87 w;
+    public RecyclerView x;
+    public boolean y;
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public o87(p87 p87Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
-        this.I = p87Var;
-        r87 r87Var = p87Var.x;
-        this.H = new h6(this, (byte) 12);
-        this.z = view;
-        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
-        this.B = progressBar;
-        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
-        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
-        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
-        this.E = checkBox;
-        Context context = r87Var.H;
-        Drawable a = fee.a(context, R.drawable.mr_cast_checkbox);
-        if (vgf.h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
-        }
-        checkBox.setButtonDrawable(a);
-        vgf.i(context, progressBar);
-        this.F = vgf.c(context);
-        Resources resources = context.getResources();
-        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-        TypedValue typedValue = new TypedValue();
-        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
-        this.G = (int) typedValue.getDimension(displayMetrics);
+    public o87(Context context) {
+        super(r3, r0 == 0 ? k1h.e(r3) : r0);
+        ContextThemeWrapper a = k1h.a(context, false);
+        int g = k1h.g(a, R.attr.mediaRouteTheme);
+        this.r = f97.c;
+        this.K = new c1(this, (byte) 8);
+        Context context2 = getContext();
+        this.f = n97.d(context2);
+        this.h = new p77(this, (byte) 2);
+        this.n = context2;
+        this.I = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
     }
 
-    public final boolean v(e97 e97Var) {
-        if (!e97Var.g()) {
-            ci3 b = this.I.x.r.b(e97Var);
-            if (b == null) {
-                return false;
+    public final void e() {
+        if (this.H == null && this.y) {
+            this.f.getClass();
+            n97.b();
+            ArrayList arrayList = new ArrayList(n97.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                l97 l97Var = (l97) arrayList.get(i);
+                if (l97Var.d() || !l97Var.g || !l97Var.h(this.r)) {
+                    arrayList.remove(i);
+                }
+                size = i;
             }
-            t87 t87Var = (t87) b.a;
-            if ((t87Var != null ? t87Var.b : 1) != 3) {
-                return false;
+            Collections.sort(arrayList, r77.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
+            long j = this.I;
+            if (uptimeMillis < j) {
+                c1 c1Var = this.K;
+                c1Var.removeMessages(1);
+                c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
+            } else {
+                this.J = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
             }
         }
-        return true;
     }
 
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
+    public final void f(f97 f97Var) {
+        if (f97Var == null) {
+            po6.j("selector must not be null");
+            return;
         }
-        if (z2) {
-            this.I.D(z ? this.G : 0, this.D);
+        if (this.r.equals(f97Var)) {
+            return;
         }
+        this.r = f97Var;
+        if (this.y) {
+            n97 n97Var = this.f;
+            p77 p77Var = this.h;
+            n97Var.h(p77Var);
+            n97Var.a(f97Var, p77Var, 1);
+        }
+        e();
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
+    }
+
+    @Override // cr, cv2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_picker_dialog);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        decorView.setBackgroundColor(context.getColor(k1h.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new h6(this, (byte) 9));
+        this.w = new n87(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new xh6());
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : g1h.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.K.removeMessages(1);
     }
 }

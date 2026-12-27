@@ -1,50 +1,83 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class nmd {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class nmd extends oe4 {
+    public final Rect o;
+    public final /* synthetic */ pmd p;
 
-    public static boolean a(yd8 yd8Var) {
-        String n = yd8Var.n(StandardCharsets.UTF_8);
-        return n != null && n.startsWith("WEBVTT");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nmd(pmd pmdVar, pmd pmdVar2) {
+        super(pmdVar2);
+        this.p = pmdVar;
+        this.o = new Rect();
     }
 
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
-        }
-        throw new NumberFormatException("Percentages must end with %");
-    }
-
-    public static long c(String str) {
-        String str2 = swc.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
-        }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() != 3) {
-                to6.k("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
+    @Override // oe4
+    public final int g(float f, float f2) {
+        int i;
+        pmd pmdVar = this.p;
+        int childCount = pmdVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            imd e = pmdVar.e(i2);
+            if (e.k > 0 && (i = e.l) > 0) {
+                if (f >= e.p && f < r5 + r3) {
+                    if (f2 >= e.q && f2 < r2 + i) {
+                        return i2;
+                    }
+                }
             }
-            j2 += Long.parseLong(trim);
         }
-        return j2 * 1000;
+        return TLObject.FLAG_31;
     }
 
-    public static void d(yd8 yd8Var) {
-        int i = yd8Var.b;
-        if (a(yd8Var)) {
-            return;
+    @Override // oe4
+    public final void h(ArrayList arrayList) {
+        pmd pmdVar = this.p;
+        int childCount = pmdVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            imd e = pmdVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
         }
-        yd8Var.N(i);
-        throw be8.a("Expected WEBVTT. Got " + yd8Var.n(StandardCharsets.UTF_8), null);
+    }
+
+    @Override // oe4
+    public final void l(int i, v4 v4Var) {
+        Rect rect = this.o;
+        if (i >= 0) {
+            pmd pmdVar = this.p;
+            if (i < pmdVar.getChildCount()) {
+                imd e = pmdVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                hmd hmdVar = e.b;
+                CharSequence text = hmdVar != null ? hmdVar.getText() : null;
+                if (text == null || text.length() == 0) {
+                    text = " ";
+                }
+                v4Var.o(text);
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell == null || !pagetablecell.header) {
+                    return;
+                }
+                v4Var.k(true);
+                return;
+            }
+        }
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

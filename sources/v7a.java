@@ -1,20 +1,28 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import org.telegram.messenger.voip.Instance;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class v7a extends ViewOutlineProvider {
-    public final /* synthetic */ f8a a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class v7a implements Instance.OnStateUpdatedListener {
+    public final /* synthetic */ x7a a;
 
-    public v7a(f8a f8aVar) {
-        this.a = f8aVar;
+    public v7a(x7a x7aVar) {
+        this.a = x7aVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.X) * cn.M(12.0f));
+    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
+    public final void onStateUpdated(int i, boolean z) {
+        mk4.b("[LivePlayer] connectionState = " + i);
+        x7a x7aVar = this.a;
+        boolean z2 = true;
+        if (i != 3 && i != 1 && i != 2) {
+            z2 = false;
+        }
+        if (x7aVar.J == z2) {
+            return;
+        }
+        x7aVar.J = z2;
+        an.h3(new wm6(x7aVar, (byte) 3));
     }
 }

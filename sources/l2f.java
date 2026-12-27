@@ -1,95 +1,132 @@
 // default package
 
-import java.io.IOException;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* loaded from: classes.dex */
-public final class l2f extends eae {
-    private static volatile ike zzbg;
-    private static final l2f zzbir;
-    private vbe zzbiq = hle.c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class l2f {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
 
-    static {
-        l2f l2fVar = new l2f();
-        zzbir = l2fVar;
-        eae.c(l2f.class, l2fVar);
-    }
-
-    public static l2f f() {
-        return zzbir;
-    }
-
-    public static l2f g(byte[] bArr) {
-        eae eaeVar = (eae) zzbir.a(4);
-        try {
-            ble bleVar = ble.c;
-            bleVar.getClass();
-            bleVar.a(eaeVar.getClass()).c(eaeVar, bArr, 0, bArr.length, new d2e());
-            bleVar.a(eaeVar.getClass()).b(eaeVar);
-            if (eaeVar.zzex != 0) {
-                throw new RuntimeException();
-            }
-            boolean z = true;
-            byte byteValue = ((Byte) eaeVar.a(1)).byteValue();
-            if (byteValue != 1) {
-                if (byteValue == 0) {
-                    z = false;
-                } else {
-                    z = bleVar.a(eaeVar.getClass()).g(eaeVar);
-                    eaeVar.a(2);
-                }
-            }
-            if (z) {
-                return (l2f) eaeVar;
-            }
-            throw new ece(new qu2().getMessage());
-        } catch (IOException e) {
-            if (e.getCause() instanceof ece) {
-                throw ((ece) e.getCause());
-            }
-            throw new ece(e.getMessage());
-        } catch (IndexOutOfBoundsException unused) {
-            throw ece.a();
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
+    
+        if (r1 == false) goto L36;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(File file, File file2) {
+        boolean z = false;
+        if (file == null) {
+            return false;
         }
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [ike, java.lang.Object] */
-    @Override // eae
-    public final Object a(int i) {
-        ike ikeVar;
-        switch (v2f.a[i - 1]) {
-            case 1:
-                return new l2f();
-            case 2:
-                return new i2f(zzbir);
-            case 3:
-                return new nle(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", k2f.class});
-            case 4:
-                return zzbir;
-            case 5:
-                ike ikeVar2 = zzbg;
-                if (ikeVar2 != null) {
-                    return ikeVar2;
-                }
-                synchronized (l2f.class) {
-                    ike ikeVar3 = zzbg;
-                    ikeVar = ikeVar3;
-                    if (ikeVar3 == null) {
-                        ?? daeVar = new dae();
-                        zzbg = daeVar;
-                        ikeVar = daeVar;
+        if (file.equals(file2)) {
+            return true;
+        }
+        synchronized (b) {
+            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
+            try {
+                FileInputStream fileInputStream = new FileInputStream(file);
+                try {
+                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
+                    try {
+                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                        fileOutputStream.getFD().sync();
+                        fileOutputStream.close();
+                        fileInputStream.close();
+                        z = file3.renameTo(file2);
+                    } finally {
                     }
+                } finally {
                 }
-                return ikeVar;
-            case 6:
-                return (byte) 1;
-            default:
-                pod.b();
-            case 7:
-                return null;
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
+            }
+        }
+        return z;
+    }
+
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
+        }
+        if (str == null) {
+            return new File(file, ".none");
+        }
+        File file2 = new File(file, str);
+        if (file2.exists()) {
+            return file2;
+        }
+        synchronized (b) {
+            File file3 = new File(a.h(), str);
+            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
         }
     }
 
-    public final vbe e() {
-        return this.zzbiq;
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
+    
+        if (r0 == false) goto L28;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        boolean z = false;
+        if (bitmap == null) {
+            return false;
+        }
+        synchronized (b) {
+            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                try {
+                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                        fileOutputStream.close();
+                        return false;
+                    }
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    z = file2.renameTo(file);
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
+            }
+        }
+    }
+
+    public static File d(String str) {
+        String str2;
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
+        } else {
+            str2 = Utilities.a(str) + ".wp";
+        }
+        return b(str2);
+    }
+
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        return b(str);
     }
 }

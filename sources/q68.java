@@ -1,238 +1,159 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class q68 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final int k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final boolean o;
-    public final boolean p;
-    public final int q;
+    public transient Object[] a;
+    public transient int[] b;
+    public transient int c;
+    public transient int[] d;
+    public transient long[] e;
+    public transient float f;
+    public transient int g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v4, types: [int] */
-    /* JADX WARN: Type inference failed for: r8v5 */
-    /* JADX WARN: Type inference failed for: r8v6 */
-    public q68(p68 p68Var) {
-        int i;
-        int i2;
-        boolean z;
-        ?? r8;
-        boolean z2;
-        boolean e;
-        boolean z3;
-        boolean z4;
-        byte b;
-        byte b2;
-        byte b3;
-        boolean z5;
-        byte b4 = p68Var.a;
-        ByteBuffer byteBuffer = p68Var.b;
-        boolean z6 = true;
-        tjf.f(b4 == 1);
-        int remaining = byteBuffer.remaining();
-        byte[] bArr = new byte[remaining];
-        byteBuffer.asReadOnlyBuffer().get(bArr);
-        bh1 bh1Var = new bh1(remaining, bArr);
-        this.g = bh1Var.f(3);
-        bh1Var.m();
-        boolean e2 = bh1Var.e();
-        this.a = e2;
-        if (e2) {
-            i2 = bh1Var.f(5);
-            this.b = false;
-            this.j = false;
-            r8 = 0;
-            i = 0;
-        } else {
-            if (bh1Var.e()) {
-                bh1Var.n(64);
-                if (bh1Var.e()) {
-                    int i3 = 0;
-                    while (!bh1Var.e()) {
-                        i3++;
-                    }
-                    if (i3 < 32) {
-                        bh1Var.n(i3);
-                    }
-                }
-                boolean e3 = bh1Var.e();
-                this.b = e3;
-                if (e3) {
-                    bh1Var.n(47);
-                }
-            } else {
-                this.b = false;
+    public final void a(int i) {
+        if (i > this.e.length) {
+            f(i);
+        }
+        if (i >= this.g) {
+            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
+        }
+    }
+
+    public final int b(Object obj) {
+        int c = c(obj);
+        if (c == -1) {
+            return 0;
+        }
+        return this.b[c];
+    }
+
+    public final int c(Object obj) {
+        int b = awg.b(obj);
+        int i = this.d[(r1.length - 1) & b];
+        while (i != -1) {
+            long j = this.e[i];
+            if (((int) (j >>> 32)) == b && z2h.a(obj, this.a[i])) {
+                return i;
             }
-            this.j = bh1Var.e();
-            int f = bh1Var.f(5);
-            int i4 = 0;
-            int i5 = 0;
-            boolean z7 = false;
-            i = 0;
-            while (i5 <= f) {
-                bh1Var.n(12);
-                if (i5 == 0) {
-                    i4 = bh1Var.f(5);
-                    z = z7;
-                    if (i4 > 7) {
-                        z = bh1Var.e();
-                    }
+            i = (int) j;
+        }
+        return -1;
+    }
+
+    public final void d(int i) {
+        i4h.e("Initial capacity must be non-negative", i >= 0);
+        int max = Math.max(i, 2);
+        int highestOneBit = Integer.highestOneBit(max);
+        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
+            highestOneBit = TLObject.FLAG_30;
+        }
+        int[] iArr = new int[highestOneBit];
+        Arrays.fill(iArr, -1);
+        this.d = iArr;
+        this.f = 1.0f;
+        this.a = new Object[i];
+        this.b = new int[i];
+        long[] jArr = new long[i];
+        Arrays.fill(jArr, -1L);
+        this.e = jArr;
+        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
+    }
+
+    public final void e(int i, Object obj) {
+        long j;
+        if (i <= 0) {
+            po6.j(ayb.i(i, "count must be positive but was: "));
+            return;
+        }
+        long[] jArr = this.e;
+        Object[] objArr = this.a;
+        int[] iArr = this.b;
+        int b = awg.b(obj);
+        int[] iArr2 = this.d;
+        int length = (iArr2.length - 1) & b;
+        int i2 = this.c;
+        int i3 = iArr2[length];
+        if (i3 == -1) {
+            iArr2[length] = i2;
+            j = 4294967295L;
+        } else {
+            while (true) {
+                long j2 = jArr[i3];
+                j = 4294967295L;
+                if (((int) (j2 >>> 32)) == b && z2h.a(obj, objArr[i3])) {
+                    int i4 = iArr[i3];
+                    iArr[i3] = i;
+                    return;
                 } else {
-                    z = z7;
-                    if (bh1Var.f(5) > 7) {
-                        bh1Var.m();
-                        z = z7;
+                    int i5 = (int) j2;
+                    if (i5 == -1) {
+                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
+                        break;
                     }
+                    i3 = i5;
                 }
-                if (this.b) {
-                    bh1Var.m();
-                }
-                if (this.j && bh1Var.e()) {
-                    if (i5 == 0) {
-                        i = bh1Var.f(4);
-                    } else {
-                        bh1Var.n(4);
-                    }
-                }
-                i5++;
-                z7 = z;
-            }
-            i2 = i4;
-            r8 = z7;
-        }
-        int f2 = bh1Var.f(4);
-        int f3 = bh1Var.f(4);
-        bh1Var.n(f2 + 1);
-        bh1Var.n(f3 + 1);
-        if (this.a) {
-            this.c = false;
-            z2 = false;
-        } else {
-            z2 = bh1Var.e();
-            this.c = z2;
-        }
-        if (z2) {
-            bh1Var.n(4);
-            bh1Var.n(3);
-        }
-        bh1Var.n(3);
-        if (this.a) {
-            this.e = true;
-            this.d = true;
-            this.f = 0;
-        } else {
-            bh1Var.n(4);
-            boolean e4 = bh1Var.e();
-            if (e4) {
-                bh1Var.n(2);
-            }
-            if (bh1Var.e()) {
-                this.d = true;
-                e = true;
-            } else {
-                e = bh1Var.e();
-                this.d = e;
-            }
-            if (!e) {
-                this.e = true;
-            } else if (bh1Var.e()) {
-                this.e = true;
-            } else {
-                this.e = bh1Var.e();
-            }
-            if (e4) {
-                this.f = bh1Var.f(3) + 1;
-            } else {
-                this.f = 0;
             }
         }
-        this.h = i2;
-        this.i = r8;
-        this.k = i;
-        bh1Var.n(3);
-        boolean e5 = bh1Var.e();
-        this.l = e5;
-        if (this.g == 2 && e5) {
-            z3 = bh1Var.e();
-            this.m = z3;
-        } else {
-            this.m = false;
-            z3 = false;
+        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i2 == Integer.MAX_VALUE) {
+            dld.b("Cannot contain more than Integer.MAX_VALUE elements!");
+            return;
         }
-        if (this.g != 1) {
-            z4 = bh1Var.e();
-            this.n = z4;
-        } else {
-            this.n = false;
-            z4 = false;
-        }
-        if (bh1Var.e()) {
-            b2 = (byte) bh1Var.f(8);
-            b3 = (byte) bh1Var.f(8);
-            b = (byte) bh1Var.f(8);
-        } else {
-            b = 0;
-            b2 = 0;
-            b3 = 0;
-        }
-        if (z4) {
-            bh1Var.m();
-            this.o = false;
-            this.p = false;
-            this.q = 0;
-        } else if (b2 == 1 && b3 == 13 && b == 0) {
-            this.o = false;
-            this.p = false;
-            this.q = 0;
-        } else {
-            bh1Var.m();
-            int i6 = this.g;
-            if (i6 == 0) {
-                this.o = true;
-                this.p = true;
-                z5 = true;
-            } else if (i6 == 1) {
-                this.o = false;
-                this.p = false;
-                z5 = false;
-                z6 = false;
-            } else {
-                if (z3) {
-                    z6 = bh1Var.e();
-                    this.o = z6;
-                    if (z6) {
-                        z5 = bh1Var.e();
-                        this.p = z5;
-                    } else {
-                        this.p = false;
-                    }
-                } else {
-                    this.o = true;
-                    this.p = false;
-                }
-                z5 = false;
+        int i7 = i2 + 1;
+        int length2 = this.e.length;
+        if (i7 > length2) {
+            int max = Math.max(1, length2 >>> 1) + length2;
+            if (max >= 0) {
+                i6 = max;
             }
-            if (z6 && z5) {
-                this.q = bh1Var.f(2);
-            } else {
-                this.q = 0;
+            if (i6 != length2) {
+                f(i6);
             }
         }
-        bh1Var.m();
+        this.e[i2] = (b << 32) | j;
+        this.a[i2] = obj;
+        this.b[i2] = i;
+        this.c = i7;
+        if (i2 >= this.g) {
+            g(this.d.length << 1);
+        }
+    }
+
+    public final void f(int i) {
+        this.a = Arrays.copyOf(this.a, i);
+        this.b = Arrays.copyOf(this.b, i);
+        long[] jArr = this.e;
+        int length = jArr.length;
+        long[] copyOf = Arrays.copyOf(jArr, i);
+        if (i > length) {
+            Arrays.fill(copyOf, length, i, -1L);
+        }
+        this.e = copyOf;
+    }
+
+    public final void g(int i) {
+        if (this.d.length >= 1073741824) {
+            this.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            return;
+        }
+        int i2 = ((int) (i * this.f)) + 1;
+        int[] iArr = new int[i];
+        Arrays.fill(iArr, -1);
+        long[] jArr = this.e;
+        int i3 = i - 1;
+        for (int i4 = 0; i4 < this.c; i4++) {
+            int i5 = (int) (jArr[i4] >>> 32);
+            int i6 = i5 & i3;
+            int i7 = iArr[i6];
+            iArr[i6] = i4;
+            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
+        }
+        this.g = i2;
+        this.d = iArr;
     }
 }

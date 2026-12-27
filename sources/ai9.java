@@ -1,29 +1,57 @@
 // default package
 
-import android.view.animation.Interpolator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ai9 implements Interpolator {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ Interpolator d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public class ai9 {
+    public static final ai9 d;
+    public final /* synthetic */ byte a;
+    public int b;
+    public int c;
 
-    public /* synthetic */ ai9(boolean z, float f, float f2, Interpolator interpolator) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = interpolator;
+    static {
+        int i = 0;
+        d = new ai9(i, i, (byte) 0);
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        boolean z = this.a;
-        float f2 = this.b;
-        float f3 = this.c;
-        Interpolator interpolator = this.d;
-        float f4 = (f - f2) / (f3 - f2);
-        return z ? 1.0f - interpolator.getInterpolation(1.0f - igf.a(f4, 0.0f, 1.0f)) : interpolator.getInterpolation(igf.a(f4, 0.0f, 1.0f));
+    public /* synthetic */ ai9(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final int a() {
+        int i = this.c;
+        if (i == 2) {
+            return 10;
+        }
+        if (i == 5) {
+            return 11;
+        }
+        if (i == 29) {
+            return 12;
+        }
+        if (i != 42) {
+            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
+        }
+        return 16;
+    }
+
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(ai9.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return ayb.j(sb, this.c, "]");
+            default:
+                return super.toString();
+        }
     }
 }

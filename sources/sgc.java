@@ -1,34 +1,30 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sgc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
+public final class sgc extends qgc {
+    public String msg_hash;
+    public TLRPC.TL_userWallet wallet;
 
-    public /* synthetic */ sgc(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "widgetQueryTypeSentTransaction";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                ugc ugcVar = toolbar.i0;
-                ff7 ff7Var = ugcVar == null ? null : ugcVar.b;
-                if (ff7Var != null) {
-                    ff7Var.collapseActionView();
-                    break;
-                }
-                break;
-            default:
-                toolbar.m();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.wallet = TLRPC.TL_userWallet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_hash = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-12897356);
+        this.wallet.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.msg_hash);
     }
 }

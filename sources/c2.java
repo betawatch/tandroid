@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class c2 implements g23 {
-    public final h23 a;
+public abstract class c2 implements a23 {
+    public final b23 a;
 
-    public c2(h23 h23Var) {
-        this.a = h23Var;
+    public c2(b23 b23Var) {
+        this.a = b23Var;
     }
 
-    @Override // i23
-    public final Object fold(Object obj, o15 o15Var) {
-        return o15Var.invoke(obj, this);
+    @Override // c23
+    public final Object fold(Object obj, k15 k15Var) {
+        return k15Var.invoke(obj, this);
     }
 
-    @Override // i23
-    public g23 get(h23 h23Var) {
-        return q1f.a(this, h23Var);
+    @Override // c23
+    public a23 get(b23 b23Var) {
+        return fmg.a(this, b23Var);
     }
 
-    @Override // g23
-    public final h23 getKey() {
+    @Override // a23
+    public final b23 getKey() {
         return this.a;
     }
 
-    @Override // i23
-    public i23 minusKey(h23 h23Var) {
-        return q1f.b(this, h23Var);
+    @Override // c23
+    public c23 minusKey(b23 b23Var) {
+        return fmg.b(this, b23Var);
     }
 
-    @Override // i23
-    public final i23 plus(i23 i23Var) {
-        return q1f.c(this, i23Var);
+    @Override // c23
+    public final c23 plus(c23 c23Var) {
+        return fmg.c(this, c23Var);
     }
 }

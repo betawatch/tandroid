@@ -1,16 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class n74 extends wx1 {
-    @Override // wx1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ju1 ju1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || (ju1Var = this.e0) == null) {
-            return;
-        }
-        ju1Var.n2();
-        this.e0.postDelayed(new b24(this, (byte) 10), 100L);
+public final class n74 extends i5h {
+    public final /* synthetic */ j94 a;
+
+    public n74(j94 j94Var) {
+        this.a = j94Var;
+    }
+
+    @Override // i5h
+    public final void a() {
+        this.a.j0 = false;
+    }
+
+    @Override // i5h
+    public final void b() {
+        this.a.j0 = true;
     }
 }

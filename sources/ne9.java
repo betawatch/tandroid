@@ -1,16 +1,49 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.app.Activity;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class ne9 {
-    public static final LinkedHashMap a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ne9 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ qe9 b;
 
-    static {
-        ld8[] ld8VarArr = {new ld8(qb4.r, new h1((byte) 26)), new ld8(qb4.f, new h1((byte) 0)), new ld8(qb4.y, new h1((byte) 16)), new ld8(qb4.s, new h1((byte) 1)), new ld8(qb4.w, new h1((byte) 3)), new ld8(qb4.c, new h1((byte) 10)), new ld8(qb4.n, new h1((byte) 4)), new ld8(qb4.e, new h1((byte) 12)), new ld8(qb4.x, new h1((byte) 14)), new ld8(qb4.b, new h1((byte) 17)), new ld8(qb4.d, new h1((byte) 22)), new ld8(qb4.h, new h1((byte) 24))};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(fy6.b(12));
-        fy6.d(linkedHashMap, ld8VarArr);
-        a = linkedHashMap;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ne9(qe9 qe9Var, Activity activity) {
+        super(activity);
+        this.b = qe9Var;
+        this.a = false;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        qe9 qe9Var = this.b;
+        c68 c68Var = qe9Var.L;
+        c68 c68Var2 = qe9Var.K;
+        this.a = true;
+        Point point = an.q;
+        int i3 = point.x > point.y ? 3 : 5;
+        c68Var2.setItemCount(i3);
+        c68Var.setItemCount(i3);
+        c68Var2.getLayoutParams().height = an.M(54.0f) * i3;
+        c68Var.getLayoutParams().height = an.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        qe9Var.R = size;
+        if (size != 0) {
+            qe9Var.c(false);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

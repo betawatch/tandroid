@@ -1,83 +1,54 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yf8 implements TextWatcher {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ r28 e;
+public final /* synthetic */ class yf8 implements jhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasskeysActivity b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yf8(jnb jnbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = jnbVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public /* synthetic */ yf8(PasskeysActivity passkeysActivity, byte b) {
+        this.a = b;
+        this.b = passkeysActivity;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                wg8 wg8Var = (wg8) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == wg8Var.x1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                wg8Var.X0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = wg8Var.c0[intValue];
-                if (intValue == 6) {
-                    wg8Var.Z0(true);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // jhe
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
             case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = qo6.M0(2131747194, null);
+                lce lceVar = new lce(2);
+                lceVar.m = M0;
+                lceVar.k = R.raw.passkey;
+                arrayList.add(lceVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    m6c m6cVar = (m6c) arrayList2.get(i);
+                    pw6 pw6Var = new pw6(passkeysActivity, (byte) 13);
+                    int i2 = zf8.b;
+                    lce M = lce.M(zf8.class);
+                    M.H = m6cVar;
+                    M.E = pw6Var;
+                    arrayList.add(M);
+                }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.M.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    lce c = lce.c(-1, R.drawable.menu_passkey_add, qo6.M0(2131747215, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(lce.E(an.I2(an.S2(qo6.M0(2131747200, null), -1, 0, new s28(passkeysActivity, (byte) 13), null), true)));
                 break;
             default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((jnb) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
-                    break;
-                }
+                passkeysActivity.j0((m6c) obj, (String) obj2);
                 break;
         }
-    }
-
-    public yf8(wg8 wg8Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = wg8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

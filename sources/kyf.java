@@ -1,42 +1,119 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kyf implements Iterator {
-    public Map.Entry a;
-    public final /* synthetic */ Iterator b;
-
-    public kyf(brf brfVar, Iterator it) {
-        this.b = it;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        Map.Entry entry = this.a;
-        if (!(entry != null)) {
-            qac.g("no calls to next() since the last call to remove()");
-            return;
+public abstract class kyf {
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x005d, code lost:
+    
+        r0 = r0 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x0076, code lost:
+    
+        if (r8 == 1) goto L34;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static tq9 a(ByteBuffer byteBuffer) {
+        if (byteBuffer.remaining() == 0) {
+            vv4 vv4Var = t06.b;
+            return tq9.e;
         }
-        Collection collection = (Collection) entry.getValue();
-        this.b.remove();
-        collection.size();
-        collection.clear();
-        this.a = null;
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        int b = b(asReadOnlyBuffer.position(), asReadOnlyBuffer) + 3;
+        u5g.b(4, "initialCapacity");
+        Object[] objArr = new Object[4];
+        int i = 0;
+        boolean z = true;
+        int i2 = b;
+        while (b < asReadOnlyBuffer.limit()) {
+            if (!z) {
+                int b2 = b(b, asReadOnlyBuffer);
+                if (b2 == asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                i2 = b2 + 3;
+                b = i2;
+                z = true;
+            } else {
+                while (true) {
+                    if (b <= asReadOnlyBuffer.limit() - 4) {
+                        int i3 = asReadOnlyBuffer.getInt(b);
+                        int i4 = i3 & (-256);
+                        if (i4 == 0 || i4 == 256) {
+                            break;
+                        }
+                        int i5 = 16777215 & i3;
+                        if (i5 == 0 || i5 == 1) {
+                            break;
+                        }
+                        b = (65535 & i3) == 0 ? b + 2 : (i3 & e38.d4) == 0 ? b + 3 : b + 4;
+                    } else {
+                        if (b == asReadOnlyBuffer.limit() - 3) {
+                            short s = asReadOnlyBuffer.getShort(b);
+                            byte b3 = asReadOnlyBuffer.get(b + 2);
+                            if (s == 0) {
+                                if (b3 != 0) {
+                                }
+                            }
+                        }
+                        b = asReadOnlyBuffer.limit();
+                    }
+                }
+                ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+                duplicate.position(i2);
+                duplicate.limit((b - i2) + i2);
+                ByteBuffer slice = duplicate.slice();
+                slice.getClass();
+                int i6 = i + 1;
+                int b4 = n06.b(objArr.length, i6);
+                if (b4 > objArr.length) {
+                    objArr = Arrays.copyOf(objArr, b4);
+                }
+                objArr[i] = slice;
+                z = false;
+                i = i6;
+            }
+        }
+        return t06.o(i, objArr);
+    }
+
+    public static int b(int i, ByteBuffer byteBuffer) {
+        while (true) {
+            if (i > byteBuffer.limit() - 4) {
+                if (i <= byteBuffer.limit() - 3) {
+                    i4h.p("Invalid NAL units", byteBuffer.getShort(i) == 0);
+                    byte b = byteBuffer.get(i + 2);
+                    if (b != 1) {
+                        i4h.p("Invalid NAL units", b == 0);
+                    }
+                } else {
+                    while (i < byteBuffer.limit()) {
+                        i4h.p("Invalid NAL units", byteBuffer.get(i) == 0);
+                        i++;
+                    }
+                }
+                return byteBuffer.limit();
+            }
+            int i2 = byteBuffer.getInt(i);
+            int i3 = i2 & (-256);
+            if (i3 == 256) {
+                break;
+            }
+            i4h.p("Invalid Nal units", i3 == 0);
+            int i4 = i2 & e38.d4;
+            if (i4 == 1) {
+                return i + 1;
+            }
+            if (i4 == 0) {
+                r1 = true;
+            }
+            i4h.p("Invalid Nal units", r1);
+            i++;
+        }
+        return i;
     }
 }

@@ -1,34 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x72 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f82 b;
-    public final /* synthetic */ ew5 c;
+import android.content.Context;
+import android.widget.TextView;
 
-    public /* synthetic */ x72(f82 f82Var, ew5 ew5Var, byte b) {
-        this.a = b;
-        this.b = f82Var;
-        this.c = ew5Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class x72 extends zp6 {
+    public final /* synthetic */ byte H = 0;
+    public final /* synthetic */ a38 I;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x72(xp6 xp6Var, Context context, krd krdVar, boolean z) {
+        super(krdVar, context, false, z);
+        this.I = xp6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ew5 ew5Var = this.c;
-        f82 f82Var = this.b;
+    @Override // to9
+    public final void f() {
+        byte b = this.H;
+        a38 a38Var = this.I;
         switch (b) {
             case 0:
-                try {
-                    ((pq2) ew5Var).x();
-                } catch (Exception unused) {
+                a82 a82Var = (a82) a38Var;
+                x72 x72Var = a82Var.l0;
+                u4b u4bVar = a82Var.Q;
+                if (u4bVar != null) {
+                    u4bVar.setShowSearchProgress(x72Var.w);
                 }
-                cn.g3(new x72(f82Var, ew5Var, (byte) 1));
+                TextView textView = a82Var.P;
+                if (textView != null) {
+                    textView.setText(qo6.a0(null, null, 2131747734, x72Var.h));
+                }
+                super.f();
                 break;
             default:
-                f82Var.i0(ew5Var);
+                xp6 xp6Var = (xp6) a38Var;
+                u4b u4bVar2 = xp6Var.r;
+                if (u4bVar2 != null) {
+                    u4bVar2.setShowSearchProgress(xp6Var.W.w);
+                }
+                TextView textView2 = xp6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(qo6.a0(null, null, 2131747734, xp6Var.W.h));
+                }
+                super.f();
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x72(a82 a82Var, Context context, krd krdVar, boolean z) {
+        super(krdVar, context, z, false);
+        this.I = a82Var;
     }
 }

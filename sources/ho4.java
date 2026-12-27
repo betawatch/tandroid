@@ -1,59 +1,60 @@
 // default package
 
-import org.telegram.utils.twidget.z;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ho4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class ho4 implements do9, eo9 {
+    public final /* synthetic */ so4 a;
 
-    public /* synthetic */ ho4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
+    public /* synthetic */ ho4(so4 so4Var) {
+        this.a = so4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        mnd mndVar;
-        rnd rndVar;
-        switch (this.a) {
-            case 0:
-                io4 io4Var = (io4) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                boolean z3 = this.d;
-                if (z) {
-                    no4 no4Var = io4Var.N;
-                    no4Var.a = true;
-                    no4Var.b = true;
+    @Override // do9
+    public final void d(float f, float f2, int i, View view) {
+        no4 no4Var;
+        so4 so4Var = this.a;
+        if (so4Var.N.b()) {
+            qo4 qo4Var = (qo4) view;
+            if (!so4Var.n) {
+                if (i != so4Var.O || (no4Var = so4Var.N) == null) {
+                    so4Var.i(qo4Var.b, i);
+                    return;
+                } else {
+                    no4Var.f();
+                    return;
                 }
-                if (z2) {
-                    io4Var.y = true;
+            }
+            if (i != 0) {
+                int M = an.M(6.0f);
+                RectF rectF = qo4Var.f;
+                float f3 = M;
+                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
+                    return;
                 }
-                long currentTimeMillis = System.currentTimeMillis();
-                if (z3 || Math.abs(io4Var.e0 - currentTimeMillis) > 30) {
-                    io4Var.e0 = currentTimeMillis;
-                    io4Var.h0.run();
-                    break;
-                }
-                break;
-            default:
-                z zVar = (z) this.e;
-                boolean z4 = this.b;
-                boolean z5 = this.c;
-                boolean z6 = this.d;
-                if (!zVar.A && (mndVar = zVar.R) != null && (rndVar = mndVar.g) != null && rndVar.w && !rndVar.x) {
-                    rndVar.l(z4, z5, z6);
-                    break;
-                }
-                break;
+                so4Var.N.n(qo4Var.b.a);
+            }
         }
+    }
+
+    @Override // eo9
+    public final boolean e(int i, View view) {
+        so4 so4Var = this.a;
+        if (!so4Var.N.b() || so4Var.n || !so4Var.N.i((qo4) view)) {
+            return false;
+        }
+        so4Var.J.j1(true);
+        return true;
+    }
+
+    @Override // do9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // do9
+    public final void q(View view, float f, float f2) {
     }
 }

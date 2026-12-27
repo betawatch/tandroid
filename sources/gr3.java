@@ -1,60 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gr3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vo9 b;
-    public final /* synthetic */ am3 c;
-    public final /* synthetic */ do3 d;
+public final class gr3 extends LinearLayout {
+    Path a;
+    public Paint b;
 
-    public /* synthetic */ gr3(do3 do3Var, vo9 vo9Var, am3 am3Var, byte b) {
-        this.a = b;
-        this.d = do3Var;
-        this.b = vo9Var;
-        this.c = am3Var;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = ord.v0(null, ord.X5, false);
+        Paint paint = this.b;
+        if (paint.getColor() != v0) {
+            paint.setColor(v0);
+        }
+        canvas.drawPath(this.a, paint);
+        super.onDraw(canvas);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vo9 vo9Var = this.b;
-        do3 do3Var = this.d;
-        am3 am3Var = this.c;
-        switch (b) {
-            case 0:
-                animator.removeAllListeners();
-                am3Var.setClipProgress(0.0f);
-                am3Var.setElevation(0.0f);
-                do3Var.d(vo9Var);
-                do3Var.x.remove(vo9Var);
-                do3Var.A();
-                break;
-            default:
-                animator.removeAllListeners();
-                am3Var.setClipProgress(0.0f);
-                am3Var.setElevation(0.0f);
-                do3Var.d(vo9Var);
-                do3Var.x.remove(vo9Var);
-                do3Var.A();
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        do3 do3Var = this.d;
-        switch (b) {
-            case 0:
-                do3Var.y();
-                break;
-            default:
-                do3Var.y();
-                break;
-        }
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = an.P;
+        rectF.set(an.M(12.0f), an.M(6.0f), getMeasuredWidth() - an.M(12.0f), getMeasuredHeight() - an.M(12.0f));
+        this.a.addRoundRect(rectF, an.M(10.0f), an.M(10.0f), Path.Direction.CW);
     }
 }

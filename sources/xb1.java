@@ -1,37 +1,40 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xb1 implements axc, bxc, a78 {
-    public final /* synthetic */ kc1 a;
+public final class xb1 extends TextView {
+    public final Paint a;
+    public final /* synthetic */ krd b;
 
-    public /* synthetic */ xb1(kc1 kc1Var) {
-        this.a = kc1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xb1(Context context, krd krdVar) {
+        super(context);
+        this.b = krdVar;
+        this.a = new Paint(1);
     }
 
-    @Override // bxc
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = yrcVar.H;
-        if (obj instanceof hc1) {
-            this.a.h0(((hc1) obj).c, (gc1) view);
-            z = true;
-        } else {
-            z = false;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int q1 = ord.q1(0.8f, ord.u0(ord.t6, this.b));
+        Paint paint = this.a;
+        paint.setColor(q1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        Layout layout = getLayout();
+        int i = 0;
+        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
+            i = Math.max(i, (int) layout.getLineWidth(i2));
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.q0((yrc) obj, (View) obj2);
-    }
-
-    @Override // a78
-    public final ipd z1(View view, ipd ipdVar) {
-        return this.a.onInsetsInternal(view, ipdVar);
+        float f = i / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - an.M(8.0f), height, paint);
+        canvas.drawLine((getWidth() / 2.0f) + f + an.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,70 +1,24 @@
 // default package
 
-import j$.util.Objects;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final class cc9 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+    public Canvas a;
+    public Bitmap b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    public cc9(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public static cc9 a(File file) {
-        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-        try {
-            cc9 cc9Var = new cc9(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
-            dataInputStream.close();
-            return cc9Var;
-        } finally {
+    public final void a() {
+        this.c = true;
+        if (this.e) {
+            return;
         }
-    }
-
-    public final void b(File file) {
-        file.delete();
-        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
-        try {
-            dataOutputStream.writeInt(this.a);
-            dataOutputStream.writeInt(this.b);
-            dataOutputStream.writeLong(this.c);
-            dataOutputStream.writeLong(this.d);
-            dataOutputStream.close();
-        } catch (Throwable th) {
-            try {
-                dataOutputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof cc9)) {
-            cc9 cc9Var = (cc9) obj;
-            if (this.b == cc9Var.b && this.c == cc9Var.c && this.a == cc9Var.a && this.d == cc9Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
+        this.d = true;
+        this.b.recycle();
     }
 }

@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ioe implements k68 {
-    public static final ioe a = new ioe();
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ioe extends ViewOutlineProvider {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+
+    public ioe(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = z;
+        this.b = i;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int height = view.getHeight();
+        boolean z = this.a;
+        int i = this.b;
+        outline.setRoundRect(-(z ? 0 : i), -(this.c ? 0 : i), width + (this.d ? 0 : i), height + (this.e ? 0 : i), i);
     }
 }

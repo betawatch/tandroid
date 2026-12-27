@@ -1,23 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ss extends bw6 {
-    public final /* synthetic */ ts e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ss(ts tsVar) {
-        super(tsVar);
-        this.e = tsVar;
+public abstract class ss {
+    public static StaticLayout a(CharSequence charSequence, Layout.Alignment alignment, int i, TextView textView, TextPaint textPaint) {
+        return new StaticLayout(charSequence, textPaint, i, alignment, textView.getLineSpacingMultiplier(), textView.getLineSpacingExtra(), textView.getIncludeFontPadding());
     }
 
-    @Override // bw6, rs
-    public final void S(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
-    }
-
-    @Override // bw6, rs
-    public final void b(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    public static int b(TextView textView) {
+        return textView.getMaxLines();
     }
 }

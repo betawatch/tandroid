@@ -1,26 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class e90 implements k68 {
+public final class e90 implements t68 {
     public static final e90 a = new e90();
-    public static final hj4 b = hj4.c("batteryLevel");
-    public static final hj4 c = hj4.c("batteryVelocity");
-    public static final hj4 d = hj4.c("proximityOn");
-    public static final hj4 e = hj4.c("orientation");
-    public static final hj4 f = hj4.c("ramUsed");
-    public static final hj4 g = hj4.c("diskUsed");
+    public static final cj4 b = cj4.c("content");
 
-    @Override // la4
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        p43 p43Var = (p43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, ((zb0) p43Var).a);
-        zb0 zb0Var = (zb0) p43Var;
-        l68Var.e(c, zb0Var.b);
-        l68Var.d(d, zb0Var.c);
-        l68Var.e(e, zb0Var.d);
-        l68Var.g(f, zb0Var.e);
-        l68Var.g(g, zb0Var.f);
+        ((u68) obj2).a(b, ((yb0) ((k43) obj)).a);
     }
 }

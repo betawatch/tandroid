@@ -1,100 +1,67 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* loaded from: classes.dex */
-public abstract class eae extends r0e {
-    private static Map<Object, eae> zzjr = new ConcurrentHashMap();
-    protected kpe zzjp;
-    private int zzjq;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class eae extends em4 {
+    public final /* synthetic */ nae Y;
 
-    public eae() {
-        this.zzex = 0;
-        this.zzjp = kpe.e;
-        this.zzjq = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eae(nae naeVar, int i, dae daeVar) {
+        super(5, i, daeVar);
+        this.Y = naeVar;
     }
 
-    public static Object b(Method method, eae eaeVar, Object... objArr) {
-        Throwable e;
-        String str;
-        try {
-            return method.invoke(eaeVar, objArr);
-        } catch (IllegalAccessException e2) {
-            e = e2;
-            str = "Couldn't use Java reflection to implement protocol message reflection.";
-            qac.h(str, e);
-            return null;
-        } catch (InvocationTargetException e3) {
-            e = e3.getCause();
-            if (e instanceof RuntimeException) {
-                throw ((RuntimeException) e);
+    @Override // em4
+    public final boolean A1() {
+        nae naeVar = this.Y;
+        return naeVar.n.getAdapter() == naeVar.w;
+    }
+
+    @Override // xh6
+    public final boolean X0() {
+        return qo6.a0;
+    }
+
+    @Override // rh5, xh6, ap9
+    public final int n0(int i, vl2 vl2Var, mp9 mp9Var) {
+        int i2;
+        View m;
+        nae naeVar = this.Y;
+        if (naeVar.R) {
+            return super.n0(i, vl2Var, mp9Var);
+        }
+        int i3 = 0;
+        if (naeVar.P != null) {
+            return 0;
+        }
+        if (naeVar.Q) {
+            while (true) {
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
+                }
+                dae daeVar = naeVar.n;
+                View q = q(i3);
+                daeVar.getClass();
+                int U = RecyclerView.U(q);
+                if (U < 1) {
+                    i2 = U;
+                    break;
+                }
+                i3++;
             }
-            if (e instanceof Error) {
-                throw ((Error) e);
-            }
-            str = "Unexpected exception thrown by generated accessor method.";
-            qac.h(str, e);
-            return null;
-        }
-    }
-
-    public static void c(Class cls, eae eaeVar) {
-        zzjr.put(cls, eaeVar);
-    }
-
-    public static eae d(Class cls) {
-        eae eaeVar = zzjr.get(cls);
-        if (eaeVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                eaeVar = zzjr.get(cls);
-            } catch (ClassNotFoundException e) {
-                fv3.f("Class initialization cannot fail.", e);
-                return null;
+            if (i2 == 0 && (m = naeVar.r.m(i2)) != null && m.getTop() - i > an.M(58.0f)) {
+                i = m.getTop() - an.M(58.0f);
             }
         }
-        if (eaeVar != null) {
-            return eaeVar;
-        }
-        String name = cls.getName();
-        throw new IllegalStateException(name.length() != 0 ? "Unable to get default instance for: ".concat(name) : new String("Unable to get default instance for: "));
+        return super.n0(i, vl2Var, mp9Var);
     }
 
-    public abstract Object a(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!((eae) a(6)).getClass().isInstance(obj)) {
-            return false;
-        }
-        ble bleVar = ble.c;
-        bleVar.getClass();
-        return bleVar.a(getClass()).f(this, (eae) obj);
-    }
-
-    public final int hashCode() {
-        int i = this.zzex;
-        if (i != 0) {
-            return i;
-        }
-        ble bleVar = ble.c;
-        bleVar.getClass();
-        int e = bleVar.a(getClass()).e(this);
-        this.zzex = e;
-        return e;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        e6e.b(this, sb, 0);
-        return sb.toString();
+    @Override // rh5, xh6, ap9
+    public final boolean x0() {
+        return false;
     }
 }

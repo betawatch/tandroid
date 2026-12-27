@@ -1,46 +1,27 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class x28 {
-    public final Bundle a;
-    public IconCompat b;
-    public final jq9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class x28 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ w28 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ e38 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x28(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, jq9[] jq9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
-        }
-        this.h = i38.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = jq9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
+    public x28(e38 e38Var, w28 w28Var, int i) {
+        this.c = e38Var;
+        this.a = w28Var;
+        this.b = i;
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
-        }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.c.a(this.a, this.b);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.c.n(this.a, this.b);
     }
 }

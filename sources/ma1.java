@@ -1,50 +1,74 @@
 // default package
 
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ma1 extends ws8 {
-    public un9 a;
-    public final /* synthetic */ ya1 b;
+public final class ma1 extends ha1 {
+    public final ArrayList n;
+    public final /* synthetic */ ua1 r;
 
-    public ma1(ya1 ya1Var) {
-        this.b = ya1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ma1(ua1 ua1Var) {
+        super(ua1Var, 2);
+        this.r = ua1Var;
+        this.n = new ArrayList();
     }
 
-    @Override // ws8, ct8
-    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        d1b d1bVar;
-        un9 listView = this.b.getListView();
-        int i2 = 0;
+    @Override // ha1, ga1
+    public final void F() {
+        super.F();
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        int i = 0;
         while (true) {
-            if (i2 >= listView.getChildCount()) {
-                d1bVar = null;
-                break;
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                return;
             }
-            View childAt = listView.getChildAt(i2);
-            if (RecyclerView.U(childAt) == i && (childAt instanceof d1b)) {
-                d1bVar = (d1b) childAt;
-                break;
-            }
-            i2++;
+            arrayList.add(new t17(0, ((na1) arrayList2.get(i)).d.a.getPath(), 0, ((na1) arrayList2.get(i)).d.d == 1, 0, 0));
+            i++;
         }
-        if (d1bVar == null) {
-            return null;
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        View view = pp9Var.a;
+        la1 la1Var = (la1) view;
+        rxa rxaVar = (rxa) la1Var.b.getChildAt(0);
+        ArrayList arrayList = this.e;
+        aa1 aa1Var = ((na1) arrayList.get(i)).d;
+        boolean z = aa1Var == view.getTag();
+        boolean z2 = i != arrayList.size() - 1;
+        view.setTag(aa1Var);
+        File file = aa1Var.a;
+        long lastModified = file.lastModified();
+        String M0 = aa1Var.h == 5 ? qo6.M0(2131753894, null) : file.getName();
+        String s = qo6.s(lastModified / 1000, true);
+        String name = file.getName();
+        Pattern pattern = Utilities.a;
+        int lastIndexOf = name.lastIndexOf(46);
+        String substring = lastIndexOf != -1 ? name.substring(lastIndexOf + 1) : null;
+        rxaVar.d(M0, s, substring != null ? substring.toUpperCase() : null, null, 0, z2);
+        if (!z) {
+            rxaVar.setPhoto(file.getPath());
         }
-        int[] iArr = new int[2];
-        d1bVar.getLocationInWindow(iArr);
-        dt8 dt8Var = new dt8();
-        dt8Var.b = iArr[0];
-        dt8Var.c = iArr[1];
-        dt8Var.d = this.a;
-        ImageReceiver imageReceiver = d1bVar.c;
-        dt8Var.a = imageReceiver;
-        dt8Var.e = imageReceiver.o();
-        dt8Var.k = d1bVar.getScaleX();
-        return dt8Var;
+        rxaVar.getImageView().setRoundRadius(an.M(aa1Var.h == 5 ? 20.0f : 4.0f));
+        la1Var.d = z2;
+        la1Var.c.setText(an.j0(aa1Var.c, false, false));
+        la1Var.a.a(this.r.h.j.contains(aa1Var), z);
+    }
+
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        la1 la1Var = new la1(this, viewGroup.getContext(), (byte) 0);
+        la1Var.e = (byte) 2;
+        la1Var.b.addView(new rxa(3, null, viewGroup.getContext()));
+        return new yn9(la1Var);
     }
 }

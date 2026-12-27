@@ -1,62 +1,63 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g04 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ r04 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ i04 d;
+public final class g04 extends ShapeDrawable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public g04(i04 i04Var, int i, r04 r04Var, boolean z) {
-        this.d = i04Var;
-        this.a = i;
-        this.b = r04Var;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g04(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
+        super(rectShape);
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        i04 i04Var = this.d;
-        boolean z = i04Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                i04Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                r04 r04Var = this.b;
-                r04Var.setText(subSequence);
-                r04Var.setSelection(r04Var.length());
-                i04Var.a = false;
-            }
-            i04Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                super.draw(canvas);
+                editTextBoldCursor.K0 = true;
+                break;
+            default:
+                if (!editTextBoldCursor.h1) {
+                    super.draw(canvas);
                     break;
                 } else {
-                    editable.delete(indexOf, indexOf + 1);
+                    editTextBoldCursor.K0 = true;
+                    break;
                 }
-            }
         }
-        jp jpVar = i04Var.y;
-        if (jpVar == null || i <= 0) {
-            return;
-        }
-        jpVar.a();
-        i04Var.c();
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return an.M(this.b.m0 + 20);
+            default:
+                return super.getIntrinsicHeight();
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return an.M(this.b.I0);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    public g04(EditTextBoldCursor editTextBoldCursor) {
+        this.b = editTextBoldCursor;
     }
 }

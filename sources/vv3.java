@@ -1,11 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class vv3 {
-    public static final ki3 a = ki3.d;
+public final class vv3 extends d86 {
+    public final uv3 e;
 
-    static {
-        int i = msc.c;
+    public vv3(uv3 uv3Var) {
+        this.e = uv3Var;
+    }
+
+    @Override // d86
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // d86
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

@@ -1,163 +1,17 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class il5 {
-    public final t3c d;
-    public final t3c e;
-    public final t3c f;
-    public wb g;
-    public int j;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final jl5[] c = new jl5[4];
-    public boolean h = true;
-    public final io i = new io(new w85(this, 12), 320, k93.h, 0);
-    public final RectF k = new RectF();
-    public final RectF l = new RectF();
-    private final Path m = new Path();
-
-    public il5() {
-        int i = 0;
-        while (true) {
-            jl5[] jl5VarArr = this.c;
-            if (i >= jl5VarArr.length) {
-                this.a.setColor(d7c.v0(null, d7c.ch, false));
-                this.d = new t3c(uo6.M0(2131751744, null), 12.0f, cn.o());
-                t3c t3cVar = new t3c(uo6.M0(2131751742, null), 11.0f, null);
-                t3cVar.l(99);
-                t3cVar.o(cn.M(200.0f));
-                t3cVar.k(cn.M(2.66f));
-                this.e = t3cVar;
-                this.f = new t3c(uo6.M0(2131751743, null), 14.0f, cn.o());
-                b(null);
-                return;
-            }
-            jl5VarArr[i] = new jl5(i);
-            i++;
-        }
-    }
-
-    public final boolean a(Canvas canvas, float f, float f2) {
-        canvas.save();
-        t3c t3cVar = this.d;
-        t3cVar.p = f - cn.M(132.0f);
-        int f3 = mr2.f(f2, this.j, d7c.v0(null, d7c.ch, false));
-        Paint paint = this.a;
-        paint.setColor(f3);
-        float e = this.i.e(this.h);
-        float j = t3cVar.j() + cn.M(86.0f) + cn.M(14.0f);
-        float M = cn.M(28.0f);
-        float M2 = cn.M(232.0f);
-        float h = this.e.h() + cn.M(54.0f) + cn.M(50.0f);
-        float V1 = cn.V1(j, M2, f2);
-        float V12 = cn.V1(M, h, f2);
-        float Y1 = cn.Y1(f2, cn.M(14.0f), cn.M(16.0f));
-        RectF rectF = cn.P;
-        rectF.set((f - V1) / 2.0f, 0.0f, (f + V1) / 2.0f, V12);
-        canvas.drawRoundRect(rectF, Y1, Y1, paint);
-        this.m.rewind();
-        this.m.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.m);
-        int M3 = cn.M(18.0f);
-        int M4 = cn.M(30.0f);
-        int i = M3 / 2;
-        int centerY = ((int) rectF.centerY()) - i;
-        int centerY2 = ((int) rectF.centerY()) + i;
-        float M5 = cn.M(10.0f) + cn.M(7.0f) + ((int) rectF.left);
-        float f4 = M3 / 2.0f;
-        float f5 = centerY;
-        float f6 = centerY2;
-        RectF rectF2 = this.k;
-        rectF2.set(M5 - f4, f5, cn.M(10.0f) + cn.M(7.0f) + ((int) rectF.left) + f4, f6);
-        float f7 = f / 2.0f;
-        float f8 = f7 - (r4 << 1);
-        float M6 = (int) ((M2 - cn.M(32.0f)) / 4.0f);
-        float f9 = (int) ((0.5f * M6) + f8);
-        float f10 = M4 / 2.0f;
-        float M7 = (int) (rectF.top + cn.M(27.33f) + f10);
-        RectF rectF3 = this.l;
-        rectF3.set(f9 - f10, (int) ((rectF.top + cn.M(27.33f)) - f10), f9 + f10, M7);
-        cn.e2(f2, rectF2, rectF3, rectF3);
-        jl5[] jl5VarArr = this.c;
-        boolean b = jl5VarArr[0].b(canvas, rectF3, f2);
-        rectF2.set((cn.M(10.0f) + (cn.M(27.0f) + ((int) rectF.left))) - f4, f5, cn.M(10.0f) + cn.M(27.0f) + ((int) rectF.left) + f4, f6);
-        float f11 = (int) ((1.5f * M6) + f8);
-        boolean z = b;
-        rectF3.set(f11 - f10, (int) ((rectF.top + cn.M(27.33f)) - f10), f11 + f10, (int) (rectF.top + cn.M(27.33f) + f10));
-        cn.e2(f2, rectF2, rectF3, rectF3);
-        if (jl5VarArr[1].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        t3cVar.c(f7 - (t3cVar.j() / 2.0f), M / 2.0f, cn.V1(1.0f, 0.75f, e) * (1.0f - f2), -1, canvas);
-        rectF2.set((cn.M(10.0f) + (((int) rectF.right) - cn.M(47.0f))) - f4, f5, cn.M(10.0f) + (((int) rectF.right) - cn.M(47.0f)) + f4, f6);
-        float f12 = (int) ((M6 * 2.5f) + f8);
-        rectF3.set(f12 - f10, (int) ((rectF.top + cn.M(27.33f)) - f10), f12 + f10, (int) (rectF.top + cn.M(27.33f) + f10));
-        cn.e2(f2, rectF2, rectF3, rectF3);
-        if (jl5VarArr[2].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        rectF2.set((cn.M(10.0f) + (((int) rectF.right) - cn.M(27.0f))) - f4, f5, cn.M(10.0f) + (((int) rectF.right) - cn.M(27.0f)) + f4, f6);
-        float f13 = (int) ((M6 * 3.5f) + f8);
-        rectF3.set(f13 - f10, (int) ((rectF.top + cn.M(27.33f)) - f10), f13 + f10, (int) (rectF.top + cn.M(27.33f) + f10));
-        cn.e2(f2, rectF2, rectF3, rectF3);
-        boolean z2 = jl5VarArr[3].b(canvas, rectF3, f2) ? true : z;
-        if (f2 > 0.0f) {
-            this.e.c(cn.M(16.0f) + (rectF.centerX() - (M2 / 2.0f)), cn.M(54.0f), f2, -1, canvas);
-            Paint paint2 = this.b;
-            paint2.setColor(-16777216);
-            paint2.setAlpha((int) (255.0f * f2));
-            canvas.drawRect(rectF.left, h - cn.M(40.0f), rectF.right, cn.M(0.66f) + (h - cn.M(40.0f)), paint2);
-            this.f.c(rectF.centerX() - (this.f.j() / 2.0f), h - cn.M(20.0f), f2, -1, canvas);
-        }
-        canvas.restore();
-        return z2;
-    }
-
-    public final void b(String[] strArr) {
-        this.h = strArr == null;
-        for (int i = 0; i < 4; i++) {
-            jl5 jl5Var = this.c[i];
-            String str = strArr == null ? null : strArr[i];
-            mf2 mf2Var = jl5Var.k;
-            boolean z = jl5Var.f;
-            jl5Var.f = str != null;
-            if (str != null && (jl5Var.d == null || !TextUtils.equals(jl5Var.l, str))) {
-                rn rnVar = jl5Var.d;
-                if (rnVar != null) {
-                    rnVar.n(mf2Var);
-                }
-                jl5Var.c = s24.g(str);
-                int k = yuc.k();
-                rn rnVar2 = new rn();
-                rnVar2.l = 1.0f;
-                rnVar2.n = null;
-                rnVar2.o = null;
-                rnVar2.g = 21;
-                rnVar2.h = k;
-                rnVar2.w();
-                rn.v();
-                jl5Var.d = rnVar2;
-                jl5Var.l = str;
-                rnVar2.q(str);
-                jl5Var.c();
-                if (jl5Var.j) {
-                    jl5Var.d.a(mf2Var);
-                }
-            }
-            if (jl5Var.f && !z) {
-                jl5Var.e = false;
-            }
-        }
-        wb wbVar = this.g;
-        if (wbVar != null) {
-            wbVar.invalidate();
+public final class il5 extends xl5 {
+    @Override // xl5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (an.S1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(an.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

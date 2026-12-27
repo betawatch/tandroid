@@ -1,39 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j63 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p63 b;
+public final class j63 extends j73 {
+    public final Context e;
+    public a73 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final i63 i;
 
-    public /* synthetic */ j63(p63 p63Var, byte b) {
-        this.a = b;
-        this.b = p63Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p63 p63Var = this.b;
-        switch (b) {
-            case 0:
-                g73 g73Var = p63Var.f;
-                if (g73Var != null) {
-                    g73Var.b(new s53("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    n46.e("callback");
-                    throw null;
-                }
-            default:
-                g73 g73Var2 = p63Var.f;
-                if (g73Var2 != null) {
-                    g73Var2.b(new s53("No provider data returned.", (byte) 2));
-                    return;
-                } else {
-                    n46.e("callback");
-                    throw null;
-                }
-        }
+    public j63(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new i63(this, new Handler(Looper.getMainLooper()), (byte) 0);
     }
 }

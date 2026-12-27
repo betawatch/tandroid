@@ -1,112 +1,90 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class im0 {
-    public final String a;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class im0 implements Cloneable {
+    public static final int[] c = new int[0];
+    public int b = 0;
+    public int[] a = c;
 
-    public im0(String str) {
-        this.a = str;
+    public final void a(boolean z) {
+        c(this.b + 1);
+        if (z) {
+            int[] iArr = this.a;
+            int i = this.b;
+            int i2 = i >>> 5;
+            iArr[i2] = iArr[i2] | (1 << (i & 31));
+        }
+        this.b++;
     }
 
-    public static im0 b(TL_account.contactBirthdays contactbirthdays) {
-        im0 im0Var;
-        int i;
-        Calendar calendar = Calendar.getInstance();
-        int i2 = calendar.get(5);
-        int i3 = calendar.get(2) + 1;
-        int i4 = calendar.get(1);
-        calendar.add(5, -1);
-        int i5 = calendar.get(5);
-        int i6 = calendar.get(2) + 1;
-        calendar.get(1);
-        Calendar calendar2 = Calendar.getInstance();
-        calendar2.add(5, 1);
-        int i7 = calendar2.get(5);
-        int i8 = calendar2.get(2) + 1;
-        calendar2.get(1);
-        im0 im0Var2 = new im0(i2 + "_" + i3 + "_" + i4);
-        ArrayList<TL_account.TL_contactBirthday> arrayList = contactbirthdays.contacts;
-        int size = arrayList.size();
-        int i9 = 0;
-        while (i9 < size) {
-            TL_account.TL_contactBirthday tL_contactBirthday = arrayList.get(i9);
-            i9++;
-            TL_account.TL_contactBirthday tL_contactBirthday2 = tL_contactBirthday;
-            TL_account.TL_birthday tL_birthday = tL_contactBirthday2.birthday;
-            int i10 = tL_birthday.day;
-            TLRPC.User user = null;
-            ArrayList arrayList2 = (i10 == i2 && tL_birthday.month == i3) ? im0Var2.c : (i10 == i5 && tL_birthday.month == i6) ? im0Var2.b : (i10 == i7 && tL_birthday.month == i8) ? im0Var2.d : null;
-            if (arrayList2 != null) {
-                int i11 = 0;
-                while (true) {
-                    if (i11 >= contactbirthdays.users.size()) {
-                        im0Var = im0Var2;
-                        i = i7;
-                        break;
-                    }
-                    im0Var = im0Var2;
-                    i = i7;
-                    if (contactbirthdays.users.get(i11).id == tL_contactBirthday2.contact_id) {
-                        user = contactbirthdays.users.get(i11);
-                        break;
-                    }
-                    i11++;
-                    i7 = i;
-                    im0Var2 = im0Var;
-                }
-                if (user != null && !lvc.D(user)) {
-                    arrayList2.add(user);
-                }
-            } else {
-                im0Var = im0Var2;
-                i = i7;
-            }
-            i7 = i;
-            im0Var2 = im0Var;
+    public final void b(int i, int i2) {
+        if (i2 < 0 || i2 > 32) {
+            po6.j("Num bits must be between 0 and 32");
+            return;
         }
-        return im0Var2;
-    }
-
-    public final boolean a(long j) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((TLRPC.User) obj).id == j) {
-                return true;
+        int i3 = this.b;
+        c(i3 + i2);
+        for (int i4 = i2 - 1; i4 >= 0; i4--) {
+            if (((1 << i4) & i) != 0) {
+                int[] iArr = this.a;
+                int i5 = i3 >>> 5;
+                iArr[i5] = iArr[i5] | (1 << (i3 & 31));
             }
-        }
-        ArrayList arrayList2 = this.c;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            if (((TLRPC.User) obj2).id == j) {
-                return true;
-            }
-        }
-        ArrayList arrayList3 = this.d;
-        int size3 = arrayList3.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList3.get(i3);
             i3++;
-            if (((TLRPC.User) obj3).id == j) {
-                return true;
-            }
         }
-        return false;
+        this.b = i3;
+    }
+
+    public final void c(int i) {
+        if (i > (this.a.length << 5)) {
+            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
+            int[] iArr2 = this.a;
+            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
+            this.a = iArr;
+        }
+    }
+
+    public final Object clone() {
+        int[] iArr = (int[]) this.a.clone();
+        int i = this.b;
+        im0 im0Var = new im0();
+        im0Var.a = iArr;
+        im0Var.b = i;
+        return im0Var;
+    }
+
+    public final boolean d(int i) {
+        return (this.a[i >>> 5] & (1 << (i & 31))) != 0;
+    }
+
+    public final int e() {
+        return (this.b + 7) / 8;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof im0)) {
+            return false;
+        }
+        im0 im0Var = (im0) obj;
+        return this.b == im0Var.b && Arrays.equals(this.a, im0Var.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a) + (this.b * 31);
+    }
+
+    public final String toString() {
+        int i = this.b;
+        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if ((i2 & 7) == 0) {
+                sb.append(' ');
+            }
+            sb.append(d(i2) ? 'X' : '.');
+        }
+        return sb.toString();
     }
 }

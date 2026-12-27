@@ -1,88 +1,58 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class j2c extends FrameLayout {
-    public final l2c a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class j2c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public long bot_id;
+    public int commission_permille;
+    public int date;
+    public int duration_months;
+    private int flags;
+    public long participants;
+    public long revenue;
+    public boolean revoked;
+    public String url;
 
-    public j2c(l2c l2cVar, View view, boolean z) {
-        super(l2cVar.getContext());
-        this.a = l2cVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(cn.M(12.66f), cn.M(9.33f), cn.M(12.66f), cn.M(9.33f));
-        }
-        addView(view, eff.c(-1.0f, -1));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "connectedBotStarRef";
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        l2c l2cVar = this.a;
-        if (z || this.d) {
-            canvas2 = canvas;
-            float M = cn.M(10.0f);
-            float[] fArr = l2cVar.c;
-            float f = l2cVar.h;
-            boolean z2 = this.c;
-            float f2 = z2 ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            float f3 = z2 ? M : 0.0f;
-            fArr[3] = f3;
-            fArr[2] = f3;
-            boolean z3 = this.d;
-            float f4 = z3 ? M : 0.0f;
-            fArr[5] = f4;
-            fArr[4] = f4;
-            if (!z3) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = l2cVar.b;
-            path.rewind();
-            RectF rectF = cn.P;
-            rectF.set(f, f, getWidth() - f, ((this.d ? -1.0f : 1.0f) * f) + getHeight());
-            path2 = l2cVar.b;
-            path2.addRoundRect(rectF, l2cVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = l2cVar.b;
-                canvas2.drawPath(path4, l2cVar.d);
-            }
-            path3 = l2cVar.b;
-            canvas2.drawPath(path3, l2cVar.e);
-        } else {
-            if (this.b) {
-                float f5 = l2cVar.h;
-                float f6 = l2cVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, l2cVar.d);
-            } else {
-                canvas2 = canvas;
-            }
-            float f7 = l2cVar.h;
-            float f8 = l2cVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, l2cVar.e);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.revoked = TLObject.hasFlag(readInt32, 2);
+        this.url = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.commission_permille = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.duration_months = inputSerializedData.readInt32(z);
         }
-        super.onDraw(canvas2);
+        this.participants = inputSerializedData.readInt64(z);
+        this.revenue = inputSerializedData.readInt64(z);
     }
 
-    public void setFilled(boolean z) {
-        this.b = z;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(429997937);
+        int flag = TLObject.setFlag(this.flags, 2, this.revoked);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.commission_permille);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.duration_months);
+        }
+        outputSerializedData.writeInt64(this.participants);
+        outputSerializedData.writeInt64(this.revenue);
     }
 }

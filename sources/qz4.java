@@ -1,156 +1,31 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
-import java.util.ArrayList;
+import android.util.Log;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public class qz4 extends ScrollView {
-    public final int a;
-    public final jv6 b;
-    public final ArrayList c;
-    public final pz4 d;
-    public int e;
-    public nz4 f;
-    public boolean h;
-    public int n;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class qz4 {
+    public static final pz4 a = pz4.a;
 
-    public qz4(Context context, int i) {
-        super(context);
-        this.b = new jv6();
-        this.c = new ArrayList();
-        this.a = i;
-        pz4 pz4Var = new pz4(this, context);
-        this.d = pz4Var;
-        setVerticalScrollBarEnabled(false);
-        addView(pz4Var, eff.c(-2.0f, -1));
+    public static pz4 a(yx4 yx4Var) {
+        while (yx4Var != null) {
+            if (yx4Var.t()) {
+                yx4Var.p();
+            }
+            yx4Var = yx4Var.Q;
+        }
+        return a;
     }
 
-    public void a(hp5 hp5Var) {
-        pz4 pz4Var = this.d;
-        ArrayList arrayList = pz4Var.c;
-        qz4 qz4Var = pz4Var.r;
-        qz4Var.c.add(hp5Var);
-        if (!hp5Var.d) {
-            qz4Var.b.k(hp5Var.getUid(), hp5Var);
+    public static void b(gz4 gz4Var) {
+        if (bz4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(gz4Var.a.getClass().getName()), gz4Var);
         }
-        AnimatorSet animatorSet = pz4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            pz4Var.a.setupEndValues();
-            pz4Var.a.cancel();
-        }
-        pz4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        pz4Var.a = animatorSet2;
-        animatorSet2.addListener(new oz4(pz4Var, (byte) 1));
-        pz4Var.a.setDuration(150L);
-        pz4Var.d = hp5Var;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(pz4Var.d, (Property<hp5, Float>) View.SCALE_X, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(pz4Var.d, (Property<hp5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(pz4Var.d, (Property<hp5, Float>) View.ALPHA, 0.0f, 1.0f));
-        pz4Var.addView(hp5Var);
     }
 
-    public void b() {
-        pz4 pz4Var = this.d;
-        ArrayList arrayList = pz4Var.c;
-        qz4 qz4Var = pz4Var.r;
-        qz4Var.h = true;
-        ArrayList arrayList2 = qz4Var.c;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        arrayList2.clear();
-        ArrayList arrayList4 = pz4Var.e;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        for (int i = 0; i < arrayList3.size(); i++) {
-            ((hp5) arrayList3.get(i)).setOnClickListener(null);
-        }
-        AnimatorSet animatorSet = pz4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            pz4Var.a.setupEndValues();
-            pz4Var.a.cancel();
-        }
-        pz4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        pz4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5((Object) pz4Var, (Object) arrayList3, (byte) 25));
-        arrayList.clear();
-        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-            hp5 hp5Var = (hp5) arrayList3.get(i2);
-            arrayList.add(ObjectAnimator.ofFloat(hp5Var, (Property<hp5, Float>) View.SCALE_X, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(hp5Var, (Property<hp5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(hp5Var, (Property<hp5, Float>) View.ALPHA, 1.0f, 0.0f));
-        }
-        pz4Var.requestLayout();
-    }
-
-    public void c(hp5 hp5Var) {
-        pz4 pz4Var = this.d;
-        ArrayList arrayList = pz4Var.e;
-        ArrayList arrayList2 = pz4Var.c;
-        qz4 qz4Var = pz4Var.r;
-        qz4Var.h = true;
-        if (!hp5Var.d) {
-            qz4Var.b.l(hp5Var.getUid());
-        }
-        qz4Var.c.remove(hp5Var);
-        hp5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = pz4Var.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            pz4Var.a.cancel();
-        }
-        pz4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        pz4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5((Object) pz4Var, (Object) hp5Var, (byte) 24));
-        pz4Var.a.setDuration(150L);
-        arrayList.clear();
-        arrayList.add(hp5Var);
-        arrayList2.clear();
-        arrayList2.add(ObjectAnimator.ofFloat(hp5Var, (Property<hp5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(hp5Var, (Property<hp5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(hp5Var, (Property<hp5, Float>) View.ALPHA, 1.0f, 0.0f));
-        pz4Var.requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        float f = this.e;
-        float y = motionEvent.getY();
-        if (action != 0 || y <= f) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    public ViewGroup getSpansContainer() {
-        return this.d;
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.h) {
-            this.h = false;
-            return false;
-        }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = hd9.v(20.0f, this.n, rect.top);
-        rect.bottom = hd9.v(50.0f, this.n, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    public void setDelegate(nz4 nz4Var) {
-        this.f = nz4Var;
+    public static final void c(yx4 yx4Var, String str) {
+        str.getClass();
+        b(new gz4(yx4Var, "Attempting to reuse fragment " + yx4Var + " with previous ID " + str));
+        a(yx4Var).getClass();
     }
 }

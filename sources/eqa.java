@@ -1,60 +1,31 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class eqa implements p41 {
+    public final /* synthetic */ q51 a;
+    public final /* synthetic */ gqa b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class eqa implements Executor {
-    public static final Logger f = Logger.getLogger(eqa.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final dde e = new dde(this);
-
-    public eqa(Executor executor) {
-        rjf.h(executor);
-        this.a = executor;
+    public eqa(gqa gqaVar, q51 q51Var) {
+        this.b = gqaVar;
+        this.a = q51Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        rjf.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i == 4 || i == 3) {
-                this.b.add(runnable);
-                return;
-            }
-            long j = this.d;
-            p9a p9aVar = new p9a(runnable, (byte) 1);
-            this.b.add(p9aVar);
-            this.c = 2;
-            try {
-                this.a.execute(this.e);
-                if (this.c == 2) {
-                    synchronized (this.b) {
-                        if (this.d == j && this.c == 2) {
-                            this.c = 3;
-                        }
-                    }
-                }
-            } catch (Error | RuntimeException e) {
-                synchronized (this.b) {
-                    int i2 = this.c;
-                    boolean z = (i2 == 1 || i2 == 2) && this.b.removeLastOccurrence(p9aVar);
-                    if (!(e instanceof RejectedExecutionException) || z) {
-                        throw e;
-                    }
-                }
-            }
-        }
+    @Override // p41
+    public final void a() {
+        this.b.H.add(this.a);
     }
 
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    @Override // p41
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override // p41
+    public final void c() {
+    }
+
+    @Override // p41
+    public final void d(q51 q51Var) {
     }
 }

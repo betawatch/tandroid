@@ -1,37 +1,31 @@
 // default package
 
-import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r66 implements m8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d76 b;
+public final class r66 extends o8 {
+    public final /* synthetic */ ViewGroup p;
+    public final /* synthetic */ y66 q;
 
-    public /* synthetic */ r66(d76 d76Var, byte b) {
-        this.a = b;
-        this.b = d76Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r66(y66 y66Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.q = y66Var;
+        this.p = viewGroup;
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        w66 w66Var;
-        w66 w66Var2;
-        byte b = this.a;
-        d76 d76Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (w66Var = d76Var.m) != null && w66Var.isShowing()) {
-                    d76Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (w66Var2 = d76Var.m) != null && w66Var2.isShowing()) {
-                    d76Var.v();
-                    break;
-                }
-                break;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.p;
+        y66 y66Var = this.q;
+        y66Var.w(viewGroup);
+        Runnable runnable = y66Var.p;
+        if (runnable != null) {
+            runnable.run();
+            y66Var.p = null;
         }
     }
 }

@@ -1,22 +1,13 @@
 // default package
 
-import android.net.Uri;
-import java.util.UUID;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class u57 {
-    public UUID a;
-    public Uri b;
-    public boolean d;
-    public boolean f;
-    public x06 g;
-    public byte[] h;
-    public b16 c = eq9.h;
-    public boolean e = true;
+    public final byte[] a;
+    public final kn6 b;
 
-    public u57() {
-        zv4 zv4Var = x06.b;
-        this.g = zp9.e;
+    public u57(us4 us4Var) {
+        this.a = (byte[]) us4Var.b;
+        this.b = (kn6) us4Var.c;
     }
 }

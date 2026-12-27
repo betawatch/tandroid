@@ -1,36 +1,35 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class med implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ vwc c;
+public final class med extends TLMethod {
+    private int flags;
+    public TLRPC.InputPeer peer;
+    public boolean ton;
 
-    public /* synthetic */ med(AtomicBoolean atomicBoolean, vwc vwcVar, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = vwcVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.StarsStatus.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vwc vwcVar = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$20(atomicBoolean, vwcVar);
-                break;
-            case 1:
-                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, vwcVar);
-                break;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, vwcVar);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarsStatus";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1319744447);
+        int flag = TLObject.setFlag(this.flags, 1, this.ton);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

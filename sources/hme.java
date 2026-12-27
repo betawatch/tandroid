@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hme implements k68 {
-    public static final hme a = new hme();
+import android.graphics.drawable.Drawable;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class hme extends kr2 {
+    public final /* synthetic */ ime H;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hme(ime imeVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = imeVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        ime imeVar = this.H;
+        boolean z = imeVar.n;
+        float f = imeVar.U;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
-        throw null;
     }
 }

@@ -1,31 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class sk9 extends na {
-    public final pl9 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-    public sk9(int i, pl9 pl9Var) {
-        super(i, false);
-        this.c = pl9Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class sk9 extends vg0 {
+    public final /* synthetic */ boolean K;
+    public final /* synthetic */ tk9 L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public sk9(tk9 tk9Var, Context context, int i) {
+        super(context);
+        this.L = tk9Var;
+        this.K = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // vg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        tk9 tk9Var = this.L;
+        rb2 rb2Var = tk9Var.I;
+        bj7 bj7Var = tk9.L;
+        if (!this.K) {
+            super.onDraw(canvas);
+        } else {
+            rb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            dqb.h(tk9Var.H, canvas, getImageReceiver(), rb2Var);
         }
-        if (obj != null && sk9.class == obj.getClass()) {
-            sk9 sk9Var = (sk9) obj;
-            int i = this.a;
-            int i2 = sk9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                pl9 pl9Var = this.c;
-                return pl9Var != null && pl9Var.equals(sk9Var.c);
-            }
-            if (i == i2) {
-                return true;
-            }
-        }
-        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.L.I.a(this, motionEvent);
     }
 }

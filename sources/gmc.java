@@ -1,36 +1,35 @@
 // default package
 
-import java.io.File;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gmc implements r28 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ v28 b;
-    public final /* synthetic */ qh7 c;
+public final class gmc extends emc {
+    private int flags;
+    public int next_offset;
 
-    public gmc(String str, v28 v28Var, qh7 qh7Var, wf2 wf2Var) {
-        this.a = str;
-        this.b = v28Var;
-        this.c = qh7Var;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.foundStickersNotModified";
     }
 
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (this.a.equals(objArr[0])) {
-            v28 v28Var = this.b;
-            int i3 = v28.a2;
-            v28Var.n(this, i3);
-            v28Var.n(this, v28.b2);
-            qh7 qh7Var = this.c;
-            if (i == i3 && objArr.length > 1) {
-                Object obj = objArr[1];
-                if (obj instanceof File) {
-                    jmc.D(qh7Var, ((File) obj).getAbsolutePath());
-                    return;
-                }
-            }
-            jmc.r(qh7Var);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.next_offset = inputSerializedData.readInt32(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1611711796);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.next_offset);
         }
     }
 }

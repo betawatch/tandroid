@@ -1,30 +1,60 @@
 // default package
 
-import com.google.android.gms.location.LocationRequest;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.LatLng;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class lc5 implements xv5 {
-    public LocationRequest a;
+public final class lc5 {
+    public final vy6 a;
 
-    public final void a() {
-        this.a.c = 1000L;
+    public lc5(vy6 vy6Var) {
+        this.a = vy6Var;
     }
 
-    public final void b() {
-        LocationRequest locationRequest = this.a;
-        long j = locationRequest.c;
-        long j2 = locationRequest.b;
-        if (j == j2 / 6) {
-            locationRequest.c = 166L;
+    public final cw5 a() {
+        vy6 vy6Var = this.a;
+        vy6Var.getClass();
+        try {
+            kth kthVar = (kth) vy6Var.a;
+            Parcel Q = kthVar.Q(kthVar.R(), 4);
+            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
+            int i = qsf.a;
+            LatLng createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
+            Q.recycle();
+            return new cw5(createFromParcel.a, createFromParcel.b);
+        } catch (RemoteException e) {
+            yaf.j(e);
+            return null;
         }
-        if (locationRequest.r == j2) {
-            locationRequest.r = 1000L;
-        }
-        locationRequest.b = 1000L;
     }
 
-    public final void c() {
-        this.a.a = 100;
+    public final void b(cw5 cw5Var) {
+        LatLng latLng = new LatLng(cw5Var.a, cw5Var.b);
+        vy6 vy6Var = this.a;
+        vy6Var.getClass();
+        try {
+            kth kthVar = (kth) vy6Var.a;
+            Parcel R = kthVar.R();
+            qsf.b(R, latLng);
+            kthVar.V(R, 3);
+        } catch (RemoteException e) {
+            yaf.j(e);
+        }
+    }
+
+    public final void c(float f) {
+        vy6 vy6Var = this.a;
+        vy6Var.getClass();
+        try {
+            kth kthVar = (kth) vy6Var.a;
+            Parcel R = kthVar.R();
+            R.writeFloat(f);
+            kthVar.V(R, 22);
+        } catch (RemoteException e) {
+            yaf.j(e);
+        }
     }
 }

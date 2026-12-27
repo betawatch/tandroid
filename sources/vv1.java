@@ -1,64 +1,22 @@
 // default package
 
-import android.text.style.CharacterStyle;
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class vv1 extends j31 {
-    public final /* synthetic */ byte d = 1;
-    public final /* synthetic */ View e;
-    public final /* synthetic */ Object f;
+public final class vv1 extends ir0 {
+    public final /* synthetic */ zv1 f;
 
-    public vv1(yv1 yv1Var, do1 do1Var) {
-        this.f = yv1Var;
-        this.e = do1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vv1(zv1 zv1Var, Context context, int i, krd krdVar) {
+        super(i, krdVar, context);
+        this.f = zv1Var;
     }
 
-    @Override // j31
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    cn.h3(new bl1(this, (do1) view, (byte) 22), 250L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    cn.h3(new r17((tj6) view, (byte) 29), 240L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // j31
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                ew1 ew1Var = ((yv1) obj).a;
-                do1 do1Var = (do1) view;
-                ew1Var.U.Fc = do1Var.getMessageObject().i1();
-                wx1 wx1Var = ew1Var.U;
-                wx1Var.Gc = 4;
-                wx1Var.Hc = null;
-                do1Var.getMessageObject().r = true;
-                do1Var.invalidate();
-                break;
-            default:
-                ((tj6) view).setLoading((CharacterStyle) obj);
-                break;
-        }
-    }
-
-    public vv1(tj6 tj6Var, CharacterStyle characterStyle) {
-        this.e = tj6Var;
-        this.f = characterStyle;
+    @Override // ir0
+    public final int getSideMenuWidth() {
+        rx1 rx1Var = this.f.U;
+        int i = rx1.Yd;
+        return rx1Var.x7();
     }
 }

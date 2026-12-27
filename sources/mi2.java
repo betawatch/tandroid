@@ -1,75 +1,44 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class mi2 implements g8c {
-    public boolean a = false;
-    public final /* synthetic */ aj2 b;
+public final class mi2 implements bud {
+    public final /* synthetic */ ti2 a;
 
-    public mi2(aj2 aj2Var) {
-        this.b = aj2Var;
+    public mi2(ti2 ti2Var) {
+        this.a = ti2Var;
     }
 
-    @Override // g8c
-    public final void a(float f) {
-        ArrayList arrayList;
-        aj2 aj2Var = this.b;
-        yi2 yi2Var = aj2Var.p1;
-        if (f == 0.0f && !this.a) {
-            if (yi2Var != null && (arrayList = yi2Var.d) != null) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((zi2) obj).c = aj2Var.F1 ? 1 : 0;
-                }
+    @Override // bud
+    public final void N0(boolean z) {
+        ti2 ti2Var = this.a;
+        rx1 rx1Var = ti2Var.t1;
+        ti2Var.F1 = !ti2Var.F1;
+        if (ti2Var.E1 != null) {
+            ti2Var.H1 = true;
+            rx1Var.B7 = true;
+            TLRPC.WallPaper wallPaper = ti2Var.F0() ? null : ti2Var.q1.g;
+            b64 b64Var = ti2Var.E1.a;
+            boolean z2 = b64Var.a;
+            px1 px1Var = ti2Var.q1;
+            if (z2) {
+                px1Var.s(null, wallPaper, z, Boolean.valueOf(ti2Var.F1), false);
+            } else {
+                px1Var.s(b64Var, wallPaper, z, Boolean.valueOf(ti2Var.F1), false);
             }
-            if (!aj2Var.H1) {
-                for (int i2 = 0; i2 < yi2Var.b(); i2++) {
-                    ((zi2) yi2Var.d.get(i2)).getClass();
-                }
-            }
-            this.a = true;
+            rx1Var.B7 = false;
         }
-        vi9 vi9Var = aj2Var.x1;
-        int i3 = d7c.xi;
-        int u0 = d7c.u0(i3, aj2Var.K0);
-        aj2Var.c2 = u0;
-        vi9Var.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-        aj2Var.t0(d7c.u0(d7c.U6, aj2Var.K0));
-        if (aj2Var.H1) {
-            for (int i4 = 0; i4 < yi2Var.b(); i4++) {
-                ((zi2) yi2Var.d.get(i4)).getClass();
-            }
-        }
-        if (f == 1.0f && this.a) {
-            aj2Var.H1 = false;
-            this.a = false;
-        }
-        aj2Var.P0();
-        xfa xfaVar = aj2Var.R1;
-        if (xfaVar != null) {
-            int M = cn.M(0.0f);
-            int u02 = d7c.u0(d7c.X5, aj2Var.K0);
-            int p = mr2.p(d7c.u0(i3, aj2Var.K0), 76);
-            xfaVar.setBackground(d7c.h0(M, M, M, M, u02, p, p));
-        }
-        kp kpVar = aj2Var.S1;
-        if (kpVar != null) {
-            kpVar.setTextColor(d7c.u0(i3, aj2Var.K0));
-        }
-        int u03 = d7c.u0(d7c.b5, aj2Var.K0);
-        aj2Var.d2 = u03;
-        aj2Var.o0(u03);
     }
 
-    @Override // g8c
-    public final void b() {
-        this.b.D0();
+    @Override // bud
+    public final boolean a() {
+        return this.a.F1;
+    }
+
+    @Override // bud
+    public final boolean c0() {
+        return true;
     }
 }

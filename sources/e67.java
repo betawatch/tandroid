@@ -1,26 +1,11 @@
 // default package
 
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class e67 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
-
-    public static synchronized void a(String str) {
-        synchronized (e67.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
-    }
-
-    public static synchronized String b() {
-        String str;
-        synchronized (e67.class) {
-            str = b;
-        }
-        return str;
-    }
+public final class e67 {
+    public long a = -9223372036854775807L;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public float d = -3.4028235E38f;
+    public float e = -3.4028235E38f;
 }

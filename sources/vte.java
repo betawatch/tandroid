@@ -1,19 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vte implements k68 {
-    public static final vte a = new vte();
+import android.graphics.Rect;
+import java.util.Arrays;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class vte {
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
+
+    public static int a(int[] iArr, int i) {
+        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
+    }
+
+    public final void b(xg1 xg1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (xg1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
+                        break;
+                    }
+                    i6 = (i6 << 4) | xg1Var.f(4);
+                }
+                i = i6 & 3;
+                i2 = i6 < 4 ? width : i6 >> 2;
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
+                }
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
+            }
+            i4 = i3 * width;
+            xg1Var.c();
         }
-        throw null;
     }
 }

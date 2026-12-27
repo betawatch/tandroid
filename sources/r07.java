@@ -1,36 +1,30 @@
 // default package
 
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.os.Trace;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r07 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cxc b;
-    public final /* synthetic */ Uri c;
+public final class r07 implements ome {
+    public final /* synthetic */ c07 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ u07 c;
 
-    public /* synthetic */ r07(cxc cxcVar, Uri uri, byte b) {
-        this.a = b;
-        this.b = cxcVar;
-        this.c = uri;
+    public r07(u07 u07Var, c07 c07Var, int i, long j) {
+        this.c = u07Var;
+        this.a = c07Var;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Uri uri = this.c;
-        cxc cxcVar = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                cxcVar.a(uri);
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                cxcVar.a(uri);
-                break;
-        }
+    @Override // ome
+    public final void a(long j) {
+        this.c.S0(this.a, this.b, j);
+    }
+
+    @Override // ome
+    public final void b() {
+        Trace.beginSection("dropVideoBuffer");
+        this.a.i(this.b);
+        Trace.endSection();
+        this.c.Y0(0, 1);
     }
 }

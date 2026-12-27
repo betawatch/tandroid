@@ -1,61 +1,53 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class q31 extends t31 {
-    @Override // t31
-    public final float a() {
-        return 0.7f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class q31 {
+    private int flags;
+
+    public final void addFlag(int i) {
+        this.flags |= i;
     }
 
-    @Override // t31
-    public final int b() {
-        return -13318311;
+    public void clear() {
+        this.flags = 0;
     }
 
-    @Override // t31
-    public final float c() {
-        return 0.5f;
+    public final void clearFlag(int i) {
+        this.flags &= ~i;
     }
 
-    @Override // t31
-    public final int d() {
-        return R.raw.photo_neon;
+    public final boolean getFlag(int i) {
+        return (this.flags & i) == i;
     }
 
-    @Override // t31
-    public final float f() {
-        return 0.2f;
+    public final boolean hasSupplementalData() {
+        return getFlag(TLObject.FLAG_28);
     }
 
-    @Override // t31
-    public final float g() {
-        return 1.45f;
+    public final boolean isEndOfStream() {
+        return getFlag(4);
     }
 
-    @Override // t31
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskLight";
-        }
-        if (i == 1) {
-            return "compositeWithMaskLight";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brushLight";
+    public final boolean isFirstSample() {
+        return getFlag(TLObject.FLAG_27);
     }
 
-    @Override // t31
-    public final float j() {
-        return 0.07f;
+    public final boolean isKeyFrame() {
+        return getFlag(1);
     }
 
-    @Override // t31
-    public final int k() {
-        return R.drawable.paint_neon_brush;
+    public final boolean isLastSample() {
+        return getFlag(TLObject.FLAG_29);
+    }
+
+    public final boolean notDependedOn() {
+        return getFlag(67108864);
+    }
+
+    public final void setFlags(int i) {
+        this.flags = i;
     }
 }

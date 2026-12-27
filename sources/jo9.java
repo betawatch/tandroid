@@ -1,7 +1,195 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class jo9 {
-    public abstract boolean a(int i, int i2);
+import android.util.SparseIntArray;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class jo9 extends wn9 {
+    public SparseIntArray c;
+    public SparseIntArray d;
+    public SparseIntArray e;
+    public int f;
+    public int h;
+    public final ArrayList n = new ArrayList();
+
+    public jo9() {
+        L();
+    }
+
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        int b = pp9Var.b();
+        return V(S(b), Q(b), pp9Var);
+    }
+
+    public final void L() {
+        SparseIntArray sparseIntArray = this.d;
+        if (sparseIntArray == null) {
+            this.d = new SparseIntArray();
+            this.c = new SparseIntArray();
+            this.e = new SparseIntArray();
+        } else {
+            sparseIntArray.clear();
+            this.c.clear();
+            this.e.clear();
+        }
+        this.h = -1;
+        this.f = -1;
+    }
+
+    public abstract int M(int i);
+
+    public int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
+    }
+
+    public Object O(int i, int i2) {
+        return null;
+    }
+
+    public int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        return i == 2 ? 2 : 0;
+    }
+
+    public final int Q(int i) {
+        int i2 = this.c.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                int i6 = i - i5;
+                this.c.put(i, i6);
+                return i6;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public int R() {
+        return 3;
+    }
+
+    public final int S(int i) {
+        int i2 = this.d.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                this.d.put(i, i4);
+                return i4;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public View T(int i, View view) {
+        return null;
+    }
+
+    public final int U(int i) {
+        int i2 = this.e.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int M = M(i);
+        this.e.put(i, M);
+        return M;
+    }
+
+    public boolean V(int i, int i2, pp9 pp9Var) {
+        int i3 = pp9Var.f;
+        return i3 == 1 || i3 == 4;
+    }
+
+    public abstract void W(int i, int i2, pp9 pp9Var);
+
+    public final void X(boolean z) {
+        ArrayList arrayList = this.n;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        L();
+        arrayList.clear();
+        int i = this.f;
+        if (i < 0) {
+            i = R();
+            this.f = i;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            int U = U(i2);
+            for (int i3 = 0; i3 < U; i3++) {
+                arrayList.add(Integer.valueOf(N(i2, i3)));
+            }
+        }
+        if (z) {
+            re8.a(new s82(this, arrayList2, (byte) 4), true).c(this);
+        } else {
+            super.f();
+        }
+    }
+
+    @Override // to9
+    public final int b() {
+        int i = this.h;
+        if (i >= 0) {
+            return i;
+        }
+        int i2 = 0;
+        this.h = 0;
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        while (true) {
+            int i4 = this.h;
+            if (i2 >= i3) {
+                return i4;
+            }
+            this.h = U(i2) + i4;
+            i2++;
+        }
+    }
+
+    @Override // to9
+    public final int d(int i) {
+        return P(S(i), Q(i));
+    }
+
+    @Override // to9
+    public void f() {
+        X(false);
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        W(S(i), Q(i), pp9Var);
+    }
 }

@@ -1,32 +1,40 @@
 // default package
 
+import android.content.Context;
+import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tu4 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dv4 b;
+public final class tu4 extends ArrayAdapter {
+    public final /* synthetic */ zu4 a;
 
-    public /* synthetic */ tu4(dv4 dv4Var, byte b) {
-        this.a = b;
-        this.b = dv4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tu4(zu4 zu4Var, Context context) {
+        super(context, 0);
+        this.a = zu4Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        dv4 dv4Var = this.b;
-        switch (b) {
-            case 0:
-                dv4Var.f();
-                break;
-            case 1:
-                dv4Var.f();
-                break;
-            default:
-                dv4Var.f();
-                break;
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        zu4 zu4Var = this.a;
+        yu4 yu4Var = zu4Var.q;
+        MenuItem menuItem = (MenuItem) getItem(i);
+        int width = zu4Var.I.getWidth();
+        if (view != null) {
+            int i2 = yu4Var.b;
+            bv4.e(view, menuItem, yu4Var.e.Q.j != null);
+        } else {
+            bv4 bv4Var = yu4Var.e.Q;
+            Context context = yu4Var.d;
+            nu4 nu4Var = bv4.p;
+            view = bv4Var.b(context, menuItem, true, false, false);
+            int i3 = yu4Var.c;
+            view.setPadding(i3, 0, i3, 0);
         }
+        view.setMinimumWidth(width);
+        return view;
     }
 }

@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class az3 {
     public final int a;
-    public final int[] b;
-    public final int[] c;
-    public final int[] d;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final SparseArray j;
 
-    public az3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
+    public az3(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, SparseArray sparseArray) {
         this.a = i;
-        this.b = iArr;
-        this.c = iArr2;
-        this.d = iArr3;
+        this.b = z;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = sparseArray;
     }
 }

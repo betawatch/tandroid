@@ -1,23 +1,17 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fnc extends onc {
-    public final /* synthetic */ fq1 S1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fnc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, fq1 fq1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.S1 = fq1Var;
+public final class fnc extends dnc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.savedGifsNotModified";
     }
 
-    @Override // onc, h01, android.app.Dialog, android.content.DialogInterface, vi0
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-402498398);
     }
 }

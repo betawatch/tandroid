@@ -1,70 +1,107 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rn3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class rn3 implements av5 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ FrameLayout c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ rn3(eq3 eq3Var, int i, long j, TLRPC.Chat chat, boolean z, boolean z2) {
-        this.f = eq3Var;
-        this.e = i;
-        this.b = j;
-        this.h = chat;
-        this.c = z;
-        this.d = z2;
+    public /* synthetic */ rn3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = frameLayout;
+        this.d = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // av5
+    public final void a(tyb tybVar, RectF rectF) {
+        byte b = this.a;
+        tybVar.b = true;
+    }
+
+    @Override // av5
+    public final void e(Canvas canvas, RectF rectF) {
+        Canvas canvas2;
+        RectF rectF2;
+        byte b = this.a;
+        Object obj = this.d;
+        FrameLayout frameLayout = this.c;
+        e eVar = this.b;
+        switch (b) {
             case 0:
-                ((eq3) this.f).R4(this.e, this.b, (TLRPC.Chat) this.h, this.c, this.d);
-                return;
-            default:
-                k3b k3bVar = (k3b) this.f;
-                long j = this.b;
-                boolean z = this.c;
-                boolean z2 = this.d;
-                String str = (String) this.h;
-                int i = this.e;
-                synchronized (k3bVar) {
-                    if (j > k3bVar.e) {
-                        k3bVar.e = j;
-                        k3bVar.z().edit().putLong("simb_seq", k3bVar.e).commit();
-                    }
-                }
-                k3bVar.R.i = k3bVar.j("login");
-                if (z) {
-                    if (z2 || k3bVar.q(k3bVar.a())) {
-                        if (!TextUtils.equals(str, k3bVar.a())) {
-                            i = -1;
+                zp3 zp3Var = (zp3) eVar;
+                sp3 sp3Var = (sp3) frameLayout;
+                PointF pointF = (PointF) obj;
+                gp3 gp3Var = zp3Var.G0;
+                int i = 0;
+                int alpha = gp3Var != null ? (int) (gp3Var.getAlpha() * 255.0f) : 0;
+                yp3[] yp3VarArr = zp3Var.i0;
+                int length = yp3VarArr.length;
+                while (i < length) {
+                    yp3 yp3Var = yp3VarArr[i];
+                    if (yp3Var != null && yp3Var.getVisibility() == 0 && yp3Var.getAlpha() > 0.0f) {
+                        float A3 = zp3Var.A3();
+                        if (yp3Var.J != null && A3 > 0.0f) {
+                            if (!ipe.b(yp3Var.a, sp3Var, pointF)) {
+                                break;
+                            } else {
+                                canvas.save();
+                                canvas.clipRect(rectF);
+                                canvas.translate(pointF.x, pointF.y);
+                                yp3Var.a.dispatchDraw(canvas);
+                                canvas.restore();
+                            }
+                        } else {
+                            vp3 vp3Var = yp3Var.a;
+                            canvas2 = canvas;
+                            rectF2 = rectF;
+                            rn0.b(vp3Var, canvas2, rectF2, vp3Var, sp3Var, 255 - alpha);
+                            i++;
+                            canvas = canvas2;
+                            rectF = rectF2;
                         }
-                        k3bVar.Q = i;
-                        k3bVar.M = z2;
-                        k3bVar.u(null);
-                        return;
                     }
-                    return;
+                    canvas2 = canvas;
+                    rectF2 = rectF;
+                    i++;
+                    canvas = canvas2;
+                    rectF = rectF2;
                 }
-                return;
+                Canvas canvas3 = canvas;
+                RectF rectF3 = rectF;
+                gp3 gp3Var2 = zp3Var.G0;
+                if (gp3Var2 != null && gp3Var2.getVisibility() == 0 && zp3Var.G0.getAlpha() > 0.0f) {
+                    gp3 gp3Var3 = zp3Var.G0;
+                    rn0.b(gp3Var3, canvas3, rectF3, gp3Var3, sp3Var, alpha);
+                    break;
+                }
+                break;
+            default:
+                elb elbVar = (elb) eVar;
+                ff ffVar = (ff) obj;
+                fkb fkbVar = elbVar.W;
+                if (fkbVar != null) {
+                    rn0.a(fkbVar, canvas, rectF, fkbVar, frameLayout);
+                }
+                rj1 rj1Var = elbVar.m0;
+                if (rj1Var != null) {
+                    oo9 oo9Var = rj1Var.J;
+                    rn0.a(oo9Var, canvas, rectF, oo9Var, frameLayout);
+                }
+                jm1 jm1Var = elbVar.n0;
+                if (jm1Var != null && jm1Var.getParent() == elbVar.l0 && elbVar.n0.getVisibility() == 0) {
+                    elbVar.n0.d(canvas, rectF, ffVar);
+                    break;
+                }
+                break;
         }
-    }
-
-    public /* synthetic */ rn3(k3b k3bVar, long j, boolean z, boolean z2, String str, int i) {
-        this.f = k3bVar;
-        this.b = j;
-        this.c = z;
-        this.d = z2;
-        this.h = str;
-        this.e = i;
     }
 }

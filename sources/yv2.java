@@ -1,98 +1,135 @@
 // default package
 
-import android.os.Handler;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class yv2 extends nj0 {
-    public final HashMap i = new HashMap();
-    public Handler j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yv2 extends l24 {
+    public static final Paint i = new Paint(2);
+    public static final Rect j = new Rect();
+    public zv2 c;
+    public zv2 d;
+    public go e;
+    public go f;
+    public zv2 g;
+    public zv2 h;
 
-    @Override // nj0
-    public final void e() {
-        for (xv2 xv2Var : this.i.values()) {
-            xv2Var.a.d(xv2Var.b);
-        }
-    }
-
-    @Override // nj0
-    public final void g() {
-        for (xv2 xv2Var : this.i.values()) {
-            xv2Var.a.f(xv2Var.b);
-        }
-    }
-
-    @Override // nj0
-    public void k() {
-        Iterator it = this.i.values().iterator();
-        while (it.hasNext()) {
-            ((xv2) it.next()).a.k();
-        }
-    }
-
-    @Override // nj0
-    public void q() {
-        HashMap hashMap = this.i;
-        for (xv2 xv2Var : hashMap.values()) {
-            nj0 nj0Var = xv2Var.a;
-            wv2 wv2Var = xv2Var.c;
-            nj0Var.p(xv2Var.b);
-            nj0Var.s(wv2Var);
-            nj0Var.r(wv2Var);
-        }
-        hashMap.clear();
-    }
-
-    public abstract qc7 u(Integer num, qc7 qc7Var);
-
-    public abstract void x(Integer num, nj0 nj0Var, lbc lbcVar);
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v2, types: [rc7, vv2] */
-    public final void y(final Integer num, nj0 nj0Var) {
-        HashMap hashMap = this.i;
-        tjf.f(!hashMap.containsKey(num));
-        ?? r1 = new rc7() { // from class: vv2
-            @Override // rc7
-            public final void a(nj0 nj0Var2, lbc lbcVar) {
-                yv2.this.x(num, nj0Var2, lbcVar);
+    public static void c(Canvas canvas, zv2 zv2Var, Rect rect, float f) {
+        int i2;
+        Bitmap bitmap = (Bitmap) zv2.e.get(zv2Var.c);
+        if (bitmap != null) {
+            Paint paint = zv2Var.d ? aw2.b : i;
+            if (f < 1.0f) {
+                i2 = paint.getAlpha();
+                paint.setAlpha((int) (i2 * f));
+            } else {
+                i2 = e38.d4;
             }
-        };
-        wv2 wv2Var = new wv2(this, num);
-        hashMap.put(num, new xv2(nj0Var, r1, wv2Var));
-        Handler handler = this.j;
-        handler.getClass();
-        nj0Var.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) nj0Var.c.d;
-        tc7 tc7Var = new tc7();
-        tc7Var.a = handler;
-        tc7Var.b = wv2Var;
-        copyOnWriteArrayList.add(tc7Var);
-        Handler handler2 = this.j;
-        handler2.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList2 = nj0Var.d.c;
-        fy3 fy3Var = new fy3();
-        fy3Var.a = handler2;
-        fy3Var.b = wv2Var;
-        copyOnWriteArrayList2.add(fy3Var);
-        jw8 jw8Var = this.g;
-        jw8Var.getClass();
-        wf3 wf3Var = this.h;
-        wf3Var.getClass();
-        nj0Var.l(r1, jw8Var, wf3Var);
-        if (this.b.isEmpty()) {
-            nj0Var.d(r1);
+            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
+            if (f < 1.0f) {
+                paint.setAlpha(i2);
+            }
         }
     }
 
-    public long v(long j, Integer num) {
-        return j;
+    @Override // l24
+    public final boolean a() {
+        zv2 zv2Var = this.c;
+        SparseArray sparseArray = zv2.e;
+        return sparseArray.indexOfKey(zv2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
     }
 
-    public int w(int i, Integer num) {
-        return i;
+    @Override // l24
+    public final void b() {
+        if (a()) {
+            return;
+        }
+        this.c.a();
+        this.d.a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        if (!a()) {
+            b();
+            Paint paint = p24.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z = this.a;
+            int i2 = z ? p24.c : p24.b;
+            bounds = j;
+            bounds.left = centerX - (i2 / 2);
+            bounds.right = ((z ? p24.c : p24.b) / 2) + centerX;
+            bounds.top = centerY - ((z ? p24.c : p24.b) / 2);
+            bounds.bottom = ((z ? p24.c : p24.b) / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        Rect rect = bounds;
+        if (canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
+            return;
+        }
+        byte b = 17;
+        if (this.g != null) {
+            go goVar = this.e;
+            if (goVar == null) {
+                go goVar2 = new go(0.0f, new xc2(this, b), 0L, 320L, d93.g);
+                this.e = goVar2;
+                goVar = goVar2;
+            }
+            float f = goVar.f(false, 1.0f);
+            c(canvas, this.g, rect, Math.min(1.0f, f * 1.5f));
+            c(canvas, this.c, rect, 1.0f - f);
+            if (f >= 1.0f) {
+                this.c = this.g;
+                this.g = null;
+            }
+        } else {
+            c(canvas, this.c, rect, 1.0f);
+        }
+        if (this.h == null) {
+            c(canvas, this.d, rect, 1.0f);
+            return;
+        }
+        go goVar3 = this.f;
+        if (goVar3 == null) {
+            go goVar4 = new go(0.0f, new xc2(this, b), 0L, 320L, d93.g);
+            this.f = goVar4;
+            goVar3 = goVar4;
+        }
+        float f2 = goVar3.f(false, 1.0f);
+        c(canvas, this.h, rect, Math.min(1.0f, 1.5f * f2));
+        c(canvas, this.d, rect, 1.0f - f2);
+        if (f2 >= 1.0f) {
+            this.d = this.h;
+            this.h = null;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i2) {
+        i.setAlpha(i2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,41 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class b6f {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.Z()) {
-            ArrayList arrayList = new ArrayList();
-            ArrayList h = yt3.h(context);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.j0((String) obj2) != null) {
-                    return true;
-                }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public class b6f {
+    public final String a;
+    public final LinkedHashMap b;
+
+    public b6f(String str) {
+        if (!n9h.a(str)) {
+            po6.j("'name' is not a valid token.");
+            throw null;
+        }
+        this.a = str;
+        this.b = new LinkedHashMap();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
             }
         }
-        return false;
+        return sb.toString();
     }
 }

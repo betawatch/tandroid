@@ -1,22 +1,38 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class nw1 extends un9 implements apb {
-    public final /* synthetic */ wx1 i3;
+public final /* synthetic */ class nw1 implements ts7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nw1(wx1 wx1Var, Context context, ux1 ux1Var) {
-        super(context, ux1Var);
-        this.i3 = wx1Var;
+    public /* synthetic */ nw1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // apb
-    public final void b(int[] iArr) {
-        wx1 wx1Var = this.i3;
-        iArr[0] = ((int) wx1Var.X9) - cn.M(4.0f);
-        iArr[1] = hd9.f(3.0f, wx1Var.E0.getPaddingBottom(), wx1Var.E0.getMeasuredHeight());
+    @Override // ts7
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.Document document = (TLRPC.Document) obj;
+                rx1 rx1Var = ((bx1) obj2).a;
+                if (i > 0 && rx1Var.getParentActivity() != null && rx1Var.fragmentView != null) {
+                    x51.b0(rx1Var).m(vh7.V3(document) ? w51.K : w51.M, i, 0, 0, rx1Var.Na).j();
+                    break;
+                }
+                break;
+            default:
+                ((int[]) obj2)[0] = i;
+                ((jg2) obj).run();
+                break;
+        }
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tc implements fl6, ly2 {
+public final /* synthetic */ class tc implements bl6, fy2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ float b;
 
@@ -11,23 +11,23 @@ public final /* synthetic */ class tc implements fl6, ly2 {
         this.b = f;
     }
 
-    @Override // ly2
+    @Override // fy2
     public final void accept(Object obj) {
         byte b = this.a;
         float f = this.b;
-        pw8 pw8Var = (pw8) obj;
+        kx8 kx8Var = (kx8) obj;
         switch (b) {
             case 3:
-                pw8Var.e(f);
+                kx8Var.e(f);
                 break;
             default:
-                pw8Var.R(f);
+                kx8Var.R(f);
                 break;
         }
     }
 
-    @Override // fl6
+    @Override // bl6
     public final void invoke(Object obj) {
-        ((cw8) obj).r(this.b);
+        ((xw8) obj).r(this.b);
     }
 }

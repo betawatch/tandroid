@@ -1,14 +1,53 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class toc {
-    public wxa a;
-    public String d;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public int e = 80;
-    public int f = -1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class toc extends TLObject {
+    public byte[] body;
+    public String destination;
+    private int flags;
+    public soc init_state;
+    public int mode;
+    public long value;
+
+    public static toc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (toc) TLObject.TLdeserialize("payments.starGiftOnchainOfferTxMessage", -2003007979 != i ? null : new toc(), inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.starGiftOnchainOfferTxMessage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.destination = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readInt64(z);
+        this.mode = inputSerializedData.readInt32(z);
+        this.body = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.init_state = (soc) TLObject.TLdeserialize("payments.starGiftOnchainOfferTxInitState", 148300917 != readInt32 ? null : new soc(), inputSerializedData, readInt32, z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2003007979);
+        int flag = TLObject.setFlag(this.flags, 1, this.init_state != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.destination);
+        outputSerializedData.writeInt64(this.value);
+        outputSerializedData.writeInt32(this.mode);
+        outputSerializedData.writeByteArray(this.body);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.init_state.serializeToStream(outputSerializedData);
+        }
+    }
 }

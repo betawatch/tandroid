@@ -1,41 +1,31 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class db0 extends a43 {
-    public final String a;
-    public final byte[] b;
+public final class db0 extends w33 {
+    public final int a;
 
-    public db0(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
+    public db0(int i) {
+        this.a = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof a43)) {
-            return false;
+        if (obj instanceof w33) {
+            if (this.a == ((db0) ((w33) obj)).a) {
+                return true;
+            }
         }
-        a43 a43Var = (a43) obj;
-        db0 db0Var = (db0) a43Var;
-        if (!this.a.equals(db0Var.a)) {
-            return false;
-        }
-        if (a43Var instanceof db0) {
-            db0Var = (db0) a43Var;
-        }
-        return Arrays.equals(this.b, db0Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        return 1000003 ^ this.a;
     }
 
     public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        return ayb.j(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

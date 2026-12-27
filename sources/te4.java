@@ -1,240 +1,85 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class te4 extends r4 {
-    public static final Rect n = new Rect(ConnectionsManager.DEFAULT_DATACENTER_ID, ConnectionsManager.DEFAULT_DATACENTER_ID, TLObject.FLAG_31, TLObject.FLAG_31);
-    public final AccessibilityManager h;
-    public final View i;
-    public se4 j;
-    public final Rect d = new Rect();
-    public final Rect e = new Rect();
-    public final Rect f = new Rect();
-    public final int[] g = new int[2];
-    public int k = TLObject.FLAG_31;
-    public int l = TLObject.FLAG_31;
-    public int m = TLObject.FLAG_31;
+public final class te4 {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
+    public final int h;
+    public final lq2 i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final String m;
+    public final String n;
+    public final byte o;
+    public final qe4 p;
+    public final tq9 q;
 
-    public te4(View view) {
-        this.i = view;
-        this.h = (AccessibilityManager) view.getContext().getSystemService("accessibility");
-        view.setFocusable(true);
-        WeakHashMap weakHashMap = b3d.a;
-        if (view.getImportantForAccessibility() == 0) {
-            view.setImportantForAccessibility(1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public te4(tq9 tq9Var, long j, long j2, int i, int i2, int i3, String str, String str2, int i4, lq2 lq2Var, int i5, int i6, int i7, String str3, String str4, int i8, qe4 qe4Var) {
+        this.q = tq9Var;
+        this.a = j;
+        this.b = j2;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = str;
+        this.g = str2;
+        this.h = i4;
+        this.i = lq2Var;
+        this.j = i5;
+        this.k = i6;
+        this.l = i7;
+        this.m = str3;
+        this.n = str4;
+        this.o = i8;
+        this.p = qe4Var;
+        a(str2, i8, tq9Var, 1);
+        a(str4, i8, tq9Var, 2);
+    }
+
+    public static void a(String str, int i, tq9 tq9Var, int i2) {
+        if (str == null || i == 1) {
+            return;
+        }
+        char c = 0;
+        vv4 listIterator = tq9Var.listIterator(0);
+        while (listIterator.hasNext()) {
+            se4 se4Var = (se4) listIterator.next();
+            if ((i2 == 1 ? se4Var.d : se4Var.e) == null) {
+                if (c == 1) {
+                    return;
+                } else {
+                    c = 2;
+                }
+            } else if (c == 2) {
+                return;
+            } else {
+                c = 1;
+            }
         }
     }
 
-    @Override // r4
-    public final bw6 a(View view) {
-        se4 se4Var = this.j;
-        if (se4Var != null) {
-            return se4Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        se4 se4Var2 = new se4(this);
-        this.j = se4Var2;
-        return se4Var2;
-    }
-
-    @Override // r4
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-    }
-
-    public final AccessibilityEvent e(int i, int i2) {
-        View view = this.i;
-        if (i == -1) {
-            AccessibilityEvent obtain = AccessibilityEvent.obtain(i2);
-            view.onInitializeAccessibilityEvent(obtain);
-            return obtain;
-        }
-        AccessibilityEvent obtain2 = AccessibilityEvent.obtain(i2);
-        v4 j = j(i);
-        obtain2.getText().add(j.g());
-        AccessibilityNodeInfo accessibilityNodeInfo = j.a;
-        obtain2.setContentDescription(accessibilityNodeInfo.getContentDescription());
-        obtain2.setScrollable(accessibilityNodeInfo.isScrollable());
-        obtain2.setPassword(accessibilityNodeInfo.isPassword());
-        obtain2.setEnabled(accessibilityNodeInfo.isEnabled());
-        obtain2.setChecked(accessibilityNodeInfo.isChecked());
-        if (obtain2.getText().isEmpty() && obtain2.getContentDescription() == null) {
-            hr4.g("Callbacks must add text or a content description in populateEventForVirtualViewId()");
-            return null;
-        }
-        obtain2.setClassName(accessibilityNodeInfo.getClassName());
-        obtain2.setSource(view, i);
-        obtain2.setPackageName(view.getContext().getPackageName());
-        return obtain2;
-    }
-
-    public final boolean f(MotionEvent motionEvent) {
-        int i;
-        AccessibilityManager accessibilityManager = this.h;
-        if (!accessibilityManager.isEnabled() || !accessibilityManager.isTouchExplorationEnabled()) {
+        if (!(obj instanceof te4)) {
             return false;
         }
-        int action = motionEvent.getAction();
-        if (action == 7 || action == 9) {
-            int g = g(motionEvent.getX(), motionEvent.getY());
-            int i2 = this.m;
-            if (i2 != g) {
-                this.m = g;
-                m(g, 128);
-                m(i2, 256);
-            }
-            if (g == Integer.MIN_VALUE) {
-                return false;
-            }
-        } else {
-            if (action != 10 || (i = this.m) == Integer.MIN_VALUE) {
-                return false;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.m = TLObject.FLAG_31;
-                m(TLObject.FLAG_31, 128);
-                m(i, 256);
-                return true;
-            }
-        }
-        return true;
+        te4 te4Var = (te4) obj;
+        return Objects.equals(this.q, te4Var.q) && this.a == te4Var.a && this.b == te4Var.b && this.c == te4Var.c && this.d == te4Var.d && this.e == te4Var.e && Objects.equals(this.f, te4Var.f) && Objects.equals(this.g, te4Var.g) && this.h == te4Var.h && Objects.equals(this.i, te4Var.i) && this.j == te4Var.j && this.k == te4Var.k && this.l == te4Var.l && Objects.equals(this.m, te4Var.m) && Objects.equals(this.n, te4Var.n) && this.o == te4Var.o && this.p == te4Var.p;
     }
 
-    public abstract int g(float f, float f2);
-
-    public abstract void h(ArrayList arrayList);
-
-    public final void i() {
-        View view;
-        ViewParent parent;
-        if (!this.h.isEnabled() || (parent = (view = this.i).getParent()) == null) {
-            return;
-        }
-        AccessibilityEvent e = e(-1, 2048);
-        e.setContentChangeTypes(1);
-        parent.requestSendAccessibilityEvent(view, e);
-    }
-
-    public final v4 j(int i) {
-        View view = this.i;
-        if (i == -1) {
-            AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(view);
-            v4 v4Var = new v4(obtain);
-            WeakHashMap weakHashMap = b3d.a;
-            view.onInitializeAccessibilityNodeInfo(obtain);
-            ArrayList arrayList = new ArrayList();
-            h(arrayList);
-            if (obtain.getChildCount() > 0 && arrayList.size() > 0) {
-                hr4.g("Views cannot have both real and virtual children");
-                return null;
-            }
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                v4Var.a.addChild(view, ((Integer) arrayList.get(i2)).intValue());
-            }
-            return v4Var;
-        }
-        AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain();
-        v4 v4Var2 = new v4(obtain2);
-        obtain2.setEnabled(true);
-        obtain2.setFocusable(true);
-        v4Var2.i("android.view.View");
-        Rect rect = n;
-        v4Var2.h(rect);
-        obtain2.setBoundsInScreen(rect);
-        obtain2.setParent(view);
-        l(i, v4Var2);
-        if (v4Var2.g() == null && obtain2.getContentDescription() == null) {
-            hr4.g("Callbacks must add text or a content description in populateNodeForVirtualViewId()");
-            return null;
-        }
-        Rect rect2 = this.e;
-        obtain2.getBoundsInParent(rect2);
-        if (rect2.equals(rect)) {
-            hr4.g("Callbacks must set parent bounds in populateNodeForVirtualViewId()");
-            return null;
-        }
-        int actions = obtain2.getActions();
-        if ((actions & 64) != 0) {
-            hr4.g("Callbacks must not add ACTION_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
-            return null;
-        }
-        if ((actions & 128) != 0) {
-            hr4.g("Callbacks must not add ACTION_CLEAR_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
-            return null;
-        }
-        obtain2.setPackageName(view.getContext().getPackageName());
-        v4Var2.b = i;
-        obtain2.setSource(view, i);
-        if (this.k == i) {
-            obtain2.setAccessibilityFocused(true);
-            v4Var2.a(128);
-        } else {
-            obtain2.setAccessibilityFocused(false);
-            v4Var2.a(64);
-        }
-        boolean z = this.l == i;
-        if (z) {
-            v4Var2.a(2);
-        } else if (obtain2.isFocusable()) {
-            v4Var2.a(1);
-        }
-        obtain2.setFocused(z);
-        int[] iArr = this.g;
-        view.getLocationOnScreen(iArr);
-        Rect rect3 = this.d;
-        obtain2.getBoundsInScreen(rect3);
-        if (rect3.equals(rect)) {
-            obtain2.getBoundsInParent(rect3);
-            rect3.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
-        }
-        Rect rect4 = this.f;
-        if (view.getLocalVisibleRect(rect4)) {
-            rect4.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
-            if (rect3.intersect(rect4)) {
-                obtain2.setBoundsInScreen(rect3);
-                if (!rect3.isEmpty() && view.getWindowVisibility() == 0) {
-                    Object parent = view.getParent();
-                    while (true) {
-                        if (parent instanceof View) {
-                            View view2 = (View) parent;
-                            if (view2.getAlpha() <= 0.0f || view2.getVisibility() != 0) {
-                                break;
-                            }
-                            parent = view2.getParent();
-                        } else if (parent != null) {
-                            v4Var2.p(true);
-                        }
-                    }
-                }
-            }
-        }
-        return v4Var2;
-    }
-
-    public boolean k(int i, int i2) {
-        return false;
-    }
-
-    public abstract void l(int i, v4 v4Var);
-
-    public final void m(int i, int i2) {
-        View view;
-        ViewParent parent;
-        if (i == Integer.MIN_VALUE || !this.h.isEnabled() || (parent = (view = this.i).getParent()) == null) {
-            return;
-        }
-        parent.requestSendAccessibilityEvent(view, e(i, i2));
+    public final int hashCode() {
+        return Objects.hashCode(this.p) + ((((Objects.hashCode(this.n) + ((Objects.hashCode(this.m) + ((((((((Objects.hashCode(this.i) + ((((Objects.hashCode(this.g) + ((Objects.hashCode(this.f) + (((((((((((Objects.hashCode(this.q) * 31) + ((int) this.a)) * 31) + ((int) this.b)) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31)) * 31)) * 31) + this.h) * 31)) * 31) + this.j) * 31) + this.k) * 31) + this.l) * 31)) * 31)) * 31) + this.o) * 31);
     }
 }

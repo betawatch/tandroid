@@ -1,218 +1,147 @@
 // default package
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Path;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextWatcher;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class np5 implements ex3 {
-    public final boolean H;
-    public boolean I;
-    public TLRPC.MessageExtendedMedia J;
-    public String K;
-    public final RadialProgress2 L;
-    public int M;
-    public final int N;
-    public final int O;
-    public int P;
-    public t3c Q;
-    public boolean R;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public final dg2 e;
-    public final ImageReceiver f;
-    public boolean h;
-    public final int n;
-    public final int r;
-    public final float[] s = new float[8];
-    public final Path w = new Path();
-    public String x;
-    public final boolean y;
+public final class np5 extends no9 {
+    public final Context c;
+    public final /* synthetic */ pp5 d;
 
-    public np5(dg2 dg2Var, qh7 qh7Var, TLRPC.MessageExtendedMedia messageExtendedMedia, boolean z, int i, int i2) {
-        int i3;
-        boolean z2;
-        this.M = 4;
-        this.O = 0;
-        this.P = 0;
-        this.e = dg2Var;
-        this.y = z;
-        this.H = false;
-        if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia) {
-            TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
-            z2 = (messageMedia instanceof TLRPC.TL_messageMediaDocument) && qh7.W4(messageMedia.document);
-            this.H = z2;
-            i3 = (int) Math.max(1L, Math.round(qh7.K0(messageMedia.document)));
-            this.O = i3;
-        } else if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview) {
-            TLRPC.TL_messageExtendedMediaPreview tL_messageExtendedMediaPreview = (TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia;
-            z2 = (tL_messageExtendedMediaPreview.flags & 4) != 0;
-            this.H = z2;
-            i3 = tL_messageExtendedMediaPreview.video_duration;
-            this.O = i3;
-        } else {
-            i3 = 0;
-            z2 = false;
-        }
-        if (z2) {
-            this.P = i3;
-            this.Q = new t3c(cn.h0(i3, true, false), 12.0f, null);
-        }
-        ImageReceiver imageReceiver = new ImageReceiver(dg2Var);
-        this.f = imageReceiver;
-        imageReceiver.r1 = null;
-        this.n = i;
-        this.r = i2;
-        this.N = gx3.q(dg2Var.g6).k();
-        c(messageExtendedMedia, qh7Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(dg2Var, dg2Var.getResourcesProvider());
-        this.L = radialProgress2;
-        int a = a();
-        this.M = a;
-        radialProgress2.setIcon(a, false, false);
+    public np5(pp5 pp5Var, Context context) {
+        this.d = pp5Var;
+        this.c = context;
     }
 
-    public final int a() {
-        return (!this.H || this.I) ? 4 : 0;
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        return pp9Var.f == 0;
     }
 
-    public final void b(int i) {
-        if (i != this.M) {
-            this.M = i;
-            this.L.setIcon(i, true, true);
-        }
+    @Override // to9
+    public final int b() {
+        return this.d.K;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0121  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(TLRPC.MessageExtendedMedia messageExtendedMedia, qh7 qh7Var) {
-        boolean z;
-        TLRPC.Document document;
-        TLRPC.Document document2;
-        if (this.J == messageExtendedMedia) {
+    @Override // to9
+    public final int d(int i) {
+        pp5 pp5Var = this.d;
+        if ((i >= pp5Var.I && i < pp5Var.J) || i == pp5Var.N) {
+            return 0;
+        }
+        if (i == pp5Var.H || i == pp5Var.L) {
+            return 4;
+        }
+        if (i == pp5Var.y || i == pp5Var.O) {
+            return 1;
+        }
+        return i == pp5Var.M ? 5 : 0;
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        int i2;
+        pp5 pp5Var = this.d;
+        boolean z = pp5Var.R;
+        int i3 = pp9Var.f;
+        View view = pp9Var.a;
+        if (i3 == 0) {
+            zmb zmbVar = (zmb) view;
+            if (i == pp5Var.N) {
+                zmbVar.b(false, false);
+                zmbVar.d(pp5Var.r, false, false);
+                zmbVar.setDeleteAction(new t75(this, (byte) 12));
+                return;
+            }
+            i2 = ((e) pp5Var).currentAccount;
+            ArrayList u0 = q57.e0(i2).u0(pp5Var.m0());
+            int i4 = i - pp5Var.I;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i4);
+            zmbVar.d((TLRPC.TL_messages_stickerSet) u0.get(i4), i4 != u0.size() - 1, false);
+            zmbVar.setDeleteAction(null);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = pp5Var.r;
+            zmbVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : pp5Var.l0(pp5Var.w) != null ? pp5Var.l0(pp5Var.w).id : 0L), false);
             return;
         }
-        this.J = messageExtendedMedia;
-        this.I = false;
-        int i = this.n;
-        int i2 = this.r;
-        String o = pl4.o(i, i2, "_");
-        boolean z2 = messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview;
-        ImageReceiver imageReceiver = this.f;
-        if (z2) {
-            this.h = true;
-            this.x = null;
-            imageReceiver.c0(tz5.f(((TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia).thumb, qh7Var.k), o.concat("_b2"), null, null, qh7Var, 0);
-            ColorMatrix colorMatrix = new ColorMatrix();
-            colorMatrix.setSaturation(1.4f);
-            cn.h(colorMatrix, -0.1f);
-            imageReceiver.r1 = new ColorMatrixColorFilter(colorMatrix);
-            return;
-        }
-        if (!(messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia)) {
-            return;
-        }
-        boolean z3 = qh7Var.k2;
-        this.h = z3;
-        if (z3) {
-            o = o.concat("_b3");
-        }
-        imageReceiver.r1 = null;
-        TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
-        this.x = qh7.Y0(messageMedia);
-        if (messageMedia instanceof TLRPC.TL_messageMediaPhoto) {
-            TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = (TLRPC.TL_messageMediaPhoto) messageMedia;
-            TLRPC.PhotoSize y = mk4.y(tL_messageMediaPhoto.photo.sizes, cn.b1(false), true, null, true);
-            TLRPC.PhotoSize y2 = mk4.y(tL_messageMediaPhoto.photo.sizes, Math.min(i, i2) / 100, false, y, false);
-            tz5 i3 = tz5.i(y, tL_messageMediaPhoto.photo);
-            tz5 i4 = tz5.i(y2, tL_messageMediaPhoto.photo);
-            String str = o;
-            imageReceiver.Y(i3, str, i4, str, null, 0L, null, qh7Var, 0);
-            return;
-        }
-        if (!(messageMedia instanceof TLRPC.TL_messageMediaDocument)) {
-            return;
-        }
-        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) messageMedia;
-        boolean z4 = this.h;
-        boolean z5 = this.H;
-        boolean z6 = this.y;
-        if (!z4 && !z6 && z5) {
-            boolean z7 = xwa.a;
-            if (ml6.e(1024)) {
-                z = true;
-                this.I = z;
-                if (z6 && z5 && (document2 = tL_messageMediaDocument.document) != null) {
-                    TLRPC.PhotoSize y3 = mk4.y(document2.thumbs, cn.b1(false), true, null, true);
-                    TLRPC.PhotoSize y4 = mk4.y(tL_messageMediaDocument.document.thumbs, Math.min(i, i2), false, y3, false);
-                    tz5 b = tz5.b(tL_messageMediaDocument.document);
-                    tz5 c = tz5.c(y3, tL_messageMediaDocument.document);
-                    tz5 c2 = tz5.c(y4, tL_messageMediaDocument.document);
-                    boolean z8 = this.I;
-                    tz5 tz5Var = z8 ? b : null;
-                    String str2 = o;
-                    imageReceiver.X(tz5Var, o.concat(z8 ? "_g" : ""), c, str2, c2, str2, null, 0L, null, qh7Var, 0);
-                    return;
-                }
-                document = tL_messageMediaDocument.document;
-                if (document == null) {
-                    TLRPC.PhotoSize y5 = mk4.y(document.thumbs, cn.b1(false), true, null, true);
-                    TLRPC.PhotoSize y6 = mk4.y(tL_messageMediaDocument.document.thumbs, Math.min(i, i2), false, y5, false);
-                    tz5 c3 = tz5.c(y5, tL_messageMediaDocument.document);
-                    tz5 c4 = tz5.c(y6, tL_messageMediaDocument.document);
-                    String str3 = o;
-                    imageReceiver.Y(c3, str3, c4, str3, null, 0L, null, qh7Var, 0);
+        if (i3 == 1) {
+            if (i != pp5Var.y) {
+                if (i == pp5Var.O) {
+                    ((xod) view).setText(qo6.M0(2131754422, null));
                     return;
                 }
                 return;
             }
+            String M0 = qo6.M0(z ? 2131752052 : 2131752037, null);
+            int indexOf = M0.indexOf("@stickers");
+            if (indexOf == -1) {
+                ((xod) view).setText(M0);
+                return;
+            }
+            try {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                spannableStringBuilder.setSpan(new pk(this, r4 ? (byte) 1 : (byte) 0), indexOf, indexOf + 9, 18);
+                ((xod) view).setText(spannableStringBuilder);
+                return;
+            } catch (Exception e) {
+                mk4.g(e, true);
+                ((xod) view).setText(M0);
+                return;
+            }
         }
-        z = false;
-        this.I = z;
-        if (z6) {
+        if (i3 == 4) {
+            if (i == pp5Var.L) {
+                ((or5) view).setText(qo6.M0(2131754427, null));
+                return;
+            } else {
+                ((or5) view).setText(qo6.M0(z ? 2131752053 : 2131752038, null));
+                return;
+            }
         }
-        document = tL_messageMediaDocument.document;
-        if (document == null) {
+        if (i3 == 5) {
+            mp5 mp5Var = (mp5) view;
+            boolean z2 = pp5Var.N > 0;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = pp5Var.r;
+            mp5Var.b = z2;
+            o04 o04Var = mp5Var.a;
+            TextWatcher textWatcher = mp5Var.f;
+            o04Var.removeTextChangedListener(textWatcher);
+            if (tL_messages_stickerSet3 == null) {
+                o04Var.setText("");
+            } else {
+                String str = tL_messages_stickerSet3.set.short_name;
+                o04Var.setText(str);
+                o04Var.setSelection(str.length());
+            }
+            o04Var.addTextChangedListener(textWatcher);
         }
     }
 
-    @Override // ex3
-    public final int getObserverTag() {
-        return this.N;
-    }
-
-    @Override // ex3
-    public final void i(long j, long j2) {
-        float min = j2 == 0 ? 0.0f : Math.min(1.0f, j / j2);
-        this.J.downloadProgress = min;
-        this.L.n(true, min);
-        b(min < 1.0f ? 3 : a());
-        this.e.invalidate();
-    }
-
-    @Override // ex3
-    public final void n(long j, long j2) {
-        float min = j2 == 0 ? 0.0f : Math.min(1.0f, j / j2);
-        this.J.uploadProgress = min;
-        this.L.n(true, min);
-        b(min < 1.0f ? 3 : this.y ? 6 : a());
-        this.e.invalidate();
-    }
-
-    @Override // ex3
-    public final void G(boolean z) {
-    }
-
-    @Override // ex3
-    public final void S(String str) {
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View zmbVar;
+        Context context = this.c;
+        if (i == 0) {
+            zmbVar = new zmb(context, 3);
+            qsd.h(ord.X5, null, zmbVar);
+        } else if (i == 1) {
+            zmbVar = new xod(context);
+        } else if (i != 5) {
+            zmbVar = new or5(context);
+            qsd.h(ord.X5, null, zmbVar);
+        } else {
+            pp5 pp5Var = this.d;
+            mp5 mp5Var = new mp5(pp5Var, context);
+            pp5Var.S = mp5Var;
+            zmbVar = mp5Var;
+        }
+        zmbVar.setLayoutParams(new bp9(-1, -2));
+        return new yn9(zmbVar);
     }
 }

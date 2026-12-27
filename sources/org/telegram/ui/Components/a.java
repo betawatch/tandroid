@@ -17,19 +17,19 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class a extends FrameLayout {
     public final Paint a;
     public final RectF b;
-    public final /* synthetic */ z6c c;
+    public final /* synthetic */ krd c;
     public final /* synthetic */ ChatActivityEnterView d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, z6c z6cVar) {
+    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, krd krdVar) {
         super(activity);
         this.d = chatActivityEnterView;
-        this.c = z6cVar;
+        this.c = krdVar;
         this.a = new Paint(1);
         this.b = new RectF();
     }
@@ -38,18 +38,18 @@ public final class a extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         ChatActivityEnterView chatActivityEnterView = this.d;
         if (!chatActivityEnterView.e1 && !chatActivityEnterView.o9) {
-            vz1 vz1Var = chatActivityEnterView.W0;
+            qz1 qz1Var = chatActivityEnterView.W0;
             float f = 1.0f;
-            if (vz1Var != null && vz1Var.getVisibility() == 0) {
+            if (qz1Var != null && qz1Var.getVisibility() == 0) {
                 f = 1.0f - chatActivityEnterView.W0.getAlpha();
             }
-            float O = cn.O(19.0f);
-            int M0 = chatActivityEnterView.M0(d7c.Je);
+            float O = an.O(19.0f);
+            int M0 = chatActivityEnterView.M0(ord.Je);
             Paint paint = this.a;
             paint.setColor(M0);
-            float O2 = cn.O(3.0f);
-            float O3 = cn.O(38.0f);
-            float measuredWidth = (getMeasuredWidth() - cn.O(38.0f)) - O2;
+            float O2 = an.O(3.0f);
+            float O3 = an.O(38.0f);
+            float measuredWidth = (getMeasuredWidth() - an.O(38.0f)) - O2;
             float measuredHeight = (getMeasuredHeight() - O3) - O2;
             float measuredWidth2 = getMeasuredWidth() - O2;
             float measuredHeight2 = getMeasuredHeight() - O2;
@@ -74,11 +74,11 @@ public final class a extends FrameLayout {
      */
     /* JADX WARN: Code restructure failed: missing block: B:161:0x0455, code lost:
     
-        if (k09.B(r6) == false) goto L248;
+        if (g19.B(r6) == false) goto L248;
      */
     /* JADX WARN: Code restructure failed: missing block: B:492:0x00b8, code lost:
     
-        if (k09.B(r7) == false) goto L58;
+        if (g19.B(r7) == false) goto L58;
      */
     /* JADX WARN: Removed duplicated region for block: B:455:0x096b  */
     /* JADX WARN: Removed duplicated region for block: B:458:0x096e  */
@@ -88,12 +88,12 @@ public final class a extends FrameLayout {
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         s sVar;
-        rz1 rz1Var;
+        mz1 mz1Var;
         long j;
         boolean z;
         long j2;
         boolean z2;
-        st3 st3Var;
+        nt3 nt3Var;
         long j3;
         boolean z3;
         float f;
@@ -105,15 +105,15 @@ public final class a extends FrameLayout {
         boolean z6;
         s sVar2;
         float f2;
-        e6a e6aVar;
+        x6a x6aVar;
         TLRPC.Chat chat;
         TLRPC.UserFull userFull;
         ChatActivityEnterView chatActivityEnterView = this.d;
         a aVar = chatActivityEnterView.d1;
         g gVar = chatActivityEnterView.B4;
-        ky1 ky1Var = chatActivityEnterView.Z6;
-        c02 c02Var = chatActivityEnterView.N0;
-        wx1 wx1Var = chatActivityEnterView.H3;
+        fy1 fy1Var = chatActivityEnterView.Z6;
+        xz1 xz1Var = chatActivityEnterView.N0;
+        rx1 rx1Var = chatActivityEnterView.H3;
         final byte b = 0;
         if (!chatActivityEnterView.o9) {
             final byte b2 = 1;
@@ -129,70 +129,70 @@ public final class a extends FrameLayout {
                 if (actionMasked2 == 1 || actionMasked2 == 3) {
                     boolean z7 = chatActivityEnterView.W6 == 1 && actionMasked2 == 1;
                     chatActivityEnterView.W6 = (byte) 0;
-                    cn.r(ky1Var);
+                    an.r(fy1Var);
                     if (z7) {
-                        chatActivityEnterView.k0();
-                        chatActivityEnterView.o0();
-                        st3 st3Var2 = chatActivityEnterView.m1;
-                        if (st3Var2 == null || !st3Var2.s()) {
-                            u02 u02Var = chatActivityEnterView.I0;
-                            if (u02Var != null && u02Var.length() > 0) {
+                        chatActivityEnterView.l0();
+                        chatActivityEnterView.p0();
+                        nt3 nt3Var2 = chatActivityEnterView.m1;
+                        if (nt3Var2 == null || !nt3Var2.s()) {
+                            p02 p02Var = chatActivityEnterView.I0;
+                            if (p02Var != null && p02Var.length() > 0) {
                                 chatActivityEnterView.K1();
                                 return true;
                             }
                         } else {
-                            st3 st3Var3 = chatActivityEnterView.m1;
-                            if (st3Var3.s0 && st3Var3.s()) {
-                                Editable text = st3Var3.f.a.I0.getText();
+                            nt3 nt3Var3 = chatActivityEnterView.m1;
+                            if (nt3Var3.s0 && nt3Var3.s()) {
+                                Editable text = nt3Var3.f.a.I0.getText();
                                 if (text == null || text.toString().trim().length() <= 0) {
-                                    st3Var3.v();
+                                    nt3Var3.v();
                                     return true;
                                 }
-                                st3Var3.E();
+                                nt3Var3.E();
                                 return true;
                             }
                         }
                     }
                 } else if (actionMasked2 == 0) {
                     chatActivityEnterView.W6 = (byte) 0;
-                    cn.r(ky1Var);
+                    an.r(fy1Var);
                 }
                 return true;
             }
-            chatActivityEnterView.g0();
+            chatActivityEnterView.h0();
             int actionMasked3 = motionEvent.getActionMasked();
             if (actionMasked3 == 0 || actionMasked3 == 1 || actionMasked3 == 3) {
                 chatActivityEnterView.B8 = Float.NaN;
                 if (chatActivityEnterView.D8) {
                     chatActivityEnterView.D8 = false;
-                    if (wx1Var != null) {
-                        sVar = wx1Var.u3;
+                    if (rx1Var != null) {
+                        sVar = rx1Var.u3;
                     }
                     sVar = null;
                     if (sVar != null) {
-                        t0d t0dVar = sVar.c2;
-                        r0d r0dVar = t0dVar.M;
-                        if (t0dVar.x) {
-                            t0dVar.x = false;
-                            t0dVar.removeCallbacks(r0dVar);
-                            t0dVar.postDelayed(r0dVar, 2000L);
-                            t0dVar.invalidate();
+                        kle kleVar = sVar.c2;
+                        ile ileVar = kleVar.M;
+                        if (kleVar.x) {
+                            kleVar.x = false;
+                            kleVar.removeCallbacks(ileVar);
+                            kleVar.postDelayed(ileVar, 2000L);
+                            kleVar.invalidate();
                         }
                     }
                 }
             }
             if (motionEvent.getAction() == 0) {
                 if (!ChatActivityEnterView.this.m5) {
-                    chatActivityEnterView.q0();
-                    if (wx1Var == null) {
+                    chatActivityEnterView.r0();
+                    if (rx1Var == null) {
                         userFull = chatActivityEnterView.O;
                         chat = null;
                     } else {
-                        chat = wx1Var.e;
-                        userFull = wx1Var.y8;
+                        chat = rx1Var.e;
+                        userFull = rx1Var.z8;
                     }
-                    if (!chatActivityEnterView.o1 && ((chat != null && !fh2.v(chat) && (!fh2.s(chat) || !chatActivityEnterView.W2)) || (userFull != null && userFull.voice_messages_forbidden))) {
-                        chatActivityEnterView.R3.m1();
+                    if (!chatActivityEnterView.o1 && ((chat != null && !yg2.v(chat) && (!yg2.s(chat) || !chatActivityEnterView.W2)) || (userFull != null && userFull.voice_messages_forbidden))) {
+                        chatActivityEnterView.R3.n1();
                         return true;
                     }
                     chatActivityEnterView.x1 = motionEvent.getX();
@@ -206,9 +206,9 @@ public final class a extends FrameLayout {
                     }
                     chatActivityEnterView.A1 = false;
                     chatActivityEnterView.z1 = 0.0f;
-                    st3 st3Var4 = chatActivityEnterView.m1;
-                    if (st3Var4 != null && st3Var4.q()) {
-                        chatActivityEnterView.m1.n();
+                    nt3 nt3Var4 = chatActivityEnterView.m1;
+                    if (nt3Var4 != null && nt3Var4.q()) {
+                        chatActivityEnterView.m1.o();
                     }
                     if (!chatActivityEnterView.W2) {
                         gVar.run();
@@ -216,13 +216,13 @@ public final class a extends FrameLayout {
                     }
                     chatActivityEnterView.A4 = false;
                     chatActivityEnterView.z4 = true;
-                    cn.h3(gVar, 150L);
+                    an.i3(gVar, 150L);
                     return true;
                 }
                 if (chatActivityEnterView.o1 && !chatActivityEnterView.g1) {
                     chatActivityEnterView.W6 = (byte) 1;
-                    cn.r(ky1Var);
-                    cn.h3(ky1Var, ViewConfiguration.getLongPressTimeout());
+                    an.r(fy1Var);
+                    an.i3(fy1Var, ViewConfiguration.getLongPressTimeout());
                     getParent().requestDisallowInterceptTouchEvent(true);
                     return true;
                 }
@@ -232,39 +232,39 @@ public final class a extends FrameLayout {
                     if (!z8 || !chatActivityEnterView.g1) {
                         if (chatActivityEnterView.x3 && chatActivityEnterView.d()) {
                             Activity activity = chatActivityEnterView.G3;
-                            long a = wx1Var.a();
-                            oo0 oo0Var = new oo0((byte) 29);
+                            long a = rx1Var.a();
+                            lo0 lo0Var = new lo0((byte) 29);
                             wd wdVar = new wd((byte) 20);
-                            Pattern pattern = el.a;
-                            z6c z6cVar = this.c;
-                            el.H(activity, a, -1L, 0, false, oo0Var, wdVar, new bl(z6cVar), z6cVar);
+                            Pattern pattern = dl.a;
+                            krd krdVar = this.c;
+                            dl.H(activity, a, -1L, 0, false, lo0Var, wdVar, new al(krdVar), krdVar);
                         }
-                        if (el.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
+                        if (dl.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
                             if (chatActivityEnterView.g1) {
                                 ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.c2;
                                 if (slideTextView != null) {
                                     slideTextView.setEnabled(false);
                                 }
-                                chatActivityEnterView.R3.D0();
+                                chatActivityEnterView.R3.C0();
                             } else {
                                 if (chatActivityEnterView.m5) {
                                     chatActivityEnterView.A4 = true;
                                 }
                                 MediaController.x().B0(chatActivityEnterView.S);
-                                chatActivityEnterView.R3.u0(0);
+                                chatActivityEnterView.R3.m0(0);
                                 ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.c2;
                                 if (slideTextView2 != null) {
                                     slideTextView2.setEnabled(false);
                                 }
                             }
-                            el.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new cxc(this) { // from class: xz1
+                            dl.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new qhe(this) { // from class: sz1
                                 public final /* synthetic */ a b;
 
                                 {
                                     this.b = this;
                                 }
 
-                                @Override // cxc
+                                @Override // qhe
                                 public final void a(Object obj) {
                                     byte b3 = b2;
                                     a aVar2 = this.b;
@@ -287,24 +287,24 @@ public final class a extends FrameLayout {
                             });
                             return true;
                         }
-                        chatActivityEnterView.r3();
+                        chatActivityEnterView.q3();
                         MediaController.x().A0(chatActivityEnterView.d() ? 3 : 1, 0, true, chatActivityEnterView.S);
-                        chatActivityEnterView.R3.u0(0);
+                        chatActivityEnterView.R3.m0(0);
                     } else {
-                        if (el.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
+                        if (dl.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
                             ChatActivityEnterView.SlideTextView slideTextView3 = chatActivityEnterView.c2;
                             if (slideTextView3 != null) {
                                 slideTextView3.setEnabled(false);
                             }
-                            chatActivityEnterView.R3.D0();
-                            el.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new cxc(this) { // from class: xz1
+                            chatActivityEnterView.R3.C0();
+                            dl.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new qhe(this) { // from class: sz1
                                 public final /* synthetic */ a b;
 
                                 {
                                     this.b = this;
                                 }
 
-                                @Override // cxc
+                                @Override // qhe
                                 public final void a(Object obj) {
                                     byte b3 = b;
                                     a aVar2 = this.b;
@@ -327,14 +327,14 @@ public final class a extends FrameLayout {
                             });
                             return true;
                         }
-                        chatActivityEnterView.R3.v1(1, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
+                        chatActivityEnterView.R3.p1(1, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
                         chatActivityEnterView.G8 = 0L;
-                        c02Var.setEffect(0L);
+                        xz1Var.setEffect(0L);
                     }
-                    chatActivityEnterView.c3();
+                    chatActivityEnterView.b3();
                     chatActivityEnterView.x3 = false;
                     chatActivityEnterView.k0 = false;
-                    Runnable runnable = new Runnable(this) { // from class: yz1
+                    Runnable runnable = new Runnable(this) { // from class: tz1
                         public final /* synthetic */ a b;
 
                         {
@@ -360,7 +360,7 @@ public final class a extends FrameLayout {
                         }
                     };
                     chatActivityEnterView.j0 = runnable;
-                    cn.h3(runnable, 200L);
+                    an.i3(runnable, 200L);
                 }
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return true;
@@ -376,15 +376,15 @@ public final class a extends FrameLayout {
                         return false;
                     }
                     if (chatActivityEnterView.W2 && chatActivityEnterView.g1) {
-                        chatActivityEnterView.R3.v1(2, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
+                        chatActivityEnterView.R3.p1(2, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
                         j3 = 0;
                         chatActivityEnterView.G8 = 0L;
-                        c02Var.setEffect(0L);
+                        xz1Var.setEffect(0L);
                         z3 = false;
                     } else {
                         j3 = 0;
                         z3 = false;
-                        chatActivityEnterView.R3.u0(0);
+                        chatActivityEnterView.R3.m0(0);
                         MediaController.x().A0(0, 0, false, chatActivityEnterView.S);
                     }
                     chatActivityEnterView.a2 = j3;
@@ -393,31 +393,31 @@ public final class a extends FrameLayout {
                     return z3;
                 }
                 ChatActivityEnterView.RecordCircle recordCircle2 = chatActivityEnterView.F2;
-                if ((recordCircle2 != null && ChatActivityEnterView.this.m5) || ((rz1Var = chatActivityEnterView.i1) != null && rz1Var.getVisibility() == 0)) {
+                if ((recordCircle2 != null && ChatActivityEnterView.this.m5) || ((mz1Var = chatActivityEnterView.i1) != null && mz1Var.getVisibility() == 0)) {
                     if (!chatActivityEnterView.z4) {
                         return false;
                     }
-                    cn.r(gVar);
+                    an.r(gVar);
                     return false;
                 }
                 if ((((aVar.getX() + motionEvent.getX()) - chatActivityEnterView.v3) / chatActivityEnterView.w3) + 1.0f < 0.45d) {
-                    if (chatActivityEnterView.o1 && (st3Var = chatActivityEnterView.m1) != null && st3Var.r()) {
-                        st3 st3Var5 = chatActivityEnterView.m1;
-                        if (st3Var5.s0 && st3Var5.s()) {
-                            st3Var5.v();
+                    if (chatActivityEnterView.o1 && (nt3Var = chatActivityEnterView.m1) != null && nt3Var.r()) {
+                        nt3 nt3Var5 = chatActivityEnterView.m1;
+                        if (nt3Var5.s0 && nt3Var5.s()) {
+                            nt3Var5.v();
                         }
                         z2 = false;
                         j2 = 0;
                     } else if (chatActivityEnterView.W2 && chatActivityEnterView.g1) {
-                        chatActivityEnterView.R3.v1(2, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
+                        chatActivityEnterView.R3.p1(2, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
                         j2 = 0;
                         chatActivityEnterView.G8 = 0L;
-                        c02Var.setEffect(0L);
+                        xz1Var.setEffect(0L);
                         z2 = false;
                     } else {
                         j2 = 0;
                         z2 = false;
-                        chatActivityEnterView.R3.u0(0);
+                        chatActivityEnterView.R3.m0(0);
                         MediaController.x().A0(0, 0, false, chatActivityEnterView.S);
                     }
                     chatActivityEnterView.a2 = j2;
@@ -426,7 +426,7 @@ public final class a extends FrameLayout {
                     return true;
                 }
                 if (chatActivityEnterView.z4) {
-                    cn.r(gVar);
+                    an.r(gVar);
                     if (!chatActivityEnterView.o1 || chatActivityEnterView.r1) {
                         if (chatActivityEnterView.V0()) {
                             chatActivityEnterView.R3.x(false);
@@ -434,7 +434,7 @@ public final class a extends FrameLayout {
                             chatActivityEnterView.R3.x(!chatActivityEnterView.g1);
                             chatActivityEnterView.d2(!chatActivityEnterView.g1, true);
                         } else {
-                            chatActivityEnterView.R3.m1();
+                            chatActivityEnterView.R3.n1();
                         }
                     }
                     performHapticFeedback(3);
@@ -447,29 +447,29 @@ public final class a extends FrameLayout {
                     if (!z9 || !chatActivityEnterView.g1) {
                         j = 0;
                         if (chatActivityEnterView.o1) {
-                            chatActivityEnterView.p0();
+                            chatActivityEnterView.q0();
                             return true;
                         }
                         if (chatActivityEnterView.C0) {
-                            if (el.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
+                            if (dl.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
                                 if (chatActivityEnterView.m5) {
                                     chatActivityEnterView.A4 = true;
                                 }
                                 MediaController.x().B0(chatActivityEnterView.S);
-                                chatActivityEnterView.R3.u0(0);
+                                chatActivityEnterView.R3.m0(0);
                                 ChatActivityEnterView.SlideTextView slideTextView4 = chatActivityEnterView.c2;
                                 if (slideTextView4 != null) {
                                     slideTextView4.setEnabled(false);
                                 }
                                 final byte b3 = 3;
-                                el.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new cxc(this) { // from class: xz1
+                                dl.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new qhe(this) { // from class: sz1
                                     public final /* synthetic */ a b;
 
                                     {
                                         this.b = this;
                                     }
 
-                                    @Override // cxc
+                                    @Override // qhe
                                     public final void a(Object obj) {
                                         byte b32 = b3;
                                         a aVar2 = this.b;
@@ -494,20 +494,20 @@ public final class a extends FrameLayout {
                             }
                             if (chatActivityEnterView.x3 && chatActivityEnterView.d()) {
                                 Activity activity2 = chatActivityEnterView.G3;
-                                long a2 = wx1Var.a();
-                                zz1 zz1Var = new zz1((byte) 0);
+                                long a2 = rx1Var.a();
+                                uz1 uz1Var = new uz1((byte) 0);
                                 wd wdVar2 = new wd((byte) 21);
-                                z6c z6cVar2 = this.c;
-                                el.H(activity2, a2, -1L, 0, false, zz1Var, wdVar2, new bl(z6cVar2), z6cVar2);
+                                krd krdVar2 = this.c;
+                                dl.H(activity2, a2, -1L, 0, false, uz1Var, wdVar2, new al(krdVar2), krdVar2);
                             }
-                            chatActivityEnterView.r3();
+                            chatActivityEnterView.q3();
                             z = false;
-                            chatActivityEnterView.R3.u0(0);
+                            chatActivityEnterView.R3.m0(0);
                             MediaController.x().A0(chatActivityEnterView.d() ? 3 : 1, 0, true, chatActivityEnterView.S);
-                            chatActivityEnterView.c3();
+                            chatActivityEnterView.b3();
                             chatActivityEnterView.x3 = z;
                             chatActivityEnterView.k0 = z;
-                            Runnable runnable2 = new Runnable(this) { // from class: yz1
+                            Runnable runnable2 = new Runnable(this) { // from class: tz1
                                 public final /* synthetic */ a b;
 
                                 {
@@ -533,26 +533,26 @@ public final class a extends FrameLayout {
                                 }
                             };
                             chatActivityEnterView.j0 = runnable2;
-                            cn.h3(runnable2, !chatActivityEnterView.l6 ? 500L : j);
+                            an.i3(runnable2, !chatActivityEnterView.l6 ? 500L : j);
                             return true;
                         }
-                        chatActivityEnterView.R3.m1();
+                        chatActivityEnterView.R3.n1();
                     } else {
-                        if (el.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
+                        if (dl.a0(chatActivityEnterView.U, chatActivityEnterView.I3)) {
                             ChatActivityEnterView.SlideTextView slideTextView5 = chatActivityEnterView.c2;
                             if (slideTextView5 != null) {
                                 slideTextView5.setEnabled(false);
                             }
-                            chatActivityEnterView.R3.D0();
+                            chatActivityEnterView.R3.C0();
                             final byte b4 = 2;
-                            el.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new cxc(this) { // from class: xz1
+                            dl.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new qhe(this) { // from class: sz1
                                 public final /* synthetic */ a b;
 
                                 {
                                     this.b = this;
                                 }
 
-                                @Override // cxc
+                                @Override // qhe
                                 public final void a(Object obj) {
                                     byte b32 = b4;
                                     a aVar2 = this.b;
@@ -575,16 +575,16 @@ public final class a extends FrameLayout {
                             });
                             return true;
                         }
-                        chatActivityEnterView.R3.v1(1, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
+                        chatActivityEnterView.R3.p1(1, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
                         j = 0;
                         chatActivityEnterView.G8 = 0L;
-                        c02Var.setEffect(0L);
+                        xz1Var.setEffect(0L);
                     }
                     z = false;
-                    chatActivityEnterView.c3();
+                    chatActivityEnterView.b3();
                     chatActivityEnterView.x3 = z;
                     chatActivityEnterView.k0 = z;
-                    Runnable runnable22 = new Runnable(this) { // from class: yz1
+                    Runnable runnable22 = new Runnable(this) { // from class: tz1
                         public final /* synthetic */ a b;
 
                         {
@@ -610,7 +610,7 @@ public final class a extends FrameLayout {
                         }
                     };
                     chatActivityEnterView.j0 = runnable22;
-                    cn.h3(runnable22, !chatActivityEnterView.l6 ? 500L : j);
+                    an.i3(runnable22, !chatActivityEnterView.l6 ? 500L : j);
                     return true;
                 }
             } else if (motionEvent.getAction() == 2 && chatActivityEnterView.x3) {
@@ -626,14 +626,14 @@ public final class a extends FrameLayout {
                         float hypot = (float) Math.hypot(d, d2);
                         double degrees = Math.toDegrees(Math.atan2(d2, d));
                         boolean z10 = chatActivityEnterView.A1;
-                        if (f3 > 0.0f && f4 > 0.0f && hypot > cn.M(16.0f) && degrees >= 25.0d && degrees <= 65.0d) {
+                        if (f3 > 0.0f && f4 > 0.0f && hypot > an.M(16.0f) && degrees >= 25.0d && degrees <= 65.0d) {
                             chatActivityEnterView.A1 = true;
-                        } else if (!z10 || f3 <= 0.0f || f4 <= 0.0f || hypot <= cn.M(10.0f) || degrees < 15.0d || degrees > 75.0d) {
+                        } else if (!z10 || f3 <= 0.0f || f4 <= 0.0f || hypot <= an.M(10.0f) || degrees < 15.0d || degrees > 75.0d) {
                             chatActivityEnterView.A1 = false;
                         } else {
                             chatActivityEnterView.A1 = true;
                         }
-                        float M = cn.M(64.0f);
+                        float M = an.M(64.0f);
                         float f5 = (f3 + f4) * 0.70710677f;
                         chatActivityEnterView.z1 = chatActivityEnterView.A1 ? Utilities.i(f5 / M, 1.0f, 0.0f) : 0.0f;
                         l lVar2 = chatActivityEnterView.G2;
@@ -655,7 +655,7 @@ public final class a extends FrameLayout {
                                 chatActivityEnterView.A1 = false;
                                 chatActivityEnterView.z1 = 0.0f;
                                 ChatActivityEnterView.RecordCircle recordCircle3 = chatActivityEnterView.F2;
-                                if (recordCircle3 == null || !recordCircle3.isShown() || chatActivityEnterView.F2.P <= cn.M(4.0f)) {
+                                if (recordCircle3 == null || !recordCircle3.isShown() || chatActivityEnterView.F2.P <= an.M(4.0f)) {
                                     fArr = null;
                                 } else {
                                     int[] iArr = new int[2];
@@ -664,8 +664,8 @@ public final class a extends FrameLayout {
                                     ChatActivityEnterView.RecordCircle recordCircle4 = chatActivityEnterView.F2;
                                     fArr = new float[]{f6 + recordCircle4.N, iArr[1] + recordCircle4.O, recordCircle4.P};
                                 }
-                                d22 d22Var = chatActivityEnterView.d2;
-                                if (d22Var == null || d22Var.getWidth() <= 0 || !chatActivityEnterView.d2.isShown() || chatActivityEnterView.d2.getScaleX() <= 0.5f) {
+                                y12 y12Var = chatActivityEnterView.d2;
+                                if (y12Var == null || y12Var.getWidth() <= 0 || !chatActivityEnterView.d2.isShown() || chatActivityEnterView.d2.getScaleX() <= 0.5f) {
                                     fArr2 = null;
                                 } else {
                                     chatActivityEnterView.d2.getLocationInWindow(new int[2]);
@@ -677,17 +677,17 @@ public final class a extends FrameLayout {
                                     chatActivityEnterView.G1 = true;
                                     chatActivityEnterView.H1 = true;
                                     try {
-                                        chatActivityEnterView.I();
+                                        chatActivityEnterView.H();
                                     } finally {
                                         chatActivityEnterView.G1 = false;
                                     }
                                 }
-                                st3 F0 = chatActivityEnterView.F0();
-                                int M0 = chatActivityEnterView.M0(d7c.Uf);
+                                nt3 F0 = chatActivityEnterView.F0();
+                                int M0 = chatActivityEnterView.M0(ord.Uf);
                                 F0.l0 = fArr2;
                                 F0.r0 = M0;
-                                st3 F02 = chatActivityEnterView.F0();
-                                int M02 = chatActivityEnterView.M0(d7c.Of);
+                                nt3 F02 = chatActivityEnterView.F0();
+                                int M02 = chatActivityEnterView.M0(ord.Of);
                                 F02.m0 = fArr;
                                 F02.n0 = M02;
                                 chatActivityEnterView.F0().M(false);
@@ -701,41 +701,41 @@ public final class a extends FrameLayout {
                     }
                     if (!z4) {
                         int[] iArr2 = chatActivityEnterView.C8;
-                        if (chatActivityEnterView.p3()) {
-                            if (wx1Var != null) {
-                                sVar2 = wx1Var.u3;
+                        if (chatActivityEnterView.o3()) {
+                            if (rx1Var != null) {
+                                sVar2 = rx1Var.u3;
                             }
                             sVar2 = null;
                             if (sVar2 != null) {
-                                t0d t0dVar2 = sVar2.c2;
+                                kle kleVar2 = sVar2.c2;
                                 if (Float.isNaN(chatActivityEnterView.B8)) {
                                     chatActivityEnterView.B8 = y;
                                 } else {
                                     float width = (aVar.getWidth() / 2.0f) - x;
-                                    if (!chatActivityEnterView.D8 ? width <= cn.M(28.0f) || width >= cn.M(110.0f) : width <= cn.M(20.0f) || width >= cn.M(120.0f)) {
+                                    if (!chatActivityEnterView.D8 ? width <= an.M(28.0f) || width >= an.M(110.0f) : width <= an.M(20.0f) || width >= an.M(120.0f)) {
                                         aVar.getLocationInWindow(iArr2);
                                         float f7 = iArr2[1] + y;
                                         chatActivityEnterView.getLocationInWindow(iArr2);
                                         int i = iArr2[1];
-                                        rz1 rz1Var2 = chatActivityEnterView.r2;
-                                        float top = (i + (rz1Var2 != null ? rz1Var2.getTop() : 0)) - cn.M(f);
+                                        mz1 mz1Var2 = chatActivityEnterView.r2;
+                                        float top = (i + (mz1Var2 != null ? mz1Var2.getTop() : 0)) - an.M(f);
                                         int[] iArr3 = sVar2.f2;
-                                        n36 n36Var = sVar2.x;
-                                        if (n36Var == null || n36Var.getHeight() == 0) {
+                                        i36 i36Var = sVar2.x;
+                                        if (i36Var == null || i36Var.getHeight() == 0) {
                                             f2 = Float.NaN;
                                         } else {
-                                            n36Var.getLocationInWindow(iArr3);
-                                            f2 = (n36Var.getScaleY() * (n36Var.getHeight() - cn.M(32.0f))) + iArr3[1];
+                                            i36Var.getLocationInWindow(iArr3);
+                                            f2 = (i36Var.getScaleY() * (i36Var.getHeight() - an.M(32.0f))) + iArr3[1];
                                         }
-                                        float M2 = top - cn.M(40.0f);
+                                        float M2 = top - an.M(40.0f);
                                         if (Float.isNaN(f2)) {
-                                            f2 = top - cn.M(90.0f);
+                                            f2 = top - an.M(90.0f);
                                         }
-                                        float min = Math.min(M2, f2 + cn.M(f));
+                                        float min = Math.min(M2, f2 + an.M(f));
                                         if (chatActivityEnterView.D8 || f7 < top) {
                                             chatActivityEnterView.D8 = true;
                                             float i2 = Utilities.i((top - f7) / (top - min), 1.0f, 0.0f);
-                                            if (sVar2.V != null && sVar2.b0 != null && (e6aVar = sVar2.a0) != null && e6aVar.a()) {
+                                            if (sVar2.V != null && sVar2.b0 != null && (x6aVar = sVar2.a0) != null && x6aVar.a()) {
                                                 float max = Math.max(1.01f, Math.min(f, sVar2.b0.d));
                                                 ValueAnimator valueAnimator = sVar2.e2;
                                                 if (valueAnimator != null) {
@@ -748,25 +748,25 @@ public final class a extends FrameLayout {
                                                 sVar2.V.G(f8);
                                                 if (!sVar2.Z0) {
                                                     float f9 = sVar2.d2;
-                                                    t0dVar2.removeCallbacks(t0dVar2.N);
-                                                    t0dVar2.n = f9;
-                                                    if (!t0dVar2.w) {
-                                                        t0dVar2.setShown(true);
+                                                    kleVar2.removeCallbacks(kleVar2.N);
+                                                    kleVar2.n = f9;
+                                                    if (!kleVar2.w) {
+                                                        kleVar2.setShown(true);
                                                     }
-                                                    t0dVar2.x = true;
-                                                    t0dVar2.removeCallbacks(t0dVar2.M);
-                                                    t0dVar2.invalidate();
+                                                    kleVar2.x = true;
+                                                    kleVar2.removeCallbacks(kleVar2.M);
+                                                    kleVar2.invalidate();
                                                 }
                                             }
                                         }
                                     } else if (chatActivityEnterView.D8) {
                                         chatActivityEnterView.D8 = false;
-                                        r0d r0dVar2 = t0dVar2.M;
-                                        if (t0dVar2.x) {
-                                            t0dVar2.x = false;
-                                            t0dVar2.removeCallbacks(r0dVar2);
-                                            t0dVar2.postDelayed(r0dVar2, 2000L);
-                                            t0dVar2.invalidate();
+                                        ile ileVar2 = kleVar2.M;
+                                        if (kleVar2.x) {
+                                            kleVar2.x = false;
+                                            kleVar2.removeCallbacks(ileVar2);
+                                            kleVar2.postDelayed(ileVar2, 2000L);
+                                            kleVar2.invalidate();
                                         }
                                     }
                                 }
@@ -780,7 +780,7 @@ public final class a extends FrameLayout {
                             }
                             chatActivityEnterView2.c5 = y;
                             recordCircle5.invalidate();
-                            if (chatActivityEnterView2.l5 || chatActivityEnterView2.a5 < 0.7f || chatActivityEnterView2.b5 - chatActivityEnterView2.c5 < cn.M(57.0f)) {
+                            if (chatActivityEnterView2.l5 || chatActivityEnterView2.a5 < 0.7f || chatActivityEnterView2.b5 - chatActivityEnterView2.c5 < an.M(57.0f)) {
                                 ChatActivityEnterView.RecordCircle recordCircle6 = chatActivityEnterView.F2;
                                 float f10 = x - recordCircle6.J;
                                 float f11 = y - recordCircle6.K;
@@ -795,8 +795,8 @@ public final class a extends FrameLayout {
                                     chatActivityEnterView.v3 = x;
                                     float measuredWidth = (float) (chatActivityEnterView.e2.getMeasuredWidth() * 0.35d);
                                     chatActivityEnterView.w3 = measuredWidth;
-                                    if (measuredWidth > cn.M(140.0f)) {
-                                        chatActivityEnterView.w3 = cn.M(140.0f);
+                                    if (measuredWidth > an.M(140.0f)) {
+                                        chatActivityEnterView.w3 = an.M(140.0f);
                                     }
                                 }
                                 float x2 = aVar.getX() + x;
@@ -813,13 +813,13 @@ public final class a extends FrameLayout {
                                 }
                                 if (f14 == 0.0f) {
                                     if (chatActivityEnterView.W2 && chatActivityEnterView.g1) {
-                                        chatActivityEnterView.R3.v1(2, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
+                                        chatActivityEnterView.R3.p1(2, 0, chatActivityEnterView.S ? ConnectionsManager.DEFAULT_DATACENTER_ID : 0, chatActivityEnterView.G8, 0L, true);
                                         chatActivityEnterView.G8 = 0L;
-                                        c02Var.setEffect(0L);
+                                        xz1Var.setEffect(0L);
                                         z6 = false;
                                     } else {
                                         z6 = false;
-                                        chatActivityEnterView.R3.u0(0);
+                                        chatActivityEnterView.R3.m0(0);
                                         MediaController.x().A0(0, 0, false, chatActivityEnterView.S);
                                     }
                                     chatActivityEnterView.x3 = z6;
@@ -828,20 +828,20 @@ public final class a extends FrameLayout {
                             } else {
                                 chatActivityEnterView2.m5 = true;
                                 l lVar4 = chatActivityEnterView2.G2;
-                                if (lVar4 != null && cq7.g1().getInt("voicepausehint", 0) <= 3 && !fqf.a()) {
+                                if (lVar4 != null && kq7.g1().getInt("voicepausehint", 0) <= 3 && !yah.a()) {
                                     lVar4.h();
-                                    g22 g22Var = new g22(lVar4.getContext());
-                                    lVar4.a = g22Var;
-                                    g22Var.p(1.0f, 0.0f);
+                                    b22 b22Var = new b22(lVar4.getContext());
+                                    lVar4.a = b22Var;
+                                    b22Var.p(1.0f, 0.0f);
                                     lVar4.a.r(true);
                                     lVar4.a.o(15.0f, 8.0f, 8.0f, 8.0f);
-                                    lVar4.a.v(uo6.M0(2131742958, null));
-                                    cq7.g1().edit().putInt("voicepausehint", cq7.g1().getInt("voicepausehint", 0) + 1).apply();
-                                    lVar4.addView(lVar4.a, eff.d(-1, -1.0f, v28.D1, 0.0f, 0.0f, 54.0f, 58.0f));
-                                    g22 g22Var2 = lVar4.a;
+                                    lVar4.a.v(qo6.M0(2131742958, null));
+                                    kq7.g1().edit().putInt("voicepausehint", kq7.g1().getInt("voicepausehint", 0) + 1).apply();
+                                    lVar4.addView(lVar4.a, tzg.d(-1, -1.0f, e38.D1, 0.0f, 0.0f, 54.0f, 58.0f));
+                                    b22 b22Var2 = lVar4.a;
                                     z5 = false;
-                                    g22Var2.u0 = new a22(lVar4, g22Var2, (byte) 0);
-                                    g22Var2.y();
+                                    b22Var2.u0 = new v12(lVar4, b22Var2, (byte) 0);
+                                    b22Var2.y();
                                     chatActivityEnterView.t2();
                                     return z5;
                                 }

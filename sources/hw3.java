@@ -1,73 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class hw3 implements sz3 {
-    public final /* synthetic */ byte a = 1;
-    public String b;
+public final class hw3 implements je9 {
+    public static final Object c = new Object();
+    public volatile je9 a;
+    public volatile Object b;
 
-    public hw3(String str) {
-        this.b = str;
+    public static je9 a(je9 je9Var) {
+        if (je9Var instanceof hw3) {
+            return je9Var;
+        }
+        hw3 hw3Var = new hw3();
+        hw3Var.b = c;
+        hw3Var.a = je9Var;
+        return hw3Var;
     }
 
-    public static hw3 c(yd8 yd8Var) {
-        String str;
-        yd8Var.O(2);
-        int A = yd8Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((yd8Var.A() >> 3) & 31);
-        if (i == 4 || i == 5 || i == 7 || i == 8) {
-            str = "dvhe";
-        } else if (i == 9) {
-            str = "dvav";
-        } else {
-            if (i != 10) {
-                return null;
+    @Override // je9
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.get();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
             }
-            str = "dav1";
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i < 10 ? ".0" : ".");
-        sb.append(i);
-        sb.append(A2 < 10 ? ".0" : ".");
-        sb.append(A2);
-        return new hw3(sb.toString());
-    }
-
-    @Override // sz3
-    public final int a(int i) {
-        return -1;
-    }
-
-    @Override // sz3
-    public final boolean b(int i) {
-        return false;
-    }
-
-    @Override // sz3
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // sz3
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // sz3
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b;
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ hw3() {
+        return obj;
     }
 }

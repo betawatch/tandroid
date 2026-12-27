@@ -1,38 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class k86 extends i86 {
-    public final s86 e;
-    public final l86 f;
-    public final ml2 h;
-    public final Object n;
+public final /* synthetic */ class k86 extends w15 implements m15 {
+    public static final k86 a = new k86(3, n86.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    public k86(s86 s86Var, l86 l86Var, ml2 ml2Var, Object obj) {
-        this.e = s86Var;
-        this.f = l86Var;
-        this.h = ml2Var;
-        this.n = obj;
-    }
-
-    @Override // i86
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // i86
-    public final void l(Throwable th) {
-        ml2 ml2Var = this.h;
-        ml2 E = s86.E(ml2Var);
-        s86 s86Var = this.e;
-        l86 l86Var = this.f;
-        Object obj = this.n;
-        if (E == null || !s86Var.O(l86Var, E, obj)) {
-            l86Var.a.c(new kk6(2), 2);
-            ml2 E2 = s86.E(ml2Var);
-            if (E2 == null || !s86Var.O(l86Var, E2, obj)) {
-                s86Var.f(s86Var.p(l86Var, obj));
-            }
+    @Override // m15
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        n86 n86Var = (n86) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
         }
+        int i = n86.c;
+        do {
+            v = n86Var.v();
+            if (!(v instanceof n16)) {
+                throw null;
+            }
+        } while (n86Var.K(v) < 0);
+        xyg.c(n86Var, true, new h86(n86Var));
+        throw null;
     }
 }

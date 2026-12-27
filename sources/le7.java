@@ -1,110 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.location.Location;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class le7 extends LinearLayout implements w6c {
-    public ShapeDrawable a;
-    public final z6c b;
-    public final yg0 c;
-    public final le0 d;
-    public final TextView e;
-    public final TextView f;
+public final class le7 implements spa {
+    public final /* synthetic */ ue7 a;
 
-    public le7(z6c z6cVar, Context context, boolean z) {
-        super(context);
-        this.d = new le0((z6c) null);
-        this.b = z6cVar;
-        setOrientation(0);
-        yg0 yg0Var = new yg0(context);
-        this.c = yg0Var;
-        yg0Var.setRoundRadius(cn.M(28.0f));
-        addView(yg0Var, eff.t(28, 28, 19, 12, 0, 12, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, eff.t(-1, -2, 55, 0, 4, 12, 4));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 15.0f);
-        int i = d7c.A6;
-        f8c.X(textView, i, z6cVar);
-        linearLayout.addView(textView, eff.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 13.0f);
-        f8c.Y(textView2, z ? f8c.K(0.5f, i) : f8c.M(d7c.t6), z6cVar);
-        linearLayout.addView(textView2, eff.o(-1, -2));
+    public le7(ue7 ue7Var) {
+        this.a = ue7Var;
     }
 
-    public final void a(int i, String str, TLRPC.Chat chat) {
-        if (str == null) {
+    @Override // spa
+    public final void G1(Location location) {
+        ue7 ue7Var = this.a;
+        TLRPC.User user = ue7Var.A0;
+        if (user == null || !user.bot_inline_geo) {
             return;
         }
-        TextView textView = this.f;
-        TextView textView2 = this.e;
-        yg0 yg0Var = this.c;
-        if (i == 0) {
-            ShapeDrawable Z = d7c.Z(cn.M(28.0f), d7c.u0(d7c.xi, this.b));
-            this.a = Z;
-            qr2 qr2Var = new qr2(Z, getContext().getResources().getDrawable(R.drawable.menu_hashtag).mutate());
-            qr2Var.s = cn.M(-0.66f);
-            qr2Var.w = 0;
-            int M = cn.M(20.0f);
-            int M2 = cn.M(20.0f);
-            qr2Var.e = M;
-            qr2Var.f = M2;
-            yg0Var.setImageDrawable(qr2Var);
-            textView2.setText(uo6.a0(null, null, 2131748986, str));
-            textView.setText(uo6.M0(2131748987, null));
-            return;
-        }
-        le0 le0Var = this.d;
-        le0Var.p(chat);
-        yg0Var.g(chat, le0Var);
-        StringBuilder l = y50.l(str, "@");
-        l.append(fh2.K(chat, false));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uo6.a0(null, null, 2131748984, l.toString()));
-        spannableStringBuilder.append((CharSequence) "  d");
-        co4 co4Var = new co4(8);
-        co4Var.f = d7c.v0(null, d7c.uk, false);
-        co4Var.n = false;
-        spannableStringBuilder.setSpan(co4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        textView2.setText(spannableStringBuilder);
-        textView.setText(uo6.M0(2131748985, null));
+        ue7Var.D0 = location;
+        ue7Var.T(true, user, ue7Var.v0, "");
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.a;
-            if (shapeDrawable != null) {
-                d7c.B1(d7c.u0(d7c.xi, this.b), shapeDrawable);
-                yg0 yg0Var = this.c;
-                if (yg0Var != null) {
-                    yg0Var.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // spa
+    public final void q1() {
+        this.a.Q();
     }
 }

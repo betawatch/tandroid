@@ -1,24 +1,17 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hjc implements we {
-    public final /* synthetic */ jjc a;
-
-    public /* synthetic */ hjc(jjc jjcVar) {
-        this.a = jjcVar;
+public final class hjc extends ejc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.contactsNotModified";
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
-        mjc mjcVar = this.a.a;
-        Iterator it = mjcVar.e.iterator();
-        while (it.hasNext()) {
-            mjcVar.g0(((Integer) it.next()).intValue());
-        }
-        mjcVar.e.clear();
-        mjcVar.h0();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1219778094);
     }
 }

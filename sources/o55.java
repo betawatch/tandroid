@@ -1,155 +1,357 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import android.graphics.Shader;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Date;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class o55 {
-    public static String k;
-    public static BitmapShader l;
-    public float a;
-    public float b;
-    public final Paint c;
-    public final Paint d;
-    public final RuntimeShader e;
-    public final RuntimeShader f;
-    public final RuntimeShader g;
-    public final RuntimeShader[] h;
-    public final RenderNode i;
-    public final float[] j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class o55 extends no9 {
+    public final krd c;
+    public boolean d;
+    public e e;
+    public TLRPC.TL_payments_checkedGiftCode f;
+    public String h;
+    public uz0 n;
 
-    public o55(RuntimeShader runtimeShader, RuntimeShader runtimeShader2, RuntimeShader runtimeShader3) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.i = yx1.m();
-        this.j = new float[128];
-        this.e = runtimeShader;
-        this.f = runtimeShader2;
-        this.g = runtimeShader3;
-        this.h = new RuntimeShader[]{runtimeShader, runtimeShader2, runtimeShader3};
-        paint.setShader(runtimeShader);
-        paint2.setShader(runtimeShader2);
+    public o55(krd krdVar) {
+        this.c = krdVar;
     }
 
-    public static o55 a(int i) {
-        try {
-            if (k == null) {
-                k = cn.z2(null, R.raw.gift_drop);
-                Bitmap createBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                l = new BitmapShader(createBitmap, tileMode, tileMode);
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        return false;
+    }
+
+    public abstract void E();
+
+    public abstract void F(TLObject tLObject);
+
+    @Override // to9
+    public final int b() {
+        return 5;
+    }
+
+    @Override // to9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i == 1) {
+            return 1;
+        }
+        if (i == 2) {
+            return 2;
+        }
+        if (i != 3) {
+            return i != 4 ? 5 : 4;
+        }
+        return 3;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0338  */
+    /* JADX WARN: Removed duplicated region for block: B:62:? A[RETURN, SYNTHETIC] */
+    @Override // to9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(pp9 pp9Var, int i) {
+        boolean z;
+        String G;
+        xld xldVar;
+        int i2 = pp9Var.f;
+        View view = pp9Var.a;
+        final byte b = 0;
+        if (i2 == 0) {
+            nr5 nr5Var = (nr5) view;
+            if (this.d) {
+                nr5Var.c.setText(qo6.a0("BoostingGiftLink", null, 2131753455, new Object[0]));
+                nr5Var.d.setText(an.X2(qo6.a0("BoostingLinkAllows", null, 2131753298, new Object[0])));
+            } else {
+                nr5Var.c.setText(qo6.a0("BoostingUsedGiftLink", null, 2131753128, new Object[0]));
+                nr5Var.d.setText(an.X2(qo6.a0("BoostingLinkUsed", null, 2131753294, new Object[0])));
             }
-            id.c();
-            RuntimeShader e = id.e(k);
-            id.c();
-            RuntimeShader e2 = id.e(k);
-            id.c();
-            RuntimeShader e3 = id.e(k);
-            e.setFloatUniform("front", 0.0f);
-            e2.setFloatUniform("front", 1.0f);
-            e3.setFloatUniform("front", 2.0f);
-            e3.setFloatUniform("lensDim", 0.0f);
-            RuntimeShader[] runtimeShaderArr = {e, e2, e3};
-            for (int i2 = 0; i2 < 3; i2++) {
-                RuntimeShader runtimeShader = runtimeShaderArr[i2];
-                runtimeShader.setColorUniform("tint", i);
-                runtimeShader.setFloatUniform("pullSquash", 0.0f, 0.0f, 0.0f, 0.0f);
-                runtimeShader.setFloatUniform("starCount", 0.0f);
-                runtimeShader.setFloatUniform("hasIcon", 0.0f);
-                runtimeShader.setInputShader("icon", l);
-                runtimeShader.setInputShader("content", l);
+            TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = this.f;
+            if (tL_payments_checkedGiftCode.boost != null) {
+                long j = tL_payments_checkedGiftCode.to_id;
+                final eq3 eq3Var = new eq3(this, (byte) 11);
+                nr5Var.c.setText(qo6.a0("BoostingGiftLink", null, 2131753455, new Object[0]));
+                SpannableStringBuilder X2 = an.X2(qo6.M0(2131753296, null));
+                final TLRPC.User b2 = kq7.w1(mfe.w0).b2(Long.valueOf(j));
+                final byte b3 = 0;
+                nr5Var.d.setText(an.L2(X2, an.S2("**" + zfe.r(b2) + "**", ord.Rc, 2, new Runnable() { // from class: jr5
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLRPC.User user = b2;
+                        eq3 eq3Var2 = eq3Var;
+                        switch (b4) {
+                            case 0:
+                                eq3Var2.a(user);
+                                break;
+                            default:
+                                eq3Var2.a(user);
+                                break;
+                        }
+                    }
+                }, nr5Var.e), "%1$s"));
             }
-            return new o55(e, e2, e3);
-        } catch (Exception e4) {
-            rk4.g(e4, true);
-            return null;
+            if (this.f.to_id == -1) {
+                nr5Var.c.setText(qo6.a0("BoostingGiftLink", null, 2131753455, new Object[0]));
+                nr5Var.d.setText(an.X2(qo6.a0("BoostingLinkAllowsAnyone", null, 2131753297, new Object[0])));
+                return;
+            }
+            return;
+        }
+        byte b4 = 1;
+        if (i2 == 1) {
+            li6 li6Var = (li6) view;
+            li6Var.setSlug(this.h);
+            if (this.f.boost != null && this.h == null) {
+                li6Var.a(new m55(this, (byte) 0));
+            }
+            String str = this.h;
+            if ((str == null || str.isEmpty()) && this.f.to_id == -1) {
+                li6Var.a(new m55(this, (byte) 0));
+                return;
+            }
+            return;
+        }
+        if (i2 != 2) {
+            if (i2 != 3) {
+                if (i2 == 4) {
+                    p8 p8Var = (p8) view;
+                    p8Var.setOkStyle(this.d);
+                    p8Var.setOnClickListener(new qk3(this, p8Var, (byte) 20));
+                    TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode2 = this.f;
+                    if (tL_payments_checkedGiftCode2.boost != null || tL_payments_checkedGiftCode2.flags == -1) {
+                        p8Var.e = false;
+                        z71 z71Var = p8Var.a;
+                        z71Var.setShowZero(false);
+                        z71Var.setEnabled(true);
+                        z71Var.i(qo6.a0("Close", null, 2131751964, new Object[0]), false, true);
+                        p8Var.setOnClickListener(new pk3(this, (byte) 26));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            wod wodVar = (wod) view;
+            wodVar.setTextGravity(17);
+            qsd.X(wodVar.getTextView(), ord.A6, null);
+            wodVar.setTopPadding(14);
+            wodVar.setBottomPadding(15);
+            TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode3 = this.f;
+            if (tL_payments_checkedGiftCode3.boost == null) {
+                if (this.d) {
+                    wodVar.setText(an.S2(tL_payments_checkedGiftCode3.to_id == -1 ? qo6.M0(2131753226, null) : qo6.M0(2131753225, null), ord.Rc, 0, new m55(this, b4), this.c));
+                    return;
+                } else {
+                    Date date = new Date(this.f.used_date * 1000);
+                    wodVar.setText(qo6.a0("BoostingUsedLinkDate", null, 2131753127, qo6.a0("formatDateAtTime", null, 2131742129, qo6.D0().B0().format(date), qo6.D0().o0().format(date))));
+                    return;
+                }
+            }
+            String str2 = this.h;
+            if (str2 == null || str2.isEmpty()) {
+                wodVar.setText(qo6.M0(2131753295, null));
+                return;
+            } else {
+                wodVar.setFixedSize(14);
+                wodVar.setText(null);
+                return;
+            }
+        }
+        xld xldVar2 = (xld) view;
+        final TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode4 = this.f;
+        final eq3 eq3Var2 = new eq3(this, (byte) 11);
+        vg0 vg0Var = xldVar2.h;
+        FrameLayout frameLayout = xldVar2.x;
+        vg0 vg0Var2 = xldVar2.f;
+        TextView textView = xldVar2.a;
+        TextView textView2 = xldVar2.b;
+        krd krdVar = xldVar2.n;
+        Date date2 = new Date(tL_payments_checkedGiftCode4.date * 1000);
+        xldVar2.e.setText(qo6.a0("formatDateAtTime", null, 2131742129, qo6.D0().B0().format(date2), qo6.D0().o0().format(date2)));
+        TextView textView3 = xldVar2.d;
+        qsd.X(textView3, tL_payments_checkedGiftCode4.via_giveaway ? ord.g5 : ord.d5, krdVar);
+        TLRPC.Chat O0 = kq7.w1(mfe.w0).O0(Long.valueOf(-dm3.n(tL_payments_checkedGiftCode4.from_id)));
+        boolean V = yg2.V(O0);
+        if (tL_payments_checkedGiftCode4.via_giveaway) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            spannableStringBuilder.append((CharSequence) "**");
+            spannableStringBuilder.append((CharSequence) qo6.M0(2131753447, null));
+            spannableStringBuilder.append((CharSequence) "**");
+            textView3.setText(an.S2(spannableStringBuilder.toString(), ord.Rc, 0, new Runnable() { // from class: sld
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b5 = b;
+                    TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode5 = tL_payments_checkedGiftCode4;
+                    eq3 eq3Var3 = eq3Var2;
+                    switch (b5) {
+                        case 0:
+                            eq3Var3.a(tL_payments_checkedGiftCode5);
+                            break;
+                        default:
+                            eq3Var3.a(tL_payments_checkedGiftCode5);
+                            break;
+                    }
+                }
+            }, krdVar));
+            textView3.setOnClickListener(new tld(eq3Var2, tL_payments_checkedGiftCode4, b));
+        } else {
+            textView3.setText(qo6.M0(V ? 2131753120 : 2131753119, null));
+            textView3.setOnClickListener(null);
+        }
+        int i3 = tL_payments_checkedGiftCode4.months;
+        if (i3 == 12) {
+            z = false;
+            G = qo6.G(1, "Years", new Object[0]);
+        } else {
+            z = false;
+            G = qo6.G(i3, "Months", new Object[0]);
+        }
+        TextView textView4 = xldVar2.c;
+        boolean z2 = z;
+        Object[] objArr = new Object[1];
+        objArr[z2 ? 1 : 0] = G;
+        textView4.setText(qo6.a0("BoostingTelegramPremiumFor", null, 2131753135, objArr));
+        if (O0 != null) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+            spannableStringBuilder2.append((CharSequence) "**");
+            spannableStringBuilder2.append((CharSequence) O0.title);
+            spannableStringBuilder2.append((CharSequence) "**");
+            textView.setText(p24.m(an.S2(spannableStringBuilder2.toString(), ord.Rc, 0, new lpb(eq3Var2, O0, (byte) 24), krdVar), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            vg0Var2.g(O0, new je0(O0));
+            frameLayout.setOnClickListener(new tld(eq3Var2, O0, (byte) 1));
+        } else {
+            final TLRPC.User b22 = kq7.w1(mfe.w0).b2(Long.valueOf(tL_payments_checkedGiftCode4.from_id.user_id));
+            final byte b5 = 0;
+            textView.setText(p24.m(zfe.k(b22, true), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            vg0Var2.g(b22, new je0(0, b22));
+            frameLayout.setOnClickListener(new View.OnClickListener() { // from class: uld
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    byte b6 = b5;
+                    TLRPC.User user = b22;
+                    eq3 eq3Var3 = eq3Var2;
+                    switch (b6) {
+                        case 0:
+                            eq3Var3.a(user);
+                            break;
+                        default:
+                            eq3Var3.a(user);
+                            break;
+                    }
+                }
+            });
+        }
+        if (tL_payments_checkedGiftCode4.to_id == -1 && tL_payments_checkedGiftCode4.via_giveaway) {
+            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
+            spannableStringBuilder3.append((CharSequence) "**");
+            spannableStringBuilder3.append((CharSequence) qo6.M0(2131753300, null));
+            spannableStringBuilder3.append((CharSequence) "**");
+            final byte b6 = 1;
+            textView3.setText(an.S2(spannableStringBuilder3.toString(), ord.Rc, 0, new Runnable() { // from class: sld
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b52 = b6;
+                    TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode5 = tL_payments_checkedGiftCode4;
+                    eq3 eq3Var3 = eq3Var2;
+                    switch (b52) {
+                        case 0:
+                            eq3Var3.a(tL_payments_checkedGiftCode5);
+                            break;
+                        default:
+                            eq3Var3.a(tL_payments_checkedGiftCode5);
+                            break;
+                    }
+                }
+            }, krdVar));
+            textView2.setText(qo6.M0(2131753290, null));
+            qsd.X(textView2, ord.d5, krdVar);
+            ((ViewGroup.MarginLayoutParams) textView2.getLayoutParams()).leftMargin = 0;
+            ((ViewGroup.MarginLayoutParams) textView2.getLayoutParams()).rightMargin = 0;
+            vg0Var.setVisibility(8);
+        } else {
+            final TLRPC.User b23 = kq7.w1(mfe.w0).b2(Long.valueOf(tL_payments_checkedGiftCode4.to_id));
+            if (b23 != null) {
+                SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder();
+                spannableStringBuilder4.append((CharSequence) "**");
+                final byte b7 = 1;
+                spannableStringBuilder4.append((CharSequence) zfe.k(b23, true));
+                spannableStringBuilder4.append((CharSequence) "**");
+                textView2.setText(p24.m(an.S2(spannableStringBuilder4.toString(), ord.Rc, 0, new Runnable() { // from class: jr5
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b7;
+                        TLRPC.User user = b23;
+                        eq3 eq3Var22 = eq3Var2;
+                        switch (b42) {
+                            case 0:
+                                eq3Var22.a(user);
+                                break;
+                            default:
+                                eq3Var22.a(user);
+                                break;
+                        }
+                    }
+                }, krdVar), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                vg0Var.g(b23, new je0(0, b23));
+                xldVar = xldVar2;
+                xldVar.y.setOnClickListener(new View.OnClickListener() { // from class: uld
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view2) {
+                        byte b62 = b7;
+                        TLRPC.User user = b23;
+                        eq3 eq3Var3 = eq3Var2;
+                        switch (b62) {
+                            case 0:
+                                eq3Var3.a(user);
+                                break;
+                            default:
+                                eq3Var3.a(user);
+                                break;
+                        }
+                    }
+                });
+                if (tL_payments_checkedGiftCode4.boost == null) {
+                    xldVar.H.setVisibility(8);
+                    return;
+                }
+                return;
+            }
+        }
+        xldVar = xldVar2;
+        if (tL_payments_checkedGiftCode4.boost == null) {
         }
     }
 
-    public final void b(Canvas canvas, RenderNode renderNode, float f, float f2, float f3, float f4, float f5) {
-        int ceil = ((int) Math.ceil(f3 * 2.739f * f4)) + 2;
-        int floor = ((int) Math.floor(f)) - ceil;
-        int floor2 = ((int) Math.floor(f2)) - ceil;
-        int i = ceil << 1;
-        this.i.setPosition(0, 0, i, i);
-        RecordingCanvas beginRecording = this.i.beginRecording(i, i);
-        beginRecording.translate(-floor, -floor2);
-        beginRecording.drawRenderNode(renderNode);
-        this.i.endRecording();
-        this.g.setFloatUniform("pixel", 1.0f / f4);
-        float f6 = floor;
-        float f7 = floor2;
-        this.g.setFloatUniform("lensCenter", f - f6, f2 - f7);
-        this.g.setFloatUniform("lensScale", f4);
-        this.g.setFloatUniform("lensDim", f5);
-        this.i.setRenderEffect(RenderEffect.createRuntimeShaderEffect(this.g, "content"));
-        canvas.save();
-        float f8 = (this.a * f4) + 1.0f;
-        canvas.clipRect(f - f8, f2 - f8, f + f8, f2 + f8);
-        canvas.translate(f6, f7);
-        canvas.drawRenderNode(this.i);
-        canvas.restore();
-    }
-
-    public final void c(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, float f12, float f13) {
-        int i = (int) (255.0f * f13);
-        float f14 = f9;
-        float f15 = f10;
-        float hypot = (float) Math.hypot(f14, f15);
-        this.a = yw2.i(hypot, 0.45f, ((Math.min(hypot / f, 0.8f) * 0.9f) + 1.25f) * f, 2.0f);
-        this.b = Utilities.i(0.12f * f, 4.5f, 2.0f) * 5.0f;
-        RuntimeShader[] runtimeShaderArr = this.h;
-        int length = runtimeShaderArr.length;
-        int i2 = 0;
-        while (i2 < length) {
-            RuntimeShader runtimeShader = runtimeShaderArr[i2];
-            runtimeShader.setFloatUniform("radius", f);
-            runtimeShader.setFloatUniform("pixel", f2);
-            runtimeShader.setFloatUniform("motion", f3, f4, f5, f6);
-            runtimeShader.setFloatUniform("extra", f7, f8);
-            runtimeShader.setFloatUniform("pullSquash", f14, f15, f11, f12);
-            i2++;
-            f14 = f9;
-            f15 = f10;
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View li6Var;
+        Context context = viewGroup.getContext();
+        krd krdVar = this.c;
+        if (i == 1) {
+            li6Var = new li6(context, krdVar);
+        } else if (i == 2) {
+            li6Var = new xld(context, krdVar);
+        } else if (i == 3) {
+            li6Var = new wod(context, krdVar);
+        } else if (i != 4) {
+            li6Var = i != 5 ? new nr5(context, krdVar) : new View(context);
+        } else {
+            li6Var = new p8(context, krdVar);
+            li6Var.setPadding(0, 0, 0, an.M(14.0f));
         }
-        this.c.setAlpha(i);
-        this.d.setAlpha(i);
-        this.i.setAlpha(f13);
-    }
-
-    public final void d(Bitmap bitmap) {
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        bitmapShader.setFilterMode(2);
-        RuntimeShader[] runtimeShaderArr = {this.e, this.f};
-        for (int i = 0; i < 2; i++) {
-            RuntimeShader runtimeShader = runtimeShaderArr[i];
-            runtimeShader.setInputShader("icon", bitmapShader);
-            runtimeShader.setFloatUniform("hasIcon", 1.0f);
-        }
-    }
-
-    public final void e(int i, float[] fArr) {
-        int min = Math.min(i, 16);
-        float[] fArr2 = this.j;
-        System.arraycopy(fArr, 0, fArr2, 0, min << 3);
-        RuntimeShader[] runtimeShaderArr = {this.e, this.f};
-        for (int i2 = 0; i2 < 2; i2++) {
-            RuntimeShader runtimeShader = runtimeShaderArr[i2];
-            runtimeShader.setFloatUniform("stars", fArr2);
-            runtimeShader.setFloatUniform("starCount", min);
-        }
+        return qz6.h(li6Var, li6Var, -1, -2);
     }
 }

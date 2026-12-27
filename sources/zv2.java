@@ -1,40 +1,45 @@
 // default package
 
-import java.util.List;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zv2 implements zpa {
-    public final zpa a;
-    public final x06 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class zv2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    public zv2(zpa zpaVar, List list) {
-        this.a = zpaVar;
-        this.b = x06.q(list);
+    /* JADX WARN: Multi-variable type inference failed */
+    public zv2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
+        }
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    @Override // zpa
-    public final boolean f() {
-        return this.a.f();
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
+        }
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new xc2(this, (byte) 18));
     }
 
-    @Override // zpa
-    public final long h() {
-        return this.a.h();
-    }
-
-    @Override // zpa
-    public final boolean t(co6 co6Var) {
-        return this.a.t(co6Var);
-    }
-
-    @Override // zpa
-    public final long v() {
-        return this.a.v();
-    }
-
-    @Override // zpa
-    public final void w(long j) {
-        this.a.w(j);
+    public final int hashCode() {
+        return this.c;
     }
 }

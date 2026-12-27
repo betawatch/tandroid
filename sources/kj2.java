@@ -1,45 +1,61 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kj2 implements ResultCallback {
-    public final /* synthetic */ k8c a;
-    public final /* synthetic */ fo1 b;
+public final /* synthetic */ class kj2 implements us7, ve, do9, eo9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hk2 b;
 
-    public kj2(k8c k8cVar, fo1 fo1Var) {
-        this.a = k8cVar;
-        this.b = fo1Var;
+    public /* synthetic */ kj2(hk2 hk2Var, byte b) {
+        this.a = b;
+        this.b = hk2Var;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        fo1 fo1Var;
-        f64 f64Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            fo1Var = this.b;
-            if (!hasNext) {
-                fo1Var.onComplete(null);
-                return;
+    @Override // do9
+    public final void d(float f, float f2, int i, View view) {
+        this.b.A0(i, view);
+    }
+
+    @Override // eo9
+    public final boolean e(int i, View view) {
+        hk2 hk2Var = this.b;
+        if (hk2Var.getParentActivity() != null) {
+            to9 adapter = hk2Var.c.getAdapter();
+            dk2 dk2Var = hk2Var.a;
+            if (adapter == dk2Var) {
+                return hk2Var.q0(dk2Var.E(i), false, view);
             }
-            f64Var = (f64) it.next();
-        } while (!this.a.equals(f64Var.c));
-        f64Var.l();
-        fo1Var.onComplete(f64Var);
+        }
+        return false;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        hk2 hk2Var = this.b;
+        switch (b) {
+            case 1:
+                hk2Var.G0();
+                break;
+            default:
+                hk2Var.finishFragment();
+                break;
+        }
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // us7
+    public final void run(long j) {
+        this.b.B0(j);
+    }
+
+    @Override // do9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // do9
+    public final void q(View view, float f, float f2) {
     }
 }

@@ -4,13 +4,13 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class TabTemplate implements m3c {
+public class TabTemplate implements xnd {
     private final String mActiveTabContentId;
     private final Action mHeaderAction;
     private final boolean mIsLoading;
-    private final z0c mTabCallbackDelegate;
+    private final kld mTabCallbackDelegate;
     private final TabContents mTabContents;
     private final List<Tab> mTabs;
 
@@ -46,10 +46,10 @@ public class TabTemplate implements m3c {
         return action;
     }
 
-    public z0c getTabCallbackDelegate() {
-        z0c z0cVar = this.mTabCallbackDelegate;
-        Objects.requireNonNull(z0cVar);
-        return z0cVar;
+    public kld getTabCallbackDelegate() {
+        kld kldVar = this.mTabCallbackDelegate;
+        Objects.requireNonNull(kldVar);
+        return kldVar;
     }
 
     public TabContents getTabContents() {
@@ -75,7 +75,7 @@ public class TabTemplate implements m3c {
         return "TabTemplate";
     }
 
-    public TabTemplate(b1c b1cVar) {
+    public TabTemplate(mld mldVar) {
         throw null;
     }
 }

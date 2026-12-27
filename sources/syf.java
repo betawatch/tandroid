@@ -1,111 +1,19 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class syf {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final xg8 c;
-    public static final xg8 d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final bzd i;
-    public final Context a;
+public final class syf implements t68 {
+    public static final syf a = new syf();
 
     static {
-        xg8 xg8Var = new xg8(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", false, (byte) 27);
-        c = xg8Var;
-        d = new xg8(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", false, (byte) 27);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new bzd(xg8Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
-    public syf(Context context) {
-        this.a = context;
-        if (context != null) {
-            sxd.b(context);
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public static long a(long j, String str) {
-        if (str == null || str.isEmpty()) {
-            return qwf.c(ByteBuffer.allocate(8).putLong(j).array());
-        }
-        byte[] bytes = str.getBytes(b);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-        allocate.put(bytes);
-        allocate.putLong(j);
-        return qwf.c(allocate.array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 < 0 || j3 <= 0) {
-            return true;
-        }
-        if (j < 0) {
-            j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-        }
-        return j % j3 < j2;
-    }
-
-    public static boolean c(Context context) {
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(cqd.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0);
-            g = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 != null) {
-            l = l2;
-        } else {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = t8g.a;
-                synchronized (t8g.class) {
-                    t8g.c(contentResolver);
-                    obj = t8g.k;
-                }
-                HashMap hashMap = t8g.i;
-                Long l3 = (Long) t8g.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = t8g.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    t8g.e(obj, hashMap, "android_id", l3);
-                }
-                l = Long.valueOf(j);
-            }
-            h = l;
-        }
-        return l.longValue();
+        throw null;
     }
 }

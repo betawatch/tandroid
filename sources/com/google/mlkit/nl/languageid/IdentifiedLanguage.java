@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,18 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        x3e x3eVar = new x3e("IdentifiedLanguage", (byte) 11);
-        x3e x3eVar2 = new x3e((byte) 5);
-        ((x3e) x3eVar.d).d = x3eVar2;
-        x3eVar.d = x3eVar2;
-        x3eVar2.c = this.a;
-        x3eVar2.b = "languageTag";
+        nof nofVar = new nof("IdentifiedLanguage", (byte) 11);
+        nof nofVar2 = new nof((byte) 5);
+        ((nof) nofVar.d).d = nofVar2;
+        nofVar.d = nofVar2;
+        nofVar2.c = this.a;
+        nofVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        c8e c8eVar = new c8e((byte) 5);
-        ((x3e) x3eVar.d).d = c8eVar;
-        x3eVar.d = c8eVar;
-        c8eVar.c = valueOf;
-        c8eVar.b = "confidence";
-        return x3eVar.toString();
+        ssf ssfVar = new ssf((byte) 5);
+        ((nof) nofVar.d).d = ssfVar;
+        nofVar.d = ssfVar;
+        ssfVar.c = valueOf;
+        ssfVar.b = "confidence";
+        return nofVar.toString();
     }
 }

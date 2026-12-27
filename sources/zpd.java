@@ -1,148 +1,73 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.graphics.Canvas;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zpd implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public xpd e;
-    public boolean f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public class zpd extends cqd {
+    public final pqb p0;
 
-    public zpd(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new w58("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
+    public zpd(pqb pqbVar, ua3 ua3Var) {
+        this.p0 = pqbVar;
+        this.g0 = ua3Var;
     }
 
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            xpd xpdVar = this.e;
-            if (xpdVar == null || !xpdVar.isBinderAlive()) {
-                c();
-                return;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-            }
-            this.e.a((ypd) this.d.poll());
-        }
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int u0 = ord.u0(ord.xe, this.g0);
+        this.o.setColor(u0);
+        this.p.setColor(u0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
     }
 
-    public final synchronized Task b(Intent intent) {
-        ypd ypdVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        ypdVar = new ypd(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        ypdVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new bfd(scheduledThreadPoolExecutor.schedule(new hld(ypdVar, (byte) 4), 20L, TimeUnit.SECONDS), (byte) 9));
-        this.d.add(ypdVar);
-        a();
-        return ypdVar.b.getTask();
+    @Override // cqd
+    public final void h(int i, ln2 ln2Var, boolean z) {
+        ln2Var.d = this.p0.getStaticTextLayout();
+        ln2Var.b = 0.0f;
+        ln2Var.c = 0.0f;
+        ln2Var.a = 0;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c() {
-        zpd zpdVar;
-        ArrayDeque arrayDeque;
-        ob5 y;
-        Context context;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
-            sb.append(!this.f);
-            Log.d("FirebaseMessaging", sb.toString());
+    @Override // cqd
+    public final int j(int i, int i2, int i3, int i4, xpd xpdVar, boolean z) {
+        ypd ypdVar = (ypd) xpdVar;
+        if (i2 < 0) {
+            i2 = 1;
         }
-        if (this.f) {
-            return;
+        Layout staticTextLayout = ypdVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
         }
-        this.f = true;
-        try {
-            y = ob5.y();
-            context = this.a;
-            zpdVar = this;
-            try {
-            } catch (SecurityException e) {
-                e = e;
-                Log.e("FirebaseMessaging", "Exception while binding the service", e);
-                zpdVar.f = false;
-                while (true) {
-                    arrayDeque = zpdVar.d;
-                    if (!arrayDeque.isEmpty()) {
-                    }
-                    ((ypd) arrayDeque.poll()).b.trySetResult(null);
+        ln2 ln2Var = this.a0;
+        Layout layout = (Layout) ln2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - ln2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 >= layout.getLineCount()) {
+                    i6 = -1;
+                    break;
+                }
+                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                    break;
+                }
+                i6++;
+            }
+            if (i6 >= 0) {
+                try {
+                    return ln2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    mk4.g(e, true);
                 }
             }
-        } catch (SecurityException e2) {
-            e = e2;
-            zpdVar = this;
         }
-        if (y.G(context, context.getClass().getName(), this.b, zpdVar, 65)) {
-            return;
-        }
-        Log.e("FirebaseMessaging", "binding to the service failed");
-        zpdVar.f = false;
-        while (true) {
-            arrayDeque = zpdVar.d;
-            if (!arrayDeque.isEmpty()) {
-                return;
-            } else {
-                ((ypd) arrayDeque.poll()).b.trySetResult(null);
-            }
-        }
+        return -1;
     }
 
-    @Override // android.content.ServiceConnection
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
-        }
-        this.f = false;
-        if (iBinder instanceof xpd) {
-            this.e = (xpd) iBinder;
-            a();
-            return;
-        }
-        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-        ArrayDeque arrayDeque = this.d;
-        while (!arrayDeque.isEmpty()) {
-            ((ypd) arrayDeque.poll()).b.trySetResult(null);
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
-        }
-        a();
+    @Override // cqd
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

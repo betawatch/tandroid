@@ -1,101 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
-import android.view.View;
+import android.util.LongSparseArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yd7 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ KeyEvent.Callback d;
+public final class yd7 extends ii0 {
+    public static final yd7[] b = new yd7[4];
+    public final LongSparseArray a;
 
-    public /* synthetic */ yd7(KeyEvent.Callback callback, boolean z, float f, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = z;
-        this.c = f;
+    public yd7(int i) {
+        super(i);
+        this.a = new LongSparseArray();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (!z) {
-                    super/*android.app.Dialog*/.dismiss();
-                    break;
-                }
-                break;
-            default:
-                bca bcaVar = (bca) callback;
-                r7c r7cVar = bcaVar.e;
-                bcaVar.l0 = null;
-                bcaVar.m0 = z ? 1.0f : 0.0f;
-                for (int i = 0; i < r7cVar.getChildCount(); i++) {
-                    r7cVar.getChildAt(i).invalidate();
-                }
-                r7cVar.invalidate();
-                bcaVar.p();
-                if (!z) {
-                    float childCount = bcaVar.o0 * r7cVar.getChildCount();
-                    float scrollX = bcaVar.getScrollX();
-                    float f = this.c;
-                    float childCount2 = (scrollX + f) / (bcaVar.n0 * r7cVar.getChildCount());
-                    float measuredWidth = (childCount - bcaVar.getMeasuredWidth()) / childCount;
-                    if (childCount2 > measuredWidth) {
-                        f = 0.0f;
-                        childCount2 = measuredWidth;
-                    }
-                    float f2 = childCount * childCount2;
-                    if (f2 - f < 0.0f) {
-                        f2 = f;
-                    }
-                    bcaVar.p0 = (bcaVar.getScrollX() + f) - f2;
-                    int i2 = (int) (f2 - f);
-                    bcaVar.q0 = i2;
-                    if (i2 < 0) {
-                        bcaVar.q0 = 0;
-                    }
-                    for (int i3 = 0; i3 < r7cVar.getChildCount(); i3++) {
-                        View childAt = r7cVar.getChildAt(i3);
-                        if (childAt instanceof mmb) {
-                            ((mmb) childAt).setExpanded(false);
-                        }
-                        childAt.getLayoutParams().width = cn.M(33.0f);
-                    }
-                    bcaVar.k0 = false;
-                    bcaVar.getLayoutParams().height = cn.M(36.0f);
-                    r7cVar.requestLayout();
-                    break;
-                }
-                break;
+    public static yd7 a(int i) {
+        yd7 yd7Var;
+        yd7[] yd7VarArr = b;
+        yd7 yd7Var2 = yd7VarArr[i];
+        if (yd7Var2 != null) {
+            return yd7Var2;
         }
+        synchronized (yd7.class) {
+            yd7Var = yd7VarArr[i];
+            if (yd7Var == null) {
+                yd7Var = new yd7(i);
+                yd7VarArr[i] = yd7Var;
+            }
+        }
+        return yd7Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                zd7 zd7Var = ((ae7) this.d).H;
-                zd7Var.setVisibility(0);
-                if (this.b) {
-                    float f = this.c;
-                    zd7Var.setScaleX(f);
-                    zd7Var.setScaleY(f);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    public final void b(qdc qdcVar) {
+        long j = -vh7.F1(qdcVar.peer);
+        this.a.put(j, null);
+        TLRPC.ChatFull P0 = getMessagesController().P0(j);
+        if (P0 != null) {
+            P0.requests_pending = qdcVar.requests_pending;
+            P0.recent_requesters = qdcVar.recent_requesters;
+            P0.flags |= 131072;
+            getMessagesStorage().T1(P0, false);
+            e38 notificationCenter = getNotificationCenter();
+            Boolean bool = Boolean.FALSE;
+            notificationCenter.k(e38.V, P0, 0, bool, bool);
         }
     }
 }

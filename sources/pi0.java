@@ -1,30 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class pi0 extends ri0 {
-    public final char[] e;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.ProfileActivity;
 
-    public pi0(oi0 oi0Var) {
-        super(oi0Var, (Character) null);
-        this.e = new char[512];
-        char[] cArr = oi0Var.b;
-        tjf.f(cArr.length == 16);
-        for (int i = 0; i < 256; i++) {
-            char[] cArr2 = this.e;
-            cArr2[i] = cArr[i >>> 4];
-            cArr2[i | 256] = cArr[i & 15];
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pi0 implements ihe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ pi0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // ri0
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        tjf.n(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    @Override // ihe
+    public final Object run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((e) obj).getSimpleMenuOverlay();
+            case 1:
+                return ((t42) obj).n0();
+            case 2:
+                return Boolean.valueOf(((EditTextBoldCursor) obj).x());
+            case 3:
+                return ((d06) obj).getCloseIntoObject();
+            case 4:
+                return Boolean.valueOf(((o04) obj).x());
+            case 5:
+                return ((ProfileActivity) obj).getSimpleMenuOverlay();
+            case 6:
+                return ((y8a) obj).N;
+            default:
+                return ((pxe) obj).Q0();
         }
     }
 }

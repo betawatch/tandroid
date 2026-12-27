@@ -1,124 +1,37 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import android.util.Log;
-import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController$RecycleListView;
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zr implements fs, DialogInterface.OnClickListener {
-    public ff a;
-    public as b;
-    public CharSequence c;
-    public final /* synthetic */ gs d;
+public final class zr implements AdapterView.OnItemClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public zr(gs gsVar) {
-        this.d = gsVar;
+    public /* synthetic */ zr(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // fs
-    public final boolean a() {
-        ff ffVar = this.a;
-        if (ffVar != null) {
-            return ffVar.isShowing();
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                bs bsVar = (bs) obj;
+                es esVar = bsVar.a0;
+                esVar.setSelection(i);
+                if (esVar.getOnItemClickListener() != null) {
+                    esVar.performItemClick(view, i, bsVar.X.getItemId(i));
+                }
+                bsVar.dismiss();
+                break;
+            default:
+                ((SearchView) obj).m(i);
+                break;
         }
-        return false;
-    }
-
-    @Override // fs
-    public final int b() {
-        return 0;
-    }
-
-    @Override // fs
-    public final void c(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // fs
-    public final void dismiss() {
-        ff ffVar = this.a;
-        if (ffVar != null) {
-            ffVar.dismiss();
-            this.a = null;
-        }
-    }
-
-    @Override // fs
-    public final CharSequence e() {
-        return this.c;
-    }
-
-    @Override // fs
-    public final Drawable f() {
-        return null;
-    }
-
-    @Override // fs
-    public final void h(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    @Override // fs
-    public final void j(Drawable drawable) {
-        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
-    }
-
-    @Override // fs
-    public final void k(int i) {
-        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // fs
-    public final void l(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // fs
-    public final void m(int i, int i2) {
-        if (this.b == null) {
-            return;
-        }
-        gs gsVar = this.d;
-        re reVar = new re(gsVar.getPopupContext());
-        ce ceVar = (ce) reVar.c;
-        CharSequence charSequence = this.c;
-        if (charSequence != null) {
-            ceVar.d = charSequence;
-        }
-        as asVar = this.b;
-        int selectedItemPosition = gsVar.getSelectedItemPosition();
-        ceVar.i = asVar;
-        ceVar.j = this;
-        ceVar.m = selectedItemPosition;
-        ceVar.l = true;
-        ff g0 = reVar.g0();
-        this.a = g0;
-        AlertController$RecycleListView alertController$RecycleListView = g0.f.e;
-        xr.d(alertController$RecycleListView, i);
-        xr.c(alertController$RecycleListView, i2);
-        this.a.show();
-    }
-
-    @Override // fs
-    public final int n() {
-        return 0;
-    }
-
-    @Override // fs
-    public final void o(ListAdapter listAdapter) {
-        this.b = (as) listAdapter;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        gs gsVar = this.d;
-        gsVar.setSelection(i);
-        if (gsVar.getOnItemClickListener() != null) {
-            gsVar.performItemClick(null, i, this.b.getItemId(i));
-        }
-        dismiss();
     }
 }

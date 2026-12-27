@@ -1,47 +1,42 @@
 // default package
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class bpf {
-    public static long a;
-    public static Method b;
+public abstract /* synthetic */ class bpf {
+    public static final /* synthetic */ int[] a;
 
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, v28.K1);
-        }
-        Trace.beginSection(str);
-    }
-
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return zkc.a();
+    static {
+        int[] iArr = new int[TimeUnit.values().length];
+        a = iArr;
+        try {
+            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
         try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (!(e instanceof InvocationTargetException)) {
-                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-                return false;
-            }
-            Throwable cause = e.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            qac.k(cause);
-            return false;
+            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[TimeUnit.SECONDS.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[TimeUnit.MINUTES.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[TimeUnit.HOURS.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[TimeUnit.DAYS.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
         }
     }
 }

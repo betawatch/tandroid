@@ -1,42 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class s73 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v73 b;
-    public final /* synthetic */ Throwable c;
+    public final /* synthetic */ a73 b;
+    public final /* synthetic */ r45 c;
 
-    public /* synthetic */ s73(v73 v73Var, Throwable th, byte b) {
+    public /* synthetic */ s73(a73 a73Var, r45 r45Var, byte b) {
         this.a = b;
-        this.b = v73Var;
-        this.c = th;
+        this.b = a73Var;
+        this.c = r45Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Throwable th = this.c;
-        v73 v73Var = this.b;
+        Object obj = this.c;
+        a73 a73Var = this.b;
         switch (b) {
             case 0:
-                g73 g73Var = v73Var.f;
-                if (g73Var != null) {
-                    g73Var.b(new q63(new h1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    n46.e("callback");
-                    throw null;
+                a73Var.v(obj);
+                break;
+            case 1:
+                if (obj == null) {
+                    obj = new q45("No provider data returned", (byte) 2);
                 }
+                a73Var.v(obj);
+                break;
             default:
-                g73 g73Var2 = v73Var.f;
-                if (g73Var2 != null) {
-                    g73Var2.b(new s53(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    n46.e("callback");
-                    throw null;
-                }
+                a73Var.v(obj);
+                break;
         }
     }
 }

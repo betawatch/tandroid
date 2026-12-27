@@ -1,181 +1,184 @@
 // default package
 
-import android.content.ContentValues;
-import android.content.Context;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.RectF;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_deleteStarGift;
-import org.telegram.tlgen.TLMethod_phone_getGroupCallStreamRtmpUrl;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
+import android.widget.EditText;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lv0 implements arc, dk3, we, NativeLifecycleLock.NativePointerCallable, jn9, qp7, b9a, vzb {
+public final /* synthetic */ class lv0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ lv0(Object obj, long j, Object obj2, byte b) {
+    public /* synthetic */ lv0(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
+        this.b = obj;
     }
 
-    @Override // jn9
-    public final boolean G(View view) {
-        return false;
-    }
-
-    @Override // qp7
-    public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        cn.g3(new qv0((n79) this.c, this.b, tL_chatAdminRights, str, z, (eq3) this.d));
-    }
-
-    @Override // b9a
-    public final Object apply(Object obj) {
-        String str = (String) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((jr6) this.d).a;
-        Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
-        try {
-            boolean z = rawQuery.getCount() > 0;
-            rawQuery.close();
-            long j = this.b;
-            if (z) {
-                sQLiteDatabase.execSQL(k09.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
-                return null;
-            }
-            ContentValues contentValues = new ContentValues();
-            contentValues.put("log_source", str);
-            contentValues.put("reason", Integer.valueOf(b));
-            contentValues.put("events_dropped_count", Long.valueOf(j));
-            sQLiteDatabase.insert("log_event_dropped", null, contentValues);
-            return null;
-        } catch (Throwable th) {
-            rawQuery.close();
-            throw th;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addTrack$0;
-        lambda$addTrack$0 = ((MediaStream) this.c).lambda$addTrack$0(this.b, (AudioTrack) this.d, j);
-        return lambda$addTrack$0;
-    }
-
-    @Override // jn9
-    public final void f(float f, float f2, int i, View view) {
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        Context context = (Context) this.d;
-        RectF rectF = ProfileActivity.o7;
-        profileActivity.U2(context, this.b, view, i, f, f2);
-    }
-
-    @Override // arc
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((vv0) this.c).x0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
-    }
-
-    @Override // dk3
-    public final void k(od9 od9Var) {
-        ((w33) od9Var.get()).d((String) this.c, this.b, (id0) this.d);
-    }
-
-    @Override // vzb
-    public final Object n() {
-        vc0 vc0Var = (vc0) this.c;
-        nd0 nd0Var = (nd0) this.d;
-        d9a d9aVar = (d9a) vc0Var.c;
-        long u = ((do2) vc0Var.g).u() + this.b;
-        d9aVar.getClass();
-        d9aVar.d(new j32(u, nd0Var));
-        return null;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        float f;
         byte b = this.a;
-        int i2 = 0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
+        Object obj = this.b;
         switch (b) {
+            case 0:
+                ov0 ov0Var = ((rv0) obj).Z;
+                f = z ? 1.0f : 0.0f;
+                ov0Var.b(f, f, true);
+                break;
+            case 1:
+                ov0 ov0Var2 = ((jm1) obj).N0;
+                f = z ? 1.0f : 0.0f;
+                ov0Var2.b(f, f, true);
+                break;
             case 2:
-                w63 w63Var = (w63) obj2;
-                d81 d81Var = (d81) obj;
-                if (!d81Var.U) {
-                    d81Var.setLoading(true);
-                    TLMethod_phone_getGroupCallStreamRtmpUrl tLMethod_phone_getGroupCallStreamRtmpUrl = new TLMethod_phone_getGroupCallStreamRtmpUrl();
-                    tLMethod_phone_getGroupCallStreamRtmpUrl.peer = cq7.w1(w63Var.a).n1(j);
-                    tLMethod_phone_getGroupCallStreamRtmpUrl.revoke = true;
-                    ConnectionsManager.getInstance(w63Var.a).sendRequest(tLMethod_phone_getGroupCallStreamRtmpUrl, new u63(w63Var, d81Var, objArr == true ? 1 : 0));
+                EditTextBoldCursor editTextBoldCursor = ((br2) obj).c;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
+                    editTextBoldCursor.setText("0");
                     break;
                 }
                 break;
             case 3:
-                e eVar = (e) obj2;
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                tq1 tq1Var = new tq1((Object) eVar, this.b, (e) twoStepVerificationActivity, obj, (byte) 3);
-                twoStepVerificationActivity.c0 = (byte) 1;
-                twoStepVerificationActivity.e0 = tq1Var;
-                twoStepVerificationActivity.F0(new id5(eVar, twoStepVerificationActivity, objArr2 == true ? 1 : 0));
+                EditTextBoldCursor editTextBoldCursor2 = ((dr2) obj).d;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
+                    editTextBoldCursor2.setText("0");
+                    break;
+                }
                 break;
             case 4:
-                ul5 ul5Var = (ul5) obj2;
-                cq7.w1(ul5Var.m1.a).k(ul5Var.V0(), (TLRPC.User) obj, null, (e) ul5Var.a2.O().getFragmentStack().get(ul5Var.a2.O().getFragmentStack().size() - 1), false, new jv((Object) ul5Var, j, (byte) 17), null);
+                kc2 kc2Var = (kc2) obj;
+                if (!z) {
+                    kc2Var.K();
+                    break;
+                } else {
+                    kc2Var.L(true);
+                    Runnable runnable = kc2Var.k2;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                zp3 zp3Var = (zp3) obj;
+                if (z) {
+                    zp3Var.c0.b(true);
+                    break;
+                }
+                break;
+            case 6:
+                xu6 xu6Var = ((js6) obj).d0;
+                if (z) {
+                    xu6Var.c.setEditText((EditText) view);
+                    xu6Var.c.setDispatchBackWhenEmpty(true);
+                    break;
+                }
+                break;
+            case 7:
+                wa8 wa8Var = (wa8) obj;
+                f = z ? 1.0f : 0.0f;
+                wa8Var.b(f, f, true);
+                break;
+            case 8:
+                wa8 wa8Var2 = ((rs6) obj).y;
+                f = z ? 1.0f : 0.0f;
+                wa8Var2.b(f, f, true);
                 break;
             case 9:
-                ndb ndbVar = (ndb) obj2;
-                j31 h = efVar.h(-1, true, true);
-                h.d();
-                TLMethod_payments_deleteStarGift tLMethod_payments_deleteStarGift = new TLMethod_payments_deleteStarGift();
-                tLMethod_payments_deleteStarGift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(ndbVar.a).sendRequest(tLMethod_payments_deleteStarGift, new rl7((Object) ndbVar, (Object) h, this.b, (byte) 16));
+                wa8 wa8Var3 = ((ys6) obj).b;
+                f = z ? 1.0f : 0.0f;
+                wa8Var3.b(f, f, true);
+                break;
+            case 10:
+                xu6 xu6Var2 = ((bt6) obj).H;
+                if (z) {
+                    xu6Var2.c.setEditText((EditText) view);
+                    xu6Var2.c.setDispatchBackWhenEmpty(true);
+                    break;
+                }
+                break;
+            case 11:
+                wa8 wa8Var4 = ((mt6) obj).a;
+                f = z ? 1.0f : 0.0f;
+                wa8Var4.b(f, f, true);
+                break;
+            case 12:
+                xu6 xu6Var3 = ((cu6) obj).y0;
+                if (z) {
+                    xu6Var3.c.setEditText((EditText) view);
+                    xu6Var3.c.setDispatchBackWhenEmpty(true);
+                    break;
+                }
+                break;
+            case 13:
+                wa8 wa8Var5 = ((wu6) obj).e;
+                f = z ? 1.0f : 0.0f;
+                wa8Var5.b(f, f, true);
+                break;
+            case 14:
+                ((jk7) obj).n1.c(z, !TextUtils.isEmpty(r5.o1.getText()));
+                break;
+            case 15:
+                y08 y08Var = (y08) obj;
+                if (z && y08Var.H != null) {
+                    y08Var.Y1(true);
+                    y08Var.H.setCloseButtonVisible(true);
+                    if (!y08Var.H.r.isFocused()) {
+                        y08Var.H.r.requestFocus();
+                    }
+                    an.J3(y08Var.H.r);
+                    break;
+                }
+                break;
+            case 16:
+                wa8 wa8Var6 = ((PasscodeActivity) obj).f;
+                f = z ? 1.0f : 0.0f;
+                wa8Var6.b(f, f, true);
+                break;
+            case 17:
+                ((p3a) obj).o(z);
+                break;
+            case 18:
+                ((mma) obj).k1.c(z, !TextUtils.isEmpty(r5.l1.getText()));
+                break;
+            case 19:
+                xod xodVar = ((tud) obj).d;
+                if (!z) {
+                    xodVar.setText(an.X2(qo6.M0(2131743634, null)));
+                    break;
+                } else {
+                    xodVar.setText(an.X2(qo6.M0(2131743633, null)));
+                    break;
+                }
+            case 20:
+                ybe ybeVar = (ybe) obj;
+                if (z) {
+                    ybeVar.e0.setEditText((EditText) view);
+                    ybeVar.e0.setDispatchBackWhenEmpty(true);
+                    break;
+                }
                 break;
             default:
-                ssb ssbVar = (ssb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                ssbVar.d.put(Long.valueOf(j), arrayList);
-                int size = arrayList.size();
-                while (i2 < size) {
-                    Object obj3 = arrayList.get(i2);
-                    i2++;
-                    ssbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                e2f e2fVar = (e2f) obj;
+                if (z) {
+                    e2fVar.setError(false);
+                    e2fVar.e();
+                    String lowerCase = e2fVar.a.getText().toString().trim().toLowerCase();
+                    if (lowerCase.isEmpty()) {
+                        e2fVar.a();
+                    } else {
+                        e2fVar.f(lowerCase);
+                    }
+                } else {
+                    e2fVar.a();
+                    if (!e2fVar.w && !e2fVar.b()) {
+                        e2fVar.setError(true);
+                    }
                 }
-                ssbVar.j(true);
-                ssbVar.f(true);
-                ssbVar.g(true);
-                efVar.dismiss();
-                ssbVar.y.P = true;
+                e2fVar.d();
                 break;
         }
-    }
-
-    public /* synthetic */ lv0(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-    }
-
-    @Override // jn9
-    public final void x(View view, float f, float f2) {
     }
 }

@@ -1,103 +1,125 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
 import android.view.View;
-import org.telegram.messenger.a;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vr1 implements et4, au8, a78, we, be2 {
+public final /* synthetic */ class vr1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ rx1 b;
 
-    public /* synthetic */ vr1(wx1 wx1Var, byte b) {
+    public /* synthetic */ vr1(rx1 rx1Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
+        this.b = rx1Var;
     }
 
-    @Override // be2
-    public final void a(TLRPC.Document document) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        eu1 eu1Var;
+        wf2 wf2Var;
+        vh7 primaryMessageObject;
+        TLRPC.Message message;
         byte b = this.a;
-        wx1 wx1Var = this.b;
+        byte b2 = 5;
+        wf2 wf2Var2 = null;
+        rx1 rx1Var = this.b;
         switch (b) {
-            case 4:
-                wx1Var.z8(document);
-                break;
-            default:
-                wx1Var.A8(document);
-                break;
-        }
-    }
-
-    @Override // au8
-    public final void b(float[] fArr) {
-        wx1 wx1Var = this.b;
-        fArr[1] = wx1Var.E0.getBottom() - wx1Var.jb;
-        fArr[0] = (wx1Var.E0.getTop() + wx1Var.X9) - cn.M(4.0f);
-    }
-
-    @Override // et4
-    public final boolean run() {
-        wx1 wx1Var = this.b;
-        if (wx1Var.h != null || wx1Var.f8()) {
-            return true;
-        }
-        long a = wx1Var.a();
-        return a == 777000 || a == 489000;
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        wx1 wx1Var = this.b;
-        switch (b) {
-            case 3:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    wx1Var.getParentActivity().startActivity(intent);
+            case 0:
+                rx1Var.i6 = null;
+                if (rx1Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rx1Var.Na, rx1Var.getParentActivity());
+                    boolean T = yg2.T(rx1Var.e);
+                    df dfVar = alertDialog$Builder.a;
+                    if (!T || rx1Var.e.megagroup) {
+                        dfVar.X = qo6.M0(2131748725, null);
+                        dfVar.V = qo6.M0(2131748724, null);
+                    } else {
+                        dfVar.X = qo6.M0(2131748727, null);
+                        dfVar.V = qo6.M0(2131748726, null);
+                    }
+                    alertDialog$Builder.j(qo6.M0(2131748723, null), new bo1(rx1Var, b2));
+                    alertDialog$Builder.g(qo6.M0(2131752532, null), new bo1(rx1Var, (byte) 6));
+                    rx1Var.showDialog(dfVar);
                     break;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
                 }
+                break;
+            case 1:
+                rx1Var.r5();
+                break;
+            case 2:
+                rx1Var.d5();
+                break;
+            case 3:
+                if (!e.hasSheets(rx1Var) && (eu1Var = rx1Var.e0) != null) {
+                    eu1Var.setFieldFocused(true);
+                    rx1Var.e0.u1();
+                    break;
+                }
+                break;
+            case 4:
+                rx1Var.Wd();
+                rx1Var.W7();
+                an.e0(rx1Var.E0, new co1(rx1Var, b2));
+                rx1Var.N5();
+                vt1 vt1Var = rx1Var.q3;
+                if (vt1Var != null) {
+                    vt1Var.setTranslationX(rx1Var.x7() / 2.0f);
+                }
+                ut1 ut1Var = rx1Var.r3;
+                if (ut1Var != null) {
+                    ut1Var.setTranslationX(rx1Var.x7() / 2.0f);
+                }
+                FrameLayout frameLayout = rx1Var.j1;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationX(rx1Var.x7() / 2.0f);
+                }
+                rx1Var.l5();
+                rx1Var.M5();
+                break;
+            case 5:
+                a2e n0 = a2e.n0(-rx1Var.q6, 0L);
+                n0.H = rx1Var;
+                rx1Var.presentFragment(n0);
+                break;
+            case 6:
+                FrameLayout.LayoutParams e = tzg.e(-1, -2, 87);
+                e.bottomMargin = rx1Var.e0.getMeasuredHeight();
+                rx1Var.q1.addView(rx1Var.R1, e);
+                rx1Var.R1.setTranslationY(-an.n);
+                rx1Var.R1.q(0.0f, rx1Var.e0.getEmojiButton().getX() + an.M(22.0f));
+                rx1Var.R1.y();
+                break;
+            case 7:
+                int i = rx1.Yd;
+                rx1Var.s5();
+                break;
+            case 8:
+                int i2 = rx1.Yd;
+                if (rx1Var.S1 == null) {
+                    for (int childCount = rx1Var.E0.getChildCount() - 1; childCount >= 0; childCount--) {
+                        View childAt = rx1Var.E0.getChildAt(childCount);
+                        if ((childAt instanceof wf2) && (primaryMessageObject = (wf2Var = (wf2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
+                            wf2Var2 = wf2Var;
+                        }
+                    }
+                    rx1Var.kc(wf2Var2);
+                    break;
+                }
+                break;
+            case 9:
+                int i3 = rx1.Yd;
+                rx1Var.sb();
+                break;
             default:
-                wx1Var.presentFragment(new lrc(6, null));
+                if (rx1Var.getParentLayout() != null) {
+                    u3e.U0(rx1Var);
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // a78
-    public final ipd z1(View view, ipd ipdVar) {
-        wx1 wx1Var = this.b;
-        ipd X6 = wx1Var.X6(ipdVar);
-        x26 J0 = cn.J0(X6, false);
-        int i = J0.a;
-        int i2 = J0.c;
-        if (wx1Var.Ub != i || wx1Var.Vb != i2) {
-            wx1Var.Ub = i;
-            wx1Var.Vb = i2;
-            wx1Var.q1.requestLayout();
-        }
-        wx1Var.w.j(X6);
-        me meVar = wx1Var.d4;
-        if (meVar != null) {
-            meVar.setPadding(i, 0, i2, 0);
-        }
-        wx1Var.F5();
-        wx1Var.J5();
-        wx1Var.U7();
-        boolean p = X6.a.p(8);
-        if (wx1Var.Tb != p) {
-            wx1Var.Tb = p;
-            wx1Var.q1.K();
-        }
-        eu1 eu1Var = wx1Var.J1;
-        if (eu1Var != null) {
-            b3d.b(eu1Var, X6);
-        }
-        return ipd.b;
     }
 }

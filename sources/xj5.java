@@ -1,48 +1,16 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xj5 implements dm5 {
-    public final /* synthetic */ ul5 a;
-
-    public xj5(ul5 ul5Var) {
-        this.a = ul5Var;
-    }
-
-    public final void a(GroupCallMessage groupCallMessage) {
-        e R = LaunchActivity.R();
-        if (R == null) {
-            return;
+public final class xj5 extends FrameLayout {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.95f) {
+            return false;
         }
-        boolean z = R instanceof ProfileActivity;
-        ul5 ul5Var = this.a;
-        if (z && ((ProfileActivity) R).a() == groupCallMessage.fromId) {
-            ul5Var.dismiss();
-            return;
-        }
-        int B0 = ul5Var.B0();
-        Bundle bundle = new Bundle();
-        long j = groupCallMessage.fromId;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        boolean z2 = true;
-        if (groupCallMessage.fromId == yuc.h(ul5Var.m1.a).e()) {
-            bundle.putBoolean("my_profile", true);
-        }
-        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
-        if (B0 > 0 && B0 != Integer.MAX_VALUE) {
-            z2 = false;
-        }
-        R.presentFragment(profileActivity, false, z2);
-        ul5Var.dismiss();
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

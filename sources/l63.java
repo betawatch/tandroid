@@ -1,44 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Bundle;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l63 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p63 b;
-    public final /* synthetic */ t53 c;
+public final class l63 extends t53 {
+    public final String d;
 
-    public /* synthetic */ l63(p63 p63Var, t53 t53Var, byte b) {
-        this.a = b;
-        this.b = p63Var;
-        this.c = t53Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        p63 p63Var = this.b;
-        switch (b) {
-            case 0:
-                g73 g73Var = p63Var.f;
-                if (g73Var != null) {
-                    g73Var.b(obj);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public l63(String str) {
+        super(r0, r7, r2);
+        str.getClass();
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
+            String string = jSONObject.getString("name");
+            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
+            string.getClass();
+            r53 r53Var = new r53(string, string2);
+            Bundle bundle = new Bundle();
+            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            this.d = str;
+            if (str.length() != 0) {
+                try {
+                    new JSONObject(str);
                     return;
-                } else {
-                    n46.e("callback");
-                    throw null;
+                } catch (Exception unused) {
                 }
-            default:
-                g73 g73Var2 = p63Var.f;
-                if (g73Var2 == null) {
-                    n46.e("callback");
-                    throw null;
-                }
-                if (obj == null) {
-                    obj = new s53("No provider data returned", (byte) 2);
-                }
-                g73Var2.b(obj);
-                return;
+            }
+            po6.j("requestJson must not be empty, and must be a valid JSON");
+            throw null;
+        } catch (Exception unused2) {
+            po6.j("user.name must be defined in requestJson");
+            throw null;
         }
     }
 }

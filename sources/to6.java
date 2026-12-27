@@ -1,119 +1,137 @@
 // default package
 
-import android.media.MediaCodecInfo;
-import android.media.MediaRoute2Info;
-import android.media.metrics.MediaMetricsManager;
-import android.os.Build;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class to6 implements h07, j45, sa7, kc7, ly2 {
-    public final /* synthetic */ byte a;
+public final class to6 implements uo6 {
+    public static final Locale[] c = new Locale[0];
+    public final Locale[] a;
+    public final String b;
 
-    public static /* bridge */ /* synthetic */ MediaCodecInfo.VideoCapabilities.PerformancePoint d(Object obj) {
-        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ MediaRoute2Info f(Object obj) {
-        return (MediaRoute2Info) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ MediaMetricsManager g(Object obj) {
-        return (MediaMetricsManager) obj;
-    }
-
-    public static /* synthetic */ void h(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IndexOutOfBoundsException(sb.toString());
-    }
-
-    public static /* synthetic */ void i(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
-    }
-
-    public static /* synthetic */ void k(String str) {
-        throw new IllegalArgumentException(str);
-    }
-
-    @Override // h07
-    public final int a(Object obj) {
-        String str = ((zz6) obj).a;
-        if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
-            return 1;
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
+        so6 so6Var = so6.b;
+        String[] split = "en-Latn".split("-", -1);
+        if (split.length > 2) {
+            new Locale(split[0], split[1], split[2]);
+            return;
         }
-        return (Build.VERSION.SDK_INT >= 26 || !str.equals("OMX.MTK.AUDIO.DECODER.RAW")) ? 0 : -1;
-    }
-
-    @Override // ly2
-    public final void accept(Object obj) {
-        pw8 pw8Var = (pw8) obj;
-        switch (this.a) {
-            case 24:
-                pw8Var.C0();
-                break;
-            case 25:
-                pw8Var.d0();
-                break;
-            case 26:
-            default:
-                pw8Var.C();
-                break;
-            case 27:
-                pw8Var.E0();
-                break;
+        if (split.length > 1) {
+            new Locale(split[0], split[1]);
+        } else if (split.length == 1) {
+            new Locale(split[0]);
+        } else {
+            po6.j("Can not parse language tag: [en-Latn]");
         }
     }
 
-    @Override // sa7
-    public final void e(r97 r97Var, int i) {
-        switch (this.a) {
-            case 19:
-                r97Var.getClass();
-                break;
-            case 20:
-                r97Var.b(i);
-                break;
-            default:
-                r97Var.getClass();
-                break;
+    public to6(Locale... localeArr) {
+        if (localeArr.length == 0) {
+            this.a = c;
+            this.b = "";
+            return;
         }
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < localeArr.length; i++) {
+            Locale locale = localeArr[i];
+            if (locale == null) {
+                yaf.i(kl4.p(i, "list[", "] is null"));
+                throw null;
+            }
+            if (!hashSet.contains(locale)) {
+                Locale locale2 = (Locale) locale.clone();
+                arrayList.add(locale2);
+                sb.append(locale2.getLanguage());
+                String country = locale2.getCountry();
+                if (country != null && !country.isEmpty()) {
+                    sb.append('-');
+                    sb.append(locale2.getCountry());
+                }
+                if (i < localeArr.length - 1) {
+                    sb.append(',');
+                }
+                hashSet.add(locale2);
+            }
+        }
+        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
+        this.b = sb.toString();
     }
 
-    @Override // kc7
-    public final Object j(ta7 ta7Var, s97 s97Var, int i) {
-        switch (this.a) {
-            case 22:
-                ta7Var.getClass();
-                throw new ClassCastException();
-            case 23:
-                ta7Var.getClass();
-                throw new ClassCastException();
-            case 24:
-            case 25:
-            default:
-                ta7Var.getClass();
-                throw new ClassCastException();
-            case 26:
-                return ta7Var.m(s97Var);
-        }
+    @Override // uo6
+    public final String a() {
+        return this.b;
     }
 
-    @Override // j45
-    public final Object l(Object obj) {
-        switch (this.a) {
-            case 13:
-                return new TLRPC.TL_messageEntityBold();
-            case 14:
-                return new TLRPC.TL_messageEntityItalic();
-            case 15:
-                return new TLRPC.TL_messageEntitySpoiler();
-            default:
-                return new TLRPC.TL_messageEntityStrike();
-        }
+    @Override // uo6
+    public final Object b() {
+        return null;
     }
 
-    public /* synthetic */ to6(byte b) {
-        this.a = b;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof to6)) {
+            return false;
+        }
+        Locale[] localeArr = ((to6) obj).a;
+        Locale[] localeArr2 = this.a;
+        if (localeArr2.length != localeArr.length) {
+            return false;
+        }
+        for (int i = 0; i < localeArr2.length; i++) {
+            if (!localeArr2[i].equals(localeArr[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // uo6
+    public final Locale get(int i) {
+        if (i < 0) {
+            return null;
+        }
+        Locale[] localeArr = this.a;
+        if (i < localeArr.length) {
+            return localeArr[i];
+        }
+        return null;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (Locale locale : this.a) {
+            i = (i * 31) + locale.hashCode();
+        }
+        return i;
+    }
+
+    @Override // uo6
+    public final int size() {
+        return this.a.length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int i = 0;
+        while (true) {
+            Locale[] localeArr = this.a;
+            if (i >= localeArr.length) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(localeArr[i]);
+            if (i < localeArr.length - 1) {
+                sb.append(',');
+            }
+            i++;
+        }
     }
 }

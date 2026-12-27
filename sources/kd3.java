@@ -1,72 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kd3 extends bzb implements a15 {
-    public Throwable a;
+public final class kd3 extends b0c implements k15 {
+    public xp9 a;
     public byte b;
-    public final /* synthetic */ rd3 c;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ xp9 d;
+    public final /* synthetic */ ld3 e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ boolean h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kd3(rd3 rd3Var, v13 v13Var) {
-        super(1, v13Var);
-        this.c = rd3Var;
+    public kd3(xp9 xp9Var, ld3 ld3Var, Object obj, boolean z, p13 p13Var) {
+        super(2, p13Var);
+        this.d = xp9Var;
+        this.e = ld3Var;
+        this.f = obj;
+        this.h = z;
     }
 
-    @Override // ki0
-    public final v13 create(v13 v13Var) {
-        return new kd3(this.c, v13Var);
+    @Override // hi0
+    public final p13 create(Object obj, p13 p13Var) {
+        kd3 kd3Var = new kd3(this.d, this.e, this.f, this.h, p13Var);
+        kd3Var.c = obj;
+        return kd3Var;
     }
 
-    @Override // a15
-    public final Object invoke(Object obj) {
-        return ((kd3) create((v13) obj)).invokeSuspend(etc.a);
+    @Override // k15
+    public final Object invoke(Object obj, Object obj2) {
+        return ((kd3) create((cm4) obj, (p13) obj2)).invokeSuspend(rde.a);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0028, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
     
-        if (r7 != r4) goto L14;
+        if (r6.b(r2, r8) == r7) goto L15;
      */
-    @Override // ki0
+    @Override // hi0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        Throwable th;
-        zib zibVar;
+        cm4 cm4Var;
+        xp9 xp9Var;
         byte b = this.b;
-        rd3 rd3Var = this.c;
-        r23 r23Var = r23.a;
-        try {
-        } catch (Throwable th2) {
-            g46 c = rd3Var.c();
-            this.a = th2;
-            this.b = (byte) 2;
-            Object b2 = c.b(this);
-            if (b2 != r23Var) {
-                obj = b2;
-                th = th2;
-            }
-            return r23Var;
-        }
+        Object obj2 = this.f;
+        ld3 ld3Var = this.e;
+        xp9 xp9Var2 = this.d;
+        l23 l23Var = l23.a;
         if (b == 0) {
-            blf.b(obj);
+            q5h.b(obj);
+            cm4 cm4Var2 = (cm4) this.c;
+            b46 c = ld3Var.c();
+            this.c = cm4Var2;
+            this.a = xp9Var2;
             this.b = (byte) 1;
-            obj = rd3Var.h(true, this);
-        } else {
-            if (b != 1) {
-                if (b != 2) {
-                    qac.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                th = this.a;
-                blf.b(obj);
-                zibVar = new tl9(((Number) obj).intValue(), th);
-                return new ld8(zibVar, Boolean.TRUE);
+            Object a = c.a(this);
+            if (a != l23Var) {
+                cm4Var = cm4Var2;
+                obj = a;
+                xp9Var = xp9Var2;
             }
-            blf.b(obj);
+            return l23Var;
         }
-        zibVar = (zib) obj;
-        return new ld8(zibVar, Boolean.TRUE);
+        if (b != 1) {
+            if (b != 2) {
+                dld.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            q5h.b(obj);
+            if (this.h) {
+                ld3Var.h.d1(new hb3(obj2 != null ? obj2.hashCode() : 0, xp9Var2.a, obj2));
+            }
+            return rde.a;
+        }
+        xp9Var = this.a;
+        cm4Var = (cm4) this.c;
+        q5h.b(obj);
+        xp9Var.a = ((Number) obj).intValue();
+        this.c = null;
+        this.a = null;
+        this.b = (byte) 2;
     }
 }

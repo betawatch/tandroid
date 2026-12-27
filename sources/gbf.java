@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gbf implements k68 {
-    public static final gbf a = new gbf();
+public final class gbf extends scf {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ Object n;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
+    public /* synthetic */ gbf(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // scf
+    public final void b() {
+        switch (this.h) {
+            case 0:
+                hbf hbfVar = (hbf) ((fra) this.n).b;
+                hbfVar.b.b("unlinkToDeath", new Object[0]);
+                hbfVar.n.asBinder().unlinkToDeath(hbfVar.k, 0);
+                hbfVar.n = null;
+                hbfVar.g = false;
+                return;
+            default:
+                synchronized (((hbf) this.n).f) {
+                    if (((hbf) this.n).l.get() > 0 && ((hbf) this.n).l.decrementAndGet() > 0) {
+                        ((hbf) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
+                    }
+                    hbf hbfVar2 = (hbf) this.n;
+                    if (hbfVar2.n != null) {
+                        hbfVar2.b.b("Unbind from service.", new Object[0]);
+                        hbf hbfVar3 = (hbf) this.n;
+                        hbfVar3.a.unbindService(hbfVar3.m);
+                        hbfVar2 = (hbf) this.n;
+                        hbfVar2.g = false;
+                        hbfVar2.n = null;
+                        hbfVar2.m = null;
+                    }
+                    hbfVar2.e();
+                    return;
+                }
         }
-        throw null;
     }
 }

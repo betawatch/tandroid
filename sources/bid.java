@@ -1,28 +1,35 @@
 // default package
 
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bid implements cid, we {
-    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration b(Object obj) {
-        return (AudioRecordingConfiguration) obj;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bid extends TLMethod {
+    private int flags;
+    public boolean future;
+    public boolean past;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static /* synthetic */ void c(String str) {
-        throw new UnsupportedOperationException(str);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.activateStealthMode";
     }
 
-    @Override // cid
-    public final InputStream a() {
-        return a.b.getResources().openRawResource(R.raw.default_pattern);
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        efVar.dismiss();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1471926630);
+        int flag = TLObject.setFlag(this.flags, 1, this.past);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.future);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

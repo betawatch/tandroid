@@ -1,26 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class r1b extends w13 {
-    public String a;
-    public p1b b;
-    public /* synthetic */ Object c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class r1b {
+    public final int a;
+    public final int b;
+    public final q1b c;
     public final /* synthetic */ s1b d;
-    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r1b(s1b s1bVar, v13 v13Var) {
-        super(v13Var);
+    public r1b(s1b s1bVar, Context context, int i) {
         this.d = s1bVar;
-    }
-
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(null, null, this);
+        this.b = i;
+        int i2 = s1bVar.d2;
+        s1bVar.d2 = i2 + 1;
+        this.a = (i2 & 65535) | 65536;
+        this.c = new q1b(this, context, i);
     }
 }

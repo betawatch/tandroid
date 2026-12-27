@@ -1,40 +1,38 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class a3d {
-    public static final ArrayList d = new ArrayList();
-    public WeakHashMap a;
-    public SparseArray b;
-    public WeakReference c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class a3d extends TLMethod {
+    public String referer;
 
-    public final View a(View view) {
-        int size;
-        WeakHashMap weakHashMap = this.a;
-        if (weakHashMap != null && weakHashMap.containsKey(view)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
-                    View a = a(viewGroup.getChildAt(childCount));
-                    if (a != null) {
-                        return a;
-                    }
-                }
-            }
-            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
-            if (arrayList != null && arrayList.size() - 1 >= 0) {
-                arrayList.get(size).getClass();
-                qac.n();
-            }
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        okc okcVar;
+        if (235081943 != i) {
+            okcVar = null;
+        } else {
+            okcVar = new okc();
+            okcVar.urls = new ArrayList<>();
+            okcVar.chats = new ArrayList<>();
+            okcVar.users = new ArrayList<>();
         }
-        return null;
+        return (okc) TLObject.TLdeserialize("help.recentMeUrls", okcVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.getRecentMeUrls";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1036054804);
+        outputSerializedData.writeString(this.referer);
     }
 }

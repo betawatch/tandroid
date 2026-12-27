@@ -1,34 +1,29 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cva implements kz3 {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cva implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ r28 c;
-    public final /* synthetic */ View d;
+    public final /* synthetic */ dva b;
 
-    public /* synthetic */ cva(r28 r28Var, View view, int[] iArr, byte b) {
+    public /* synthetic */ cva(dva dvaVar, byte b) {
         this.a = b;
-        this.c = r28Var;
-        this.d = view;
-        this.b = iArr;
+        this.b = dvaVar;
     }
 
-    @Override // kz3
-    public final void a(h8b h8bVar, float f, float f2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        r28 r28Var = this.c;
+        dva dvaVar = this.b;
         switch (b) {
             case 0:
-                ((jwa) r28Var).G0((mwa) view, iArr, f / 1000.0f);
+                if (dvaVar.x) {
+                    dvaVar.d();
+                    break;
+                }
                 break;
             default:
-                ((rva) r28Var).d.G0(view, iArr, f / 1000.0f);
+                dvaVar.invalidateSelf();
                 break;
         }
     }

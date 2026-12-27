@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nvc implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ svc b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ nvc(svc svcVar, byte b) {
-        this.a = b;
-        this.b = svcVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class nvc extends TLMethod {
+    public s2c purpose;
+    public p2c verification;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (bhc) TLObject.TLdeserialize("account.EmailVerified", i != -507835039 ? i != 731303195 ? null : new chc() : new dhc(), inputSerializedData, i, z);
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        svc svcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                svcVar.dismiss();
-                break;
-            default:
-                svcVar.h2 = (String) obj;
-                l2b l2bVar = svcVar.o2;
-                cn.r(l2bVar);
-                cn.h3(l2bVar, 350L);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.verifyEmail";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(53322959);
+        this.purpose.serializeToStream(outputSerializedData);
+        this.verification.serializeToStream(outputSerializedData);
     }
 }

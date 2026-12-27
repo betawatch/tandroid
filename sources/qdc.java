@@ -1,48 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qdc extends c4 {
-    public static final Parcelable.Creator<qdc> CREATOR = new u0e((byte) 9);
-    public final odc a;
-    public final String b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class qdc extends x9c {
+    public TLRPC.Peer peer;
+    public ArrayList<Long> recent_requesters;
+    public int requests_pending;
 
-    static {
-        new qdc("supported", null);
-        new qdc("not-supported", null);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updatePendingJoinRequests";
     }
 
-    public qdc(String str, String str2) {
-        rjf.h(str);
-        try {
-            this.a = odc.a(str);
-            this.b = str2;
-        } catch (pdc e) {
-            throw new IllegalArgumentException(e);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requests_pending = inputSerializedData.readInt32(z);
+        this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qdc)) {
-            return false;
-        }
-        qdc qdcVar = (qdc) obj;
-        return lsf.a(this.a, qdcVar.a) && lsf.a(this.b, qdcVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.s(parcel, r);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1885586395);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.requests_pending);
+        Vector.serializeLong(outputSerializedData, this.recent_requesters);
     }
 }

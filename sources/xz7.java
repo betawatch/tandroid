@@ -1,45 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xz7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o08 b;
-    public final /* synthetic */ p08 c;
+    public final /* synthetic */ y08 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ xz7(o08 o08Var, p08 p08Var, byte b) {
+    public /* synthetic */ xz7(y08 y08Var, int i, byte b) {
         this.a = b;
-        this.b = o08Var;
-        this.c = p08Var;
+        this.b = y08Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        t08 t08Var;
         byte b = this.a;
-        p08 p08Var = this.c;
-        o08 o08Var = this.b;
+        int i = this.c;
+        y08 y08Var = this.b;
         switch (b) {
             case 0:
-                o08Var.F0(p08Var.g);
+                y08Var.e2(i);
                 break;
             case 1:
-                o08Var.F0(p08Var.h);
-                break;
-            case 2:
-                o08Var.F0(p08Var.d);
-                break;
-            default:
-                o08Var.getClass();
-                if (!p08Var.j) {
-                    p08Var.j = true;
-                    for (int i = 0; i < 2; i++) {
-                        j08 j08Var = o08Var.b[i].h;
-                        if (j08Var != null) {
-                            j08Var.j3.O(true);
-                        }
-                    }
+                if (!y08Var.h && (t08Var = y08Var.b[i].h) != null) {
+                    t08Var.post(new xz7(y08Var, i, (byte) 2));
                     break;
                 }
+                break;
+            case 2:
+                y08Var.H1(i);
+                break;
+            case 3:
+                y08Var.J1(i);
+                y08Var.H1(i);
+                y08Var.e2(i);
+                break;
+            default:
+                y08Var.J1(i);
+                y08Var.H1(i);
+                y08Var.m2();
+                y08Var.j2(i, false);
                 break;
         }
     }

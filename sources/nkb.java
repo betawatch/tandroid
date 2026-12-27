@@ -1,39 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stats;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nkb extends yg0 {
-    public final /* synthetic */ z6c K;
-    public final /* synthetic */ pkb L;
+public final class nkb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pkb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nkb(pkb pkbVar, Context context, z6c z6cVar) {
-        super(context);
-        this.L = pkbVar;
-        this.K = z6cVar;
+    public /* synthetic */ nkb(pkb pkbVar, byte b) {
+        this.a = b;
+        this.b = pkbVar;
     }
 
-    @Override // yg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        pkb pkbVar = this.L;
-        ipb ipbVar = pkbVar.r;
-        kkb kkbVar = pkbVar.w;
-        if (kkbVar == null || !(kkbVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
-            super.onDraw(canvas);
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pkb pkbVar = this.b;
+        switch (b) {
+            case 0:
+                gi0 gi0Var = pkbVar.b;
+                gi0Var.setVisibility(4);
+                gi0Var.N = false;
+                gi0 gi0Var2 = pkbVar.c;
+                gi0Var2.N = true;
+                gi0Var.C0 = (byte) 0;
+                gi0Var2.C0 = (byte) 0;
+                Window window = pkbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
+                }
+                break;
+            case 1:
+                gi0 gi0Var3 = pkbVar.c;
+                gi0Var3.setVisibility(4);
+                gi0 gi0Var4 = pkbVar.b;
+                gi0Var4.C0 = (byte) 0;
+                gi0Var3.C0 = (byte) 0;
+                gi0Var4.N = true;
+                gi0Var3.N = false;
+                if (gi0Var4 instanceof n9b) {
+                    gi0Var4.y0 = false;
+                    gi0Var4.d();
+                } else {
+                    gi0Var4.y0 = true;
+                    gi0Var4.x((gi0Var4.K0 * gi0Var4.k0.k) - gi0.o1);
+                    gi0Var4.c(true);
+                    gi0Var4.invalidate();
+                }
+                Window window2 = pkbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                pkbVar.b.C0 = (byte) 0;
+                pkbVar.e.setVisibility(8);
+                break;
         }
-        float M = cn.M(1.0f);
-        ipbVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
-        ipbVar.a = false;
-        ipbVar.b = false;
-        ipbVar.v = true;
-        ipbVar.o = false;
-        ipbVar.z = 1;
-        ipbVar.J = this.K;
-        lpb.h(0L, canvas, this.a, ipbVar);
     }
 }

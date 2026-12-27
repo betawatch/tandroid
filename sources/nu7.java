@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nu7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pu7 b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ nu7(pu7 pu7Var, byte b) {
-        this.a = b;
-        this.b = pu7Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class nu7 extends c4 {
+    public static final Parcelable.Creator<nu7> CREATOR = new bdf((byte) 1);
+    public final PendingIntent a;
+
+    public nu7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pu7 pu7Var = this.b;
-        switch (b) {
-            case 0:
-                pu7Var.A();
-                break;
-            case 1:
-                pu7Var.a();
-                break;
-            default:
-                pu7Var.p(true);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 1, this.a, i);
+        g6h.s(parcel, r);
     }
 }

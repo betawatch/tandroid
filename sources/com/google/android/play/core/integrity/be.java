@@ -3,9 +3,9 @@ package com.google.android.play.core.integrity;
 import android.content.Context;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-final class be extends dsd {
+final class be extends scf {
     final /* synthetic */ Context a;
     final /* synthetic */ bn b;
 
@@ -16,11 +16,11 @@ final class be extends dsd {
         this.b = bnVar;
     }
 
-    @Override // dsd
+    @Override // scf
     public final void b() {
         TaskCompletionSource taskCompletionSource;
         Context context = this.a;
         taskCompletionSource = this.b.d;
-        taskCompletionSource.trySetResult(Integer.valueOf(uqd.a(context)));
+        taskCompletionSource.trySetResult(Integer.valueOf(jbf.a(context)));
     }
 }

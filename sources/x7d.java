@@ -1,32 +1,48 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x7d implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final /* synthetic */ VoIPService a;
-    public final /* synthetic */ int b;
+public final class x7d extends TLMethod {
+    public boolean exclude_pinned;
+    private int flags;
+    public long hash;
+    public int limit;
+    public int offset_date;
+    public int offset_id;
+    public TLRPC.InputPeer offset_peer;
+    public TLRPC.InputPeer parent_peer;
 
-    public /* synthetic */ x7d(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return zmc.a(inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getSavedDialogs";
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(512883865);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.parent_peer != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

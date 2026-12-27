@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a = 1;
@@ -40,12 +40,12 @@ public final /* synthetic */ class k1 implements ValueAnimator.AnimatorUpdateLis
                 Float f3 = (Float) valueAnimator.getAnimatedValue();
                 float floatValue = (f3.floatValue() - ((Float) ((AtomicReference) obj2).getAndSet(f3)).floatValue()) * 1000.0f * 8.0f;
                 ((Float) valueAnimator.getAnimatedValue()).getClass();
-                Typeface typeface = cn.a;
+                Typeface typeface = an.a;
                 float min = Math.min(floatValue, 250.0f);
                 while (true) {
                     float f4 = r1Var.a;
                     if (min <= 0.0f) {
-                        float V1 = cn.V1(f2, f, f4);
+                        float V1 = an.V1(f2, f, f4);
                         s1Var.c0 = V1;
                         if (V1 > 0.8f && frameLayout2.getBackground() == null) {
                             frameLayout2.setBackground(s1Var.O);
@@ -67,18 +67,18 @@ public final /* synthetic */ class k1 implements ValueAnimator.AnimatorUpdateLis
                 break;
             default:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) pl4.z(f, f2, floatValue2, f2));
-                ((lk9) obj2).setOutlineProgress(1.0f - floatValue2);
-                ((lk9) obj).setOutlineProgress(floatValue2);
+                ((HorizontalScrollView) frameLayout).setScrollX((int) kl4.z(f, f2, floatValue2, f2));
+                ((fl9) obj2).setOutlineProgress(1.0f - floatValue2);
+                ((fl9) obj).setOutlineProgress(floatValue2);
                 break;
         }
     }
 
-    public /* synthetic */ k1(HorizontalScrollView horizontalScrollView, float f, float f2, lk9 lk9Var, lk9 lk9Var2) {
+    public /* synthetic */ k1(HorizontalScrollView horizontalScrollView, float f, float f2, fl9 fl9Var, fl9 fl9Var2) {
         this.d = horizontalScrollView;
         this.b = f;
         this.c = f2;
-        this.e = lk9Var;
-        this.f = lk9Var2;
+        this.e = fl9Var;
+        this.f = fl9Var2;
     }
 }

@@ -1,34 +1,18 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kz7 extends g26 {
-    public static final Pattern e = Pattern.compile(" *$");
+public final class kz7 {
+    public final WeakReference a;
+    public final Executor b;
+    public final /* synthetic */ o03 c;
 
-    @Override // g26
-    public final iw6 b() {
-        this.d++;
-        iw6 iw6Var = (iw6) this.b.d;
-        if (iw6Var instanceof u3c) {
-            u3c u3cVar = (u3c) iw6Var;
-            if (u3cVar.g.endsWith(" ")) {
-                String str = u3cVar.g;
-                Matcher matcher = e.matcher(str);
-                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
-                if (end > 0) {
-                    u3cVar.g = yw2.n(end, 0, str);
-                }
-                return end >= 2 ? new o94((byte) 1) : new o94((byte) 2);
-            }
-        }
-        return new o94((byte) 2);
-    }
-
-    @Override // g26
-    public final char c() {
-        return '\n';
+    public kz7(o03 o03Var, pf3 pf3Var, Executor executor) {
+        this.c = o03Var;
+        this.a = new WeakReference(pf3Var);
+        this.b = executor;
     }
 }

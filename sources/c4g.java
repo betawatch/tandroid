@@ -1,29 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class c4g extends y2g implements Runnable {
-    public final Runnable n;
+public final class c4g implements t68 {
+    public static final c4g a = new c4g();
 
-    public c4g(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)));
     }
 
-    @Override // y2g
-    public final String a() {
-        return jz6.n("task=[", this.n.toString(), "]");
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (y2g.f.f(this, null, new r2g(e))) {
-                y2g.g(this);
-            }
-            throw e;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

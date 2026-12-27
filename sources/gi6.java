@@ -1,47 +1,21 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gi6 implements m8, we {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ni6 b;
+public final class gi6 extends zf9 {
+    public final /* synthetic */ ji6 s1;
 
-    public /* synthetic */ gi6(ni6 ni6Var, byte b) {
-        this.a = b;
-        this.b = ni6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gi6(ji6 ji6Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.s1 = ji6Var;
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            ni6 ni6Var = this.b;
-            if (ni6Var.s.isShowing()) {
-                ni6Var.s.d(true);
-            }
-        }
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        ni6 ni6Var = this.b;
-        switch (b) {
-            case 1:
-                mi6 mi6Var = ni6Var.r;
-                if (mi6Var != null) {
-                    mi6Var.d();
-                    break;
-                }
-                break;
-            default:
-                mi6 mi6Var2 = ni6Var.r;
-                if (mi6Var2 != null) {
-                    mi6Var2.f();
-                    break;
-                }
-                break;
-        }
+    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        this.s1.I = null;
     }
 }

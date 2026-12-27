@@ -1,48 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ayc extends zxc {
-    public mh8[] a;
-    public String b;
-    public int c;
+public final class ayc extends TLMethod {
+    public String about;
+    public String address;
+    public boolean broadcast;
+    public int flags;
+    public boolean for_import;
+    public boolean forum;
+    public TLRPC.InputGeoPoint geo_point;
+    public boolean megagroup;
+    public String title;
+    public int ttl_period;
 
-    public ayc(ayc aycVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = aycVar.b;
-        this.a = xif.e(aycVar.a);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public mh8[] getPathData() {
-        return this.a;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.createChannel";
     }
 
-    public String getPathName() {
-        return this.b;
-    }
-
-    public void setPathData(mh8[] mh8VarArr) {
-        if (!xif.a(this.a, mh8VarArr)) {
-            this.a = xif.e(mh8VarArr);
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1862244601);
+        int flag = TLObject.setFlag(this.flags, 1, this.broadcast);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.megagroup);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.for_import);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 32, this.forum);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.about);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.geo_point.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.address);
         }
-        mh8[] mh8VarArr2 = this.a;
-        for (int i = 0; i < mh8VarArr.length; i++) {
-            mh8VarArr2[i].a = mh8VarArr[i].a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = mh8VarArr[i].b;
-                if (i2 < fArr.length) {
-                    mh8VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
-                }
-            }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.ttl_period);
         }
-    }
-
-    public ayc() {
-        this.a = null;
-        this.c = 0;
     }
 }

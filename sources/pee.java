@@ -1,128 +1,64 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pee extends Fragment {
-    public static final /* synthetic */ int d = 0;
-    public int a;
-    public m8e b;
-    public boolean c;
+public final class pee extends qee {
+    @Override // qee
+    public final boolean h() {
+        if (!super.h()) {
+            return false;
+        }
+        try {
+            Class<?> cls = this.a.getClass();
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getByte", Object.class, cls2);
+            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
+            cls.getMethod("getBoolean", Object.class, cls2);
+            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
+            cls.getMethod("getFloat", Object.class, cls2);
+            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
+            cls.getMethod("getDouble", Object.class, cls2);
+            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
+            return true;
+        } catch (Throwable th) {
+            ree.i(th);
+            return false;
+        }
+    }
 
-    public final void a(Task task) {
-        if (this.c) {
-            return;
-        }
-        int i = 1;
-        this.c = true;
-        Activity activity = getActivity();
-        activity.getFragmentManager().beginTransaction().remove(this).commit();
-        int i2 = this.a;
-        if (task == null) {
-            ha0.b(activity, i2, 0, new Intent());
-            return;
-        }
-        int i3 = ha0.b;
-        if (activity.isFinishing()) {
-            if (Log.isLoggable("AutoResolveHelper", 3)) {
-                Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
-                return;
-            }
-            return;
-        }
-        Exception exception = task.getException();
-        if (exception instanceof du9) {
+    @Override // qee
+    public final boolean i() {
+        Unsafe unsafe = this.a;
+        if (unsafe != null) {
             try {
-                ((du9) exception).getStatus().d(activity, i2);
-                return;
-            } catch (IntentSender.SendIntentException e) {
-                if (Log.isLoggable("AutoResolveHelper", 6)) {
-                    Log.e("AutoResolveHelper", "Error starting pending intent!", e);
-                    return;
+                Class<?> cls = unsafe.getClass();
+                cls.getMethod("objectFieldOffset", Field.class);
+                Class<?> cls2 = Long.TYPE;
+                cls.getMethod("getLong", Object.class, cls2);
+                if (ree.c() != null) {
+                    try {
+                        Class<?> cls3 = unsafe.getClass();
+                        cls3.getMethod("getByte", cls2);
+                        cls3.getMethod("putByte", cls2, Byte.TYPE);
+                        cls3.getMethod("getInt", cls2);
+                        cls3.getMethod("putInt", cls2, Integer.TYPE);
+                        cls3.getMethod("getLong", cls2);
+                        cls3.getMethod("putLong", cls2, cls2);
+                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
+                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
+                        return true;
+                    } catch (Throwable th) {
+                        ree.i(th);
+                        return false;
+                    }
                 }
-                return;
+            } catch (Throwable th2) {
+                ree.i(th2);
             }
         }
-        Intent intent = new Intent();
-        if (task.isSuccessful()) {
-            qh8 qh8Var = (qh8) task.getResult();
-            qh8Var.getClass();
-            Parcel obtain = Parcel.obtain();
-            qh8Var.writeToParcel(obtain, 0);
-            byte[] marshall = obtain.marshall();
-            obtain.recycle();
-            intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
-            i = -1;
-        } else if (exception instanceof cq) {
-            cq cqVar = (cq) exception;
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(cqVar.getStatusCode(), cqVar.getMessage(), null, null));
-        } else {
-            if (Log.isLoggable("AutoResolveHelper", 6)) {
-                Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
-            }
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
-        }
-        ha0.b(activity, i2, i, intent);
-    }
-
-    @Override // android.app.Fragment
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a = getArguments().getInt("requestCode");
-        if (ha0.a != getArguments().getLong("initializationElapsedRealtime")) {
-            this.b = null;
-        } else {
-            this.b = (m8e) m8e.e.get(getArguments().getInt("resolveCallId"));
-        }
-        boolean z = false;
-        if (bundle != null && bundle.getBoolean("delivered")) {
-            z = true;
-        }
-        this.c = z;
-    }
-
-    @Override // android.app.Fragment
-    public final void onPause() {
-        super.onPause();
-        m8e m8eVar = this.b;
-        if (m8eVar == null || m8eVar.b != this) {
-            return;
-        }
-        m8eVar.b = null;
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        m8e m8eVar = this.b;
-        if (m8eVar != null) {
-            m8eVar.b = this;
-            m8eVar.a();
-        } else {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
-            }
-            a(null);
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        bundle.putBoolean("delivered", this.c);
-        m8e m8eVar = this.b;
-        if (m8eVar == null || m8eVar.b != this) {
-            return;
-        }
-        m8eVar.b = null;
+        return false;
     }
 }

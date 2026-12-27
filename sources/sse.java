@@ -1,58 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class sse extends sef {
-    private static final sse zzj;
-    private static volatile hnf zzk;
-    private int zzc;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private float zzi;
+import org.telegram.messenger.voip.VoIPService;
 
-    static {
-        sse sseVar = new sse();
-        zzj = sseVar;
-        sef.g(sse.class, sseVar);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sse implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+
+    public /* synthetic */ sse(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
-    @Override // sef
-    public final Object d(int i) {
-        hnf hnfVar;
-        switch (ste.a[i - 1]) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$onGroupCallUpdated$16();
+                break;
             case 1:
-                return new sse();
+                voIPService.destroyConverting();
+                break;
             case 2:
-                return new gse(zzj);
+                voIPService.lambda$updateConnectionState$79();
+                break;
             case 3:
-                return new wnf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", iue.f, "zze", iue.e, "zzf", iue.d, "zzg", "zzh", "zzi"});
+                voIPService.lambda$updateConnectionState$80();
+                break;
             case 4:
-                return zzj;
-            case 5:
-                hnf hnfVar2 = zzk;
-                if (hnfVar2 != null) {
-                    return hnfVar2;
-                }
-                synchronized (sse.class) {
-                    hnf hnfVar3 = zzk;
-                    hnfVar = hnfVar3;
-                    if (hnfVar3 == null) {
-                        ?? nefVar = new nef();
-                        zzk = nefVar;
-                        hnfVar = nefVar;
-                    }
-                }
-                return hnfVar;
-            case 6:
-                return (byte) 1;
+                voIPService.lambda$playConnectedSound$85();
+                break;
             default:
-                pod.b();
-            case 7:
-                return null;
+                voIPService.lambda$onConnectionStateChanged$114();
+                break;
         }
     }
 }

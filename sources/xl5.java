@@ -1,54 +1,89 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xl5 extends f6f {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ am5 c;
+public abstract class xl5 extends FrameLayout implements hrd {
+    public vg0 a;
+    public i5b b;
+    public i5b c;
+    public ImageView d;
+    public je0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public xl5(am5 am5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = am5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        ord.G1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
-    @Override // f6f
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override // f6f
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        am5 am5Var = this.c;
-        if (i < size && i2 < am5Var.e.size()) {
-            return ((eh2) arrayList.get(i)).equals(am5Var.e.get(i2));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.r) {
+            canvas2 = canvas;
+            canvas2.drawLine(qo6.a0 ? 0.0f : an.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = am5Var.e;
-        ArrayList arrayList3 = am5Var.e;
-        ArrayList arrayList4 = am5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return qh7.F1((i < arrayList.size() ? ((eh2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == qh7.F1((i2 < arrayList3.size() ? ((eh2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        int v0;
+        try {
+            this.h.setColor(ord.v0(null, ord.Pg, false));
+            if (this.d != null && this.c != null && (v0 = ord.v0(null, this.n, false)) != this.s) {
+                this.s = v0;
+                a(this.n, v0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
-        return qh7.F1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == qh7.F1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
     }
 
-    @Override // f6f
-    public final int c() {
-        am5 am5Var = this.c;
-        return am5Var.f.size() + am5Var.e.size();
-    }
-
-    @Override // f6f
-    public final int d() {
-        return this.b.size() + this.a.size();
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

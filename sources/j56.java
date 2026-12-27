@@ -1,126 +1,28 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class j56 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public Boolean c;
-    public final /* synthetic */ x56 d;
+public final class j56 extends ji6 {
+    public final /* synthetic */ n56 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j56(x56 x56Var, Context context) {
-        super(context);
-        this.d = x56Var;
-        this.a = new RectF();
+    public j56(n56 n56Var, Context context, e eVar, d01 d01Var, boolean z) {
+        super(context, eVar, d01Var, false, z);
+        this.Q = n56Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        x56 x56Var = this.d;
-        int M = (x56Var.S1 - x56Var.u0) - cn.M(8.0f);
-        int M2 = cn.M(36.0f) + getMeasuredHeight();
-        int i2 = x56Var.u0;
-        int i3 = cn.m;
-        int i4 = M + i3;
-        int i5 = (M2 + i2) - i3;
-        if (this.b) {
-            int i6 = i3 << 1;
-            if (i4 + i2 < i6) {
-                int min = Math.min(i3, (i6 - i4) - i2);
-                i4 -= min;
-                i5 += min;
-                f = 1.0f - Math.min(1.0f, (min << 1) / cn.m);
-            } else {
-                f = 1.0f;
-            }
-            int i7 = x56Var.u0;
-            int i8 = i4 + i7;
-            int i9 = cn.m;
-            i = i8 < i9 ? Math.min(i9, (i9 - i4) - i7) : 0;
-        } else {
-            i = 0;
-            f = 1.0f;
-        }
-        x56Var.t0.setBounds(0, i4, getMeasuredWidth(), cn.M(10.0f) + i5 + cn.n);
-        x56Var.t0.draw(canvas);
-        if (f != 1.0f) {
-            d7c.q0.setColor(d7c.v0(null, d7c.b5, false));
-            float f2 = x56Var.v0;
-            float f3 = x56Var.u0 + i4;
-            float measuredWidth = getMeasuredWidth() - x56Var.v0;
-            float M3 = cn.M(24.0f) + x56Var.u0 + i4;
-            RectF rectF = this.a;
-            rectF.set(f2, f3, measuredWidth, M3);
-            canvas.drawRoundRect(rectF, cn.M(12.0f) * f, cn.M(12.0f) * f, d7c.q0);
-        }
-        if (i > 0) {
-            d7c.q0.setColor(d7c.v0(null, d7c.b5, false));
-            canvas.drawRect(x56Var.v0, cn.m - i, getMeasuredWidth() - x56Var.v0, cn.m, d7c.q0);
-        }
-        boolean z = i > cn.m / 2;
-        Boolean bool = this.c;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = cn.B(d7c.u0(d7c.b5, x56Var.K0)) > 0.721f;
-            boolean z3 = cn.B(d7c.s(d7c.u0(d7c.m8, x56Var.K0), 855638016)) > 0.721f;
-            this.c = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            cn.r3(x56Var.getWindow(), z2);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            x56 x56Var = this.d;
-            if (x56Var.S1 != 0 && motionEvent.getY() < x56Var.S1) {
-                x56Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d.E0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        x56 x56Var = this.d;
-        x56Var.T1 = true;
-        int i3 = x56Var.v0;
-        setPadding(i3, cn.m, i3, 0);
-        x56Var.T1 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-        this.b = true;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.d.L && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d.T1) {
-            return;
-        }
-        super.requestLayout();
+    @Override // ji6
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        s56 s56Var = this.Q.c;
+        uz0 uz0Var = s56Var.c;
+        int i = s56.g2;
+        q51 Q = new x51(uz0Var, s56Var.K0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

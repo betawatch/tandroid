@@ -1,168 +1,33 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class hp9 implements Iterable {
-    public final boolean a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public boolean e;
-    public final Semaphore f;
-    public hp9 h;
-    public gp9 n;
+public final class hp9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
 
-    public hp9(int i, boolean z) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.f = z ? new Semaphore(1) : null;
-        this.a = true;
-        this.b = new ArrayList();
-    }
-
-    public final boolean add(Object obj) {
-        synchronized (this.b) {
-            boolean z = false;
-            if (indexOf(obj) != -1) {
-                return false;
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i >= sparseArray.size()) {
+                return;
             }
-            if (!this.e) {
-                this.b.add(new WeakReference(obj));
-                return true;
-            }
-            ArrayList arrayList = this.d;
-            boolean z2 = false;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                Reference reference = (Reference) arrayList.get(size);
-                Object obj2 = reference != null ? reference.get() : null;
-                if (obj2 == null) {
-                    arrayList.remove(size);
-                } else if (obj2 == obj) {
-                    z2 = true;
-                }
-            }
-            if (!z2) {
-                arrayList.add(new WeakReference(obj));
-                z = true;
-            }
-            wkf.a(this.c, obj);
-            return z;
+            ((gp9) sparseArray.valueAt(i)).a.clear();
+            i++;
         }
     }
 
-    public final void clear() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    Reference reference = (Reference) obj;
-                    if (!this.c.contains(reference)) {
-                        this.c.add(reference);
-                    }
-                    wkf.a(this.d, reference.get());
-                }
-            } else {
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((Reference) arrayList.get(size)).get() == obj) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean isEmpty() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                return arrayList.isEmpty() && this.d.isEmpty();
-            }
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 2; size >= 0; size--) {
-                    if (((Reference) arrayList.get(size)).get() == null) {
-                        arrayList.remove(size);
-                    }
-                }
-            }
-            return this.b.isEmpty();
-        }
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        gp9 gp9Var;
-        Semaphore semaphore = this.f;
-        if (semaphore != null) {
-            semaphore.acquireUninterruptibly();
-        }
-        synchronized (this.b) {
-            if (!this.a) {
-                if (this.b.isEmpty()) {
-                    return Collections.emptyIterator();
-                }
-                return new gp9(this);
-            }
-            if (this.e) {
-                throw new IllegalStateException();
-            }
-            this.e = true;
-            gp9 gp9Var2 = this.n;
-            if (gp9Var2 == null) {
-                gp9Var = new gp9(this);
-                this.n = gp9Var;
-            } else {
-                gp9Var2.a = this.b.size();
-                gp9Var = this.n;
-                gp9Var.b = null;
-            }
+    public final gp9 b(int i) {
+        SparseArray sparseArray = this.a;
+        gp9 gp9Var = (gp9) sparseArray.get(i);
+        if (gp9Var != null) {
             return gp9Var;
         }
-    }
-
-    public final boolean remove(Object obj) {
-        synchronized (this.b) {
-            int indexOf = indexOf(obj);
-            if (indexOf == -1) {
-                return false;
-            }
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                Reference reference = (Reference) arrayList.get(indexOf);
-                if (!this.c.contains(reference)) {
-                    this.c.add(reference);
-                }
-                wkf.a(this.d, reference.get());
-            } else {
-                arrayList.remove(indexOf);
-            }
-            return true;
-        }
-    }
-
-    public hp9() {
-        this(0, false);
+        gp9 gp9Var2 = new gp9();
+        sparseArray.put(i, gp9Var2);
+        return gp9Var2;
     }
 }

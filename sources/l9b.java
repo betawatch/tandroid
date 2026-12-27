@@ -1,30 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class l9b implements p13, m23 {
+    public final p13 a;
+    public final c23 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class l9b extends jtc {
-    public final /* synthetic */ q9b T;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l9b(q9b q9bVar, un9 un9Var, Context context, int i, my8 my8Var, z6c z6cVar) {
-        super(un9Var, context, i, 0, true, my8Var, z6cVar);
-        this.T = q9bVar;
+    public l9b(p13 p13Var, c23 c23Var) {
+        this.a = p13Var;
+        this.b = c23Var;
     }
 
-    @Override // jtc, zn9
-    public final void t(vo9 vo9Var, int i) {
-        super.t(vo9Var, i);
-        View view = vo9Var.a;
-        if (view instanceof o9b) {
-            o9b o9bVar = (o9b) view;
-            m9b m9bVar = o9bVar.w;
-            boolean W0 = this.T.W0(m9bVar);
-            o9bVar.c.f(W0, false);
-            o9bVar.r.a(W0, false);
-            o9bVar.setOnClickListener(new t59(this, m9bVar, (byte) 19));
+    @Override // m23
+    public final m23 getCallerFrame() {
+        p13 p13Var = this.a;
+        if (p13Var instanceof m23) {
+            return (m23) p13Var;
         }
+        return null;
+    }
+
+    @Override // p13
+    public final c23 getContext() {
+        return this.b;
+    }
+
+    @Override // p13
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

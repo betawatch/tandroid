@@ -3,45 +3,55 @@
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class nkf {
-    public static fkf a(Object obj, Object obj2) {
-        fkf fkfVar = (fkf) obj;
-        fkf fkfVar2 = (fkf) obj2;
-        if (!fkfVar2.isEmpty()) {
-            if (!fkfVar.a) {
-                if (fkfVar.isEmpty()) {
-                    fkfVar = new fkf();
-                } else {
-                    fkf fkfVar3 = new fkf(fkfVar);
-                    fkfVar3.a = true;
-                    fkfVar = fkfVar3;
-                }
-            }
-            fkfVar.c();
-            if (!fkfVar2.isEmpty()) {
-                fkfVar.putAll(fkfVar2);
-            }
-        }
-        return fkfVar;
+public final class nkf extends tjf {
+    public final transient hjf r;
+    public final transient Object[] s;
+    public final transient int w;
+
+    public nkf(hjf hjfVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = hjfVar;
+        this.s = objArr;
+        this.w = i;
     }
 
-    public static void b(Object obj, Object obj2) {
-        fkf fkfVar = (fkf) obj;
-        if (obj2 != null) {
-            qac.n();
-            return;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
         }
-        if (fkfVar.isEmpty()) {
-            return;
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        tif tifVar = this.n;
+        if (tifVar == null) {
+            tifVar = new jkf(this);
+            this.n = tifVar;
         }
-        Iterator it = fkfVar.entrySet().iterator();
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            entry.getKey();
-            entry.getValue();
-            throw new NoSuchMethodError();
+        return tifVar.listIterator(0);
+    }
+
+    @Override // kbf
+    public final int p(Object[] objArr) {
+        tif tifVar = this.n;
+        if (tifVar == null) {
+            tifVar = new jkf(this);
+            this.n = tifVar;
         }
+        return tifVar.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.w;
     }
 }

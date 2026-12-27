@@ -1,59 +1,23 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class w7a implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ f8a a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class w7a implements e9a {
+    public final /* synthetic */ x7a a;
 
-    public w7a(f8a f8aVar) {
-        this.a = f8aVar;
+    public w7a(x7a x7aVar) {
+        this.a = x7aVar;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Surface surface = new Surface(surfaceTexture);
-        f8a f8aVar = this.a;
-        f8aVar.u0 = surface;
-        f8aVar.v();
+    @Override // e9a
+    public final void onRejoinRequested() {
+        an.h3(new ay9(this, (byte) 12));
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        f8a f8aVar = this.a;
-        Surface surface = f8aVar.u0;
-        f8aVar.u0 = null;
-        hn6 hn6Var = new hn6(surface, surfaceTexture, (byte) 3);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (!f8aVar.v0 || sharedInstance == null) {
-            f8aVar.v0 = false;
-            hn6Var.run();
-        } else {
-            f8aVar.v0 = false;
-            sharedInstance.setRtmpStreamVideoOutput(null, hn6Var);
-        }
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        f8a f8aVar = this.a;
-        if (f8aVar.x0) {
-            return;
-        }
-        f8aVar.x0 = true;
-        cn.r(f8aVar.P0);
-        f8aVar.w.setVisibility(8);
-        f8aVar.x.setVisibility(8);
-        f8aVar.p();
-        f8aVar.j();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    @Override // e9a
+    public final void onStreamChannels(ArrayList arrayList) {
+        an.h3(new wy9(this, arrayList, (byte) 17));
     }
 }

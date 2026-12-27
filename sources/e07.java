@@ -1,32 +1,21 @@
 // default package
 
-import android.text.TextUtils;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class e07 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+public interface e07 {
+    void c(int i, z83 z83Var, long j, int i2);
 
-    public e07(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
-    }
+    void e1();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || obj.getClass() != e07.class) {
-            return false;
-        }
-        e07 e07Var = (e07) obj;
-        return TextUtils.equals(this.a, e07Var.a) && this.b == e07Var.b && this.c == e07Var.c;
-    }
+    void flush();
 
-    public final int hashCode() {
-        return ((yw2.k(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
-    }
+    void h(int i, int i2, int i3, long j);
+
+    void setParameters(Bundle bundle);
+
+    void shutdown();
+
+    void start();
 }

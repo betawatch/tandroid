@@ -1,25 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface j21 {
-    void a(String str);
+public final class j21 {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public long c;
+    public int d;
 
-    void b(float f);
+    public j21(long j, int i, int i2) {
+        this.c = j;
+        this.b = i;
+        this.d = i2;
+    }
 
-    void c(q21 q21Var);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("part{");
+                sb.append(this.c);
+                sb.append(", ch=");
+                sb.append(this.b);
+                sb.append(", q=");
+                return ayb.j(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
 
-    void d(long j);
-
-    void e(a21 a21Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    ri i(n21 n21Var, m21 m21Var);
-
-    i21 j(Runnable runnable, long j);
+    public /* synthetic */ j21() {
+    }
 }

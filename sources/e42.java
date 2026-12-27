@@ -1,99 +1,65 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class e42 extends tp {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ y42 c;
+public final class e42 extends d6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t42 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e42(y42 y42Var, byte b) {
-        super("translation", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = y42Var;
-                super("openProgress", (byte) 0);
-                break;
-            default:
-                this.c = y42Var;
-                break;
-        }
+    public /* synthetic */ e42(t42 t42Var, byte b) {
+        this.a = b;
+        this.b = t42Var;
     }
 
-    @Override // tp
-    public final void c(Object obj, float f) {
-        float f2;
-        byte b = this.b;
-        y42 y42Var = this.c;
+    @Override // d6
+    public final void b(int i) {
+        h42 h42Var;
+        byte b = this.a;
+        t42 t42Var = this.b;
         switch (b) {
             case 0:
-                y42Var.l1 = f;
-                m42 m42Var = y42Var.L1;
-                if (m42Var != null) {
-                    if ((m42Var instanceof t92) || (y42Var.K1 instanceof t92)) {
-                        int max = Math.max(m42Var.getWidth(), y42Var.K1.getWidth());
-                        boolean z = y42Var.L1 instanceof t92;
-                        m42 m42Var2 = y42Var.K1;
-                        if (z) {
-                            m42Var2.setTranslationX((-max) * f);
-                            y42Var.L1.setTranslationX((1.0f - f) * max);
-                        } else {
-                            m42Var2.setTranslationX(max * f);
-                            y42Var.L1.setTranslationX((1.0f - f) * (-max));
-                        }
-                    } else {
-                        m42Var.setAlpha(f);
-                        y42Var.K1.setAlpha(1.0f - f);
-                        y42Var.L1.E(f);
-                        y42Var.K1.E(1.0f - Math.min(1.0f, f / 0.7f));
-                        p00 p00Var = y42Var.i3;
-                        if (p00Var.m) {
-                            p00Var.n = f;
-                            p00Var.o = f;
-                        }
-                    }
-                    y42Var.d.invalidate();
+                h42 h42Var2 = t42Var.K1;
+                if (i != -1) {
+                    h42Var2.I(i);
+                    break;
+                } else if (!h42Var2.s()) {
+                    t42Var.dismiss();
                     break;
                 }
                 break;
             default:
-                t32 t32Var = y42Var.F2;
-                int childCount = t32Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    float f3 = (3 - i) * 32.0f;
-                    View childAt = t32Var.getChildAt(i);
-                    if (f > f3) {
-                        float f4 = f - f3;
-                        if (f4 <= 200.0f) {
-                            float f5 = f4 / 200.0f;
-                            f2 = k93.g.getInterpolation(f5) * 1.1f;
-                            childAt.setAlpha(k93.j.getInterpolation(f5));
+                n4b n4bVar = t42Var.k2;
+                if (i != -100) {
+                    if (i != -101) {
+                        if (i != -102) {
+                            if (i != -103) {
+                                if (i != -1 && (h42Var = t42Var.m4) != null) {
+                                    h42Var.I(i);
+                                    break;
+                                } else {
+                                    t42Var.j2.getActionBarMenuOnItemClick().b(i);
+                                    break;
+                                }
+                            } else {
+                                n4bVar.U(t42Var.r2, t42Var.z2);
+                                break;
+                            }
                         } else {
-                            childAt.setAlpha(1.0f);
-                            float f6 = f4 - 200.0f;
-                            f2 = f6 <= 100.0f ? 1.1f - (k93.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
+                            t7 t7Var = t42Var.x2;
+                            if (t7Var != null) {
+                                t7Var.callOnClick();
+                                break;
+                            }
                         }
                     } else {
-                        f2 = 0.0f;
+                        t42Var.v2.callOnClick();
+                        break;
                     }
-                    if (childAt instanceof p42) {
-                        ((p42) childAt).a.setAttachScale(f2);
-                    }
+                } else {
+                    n4bVar.U(t42Var.o2, t42Var.t2);
+                    break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(this.c.l1);
-            default:
-                return Float.valueOf(0.0f);
         }
     }
 }

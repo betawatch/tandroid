@@ -1,41 +1,148 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class naf implements k68 {
-    public static final naf a = new naf();
-    public static final hj4 b = new hj4("appId", y50.o(u9e.i(tbe.class, new lae(1))));
-    public static final hj4 c = new hj4("appVersion", y50.o(u9e.i(tbe.class, new lae(2))));
-    public static final hj4 d = new hj4("firebaseProjectId", y50.o(u9e.i(tbe.class, new lae(3))));
-    public static final hj4 e = new hj4("mlSdkVersion", y50.o(u9e.i(tbe.class, new lae(4))));
-    public static final hj4 f = new hj4("tfliteSchemaVersion", y50.o(u9e.i(tbe.class, new lae(5))));
-    public static final hj4 g = new hj4("gcmSenderId", y50.o(u9e.i(tbe.class, new lae(6))));
-    public static final hj4 h = new hj4("apiKey", y50.o(u9e.i(tbe.class, new lae(7))));
-    public static final hj4 i = new hj4("languages", y50.o(u9e.i(tbe.class, new lae(8))));
-    public static final hj4 j = new hj4("mlSdkInstanceId", y50.o(u9e.i(tbe.class, new lae(9))));
-    public static final hj4 k = new hj4("isClearcutClient", y50.o(u9e.i(tbe.class, new lae(10))));
-    public static final hj4 l = new hj4("isStandaloneMlkit", y50.o(u9e.i(tbe.class, new lae(11))));
-    public static final hj4 m = new hj4("isJsonLogging", y50.o(u9e.i(tbe.class, new lae(12))));
-    public static final hj4 n = new hj4("buildLevel", y50.o(u9e.i(tbe.class, new lae(13))));
-    public static final hj4 o = new hj4("optionalModuleVersion", y50.o(u9e.i(tbe.class, new lae(14))));
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-    @Override // la4
-    public final void a(Object obj, Object obj2) {
-        isf isfVar = (isf) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, isfVar.a);
-        l68Var.a(c, isfVar.b);
-        l68Var.a(d, null);
-        l68Var.a(e, isfVar.c);
-        l68Var.a(f, isfVar.d);
-        l68Var.a(g, null);
-        l68Var.a(h, null);
-        l68Var.a(i, isfVar.e);
-        l68Var.a(j, isfVar.f);
-        l68Var.a(k, isfVar.g);
-        l68Var.a(l, isfVar.h);
-        l68Var.a(m, isfVar.i);
-        l68Var.a(n, isfVar.j);
-        l68Var.a(o, isfVar.k);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class naf implements ServiceConnection {
+    public final Context a;
+    public final Intent b;
+    public final ScheduledThreadPoolExecutor c;
+    public final ArrayDeque d;
+    public laf e;
+    public boolean f;
+
+    public naf(Context context) {
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new f68("Firebase-FirebaseInstanceIdServiceConnection"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = new ArrayDeque();
+        this.f = false;
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
+        this.c = scheduledThreadPoolExecutor;
+    }
+
+    public final synchronized void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "flush queue called");
+        }
+        while (!this.d.isEmpty()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "found intent to be delivered");
+            }
+            laf lafVar = this.e;
+            if (lafVar == null || !lafVar.isBinderAlive()) {
+                c();
+                return;
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
+            }
+            this.e.a((maf) this.d.poll());
+        }
+    }
+
+    public final synchronized Task b(Intent intent) {
+        maf mafVar;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
+        }
+        mafVar = new maf(intent);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
+        mafVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new xxe(scheduledThreadPoolExecutor.schedule(new t7f(mafVar, (byte) 2), 20L, TimeUnit.SECONDS), (byte) 11));
+        this.d.add(mafVar);
+        a();
+        return mafVar.b.getTask();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        naf nafVar;
+        ArrayDeque arrayDeque;
+        kb5 Q0;
+        Context context;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
+            sb.append(!this.f);
+            Log.d("FirebaseMessaging", sb.toString());
+        }
+        if (this.f) {
+            return;
+        }
+        this.f = true;
+        try {
+            Q0 = kb5.Q0();
+            context = this.a;
+            nafVar = this;
+            try {
+            } catch (SecurityException e) {
+                e = e;
+                Log.e("FirebaseMessaging", "Exception while binding the service", e);
+                nafVar.f = false;
+                while (true) {
+                    arrayDeque = nafVar.d;
+                    if (!arrayDeque.isEmpty()) {
+                    }
+                    ((maf) arrayDeque.poll()).b.trySetResult(null);
+                }
+            }
+        } catch (SecurityException e2) {
+            e = e2;
+            nafVar = this;
+        }
+        if (Q0.X0(context, context.getClass().getName(), this.b, nafVar, 65)) {
+            return;
+        }
+        Log.e("FirebaseMessaging", "binding to the service failed");
+        nafVar.f = false;
+        while (true) {
+            arrayDeque = nafVar.d;
+            if (!arrayDeque.isEmpty()) {
+                return;
+            } else {
+                ((maf) arrayDeque.poll()).b.trySetResult(null);
+            }
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+        }
+        this.f = false;
+        if (iBinder instanceof laf) {
+            this.e = (laf) iBinder;
+            a();
+            return;
+        }
+        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
+        ArrayDeque arrayDeque = this.d;
+        while (!arrayDeque.isEmpty()) {
+            ((maf) arrayDeque.poll()).b.trySetResult(null);
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+        }
+        a();
     }
 }

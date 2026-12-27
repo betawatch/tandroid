@@ -1,41 +1,125 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class jm0 extends TLObject {
-    public static final /* synthetic */ int b = 0;
-    public ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class jm0 implements Cloneable {
+    public int a;
+    public int b;
+    public int c;
+    public int[] d;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (readInt32 != 481674261) {
-            if (z) {
-                throw new RuntimeException(String.format("wrong Vector magic, got %x", Integer.valueOf(readInt32)));
+    public jm0(int i, int i2) {
+        if (i < 1 || i2 < 1) {
+            po6.j("Both dimensions must be greater than 0");
+            throw null;
+        }
+        this.a = i;
+        this.b = i2;
+        int i3 = (i + 31) / 32;
+        this.c = i3;
+        this.d = new int[i3 * i2];
+    }
+
+    public final void a(int i, int i2) {
+        int i3 = (i2 * this.c) + (i >>> 5);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] ^ (1 << (i & 31));
+    }
+
+    public final boolean b(int i, int i2) {
+        return ((this.d[(i2 * this.c) + (i >>> 5)] >>> (i & 31)) & 1) != 0;
+    }
+
+    public final int c(int i, int i2, int i3) {
+        int[] iArr = this.d;
+        int i4 = this.c;
+        int i5 = this.a;
+        if (i >= i5) {
+            return i5;
+        }
+        int i6 = i2 * i4;
+        int i7 = i >>> 5;
+        int i8 = (iArr[i6 + i7] ^ i3) & (-(1 << (i & 31)));
+        while (i8 == 0) {
+            i7++;
+            if (i7 == i4) {
+                return i5;
             }
-        } else {
-            int readInt322 = inputSerializedData.readInt32(z);
-            for (int i = 0; i < readInt322; i++) {
-                this.a.add(TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
+            i8 = iArr[i6 + i7] ^ i3;
+        }
+        return Math.min(Integer.numberOfTrailingZeros(i8) + (i7 << 5), i5);
+    }
+
+    public final Object clone() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        int[] iArr = (int[]) this.d.clone();
+        jm0 jm0Var = new jm0();
+        jm0Var.a = i;
+        jm0Var.b = i2;
+        jm0Var.c = i3;
+        jm0Var.d = iArr;
+        return jm0Var;
+    }
+
+    public final void d(int i, int i2) {
+        int i3 = (i2 * this.c) + (i >>> 5);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] | (1 << (i & 31));
+    }
+
+    public final void e(int i, int i2, int i3, int i4) {
+        if (i2 < 0 || i < 0) {
+            po6.j("Left and top must be nonnegative");
+            return;
+        }
+        if (i4 < 1 || i3 < 1) {
+            po6.j("Height and width must be at least 1");
+            return;
+        }
+        int i5 = i3 + i;
+        int i6 = i4 + i2;
+        if (i6 > this.b || i5 > this.a) {
+            po6.j("The region must fit inside the matrix");
+            return;
+        }
+        while (i2 < i6) {
+            int i7 = this.c * i2;
+            for (int i8 = i; i8 < i5; i8++) {
+                int[] iArr = this.d;
+                int i9 = (i8 >>> 5) + i7;
+                iArr[i9] = iArr[i9] | (1 << (i8 & 31));
             }
+            i2++;
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(TL_account.contactBirthdays.constructor);
-        outputSerializedData.writeInt32(Vector.constructor);
-        int size = this.a.size();
-        outputSerializedData.writeInt32(size);
-        for (int i = 0; i < size; i++) {
-            ((TL_account.TL_contactBirthday) this.a.get(i)).serializeToStream(outputSerializedData);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jm0)) {
+            return false;
         }
+        jm0 jm0Var = (jm0) obj;
+        return this.a == jm0Var.a && this.b == jm0Var.b && this.c == jm0Var.c && Arrays.equals(this.d, jm0Var.d);
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return Arrays.hashCode(this.d) + (((((((i * 31) + i) * 31) + this.b) * 31) + this.c) * 31);
+    }
+
+    public final String toString() {
+        int i = this.b;
+        int i2 = this.a;
+        StringBuilder sb = new StringBuilder((i2 + 1) * i);
+        for (int i3 = 0; i3 < i; i3++) {
+            for (int i4 = 0; i4 < i2; i4++) {
+                sb.append(b(i4, i3) ? "X " : "  ");
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }

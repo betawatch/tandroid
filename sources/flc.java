@@ -1,73 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class flc {
-    public final boolean a;
-    public final String b;
-    public final klc c;
-    public final short d;
-    public final byte[] e;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
-    
-        if (r6.equals("cbc1") == false) goto L25;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public flc(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
-        char c = 0;
-        int i4 = 1;
-        tjf.f((i == 0) ^ (bArr2 == null));
-        this.a = z;
-        this.b = str;
-        this.d = i;
-        this.e = bArr2;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case 3046605:
-                    break;
-                case 3046671:
-                    if (str.equals("cbcs")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049879:
-                    if (str.equals("cenc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049895:
-                    if (str.equals("cens")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                    i4 = 2;
-                    break;
-                case 2:
-                case 3:
-                    break;
-                default:
-                    b2e.g("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
-                    break;
-            }
-        }
-        this.c = new klc(i4, i2, i3, bArr);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class flc extends dlc {
+    public long bot_id;
+    public long query_id;
+    public ArrayList<TLRPC.User> users;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.chatInviteJoinResultWebView";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1640638931);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt64(this.query_id);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

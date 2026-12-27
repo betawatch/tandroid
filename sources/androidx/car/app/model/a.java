@@ -5,9 +5,9 @@ import androidx.car.app.model.AlertCallbackDelegateImpl;
 import androidx.car.app.model.OnClickDelegateImpl;
 import androidx.car.app.model.OnContentRefreshDelegateImpl;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a implements tq9 {
+public final /* synthetic */ class a implements nr9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Binder b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class a implements tq9 {
         this.b = binder;
     }
 
-    @Override // tq9
+    @Override // nr9
     public final Object a() {
         Object lambda$onAlertDismissed$1;
         Object lambda$onClick$0;

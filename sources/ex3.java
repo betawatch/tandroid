@@ -1,15 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface ex3 {
-    void G(boolean z);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ex3 implements ax3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final /* synthetic */ fx3 d;
 
-    void S(String str);
+    public ex3(fx3 fx3Var, String str) {
+        this.d = fx3Var;
+        this.c = str;
+    }
 
-    int getObserverTag();
+    @Override // ax3
+    public final int getObserverTag() {
+        return 0;
+    }
 
-    void i(long j, long j2);
+    @Override // ax3
+    public final void i(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
+    }
 
-    void n(long j, long j2);
+    @Override // ax3
+    public final void F(boolean z) {
+    }
+
+    @Override // ax3
+    public final void S(String str) {
+    }
+
+    @Override // ax3
+    public final void n(long j, long j2) {
+    }
 }

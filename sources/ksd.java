@@ -1,89 +1,64 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class ksd extends oqd implements IInterface {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ksd {
+    public int a;
+    public int b = -1;
+    public byte c;
+    public float d;
+    public WeakReference e;
+    public krd f;
+    public int g;
+    public PorterDuff.Mode h;
+    public PorterDuffColorFilter i;
+    public WeakReference j;
+    public boolean k;
+    public byte l;
+    public boolean m;
+    public nsd n;
+    public osd o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ksd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                break;
-            default:
-                break;
+    public final boolean a() {
+        WeakReference weakReference = this.e;
+        return weakReference != null && weakReference.get() == null;
+    }
+
+    public final int b() {
+        int i = this.a;
+        int i2 = this.b;
+        byte b = this.c;
+        float f = this.d;
+        krd krdVar = this.f;
+        if (krdVar == null) {
+            WeakReference weakReference = this.e;
+            krdVar = weakReference != null ? (krd) weakReference.get() : null;
         }
+        return qsd.P(i, i2, b, f, krdVar);
     }
 
-    public void T(Status status, cu7 cu7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(nud nudVar);
-
-    public void V(Status status, eu7 eu7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // oqd
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) ptd.a(parcel, Status.CREATOR);
-                    cu7 cu7Var = (cu7) ptd.a(parcel, cu7.CREATOR);
-                    ptd.d(parcel);
-                    T(status, cu7Var);
-                    break;
-                } else if (i == 2) {
-                    Status status2 = (Status) ptd.a(parcel, Status.CREATOR);
-                    eu7 eu7Var = (eu7) ptd.a(parcel, eu7.CREATOR);
-                    ptd.d(parcel);
-                    V(status2, eu7Var);
-                    break;
-                } else {
-                    if (i == 3) {
-                        ptd.d(parcel);
-                        pod.b();
-                    } else if (i == 4) {
-                        ptd.d(parcel);
-                        pod.b();
-                    }
-                    break;
-                }
-            default:
-                switch (i) {
-                    case 3:
-                        ptd.d(parcel);
-                        break;
-                    case 4:
-                        ptd.d(parcel);
-                        break;
-                    case 6:
-                        ptd.d(parcel);
-                        break;
-                    case 7:
-                        ptd.d(parcel);
-                        break;
-                    case 8:
-                        nud nudVar = (nud) ptd.a(parcel, nud.CREATOR);
-                        ptd.d(parcel);
-                        U(nudVar);
-                        break;
-                    case 9:
-                        ptd.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i, int i2, int i3, float f, krd krdVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
+        if (krdVar == null) {
+            this.e = null;
+            this.f = null;
+            return;
         }
-        return true;
+        Class<?> cls = krdVar.getClass();
+        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
+            this.e = null;
+            this.f = krdVar;
+        } else {
+            this.e = new WeakReference(krdVar);
+            this.f = null;
+        }
     }
 }

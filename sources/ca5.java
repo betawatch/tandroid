@@ -1,28 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ca5 implements Runnable {
-    public int a;
-    public int b;
-    public final /* synthetic */ tfa c;
-    public final /* synthetic */ ia5 d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ca5 {
+    public final bb5 a;
+    public final ba5 b;
 
-    public ca5(ia5 ia5Var, tfa tfaVar) {
-        this.d = ia5Var;
-        this.c = tfaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        tfa tfaVar = this.c;
-        int scrollX = tfaVar.getScrollX();
-        int scrollY = tfaVar.getScrollY();
-        ia5 ia5Var = this.d;
-        ia5Var.k = (scrollX - this.a) + ia5Var.k;
-        ia5Var.l = (scrollY - this.b) + ia5Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        ia5Var.g++;
+    public ca5(bb5 bb5Var, ba5 ba5Var) {
+        this.a = bb5Var;
+        this.b = ba5Var;
     }
 }

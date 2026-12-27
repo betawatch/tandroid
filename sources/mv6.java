@@ -1,61 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mv6 extends tx4 {
-    public final /* synthetic */ byte f;
+public final class mv6 extends c4 {
+    public static final Parcelable.Creator<mv6> CREATOR = new ltg((byte) 10);
+    public String a;
+    public nv6 b;
+    public ovd c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mv6(lbc lbcVar, byte b) {
-        super(lbcVar);
-        this.f = b;
-    }
-
-    @Override // tx4, lbc
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                lbc lbcVar = this.e;
-                int e = lbcVar.e(i, i2, z);
-                return e == -1 ? lbcVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
-
-    @Override // tx4, lbc
-    public final ibc f(int i, ibc ibcVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, ibcVar, z);
-                ibcVar.f = true;
-                return ibcVar;
-            default:
-                return super.f(i, ibcVar, z);
-        }
-    }
-
-    @Override // tx4, lbc
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                lbc lbcVar = this.e;
-                int k = lbcVar.k(i, i2, z);
-                return k == -1 ? lbcVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override // tx4, lbc
-    public final kbc m(int i, kbc kbcVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, kbcVar, j);
-                kbcVar.j = true;
-                return kbcVar;
-            default:
-                return super.m(i, kbcVar, j);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.k(parcel, 3, this.b, i);
+        g6h.k(parcel, 5, this.c, i);
+        g6h.s(parcel, r);
     }
 }

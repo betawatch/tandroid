@@ -1,40 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kw9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pw9 b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ kw9(pw9 pw9Var, byte b) {
-        this.a = b;
-        this.b = pw9Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class kw9 extends kce {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        kce.h(new kw9());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pw9 pw9Var = this.b;
-        switch (b) {
-            case 0:
-                oz9 oz9Var = pw9Var.P2;
-                if (oz9Var != null && pw9Var.j2 != null) {
-                    pw9Var.Q2 = true;
-                    oz9Var.b().a.m(false);
-                    try {
-                        pw9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((ay9) pw9Var.j2).a(pw9Var, pw9Var.P2, true);
-                    break;
-                }
-                break;
-            case 1:
-                pw9Var.L();
-                break;
-            default:
-                pw9Var.Q();
-                break;
-        }
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        lw9 lw9Var = (lw9) view;
+        jn0 jn0Var = (jn0) lceVar.H;
+        jw9 jw9Var = (jw9) lceVar.I;
+        lw9Var.a = jn0Var;
+        lw9Var.I = jw9Var;
+        lw9Var.c(jn0Var);
+        lw9Var.j();
+    }
+
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        lw9 lw9Var = new lw9(i, krdVar, context);
+        lw9Var.setBackground(new by9(ord.u0(ord.X5, krdVar)));
+        return lw9Var;
+    }
+
+    @Override // kce
+    public final boolean f() {
+        return false;
     }
 }

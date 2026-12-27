@@ -1,38 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class r2c extends ReplacementSpan {
-    public float a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Paint d;
+public final class r2c extends p2c {
+    public String token;
 
-    public r2c(int i, Paint paint, String str) {
-        this.b = str;
-        this.c = i;
-        this.d = paint;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "emailVerificationGoogle";
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2 = (i3 + i5) / 2.0f;
-        float M = cn.M(19.0f);
-        paint.setColor(this.c);
-        float f3 = M / 2.0f;
-        canvas.drawRoundRect(f, f2 - f3, f + this.a + cn.M(11.33f), f2 + f3, f3, f3, this.d);
-        canvas.drawText(this.b, cn.O(5.66f) + f, i5 - cn.M(6.0f), paint);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.token = inputSerializedData.readString(z);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float O = cn.O(11.33f);
-        float measureText = paint.measureText(this.b);
-        this.a = measureText;
-        return (int) (O + measureText);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-611279166);
+        outputSerializedData.writeString(this.token);
     }
 }

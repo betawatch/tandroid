@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ake {
-    public final qje a;
-    public final Integer b;
-    public final huf c;
+public final class ake extends Exception {
+    public ake(Throwable th, long j) {
+        super(j == -9223372036854775807L ? " @UNSET" : qz6.m(j, " @"), th);
+    }
 
-    public /* synthetic */ ake(x3e x3eVar) {
-        this.a = (qje) x3eVar.b;
-        this.b = (Integer) x3eVar.c;
-        this.c = (huf) x3eVar.d;
+    public static ake a(Exception exc, long j) {
+        return exc instanceof ake ? (ake) exc : new ake(exc, j);
+    }
+
+    public ake(String str) {
+        super(str.concat(" @UNSET"));
+    }
+
+    public ake(Throwable th) {
+        this(th, -9223372036854775807L);
     }
 }

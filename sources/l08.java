@@ -1,65 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class l08 {
-    public float a;
-    public float b;
-    public h8b c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final /* synthetic */ o08 g;
+public final class l08 extends st8 {
+    public ImageReceiver a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ vh7 c;
+    public final /* synthetic */ y08 d;
 
-    public l08(o08 o08Var, float f, float f2) {
-        this.g = o08Var;
-        this.a = f;
-        this.b = f2;
+    public l08(y08 y08Var, int i, vh7 vh7Var) {
+        this.d = y08Var;
+        this.b = i;
+        this.c = vh7Var;
     }
 
-    public final void a(float f) {
-        this.f = false;
-        this.b = f;
-        if (this.c == null) {
-            h8b h8bVar = new h8b(new rt4(this.a));
-            this.c = h8bVar;
-            h8bVar.m = bs1.k(f, 460.0f, 1.0f);
-            this.c.f(0.001f);
-            this.c.b(new a40(this, (byte) 7));
-            this.c.a(new cz0(this, (byte) 6));
+    @Override // st8, yt8
+    public final void C() {
+        ImageReceiver imageReceiver = this.a;
+        if (imageReceiver != null) {
+            imageReceiver.u0(true, true);
         }
-        h8b h8bVar2 = this.c;
-        if (!h8bVar2.f) {
-            float f2 = this.a;
-            if (f2 == f) {
-                return;
+        this.a = null;
+    }
+
+    @Override // st8, yt8
+    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (vh7Var != null) {
+            y08 y08Var = this.d;
+            u08[] u08VarArr = y08Var.b;
+            int length = u08VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    break;
+                }
+                t08 t08Var = u08VarArr[i2].h;
+                if (t08Var != null && t08Var.K) {
+                    for (int i3 = 0; i3 < t08Var.getChildCount(); i3++) {
+                        View childAt = t08Var.getChildAt(i3);
+                        if (childAt instanceof qh4) {
+                            qh4 qh4Var = (qh4) childAt;
+                            ArrayList<vh7> media = qh4Var.getMedia();
+                            int i4 = 0;
+                            while (i4 < media.size()) {
+                                vh7 vh7Var2 = media.get(i4);
+                                if (vh7Var2.i1() == vh7Var.i1() && vh7.E0(vh7Var2.k) == vh7.E0(vh7Var.k)) {
+                                    ArrayList arrayList = qh4Var.Q;
+                                    vg0 vg0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (vg0) arrayList.get(i4);
+                                    if (vg0Var != null && vg0Var.isAttachedToWindow() && vg0Var.getAlpha() > 0.0f) {
+                                        int[] iArr = new int[2];
+                                        vg0Var.getLocationInWindow(iArr);
+                                        zt8 zt8Var = new zt8();
+                                        zt8Var.b = iArr[0];
+                                        zt8Var.c = iArr[1];
+                                        zt8Var.d = t08Var;
+                                        t08Var.getLocationInWindow(iArr);
+                                        zt8Var.n = -iArr[1];
+                                        ImageReceiver imageReceiver = vg0Var.getImageReceiver();
+                                        zt8Var.a = imageReceiver;
+                                        zt8Var.e = imageReceiver.o();
+                                        zt8Var.h = zt8Var.a.y();
+                                        zt8Var.f = vh7.E0(vh7Var.k);
+                                        zt8Var.j = y08Var.R0();
+                                        this.a = zt8Var.a;
+                                        return zt8Var;
+                                    }
+                                } else {
+                                    i4++;
+                                }
+                            }
+                        }
+                    }
+                }
+                i2++;
             }
-            h8bVar2.b = f2;
-            h8bVar2.c = true;
         }
-        boolean z = f > this.a;
-        this.d = z;
-        h8bVar2.c(z ? f + 0.004f : f - 0.004f);
+        return null;
     }
 
-    public final boolean b() {
-        if (this.f) {
-            return true;
-        }
-        h8b h8bVar = this.c;
-        return h8bVar != null && h8bVar.f;
-    }
-
-    public final void c(float f) {
-        this.f = true;
-        h8b h8bVar = this.c;
-        if (h8bVar != null && h8bVar.f) {
-            h8bVar.d();
-        }
-        if (this.a == f) {
-            return;
-        }
-        this.a = f;
-        this.g.D1();
+    @Override // st8, yt8
+    public final void Y(rx1 rx1Var) {
+        this.d.K1(rx1Var, this.b, this.c);
     }
 }

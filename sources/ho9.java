@@ -1,58 +1,138 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.view.ViewGroup;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public class ho9 extends ViewGroup.MarginLayoutParams {
-    public vo9 a;
-    public final Rect b;
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ho9 extends m45 {
+    public View a;
+    public final /* synthetic */ z66 b;
 
-    public ho9(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public ho9(z66 z66Var) {
+        this.b = z66Var;
     }
 
-    public final int a() {
-        vo9 vo9Var = this.a;
-        if (vo9Var == null) {
-            return -1;
+    @Override // m45
+    public final boolean a() {
+        return ((oo9) this.b.b).a1 != null;
+    }
+
+    public final void b(View view, MotionEvent motionEvent) {
+        oo9 oo9Var = (oo9) this.b.b;
+        if (view != null) {
+            if (oo9Var.X0 == null && oo9Var.Y0 == null) {
+                return;
+            }
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            oo9Var.s1(view, x, y, true);
+            int i = oo9Var.Q1;
+            if (oo9Var.T1 && i != -1) {
+                try {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(1);
+                co9 co9Var = oo9Var.X0;
+                if (co9Var != null) {
+                    co9Var.e(i, view);
+                } else {
+                    do9 do9Var = oo9Var.Y0;
+                    if (do9Var != null) {
+                        do9Var.d(x - view.getX(), y - view.getY(), i, view);
+                    }
+                }
+            }
+            go9 go9Var = new go9(this, view, i, x, y);
+            oo9Var.U1 = go9Var;
+            an.i3(go9Var, ViewConfiguration.getPressedStateDuration());
+            e25 e25Var = oo9Var.g1;
+            if (e25Var != null) {
+                an.r(e25Var);
+                oo9Var.g1 = null;
+                oo9Var.P1 = null;
+                oo9Var.R1 = false;
+                oo9Var.v1(view, motionEvent);
+            }
         }
-        return vo9Var.c();
     }
 
-    public ho9(int i, int i2) {
-        super(i, i2);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        do9 do9Var;
+        oo9 oo9Var = (oo9) this.b.b;
+        View view = this.a;
+        if (view == null || (do9Var = oo9Var.Y0) == null || !do9Var.u(view)) {
+            return false;
+        }
+        oo9Var.Y0.q(this.a, motionEvent.getX(), motionEvent.getY());
+        this.a = null;
+        return true;
     }
 
-    public ho9(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        super(marginLayoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return false;
     }
 
-    public ho9(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        int i;
+        oo9 oo9Var = (oo9) this.b.b;
+        View view = oo9Var.P1;
+        if (view == null || (i = oo9Var.Q1) == -1) {
+            return;
+        }
+        eo9 eo9Var = oo9Var.Z0;
+        if (eo9Var != null) {
+            if (eo9Var.e(i, view)) {
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(2);
+                return;
+            }
+            return;
+        }
+        fo9 fo9Var = oo9Var.a1;
+        if (fo9Var == null || !fo9Var.d(motionEvent.getX() - oo9Var.P1.getX(), motionEvent.getY() - oo9Var.P1.getY(), i, view)) {
+            return;
+        }
+        try {
+            view.performHapticFeedback(0);
+        } catch (Exception unused2) {
+        }
+        view.sendAccessibilityEvent(2);
+        oo9Var.b1 = true;
     }
 
-    public ho9(ho9 ho9Var) {
-        super((ViewGroup.LayoutParams) ho9Var);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        do9 do9Var;
+        View view = this.a;
+        if (view == null || (do9Var = ((oo9) this.b.b).Y0) == null || !do9Var.u(view)) {
+            return false;
+        }
+        b(this.a, motionEvent);
+        this.a = null;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        oo9 oo9Var = (oo9) this.b.b;
+        View view = oo9Var.P1;
+        if (view != null) {
+            do9 do9Var = oo9Var.Y0;
+            if (do9Var != null && do9Var.u(view)) {
+                this.a = oo9Var.P1;
+                return false;
+            }
+            b(oo9Var.P1, motionEvent);
+        }
+        return false;
     }
 }

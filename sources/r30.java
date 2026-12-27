@@ -1,72 +1,62 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.MediaController;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r30 implements Runnable {
+public final /* synthetic */ class r30 implements qhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a50 b;
-    public final /* synthetic */ qh7 c;
+    public final /* synthetic */ y40 b;
 
-    public /* synthetic */ r30(a50 a50Var, qh7 qh7Var, byte b) {
+    public /* synthetic */ r30(y40 y40Var, byte b) {
         this.a = b;
-        this.b = a50Var;
-        this.c = qh7Var;
+        this.b = y40Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qhe
+    public final void a(Object obj) {
+        TLRPC.Document I0;
         byte b = this.a;
-        qh7 qh7Var = this.c;
-        a50 a50Var = this.b;
+        y40 y40Var = this.b;
         switch (b) {
             case 0:
-                xp7 xp7Var = a50Var.o2;
-                if (xp7Var != null) {
-                    TLRPC.Document a = xp7Var.a();
-                    xp7Var.c.remove(qh7Var);
-                    if (xp7Var.a() != a) {
-                        xp7Var.e();
-                    }
-                    if (!a50Var.o2.c.isEmpty()) {
-                        v28.f(a50Var.a).k(v28.a4, a50Var.o2);
-                        break;
+                vh7 vh7Var = (vh7) obj;
+                if (vh7Var != null && y40Var.o2 != null && (I0 = vh7Var.I0()) != null) {
+                    if (I0.id == 0) {
+                        df dfVar = new df(3, null, y40Var.getContext());
+                        dfVar.r(180L);
+                        File file = new File(vh7Var.k.attachPath);
+                        if (file.exists()) {
+                            hk4.I(y40Var.a).i0(new vo7(y40Var, dfVar, I0, (byte) 6), file.getAbsolutePath());
+                            break;
+                        }
                     } else {
-                        MediaController.x().j();
-                        a50Var.dismiss();
+                        wtc wtcVar = new wtc();
+                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                        wtcVar.id = tL_inputDocument;
+                        tL_inputDocument.id = I0.id;
+                        tL_inputDocument.access_hash = I0.access_hash;
+                        tL_inputDocument.file_reference = I0.file_reference;
+                        fq7 fq7Var = y40Var.o2;
+                        if (fq7Var != null) {
+                            fq7Var.c.add(0, fq7Var.d(I0));
+                            fq7Var.e();
+                        }
+                        y40Var.p2.clear();
+                        y40Var.p2.addAll(y40Var.o2.c);
+                        y40Var.s1.f();
+                        ConnectionsManager.getInstance(y40Var.a).sendRequest(wtcVar, null);
                         break;
                     }
                 }
                 break;
             default:
-                LaunchActivity launchActivity = a50Var.y2;
-                int i = yuc.w0;
-                int i2 = a50Var.a;
-                if (i != i2) {
-                    launchActivity.P0(i2);
-                }
-                Bundle bundle = new Bundle();
-                long E0 = qh7.E0(qh7Var.k);
-                if (im3.B(E0)) {
-                    bundle.putInt("enc_id", (int) (E0 & 4294967295L));
-                } else if (im3.D(E0)) {
-                    bundle.putLong("user_id", E0);
-                } else {
-                    TLRPC.Chat O0 = cq7.w1(a50Var.a).O0(Long.valueOf(-E0));
-                    if (O0 != null && O0.migrated_to != null) {
-                        bundle.putLong("migrated_to", E0);
-                        E0 = -O0.migrated_to.channel_id;
-                    }
-                    bundle.putLong("chat_id", -E0);
-                }
-                bundle.putInt("message_id", qh7Var.i1());
-                v28.f(a50Var.a).k(4, new Object[0]);
-                launchActivity.v0(new wx1(bundle), false, false);
-                a50Var.dismiss();
+                FrameLayout frameLayout = (FrameLayout) y40Var.b;
+                krd krdVar = y40Var.K0;
+                new x51(frameLayout, krdVar).o(w51.J, krdVar).j();
                 break;
         }
     }

@@ -1,37 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum ruf implements b9e {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class ruf implements l2g {
+    public static final ruf b = new ruf(0);
+    public final /* synthetic */ byte a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ruf(int i) {
-        this.a = i;
+    public /* synthetic */ ruf(byte b2) {
+        this.a = b2;
     }
 
-    @Override // b9e
-    public final int zza() {
-        return this.a;
+    @Override // l2g
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return uuf.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
+    }
+
+    @Override // l2g
+    public final c6g zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!uuf.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (c6g) uuf.d(cls.asSubclass(uuf.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

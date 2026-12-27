@@ -1,34 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fc0 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public byte e;
+public final class fc0 extends q43 {
+    public final String a;
 
-    public final gc0 a() {
-        String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new gc0(this.a, str, str2, this.d);
+    public fc0(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if (!(obj instanceof q43)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" version");
-        }
-        if (this.c == null) {
-            sb.append(" buildVersion");
-        }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
-        }
-        qac.g(yw2.o("Missing required properties:", sb));
-        return null;
+        return this.a.equals(((fc0) ((q43) obj)).a);
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return w50.k(new StringBuilder("User{identifier="), this.a, "}");
     }
 }

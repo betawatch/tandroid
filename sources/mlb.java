@@ -1,40 +1,9 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mlb extends ImageReceiver {
-    public final /* synthetic */ z6c Q1;
-    public final /* synthetic */ nlb R1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mlb(nlb nlbVar, z6c z6cVar) {
-        super(null);
-        this.R1 = nlbVar;
-        this.Q1 = z6cVar;
-    }
-
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        nlb nlbVar = this.R1;
-        ImageView imageView = nlbVar.N;
-        if ((drawable instanceof BitmapDrawable) && nlbVar.O == 0) {
-            int K0 = cn.K0(((BitmapDrawable) drawable).getBitmap());
-            nlbVar.O = K0;
-            if (K0 == -1 || K0 == 0) {
-                int i3 = d7c.k5;
-                z6c z6cVar = this.Q1;
-                nlbVar.O = d7c.u0(i3, z6cVar);
-                f8c.B(imageView, d7c.Z(cn.M(12.0f), nlbVar.O), f8c.M(i3), z6cVar);
-            } else {
-                imageView.setBackground(d7c.Z(cn.M(12.0f), nlbVar.O));
-            }
-            invalidate();
-        }
-        return super.g0(drawable, str, i, z, i2);
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface mlb {
+    Exception e(Status status);
 }

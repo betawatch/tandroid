@@ -1,48 +1,31 @@
 // default package
 
-import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nbd implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d81 b;
-    public final /* synthetic */ h01 c;
-    public final /* synthetic */ z6c d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class nbd extends TLMethod {
+    public TLRPC.InputPeer peer;
+    public int period;
 
-    public /* synthetic */ nbd(d81 d81Var, h01 h01Var, z6c z6cVar, byte b) {
-        this.a = b;
-        this.b = d81Var;
-        this.c = h01Var;
-        this.d = z6cVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        z6c z6cVar = this.d;
-        h01 h01Var = this.c;
-        d81 d81Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                d81Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new b61(h01Var.H, z6cVar).f0(str, false);
-                    break;
-                } else {
-                    h01Var.dismiss();
-                    break;
-                }
-            default:
-                d81Var.setLoading(false);
-                if (str == null) {
-                    h01Var.dismiss();
-                    break;
-                } else {
-                    new b61(h01Var.H, z6cVar).f0(str, false);
-                    break;
-                }
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.setHistoryTTL";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1207017500);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

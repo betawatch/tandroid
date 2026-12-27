@@ -1,115 +1,42 @@
 // default package
 
-import android.content.Context;
+import android.content.DialogInterface;
 import android.content.SharedPreferences;
-import android.os.Build;
-import java.io.File;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ac3 extends bzb implements a15 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ac3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ DataSettingsActivity a;
+    public final /* synthetic */ SharedPreferences b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ac3(Object obj, v13 v13Var, byte b) {
-        super(1, v13Var);
-        this.a = b;
-        this.c = obj;
+    public /* synthetic */ ac3(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
-    @Override // ki0
-    public final v13 create(v13 v13Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                return new ac3((i1b) obj, v13Var, (byte) 0);
-            default:
-                return new ac3((nd3) obj, v13Var, (byte) 1);
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
+            }
+        } else {
+            i2 = 0;
         }
-    }
-
-    @Override // a15
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        etc etcVar = etc.a;
-        v13 v13Var = (v13) obj;
-        switch (b) {
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.Y = true;
         }
-        return ((ac3) create(v13Var)).invokeSuspend(etcVar);
-    }
-
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        r23 r23Var = r23.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                etc etcVar = etc.a;
-                if (z) {
-                    if (z) {
-                        blf.b(obj);
-                        return etcVar;
-                    }
-                    qac.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                blf.b(obj);
-                i1b i1bVar = (i1b) obj2;
-                this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) i1bVar.e.getValue()).edit();
-                LinkedHashSet linkedHashSet = i1bVar.f;
-                if (linkedHashSet == null) {
-                    edit.clear();
-                } else {
-                    Iterator it = linkedHashSet.iterator();
-                    while (it.hasNext()) {
-                        edit.remove((String) it.next());
-                    }
-                }
-                if (!edit.commit()) {
-                    fv3.e("Unable to delete migrated keys from SharedPreferences.");
-                    return null;
-                }
-                if (((SharedPreferences) i1bVar.e.getValue()).getAll().isEmpty()) {
-                    Context context = i1bVar.c;
-                    String str = i1bVar.d;
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        g1b.a(context, str);
-                    } else {
-                        File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
-                        File file2 = new File(file.getPath() + ".bak");
-                        file.delete();
-                        file2.delete();
-                    }
-                }
-                if (linkedHashSet != null) {
-                    linkedHashSet.clear();
-                }
-                if (etcVar == r23Var) {
-                    return r23Var;
-                }
-                return etcVar;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    blf.b(obj);
-                    this.b = true;
-                    Object invoke = ((nd3) obj2).invoke(this);
-                    return invoke == r23Var ? r23Var : invoke;
-                }
-                if (z2) {
-                    blf.b(obj);
-                    return obj;
-                }
-                qac.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
+        ma2 ma2Var = dataSettingsActivity.a;
+        if (ma2Var != null) {
+            ma2Var.g(this.c);
         }
     }
 }

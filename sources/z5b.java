@@ -1,63 +1,43 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class z5b implements at7 {
-    public final ArrayList a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class z5b extends FrameLayout {
+    public final y5b a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ b6b e;
 
-    public z5b(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((y5b) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((y5b) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((y5b) arrayList.get(i)).b;
-                    i++;
-                }
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z5b(b6b b6bVar, Context context) {
+        super(context);
+        this.e = b6bVar;
+        setVisibility(4);
+        y5b y5bVar = new y5b(b6bVar, context, (byte) 1);
+        this.a = y5bVar;
+        addView(y5bVar, new FrameLayout.LayoutParams(0, 0, 51));
+    }
+
+    public final void a() {
+        if (this.e.P == null) {
+            return;
         }
-        tjf.f(!z);
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
     }
 
-    @Override // at7
-    public final gx4 a() {
-        return null;
+    public final void b() {
+        y5b y5bVar;
+        setVisibility(((!this.d || (y5bVar = this.e.P) == null) ? 4 : y5bVar.getVisibility()) == 0 ? 0 : 4);
     }
 
-    @Override // at7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || z5b.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((z5b) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // at7
-    public final void b(j67 j67Var) {
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

@@ -1,27 +1,23 @@
 // default package
 
 import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class mza extends x0b {
-    public final /* synthetic */ a1b K;
+public final class mza extends FragmentContextView {
+    public final /* synthetic */ s1b a1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mza(a1b a1bVar, Context context) {
-        super(a1bVar, context, 0, true);
-        this.K = a1bVar;
+    public mza(s1b s1bVar, Context context, e eVar, s1b s1bVar2, krd krdVar) {
+        super(context, eVar, s1bVar2, false, krdVar);
+        this.a1 = s1bVar;
     }
 
-    @Override // x0b, zn9
-    public final void f() {
-        super.f();
-        a1b a1bVar = this.K;
-        wza Q = a1bVar.Q(9);
-        if (Q != null) {
-            uya uyaVar = Q.r;
-            nob nobVar = this.s;
-            uyaVar.e(nobVar != null && (nobVar.k() || (a1bVar.f0() && this.s.g() > 0)), true);
-        }
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        s1b s1bVar = this.a1;
+        s1bVar.G0.j(s1bVar.H0, i == 0, true);
     }
 }

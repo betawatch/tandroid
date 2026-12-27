@@ -1,320 +1,272 @@
 // default package
 
-import android.net.Uri;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowInsets;
+import j$.util.Objects;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class n9f {
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static int a(String str) {
-        char c;
-        if (str == null) {
-            return -1;
-        }
-        String n = lt7.n(str);
-        n.getClass();
-        switch (n.hashCode()) {
-            case -2123537834:
-                if (n.equals("audio/eac3-joc")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384011:
-                if (n.equals("video/mp2p")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384007:
-                if (n.equals("video/mp2t")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662095187:
-                if (n.equals("video/webm")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1606874997:
-                if (n.equals("audio/amr-wb")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487656890:
-                if (n.equals("image/avif")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464693:
-                if (n.equals("image/heic")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464690:
-                if (n.equals("image/heif")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487394660:
-                if (n.equals("image/jpeg")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487018032:
-                if (n.equals("image/webp")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1248337486:
-                if (n.equals("application/mp4")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1079884372:
-                if (n.equals("video/x-msvideo")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1004728940:
-                if (n.equals("text/vtt")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879272239:
-                if (n.equals("image/bmp")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879258763:
-                if (n.equals("image/png")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -387023398:
-                if (n.equals("audio/x-matroska")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -43467528:
-                if (n.equals("application/webm")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 13915911:
-                if (n.equals("video/x-flv")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078296:
-                if (n.equals("audio/ac3")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078297:
-                if (n.equals("audio/ac4")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078669:
-                if (n.equals("audio/amr")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187090232:
-                if (n.equals("audio/mp4")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187091926:
-                if (n.equals("audio/ogg")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187099443:
-                if (n.equals("audio/wav")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1331848029:
-                if (n.equals("video/mp4")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1503095341:
-                if (n.equals("audio/3gpp")) {
-                    c = 25;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504578661:
-                if (n.equals("audio/eac3")) {
-                    c = 26;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504619009:
-                if (n.equals("audio/flac")) {
-                    c = 27;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504824762:
-                if (n.equals("audio/midi")) {
-                    c = 28;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504831518:
-                if (n.equals("audio/mpeg")) {
-                    c = 29;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1505118770:
-                if (n.equals("audio/webm")) {
-                    c = 30;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2039520277:
-                if (n.equals("video/x-matroska")) {
-                    c = 31;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        switch (c) {
-        }
-        return -1;
+public abstract class n9f extends t9f {
+    public static boolean i = false;
+    public static Method j;
+    public static Class k;
+    public static Field l;
+    public static Field m;
+    public final WindowInsets c;
+    public t26[] d;
+    public t26 e;
+    public w9f f;
+    public t26 g;
+    public int h;
+
+    public n9f(w9f w9fVar, WindowInsets windowInsets) {
+        super(w9fVar);
+        this.e = null;
+        this.c = windowInsets;
     }
 
-    public static int b(Uri uri) {
-        String lastPathSegment = uri.getLastPathSegment();
-        if (lastPathSegment == null) {
-            return -1;
+    public static boolean B(int i2, int i3) {
+        return (i2 & 6) == (i3 & 6);
+    }
+
+    private t26 u(int i2, boolean z) {
+        t26 t26Var = t26.e;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i2 & i3) != 0) {
+                t26Var = t26.a(t26Var, v(i3, z));
+            }
         }
-        if (lastPathSegment.endsWith(".ac3") || lastPathSegment.endsWith(".ec3")) {
-            return 0;
+        return t26Var;
+    }
+
+    private t26 w() {
+        w9f w9fVar = this.f;
+        return w9fVar != null ? w9fVar.a.i() : t26.e;
+    }
+
+    private t26 x(View view) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            y5f.c("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
+            return null;
         }
-        if (lastPathSegment.endsWith(".ac4")) {
-            return 1;
+        if (!i) {
+            z();
         }
-        if (lastPathSegment.endsWith(".adts") || lastPathSegment.endsWith(".aac")) {
-            return 2;
+        Method method = j;
+        if (method != null && k != null && l != null) {
+            try {
+                Object invoke = method.invoke(view, null);
+                if (invoke == null) {
+                    Log.w("WindowInsetsCompat", "Failed to get visible insets. getViewRootImpl() returned null from the provided view. This means that the view is either not attached or the method has been overridden", new NullPointerException());
+                    return null;
+                }
+                Rect rect = (Rect) l.get(m.get(invoke));
+                if (rect != null) {
+                    return t26.b(rect.left, rect.top, rect.right, rect.bottom);
+                }
+            } catch (ReflectiveOperationException e) {
+                Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
+            }
         }
-        if (lastPathSegment.endsWith(".amr")) {
-            return 3;
+        return null;
+    }
+
+    private static void z() {
+        try {
+            j = View.class.getDeclaredMethod("getViewRootImpl", null);
+            Class<?> cls = Class.forName("android.view.View$AttachInfo");
+            k = cls;
+            l = cls.getDeclaredField("mVisibleInsets");
+            m = Class.forName("android.view.ViewRootImpl").getDeclaredField("mAttachInfo");
+            l.setAccessible(true);
+            m.setAccessible(true);
+        } catch (ReflectiveOperationException e) {
+            Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
         }
-        if (lastPathSegment.endsWith(".flac")) {
-            return 4;
+        i = true;
+    }
+
+    public void A(t26 t26Var) {
+        this.g = t26Var;
+    }
+
+    @Override // t9f
+    public void d(View view) {
+        t26 x = x(view);
+        if (x == null) {
+            x = t26.e;
         }
-        if (lastPathSegment.endsWith(".flv")) {
-            return 5;
+        A(x);
+    }
+
+    @Override // t9f
+    public boolean equals(Object obj) {
+        if (!super.equals(obj)) {
+            return false;
         }
-        if (lastPathSegment.endsWith(".mid") || lastPathSegment.endsWith(".midi") || lastPathSegment.endsWith(".smf")) {
-            return 15;
+        n9f n9fVar = (n9f) obj;
+        return Objects.equals(this.g, n9fVar.g) && B(this.h, n9fVar.h);
+    }
+
+    @Override // t9f
+    public t26 f(int i2) {
+        return u(i2, false);
+    }
+
+    @Override // t9f
+    public t26 g(int i2) {
+        return u(i2, true);
+    }
+
+    @Override // t9f
+    public final t26 k() {
+        t26 t26Var = this.e;
+        if (t26Var != null) {
+            return t26Var;
         }
-        if (lastPathSegment.startsWith(".mk", lastPathSegment.length() - 4) || lastPathSegment.endsWith(".webm")) {
-            return 6;
+        WindowInsets windowInsets = this.c;
+        t26 b = t26.b(windowInsets.getSystemWindowInsetLeft(), windowInsets.getSystemWindowInsetTop(), windowInsets.getSystemWindowInsetRight(), windowInsets.getSystemWindowInsetBottom());
+        this.e = b;
+        return b;
+    }
+
+    @Override // t9f
+    public w9f m(int i2, int i3, int i4, int i5) {
+        w9f h = w9f.h(null, this.c);
+        int i6 = Build.VERSION.SDK_INT;
+        m9f l9fVar = i6 >= 34 ? new l9f(h) : i6 >= 30 ? new k9f(h) : i6 >= 29 ? new j9f(h) : new i9f(h);
+        l9fVar.h(w9f.e(k(), i2, i3, i4, i5));
+        l9fVar.f(w9f.e(i(), i2, i3, i4, i5));
+        return l9fVar.b();
+    }
+
+    @Override // t9f
+    public boolean o() {
+        return this.c.isRound();
+    }
+
+    @Override // t9f
+    public boolean p(int i2) {
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i2 & i3) != 0 && !y(i3)) {
+                return false;
+            }
         }
-        if (lastPathSegment.endsWith(".mp3")) {
-            return 7;
+        return true;
+    }
+
+    @Override // t9f
+    public void q(t26[] t26VarArr) {
+        this.d = t26VarArr;
+    }
+
+    @Override // t9f
+    public void r(w9f w9fVar) {
+        this.f = w9fVar;
+    }
+
+    @Override // t9f
+    public void t(int i2) {
+        this.h = i2;
+    }
+
+    public t26 v(int i2, boolean z) {
+        t26 i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        t26 t26Var = t26.e;
+        int i8 = 0;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 == 8) {
+                    t26[] t26VarArr = this.d;
+                    i3 = t26VarArr != null ? t26VarArr[lbh.a(8)] : null;
+                    if (i3 != null) {
+                        return i3;
+                    }
+                    t26 k2 = k();
+                    t26 w = w();
+                    int i9 = k2.d;
+                    if (i9 > w.d) {
+                        return t26.b(0, 0, 0, i9);
+                    }
+                    t26 t26Var2 = this.g;
+                    if (t26Var2 != null && !t26Var2.equals(t26Var) && (i4 = this.g.d) > w.d) {
+                        return t26.b(0, 0, 0, i4);
+                    }
+                } else {
+                    if (i2 == 16) {
+                        return j();
+                    }
+                    if (i2 == 32) {
+                        return h();
+                    }
+                    if (i2 == 64) {
+                        return l();
+                    }
+                    if (i2 == 128) {
+                        w9f w9fVar = this.f;
+                        sv3 e = w9fVar != null ? w9fVar.a.e() : e();
+                        if (e != null) {
+                            if (Build.VERSION.SDK_INT >= 28) {
+                                int n = fq.n(e.a);
+                                i6 = fq.p(e.a);
+                                i7 = fq.o(e.a);
+                                i8 = fq.m(e.a);
+                                i5 = n;
+                            } else {
+                                i5 = 0;
+                                i6 = 0;
+                                i7 = 0;
+                            }
+                            return t26.b(i5, i6, i7, i8);
+                        }
+                    }
+                }
+            } else {
+                if (z) {
+                    t26 w2 = w();
+                    t26 i10 = i();
+                    return t26.b(Math.max(w2.a, i10.a), 0, Math.max(w2.c, i10.c), Math.max(w2.d, i10.d));
+                }
+                if ((this.h & 2) == 0) {
+                    t26 k3 = k();
+                    w9f w9fVar2 = this.f;
+                    i3 = w9fVar2 != null ? w9fVar2.a.i() : null;
+                    int i11 = k3.d;
+                    if (i3 != null) {
+                        i11 = Math.min(i11, i3.d);
+                    }
+                    return t26.b(k3.a, 0, k3.c, i11);
+                }
+            }
+        } else {
+            if (z) {
+                return t26.b(0, Math.max(w().b, k().b), 0, 0);
+            }
+            if ((this.h & 4) == 0) {
+                return t26.b(0, k().b, 0, 0);
+            }
         }
-        if (lastPathSegment.endsWith(".mp4") || lastPathSegment.startsWith(".m4", lastPathSegment.length() - 4) || lastPathSegment.startsWith(".mp4", lastPathSegment.length() - 5) || lastPathSegment.startsWith(".cmf", lastPathSegment.length() - 5)) {
-            return 8;
+        return t26Var;
+    }
+
+    public boolean y(int i2) {
+        if (i2 != 1 && i2 != 2) {
+            if (i2 == 4) {
+                return false;
+            }
+            if (i2 != 8 && i2 != 128) {
+                return true;
+            }
         }
-        if (lastPathSegment.startsWith(".og", lastPathSegment.length() - 4) || lastPathSegment.endsWith(".opus")) {
-            return 9;
-        }
-        if (lastPathSegment.endsWith(".ps") || lastPathSegment.endsWith(".mpeg") || lastPathSegment.endsWith(".mpg") || lastPathSegment.endsWith(".m2p")) {
-            return 10;
-        }
-        if (lastPathSegment.endsWith(".ts") || lastPathSegment.startsWith(".ts", lastPathSegment.length() - 4)) {
-            return 11;
-        }
-        if (lastPathSegment.endsWith(".wav") || lastPathSegment.endsWith(".wave")) {
-            return 12;
-        }
-        if (lastPathSegment.endsWith(".vtt") || lastPathSegment.endsWith(".webvtt")) {
-            return 13;
-        }
-        if (lastPathSegment.endsWith(".jpg") || lastPathSegment.endsWith(".jpeg")) {
-            return 14;
-        }
-        if (lastPathSegment.endsWith(".avi")) {
-            return 16;
-        }
-        if (lastPathSegment.endsWith(".png")) {
-            return 17;
-        }
-        if (lastPathSegment.endsWith(".webp")) {
-            return 18;
-        }
-        if (lastPathSegment.endsWith(".bmp") || lastPathSegment.endsWith(".dib")) {
-            return 19;
-        }
-        if (lastPathSegment.endsWith(".heic") || lastPathSegment.endsWith(".heif")) {
-            return 20;
-        }
-        return lastPathSegment.endsWith(".avif") ? 21 : -1;
+        return !v(i2, false).equals(t26.e);
     }
 }

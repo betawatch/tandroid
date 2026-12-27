@@ -1,24 +1,25 @@
 // default package
 
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mq9 extends c4 {
-    public static final Parcelable.Creator<mq9> CREATOR = new ha7((byte) 17);
-    public final Bundle a;
-    public ru b;
+public final class mq9 {
+    public final /* synthetic */ nq9 a;
 
-    public mq9(Bundle bundle) {
-        this.a = bundle;
+    public mq9(nq9 nq9Var) {
+        this.a = nq9Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.b(parcel, 2, this.a);
-        nlf.s(parcel, r);
+    public static void a(String str, Bundle bundle) {
+        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    }
+
+    public final void b(Bundle bundle) {
+        String string = bundle.getString("groupableTitle");
+        nq9 nq9Var = this.a;
+        nq9Var.g = string;
+        nq9Var.h = bundle.getString("transferableTitle");
     }
 }

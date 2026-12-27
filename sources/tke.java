@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.List;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tke extends d73 {
-    public final rt7 b;
+public interface tke {
+    void d();
 
-    public tke(rt7 rt7Var) {
-        super((byte) 4);
-        this.b = rt7Var;
-    }
+    void e();
 
-    @Override // d73
-    public final Object a(Object obj) {
-        v5g b = d6g.b();
-        rt7 rt7Var = this.b;
-        return new aef(rt7Var, (gxb) obj, b, new t7b(rt7Var.b()));
-    }
+    boolean f(int i);
+
+    void flush();
+
+    int g(int i);
+
+    void h(List list);
+
+    void i(int i);
+
+    Surface j(int i);
+
+    void k(long j);
+
+    void l(int i, int i2, cx4 cx4Var, List list, long j);
+
+    void m(ceh cehVar);
+
+    boolean n(int i, Bitmap bitmap, by2 by2Var);
+
+    boolean o();
+
+    void p(yzb yzbVar);
+
+    void q(int i);
+
+    void release();
 }

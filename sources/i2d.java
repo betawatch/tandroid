@@ -1,116 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class i2d extends View {
-    public ShapeDrawable a;
-    public Drawable b;
-    public StaticLayout c;
-    public TextPaint d;
-    public long e;
-    public float f;
-    public float h;
-    public boolean n;
-    public int r;
+public final class i2d extends TLMethod {
+    public ArrayList<String> do_not_translate_langs;
+    private int flags;
+    public String translate_to_lang;
 
-    public final void a(boolean z) {
-        this.n = z;
-        invalidate();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return i3c.a(inputSerializedData, i, z);
     }
 
-    public final void b() {
-        int i;
-        Drawable drawable = this.b;
-        this.d.setColor(d7c.v0(null, d7c.ag, false));
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            i = d7c.bg;
-            d7c.B1(d7c.v0(null, i, false), shapeDrawable);
-        } else {
-            int M = cn.M(5.0f);
-            i = d7c.bg;
-            this.a = d7c.Z(M, d7c.v0(null, i, false));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.setForYouSettings";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-567868313);
+        int flag = TLObject.setFlag(this.flags, 1, this.translate_to_lang != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.do_not_translate_langs != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.translate_to_lang);
         }
-        int v0 = d7c.v0(null, i, false);
-        if (v0 != this.r || drawable.getColorFilter() == null) {
-            this.r = v0;
-            drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.b;
-        if (this.c != null) {
-            boolean z = this.n;
-            float f = this.h;
-            if (!z) {
-                if (f != 0.0f) {
-                    float f2 = f - 0.12f;
-                    this.h = f2;
-                    if (f2 < 0.0f) {
-                        this.h = 0.0f;
-                    }
-                    invalidate();
-                }
-                if (this.h == 0.0f) {
-                    return;
-                }
-            } else if (f != 1.0f) {
-                float f3 = f + 0.12f;
-                this.h = f3;
-                if (f3 > 1.0f) {
-                    this.h = 1.0f;
-                }
-                invalidate();
-            }
-            float f4 = this.h;
-            int i = (int) ((f4 > 0.5f ? 1.0f : f4 / 0.5f) * 255.0f);
-            canvas.save();
-            float f5 = this.h;
-            canvas.scale(f5, f5, this.f, getMeasuredHeight());
-            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
-            this.a.setBounds(-cn.M(8.0f), 0, cn.M(8.0f) + this.c.getWidth(), (int) (cn.O(4.0f) + this.c.getHeight()));
-            drawable.setBounds(bs1.z(2, this.c.getWidth() / 2, drawable), (int) (cn.O(4.0f) + this.c.getHeight()), bs1.w(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (cn.O(4.0f) + this.c.getHeight())));
-            drawable.setAlpha(i);
-            this.a.setAlpha(i);
-            this.d.setAlpha(i);
-            drawable.draw(canvas);
-            this.a.draw(canvas);
-            canvas.translate(0.0f, cn.O(1.0f));
-            this.c.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + cn.M(4.0f) + this.c.getHeight(), TLObject.FLAG_30));
-    }
-
-    public void setCx(float f) {
-        this.f = f;
-        invalidate();
-    }
-
-    public void setTime(int i) {
-        long j = i;
-        if (j != this.e) {
-            this.e = j;
-            String h0 = cn.h0(i, false, false);
-            TextPaint textPaint = this.d;
-            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serializeString(outputSerializedData, this.do_not_translate_langs);
         }
     }
 }

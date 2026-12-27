@@ -1,42 +1,33 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m7c implements fn9, we {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+public enum m7c implements TLEnum {
+    a(-1376497949),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(-1685456582),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(-170010905),
+    b(-606798099),
+    c(177124030),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(-1041980751),
+    d(-1631091139),
+    e(777640226),
+    f(1490799288),
+    h(505595789);
 
-    public /* synthetic */ m7c(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    private final int constructor;
+
+    m7c(int i) {
+        this.constructor = i;
     }
 
-    @Override // fn9
-    public final int run() {
-        return this.b.I0();
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 1:
-                el.T(themeActivity, 0, null, null);
-                break;
-            default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

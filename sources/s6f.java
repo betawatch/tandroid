@@ -1,251 +1,75 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import libcore.io.Memory;
-import sun.misc.Unsafe;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class s6f {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final duc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+public final class s6f {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final te8 a = new te8();
+    public final StringBuilder b = new StringBuilder();
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
-    static {
-        Unsafe unsafe;
-        boolean z;
-        duc ducVar;
-        boolean z2;
-        Field b2;
-        duc ducVar2;
-        e6f e6fVar = null;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 4));
-        } catch (Throwable unused) {
-            unsafe = null;
-        }
-        a = unsafe;
-        int i = mje.a;
-        b = Memory.class;
-        Class<?> cls = Long.TYPE;
-        boolean l = l(cls);
-        Class<?> cls2 = Integer.TYPE;
-        boolean l2 = l(cls2);
-        char c2 = 1;
-        byte b3 = 0;
-        if (unsafe != null) {
-            if (l) {
-                e6fVar = new e6f(unsafe, c2 == true ? 1 : 0);
-            } else if (l2) {
-                e6fVar = new e6f(unsafe, b3);
-            }
-        }
-        c = e6fVar;
-        if (e6fVar != null) {
-            try {
-                Class<?> cls3 = e6fVar.a.getClass();
-                cls3.getMethod("objectFieldOffset", Field.class);
-                cls3.getMethod("getLong", Object.class, cls);
-            } catch (Throwable th) {
-                Logger.getLogger(s6f.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
-            }
-            if (b() != null) {
+    public static String a(te8 te8Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = te8Var.b;
+        int i2 = te8Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) te8Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
                 z = true;
-                d = z;
-                ducVar = c;
-                if (ducVar != null) {
-                    try {
-                        Class<?> cls4 = ducVar.a.getClass();
-                        cls4.getMethod("objectFieldOffset", Field.class);
-                        cls4.getMethod("arrayBaseOffset", Class.class);
-                        cls4.getMethod("arrayIndexScale", Class.class);
-                        cls4.getMethod("getInt", Object.class, cls);
-                        cls4.getMethod("putInt", Object.class, cls, cls2);
-                        cls4.getMethod("getLong", Object.class, cls);
-                        cls4.getMethod("putLong", Object.class, cls, cls);
-                        cls4.getMethod("getObject", Object.class, cls);
-                        cls4.getMethod("putObject", Object.class, cls, Object.class);
-                        z2 = true;
-                    } catch (Throwable th2) {
-                        Logger.getLogger(s6f.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
-                    }
-                    e = z2;
-                    f = m(byte[].class);
-                    m(boolean[].class);
-                    a(boolean[].class);
-                    m(int[].class);
-                    a(int[].class);
-                    m(long[].class);
-                    a(long[].class);
-                    m(float[].class);
-                    a(float[].class);
-                    m(double[].class);
-                    a(double[].class);
-                    m(Object[].class);
-                    a(Object[].class);
-                    b2 = b();
-                    if (b2 != null && (ducVar2 = c) != null) {
-                        ducVar2.a.objectFieldOffset(b2);
-                    }
-                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-                }
-                z2 = false;
-                e = z2;
-                f = m(byte[].class);
-                m(boolean[].class);
-                a(boolean[].class);
-                m(int[].class);
-                a(int[].class);
-                m(long[].class);
-                a(long[].class);
-                m(float[].class);
-                a(float[].class);
-                m(double[].class);
-                a(double[].class);
-                m(Object[].class);
-                a(Object[].class);
-                b2 = b();
-                if (b2 != null) {
-                    ducVar2.a.objectFieldOffset(b2);
-                }
-                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+            } else {
+                i++;
+                sb.append(c2);
             }
         }
-        z = false;
-        d = z;
-        ducVar = c;
-        if (ducVar != null) {
-        }
-        z2 = false;
-        e = z2;
-        f = m(byte[].class);
-        m(boolean[].class);
-        a(boolean[].class);
-        m(int[].class);
-        a(int[].class);
-        m(long[].class);
-        a(long[].class);
-        m(float[].class);
-        a(float[].class);
-        m(double[].class);
-        a(double[].class);
-        m(Object[].class);
-        a(Object[].class);
-        b2 = b();
-        if (b2 != null) {
-        }
-        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+        te8Var.O(i - te8Var.b);
+        return sb.toString();
     }
 
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
-    }
-
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = mje.a;
-        try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
-        }
-        if (field != null) {
-            return field;
-        }
-        try {
-            field2 = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field2 = null;
-        }
-        if (field2 == null || field2.getType() != Long.TYPE) {
+    public static String b(te8 te8Var, StringBuilder sb) {
+        c(te8Var);
+        if (te8Var.a() == 0) {
             return null;
         }
-        return field2;
+        String a = a(te8Var, sb);
+        return !a.isEmpty() ? a : String.valueOf((char) te8Var.A());
     }
 
-    public static void c(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = unsafe.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        unsafe.putInt(obj, j2, (i & (~(v28.d4 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(v28.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & v28.d4)) != 0;
-    }
-
-    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & v28.d4)) != 0;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean l(Class cls) {
-        int i = mje.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
+    public static void c(te8 te8Var) {
+        while (true) {
+            for (boolean z = true; te8Var.a() > 0 && z; z = false) {
+                int i = te8Var.b;
+                byte[] bArr = te8Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
+                    te8Var.O(1);
+                } else {
+                    int i2 = te8Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                }
+                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            te8Var.O(i2 - te8Var.b);
+                        }
+                    }
+                }
+            }
+            return;
         }
-    }
-
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
     }
 }

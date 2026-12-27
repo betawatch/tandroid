@@ -1,46 +1,78 @@
 // default package
 
-import java.math.RoundingMode;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class gv6 {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public abstract class gv6 extends pw2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public gv6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
+    }
+
+    @Override // pw2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
+            return false;
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        long max = Math.max(this.e, Math.min(this.f, (long) d));
+        if (max == f()) {
+            return false;
         }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        this.i = max;
+        this.h = true;
+        editor.putLong(e(), max);
+        return true;
+    }
+
+    @Override // pw2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // pw2
+    public final void d(SharedPreferences sharedPreferences) {
         try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
+            if (!sharedPreferences.contains(e())) {
+                this.h = false;
+                return;
+            }
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+            this.h = true;
+        } catch (ClassCastException e) {
+            mk4.g(e, true);
+            this.h = false;
         }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
+    }
+
+    public final long f() {
+        if (this.h) {
+            return this.i;
         }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

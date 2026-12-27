@@ -1,87 +1,19 @@
 // default package
 
-import android.text.TextUtils;
-import com.google.android.gms.cast.CastDevice;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class p8g {
-    public static final pr6 n = new pr6("SessionFlowSummary", null);
-    public static final String o = "21.4.0";
-    public static long p = System.currentTimeMillis();
-    public final o13 a;
-    public final List b;
-    public final List c;
-    public final List d;
-    public final Map e;
-    public final mxe f;
-    public final String g;
-    public final long h;
-    public final long i;
-    public pg1 j;
-    public String k;
-    public String l;
-    public String m;
+public final class p8g implements t68 {
+    public static final p8g a = new p8g();
 
-    public p8g(mxe mxeVar, String str) {
-        twf twfVar = twf.I;
-        o13 o13Var = new o13((byte) 2);
-        o13Var.c = twfVar;
-        this.a = o13Var;
-        this.b = DesugarCollections.synchronizedList(new ArrayList());
-        this.c = DesugarCollections.synchronizedList(new ArrayList());
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.e = DesugarCollections.synchronizedMap(new HashMap());
-        this.f = mxeVar;
-        this.g = str;
-        this.h = System.currentTimeMillis();
-        long j = p;
-        p = 1 + j;
-        this.i = j;
+    static {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
     }
 
-    public final void a(pg1 pg1Var) {
-        if (pg1Var == null) {
-            b(2);
-            return;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        rjf.e("Must be called from the main thread.");
-        CastDevice castDevice = pg1Var.k;
-        if (castDevice == null) {
-            b(3);
-            return;
-        }
-        this.j = pg1Var;
-        String str = this.l;
-        String str2 = castDevice.x;
-        if (str == null) {
-            this.l = str2;
-            this.m = castDevice.e;
-            pg1Var.e();
-        } else {
-            if (TextUtils.equals(str, str2)) {
-                return;
-            }
-            b(5);
-        }
-    }
-
-    public final void b(int i) {
-        Integer valueOf = Integer.valueOf(i - 1);
-        Map map = this.e;
-        oxd oxdVar = (oxd) map.get(valueOf);
-        if (oxdVar != null) {
-            oxdVar.d.incrementAndGet();
-            oxdVar.b = System.currentTimeMillis();
-        } else {
-            oxd oxdVar2 = new oxd(new q20(i));
-            oxdVar2.c = this.h;
-            map.put(valueOf, oxdVar2);
-        }
+        throw null;
     }
 }

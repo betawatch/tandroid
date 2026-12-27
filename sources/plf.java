@@ -1,158 +1,141 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import org.telegram.messenger.a;
+import android.util.Log;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class plf {
-    public static maa a;
-    public static maa b;
-    public static maa c;
+public final class plf extends mpf {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ fr9 s;
+    public final /* synthetic */ Object t;
 
-    public static maa a(int i) {
-        if (i == 1) {
-            return a;
-        }
-        if (i == 2) {
-            return b;
-        }
-        if (i == 4) {
-            return c;
-        }
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public plf(fr9 fr9Var, int[] iArr) {
+        super(fr9Var, true);
+        this.r = (byte) 0;
+        this.s = fr9Var;
+        this.t = iArr;
     }
 
-    public static void b(SharedPreferences sharedPreferences) {
-        int i = (sharedPreferences.getBoolean("save_gallery", false) && e41.b) ? 7 : sharedPreferences.getInt("save_gallery_flags", -1);
-        if (i != -1) {
-            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
-            maa maaVar = new maa();
-            a = maaVar;
-            boolean z = (i & 1) != 0;
-            maaVar.b = z;
-            maaVar.a = z;
-            maaVar.c = 104857600L;
-            maaVar.e("user", sharedPreferences);
-            maa maaVar2 = new maa();
-            b = maaVar2;
-            maa maaVar3 = a;
-            boolean z2 = (i & 2) != 0;
-            maaVar3.b = z2;
-            maaVar2.a = z2;
-            maaVar2.c = 104857600L;
-            maaVar2.e("groups", sharedPreferences);
-            maa maaVar4 = new maa();
-            c = maaVar4;
-            boolean z3 = (i & 4) != 0;
-            maaVar4.b = z3;
-            maaVar4.a = z3;
-            maaVar4.c = 104857600L;
-            maaVar4.e("channels", sharedPreferences);
-        } else {
-            a = maa.d("user", sharedPreferences);
-            b = maa.d("groups", sharedPreferences);
-            c = maa.d("channels", sharedPreferences);
-        }
-        a.d = (byte) 1;
-        b.d = (byte) 2;
-        c.d = (byte) 4;
-    }
-
-    public static LongSparseArray c(SharedPreferences sharedPreferences) {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        int i = sharedPreferences.getInt("count", 0);
-        for (int i2 = 0; i2 < i; i2++) {
-            kaa kaaVar = new kaa();
-            kaaVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
-            kaaVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
-            kaaVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
-            kaaVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
-            long j = kaaVar.d;
-            if (j != 0) {
-                longSparseArray.put(j, kaaVar);
-            }
-        }
-        return longSparseArray;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x003b, code lost:
-    
-        if (qh7.X4(r9.k) == false) goto L19;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x004c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean d(int i, yk4 yk4Var, qh7 qh7Var, int i2) {
-        maa maaVar;
-        boolean z;
-        if (i == 1) {
-            maaVar = a;
-        } else {
-            if (i != 4) {
-                if (i == 2) {
-                    maaVar = b;
+    @Override // mpf
+    public final void n() {
+        JSONObject jSONObject;
+        byte b = this.r;
+        Object obj = this.t;
+        fr9 fr9Var = this.s;
+        boolean z = false;
+        switch (b) {
+            case 0:
+                zkf zkfVar = fr9Var.c;
+                glf o = o();
+                int[] iArr = (int[]) obj;
+                zkfVar.getClass();
+                JSONObject jSONObject2 = new JSONObject();
+                long l = zkfVar.l();
+                try {
+                    jSONObject2.put("requestId", l);
+                    jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEMS");
+                    jSONObject2.put("mediaSessionId", zkfVar.p());
+                    JSONArray jSONArray = new JSONArray();
+                    for (int i : iArr) {
+                        jSONArray.put(i);
+                    }
+                    jSONObject2.put("itemIds", jSONArray);
+                } catch (JSONException unused) {
                 }
-            }
-            maaVar = c;
-        }
-        maaVar.getClass();
-        kaa kaaVar = (kaa) yuc.h(i2).l(maaVar.d).get(yk4Var.a);
-        if (qh7Var != null) {
-            if (!qh7Var.a4() && !qh7Var.w4()) {
-            }
-        }
-        if (yk4Var.c != 3) {
-            z = false;
-            long Z1 = qh7Var == null ? qh7Var.Z1() : yk4Var.d;
-            boolean z2 = maaVar.b;
-            boolean z3 = maaVar.a;
-            long j = maaVar.c;
-            if (kaaVar != null) {
-                z2 = kaaVar.b;
-                z3 = kaaVar.a;
-                j = kaaVar.c;
-            }
-            return z ? z3 : !(!z2 || (j != -1 && Z1 >= j));
-        }
-        z = true;
-        if (qh7Var == null) {
-        }
-        boolean z22 = maaVar.b;
-        boolean z32 = maaVar.a;
-        long j2 = maaVar.c;
-        if (kaaVar != null) {
-        }
-        if (z) {
+                zkfVar.n(l, jSONObject2.toString());
+                zkfVar.s.a(l, o);
+                break;
+            case 1:
+                zkf zkfVar2 = fr9Var.c;
+                glf o2 = o();
+                q67 q67Var = (q67) obj;
+                zkfVar2.getClass();
+                MediaInfo mediaInfo = q67Var.a;
+                h77 h77Var = q67Var.b;
+                if (mediaInfo != null || h77Var != null) {
+                    long[] jArr = q67Var.f;
+                    JSONObject jSONObject3 = new JSONObject();
+                    try {
+                        MediaInfo mediaInfo2 = q67Var.a;
+                        if (mediaInfo2 != null) {
+                            jSONObject3.put("media", mediaInfo2.b());
+                        }
+                        if (h77Var != null) {
+                            jSONObject3.put("queueData", h77Var.b());
+                        }
+                        jSONObject3.putOpt("autoplay", q67Var.c);
+                        long j = q67Var.d;
+                        if (j != -1) {
+                            Pattern pattern = pg1.a;
+                            jSONObject3.put("currentTime", j / 1000.0d);
+                        }
+                        jSONObject3.put("playbackRate", q67Var.e);
+                        jSONObject3.putOpt("credentials", q67Var.r);
+                        jSONObject3.putOpt("credentialsType", q67Var.s);
+                        jSONObject3.putOpt("atvCredentials", q67Var.w);
+                        jSONObject3.putOpt("atvCredentialsType", q67Var.x);
+                        if (jArr != null) {
+                            JSONArray jSONArray2 = new JSONArray();
+                            for (int i2 = 0; i2 < jArr.length; i2++) {
+                                jSONArray2.put(i2, jArr[i2]);
+                            }
+                            jSONObject3.put("activeTrackIds", jSONArray2);
+                        }
+                        jSONObject3.putOpt("customData", q67Var.n);
+                        jSONObject3.put("requestId", q67Var.y);
+                        jSONObject = jSONObject3;
+                    } catch (JSONException e) {
+                        lr6 lr6Var = q67.H;
+                        Log.e(lr6Var.a, lr6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
+                        jSONObject = new JSONObject();
+                    }
+                    long l2 = zkfVar2.l();
+                    try {
+                        jSONObject.put("requestId", l2);
+                        jSONObject.put(TeXSymbolParser.TYPE_ATTR, "LOAD");
+                    } catch (JSONException unused2) {
+                    }
+                    zkfVar2.n(l2, jSONObject.toString());
+                    zkfVar2.j.a(l2, o2);
+                    break;
+                } else {
+                    po6.j("MediaInfo and MediaQueueData should not be both null");
+                    break;
+                }
+            default:
+                zkf zkfVar3 = fr9Var.c;
+                glf o3 = o();
+                zkfVar3.getClass();
+                JSONObject jSONObject4 = new JSONObject();
+                long l3 = zkfVar3.l();
+                long j2 = ((u97) obj).a;
+                try {
+                    jSONObject4.put("requestId", l3);
+                    jSONObject4.put(TeXSymbolParser.TYPE_ATTR, "SEEK");
+                    jSONObject4.put("mediaSessionId", zkfVar3.p());
+                    Pattern pattern2 = pg1.a;
+                    jSONObject4.put("currentTime", j2 / 1000.0d);
+                } catch (JSONException unused3) {
+                }
+                zkfVar3.n(l3, jSONObject4.toString());
+                zkfVar3.g = Long.valueOf(j2);
+                zkfVar3.m.a(l3, new l8b(zkfVar3, o3, z ? 1 : 0, (byte) 15));
+                break;
         }
     }
 
-    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
-        sharedPreferences.edit().clear().apply();
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putInt("count", longSparseArray.size());
-        for (int i = 0; i < longSparseArray.size(); i++) {
-            kaa kaaVar = (kaa) longSparseArray.valueAt(i);
-            edit.putLong(bs1.o(i, "_dialog_id"), kaaVar.d);
-            edit.putBoolean(i + "_photo", kaaVar.a);
-            edit.putBoolean(i + "_video", kaaVar.b);
-            edit.putLong(i + "_limitVideo", kaaVar.c);
-        }
-        edit.apply();
-    }
-
-    public static void f(int i) {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        if (i == 1) {
-            a.e("user", sharedPreferences);
-        } else if (i == 2) {
-            b.e("groups", sharedPreferences);
-        } else if (i == 4) {
-            c.e("channels", sharedPreferences);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ plf(fr9 fr9Var, Object obj, byte b) {
+        super(fr9Var, false);
+        this.r = b;
+        this.s = fr9Var;
+        this.t = obj;
     }
 }

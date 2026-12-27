@@ -1,58 +1,51 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class hx2 extends vw2 {
-    public final String d;
-    public final int e;
-    public volatile String f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class hx2 extends f6f {
+    public final /* synthetic */ byte b;
 
-    public hx2(int i, String str, String str2) {
-        super(str);
-        this.d = str2;
-        this.e = i;
-        this.f = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hx2(String str, z5f z5fVar, int i, byte b) {
+        super(str, z5fVar, i);
+        this.b = b;
     }
 
-    @Override // vw2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
-            return false;
+    @Override // f6f
+    public final void a() {
+        byte b = this.b;
+        z5f z5fVar = this.a;
+        switch (b) {
+            case 0:
+                try {
+                    z5fVar.b();
+                    break;
+                } catch (a6f e) {
+                    mq4 mq4Var = z5fVar.d;
+                    mq4Var.d(e);
+                    ArrayList arrayList = (ArrayList) mq4Var.q();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        qf5 qf5Var = (qf5) obj;
+                        try {
+                            try {
+                                an.h3(new n27((Object) qf5Var.c, mq4Var.b, qf5Var.a, (Object) "connect error: ".concat(rf5.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            qf5Var.getClass();
+                        }
+                    }
+                    return;
+                }
+            default:
+                z5fVar.d();
+                break;
         }
-        String str = ((TLRPC.TL_jsonString) jSONValue).value;
-        if (TextUtils.equals(str, this.f)) {
-            return false;
-        }
-        this.f = str;
-        editor.putString(e(), str);
-        return true;
-    }
-
-    @Override // vw2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2 || TextUtils.equals(this.f, this.d)) {
-            return false;
-        }
-        this.f = this.d;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // vw2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getString(e(), this.d);
-        } catch (ClassCastException e) {
-            rk4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

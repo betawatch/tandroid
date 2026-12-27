@@ -1,48 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class d0d extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final pr6 d = new pr6("VideoInfo", null);
-    public static final Parcelable.Creator<d0d> CREATOR = new yge((byte) 9);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class d0d extends TLMethod {
+    public a4c chatlist;
+    public String slug;
 
-    public d0d(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof d0d)) {
-            return false;
-        }
-        d0d d0dVar = (d0d) obj;
-        return this.b == d0dVar.b && this.a == d0dVar.a && this.c == d0dVar.c;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatlists.deleteExportedInvite";
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        nlf.s(parcel, r);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1906072670);
+        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
     }
 }

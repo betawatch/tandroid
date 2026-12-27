@@ -1,34 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class rib extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
+public final /* synthetic */ class rib implements Runnable {
+    public final /* synthetic */ long a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ sib e;
+    public final /* synthetic */ boolean d;
 
-    public rib(sib sibVar, int i, int i2, int i3, int i4) {
-        this.e = sibVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public /* synthetic */ rib(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = mr2.f(1.0f, this.a, this.b);
-        sib sibVar = this.e;
-        sibVar.r = f;
-        sibVar.s = mr2.f(1.0f, this.c, this.d);
-        sibVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{sibVar.r, sibVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        sibVar.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j = this.a;
+        int i = this.b;
+        int i2 = this.c;
+        if (j != 0) {
+            bw0.g(i).p(i2, j);
+        } else {
+            sgb.v(i, this.d).W(i2);
+        }
     }
 }

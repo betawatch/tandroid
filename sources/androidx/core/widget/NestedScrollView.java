@@ -32,10 +32,10 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class NestedScrollView extends FrameLayout implements sy7 {
-    public static final my7 a0 = new my7();
+public class NestedScrollView extends FrameLayout implements dz7 {
+    public static final xy7 a0 = new xy7();
     public static final int[] b0 = {R.attr.fillViewport};
     public boolean H;
     public boolean I;
@@ -47,19 +47,19 @@ public class NestedScrollView extends FrameLayout implements sy7 {
     public final int[] O;
     public int P;
     public int Q;
-    public py7 R;
-    public final gh9 S;
-    public final qy7 T;
+    public az7 R;
+    public final ai9 S;
+    public final bz7 T;
     public float U;
-    public oy7 V;
-    public final n92 W;
+    public zy7 V;
+    public final i92 W;
     public final float a;
     public long b;
     public final Rect c;
     public OverScroller d;
     public final EdgeEffect e;
     public final EdgeEffect f;
-    public uba h;
+    public mca h;
     public int n;
     public boolean r;
     public boolean s;
@@ -78,11 +78,11 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         this.M = -1;
         this.N = new int[2];
         this.O = new int[2];
-        this.W = new n92(getContext(), new sp4((Object) this, (byte) 23));
+        this.W = new i92(getContext(), new zo4((Object) this, (byte) 21));
         int i = Build.VERSION.SDK_INT;
-        this.e = i >= 31 ? zz3.a(context, attributeSet) : new EdgeEffect(context);
-        this.f = i >= 31 ? zz3.a(context, attributeSet) : new EdgeEffect(context);
-        this.a = bxb.C(context.getResources().getDisplayMetrics().density, 160.0f, 386.0878f, 0.84f);
+        this.e = i >= 31 ? vz3.a(context, attributeSet) : new EdgeEffect(context);
+        this.f = i >= 31 ? vz3.a(context, attributeSet) : new EdgeEffect(context);
+        this.a = ayb.C(context.getResources().getDisplayMetrics().density, 160.0f, 386.0878f, 0.84f);
         this.d = new OverScroller(getContext());
         setFocusable(true);
         setDescendantFocusability(262144);
@@ -94,20 +94,20 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, b0, org.telegram.messenger.beta.R.attr.nestedScrollViewStyle, 0);
         setFillViewport(obtainStyledAttributes.getBoolean(0, false));
         obtainStyledAttributes.recycle();
-        this.S = new gh9((byte) 3);
-        this.T = new qy7(this);
+        this.S = new ai9((byte) 3);
+        this.T = new bz7(this);
         setNestedScrollingEnabled(true);
-        b3d.l(this, a0);
+        sne.l(this, a0);
     }
 
-    private uba getScrollFeedbackProvider() {
-        uba ubaVar = this.h;
-        if (ubaVar != null) {
-            return ubaVar;
+    private mca getScrollFeedbackProvider() {
+        mca mcaVar = this.h;
+        if (mcaVar != null) {
+            return mcaVar;
         }
-        uba ubaVar2 = new uba(this);
-        this.h = ubaVar2;
-        return ubaVar2;
+        mca mcaVar2 = new mca(this);
+        this.h = mcaVar2;
+        return mcaVar2;
     }
 
     public static boolean o(View view, NestedScrollView nestedScrollView) {
@@ -125,17 +125,17 @@ public class NestedScrollView extends FrameLayout implements sy7 {
     public final boolean B(MotionEvent motionEvent) {
         boolean z;
         EdgeEffect edgeEffect = this.e;
-        if (e7f.a(edgeEffect) != 0.0f) {
-            e7f.b(edgeEffect, 0.0f, motionEvent.getX() / getWidth());
+        if (trg.a(edgeEffect) != 0.0f) {
+            trg.b(edgeEffect, 0.0f, motionEvent.getX() / getWidth());
             z = true;
         } else {
             z = false;
         }
         EdgeEffect edgeEffect2 = this.f;
-        if (e7f.a(edgeEffect2) == 0.0f) {
+        if (trg.a(edgeEffect2) == 0.0f) {
             return z;
         }
-        e7f.b(edgeEffect2, 0.0f, 1.0f - (motionEvent.getX() / getWidth()));
+        trg.b(edgeEffect2, 0.0f, 1.0f - (motionEvent.getX() / getWidth()));
         return true;
     }
 
@@ -153,7 +153,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         if (getChildCount() <= 0) {
             super.addView(view);
         } else {
-            qac.g("ScrollView can host only one direct child");
+            dld.b("ScrollView can host only one direct child");
         }
     }
 
@@ -255,10 +255,10 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         int height = getHeight();
         EdgeEffect edgeEffect = this.e;
         EdgeEffect edgeEffect2 = this.f;
-        if (i2 <= 0 || e7f.a(edgeEffect) == 0.0f) {
-            if (i2 < 0 && e7f.a(edgeEffect2) != 0.0f) {
+        if (i2 <= 0 || trg.a(edgeEffect) == 0.0f) {
+            if (i2 < 0 && trg.a(edgeEffect2) != 0.0f) {
                 float f = height;
-                round = Math.round(e7f.b(edgeEffect2, (i2 * 4.0f) / f, 0.5f) * (f / 4.0f));
+                round = Math.round(trg.b(edgeEffect2, (i2 * 4.0f) / f, 0.5f) * (f / 4.0f));
                 if (round != i2) {
                     edgeEffect2.finish();
                 }
@@ -270,7 +270,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
             i = i2 - iArr[1];
             int scrollRange = getScrollRange();
             if (Build.VERSION.SDK_INT >= 35) {
-                ny7.a(this, Math.abs(this.d.getCurrVelocity()));
+                yy7.a(this, Math.abs(this.d.getCurrVelocity()));
             }
             if (i != 0) {
                 int scrollY = getScrollY();
@@ -302,7 +302,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                 return;
             }
         }
-        round = Math.round(e7f.b(edgeEffect, ((-i2) * 4.0f) / height, 0.5f) * ((-height) / 4.0f));
+        round = Math.round(trg.b(edgeEffect, ((-i2) * 4.0f) / height, 0.5f) * ((-height) / 4.0f));
         if (round != i2) {
             edgeEffect.finish();
         }
@@ -488,7 +488,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         TypedValue typedValue = new TypedValue();
         Context context = getContext();
         if (!context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
-            qac.g("Expected theme to define listPreferredItemHeight.");
+            dld.b("Expected theme to define listPreferredItemHeight.");
             return 0.0f;
         }
         float dimension = typedValue.getDimension(context.getResources().getDisplayMetrics());
@@ -499,7 +499,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
     public final boolean h(KeyEvent keyEvent) {
         this.c.setEmpty();
         int childCount = getChildCount();
-        int i = v28.N1;
+        int i = e38.N1;
         if (childCount > 0) {
             View childAt = getChildAt(0);
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
@@ -510,7 +510,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                         return keyEvent.isAltPressed() ? j(33) : b(33);
                     }
                     if (keyCode == 20) {
-                        return keyEvent.isAltPressed() ? j(v28.N1) : b(v28.N1);
+                        return keyEvent.isAltPressed() ? j(e38.N1) : b(e38.N1);
                     }
                     if (keyCode == 62) {
                         if (keyEvent.isShiftPressed()) {
@@ -523,14 +523,14 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                         return j(33);
                     }
                     if (keyCode == 93) {
-                        return j(v28.N1);
+                        return j(e38.N1);
                     }
                     if (keyCode == 122) {
                         v(33);
                         return false;
                     }
                     if (keyCode == 123) {
-                        v(v28.N1);
+                        v(e38.N1);
                         return false;
                     }
                 }
@@ -542,8 +542,8 @@ public class NestedScrollView extends FrameLayout implements sy7 {
             if (findFocus == this) {
                 findFocus = null;
             }
-            View findNextFocus = FocusFinder.getInstance().findNextFocus(this, findFocus, v28.N1);
-            if (findNextFocus != null && findNextFocus != this && findNextFocus.requestFocus(v28.N1)) {
+            View findNextFocus = FocusFinder.getInstance().findNextFocus(this, findFocus, e38.N1);
+            if (findNextFocus != null && findNextFocus != this && findNextFocus.requestFocus(e38.N1)) {
                 return true;
             }
         }
@@ -562,7 +562,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
             this.Q = getScrollY();
             postInvalidateOnAnimation();
             if (Build.VERSION.SDK_INT >= 35) {
-                ny7.a(this, Math.abs(this.d.getCurrVelocity()));
+                yy7.a(this, Math.abs(this.d.getCurrVelocity()));
             }
         }
     }
@@ -588,23 +588,23 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         return w(i, rect.top, rect.bottom);
     }
 
-    @Override // ry7
+    @Override // cz7
     public final void k(int i, View view) {
-        gh9 gh9Var = this.S;
+        ai9 ai9Var = this.S;
         if (i == 1) {
-            gh9Var.c = 0;
+            ai9Var.c = 0;
         } else {
-            gh9Var.b = 0;
+            ai9Var.b = 0;
         }
         C(i);
     }
 
-    @Override // sy7
+    @Override // dz7
     public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         s(i4, i5, iArr);
     }
 
-    @Override // ry7
+    @Override // cz7
     public final void m(View view, int i, int i2, int i3, int i4, int i5) {
         s(i4, i5, null);
     }
@@ -621,7 +621,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), View.MeasureSpec.makeMeasureSpec(marginLayoutParams.topMargin + marginLayoutParams.bottomMargin, 0));
     }
 
-    @Override // ry7
+    @Override // cz7
     public final boolean n(View view, View view2, int i, int i2) {
         return (i & 2) != 0;
     }
@@ -687,17 +687,17 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         }
         x(-((int) (getVerticalScrollFactorCompat() * f)), i, motionEvent, i2, 1, (motionEvent.getSource() & 8194) == 8194);
         if (i != 0) {
-            n92 n92Var = this.W;
-            NestedScrollView nestedScrollView = (NestedScrollView) ((sp4) n92Var.f).b;
-            int[] iArr3 = (int[]) n92Var.h;
+            i92 i92Var = this.W;
+            NestedScrollView nestedScrollView = (NestedScrollView) ((zo4) i92Var.f).b;
+            int[] iArr3 = (int[]) i92Var.h;
             int source = motionEvent.getSource();
             int deviceId = motionEvent.getDeviceId();
-            if (n92Var.c == source && n92Var.d == deviceId && n92Var.b == i) {
+            if (i92Var.c == source && i92Var.d == deviceId && i92Var.b == i) {
                 z2 = false;
                 z = true;
                 i3 = 0;
             } else {
-                Context context = (Context) n92Var.e;
+                Context context = (Context) i92Var.e;
                 z = true;
                 ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
                 int deviceId2 = motionEvent.getDeviceId();
@@ -705,10 +705,10 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                 i3 = 0;
                 int i7 = Build.VERSION.SDK_INT;
                 if (i7 >= 34) {
-                    Method method = c3d.a;
+                    Method method = tne.a;
                     i4 = u4.k(viewConfiguration, deviceId2, i, source2);
                 } else {
-                    Method method2 = c3d.a;
+                    Method method2 = tne.a;
                     InputDevice device = InputDevice.getDevice(deviceId2);
                     if (device != null && device.getMotionRange(i, source2) != null) {
                         Resources resources = context.getResources();
@@ -742,72 +742,72 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                     i5 = Integer.MIN_VALUE;
                 }
                 iArr3[1] = i5;
-                n92Var.c = source;
-                n92Var.d = deviceId;
-                n92Var.b = i;
+                i92Var.c = source;
+                i92Var.d = deviceId;
+                i92Var.b = i;
                 z2 = true;
             }
             int i8 = iArr3[i3];
-            VelocityTracker velocityTracker = (VelocityTracker) n92Var.g;
+            VelocityTracker velocityTracker = (VelocityTracker) i92Var.g;
             if (i8 == Integer.MAX_VALUE) {
                 if (velocityTracker == null) {
                     return z;
                 }
                 velocityTracker.recycle();
-                n92Var.g = null;
+                i92Var.g = null;
                 return z;
             }
             if (velocityTracker == null) {
                 velocityTracker = VelocityTracker.obtain();
-                n92Var.g = velocityTracker;
+                i92Var.g = velocityTracker;
             }
-            Map map = gyc.a;
+            Map map = xie.a;
             velocityTracker.addMovement(motionEvent);
             char c = 20;
             if (Build.VERSION.SDK_INT < 34 && motionEvent.getSource() == 4194304) {
-                Map map2 = gyc.a;
+                Map map2 = xie.a;
                 if (!map2.containsKey(velocityTracker)) {
-                    map2.put(velocityTracker, new hyc());
+                    map2.put(velocityTracker, new yie());
                 }
-                hyc hycVar = (hyc) map2.get(velocityTracker);
-                long[] jArr = hycVar.b;
+                yie yieVar = (yie) map2.get(velocityTracker);
+                long[] jArr = yieVar.b;
                 long eventTime = motionEvent.getEventTime();
-                int i9 = hycVar.d;
-                if (i9 != 0 && eventTime - jArr[hycVar.e] > 40) {
-                    hycVar.d = i3;
-                    hycVar.c = 0.0f;
+                int i9 = yieVar.d;
+                if (i9 != 0 && eventTime - jArr[yieVar.e] > 40) {
+                    yieVar.d = i3;
+                    yieVar.c = 0.0f;
                     i9 = 0;
                 }
-                int i10 = (hycVar.e + 1) % 20;
-                hycVar.e = i10;
+                int i10 = (yieVar.e + 1) % 20;
+                yieVar.e = i10;
                 if (i9 != 20) {
-                    hycVar.d = i9 + 1;
+                    yieVar.d = i9 + 1;
                 }
-                hycVar.a[i10] = motionEvent.getAxisValue(26);
-                jArr[hycVar.e] = eventTime;
+                yieVar.a[i10] = motionEvent.getAxisValue(26);
+                jArr[yieVar.e] = eventTime;
             }
             velocityTracker.computeCurrentVelocity(1000, Float.MAX_VALUE);
-            hyc hycVar2 = (hyc) gyc.a.get(velocityTracker);
-            if (hycVar2 != null) {
-                float[] fArr = hycVar2.a;
-                long[] jArr2 = hycVar2.b;
-                int i11 = hycVar2.d;
+            yie yieVar2 = (yie) xie.a.get(velocityTracker);
+            if (yieVar2 != null) {
+                float[] fArr = yieVar2.a;
+                long[] jArr2 = yieVar2.b;
+                int i11 = yieVar2.d;
                 if (i11 < 2) {
                     iArr = iArr3;
                     f4 = Float.MAX_VALUE;
                 } else {
-                    int i12 = hycVar2.e;
+                    int i12 = yieVar2.e;
                     int i13 = ((i12 + 20) - (i11 - 1)) % 20;
                     long j2 = jArr2[i12];
                     while (true) {
                         j = jArr2[i13];
                         long j3 = j2 - j;
                         char c2 = c;
-                        i6 = hycVar2.d;
+                        i6 = yieVar2.d;
                         if (j3 <= 100) {
                             break;
                         }
-                        hycVar2.d = i6 - 1;
+                        yieVar2.d = i6 - 1;
                         i13 = (i13 + 1) % 20;
                         c = c2;
                     }
@@ -824,7 +824,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                             int i15 = 0;
                             int i16 = 0;
                             while (true) {
-                                if (i15 >= hycVar2.d - 1) {
+                                if (i15 >= yieVar2.d - 1) {
                                     break;
                                 }
                                 int i17 = i15 + i13;
@@ -851,18 +851,18 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                             sqrt = ((float) Math.sqrt(Math.abs(r24) * 2.0f)) * (f6 < 0.0f ? -1.0f : 1.0f);
                         }
                         f5 = sqrt * 1000.0f;
-                        hycVar2.c = f5;
+                        yieVar2.c = f5;
                         if (f5 >= -3.4028235E38f) {
-                            hycVar2.c = -3.4028235E38f;
+                            yieVar2.c = -3.4028235E38f;
                         } else if (f5 > f4) {
-                            hycVar2.c = f4;
+                            yieVar2.c = f4;
                         }
                     }
                     iArr = iArr3;
                 }
                 sqrt = 0.0f;
                 f5 = sqrt * 1000.0f;
-                hycVar2.c = f5;
+                yieVar2.c = f5;
                 if (f5 >= -3.4028235E38f) {
                 }
             } else {
@@ -875,12 +875,12 @@ public class NestedScrollView extends FrameLayout implements sy7 {
             } else if (i == 1) {
                 f2 = velocityTracker.getYVelocity();
             } else {
-                hyc hycVar3 = (hyc) gyc.a.get(velocityTracker);
-                f2 = (hycVar3 == null || i != 26) ? 0.0f : hycVar3.c;
+                yie yieVar3 = (yie) xie.a.get(velocityTracker);
+                f2 = (yieVar3 == null || i != 26) ? 0.0f : yieVar3.c;
             }
             float f8 = f2 * (-nestedScrollView.getVerticalScrollFactorCompat());
             float signum = Math.signum(f8);
-            if (z2 || (signum != Math.signum(n92Var.a) && signum != 0.0f)) {
+            if (z2 || (signum != Math.signum(i92Var.a) && signum != 0.0f)) {
                 nestedScrollView.d.abortAnimation();
             }
             if (Math.abs(f8) >= iArr[0]) {
@@ -892,7 +892,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                     nestedScrollView.i((int) max);
                     f3 = max;
                 }
-                n92Var.a = f3;
+                i92Var.a = f3;
                 return true;
             }
         }
@@ -906,7 +906,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         if (action == 2 && this.x) {
             return true;
         }
-        int i = action & v28.d4;
+        int i = action & e38.d4;
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
@@ -1084,7 +1084,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
     @Override // android.view.ViewGroup
     public final boolean onRequestFocusInDescendants(int i, Rect rect) {
         if (i == 2) {
-            i = v28.N1;
+            i = e38.N1;
         } else if (i == 1) {
             i = 33;
         }
@@ -1097,29 +1097,29 @@ public class NestedScrollView extends FrameLayout implements sy7 {
 
     @Override // android.view.View
     public final void onRestoreInstanceState(Parcelable parcelable) {
-        if (!(parcelable instanceof py7)) {
+        if (!(parcelable instanceof az7)) {
             super.onRestoreInstanceState(parcelable);
             return;
         }
-        py7 py7Var = (py7) parcelable;
-        super.onRestoreInstanceState(py7Var.getSuperState());
-        this.R = py7Var;
+        az7 az7Var = (az7) parcelable;
+        super.onRestoreInstanceState(az7Var.getSuperState());
+        this.R = az7Var;
         requestLayout();
     }
 
     @Override // android.view.View
     public final Parcelable onSaveInstanceState() {
-        py7 py7Var = new py7(super.onSaveInstanceState());
-        py7Var.a = getScrollY();
-        return py7Var;
+        az7 az7Var = new az7(super.onSaveInstanceState());
+        az7Var.a = getScrollY();
+        return az7Var;
     }
 
     @Override // android.view.View
     public void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
-        oy7 oy7Var = this.V;
-        if (oy7Var != null) {
-            ((cn8) oy7Var).a.A0(!r0.s1);
+        zy7 zy7Var = this.V;
+        if (zy7Var != null) {
+            ((yn8) zy7Var).a.A0(!r0.s1);
         }
     }
 
@@ -1182,9 +1182,9 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                 velocityTracker.computeCurrentVelocity(1000, this.L);
                 int yVelocity = (int) velocityTracker.getYVelocity(this.M);
                 if (Math.abs(yVelocity) >= this.K) {
-                    if (e7f.a(edgeEffect) == 0.0f) {
+                    if (trg.a(edgeEffect) == 0.0f) {
                         int i = -yVelocity;
-                        if (e7f.a(edgeEffect2) == 0.0f) {
+                        if (trg.a(edgeEffect2) == 0.0f) {
                             float f2 = i;
                             if (!this.T.b(0.0f, f2)) {
                                 dispatchNestedFling(0.0f, f2, true);
@@ -1222,15 +1222,15 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                     int i2 = this.n - y;
                     float x = motionEvent.getX(findPointerIndex) / getWidth();
                     float height = i2 / getHeight();
-                    if (e7f.a(edgeEffect) != 0.0f) {
-                        b = -e7f.b(edgeEffect, -height, x);
-                        if (e7f.a(edgeEffect) == 0.0f) {
+                    if (trg.a(edgeEffect) != 0.0f) {
+                        b = -trg.b(edgeEffect, -height, x);
+                        if (trg.a(edgeEffect) == 0.0f) {
                             edgeEffect.onRelease();
                         }
                     } else {
-                        if (e7f.a(edgeEffect2) != 0.0f) {
-                            b = e7f.b(edgeEffect2, height, 1.0f - x);
-                            if (e7f.a(edgeEffect2) == 0.0f) {
+                        if (trg.a(edgeEffect2) != 0.0f) {
+                            b = trg.b(edgeEffect2, height, 1.0f - x);
+                            if (trg.a(edgeEffect2) == 0.0f) {
                                 edgeEffect2.onRelease();
                             }
                         }
@@ -1320,18 +1320,18 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         return rect.bottom + i >= getScrollY() && rect.top - i <= getScrollY() + i2;
     }
 
-    @Override // ry7
+    @Override // cz7
     public final void q(View view, View view2, int i, int i2) {
-        gh9 gh9Var = this.S;
+        ai9 ai9Var = this.S;
         if (i2 == 1) {
-            gh9Var.c = i;
+            ai9Var.c = i;
         } else {
-            gh9Var.b = i;
+            ai9Var.b = i;
         }
         A(2, i2);
     }
 
-    @Override // ry7
+    @Override // cz7
     public final void r(View view, int i, int i2, int[] iArr, int i3) {
         f(i, i2, i3, iArr, null);
     }
@@ -1428,17 +1428,17 @@ public class NestedScrollView extends FrameLayout implements sy7 {
 
     @Override // android.view.View
     public void setNestedScrollingEnabled(boolean z) {
-        qy7 qy7Var = this.T;
-        if (qy7Var.d) {
-            ViewGroup viewGroup = qy7Var.c;
-            WeakHashMap weakHashMap = b3d.a;
-            t2d.j(viewGroup);
+        bz7 bz7Var = this.T;
+        if (bz7Var.d) {
+            ViewGroup viewGroup = bz7Var.c;
+            WeakHashMap weakHashMap = sne.a;
+            kne.j(viewGroup);
         }
-        qy7Var.d = z;
+        bz7Var.d = z;
     }
 
-    public void setOnScrollChangeListener(oy7 oy7Var) {
-        this.V = oy7Var;
+    public void setOnScrollChangeListener(zy7 zy7Var) {
+        this.V = zy7Var;
     }
 
     public void setSmoothScrollingEnabled(boolean z) {
@@ -1630,7 +1630,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         EdgeEffect edgeEffect2 = this.e;
         if (i9 < 0) {
             if (z4) {
-                e7f.b(edgeEffect2, (-i8) / getHeight(), i3 / getWidth());
+                trg.b(edgeEffect2, (-i8) / getHeight(), i3 / getWidth());
                 if (motionEvent != null) {
                     getScrollFeedbackProvider().a.onScrollLimit(motionEvent.getDeviceId(), motionEvent.getSource(), i2, true);
                 }
@@ -1639,7 +1639,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
                 }
             }
         } else if (i9 > scrollRange && z4) {
-            e7f.b(edgeEffect, i8 / getHeight(), 1.0f - (i3 / getWidth()));
+            trg.b(edgeEffect, i8 / getHeight(), 1.0f - (i3 / getWidth()));
             if (motionEvent != null) {
                 z2 = false;
                 getScrollFeedbackProvider().a.onScrollLimit(motionEvent.getDeviceId(), motionEvent.getSource(), i2, false);
@@ -1682,7 +1682,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         if (i > 0) {
             return true;
         }
-        float a = e7f.a(edgeEffect) * getHeight();
+        float a = trg.a(edgeEffect) * getHeight();
         float abs = Math.abs(-i) * 0.35f;
         float f = this.a * 0.015f;
         return ((float) (Math.exp(1.7362676463664735d * Math.log((double) (abs / f))) * ((double) f))) < a;
@@ -1698,7 +1698,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
             int height = childAt.getHeight() + layoutParams.topMargin + layoutParams.bottomMargin;
             int height2 = (getHeight() - getPaddingTop()) - getPaddingBottom();
             int scrollY = getScrollY();
-            this.d.startScroll(getScrollX(), scrollY, 0, Math.max(0, Math.min(i2 + scrollY, Math.max(0, height - height2))) - scrollY, v28.Y3);
+            this.d.startScroll(getScrollX(), scrollY, 0, Math.max(0, Math.min(i2 + scrollY, Math.max(0, height - height2))) - scrollY, e38.Y3);
             if (z) {
                 A(2, 1);
             } else {
@@ -1720,7 +1720,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         if (getChildCount() <= 0) {
             super.addView(view, i);
         } else {
-            qac.g("ScrollView can host only one direct child");
+            dld.b("ScrollView can host only one direct child");
         }
     }
 
@@ -1729,7 +1729,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         if (getChildCount() <= 0) {
             super.addView(view, layoutParams);
         } else {
-            qac.g("ScrollView can host only one direct child");
+            dld.b("ScrollView can host only one direct child");
         }
     }
 
@@ -1738,7 +1738,7 @@ public class NestedScrollView extends FrameLayout implements sy7 {
         if (getChildCount() <= 0) {
             super.addView(view, i, layoutParams);
         } else {
-            qac.g("ScrollView can host only one direct child");
+            dld.b("ScrollView can host only one direct child");
         }
     }
 

@@ -15,7 +15,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class ContactsWidgetProvider extends AppWidgetProvider {
     public static void a(Context context, AppWidgetManager appWidgetManager, int i) {
@@ -35,12 +35,12 @@ public class ContactsWidgetProvider extends AppWidgetProvider {
             int i5 = sharedPreferences.getInt("account" + i, -1);
             if (i5 == -1) {
                 SharedPreferences.Editor edit = sharedPreferences.edit();
-                edit.putInt(bxb.i(i, "account"), yuc.w0);
+                edit.putInt(ayb.i(i, "account"), mfe.w0);
                 edit.putInt(TeXSymbolParser.TYPE_ATTR + i, 0).commit();
             }
             ArrayList arrayList = new ArrayList();
             if (i5 >= 0) {
-                qs7.a0(k5.a(i5).a).p0(i, 1, arrayList, null, null, false);
+                at7.b0(k5.a(i5).a).q0(i, 1, arrayList, null, null, false);
             }
             int ceil = (int) Math.ceil(arrayList.size() / 2.0f);
             if (i3 != 1 && ceil > 1) {
@@ -74,8 +74,8 @@ public class ContactsWidgetProvider extends AppWidgetProvider {
         for (int i = 0; i < iArr.length; i++) {
             int i2 = sharedPreferences.getInt("account" + iArr[i], -1);
             if (i2 >= 0) {
-                qs7 a0 = qs7.a0(k5.a(i2).a);
-                a0.a.b(new jq7(a0, iArr[i], (byte) 1));
+                at7 b0 = at7.b0(k5.a(i2).a);
+                b0.a.b(new rq7(b0, iArr[i], (byte) 1));
             }
             edit.remove("account" + iArr[i]);
             edit.remove(TeXSymbolParser.TYPE_ATTR + iArr[i]);

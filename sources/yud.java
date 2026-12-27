@@ -1,72 +1,77 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.R;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Color;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class yud extends c4 {
-    public static final Parcelable.Creator<yud> CREATOR = new msd((byte) 15);
-    public final int a;
-    public final IBinder b;
-    public final tx2 c;
-    public final boolean d;
-    public final boolean e;
+public abstract class yud {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final int[] b = {-16842910};
+    public static final int[] c = {R.attr.state_focused};
+    public static final int[] d = {R.attr.state_pressed};
+    public static final int[] e = {R.attr.state_checked};
+    public static final int[] f = new int[0];
+    public static final int[] g = new int[1];
 
-    public yud(int i, IBinder iBinder, tx2 tx2Var, boolean z, boolean z2) {
-        this.a = i;
-        this.b = iBinder;
-        this.c = tx2Var;
-        this.d = z;
-        this.e = z2;
+    public static void a(Context context, View view) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(lj9.j);
+        try {
+            if (!obtainStyledAttributes.hasValue(e38.B1)) {
+                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
+            }
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
     }
 
-    public final boolean equals(Object obj) {
-        Object n5gVar;
-        if (obj == null) {
-            return false;
+    public static int b(Context context, int i) {
+        ColorStateList d2 = d(context, i);
+        if (d2 != null && d2.isStateful()) {
+            return d2.getColorForState(b, d2.getDefaultColor());
         }
-        if (this == obj) {
-            return true;
+        ThreadLocal threadLocal = a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
         }
-        if (!(obj instanceof yud)) {
-            return false;
-        }
-        yud yudVar = (yud) obj;
-        if (!this.c.equals(yudVar.c)) {
-            return false;
-        }
-        Object obj2 = null;
-        IBinder iBinder = this.b;
-        if (iBinder == null) {
-            n5gVar = null;
-        } else {
-            int i = f5.b;
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            n5gVar = queryLocalInterface instanceof dv5 ? (dv5) queryLocalInterface : new n5g(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        IBinder iBinder2 = yudVar.b;
-        if (iBinder2 != null) {
-            int i2 = f5.b;
-            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            obj2 = queryLocalInterface2 instanceof dv5 ? (dv5) queryLocalInterface2 : new n5g(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        return lif.a(n5gVar, obj2);
+        context.getTheme().resolveAttribute(R.attr.disabledAlpha, typedValue, true);
+        float f2 = typedValue.getFloat();
+        return gr2.p(c(context, i), Math.round(Color.alpha(r4) * f2));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        nlf.f(parcel, 2, this.b);
-        nlf.k(parcel, 3, this.c, i);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        nlf.s(parcel, r);
+    public static int c(Context context, int i) {
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            return obtainStyledAttributes.getColor(0, 0);
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
+    }
+
+    public static ColorStateList d(Context context, int i) {
+        ColorStateList colorStateList;
+        int resourceId;
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = te.g(context, resourceId)) == null) {
+                colorStateList = obtainStyledAttributes.getColorStateList(0);
+            }
+            return colorStateList;
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
     }
 }

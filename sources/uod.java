@@ -1,90 +1,24 @@
 // default package
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
+import java.util.regex.Pattern;
+import org.telegram.messenger.voip.CallAudioDevice;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class uod extends yod {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public x26 d;
+public final class uod {
+    public static final Pattern d = Pattern.compile("\\s+");
+    public static final f16 e = f16.p(2, CallAudioDevice.NAME_AUTO, "none");
+    public static final f16 f = f16.p(3, "dot", "sesame", "circle");
+    public static final f16 g = f16.p(2, "filled", "open");
+    public static final f16 h = f16.p(3, "after", "before", "outside");
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    public uod() {
-        this.c = k();
-    }
-
-    private static WindowInsets k() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
-        }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
-        }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
-        return null;
-    }
-
-    @Override // yod
-    public ipd b() {
-        a();
-        ipd h2 = ipd.h(null, this.c);
-        x26[] x26VarArr = this.b;
-        fpd fpdVar = h2.a;
-        fpdVar.q(x26VarArr);
-        fpdVar.s(this.d);
-        return h2;
-    }
-
-    @Override // yod
-    public void f(x26 x26Var) {
-        this.d = x26Var;
-    }
-
-    @Override // yod
-    public void h(x26 x26Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(x26Var.a, x26Var.b, x26Var.c, x26Var.d);
-        }
-    }
-
-    public uod(ipd ipdVar) {
-        super(ipdVar);
-        this.c = ipdVar.g();
+    /* JADX WARN: Multi-variable type inference failed */
+    public uod(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

@@ -1,96 +1,50 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class rbc {
-    public final io a;
-    public final int b;
-    public final short[] d;
-    public short e;
-    public final MediaExtractor f;
-    public final MediaFormat g;
-    public final long h;
-    public final FfmpegAudioWaveformLoader k;
-    public final /* synthetic */ acc l;
-    public int c = 0;
-    public final Object i = new Object();
-    public boolean j = false;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class rbc extends x9c {
+    public TLRPC.DraftMessage draft;
+    private int flags;
+    public TLRPC.Peer peer;
+    public TLRPC.Peer saved_peer_id;
+    public int top_msg_id;
 
-    public rbc(acc accVar, String str, int i) {
-        this.l = accVar;
-        this.a = new io(accVar, 0L, 600L, k93.h);
-        int i2 = 0;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.f = mediaExtractor;
-        String str2 = null;
-        try {
-            mediaExtractor.setDataSource(str);
-            int trackCount = mediaExtractor.getTrackCount();
-            while (true) {
-                if (i2 < trackCount) {
-                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
-                    str2 = trackFormat.getString("mime");
-                    if (str2 != null && str2.startsWith("audio/")) {
-                        this.f.selectTrack(i2);
-                        this.g = trackFormat;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-            MediaFormat mediaFormat = this.g;
-            if (mediaFormat != null) {
-                this.h = mediaFormat.getLong("durationUs") / 1000000;
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-        int min = Math.min(Math.round((((this.h * 1000) / Math.min(accVar.h != null ? r8.e : !accVar.s.isEmpty() ? accVar.getBaseDuration() : accVar.I ? accVar.L : this.h * 1000, accVar.getMaxScrollDuration())) * i) / Math.round(cn.O(3.3333f))), 4000);
-        this.b = min;
-        this.d = new short[min];
-        if (this.h <= 0 || this.g == null) {
-            return;
-        }
-        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
-            this.k = new FfmpegAudioWaveformLoader(str, min, new aib(this, (byte) 7));
-        } else {
-            Utilities.h.b(new tsb(this, (byte) 23));
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateDraftMessage";
     }
 
-    public final void a() {
-        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
-        if (ffmpegAudioWaveformLoader != null) {
-            ffmpegAudioWaveformLoader.destroy();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
-        Utilities.h.a(new tsb(this, (byte) 23));
-        synchronized (this.i) {
-            this.j = true;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        this.draft = TLRPC.DraftMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final void b(short[] sArr, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = this.c + i2;
-            short[] sArr2 = this.d;
-            if (i3 >= sArr2.length) {
-                break;
-            }
-            sArr2[i3] = sArr[i2];
-            short s = this.e;
-            short s2 = sArr[i2];
-            if (s < s2) {
-                this.e = s2;
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-302247650);
+        int flag = TLObject.setFlag(this.flags, 2, this.saved_peer_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-        this.c += i;
-        this.l.invalidate();
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
+        this.draft.serializeToStream(outputSerializedData);
     }
 }

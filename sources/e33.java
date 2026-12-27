@@ -1,62 +1,53 @@
 // default package
 
-import java.util.Timer;
-import java.util.TimerTask;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class e33 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class e33 implements co9 {
+    public final /* synthetic */ krd a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ h33 c;
 
-    public /* synthetic */ e33(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public e33(h33 h33Var, krd krdVar, Context context) {
+        this.c = h33Var;
+        this.a = krdVar;
+        this.b = context;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                try {
-                    ((Timer) ((w62) this.c).h).cancel();
-                    ((w62) this.c).h = null;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-                Utilities.g.b(new yz2((w62) this.c, (String) this.b, (byte) 3));
-                return;
-            case 1:
-                a56 a56Var = (a56) this.c;
-                try {
-                    a56Var.f.cancel();
-                    a56Var.f = null;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                }
-                cn.g3(new z46(this, (String) this.b, (byte) 0));
-                return;
-            case 2:
-                synchronized (((MediaController) this.c).u1) {
-                    cn.g3(new ht6((Object) this, this.b, (byte) 17));
-                }
-                return;
-            default:
-                ez2 ez2Var = (ez2) this.c;
-                try {
-                    ez2Var.n.cancel();
-                    ez2Var.n = null;
-                } catch (Exception e3) {
-                    rk4.g(e3, true);
-                }
-                String str = (String) this.b;
-                ez2Var.getClass();
-                cn.g3(new qy9(ez2Var, str, (byte) 19));
-                return;
+    @Override // co9
+    public final void e(int i, View view) {
+        TLRPC.TL_help_country tL_help_country;
+        h33 h33Var = this.c;
+        mz4 mz4Var = h33Var.b2;
+        HashMap hashMap = h33Var.d2;
+        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) h33Var.X1.G(i - 1).H) == null) {
+            return;
         }
+        boolean z = false;
+        if (hashMap.containsKey(tL_help_country.iso2)) {
+            mz4Var.c((cp5) hashMap.remove(tL_help_country.iso2));
+        } else {
+            int size = hashMap.size();
+            int i2 = h33Var.g2;
+            if (size >= i2) {
+                w50.w(qo6.a0(null, null, 2131746676, Integer.valueOf(i2)), new x51(h33Var.h2, this.a), R.raw.info, 36);
+                return;
+            }
+            cp5 cp5Var = new cp5(this.b, tL_help_country);
+            cp5Var.setOnClickListener(new b33(h33Var, (byte) 4));
+            mz4Var.a(cp5Var);
+            hashMap.put(tL_help_country.iso2, cp5Var);
+            z = true;
+        }
+        if (view instanceof ala) {
+            ((ala) view).c(z, true);
+        }
+        h33Var.X1.O(true);
+        h33Var.Y1.c(hashMap.size(), true);
     }
 }

@@ -1,34 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class f4d extends AnimatorListenerAdapter {
-    public boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ o4d d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class f4d extends TLMethod {
+    private int flags;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public boolean revoke;
 
-    public f4d(o4d o4dVar, View view, float f) {
-        this.d = o4dVar;
-        this.b = view;
-        this.c = f;
+    public static f4d a(int i, NativeByteBuffer nativeByteBuffer) {
+        return (f4d) TLObject.TLdeserialize("messages.deleteMessages", -443640366 != i ? null : new f4d(), (InputSerializedData) nativeByteBuffer, i, false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ukc.a(inputSerializedData, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        if (this.a) {
-            return;
-        }
-        this.d.F(this.b, this.c);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteMessages";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.revoke = TLObject.hasFlag(readInt32, 1);
+        this.id = Vector.deserializeInt(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-443640366);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

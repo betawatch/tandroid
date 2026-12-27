@@ -1,45 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vl8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ em8 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
 
-    public /* synthetic */ vl8(em8 em8Var, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class vl8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ fn8 c;
+
+    public /* synthetic */ vl8(fn8 fn8Var, boolean z, byte b) {
         this.a = b;
-        this.b = em8Var;
+        this.c = fn8Var;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float hideInterfaceAlpha;
         byte b = this.a;
-        em8 em8Var = this.b;
+        boolean z = this.b;
+        fn8 fn8Var = this.c;
         switch (b) {
             case 0:
-                jm8 jm8Var = em8Var.x;
-                fm8 fm8Var = jm8Var.u1;
-                if (fm8Var != null) {
-                    nvb nvbVar = ((evb) fm8Var).d;
-                    nvbVar.c1 = false;
-                    nvbVar.U();
+                if (!z) {
+                    fn8Var.V2.setVisibility(8);
+                    fn8Var.V2.k();
+                    break;
                 }
-                jm8Var.W0(false);
-                jm8Var.L2 = true;
-                jm8Var.o0.E(true);
-                break;
-            case 1:
-                jm8 jm8Var2 = em8Var.x;
-                jm8Var2.x3 = true;
-                jm8Var2.setActive(false);
-                break;
-            case 2:
-                jm8 jm8Var3 = em8Var.x;
-                jm8Var3.x3 = true;
-                jm8Var3.setActive(false);
                 break;
             default:
-                ((evb) em8Var.x.u1).g(false);
+                qtb qtbVar = fn8Var.g0;
+                b6 b6Var = fn8Var.c0;
+                ImageView imageView = fn8Var.b0;
+                ImageView imageView2 = fn8Var.a0;
+                cn8 cn8Var = fn8Var.S0;
+                fn8Var.H3 = z ? 1.0f : 0.0f;
+                cn8Var.setTranslationY((-an.M(8.0f)) * fn8Var.H3);
+                cn8Var.setAlpha(1.0f - fn8Var.H3);
+                imageView2.setTranslationY((-an.M(8.0f)) * fn8Var.H3);
+                imageView2.setAlpha(1.0f - fn8Var.H3);
+                imageView.setTranslationY((-an.M(8.0f)) * fn8Var.H3);
+                imageView.setAlpha(1.0f - fn8Var.H3);
+                b6Var.setTranslationY((-an.M(8.0f)) * fn8Var.H3);
+                b6Var.setAlpha((1.0f - fn8Var.H3) * fn8Var.I2);
+                hm8 hm8Var = fn8Var.A1;
+                if (hm8Var != null) {
+                    hm8Var.setTranslationY(an.M(8.0f) * fn8Var.H3);
+                    fn8Var.A1.setAlpha(1.0f - fn8Var.H3);
+                }
+                if (qtbVar != null) {
+                    qtbVar.setTranslationY((-an.M(8.0f)) * fn8Var.H3);
+                    qtbVar.setAlpha(1.0f - fn8Var.H3);
+                }
+                fn8Var.o0.setAlpha(1.0f - fn8Var.H3);
+                bn8 bn8Var = fn8Var.u1;
+                float f = bn8Var != null ? ((vvb) bn8Var).d.Z : 0.0f;
+                hideInterfaceAlpha = fn8Var.getHideInterfaceAlpha();
+                hm8 hm8Var2 = fn8Var.h0;
+                if (hm8Var2 != null) {
+                    hm8Var2.setAlpha((1.0f - fn8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                ImageView imageView3 = fn8Var.r0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - fn8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                hm8 hm8Var3 = fn8Var.t0;
+                if (hm8Var3 != null) {
+                    hm8Var3.setAlpha((1.0f - fn8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                yl8 yl8Var = fn8Var.F1;
+                if (yl8Var != null) {
+                    yl8Var.setAlpha(1.0f - fn8Var.H3);
+                    fn8Var.invalidate();
+                }
+                fn8Var.G0.invalidate();
                 break;
         }
     }

@@ -1,23 +1,27 @@
 // default package
 
-import android.util.Log;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class xef {
-    public static void a(Exception exc, String str, Object... objArr) {
-        if (Log.isLoggable("Vision", 6)) {
-            if (Log.isLoggable("Vision", 3)) {
-                Log.e("Vision", String.format(str, objArr), exc);
-                return;
-            }
-            String format = String.format(str, objArr);
-            String valueOf = String.valueOf(exc);
-            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
-            sb.append(format);
-            sb.append(": ");
-            sb.append(valueOf);
-            Log.e("Vision", sb.toString());
-        }
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public xef(int i) {
+        this.a = i;
     }
+
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(l8b l8bVar, boolean z);
+
+    public abstract void d(udf udfVar);
 }

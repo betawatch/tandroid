@@ -1,41 +1,26 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ejb extends hm2 {
-    public static final /* synthetic */ sp4 h;
-    public static final /* synthetic */ sp4 n;
-    public long[] f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ejb extends rx1 {
+    public final /* synthetic */ boolean je;
+    public final /* synthetic */ njb ke;
 
-    static {
-        hg4 hg4Var = new hg4(ejb.class, "StaticChunkOffsetBox.java");
-        h = hg4Var.e(hg4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
-        n = hg4Var.e(hg4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ejb(njb njbVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.ke = njbVar;
+        this.je = z;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = rie.a(ldf.g(byteBuffer));
-        this.f = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.f[i] = ldf.g(byteBuffer);
+    @Override // rx1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.je) {
+            return;
         }
-    }
-
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.f.length);
-        for (long j : this.f) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.f.length << 2) + 8;
+        this.ke.show();
     }
 }

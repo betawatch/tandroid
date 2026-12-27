@@ -1,31 +1,54 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class t09 implements n09 {
+    public static final p09 a;
+    public static final /* synthetic */ t09[] b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class t09 extends lo9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a19 b;
+    static {
+        p09 p09Var = new p09();
+        a = p09Var;
+        b = new t09[]{p09Var, new t09() { // from class: q09
+            @Override // n09
+            public final boolean apply(Object obj) {
+                return false;
+            }
 
-    public /* synthetic */ t09(a19 a19Var, byte b) {
-        this.a = b;
-        this.b = a19Var;
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new t09() { // from class: r09
+            @Override // n09
+            public final boolean apply(Object obj) {
+                return obj == null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new t09() { // from class: s09
+            @Override // n09
+            public final boolean apply(Object obj) {
+                return obj != null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        a19 a19Var = this.b;
-        switch (b) {
-            case 0:
-                a19Var.b.invalidate();
-                a19Var.z0();
-                break;
-            default:
-                a19Var.b.invalidate();
-                a19Var.z0();
-                break;
-        }
+    public static t09 valueOf(String str) {
+        return (t09) Enum.valueOf(t09.class, str);
+    }
+
+    public static t09[] values() {
+        return (t09[]) b.clone();
     }
 }

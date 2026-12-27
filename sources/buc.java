@@ -1,122 +1,31 @@
 // default package
 
-import sun.misc.Unsafe;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class buc extends duc {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class buc extends TLMethod {
+    public String phone_number;
+    public TLRPC.TL_codeSettings settings;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ buc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // duc
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (euc.g) {
-                    break;
-                } else if (((byte) ((euc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & v28.d4)) != 0) {
-                }
-                break;
-            default:
-                if (euc.g) {
-                    break;
-                } else if (((byte) ((euc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & v28.d4)) != 0) {
-                }
-                break;
-        }
-        return euc.e(j, obj);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.sendChangePhoneCode";
     }
 
-    @Override // duc
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // duc
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // duc
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!euc.g) {
-                    euc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    euc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!euc.g) {
-                    euc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    euc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // duc
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!euc.g) {
-                    euc.l(j, obj, b);
-                    break;
-                } else {
-                    euc.k(j, obj, b);
-                    break;
-                }
-            default:
-                if (!euc.g) {
-                    euc.l(j, obj, b);
-                    break;
-                } else {
-                    euc.k(j, obj, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // duc
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // duc
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // duc
-    public final boolean i() {
-        byte b = this.b;
-        return false;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2108208411);
+        outputSerializedData.writeString(this.phone_number);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

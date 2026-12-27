@@ -1,34 +1,42 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class wma implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ epa b;
-    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+    public final /* synthetic */ fna b;
 
-    public /* synthetic */ wma(epa epaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public /* synthetic */ wma(fna fnaVar, byte b) {
         this.a = b;
-        this.b = epaVar;
-        this.c = tL_updateNewMessage;
+        this.b = fnaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        epa epaVar = this.b;
+        fna fnaVar = this.b;
         switch (b) {
             case 0:
-                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                fnaVar.W0(false);
                 break;
             case 1:
-                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                fnaVar.W0(true);
+                break;
+            case 2:
+                geb gebVar = new geb(fnaVar.getContext(), fnaVar.S1, fnaVar.T1, fnaVar.K0, null);
+                long j = fnaVar.W1.id;
+                String str = fnaVar.Z1;
+                gebVar.r3 = true;
+                sgb.v(gebVar.a, false).H(j, new pu9(gebVar, str, (byte) 15));
+                break;
+            case 3:
+                t10.X0(fnaVar.K0, fnaVar.getContext(), fnaVar.W1);
+                break;
+            case 4:
+                new mib(fnaVar.getContext(), fnaVar.K0).show();
                 break;
             default:
-                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                fnaVar.dismiss();
                 break;
         }
     }

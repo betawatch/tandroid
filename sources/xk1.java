@@ -1,102 +1,287 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.VelocityTracker;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xk1 implements z6c {
-    public final /* synthetic */ yk1 a;
+public final /* synthetic */ class xk1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public xk1(yk1 yk1Var) {
-        this.a = yk1Var;
+    public /* synthetic */ xk1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // z6c
-    public final boolean a() {
-        return this.a.N;
-    }
-
-    @Override // z6c
-    public final ColorFilter b() {
-        return d7c.p3;
-    }
-
-    @Override // z6c
-    public final Paint c(String str) {
-        return str.equals("paintDivider") ? this.a.C0 : d7c.W0(str);
-    }
-
-    @Override // z6c
-    public final mqa d() {
-        return d7c.X;
-    }
-
-    @Override // z6c
-    public final boolean e() {
-        return xwa.B0;
-    }
-
-    @Override // z6c
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override // z6c
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // z6c
-    public final Drawable getDrawable(String str) {
-        yk1 yk1Var = this.a;
-        Drawable drawable = yk1Var.B0;
-        Drawable drawable2 = yk1Var.A0;
-        if (str.equals("drawableMsgIn")) {
-            return yk1Var.w0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        wde wdeVar;
+        wn1 wn1Var;
+        xqd xqdVar;
+        TLRPC.Message message;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.WebPage webPage;
+        TLRPC.Chat O0;
+        mz1 mz1Var;
+        byte b = this.a;
+        byte b2 = 2;
+        vh7 vh7Var = null;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((fl1) obj2).l0((String) obj);
+                break;
+            case 1:
+                jm1 jm1Var = (jm1) obj2;
+                opc opcVar = (opc) obj;
+                jm1Var.t0 = opcVar;
+                if (opcVar != null) {
+                    jm1Var.u0 = opcVar.level;
+                }
+                cee ceeVar = jm1Var.a1;
+                if (ceeVar != null && (wdeVar = ceeVar.j3) != null) {
+                    wdeVar.O(true);
+                    break;
+                }
+                break;
+            case 2:
+                ((jm1) obj2).E((TLRPC.TL_payments_starsRevenueStats) obj);
+                break;
+            case 3:
+                mm1 mm1Var = (mm1) obj2;
+                lm1 lm1Var = (lm1) obj;
+                wf2 wf2Var = mm1Var.a;
+                lm1 lm1Var2 = mm1Var.E;
+                if (lm1Var == lm1Var2) {
+                    lm1Var2.n.c(false);
+                    lm1 lm1Var3 = mm1Var.E;
+                    if (!lm1Var3.g) {
+                        TLObject tLObject = lm1Var3.o;
+                        wf2 wf2Var2 = mm1Var.a;
+                        if (wf2Var2.getDelegate() != null) {
+                            wf2Var2.getDelegate().F1(wf2Var2, tLObject, true);
+                        }
+                    } else if (wf2Var.getDelegate() != null) {
+                        wf2Var.getDelegate().k2();
+                    }
+                }
+                mm1Var.E = null;
+                mm1Var.F = null;
+                mm1Var.A = false;
+                mm1Var.z = false;
+                mm1Var.x.c(false);
+                VelocityTracker velocityTracker = mm1Var.C;
+                if (velocityTracker != null) {
+                    velocityTracker.recycle();
+                    mm1Var.C = null;
+                    break;
+                }
+                break;
+            case 4:
+                zn1 zn1Var = (zn1) obj2;
+                if (zn1Var.g0 == ((vh7) obj) && (wn1Var = zn1Var.o0) != null) {
+                    wn1Var.w0(zn1Var);
+                    break;
+                }
+                break;
+            case 5:
+                rx1 rx1Var = (rx1) obj2;
+                xqd[] xqdVarArr = (xqd[]) obj;
+                if (!rx1Var.sc && (xqdVar = xqdVarArr[0]) != null) {
+                    xqdVarArr[0] = null;
+                    if (rx1Var.C0 == xqdVar) {
+                        rx1Var.C0 = null;
+                    }
+                    an.F2(xqdVar);
+                    break;
+                }
+                break;
+            case 6:
+                rx1 rx1Var2 = (rx1) obj2;
+                wf2 wf2Var3 = (wf2) obj;
+                wf2Var3.getLocationInWindow(new int[2]);
+                rx1Var2.S1.setTranslationY(wf2Var3.getTimeY() + ((r0[1] - r1.getTop()) - an.M(120.0f)));
+                rx1Var2.S1.q(0.0f, ((((-an.M(16.0f)) + r0[0]) + wf2Var3.X9) + wf2Var3.V9) - (wf2Var3.Y9 / 2.0f));
+                rx1Var2.S1.y();
+                break;
+            case 7:
+                ((rx1) obj2).B9((o3c) obj);
+                break;
+            case 8:
+                ((yw0) obj2).a((TLRPC.User) obj);
+                break;
+            case 9:
+                rx1 rx1Var3 = (rx1) obj2;
+                rx1Var3.getClass();
+                rx1Var3.presentFragment(ProfileActivity.m3(((TLRPC.User[]) obj)[0].id));
+                break;
+            case 10:
+                ((rx1) obj2).Oa((y66) obj);
+                break;
+            case 11:
+                rx1 rx1Var4 = (rx1) obj2;
+                g31.r(rx1Var4.getParentActivity(), Uri.parse(((o1c) obj).url), rx1Var4.E8 == 0, false);
+                break;
+            case 12:
+                ((rx1) obj2).G9((ebd) obj);
+                break;
+            case 13:
+                rx1 rx1Var5 = (rx1) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                rx1Var5.getClass();
+                if (tL_error.text.startsWith("SLOWMODE_WAIT_")) {
+                    dl.t0(qo6.M0(2131744829, null), rx1Var5);
+                    break;
+                } else if (tL_error.text.equals("CHAT_SEND_MEDIA_FORBIDDEN")) {
+                    dl.t0(qo6.M0(2131753908, null), rx1Var5);
+                    break;
+                } else {
+                    dl.t0(tL_error.text, rx1Var5);
+                    break;
+                }
+            case 14:
+                rx1 rx1Var6 = (rx1) obj2;
+                int[] iArr = (int[]) obj;
+                if (iArr[0] != 0) {
+                    rx1Var6.getConnectionsManager().cancelRequest(iArr[0], true);
+                    iArr[0] = 0;
+                    break;
+                }
+                break;
+            case 15:
+                ((rx1) obj2).G6((fr1) obj);
+                break;
+            case 16:
+                ((rx1) obj2).La((TLRPC.Chat) obj);
+                break;
+            case 17:
+                fv6 fv6Var = (fv6) obj2;
+                o oVar = (o) obj;
+                if (fv6Var.m() == 1 && fv6Var.n(0) != null && ((ArrayList) fv6Var.n(0)).size() == 1) {
+                    vh7Var = (vh7) ((ArrayList) fv6Var.n(0)).get(0);
+                }
+                if (vh7Var != null && (message = vh7Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null && webPage.attributes != null) {
+                    for (int i = 0; i < vh7Var.k.media.webpage.attributes.size(); i++) {
+                        TLRPC.WebPageAttribute webPageAttribute = vh7Var.k.media.webpage.attributes.get(i);
+                        if ((webPageAttribute instanceof TLRPC.TL_webPageAttributeStory) && ((TLRPC.TL_webPageAttributeStory) webPageAttribute).storyItem != null) {
+                            an.h3(new xk1(oVar, vh7Var.k.media.webpage, (byte) 18));
+                            break;
+                        }
+                    }
+                }
+                an.h3(new tq1(oVar, (byte) 4));
+                break;
+            case 18:
+                ((o) obj2).a(Boolean.TRUE, (TLRPC.WebPage) obj);
+                break;
+            case 19:
+                rx1 rx1Var7 = (rx1) obj2;
+                View view = (View) obj;
+                if (rx1Var7.getParentActivity() != null) {
+                    rx1Var7.d1.setPadding(an.M(7.33f), 0, an.M(7.33f), 0);
+                    rx1Var7.d1.l(rx1Var7.P, null);
+                    rx1Var7.d1.s(16.0f);
+                    rx1Var7.d1.r(true);
+                    rx1Var7.d1.v(qo6.M0(2131753057, null));
+                    rx1Var7.d1.p(0.0f, 96.0f);
+                    rx1Var7.d1.setTranslationY(an.M(10.0f) + ((view.getTop() - rx1Var7.jb) - rx1Var7.q1.getHeight()));
+                    rx1Var7.q1.addView(rx1Var7.d1, tzg.e(-1, 100, 87));
+                    ns5 ns5Var = rx1Var7.d1;
+                    ns5Var.u0 = new b10(rx1Var7, b2);
+                    ns5Var.y();
+                    ps5.x.b();
+                    break;
+                }
+                break;
+            case 20:
+                ((rx1) obj2).q1.removeView((wu1) obj);
+                break;
+            case 21:
+                vh7 vh7Var2 = (vh7) obj;
+                rx1 rx1Var8 = ((ts1) obj2).s;
+                SparseArray[] sparseArrayArr = rx1Var8.L6;
+                vh7 vh7Var3 = (vh7) sparseArrayArr[0].get(vh7Var2.i1());
+                if (vh7Var3 != null && vh7Var3 != vh7Var2) {
+                    vh7 vh7Var4 = (vh7) sparseArrayArr[0].get(vh7Var2.i1());
+                    vh7Var4.k.reactions = vh7Var2.k.reactions;
+                    vh7Var2 = vh7Var4;
+                }
+                rx1Var8.rd(vh7Var2, true);
+                fm9.f();
+                break;
+            case 22:
+                zn1 zn1Var2 = (zn1) obj;
+                rx1 rx1Var9 = ((tv1) ((qv1) obj2).f).a.U;
+                int i2 = rx1.Yd;
+                rx1Var9.sb();
+                zn1Var2.getMessageObject().r = false;
+                zn1Var2.invalidate();
+                break;
+            case 23:
+                ns5 ns5Var2 = (ns5) obj;
+                rx1 rx1Var10 = ((bx1) obj2).a;
+                rx1Var10.q1.removeView(ns5Var2);
+                if (ns5Var2 == rx1Var10.T1) {
+                    rx1Var10.T1 = null;
+                    break;
+                }
+                break;
+            case 24:
+                Long l = (Long) obj;
+                rx1 rx1Var11 = ((vw1) obj2).U2.a;
+                String str = (l.longValue() >= 0 || (O0 = rx1Var11.getMessagesController().O0(Long.valueOf(-l.longValue()))) == null) ? "" : O0.title;
+                w50.w(TextUtils.isEmpty(str) ? qo6.M0(2131745744, null) : qo6.a0(null, null, 2131745745, str), x51.b0(rx1Var11), R.raw.contact_check, 36);
+                break;
+            case 25:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
+                float f = ChatActivityEnterView.s9;
+                ((fy1) obj).run();
+                y6h.c(chatActivityEnterView.U, chatActivityEnterView.I3);
+                break;
+            case 26:
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) obj2;
+                TLRPC.TL_document tL_document = (TLRPC.TL_document) obj;
+                float f2 = ChatActivityEnterView.s9;
+                if (chatActivityEnterView2.T3 == tL_document && (mz1Var = chatActivityEnterView2.i1) != null && mz1Var.getVisibility() == 0) {
+                    chatActivityEnterView2.C5 = true;
+                    chatActivityEnterView2.H1();
+                    chatActivityEnterView2.C5 = false;
+                    break;
+                }
+                break;
+            case 27:
+                ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) obj2;
+                float f3 = ChatActivityEnterView.s9;
+                dl.I(chatActivityEnterView3.G3, chatActivityEnterView3.H3.a(), new mgf(obj, (byte) 17), chatActivityEnterView3.N4);
+                break;
+            case 28:
+                ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) obj2;
+                y66 y66Var = (y66) obj;
+                float f4 = ChatActivityEnterView.s9;
+                if (chatActivityEnterView4.Q8 == y66Var) {
+                    chatActivityEnterView4.Q8 = null;
+                    break;
+                }
+                break;
+            default:
+                ChatActivityEnterView chatActivityEnterView5 = (ChatActivityEnterView) obj2;
+                float f5 = ChatActivityEnterView.s9;
+                chatActivityEnterView5.setFieldText((CharSequence) obj);
+                chatActivityEnterView5.d0 = null;
+                break;
         }
-        if (str.equals("drawableMsgInSelected")) {
-            return yk1Var.x0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return yk1Var.y0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return yk1Var.z0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(h(d7c.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        }
-        if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(h(d7c.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        }
-        z6c z6cVar = yk1Var.u0;
-        return z6cVar != null ? z6cVar.getDrawable(str) : d7c.R0(str);
-    }
-
-    @Override // z6c
-    public final int h(int i) {
-        yk1 yk1Var = this.a;
-        SparseIntArray sparseIntArray = yk1Var.v0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        z6c z6cVar = yk1Var.u0;
-        return z6cVar != null ? z6cVar.h(i) : d7c.v0(null, i, false);
-    }
-
-    @Override // z6c
-    public final int j(int i) {
-        return h(i);
-    }
-
-    @Override // z6c
-    public final void i(int i, int i2) {
     }
 }

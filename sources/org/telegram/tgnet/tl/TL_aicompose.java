@@ -8,17 +8,17 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public class TL_aicompose {
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class AiComposeTone extends TLObject {
         public long emoji_id;
         public String title;
 
         public static AiComposeTone TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (AiComposeTone) TLObject.TLdeserialize(AiComposeTone.class, fromConstructor(i), inputSerializedData, i, z);
+            return (AiComposeTone) TLObject.TLdeserialize((Class<AiComposeTone>) AiComposeTone.class, fromConstructor(i), inputSerializedData, i, z);
         }
 
         private static AiComposeTone fromConstructor(int i) {
@@ -32,10 +32,10 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class InputAiComposeTone extends TLObject {
         public static InputAiComposeTone TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (InputAiComposeTone) TLObject.TLdeserialize(InputAiComposeTone.class, fromConstructor(i), inputSerializedData, i, z);
+            return (InputAiComposeTone) TLObject.TLdeserialize((Class<InputAiComposeTone>) InputAiComposeTone.class, fromConstructor(i), inputSerializedData, i, z);
         }
 
         public static boolean equals(InputAiComposeTone inputAiComposeTone, InputAiComposeTone inputAiComposeTone2) {
@@ -100,13 +100,13 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_aiComposeTone extends AiComposeTone {
         public static final int constructor = -805945687;
         public long access_hash;
         public long author_id;
         public boolean creator;
-        public aiComposeToneExample example_english;
+        public j1c example_english;
         public int flags;
         public long id;
         public int installs_count;
@@ -135,7 +135,8 @@ public class TL_aicompose {
                 this.author_id = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.example_english = aiComposeToneExample.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                int readInt322 = inputSerializedData.readInt32(z);
+                this.example_english = (j1c) TLObject.TLdeserialize("aiComposeToneExample", -237623060 != readInt322 ? null : new j1c(), inputSerializedData, readInt322, z);
             }
         }
 
@@ -167,7 +168,7 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_aiComposeToneDefault extends AiComposeTone {
         public static final int constructor = -1683135468;
         public String tone;
@@ -188,7 +189,7 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_tones extends Tones {
         public static final int constructor = 1822232318;
         public long hash;
@@ -197,8 +198,8 @@ public class TL_aicompose {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.tones = Vector.deserialize(inputSerializedData, new q0c((byte) 18), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
+            this.tones = Vector.deserialize(inputSerializedData, new cld((byte) 20), z);
+            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -210,12 +211,12 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class Tones extends TLObject {
         public ArrayList<TLRPC.User> users = new ArrayList<>();
 
         public static Tones TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (Tones) TLObject.TLdeserialize(Tones.class, fromConstructor(i), inputSerializedData, i, z);
+            return (Tones) TLObject.TLdeserialize((Class<Tones>) Tones.class, fromConstructor(i), inputSerializedData, i, z);
         }
 
         private static Tones fromConstructor(int i) {
@@ -229,79 +230,7 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class aiComposeToneExample extends TLObject {
-        public static final int constructor = -237623060;
-        public TLRPC.TL_textWithEntities from;
-        public TLRPC.TL_textWithEntities to;
-
-        public static aiComposeToneExample TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (aiComposeToneExample) TLObject.TLdeserialize(aiComposeToneExample.class, i == -237623060 ? new aiComposeToneExample() : null, inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.from = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.to = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.from.serializeToStream(outputSerializedData);
-            this.to.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class inputAiComposeStyle extends TLObject {
-        public static final int constructor = -1474231824;
-        public boolean emojify;
-        public int flags;
-        public boolean proofread;
-        public String to_lang;
-        public InputAiComposeTone tone;
-
-        public static inputAiComposeStyle TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (inputAiComposeStyle) TLObject.TLdeserialize(inputAiComposeStyle.class, i == -1474231824 ? new inputAiComposeStyle() : null, inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.emojify = TLObject.hasFlag(readInt32, 4);
-            this.proofread = TLObject.hasFlag(this.flags, 8);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.tone = InputAiComposeTone.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.to_lang = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.tone != null);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.to_lang != null);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.emojify);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 8, this.proofread);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.tone.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.to_lang);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class inputAiComposeToneDefault extends InputAiComposeTone {
         public static final int constructor = 535407039;
         public String tone;
@@ -318,7 +247,7 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class inputAiComposeToneID extends InputAiComposeTone {
         public static final int constructor = 125026432;
         public long access_hash;
@@ -338,7 +267,7 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class inputAiComposeToneSingleUse extends InputAiComposeTone {
         public static final int constructor = 235681199;
         public String custom_prompt;
@@ -355,7 +284,7 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class inputAiComposeToneSlug extends InputAiComposeTone {
         public static final int constructor = 530584407;
         public String slug;
@@ -372,7 +301,7 @@ public class TL_aicompose {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_tonesNotModified extends Tones {
         public static final int constructor = -1040948989;
 

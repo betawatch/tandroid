@@ -1,163 +1,158 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public abstract class tif {
-    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        String b;
-        do {
-            b = b(bufferedInputStream, arrayList);
-            if (b == null) {
-                fv3.e("Unexpected EOF in header");
-                return null;
-            }
-        } while (b.startsWith("#"));
-        return b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class tif extends kbf implements List, RandomAccess, j$.util.List {
+    public static final fif n = new fif(dkf.w, 0);
+
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0082, code lost:
-    
-        return r0.toString();
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        StringBuilder sb = new StringBuilder();
-        while (true) {
-            bufferedInputStream.mark(1);
-            int read = bufferedInputStream.read();
-            if (read == -1) {
-                if (sb.length() == 0) {
-                    return null;
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
                 }
-                return sb.toString();
-            }
-            if (Character.isWhitespace(read)) {
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else if (read == 35) {
-                StringBuilder sb2 = new StringBuilder();
+                fif listIterator = listIterator(0);
+                Iterator it = list.iterator();
                 while (true) {
-                    int read2 = bufferedInputStream.read();
-                    if (read2 == -1 || read2 == 10) {
-                        break;
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
                     }
-                    if (read2 != 13) {
-                        sb2.append((char) read2);
-                    }
-                }
-                arrayList.add(sb2.toString());
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else {
-                sb.append((char) read);
-                while (true) {
-                    bufferedInputStream.mark(1);
-                    int read3 = bufferedInputStream.read();
-                    if (read3 == -1 || Character.isWhitespace(read3)) {
-                        break;
-                    }
-                    if (read3 == 35) {
-                        bufferedInputStream.reset();
-                        return sb.toString();
-                    }
-                    sb.append((char) read3);
                 }
             }
         }
+        return false;
     }
 
-    public static int c(String str, String str2) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt > 0) {
-                return parseInt;
-            }
-            throw new IOException("Invalid " + str2 + ": " + parseInt);
-        } catch (NumberFormatException e) {
-            throw new IOException(jz6.o("Invalid ", str2, ": ", str), e);
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
+        return i;
     }
 
-    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
-        String b = b(bufferedInputStream, arrayList);
-        if (!"P5".equals(b)) {
-            fv3.e(y50.i("Not a binary PGM (P5), got: ", b));
-            return null;
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        int c = c(a(bufferedInputStream, arrayList), "width");
-        int c2 = c(a(bufferedInputStream, arrayList), "height");
-        int c3 = c(a(bufferedInputStream, arrayList), "maxval");
-        if (c3 != 255) {
-            fv3.e(bxb.i(c3, "Only 8-bit PGM supported (maxval=255), got: "));
-            return null;
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
-        int rowBytes = createBitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * c2];
-        ByteBuffer wrap = ByteBuffer.wrap(bArr);
-        byte[] bArr2 = new byte[c];
-        int i = 0;
-        for (int i2 = 0; i2 < c2; i2++) {
-            int i3 = 0;
-            while (i3 < c) {
-                int read = bufferedInputStream.read(bArr2, i3, c - i3);
-                if (read < 0) {
-                    fv3.e("Unexpected EOF");
-                    return null;
-                }
-                i3 += read;
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
-            System.arraycopy(bArr2, 0, bArr, i, c);
-            i += rowBytes;
         }
-        createBitmap.copyPixelsFromBuffer(wrap);
-        return createBitmap;
+        return -1;
     }
 
-    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
-        if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
-            to6.k("Only Bitmap.Config.ALPHA_8 is supported");
-            return;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
-        if (list != null && !list.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                gZIPOutputStream.write(jz6.n("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
             }
         }
-        Charset charset = StandardCharsets.US_ASCII;
-        gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
-        gZIPOutputStream.write("255\n".getBytes(charset));
-        int rowBytes = bitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * height];
-        bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
-        int i = 0;
-        int i2 = 0;
-        while (i < height) {
-            gZIPOutputStream.write(bArr, i2, width);
-            i++;
-            i2 += rowBytes;
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // kbf
+    public int p(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
+        return size;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
+    }
+
+    @Override // java.util.List
+    /* renamed from: y */
+    public tif subList(int i, int i2) {
+        pih.c(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? dkf.w : new lif(this, i, i3);
+    }
+
+    @Override // java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public final fif listIterator(int i) {
+        pih.b(i, size());
+        return isEmpty() ? n : new fif(this, i);
     }
 }

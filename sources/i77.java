@@ -1,108 +1,202 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class i77 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class i77 extends c4 {
+    public static final Parcelable.Creator<i77> CREATOR = new gsf(15);
+    public MediaInfo a;
+    public int b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public long[] h;
+    public String n;
+    public JSONObject r;
 
-    public i77(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = fee.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = fee.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = fee.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = fee.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
-    }
-
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
-    
-        if (r0 != null) goto L31;
-     */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
+    public i77(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
+        this.a = mediaInfo;
+        this.b = i;
+        this.c = z;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.h = jArr;
+        this.n = str;
+        if (str == null) {
+            this.r = null;
+            return;
         }
-        e97 e97Var = (e97) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(e97Var.d);
-        String str = e97Var.e;
-        int i2 = e97Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
+        try {
+            this.r = new JSONObject(this.n);
+        } catch (JSONException unused) {
+            this.r = null;
+            this.n = null;
+        }
+    }
+
+    public final boolean b(JSONObject jSONObject) {
+        boolean z;
+        long[] jArr;
+        boolean z2;
+        int i;
+        boolean z3 = false;
+        if (jSONObject.has("media")) {
+            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
+            z = true;
         } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
+            z = false;
         }
-        view.setEnabled(e97Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = e97Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
+        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
+            this.b = i;
+            z = true;
+        }
+        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
+            this.c = z2;
+            z = true;
+        }
+        double optDouble = jSONObject.optDouble("startTime");
+        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
+            this.d = optDouble;
+            z = true;
+        }
+        if (jSONObject.has("playbackDuration")) {
+            double d = jSONObject.getDouble("playbackDuration");
+            if (Math.abs(d - this.e) > 1.0E-7d) {
+                this.e = d;
+                z = true;
+            }
+        }
+        if (jSONObject.has("preloadTime")) {
+            double d2 = jSONObject.getDouble("preloadTime");
+            if (Math.abs(d2 - this.f) > 1.0E-7d) {
+                this.f = d2;
+                z = true;
+            }
+        }
+        if (jSONObject.has("activeTrackIds")) {
+            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
+            int length = jSONArray.length();
+            jArr = new long[length];
+            for (int i2 = 0; i2 < length; i2++) {
+                jArr[i2] = jSONArray.getLong(i2);
+            }
+            long[] jArr2 = this.h;
+            if (jArr2 != null && jArr2.length == length) {
+                for (int i3 = 0; i3 < length; i3++) {
+                    if (this.h[i3] == jArr[i3]) {
+                    }
                 }
             }
-            int i3 = e97Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? e97Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
+            z3 = true;
+            break;
+        } else {
+            jArr = null;
         }
-        return view;
+        if (z3) {
+            this.h = jArr;
+            z = true;
+        }
+        if (!jSONObject.has("customData")) {
+            return z;
+        }
+        this.r = jSONObject.getJSONObject("customData");
+        return true;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((e97) getItem(i)).g;
+    public final JSONObject d() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            MediaInfo mediaInfo = this.a;
+            if (mediaInfo != null) {
+                jSONObject.put("media", mediaInfo.b());
+            }
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("itemId", i);
+            }
+            jSONObject.put("autoplay", this.c);
+            if (!Double.isNaN(this.d)) {
+                jSONObject.put("startTime", this.d);
+            }
+            double d = this.e;
+            if (d != Double.POSITIVE_INFINITY) {
+                jSONObject.put("playbackDuration", d);
+            }
+            jSONObject.put("preloadTime", this.f);
+            if (this.h != null) {
+                JSONArray jSONArray = new JSONArray();
+                for (long j : this.h) {
+                    jSONArray.put(j);
+                }
+                jSONObject.put("activeTrackIds", jSONArray);
+            }
+            JSONObject jSONObject2 = this.r;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        e97 e97Var = (e97) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        e97Var.l();
+        if (!(obj instanceof i77)) {
+            return false;
+        }
+        i77 i77Var = (i77) obj;
+        JSONObject jSONObject = this.r;
+        boolean z = jSONObject == null;
+        JSONObject jSONObject2 = i77Var.r;
+        if (z != (jSONObject2 == null)) {
+            return false;
+        }
+        return (jSONObject == null || jSONObject2 == null || t96.a(jSONObject, jSONObject2)) && pg1.d(this.a, i77Var.a) && this.b == i77Var.b && this.c == i77Var.c && ((Double.isNaN(this.d) && Double.isNaN(i77Var.d)) || this.d == i77Var.d) && this.e == i77Var.e && this.f == i77Var.f && Arrays.equals(this.h, i77Var.h);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.r;
+        this.n = jSONObject == null ? null : jSONObject.toString();
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 2, this.a, i);
+        int i2 = this.b;
+        g6h.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        boolean z = this.c;
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(z ? 1 : 0);
+        double d = this.d;
+        g6h.q(parcel, 5, 8);
+        parcel.writeDouble(d);
+        double d2 = this.e;
+        g6h.q(parcel, 6, 8);
+        parcel.writeDouble(d2);
+        double d3 = this.f;
+        g6h.q(parcel, 7, 8);
+        parcel.writeDouble(d3);
+        g6h.j(parcel, 8, this.h);
+        g6h.l(parcel, 9, this.n);
+        g6h.s(parcel, r);
+    }
+
+    public i77(JSONObject jSONObject) {
+        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
+        b(jSONObject);
     }
 }

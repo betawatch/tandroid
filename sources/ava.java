@@ -1,28 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class ava {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public ava(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ava extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        return an.X(LaunchActivity.N1);
     }
 
-    public abstract void a();
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
 
-    public abstract void b(float f, float f2);
-
-    public ava() {
-        this.b = true;
-        this.c = true;
-        a();
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        Activity X = an.X(a.b);
+        return X == null ? LaunchActivity.N1 : X;
     }
 }

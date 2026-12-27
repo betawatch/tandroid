@@ -1,63 +1,37 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class j5d implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ k5d c;
+public final class j5d extends TLMethod {
+    public TLRPC.InputUser bot;
 
-    public j5d(k5d k5dVar, boolean z) {
-        this.c = k5dVar;
-        this.b = z;
-    }
-
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        g5d g5dVar;
-        if (this.a != null && (g5dVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(g5dVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!k09.B(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    g5d g5dVar2 = this.c.r;
-                    if (z) {
-                        g5dVar2.b(surfaceTexture, true);
-                    } else {
-                        g5dVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    g5d g5dVar3 = this.c.r;
-                    if (z2) {
-                        g5dVar3.c(g5dVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        g5dVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
-                }
-            }
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        l1c l1cVar;
+        if (-1816172929 != i) {
+            l1cVar = null;
+        } else {
+            l1cVar = new l1c();
+            l1cVar.users = new ArrayList<>();
         }
+        return (l1c) TLObject.TLdeserialize("attachMenuBotsBot", l1cVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getAttachMenuBot";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1998676370);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

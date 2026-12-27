@@ -1,57 +1,38 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class wf8 implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ wg8 d;
+public final class wf8 extends vf8 {
+    public final /* synthetic */ xf8 n0;
 
-    public wf8(wg8 wg8Var, EditTextBoldCursor editTextBoldCursor, String str) {
-        this.d = wg8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wf8(xf8 xf8Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n0 = xf8Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        if (this.a) {
+    @Override // vf8
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
             return;
         }
-        boolean z = true;
-        this.a = true;
-        int i = 0;
-        while (true) {
-            if (i >= editable.length()) {
-                z = false;
-                break;
-            }
-            char charAt = editable.charAt(i);
-            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
-                break;
-            } else {
-                i++;
-            }
-        }
-        this.a = false;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        if (z) {
-            editTextBoldCursor.setErrorText(uo6.M0(2131747014, null));
-        } else {
-            this.d.X0(editTextBoldCursor, this.c, editable, false);
-        }
+        vx3 vx3Var = launchActivity.B0;
+        vx3Var.setScaleX(an.V1(1.0f, 1.25f, f));
+        vx3Var.setScaleY(an.V1(1.0f, 1.25f, f));
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // vf8
+    public final void j() {
+        super/*android.app.Dialog*/.dismiss();
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
+        }
+        vx3 vx3Var = launchActivity.B0;
+        vx3Var.setScaleX(1.0f);
+        vx3Var.setScaleY(1.0f);
     }
 }

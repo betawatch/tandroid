@@ -1,66 +1,62 @@
 // default package
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zb8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xc8 b;
+public final class zb8 extends TextView {
+    public boolean a;
+    public Drawable b;
 
-    public /* synthetic */ zb8(xc8 xc8Var, byte b) {
-        this.a = b;
-        this.b = xc8Var;
+    public zb8(Context context) {
+        super(context);
+        setTextColor(-1);
+        setTextSize(1, 14.0f);
+        setCurrent(false);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setSingleLine();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xc8 xc8Var = this.b;
-        switch (b) {
-            case 0:
-                ad8 ad8Var = xc8Var.H0;
-                if (ad8Var != null) {
-                    ad8Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                new a19((e) new lx0(xc8Var, (byte) 8), 14, true).show();
-                break;
-            case 2:
-                ad8 ad8Var2 = xc8Var.H0;
-                if (ad8Var2 != null) {
-                    ad8Var2.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                xc8Var.s0(false);
-                break;
-            default:
-                boolean z = vm8.e(xc8Var.l1).k;
-                int i = 0;
-                while (true) {
-                    List list = s31.c;
-                    if (i >= list.size()) {
-                        break;
-                    } else {
-                        s31 s31Var = (s31) list.get(i);
-                        int l = z ? s31Var.l() : s31Var.d();
-                        String m = s31Var.m();
-                        tf5 tf5Var = new tf5(xc8Var, s31Var, l, (byte) 23);
-                        vc8 vc8Var = new vc8(xc8Var, xc8Var.getContext());
-                        vc8Var.setIcon(l);
-                        vc8Var.setText(m);
-                        vc8Var.setSelected(false);
-                        vc8Var.setOnClickListener(new tw6(tf5Var, (byte) 9));
-                        vc8Var.setOnLongClickListener(new av(xc8Var, (byte) 7));
-                        xc8Var.o1.a(vc8Var, eff.o(-1, 48));
-                        i++;
-                    }
-                }
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, an.M(-1.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.a) {
+            int E = g19.E(16.0f, getHeight(), 2);
+            boolean z = qo6.a0;
+            Drawable drawable = this.b;
+            if (z) {
+                drawable.setBounds(an.M(7.0f), E, an.M(23.0f), an.M(16.0f) + E);
+            } else {
+                drawable.setBounds(getWidth() - an.M(23.0f), E, getWidth() - an.M(7.0f), an.M(16.0f) + E);
+            }
+            this.b.draw(canvas);
         }
+    }
+
+    public void setCurrent(boolean z) {
+        this.a = z;
+        if (z) {
+            setPadding(an.M(qo6.a0 ? 27.0f : 12.0f), an.M(6.0f), an.M(qo6.a0 ? 12.0f : 27.0f), an.M(6.0f));
+            setBackground(grd.d(0, grd.b(1090519039), an.M(32.0f)));
+        } else {
+            setPadding(an.M(24.0f), an.M(14.0f), an.M(24.0f), an.M(14.0f));
+            setBackground(grd.d(0, grd.b(-14145495), 0.0f));
+        }
+        if (this.a && this.b == null) {
+            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
+            this.b = drawable;
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

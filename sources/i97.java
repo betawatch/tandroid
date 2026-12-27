@@ -1,22 +1,19 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class i97 {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Bundle e;
+public final /* synthetic */ class i97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j97 b;
 
-    public i97(h97 h97Var) {
-        this.a = h97Var.a;
-        this.b = h97Var.b;
-        this.c = h97Var.c;
-        this.d = h97Var.d;
-        Bundle bundle = h97Var.e;
-        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
+    public /* synthetic */ i97(j97 j97Var, byte b) {
+        this.a = b;
+        this.b = j97Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.b();
     }
 }

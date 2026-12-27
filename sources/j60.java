@@ -1,47 +1,38 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class j60 extends d4 {
-    public int f;
-    public byte h;
-    public long n;
+public final class j60 {
+    public final cx4 a;
+    public final q06 b;
+    public final awd c;
+    public final xc7 d;
 
-    @Override // a2, m11
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(28);
-        allocate.position(6);
-        odf.d(1, allocate);
-        odf.d(0, allocate);
-        odf.d(0, allocate);
-        allocate.putInt(0);
-        odf.d(this.f, allocate);
-        odf.d(this.h, allocate);
-        odf.d(0, allocate);
-        odf.d(0, allocate);
-        boolean equals = this.e.equals("mlpa");
-        long j = this.n;
-        if (equals) {
-            allocate.putInt((int) j);
-        } else {
-            allocate.putInt((int) (j << 16));
+    public j60(ira iraVar) {
+        this.a = (cx4) iraVar.b;
+        this.b = (q06) iraVar.c;
+        this.c = (awd) iraVar.d;
+        this.d = (xc7) iraVar.e;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
+        if (!(obj instanceof j60)) {
+            return false;
+        }
+        j60 j60Var = (j60) obj;
+        return this.a.equals(j60Var.a) && Objects.equals(this.b, j60Var.b) && this.c.equals(j60Var.c) && Objects.equals(this.d, j60Var.d);
     }
 
-    @Override // a2, m11
-    public final long getSize() {
-        long b = b();
-        return 28 + b + (b + 36 >= 4294967296L ? 16 : 8);
-    }
-
-    @Override // uj0
-    public final String toString() {
-        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 961;
+        q06 q06Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (q06Var == null ? 0 : q06Var.hashCode())) * 31)) * 31;
+        xc7 xc7Var = this.d;
+        return hashCode2 + (xc7Var != null ? xc7Var.hashCode() : 0);
     }
 }

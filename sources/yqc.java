@@ -1,21 +1,33 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yqc extends lrc {
-    public final /* synthetic */ TwoStepVerificationActivity k0;
+public final class yqc extends TLObject {
+    public byte[] body;
+    public String destination;
+    public long value;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yqc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
-        super(i, 4, password);
-        this.k0 = twoStepVerificationActivity;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "walletStakingPrepared";
     }
 
-    @Override // lrc
-    public final void J0() {
-        this.k0.M = true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.destination = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readInt64(z);
+        this.body = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1050820527);
+        outputSerializedData.writeString(this.destination);
+        outputSerializedData.writeInt64(this.value);
+        outputSerializedData.writeByteArray(this.body);
     }
 }

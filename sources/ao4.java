@@ -1,22 +1,79 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ao4 extends yn4 {
-    public final /* synthetic */ bo4 I;
+public final /* synthetic */ class ao4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ do4 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ao4(bo4 bo4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.I = bo4Var;
+    public /* synthetic */ ao4(do4 do4Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = do4Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // yn4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.I.e.z0(tL_exportedChatlistInvite);
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                do4 do4Var = this.b;
+                int i2 = this.c;
+                int i3 = this.d;
+                if (do4Var.a0 != i2 || do4Var.b0 != i3) {
+                    do4Var.a0 = i2;
+                    do4Var.b0 = i3;
+                    int o = pxa.o();
+                    int i4 = 1920;
+                    if (o != 1) {
+                        if (o != 2) {
+                            i4 = 720;
+                        } else {
+                            Point point = an.q;
+                            i4 = Math.min(1920, Math.max(point.x, point.y));
+                        }
+                    }
+                    if (pxa.o() == 0 && ((i = do4Var.a0) > 1280 || do4Var.b0 > 1280)) {
+                        do4Var.a0 = i / 2;
+                        do4Var.b0 /= 2;
+                    }
+                    int i5 = do4Var.a0;
+                    if (i5 > i4 || do4Var.b0 > i4) {
+                        int i6 = do4Var.b0;
+                        if (i5 > i6) {
+                            do4Var.b0 = (int) (i6 / (i4 / i5));
+                            do4Var.a0 = i4;
+                        } else {
+                            do4Var.a0 = (int) (i5 / (i4 / i6));
+                            do4Var.b0 = i4;
+                        }
+                    }
+                    do4Var.d0 = false;
+                    do4Var.d();
+                    do4Var.h0.run();
+                    break;
+                }
+                break;
+            case 1:
+                do4 do4Var2 = this.b;
+                int i7 = this.c;
+                int i8 = this.d;
+                do4Var2.n = i7;
+                do4Var2.r = i8;
+                break;
+            default:
+                do4 do4Var3 = this.b;
+                int i9 = this.c;
+                int i10 = this.d;
+                uo0 uo0Var = do4Var3.M;
+                uo0Var.l = i9;
+                uo0Var.m = i10;
+                break;
+        }
     }
 }

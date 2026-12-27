@@ -1,40 +1,37 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ked implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ cxc c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ked extends TLMethod {
+    public boolean dark;
+    private int flags;
+    public TLRPC.InputPeer peer;
+    public boolean ton;
 
-    public /* synthetic */ ked(WalletEngine2 walletEngine2, cxc cxcVar, String str) {
-        this.b = walletEngine2;
-        this.c = cxcVar;
-        this.d = str;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_payments_starsRevenueStats.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        cxc cxcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, cxcVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(cxcVar, str);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarsRevenueStats";
     }
 
-    public /* synthetic */ ked(WalletEngine2 walletEngine2, String str, cxc cxcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = cxcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-652215594);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.ton);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

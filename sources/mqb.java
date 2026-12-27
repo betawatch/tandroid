@@ -1,13 +1,14 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public interface mqb {
-    void B();
-
-    void h(ArrayList arrayList);
-
-    void w(long j, long j2, boolean z);
+public final class mqb {
+    public wn a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 }

@@ -1,24 +1,22 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qk9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ bl9 b;
+public final class qk9 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    public qk9(bl9 bl9Var, float f) {
-        this.b = bl9Var;
-        this.a = f;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        bl9 bl9Var = this.b;
-        bl9Var.s0 = floatValue;
-        bl9Var.r0 = (1.0f - floatValue) * this.a;
-        bl9Var.invalidate();
+    public qk9(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof TLRPC.User) {
+            this.b = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            this.b = -((TLRPC.Chat) tLObject).id;
+        }
     }
 }

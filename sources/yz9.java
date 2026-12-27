@@ -1,43 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public abstract class yz9 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+public final class yz9 extends HorizontalScrollView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (yz9.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yz9(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = frameLayout;
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                    int measuredWidth = getMeasuredWidth();
+                    int i3 = ((zz9) this.b).O;
+                    if (mode == Integer.MIN_VALUE) {
+                        i3 = Math.min(i3, View.MeasureSpec.getSize(i));
                     }
+                    setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
                 }
-            }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        qpd textSelectionHelper;
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                cz9 cz9Var = ((c3a) this.b).I;
+                if (cz9Var != null && (textSelectionHelper = cz9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
                 }
-            }
+                invalidate();
+                break;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                break;
         }
     }
 }

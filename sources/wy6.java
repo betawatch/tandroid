@@ -1,23 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wy6 extends lbc {
-    public final d67 e;
+public final class wy6 extends c4 {
+    public static final Parcelable.Creator<wy6> CREATOR = new ltg((byte) 0);
+    public float H;
+    public LatLng a;
+    public String b;
+    public String c;
+    public mm0 d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public wy6(d67 d67Var) {
-        this.e = d67Var;
-    }
-
-    @Override // lbc
-    public final kbc m(int i, kbc kbcVar, long j) {
-        kbcVar.b(kbc.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
-        kbcVar.j = true;
-        return kbcVar;
-    }
-
-    @Override // lbc
-    public final int o() {
-        return 1;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 2, this.a, i);
+        g6h.l(parcel, 3, this.b);
+        g6h.l(parcel, 4, this.c);
+        mm0 mm0Var = this.d;
+        g6h.f(parcel, 5, mm0Var == null ? null : mm0Var.a.asBinder());
+        float f = this.e;
+        g6h.q(parcel, 6, 4);
+        parcel.writeFloat(f);
+        float f2 = this.f;
+        g6h.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        g6h.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        g6h.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        boolean z3 = this.r;
+        g6h.q(parcel, 10, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        float f3 = this.s;
+        g6h.q(parcel, 11, 4);
+        parcel.writeFloat(f3);
+        float f4 = this.w;
+        g6h.q(parcel, 12, 4);
+        parcel.writeFloat(f4);
+        float f5 = this.x;
+        g6h.q(parcel, 13, 4);
+        parcel.writeFloat(f5);
+        float f6 = this.y;
+        g6h.q(parcel, 14, 4);
+        parcel.writeFloat(f6);
+        float f7 = this.H;
+        g6h.q(parcel, 15, 4);
+        parcel.writeFloat(f7);
+        g6h.s(parcel, r);
     }
 }

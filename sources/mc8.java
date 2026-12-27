@@ -1,37 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class mc8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class mc8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xc8 b;
+    public final /* synthetic */ sd8 b;
 
-    public /* synthetic */ mc8(xc8 xc8Var, byte b) {
+    public /* synthetic */ mc8(sd8 sd8Var, byte b) {
         this.a = b;
-        this.b = xc8Var;
+        this.b = sd8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        xc8 xc8Var = this.b;
+        sd8 sd8Var = this.b;
         switch (b) {
             case 0:
-                xc8Var.H1 = 0.0f;
-                xc8Var.F1.setAlpha(1.0f);
-                xc8Var.F1.setVisibility(8);
-                xc8Var.F1.k();
+                sd8Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
-                xc8Var.Z1.setTranslationY(0.0f);
+                sd8Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                xc8Var.c2 = false;
-                xc8Var.Z1.setTranslationY(0.0f);
-                xc8Var.n0();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sd8Var.H1 = floatValue;
+                sd8Var.F1.setTransitionProgress(floatValue);
                 break;
         }
     }

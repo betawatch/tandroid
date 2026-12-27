@@ -1,60 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class l4c extends m4c {
-    public Drawable H;
-    public int I;
-    public boolean J;
-    public final z6c x;
-    public ColorDrawable y;
+public final class l4c extends TLObject {
+    public long access_hash;
+    public int chat_id;
 
-    public l4c(Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.x = z6cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputEncryptedChat";
     }
 
-    public void setBackground(boolean z) {
-        Context context = getContext();
-        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
-        int i2 = d7c.V6;
-        z6c z6cVar = this.x;
-        Drawable X0 = d7c.X0(context, i, d7c.u0(i2, z6cVar));
-        ColorDrawable colorDrawable = new ColorDrawable(d7c.u0(d7c.U6, z6cVar));
-        this.y = colorDrawable;
-        this.H = X0;
-        qr2 qr2Var = new qr2(colorDrawable, X0, 0, 0);
-        qr2Var.x = true;
-        setBackground(qr2Var);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
-    @Override // m4c, w6c
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            ColorDrawable colorDrawable = this.y;
-            z6c z6cVar = this.x;
-            if (colorDrawable != null) {
-                colorDrawable.setColor(d7c.u0(d7c.U6, z6cVar));
-            }
-            if (this.H != null) {
-                int u0 = d7c.u0(d7c.V6, z6cVar);
-                if (u0 == this.I && this.J) {
-                    return;
-                }
-                this.I = u0;
-                this.J = true;
-                this.H.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-247351839);
+        outputSerializedData.writeInt32(this.chat_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

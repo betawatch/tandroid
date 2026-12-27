@@ -1,34 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.widget.EdgeEffect;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class zz3 {
+    public static final zz3 a;
+    public static final zz3 b;
+    public static final zz3 c;
+    public static final /* synthetic */ zz3[] d;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class zz3 {
-    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
-        try {
-            return new EdgeEffect(context, attributeSet);
-        } catch (Throwable unused) {
-            return new EdgeEffect(context);
-        }
+    static {
+        zz3 zz3Var = new zz3("NONE", 0);
+        a = zz3Var;
+        zz3 zz3Var2 = new zz3("VERTICAL", 1);
+        b = zz3Var2;
+        zz3 zz3Var3 = new zz3("FULL", 2);
+        c = zz3Var3;
+        d = new zz3[]{zz3Var, zz3Var2, zz3Var3};
     }
 
-    public static float b(EdgeEffect edgeEffect) {
-        try {
-            return edgeEffect.getDistance();
-        } catch (Throwable unused) {
-            return 0.0f;
-        }
+    public static zz3 valueOf(String str) {
+        return (zz3) Enum.valueOf(zz3.class, str);
     }
 
-    public static float c(EdgeEffect edgeEffect, float f, float f2) {
-        try {
-            return edgeEffect.onPullDistance(f, f2);
-        } catch (Throwable unused) {
-            edgeEffect.onPull(f, f2);
-            return 0.0f;
-        }
+    public static zz3[] values() {
+        return (zz3[]) d.clone();
     }
 }

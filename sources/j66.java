@@ -1,25 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class j66 extends i86 {
-    public static final /* synthetic */ long f = ez.a.objectFieldOffset(j66.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final a15 e;
+public final class j66 {
+    public final ArrayList a;
+    public final int b;
+    public final n88 c;
+    public final i88 d;
+    public final CarText e;
 
-    public j66(a15 a15Var) {
-        this.e = a15Var;
-    }
-
-    @Override // i86
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // i86
-    public final void l(Throwable th) {
-        if (ez.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
-        }
+    public j66(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

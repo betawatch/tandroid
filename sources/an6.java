@@ -1,7 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class an6 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ cn6 b;
@@ -13,41 +16,24 @@ public final /* synthetic */ class an6 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
+        hv8 hv8Var;
+        LaunchActivity launchActivity;
         byte b = this.a;
         cn6 cn6Var = this.b;
         switch (b) {
             case 0:
-                cn6Var.u();
-                v28.f(cn6Var.e).k(v28.H2, Long.valueOf(cn6Var.s.id));
-                cn6Var.E(true);
-                break;
-            case 1:
-                cn6Var.A();
-                break;
-            case 2:
-                cn6Var.B();
-                break;
-            case 3:
-                v28.f(cn6Var.e).k(v28.H2, Long.valueOf(cn6Var.j()));
-                break;
-            case 4:
-            case 7:
-                cn6Var.G();
-                break;
-            case 5:
-                cn6Var.B();
-                break;
-            case 6:
-                if (!cn6Var.w) {
-                    cn6Var.x();
+                hv8 hv8Var2 = cn6Var.a;
+                if (hv8Var2 != null) {
+                    hv8Var2.e();
                     break;
                 }
                 break;
-            case 8:
-                cn6Var.A();
-                break;
             default:
-                cn6Var.f();
+                ewb ewbVar = cn6Var.c;
+                if (ewbVar != null && cn6Var.L() && (hv8Var = cn6Var.a) != null && hv8Var.c == 0 && (launchActivity = LaunchActivity.N1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    ewbVar.S();
+                    break;
+                }
                 break;
         }
     }

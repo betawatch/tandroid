@@ -1,71 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class h2d extends AsyncTask {
-    public int a = 0;
-    public final /* synthetic */ k2d b;
+public final class h2d extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public boolean hidden;
 
-    public h2d(k2d k2dVar) {
-        this.b = k2dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        k2d k2dVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = k2dVar.r.getFrameAtTime(k2dVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(k2dVar.H, k2dVar.I, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(k2dVar.H / frameAtTime.getWidth(), k2dVar.I / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((k2dVar.H - width) / 2, (k2dVar.I - height) / 2, width, height), (Paint) null);
-                    frameAtTime.recycle();
-                    return createBitmap;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                rk4.g(e, true);
-                return bitmap;
-            }
-        }
-        return null;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.setChannelHidden";
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        k2d k2dVar = this.b;
-        k2dVar.w.add(bitmap);
-        k2dVar.invalidate();
-        int i = this.a;
-        if (i < k2dVar.J) {
-            k2dVar.c(i + 1);
-        } else {
-            k2dVar.S = true;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(513165041);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.hidden);
     }
 }

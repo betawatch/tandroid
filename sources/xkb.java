@@ -1,32 +1,38 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class xkb {
-    public final String a;
-    public final String b;
-    public final ykb c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xkb implements rh2 {
+    public final /* synthetic */ TLRPC.TL_chatChannelParticipant a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean[] c;
 
-    public xkb(String str, String str2, ykb ykbVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = ykbVar;
+    public xkb(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // rh2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
+        } else {
+            TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant2.admin_rights = tL_chatAdminRights;
+            channelParticipant2.rank = str;
+            if (this.b) {
+                this.c[0] = true;
+            }
         }
-        if (!(obj instanceof xkb)) {
-            return false;
-        }
-        xkb xkbVar = (xkb) obj;
-        return this.a.equals(xkbVar.a) && this.b.equals(xkbVar.b) && this.c.equals(xkbVar.c);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    @Override // rh2
+    public final void a(TLRPC.User user) {
     }
 }

@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public abstract class f0g {
+public final class f0g {
+    public static final ruf b = new ruf((byte) 1);
+    public final t0g a;
+
+    public f0g() {
+        l2g l2gVar;
+        try {
+            l2gVar = (l2g) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            l2gVar = b;
+        }
+        l2g[] l2gVarArr = {ruf.b, l2gVar};
+        t0g t0gVar = new t0g();
+        t0gVar.a = l2gVarArr;
+        Charset charset = dvf.a;
+        this.a = t0gVar;
+    }
 }

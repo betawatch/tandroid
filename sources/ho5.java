@@ -1,152 +1,276 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ho5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final gn0 f;
-    public final gn0 g;
-    public boolean h;
-    public byte i;
-    public float d = 0.0f;
-    public float j = 0.0f;
+public final class ho5 extends uk1 {
+    public nk1 D0;
+    public float E0;
+    public boolean F0;
 
-    public ho5(int i, int i2) {
-        gn0 gn0Var = new gn0(6);
-        this.f = gn0Var;
-        gn0 gn0Var2 = new gn0(8);
-        this.g = gn0Var2;
-        float f = i;
-        gn0Var.a = f;
-        float f2 = i2;
-        gn0Var.b = f2;
-        gn0Var2.a = f;
-        gn0Var2.b = f2;
-        gn0Var.b();
-        gn0Var2.b();
-        int i3 = d7c.Zg;
-        gn0Var.d.setColor(mr2.p(d7c.v0(null, i3, false), 38));
-        gn0Var2.d.setColor(mr2.p(d7c.v0(null, i3, false), 38));
+    public ho5(long j) {
+        super(j);
+        this.d = true;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        gn0 gn0Var = this.f;
-        Paint paint = gn0Var.d;
-        if (ml6.e(512)) {
-            float f3 = (this.a * 0.4f) + 0.8f;
-            if (this.e || this.d != 0.0f) {
-                canvas.save();
-                float interpolation = k93.f.getInterpolation(this.d) * f3;
-                canvas.scale(interpolation, interpolation, f, f2);
-                if (!this.h) {
-                    byte b = this.i;
-                    float f4 = this.j;
-                    if (b != 1) {
-                        if (f4 != 1.0f) {
-                            float f5 = f4 + 0.10666667f;
-                            this.j = f5;
-                            if (f5 > 1.0f) {
-                                this.j = 1.0f;
-                            }
-                        }
-                    } else if (f4 != 0.0f) {
-                        float f6 = f4 - 0.10666667f;
-                        this.j = f6;
-                        if (f6 < 0.0f) {
-                            this.j = 0.0f;
-                        }
-                    }
-                    paint.setColor(mr2.p(mr2.f(this.j, d7c.v0(null, d7c.Zg, false), d7c.v0(null, this.i == 2 ? d7c.bh : d7c.Yg, false)), 38));
-                }
-                gn0Var.e(this.a, 1.0f);
-                gn0Var.a(f, f2, canvas, paint);
-                float f7 = this.a;
-                gn0 gn0Var2 = this.g;
-                gn0Var2.e(f7, 1.0f);
-                gn0Var2.a(f, f2, canvas, paint);
-                canvas.restore();
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
+    @Override // uk1
+    public final void H0() {
+        G0();
+        oo9 oo9Var = this.Q;
+        if (oo9Var != null) {
+            oo9Var.setBackgroundColor(getThemedColor(ord.U6));
         }
-    }
-
-    public final float b() {
-        float f = (this.a * 0.2f) + 0.9f;
-        float interpolation = k93.g.getInterpolation(this.d);
-        return pl4.z(1.0f, interpolation, 1.0f, f * interpolation);
-    }
-
-    public final void c(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void d(int i) {
-        this.h = true;
-        this.f.d.setColor(i);
-    }
-
-    public final void e(View view, boolean z) {
-        if (this.e != z) {
-            view.invalidate();
-        }
-        this.e = z;
-    }
-
-    public final void f() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        float f5 = this.d;
-        if (z) {
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                    return;
-                }
-                return;
-            }
+        FrameLayout frameLayout = this.S;
+        if (frameLayout == null || !(frameLayout.getBackground() instanceof kr2)) {
             return;
         }
-        if (f5 != 0.0f) {
-            float f7 = f5 - 0.045714285f;
-            this.d = f7;
-            if (f7 < 0.0f) {
-                this.d = 0.0f;
+        Drawable drawable = ((kr2) this.S.getBackground()).a;
+        if (drawable instanceof ColorDrawable) {
+            ((ColorDrawable) drawable).setColor(ord.u0(ord.X5, this.resourceProvider));
+            this.S.invalidate();
+        }
+    }
+
+    @Override // uk1
+    public final void J0() {
+        cw cwVar = new cw(this, getParentActivity(), this.resourceProvider, (byte) 24);
+        this.Q = cwVar;
+        cwVar.setOnScrollListener(new ts2(this, (byte) 19));
+        this.Q.setSections(true);
+    }
+
+    @Override // uk1
+    public final int L0() {
+        return getMessagesController().r4.p2.f();
+    }
+
+    @Override // uk1
+    public final int M0() {
+        return 2131749083;
+    }
+
+    @Override // uk1
+    public final int N0() {
+        return 2131749085;
+    }
+
+    @Override // uk1
+    public final int Q0() {
+        return 2131749081;
+    }
+
+    @Override // uk1
+    public final int R0() {
+        return getMessagesController().r4.t2.f();
+    }
+
+    @Override // uk1
+    public final int S0() {
+        return 2131749082;
+    }
+
+    @Override // uk1
+    public final int T0() {
+        return getMessagesController().r4.u2.f();
+    }
+
+    @Override // uk1
+    public final int U0() {
+        return 4;
+    }
+
+    @Override // uk1
+    public final int V0() {
+        return getMessagesController().r4.v2.f();
+    }
+
+    @Override // uk1
+    public final int W0() {
+        return 2131749046;
+    }
+
+    @Override // uk1
+    public final int X0() {
+        return 2131749040;
+    }
+
+    @Override // uk1
+    public final int Y0() {
+        return 2131749041;
+    }
+
+    @Override // uk1
+    public final int Z0() {
+        return 2131749026;
+    }
+
+    @Override // uk1
+    public final int a1() {
+        return getMessagesController().r4.s2.f();
+    }
+
+    @Override // uk1
+    public final int b1() {
+        return 2131749027;
+    }
+
+    @Override // uk1, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        View createView = super.createView(context);
+        o1(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setTitle("");
+        ((ViewGroup) createView).addView(this.actionBar);
+        createView.getViewTreeObserver().addOnGlobalLayoutListener(new fo5(this, (FrameLayout) createView));
+        return createView;
+    }
+
+    @Override // uk1
+    public final boolean d1() {
+        return yg2.c0(getMessagesController().O0(Long.valueOf(-this.a)));
+    }
+
+    @Override // uk1, a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        super.didReceivedNotification(i, i2, objArr);
+        if (i == e38.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
+            q1();
+        }
+    }
+
+    @Override // uk1
+    public final void i1(final int i) {
+        if (this.c == null || this.F0) {
+            return;
+        }
+        this.F0 = true;
+        kq7.w1(this.currentAccount).I0().b(this.a, this.c, new qhe() { // from class: eo5
+            @Override // qhe
+            public final void a(Object obj) {
+                ho5.this.w1(i, (uj1) obj);
+            }
+        });
+    }
+
+    @Override // uk1
+    public final void m1(boolean z) {
+        super.m1(z);
+        nk1 nk1Var = this.D0;
+        if (nk1Var != null) {
+            TextView textView = nk1Var.d;
+            opc opcVar = this.c;
+            textView.setText(an.X2(qo6.G(opcVar != null ? opcVar.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
+        }
+    }
+
+    @Override // uk1
+    public final void o1(boolean z) {
+        super.o1(z);
+        this.actionBar.setBackgroundColor(0);
+        kr2 kr2Var = new kr2(new ColorDrawable(ord.u0(ord.X5, this.resourceProvider)), ord.Y0(getParentActivity(), R.drawable.greydivider_bottom, ord.V6), 0, 0);
+        kr2Var.x = true;
+        this.S.setBackground(kr2Var);
+        this.Q.setBackgroundColor(getThemedColor(ord.U6));
+        nk1 nk1Var = this.D0;
+        if (nk1Var == null || z) {
+            return;
+        }
+        nk1Var.a.b(this.currentAccount, this.s, false);
+        this.D0.b.b(this.s, false);
+        this.D0.updateColors();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        nk1 nk1Var = this.D0;
+        if (nk1Var != null) {
+            nk1Var.a();
+        }
+    }
+
+    @Override // uk1, org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        e38.f(this.currentAccount).b(this, e38.V);
+        return super.onFragmentCreate();
+    }
+
+    @Override // uk1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        e38.f(this.currentAccount).n(this, e38.V);
+    }
+
+    @Override // uk1
+    public final void r1() {
+        hk1 hk1Var;
+        hk1 hk1Var2;
+        this.d0 = 0;
+        this.e0 = true;
+        this.f0 = 2;
+        this.V = 4;
+        this.g0 = 3;
+        if (this.x != 0 || this.s >= 0) {
+            boolean z = this.i0 >= 0;
+            this.V = 5;
+            this.i0 = 4;
+            if (!z && (hk1Var = this.R) != null) {
+                hk1Var.i(4);
+                this.R.g(this.g0);
+                this.Q.B0(0);
+            }
+        } else {
+            int i = this.i0;
+            this.i0 = -1;
+            if (i >= 0 && (hk1Var2 = this.R) != null) {
+                hk1Var2.s(i);
+                this.R.g(this.g0);
             }
         }
+        int i2 = this.V;
+        this.h0 = i2;
+        this.l0 = i2 + 1;
+        this.m0 = i2 + 2;
+        this.j0 = i2 + 3;
+        this.V = i2 + 5;
+        this.k0 = i2 + 4;
+        TLRPC.ChatFull P0 = getMessagesController().P0(-this.a);
+        if (P0 == null || !P0.can_set_stickers) {
+            this.n0 = -1;
+            this.o0 = -1;
+        } else {
+            int i3 = this.V;
+            this.n0 = i3;
+            this.V = i3 + 2;
+            this.o0 = i3 + 1;
+        }
+        int i4 = this.V;
+        this.W = i4;
+        this.a0 = i4 + 1;
+        this.b0 = i4 + 2;
+        this.V = i4 + 4;
+        this.c0 = i4 + 3;
+    }
+
+    public final void w1(int i, uj1 uj1Var) {
+        if (uj1Var == null || getParentActivity() == null) {
+            this.F0 = false;
+            return;
+        }
+        go5 go5Var = new go5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
+        go5Var.n1(uj1Var);
+        go5Var.m1(this.c, true);
+        go5Var.o1(this.a);
+        go5Var.show();
     }
 }

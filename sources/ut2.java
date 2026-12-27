@@ -1,121 +1,183 @@
 // default package
 
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-import org.telegram.tlgen.TLMethod_communities_togglePeerLinkRequestApproval;
+import java.util.AbstractMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ut2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class ut2 implements Iterator {
+    public final /* synthetic */ byte a = 0;
+    public int b;
+    public int c;
+    public int d;
+    public final /* synthetic */ AbstractMap e;
 
-    public /* synthetic */ ut2(r28 r28Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = r28Var;
-        this.c = z;
-        this.b = j;
+    public ut2(wt2 wt2Var, byte b) {
+        this.e = wt2Var;
+        this.b = wt2Var.f;
+        this.c = wt2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 0;
-        boolean z = this.c;
-        long j = this.b;
-        Object obj = this.d;
-        switch (b) {
+    public abstract Object a(int i);
+
+    public abstract Object b(int i);
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
             case 0:
-                wt2 wt2Var = (wt2) obj;
-                wt2Var.i = null;
-                wt2Var.g.l(j);
-                for (int size = wt2Var.j.size() - 1; size >= 0; size--) {
-                    if (im3.n(((TL_communities.CommunityPeerRequest) wt2Var.j.get(size)).peer) == j) {
-                        wt2Var.j.remove(size);
-                    }
+                if (this.c >= 0) {
                 }
-                wt2Var.a();
-                vt2 vt2Var = wt2Var.h;
-                if (vt2Var != null) {
-                    vt2Var.y();
-                }
-                cq7 w1 = cq7.w1(wt2Var.d);
-                long j2 = wt2Var.e;
-                tt2 tt2Var = new tt2(wt2Var, b2);
-                TLMethod_communities_togglePeerLinkRequestApproval tLMethod_communities_togglePeerLinkRequestApproval = new TLMethod_communities_togglePeerLinkRequestApproval();
-                tLMethod_communities_togglePeerLinkRequestApproval.community = w1.j1(j2);
-                tLMethod_communities_togglePeerLinkRequestApproval.peer = w1.n1(j);
-                tLMethod_communities_togglePeerLinkRequestApproval.reject = !z;
-                w1.getConnectionsManager().sendRequestTyped(tLMethod_communities_togglePeerLinkRequestApproval, new oc(b3), new e55((Object) w1, j2, (Object) tt2Var, (byte) 3));
                 break;
             case 1:
-                ((rw7) ((jo4) obj).b).d.i(j, z);
+                if (this.c >= 0) {
+                }
                 break;
-            case 2:
-                HashSet hashSet = ((t48) obj).y;
-                if (z) {
-                    hashSet.add(Long.valueOf(j));
+            default:
+                if (this.c >= 0) {
+                }
+                break;
+        }
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        AbstractMap abstractMap = this.e;
+        Object obj = null;
+        switch (b) {
+            case 0:
+                wt2 wt2Var = (wt2) abstractMap;
+                if (wt2Var.f != this.b) {
+                    vh.b();
+                    break;
+                } else if (!hasNext()) {
+                    ye5.p();
                     break;
                 } else {
-                    hashSet.remove(Long.valueOf(j));
+                    int i = this.c;
+                    this.d = i;
+                    obj = a(i);
+                    int i2 = this.c + 1;
+                    this.c = i2 < wt2Var.h ? i2 : -1;
                     break;
                 }
-            case 3:
-                ((s4b) ((nl2) obj).c).d.i(j, z);
-                break;
-            case 4:
-                vib vibVar = (vib) obj;
-                vibVar.y1 = j;
-                vibVar.x1 = j;
-                if (z) {
-                    sm6 sm6Var = vibVar.z1;
-                    sm6Var.c = j;
-                    vibVar.A1.set(sm6Var);
-                }
-                vibVar.D0();
-                vibVar.C1.a(true, true);
-                uib uibVar = vibVar.w1;
-                if (uibVar != null) {
-                    uibVar.setMyPrivacy(vibVar.x1);
+            case 1:
+                wt2 wt2Var2 = (wt2) abstractMap;
+                if (wt2Var2.f != this.b) {
+                    vh.b();
                     break;
-                }
-                break;
-            case 5:
-                ssb ssbVar = (ssb) obj;
-                ysb ysbVar = ssbVar.d0;
-                if (z) {
-                    int i = ysb.W1;
-                    cq7.w1(ysbVar.a).g3(Long.valueOf(j), new d64(ssbVar, j, b2), v28.d3);
+                } else if (!hasNext()) {
+                    ye5.p();
                     break;
                 } else {
-                    int i2 = ysb.W1;
-                    cq7.w1(ysbVar.a).j3(0, j, true);
+                    int i3 = this.c;
+                    this.d = i3;
+                    obj = b(i3);
+                    int i4 = this.c + 1;
+                    this.c = i4 < wt2Var2.h ? i4 : -1;
                     break;
                 }
             default:
-                gic gicVar = (gic) obj;
-                gicVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                gicVar.a.l(j);
-                gicVar.b.l(j);
-                gicVar.d.delete(j);
-                gicVar.b(j);
-                TLRPC.Chat O0 = gicVar.getMessagesController().O0(Long.valueOf(j));
-                if (O0 != null && (O0.forum || O0.monoforum)) {
-                    gicVar.o(0, j, z);
+                wt2 wt2Var3 = (wt2) abstractMap;
+                if (wt2Var3.f != this.b) {
+                    vh.b();
+                    break;
+                } else if (!hasNext()) {
+                    ye5.p();
+                    break;
+                } else {
+                    int i5 = this.c;
+                    this.d = i5;
+                    obj = b(i5);
+                    int i6 = this.c + 1;
+                    this.c = i6 < wt2Var3.h ? i6 : -1;
+                    break;
                 }
-                gicVar.z(j, true);
-                break;
+        }
+        return obj;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        byte b = this.a;
+        AbstractMap abstractMap = this.e;
+        switch (b) {
+            case 0:
+                wt2 wt2Var = (wt2) abstractMap;
+                if (wt2Var.f != this.b) {
+                    vh.b();
+                    break;
+                } else {
+                    i4h.p("no calls to next() since the last call to remove()", this.d >= 0);
+                    this.b += 32;
+                    int i = this.d;
+                    Object obj = wt2.w;
+                    wt2Var.remove(wt2Var.g(i));
+                    this.c--;
+                    this.d = -1;
+                    break;
+                }
+            case 1:
+                wt2 wt2Var2 = (wt2) abstractMap;
+                int i2 = wt2Var2.f;
+                int i3 = this.b;
+                if (i2 != i3) {
+                    vh.b();
+                    break;
+                } else {
+                    int i4 = this.d;
+                    if (!(i4 >= 0)) {
+                        dld.b("no calls to next() since the last call to remove()");
+                        break;
+                    } else {
+                        this.b = i3 + 32;
+                        Object[] objArr = wt2Var2.d;
+                        objArr.getClass();
+                        wt2Var2.remove(objArr[i4]);
+                        this.c--;
+                        this.d = -1;
+                        break;
+                    }
+                }
+            default:
+                wt2 wt2Var3 = (wt2) abstractMap;
+                int i5 = wt2Var3.f;
+                int i6 = this.b;
+                if (i5 != i6) {
+                    vh.b();
+                    break;
+                } else {
+                    int i7 = this.d;
+                    if (!(i7 >= 0)) {
+                        dld.b("no calls to next() since the last call to remove()");
+                        break;
+                    } else {
+                        this.b = i6 + 32;
+                        Object[] objArr2 = wt2Var3.d;
+                        objArr2.getClass();
+                        wt2Var3.remove(objArr2[i7]);
+                        this.c--;
+                        this.d = -1;
+                        break;
+                    }
+                }
         }
     }
 
-    public /* synthetic */ ut2(Object obj, long j, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = z;
+    public ut2(wt2 wt2Var, char c) {
+        this.e = wt2Var;
+        this.b = wt2Var.f;
+        this.c = wt2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
+    }
+
+    public ut2(wt2 wt2Var) {
+        this.e = wt2Var;
+        this.b = wt2Var.f;
+        this.c = wt2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 }

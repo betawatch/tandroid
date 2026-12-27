@@ -1,133 +1,138 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class sef extends v4f {
-    private static Map<Object, sef> zzd = new ConcurrentHashMap();
-    protected uqf zzb;
-    private int zzc;
+public final class sef extends cef {
+    public final TaskCompletionSource b;
+    public final /* synthetic */ byte c;
+    public final Object d;
 
-    public sef() {
-        this.zza = 0;
-        this.zzb = uqf.f;
-        this.zzc = -1;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public sef(yk6 yk6Var, TaskCompletionSource taskCompletionSource) {
+        this(4, taskCompletionSource);
+        this.c = (byte) 1;
+        this.d = yk6Var;
     }
 
-    public static Object e(Method method, sef sefVar, Object... objArr) {
+    @Override // xef
+    public final void a(Status status) {
+        this.b.trySetException(new aq(status));
+    }
+
+    @Override // xef
+    public final void b(RuntimeException runtimeException) {
+        this.b.trySetException(runtimeException);
+    }
+
+    @Override // xef
+    public final /* bridge */ /* synthetic */ void c(l8b l8bVar, boolean z) {
+        byte b = this.c;
+    }
+
+    @Override // xef
+    public final void d(udf udfVar) {
         try {
-            return method.invoke(sefVar, objArr);
-        } catch (IllegalAccessException e) {
-            qac.h("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            qac.h("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
+            k(udfVar);
+        } catch (DeadObjectException e) {
+            a(xef.e(e));
+            throw e;
+        } catch (RemoteException e2) {
+            a(xef.e(e2));
+        } catch (RuntimeException e3) {
+            this.b.trySetException(e3);
         }
     }
 
-    public static sef f(Class cls) {
-        sef sefVar = zzd.get(cls);
-        if (sefVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                sefVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                fv3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (sefVar != null) {
-            return sefVar;
-        }
-        try {
-            sef sefVar2 = (sef) ((sef) nrf.a.allocateInstance(cls)).d(6);
-            if (sefVar2 != null) {
-                zzd.put(cls, sefVar2);
-                return sefVar2;
-            }
-            qac.e();
-            return null;
-        } catch (InstantiationException e2) {
-            wfa.q(e2);
-            return null;
+    @Override // cef
+    public final ig4[] f(udf udfVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((gef) obj).a.b;
+            default:
+                gef gefVar = (gef) udfVar.f.get((yk6) obj);
+                if (gefVar == null) {
+                    return null;
+                }
+                return gefVar.a.b;
         }
     }
 
-    public static void g(Class cls, sef sefVar) {
-        zzd.put(cls, sefVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [bff, egf] */
-    public static egf i() {
-        return bff.d;
-    }
-
-    @Override // v4f
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // v4f
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // cef
+    public final boolean g(udf udfVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((gef) obj).a.c;
+            default:
+                gef gefVar = (gef) udfVar.f.get((yk6) obj);
+                return gefVar != null && gefVar.a.c;
         }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        jnf jnfVar = jnf.c;
-        jnfVar.getClass();
-        return jnfVar.a(getClass()).f(this, (sef) obj);
     }
 
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
+    @Override // cef
+    public final int h(udf udfVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((gef) obj).a.d;
+            default:
+                gef gefVar = (gef) udfVar.f.get((yk6) obj);
+                if (gefVar != null) {
+                    return gefVar.a.d;
+                }
+                return -1;
         }
-        jnf jnfVar = jnf.c;
-        jnfVar.getClass();
-        int zzb = jnfVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
     }
 
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
+    public final void k(udf udfVar) {
+        switch (this.c) {
+            case 0:
+                gef gefVar = (gef) this.d;
+                hef hefVar = gefVar.a;
+                hefVar.e.a.accept(udfVar.b, this.b);
+                yk6 yk6Var = hefVar.a.b;
+                if (yk6Var != null) {
+                    udfVar.f.put(yk6Var, gefVar);
+                    break;
+                }
+                break;
+            default:
+                gef gefVar2 = (gef) udfVar.f.remove((yk6) this.d);
+                if (gefVar2 == null) {
+                    this.b.trySetResult(Boolean.FALSE);
+                    break;
+                } else {
+                    ((qq9) gefVar2.b.c).b.accept(udfVar.b, this.b);
+                    gefVar2.a.a.b = null;
+                    break;
+                }
         }
-        jnf jnfVar = jnf.c;
-        jnfVar.getClass();
-        int g = jnfVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
     }
 
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        ice.c(this, sb, 0);
-        return sb.toString();
+    public sef(int i, TaskCompletionSource taskCompletionSource) {
+        super(i);
+        this.b = taskCompletionSource;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public sef(gef gefVar, TaskCompletionSource taskCompletionSource) {
+        this(3, taskCompletionSource);
+        this.c = (byte) 0;
+        this.d = gefVar;
+    }
+
+    private final /* bridge */ /* synthetic */ void i(l8b l8bVar, boolean z) {
+    }
+
+    private final /* bridge */ /* synthetic */ void j(l8b l8bVar, boolean z) {
     }
 }

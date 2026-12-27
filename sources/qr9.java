@@ -1,102 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.opengl.GLES20;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import org.telegram.messenger.beta.R;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.util.SparseArray;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qr9 extends aj0 {
-    public final bh0 h;
-    public final gbc[] i;
-    public int j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class qr9 {
+    public final RenderNode a;
+    public final h61 b;
+    public final tyb c = new tyb();
+    public long d = 0;
+    public int e;
+    public int f;
 
-    public qr9(Context context, boolean z) {
-        super(2, z);
-        try {
-            bh0 bh0Var = new bh0(context, R.raw.vertex_shader_transformation_es2, R.raw.fragment_shader_transformation_es2);
-            this.h = bh0Var;
-            float[] g = i1e.g();
-            bh0Var.h("uTexTransformationMatrix", g);
-            bh0Var.h("uTransformationMatrix", g);
-            bh0Var.h("uRgbMatrix", g);
-            bh0Var.f("aFramePosition", i1e.r());
-            this.i = new gbc[2];
-        } catch (IOException | u95 e) {
-            throw jzc.a(e, -9223372036854775807L);
-        }
+    public qr9(RenderNode renderNode, h61 h61Var) {
+        this.a = renderNode;
+        this.b = h61Var;
     }
 
-    @Override // aj0, r95
-    public final void c(l95 l95Var, s95 s95Var, long j) {
-        tjf.q(this.j < 2);
-        super.c(l95Var, s95Var, j);
-        int i = this.j;
-        this.j = i + 1;
-        ArrayDeque arrayDeque = this.a.b;
-        s95 s95Var2 = arrayDeque.isEmpty() ? null : (s95) arrayDeque.getLast();
-        s95Var2.getClass();
-        this.i[i] = new gbc(s95Var2, j);
-    }
-
-    @Override // aj0, r95
-    public final void flush() {
-        this.j = 0;
-        super.flush();
-    }
-
-    @Override // aj0
-    public final void h(int i, long j) {
-        bh0 bh0Var = this.h;
-        try {
-            GLES20.glUseProgram(bh0Var.a);
-            i1e.d();
-            bh0Var.j(i, 0, "uTexSampler");
-            bh0Var.b();
-            GLES20.glDrawArrays(5, 0, 4);
-        } catch (u95 e) {
-            throw jzc.a(e, -9223372036854775807L);
-        }
-    }
-
-    public final void j(long j) {
-        int i = this.j;
-        if (i >= 2) {
-            gbc[] gbcVarArr = this.i;
-            gbc gbcVar = gbcVarArr[1];
-            if (j >= gbcVar.b) {
-                gbc gbcVar2 = gbcVarArr[0];
-                gbcVarArr[0] = gbcVar;
-                this.j = i - 1;
-                super.d(gbcVar2.a);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a() {
+        RecordingCanvas recordingCanvas;
+        int width = this.a.getWidth();
+        int height = this.a.getHeight();
+        tyb tybVar = this.c;
+        tybVar.a = 0L;
+        int i = 0;
+        tybVar.b = false;
+        h61 h61Var = this.b;
+        boolean z = h61Var.b;
+        lw6 lw6Var = (lw6) h61Var.c;
+        int themedColor = lw6Var.getThemedColor(ord.X5);
+        RectF rectF = lw6Var.c0;
+        tybVar.a(themedColor);
+        tybVar.b(pxa.f());
+        SparseArray sparseArray = lw6Var.a;
+        int size = sparseArray.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            e eVar = ((qoe) sparseArray.valueAt(i2)).a;
+            View view = eVar.fragmentView;
+            if (view != null && ipe.c(view, lw6Var.b, rectF) && rectF.right > 0.0f && rectF.left < lw6Var.fragmentView.getMeasuredWidth()) {
+                kw6 kw6Var = (kw6) eVar;
+                if ((z ? kw6Var.k() : kw6Var.E()) != null) {
+                    tybVar.c(rectF.left);
+                    tybVar.c(rectF.top);
+                    tybVar.a(eVar.getClassGuid());
+                }
             }
         }
-    }
-
-    public final void k() {
-        for (int i = 0; i < this.j; i++) {
-            super.d(this.i[i].a);
-        }
-        this.j = 0;
-    }
-
-    @Override // r95
-    public final void release() {
-        try {
-            this.a.b();
-            try {
-                this.h.c();
-            } catch (u95 e) {
-                throw new jzc(e);
+        long j = tybVar.b ? -1L : tybVar.a;
+        boolean z2 = (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) ? false : true;
+        this.e = width;
+        this.f = height;
+        this.d = j;
+        if (z2) {
+            RecordingCanvas beginRecording = this.a.beginRecording();
+            View view2 = lw6Var.fragmentView;
+            SparseArray sparseArray2 = lw6Var.a;
+            RectF rectF2 = lw6Var.c0;
+            int measuredWidth = view2.getMeasuredWidth();
+            int measuredHeight = lw6Var.fragmentView.getMeasuredHeight();
+            beginRecording.drawColor(lw6Var.getThemedColor(ord.X5));
+            int size2 = sparseArray2.size();
+            while (i < size2) {
+                e eVar2 = ((qoe) sparseArray2.valueAt(i)).a;
+                View view3 = eVar2.fragmentView;
+                if (view3 != null && ipe.c(view3, lw6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < lw6Var.fragmentView.getMeasuredWidth()) {
+                    kw6 kw6Var2 = (kw6) eVar2;
+                    fb5 k = z ? kw6Var2.k() : kw6Var2.E();
+                    if (k != null) {
+                        beginRecording.save();
+                        beginRecording.translate(rectF2.left, rectF2.top);
+                        recordingCanvas = beginRecording;
+                        k.h(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
+                        recordingCanvas.restore();
+                        i++;
+                        beginRecording = recordingCanvas;
+                    }
+                }
+                recordingCanvas = beginRecording;
+                i++;
+                beginRecording = recordingCanvas;
             }
-        } catch (u95 e2) {
-            throw new jzc(e2);
+            this.a.endRecording();
         }
-    }
-
-    @Override // aj0, r95
-    public final void d(s95 s95Var) {
     }
 }

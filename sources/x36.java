@@ -1,12 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class x36 extends mld {
-    public final int b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class x36 implements aa6 {
+    public static final x36 a = new x36();
+    public static final p39 b = new p39("kotlin.Int", o39.d);
 
-    public x36(int i) {
-        super(20, "The end of the stream has been reached unexpectedly.");
-        this.b = i;
+    @Override // aa6
+    public final void b(s50 s50Var, Object obj) {
+        s50Var.d(((Number) obj).intValue());
+    }
+
+    @Override // aa6
+    public final Object c(bsh bshVar) {
+        return Integer.valueOf(bshVar.d());
+    }
+
+    @Override // aa6
+    public final xqa d() {
+        return b;
     }
 }

@@ -1,189 +1,46 @@
 // default package
 
-import javax.security.auth.x500.X500Principal;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class aw3 {
-    public final String a;
-    public final int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public char[] g;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class aw3 extends TLRPC.TL_document {
+    public final TLRPC.ThemeSettings a;
+    public final TLRPC.Document b;
+    public final nrd c;
+    public final mrd d;
 
-    public aw3(X500Principal x500Principal) {
-        String name = x500Principal.getName("RFC2253");
-        this.a = name;
-        this.b = name.length();
-    }
-
-    public final int a(int i) {
-        int i2;
-        int i3;
-        int i4 = i + 1;
-        int i5 = this.b;
-        String str = this.a;
-        if (i4 >= i5) {
-            qac.g(y50.i("Malformed DN: ", str));
-            return 0;
+    public aw3(TLRPC.ThemeSettings themeSettings) {
+        this.a = themeSettings;
+        nrd Q0 = ord.Q0(ord.p0(themeSettings));
+        this.c = Q0;
+        Q0.getClass();
+        mrd mrdVar = new mrd();
+        nrd.g(mrdVar, themeSettings);
+        mrdVar.b = Q0;
+        this.d = mrdVar;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (!(wallPaper instanceof TLRPC.TL_wallPaper)) {
+            this.id = -2147483648L;
+            this.dc_id = TLObject.FLAG_31;
+            return;
         }
-        char[] cArr = this.g;
-        char c = cArr[i];
-        if (c >= '0' && c <= '9') {
-            i2 = c - '0';
-        } else if (c >= 'a' && c <= 'f') {
-            i2 = c - 'W';
-        } else {
-            if (c < 'A' || c > 'F') {
-                qac.g(y50.i("Malformed DN: ", str));
-                return 0;
-            }
-            i2 = c - '7';
-        }
-        char c2 = cArr[i4];
-        if (c2 >= '0' && c2 <= '9') {
-            i3 = c2 - '0';
-        } else if (c2 >= 'a' && c2 <= 'f') {
-            i3 = c2 - 'W';
-        } else {
-            if (c2 < 'A' || c2 > 'F') {
-                qac.g(y50.i("Malformed DN: ", str));
-                return 0;
-            }
-            i3 = c2 - '7';
-        }
-        return (i2 << 4) + i3;
-    }
-
-    public final char b() {
-        int i;
-        int i2 = this.c + 1;
-        this.c = i2;
-        int i3 = this.b;
-        if (i2 == i3) {
-            bf5.o(this.a, "Unexpected end of DN: ");
-            return (char) 0;
-        }
-        char c = this.g[i2];
-        if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
-            switch (c) {
-                default:
-                    switch (c) {
-                        case v28.v0 /* 59 */:
-                        case v28.w0 /* 60 */:
-                        case v28.x0 /* 61 */:
-                        case v28.y0 /* 62 */:
-                            break;
-                        default:
-                            int a = a(i2);
-                            this.c++;
-                            if (a >= 128) {
-                                if (a < 192 || a > 247) {
-                                    return '?';
-                                }
-                                if (a <= 223) {
-                                    a &= 31;
-                                    i = 1;
-                                } else if (a <= 239) {
-                                    a &= 15;
-                                    i = 2;
-                                } else {
-                                    a &= 7;
-                                    i = 3;
-                                }
-                                for (int i4 = 0; i4 < i; i4++) {
-                                    int i5 = this.c;
-                                    int i6 = i5 + 1;
-                                    this.c = i6;
-                                    if (i6 == i3 || this.g[i6] != '\\') {
-                                        return '?';
-                                    }
-                                    int i7 = i5 + 2;
-                                    this.c = i7;
-                                    int a2 = a(i7);
-                                    this.c++;
-                                    if ((a2 & v28.V2) != 128) {
-                                        return '?';
-                                    }
-                                    a = (a << 6) + (a2 & 63);
-                                }
-                            }
-                            return (char) a;
-                    }
-                case '*':
-                case '+':
-                case ',':
-                    return c;
-            }
-        }
-        return c;
-    }
-
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        char c;
-        char c2;
-        char c3;
-        while (true) {
-            i = this.c;
-            i2 = this.b;
-            if (i >= i2 || this.g[i] != ' ') {
-                break;
-            }
-            this.c = i + 1;
-        }
-        if (i == i2) {
-            return null;
-        }
-        this.d = i;
-        this.c = i + 1;
-        while (true) {
-            i3 = this.c;
-            if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
-                break;
-            }
-            this.c = i3 + 1;
-        }
-        String str = this.a;
-        if (i3 >= i2) {
-            qac.g(y50.i("Unexpected end of DN: ", str));
-            return null;
-        }
-        this.e = i3;
-        if (this.g[i3] == ' ') {
-            while (true) {
-                i3 = this.c;
-                if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
-                    break;
-                }
-                this.c = i3 + 1;
-            }
-            if (this.g[i3] != '=' || i3 == i2) {
-                qac.g(y50.i("Unexpected end of DN: ", str));
-                return null;
-            }
-        }
-        this.c = i3 + 1;
-        while (true) {
-            int i4 = this.c;
-            if (i4 >= i2 || this.g[i4] != ' ') {
-                break;
-            }
-            this.c = i4 + 1;
-        }
-        int i5 = this.e;
-        int i6 = this.d;
-        if (i5 - i6 > 4) {
-            char[] cArr = this.g;
-            if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
-                i6 += 4;
-                this.d = i6;
-            }
-        }
-        return new String(this.g, i6, i5 - i6);
+        TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
+        this.b = document;
+        this.id = document.id;
+        this.access_hash = document.access_hash;
+        this.file_reference = document.file_reference;
+        this.user_id = document.user_id;
+        this.date = document.date;
+        this.file_name = document.file_name;
+        this.mime_type = document.mime_type;
+        this.size = document.size;
+        this.thumbs = document.thumbs;
+        this.version = document.version;
+        this.dc_id = document.dc_id;
+        this.key = document.key;
+        this.iv = document.iv;
+        this.attributes = document.attributes;
     }
 }

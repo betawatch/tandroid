@@ -1,33 +1,93 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fk8 implements NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class fk8 extends FrameLayout {
+    public long a;
+    public TL_stars.starGiftAttributeBackdrop b;
+    public TL_stars.starGiftAttributePattern c;
+    public final FrameLayout d;
+    public final o85 e;
+    public final vg0 f;
+    public final s85 h;
+    public TLRPC.Document n;
 
-    public /* synthetic */ fk8(PeerConnection peerConnection, boolean z, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = z;
+    public fk8(krd krdVar, Context context, boolean z) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        o85 o85Var = new o85(krdVar, frameLayout, false);
+        this.e = o85Var;
+        frameLayout.setBackground(o85Var);
+        addView(frameLayout, tzg.e(-1, -1, e38.D1));
+        m6h.b(frameLayout, 0.025f, 1.25f);
+        vg0 vg0Var = new vg0(context);
+        this.f = vg0Var;
+        frameLayout.addView(vg0Var, tzg.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        if (!z) {
+            this.h = null;
+            return;
+        }
+        s85 s85Var = new s85(context);
+        this.h = s85Var;
+        addView(s85Var, tzg.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setAudioRecording$11(z);
-                break;
-            default:
-                peerConnection.lambda$setAudioPlayout$10(z);
-                break;
+    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i2;
+        int i3;
+        this.a = tL_starGiftUnique.id;
+        if (i % 3 == 1) {
+            i3 = an.M(4.0f);
+            i2 = an.M(4.0f);
+        } else {
+            i2 = 0;
+            i3 = 0;
         }
+        setPadding(i3, 0, i2, 0);
+        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
+        this.b = (TL_stars.starGiftAttributeBackdrop) sgb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        this.c = (TL_stars.starGiftAttributePattern) sgb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
+        o85 o85Var = this.e;
+        o85Var.d(stargiftattributebackdrop);
+        o85Var.e(this.c);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        this.e.f(z, z2);
+        float f = z ? 0.9f : 1.0f;
+        vg0 vg0Var = this.f;
+        if (z2) {
+            vg0Var.animate().scaleX(f).scaleY(f).start();
+            return;
+        }
+        vg0Var.animate().cancel();
+        vg0Var.setScaleX(f);
+        vg0Var.setScaleY(f);
+    }
+
+    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
+        vg0 vg0Var = this.f;
+        if (document == null) {
+            vg0Var.c();
+            this.n = null;
+        } else {
+            if (this.n == document) {
+                return;
+            }
+            this.n = document;
+            TLRPC.PhotoSize y = hk4.y(document.thumbs, an.M(100.0f), false, null, false);
+            vg0Var.k(oz5.b(document), "100_100", oz5.c(y, document), "100_100", bw3.f(document, ord.U6, 0.3f, null), starGift);
+        }
+    }
+
+    public long getGiftId() {
+        return this.a;
     }
 }

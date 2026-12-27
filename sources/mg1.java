@@ -1,67 +1,34 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mg1 extends c4 {
-    public final String a;
-    public final String b;
-    public final n2e c;
-    public final b48 d;
-    public final boolean e;
-    public final boolean f;
-    public static final pr6 h = new pr6("CastMediaOptions", null);
-    public static final Parcelable.Creator<mg1> CREATOR = new msd((byte) 28);
+public final /* synthetic */ class mg1 implements in8 {
+    public final /* synthetic */ byte a;
 
-    public mg1(String str, String str2, IBinder iBinder, b48 b48Var, boolean z, boolean z2) {
-        n2e n2eVar;
-        this.a = str;
-        this.b = str2;
-        if (iBinder == null) {
-            n2eVar = null;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.IImagePicker");
-            n2eVar = queryLocalInterface instanceof n2e ? (n2e) queryLocalInterface : new n2e(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
-        }
-        this.c = n2eVar;
-        this.d = b48Var;
-        this.e = z;
-        this.f = z2;
+    public /* synthetic */ mg1(byte b) {
+        this.a = b;
     }
 
-    public final void b() {
-        n2e n2eVar = this.c;
-        if (n2eVar != null) {
-            try {
-                Parcel T = n2eVar.T(n2eVar.R(), 2);
-                hx5 T2 = m68.T(T.readStrongBinder());
-                T.recycle();
-                if (m68.U(T2) != null) {
-                    throw new ClassCastException();
-                }
-            } catch (RemoteException e) {
-                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", n2e.class.getSimpleName());
-            }
+    @Override // in8
+    public final void a(Status status) {
+        switch (this.a) {
+            case 0:
+                fq.b.decrementAndGet();
+                break;
+            case 1:
+                fq.b.decrementAndGet();
+                break;
+            case 2:
+                fq.b.decrementAndGet();
+                break;
+            case 3:
+                fq.b.decrementAndGet();
+                break;
+            default:
+                fq.b.decrementAndGet();
+                break;
         }
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        n2e n2eVar = this.c;
-        nlf.f(parcel, 4, n2eVar == null ? null : n2eVar.b);
-        nlf.k(parcel, 5, this.d, i);
-        nlf.q(parcel, 6, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        nlf.q(parcel, 7, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        nlf.s(parcel, r);
     }
 }

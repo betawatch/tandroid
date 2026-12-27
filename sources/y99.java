@@ -1,39 +1,65 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y99 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ta9 b;
+public final class y99 implements rl3 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ r89 c;
 
-    public /* synthetic */ y99(ta9 ta9Var, byte b) {
-        this.a = b;
-        this.b = ta9Var;
+    public y99(r89 r89Var, e eVar, Context context) {
+        this.c = r89Var;
+        this.a = eVar;
+        this.b = context;
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        ta9 ta9Var = this.b;
-        switch (b) {
-            case 0:
-                ta9Var.f(true);
-                n4d n4dVar = ta9Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                n4dVar.f(i, ta9Var.e.f(i) + 1);
-                e eVar = ta9Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).H3(true);
-                }
-                ta9Var.r();
-                break;
-            default:
-                ta9Var.e.b(new y99(ta9Var, (byte) 0), (String) obj);
-                break;
+    @Override // rl3
+    public final void k(vl3 vl3Var) {
+        e eVar = this.a;
+        if (eVar.getMessagesController().S1().J(vl3Var.getDialogId())) {
+            eVar.getOrCreateStoryViewer().getClass();
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), vl3Var.getDialogId(), new vpb(this.c));
         }
+    }
+
+    @Override // rl3
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // rl3
+    public final void r() {
+        e eVar = this.a;
+        npb S1 = eVar.getMessagesController().S1();
+        ArrayList arrayList = S1.h;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        boolean z = S1.D(0, dm3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long n = dm3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
+            if (!z || S1.D(0, n) != 0) {
+                arrayList2.add(Long.valueOf(n));
+            }
+        }
+        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new vpb(this.c), false);
+    }
+
+    @Override // rl3
+    public final void o(vl3 vl3Var) {
+    }
+
+    @Override // rl3
+    public final void u(vl3 vl3Var) {
+    }
+
+    @Override // rl3
+    public final void v(vl3 vl3Var) {
     }
 }

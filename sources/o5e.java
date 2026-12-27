@@ -1,37 +1,27 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class o5e extends g2e {
-    public final transient u5e h;
-    public final transient r5e n;
+public abstract class o5e {
+    public static final /* synthetic */ int a = 0;
 
-    public o5e(u5e u5eVar, r5e r5eVar) {
-        super((byte) 0);
-        this.h = u5eVar;
-        this.n = r5eVar;
-    }
-
-    @Override // i0e
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+            }
+        }
     }
 }

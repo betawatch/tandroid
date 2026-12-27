@@ -1,41 +1,65 @@
 // default package
 
-import java.util.Map;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class gpf {
-    public static oqc a(oqc oqcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (oqcVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (oqc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                oqc oqcVar2 = new oqc();
-                int length = strArr.length;
-                while (i < length) {
-                    oqcVar2.a((oqc) map.get(strArr[i]));
-                    i++;
-                }
-                return oqcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                oqcVar.a((oqc) map.get(strArr[0]));
-                return oqcVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    oqcVar.a((oqc) map.get(strArr[i]));
-                    i++;
-                }
-            }
+public final class gpf {
+    public final nmf a;
+    public boolean b;
+    public long c;
+    public long d;
+
+    public gpf(nmf nmfVar) {
+        if (nmfVar != null) {
+            this.a = nmfVar;
+        } else {
+            yaf.i("ticker");
+            throw null;
         }
-        return oqcVar;
+    }
+
+    public final void a() {
+        if (this.b) {
+            dld.b("This stopwatch is already running.");
+        } else {
+            this.b = true;
+            this.d = this.a.a();
+        }
+    }
+
+    public final String toString() {
+        String str;
+        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
+        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
+        switch (bpf.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                ye5.i();
+                return null;
+        }
+        return qz6.n(format, " ", str);
     }
 }

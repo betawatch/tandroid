@@ -1,38 +1,12 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ epa b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-
-    public /* synthetic */ qma(epa epaVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = epaVar;
-        this.c = j;
-        this.d = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        epa epaVar = this.b;
-        switch (b) {
-            case 0:
-                epaVar.getMessagesController().y3(arrayList, j);
-                break;
-            case 1:
-                epaVar.getMessagesController().y3(arrayList, j);
-                break;
-            default:
-                epaVar.getMessagesController().y3(arrayList, j);
-                break;
-        }
-    }
+public abstract class qma {
+    public static final int a = u7h.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
+    public static final dy2 b = new dy2("PERMIT", (byte) 3);
+    public static final dy2 c = new dy2("TAKEN", (byte) 3);
+    public static final dy2 d = new dy2("BROKEN", (byte) 3);
+    public static final dy2 e = new dy2("CANCELLED", (byte) 3);
+    public static final int f = u7h.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
 }

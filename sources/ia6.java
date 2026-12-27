@@ -1,24 +1,9 @@
 // default package
 
-import android.os.Bundle;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ia6 extends e91 {
-    public final /* synthetic */ eq3 f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ia6(Bundle bundle, eq3 eq3Var) {
-        super(bundle);
-        this.f = eq3Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || z2) {
-            return;
-        }
-        this.f.removeSelfFromStack();
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface ia6 {
+    boolean i(KeyEvent keyEvent);
 }

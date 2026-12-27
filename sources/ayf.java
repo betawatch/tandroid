@@ -1,56 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ayf {
-    public static String a(a5g a5gVar) {
-        StringBuilder sb = new StringBuilder(a5gVar.h());
-        for (int i = 0; i < a5gVar.h(); i++) {
-            byte c = a5gVar.c(i);
-            if (c == 34) {
-                sb.append("\\\"");
-            } else if (c == 39) {
-                sb.append("\\'");
-            } else if (c != 92) {
-                switch (c) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (c < 32 || c > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((c >>> 6) & 3) + 48));
-                            sb.append((char) (((c >>> 3) & 7) + 48));
-                            sb.append((char) ((c & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) c);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class ayf implements t68 {
+    public static final ayf a = new ayf();
+
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return sb.toString();
+        throw null;
     }
 }

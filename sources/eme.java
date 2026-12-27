@@ -1,19 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class eme implements k68 {
-    public static final eme a = new eme();
+import android.content.Context;
+import java.util.List;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class eme implements ske {
+    public final tke a;
+    public final Object b = new Object();
+    public final ryb c;
+    public final boolean d;
+    public final long e;
+    public int f;
+    public int g;
+    public final /* synthetic */ fme h;
+
+    public eme(fme fmeVar, Context context, rke rkeVar, lq2 lq2Var, ceh cehVar, List list, ryb rybVar, long j, boolean z) {
+        this.h = fmeVar;
+        this.c = rybVar;
+        this.d = z;
+        this.e = j;
+        tke a = rkeVar.a(context, lq2Var, this, cv3.a, j, z);
+        this.a = a;
+        a.h(list);
+        a.m(cehVar);
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // ske
+    public final void a(long j) {
+        this.h.h = j;
+        try {
+            this.h.f.b();
+        } catch (qe4 e) {
+            this.c.accept(e);
         }
-        throw null;
+    }
+
+    public final void b() {
+        boolean z;
+        int i;
+        synchronized (this.b) {
+            int i2 = this.g;
+            if (i2 <= 0 || (i = this.f) >= -1) {
+                z = false;
+            } else {
+                z = true;
+                this.f = i + 1;
+                this.g = i2 - 1;
+            }
+        }
+        if (z) {
+            this.a.k(-3L);
+        }
+    }
+
+    @Override // ske
+    public final void c(ake akeVar) {
+        this.c.accept(qe4.e(akeVar));
+    }
+
+    @Override // ske
+    public final void i(int i, int i2) {
+        yzb yzbVar;
+        try {
+            yzbVar = this.h.f.a(i, i2);
+        } catch (qe4 e) {
+            this.c.accept(e);
+            yzbVar = null;
+        }
+        this.a.p(yzbVar);
+    }
+
+    @Override // ske
+    public final void j(long j, boolean z) {
+        if (this.d) {
+            return;
+        }
+        synchronized (this.b) {
+            this.g++;
+        }
+        b();
+    }
+
+    @Override // ske
+    public final void l(float f) {
     }
 }

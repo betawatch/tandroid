@@ -1,32 +1,20 @@
 // default package
 
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ym5 implements Runnable {
-    public final /* synthetic */ zm5 a;
-
-    public ym5(zm5 zm5Var) {
-        this.a = zm5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
+public final class ym5 extends FrameLayout {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || !sharedInstance.isMicMute()) {
-            return;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || fh2.w(14, sharedInstance.getChat())) {
-            zm5 zm5Var = this.a;
-            cn.h3(zm5Var.f, 90L);
-            try {
-                zm5Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            zm5Var.c = true;
+        if (sharedInstance == null || !yg2.W(sharedInstance.getChat())) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qo6.M0(2131742795, null)));
+        } else {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qo6.M0(2131742912, null)));
         }
     }
 }

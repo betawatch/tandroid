@@ -1,78 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class dqd extends yv2 {
-    public final nj0 k;
+import android.animation.ValueAnimator;
 
-    public dqd(nj0 nj0Var) {
-        this.k = nj0Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dqd implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqd b;
+
+    public /* synthetic */ dqd(eqd eqdVar, byte b) {
+        this.a = b;
+        this.b = eqdVar;
     }
 
-    public void A(lbc lbcVar) {
-        n(new mv6(lbcVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override // nj0
-    public boolean a(d67 d67Var) {
-        return this.k.a(d67Var);
-    }
-
-    @Override // nj0
-    public lbc h() {
-        return this.k.h();
-    }
-
-    @Override // nj0
-    public final d67 i() {
-        return this.k.i();
-    }
-
-    @Override // nj0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // nj0
-    public final void m(kmc kmcVar) {
-        this.j = swc.r(null);
-        B();
-    }
-
-    @Override // nj0
-    public void t(d67 d67Var) {
-        this.k.t(d67Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yv2
-    public final qc7 u(Integer num, qc7 qc7Var) {
-        return z(qc7Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yv2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yv2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yv2
-    public final void x(Integer num, nj0 nj0Var, lbc lbcVar) {
-        A(lbcVar);
-    }
-
-    public qc7 z(qc7 qc7Var) {
-        return qc7Var;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        eqd eqdVar = this.b;
+        switch (b) {
+            case 0:
+                eqdVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.invalidate();
+                break;
+            case 1:
+                eqdVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.invalidate();
+                break;
+            case 2:
+                eqdVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.invalidate();
+                break;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.s = floatValue;
+                eqdVar.x = (int) ((eqdVar.h * floatValue) + 0.0f);
+                eqdVar.invalidate();
+                break;
+            default:
+                eqdVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.y = eqdVar.r + ((int) Math.ceil((eqdVar.n - r0) * r4));
+                eqdVar.invalidate();
+                break;
+        }
     }
 }

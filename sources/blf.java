@@ -1,16 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class blf {
-    public static final tu9 a(Throwable th) {
-        th.getClass();
-        return new tu9(th);
+public final class blf extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
+
+    public blf(Object obj, m3 m3Var) {
+        super((byte) 2, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
-    public static final void b(Object obj) {
-        if (obj instanceof tu9) {
-            throw ((tu9) obj).a;
-        }
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

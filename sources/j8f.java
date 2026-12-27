@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class j8f implements k68 {
-    public static final j8f a = new j8f();
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class j8f implements ax4 {
+    public final /* synthetic */ Context a;
+
+    public j8f(Context context) {
+        this.a = context;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // ax4
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
         }
-        throw null;
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
+
+    @Override // ax4
+    public final void b() {
+        Utilities.e.b(new cj1(this.a, (byte) 29));
     }
 }

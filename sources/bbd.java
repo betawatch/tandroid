@@ -1,61 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class bbd extends xdd {
-    public final /* synthetic */ byte H = 0;
-    public final /* synthetic */ Object I;
+public final class bbd extends TLMethod {
+    public int count;
+    private int flags;
+    public TL_stars.PaidReactionPrivacy isPrivate;
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public long random_id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bbd(rfd rfdVar, Context context, z5d z5dVar) {
-        super(context, z5dVar, 0);
-        this.I = rfdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // xdd
-    public final void a() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                cbd cbdVar = (cbd) obj;
-                cbdVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                cbdVar.a.invalidate();
-                break;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((rfd) obj).a.setVisibility(0);
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.sendPaidReaction";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1488702288);
+        int flag = TLObject.setFlag(this.flags, 1, this.isPrivate != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt64(this.random_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.isPrivate.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override // xdd, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.H) {
-            case 1:
-                ImageView imageView = ((rfd) this.I).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bbd(cbd cbdVar, Context context, yad yadVar) {
-        super(context, yadVar, 2);
-        this.I = cbdVar;
     }
 }

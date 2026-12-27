@@ -1,61 +1,14 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bxe extends xve {
-    public final transient ryd s;
-    public final transient Object[] w;
-    public final transient int x;
-
-    public bxe(ryd rydVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = rydVar;
-        this.w = objArr;
-        this.x = i;
-    }
-
-    public final bve A() {
-        return new vwe(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        bve bveVar = this.n;
-        if (bveVar == null) {
-            bveVar = A();
-            this.n = bveVar;
-        }
-        return bveVar.listIterator(0);
-    }
-
-    @Override // vqd
-    public final int p(Object[] objArr) {
-        bve bveVar = this.n;
-        if (bveVar == null) {
-            bveVar = A();
-            this.n = bveVar;
-        }
-        return bveVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.x;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class bxe extends ShapeDrawable.ShaderFactory {
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
     }
 }

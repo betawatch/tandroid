@@ -1,45 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v1g extends y5g {
-    private static final v1g zzb;
-    private int zzd;
-    private int zze;
-    private g6g zzf;
-    private g6g zzg;
-    private int zzh;
+public final class v1g implements t68 {
+    public static final v1g a = new v1g();
 
     static {
-        v1g v1gVar = new v1g();
-        zzb = v1gVar;
-        y5g.e(v1g.class, v1gVar);
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
     }
 
-    public v1g() {
-        u7g u7gVar = u7g.d;
-        this.zzf = u7gVar;
-        this.zzg = u7gVar;
-    }
-
-    @Override // y5g
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i2 == 2) {
-            return new v7g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", fo2.y, "zzf", b0g.class, "zzg", b0g.class, "zzh"});
-        }
-        if (i2 == 3) {
-            return new v1g();
-        }
-        if (i2 == 4) {
-            return new zzf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        throw null;
     }
 }

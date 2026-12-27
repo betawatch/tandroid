@@ -28,8 +28,8 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class wd implements Runnable {
     public final /* synthetic */ byte a;
 
@@ -49,21 +49,21 @@ public final /* synthetic */ class wd implements Runnable {
             case 1:
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    wi0 wi0Var = new wi0();
-                    wi0Var.a = true;
-                    T.showAsSheet(new PremiumPreviewFragment(0, "schedule_repeat"), wi0Var);
+                    ti0 ti0Var = new ti0();
+                    ti0Var.a = true;
+                    T.showAsSheet(new PremiumPreviewFragment(0, "schedule_repeat"), ti0Var);
                     return;
                 }
                 return;
             case 2:
-                cn.r(rn.w);
+                an.r(pn.w);
                 try {
-                    if (rn.r != null) {
-                        for (int i3 = 0; i3 < rn.r.size(); i3++) {
-                            LongSparseArray longSparseArray = (LongSparseArray) rn.r.valueAt(i3);
+                    if (pn.r != null) {
+                        for (int i3 = 0; i3 < pn.r.size(); i3++) {
+                            LongSparseArray longSparseArray = (LongSparseArray) pn.r.valueAt(i3);
                             int i4 = 0;
                             while (i4 < longSparseArray.size()) {
-                                if (!((rn) longSparseArray.valueAt(i4)).a) {
+                                if (!((pn) longSparseArray.valueAt(i4)).a) {
                                     longSparseArray.removeAt(i4);
                                     i4--;
                                 }
@@ -74,15 +74,15 @@ public final /* synthetic */ class wd implements Runnable {
                     }
                     return;
                 } catch (Exception unused) {
-                    boolean z = e41.a;
+                    boolean z = a41.a;
                     return;
                 }
             case 3:
                 int i5 = AppStartReceiver.a;
-                xwa.s();
-                if (xwa.q.length() > 0) {
-                    xwa.v = true;
-                    xwa.z();
+                pxa.s();
+                if (pxa.q.length() > 0) {
+                    pxa.v = true;
+                    pxa.z();
                 }
                 a.w();
                 return;
@@ -90,7 +90,7 @@ public final /* synthetic */ class wd implements Runnable {
                 Utilities.e.b(new wd((byte) 7));
                 return;
             case 5:
-                boolean z2 = rk4.j;
+                boolean z2 = mk4.j;
                 StringBuilder sb = new StringBuilder();
                 for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
                     Thread key = entry.getKey();
@@ -105,9 +105,9 @@ public final /* synthetic */ class wd implements Runnable {
                     }
                     sb.append("\n\n");
                 }
-                rk4.d("ANR thread dump\n".concat(sb.toString()));
-                rk4.j();
-                rk4.c(false);
+                mk4.d("ANR thread dump\n".concat(sb.toString()));
+                mk4.j();
+                mk4.c(false);
                 return;
             case 6:
                 a.w();
@@ -117,8 +117,8 @@ public final /* synthetic */ class wd implements Runnable {
                 Context context = a.b;
                 ExecutorService executorService = DictationLid.a;
                 if (context != null) {
-                    for (dt3 dt3Var : DictationAsr.k0()) {
-                        if (DictationAsr.N(dt3Var) && DictationAsr.V(dt3Var)) {
+                    for (ys3 ys3Var : DictationAsr.k0()) {
+                        if (DictationAsr.N(ys3Var) && DictationAsr.V(ys3Var)) {
                             DictationLid.a(context, true, false);
                             return;
                         }
@@ -131,33 +131,33 @@ public final /* synthetic */ class wd implements Runnable {
                     ((b) a.k()).onRequestPushToken();
                     return;
                 }
-                if (e41.a) {
+                if (a41.a) {
                     a.k();
-                    rk4.b("No valid Google Play Services APK found.");
+                    mk4.b("No valid Google Play Services APK found.");
                 }
-                xwa.g = "__NO_GOOGLE_PLAY_SERVICES__";
+                pxa.g = "__NO_GOOGLE_PLAY_SERVICES__";
                 a.k();
                 PushListenerController.sendRegistrationToServer(2, null);
                 return;
             case 9:
-                lr lrVar = en0.B;
-                if (lrVar != null) {
+                jr jrVar = bn0.B;
+                if (jrVar != null) {
                     ArrayList arrayList = null;
-                    while (i < en0.y) {
-                        if (((Bitmap[]) lrVar.d)[i] != null) {
+                    while (i < bn0.y) {
+                        if (((Bitmap[]) jrVar.d)[i] != null) {
                             if (arrayList == null) {
                                 arrayList = new ArrayList();
                             }
-                            arrayList.add(((Bitmap[]) lrVar.d)[i]);
+                            arrayList.add(((Bitmap[]) jrVar.d)[i]);
                         }
-                        ((Bitmap[]) lrVar.d)[i] = null;
-                        ((p06[]) lrVar.c)[i] = null;
+                        ((Bitmap[]) jrVar.d)[i] = null;
+                        ((l06[]) jrVar.c)[i] = null;
                         i++;
                     }
                     if (arrayList != null) {
-                        Utilities.e.b(new og(arrayList, b));
+                        Utilities.e.b(new ng(arrayList, b));
                     }
-                    en0.B = null;
+                    bn0.B = null;
                     return;
                 }
                 return;
@@ -170,47 +170,47 @@ public final /* synthetic */ class wd implements Runnable {
                 ArrayList arrayList2 = new ArrayList();
                 LongSparseArray longSparseArray2 = new LongSparseArray();
                 try {
-                    File file = new File(mk4.B(4), "webhistory.dat");
+                    File file = new File(hk4.B(4), "webhistory.dat");
                     if (file.exists()) {
                         SerializedData serializedData = new SerializedData(file);
                         long readInt64 = serializedData.readInt64(true);
                         for (long j = 0; j < readInt64; j++) {
-                            l31 l31Var = new l31();
-                            l31Var.readParams(serializedData, true);
-                            arrayList2.add(l31Var);
-                            longSparseArray2.put(l31Var.a, l31Var);
+                            h31 h31Var = new h31();
+                            h31Var.readParams(serializedData, true);
+                            arrayList2.add(h31Var);
+                            longSparseArray2.put(h31Var.a, h31Var);
                         }
                     }
                 } catch (Exception e) {
-                    rk4.g(e, true);
+                    mk4.g(e, true);
                 }
-                cn.g3(new f31(arrayList2, longSparseArray2, b2));
+                an.h3(new b31(arrayList2, longSparseArray2, b2));
                 return;
             case 13:
                 try {
-                    File file2 = new File(mk4.B(4), "webhistory.dat");
+                    File file2 = new File(hk4.B(4), "webhistory.dat");
                     if (!file2.exists()) {
                         file2.createNewFile();
                     }
-                    long size = ohe.c.size();
+                    long size = d2g.c.size();
                     SerializedData serializedData2 = new SerializedData(true);
                     serializedData2.writeInt64(size);
-                    ArrayList arrayList3 = ohe.c;
+                    ArrayList arrayList3 = d2g.c;
                     int size2 = arrayList3.size();
                     int i6 = 0;
                     while (i6 < size2) {
                         Object obj = arrayList3.get(i6);
                         i6++;
-                        ((l31) obj).serializeToStream(serializedData2);
+                        ((h31) obj).serializeToStream(serializedData2);
                     }
                     SerializedData serializedData3 = new SerializedData(serializedData2.length());
                     serializedData3.writeInt64(size);
-                    ArrayList arrayList4 = ohe.c;
+                    ArrayList arrayList4 = d2g.c;
                     int size3 = arrayList4.size();
                     while (i < size3) {
                         Object obj2 = arrayList4.get(i);
                         i++;
-                        ((l31) obj2).serializeToStream(serializedData3);
+                        ((h31) obj2).serializeToStream(serializedData3);
                     }
                     try {
                         FileOutputStream fileOutputStream = new FileOutputStream(file2);
@@ -218,11 +218,11 @@ public final /* synthetic */ class wd implements Runnable {
                         fileOutputStream.close();
                         return;
                     } catch (Exception e2) {
-                        rk4.g(e2, true);
+                        mk4.g(e2, true);
                         return;
                     }
                 } catch (Exception e3) {
-                    rk4.g(e3, true);
+                    mk4.g(e3, true);
                     return;
                 }
             case 14:
@@ -238,8 +238,8 @@ public final /* synthetic */ class wd implements Runnable {
                 e R = LaunchActivity.R();
                 if (R != null) {
                     Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", yuc.h(R.getCurrentAccount()).e());
-                    R.presentFragment(new wx1(bundle));
+                    bundle.putLong("user_id", mfe.h(R.getCurrentAccount()).e());
+                    R.presentFragment(new rx1(bundle));
                     return;
                 }
                 return;
@@ -247,19 +247,19 @@ public final /* synthetic */ class wd implements Runnable {
                 e R2 = LaunchActivity.R();
                 if (R2 != null) {
                     Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", yuc.h(R2.getCurrentAccount()).e());
+                    bundle2.putLong("user_id", mfe.h(R2.getCurrentAccount()).e());
                     bundle2.putInt("chatMode", 1);
-                    R2.presentFragment(new wx1(bundle2));
+                    R2.presentFragment(new rx1(bundle2));
                     return;
                 }
                 return;
             case 17:
-                ll9.b(true);
+                fm9.b(true);
                 return;
             case 18:
-                v28 e4 = v28.e();
+                e38 e4 = e38.e();
                 Boolean bool = Boolean.TRUE;
-                e4.k(v28.w4, Boolean.FALSE, bool, bool);
+                e4.k(e38.w4, Boolean.FALSE, bool, bool);
                 return;
             case 19:
                 float f = ChatActivityEnterView.s9;
@@ -271,31 +271,38 @@ public final /* synthetic */ class wd implements Runnable {
                 MediaController.x().A0(0, 0, false, false);
                 return;
             case 22:
-                v28.e().k(v28.m1, 512);
+                e38.e().k(e38.m1, 512);
                 return;
             case 23:
-                PhotoViewer.r0().C(false, false);
+                PhotoViewer.s0().B(false, false);
                 return;
             case 24:
-                PhotoViewer.r0().C(false, false);
+                PhotoViewer.s0().B(false, false);
                 return;
             case 25:
-                ConnectionsManager.lambda$onProxyError$19();
-                return;
-            case 26:
                 break;
+            case 26:
+                return;
             case 27:
+                olb.z0();
                 return;
             case 28:
-                wkb.z0();
                 return;
             default:
+                ys3[] ys3VarArr = DictationAsr.a;
+                ArrayList arrayList5 = new ArrayList(DictationAsr.h);
+                int size4 = arrayList5.size();
+                while (i < size4) {
+                    Object obj3 = arrayList5.get(i);
+                    i++;
+                    ((Runnable) obj3).run();
+                }
                 return;
         }
         while (i < 4) {
-            if (yuc.h(i).o()) {
+            if (mfe.h(i).o()) {
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
-                Utilities.e.b(new mz2(h03.r(i), b));
+                Utilities.e.b(new gz2(b03.r(i), b));
             }
             i++;
         }

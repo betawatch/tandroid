@@ -1,32 +1,36 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pi4 {
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final oi4 j;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pi4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xg b;
-
-    public /* synthetic */ pi4(xg xgVar, byte b) {
-        this.a = b;
-        this.b = xgVar;
+    public pi4(long j, int i, long j2, float f, float f2, float f3, float f4, oi4 oi4Var) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = oi4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xg xgVar = this.b;
-        switch (b) {
-            case 0:
-                ((xi4) xgVar.c).a(xgVar.b, -4, (ArrayList) xgVar.d);
-                break;
-            case 1:
-                ((xi4) xgVar.c).a(xgVar.b, -3, (ArrayList) xgVar.d);
-                break;
-            default:
-                ((xi4) xgVar.c).a(xgVar.b, -4, (ArrayList) xgVar.d);
-                break;
-        }
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        sb.append(j != 0 ? qz6.m(j, "g") : Integer.valueOf(this.e));
+        return sb.toString();
     }
 }

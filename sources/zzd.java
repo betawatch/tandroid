@@ -1,36 +1,44 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zzd extends dzd {
-    public final transient g0e r;
-    public final transient d0e s;
-
-    public zzd(g0e g0eVar, d0e d0eVar) {
-        super((byte) 2);
-        this.r = g0eVar;
-        this.s = d0eVar;
+public enum zzd extends u0e {
+    public zzd() {
+        super("BeforeDoctypeName", 51);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.r.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.s.listIterator(0);
-    }
-
-    @Override // vqd
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r.h;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        vxd vxdVar = eydVar.m;
+        boolean o = in1Var.o();
+        a0e a0eVar = u0e.t0;
+        if (o) {
+            vxdVar.s();
+            eydVar.c = a0eVar;
+            return;
+        }
+        char d = in1Var.d();
+        if (d == 0) {
+            eydVar.m(this);
+            vxdVar.s();
+            vxdVar.e.append((char) 65533);
+            eydVar.c = a0eVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == 65535) {
+                eydVar.l(this);
+                vxdVar.s();
+                eydVar.j();
+                eydVar.c = u0e.a;
+                return;
+            }
+            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                return;
+            }
+            vxdVar.s();
+            vxdVar.e.append(d);
+            eydVar.c = a0eVar;
+        }
     }
 }

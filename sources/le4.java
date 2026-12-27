@@ -1,53 +1,31 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface le4 {
-    boolean a(int i, long j);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class le4 extends kce {
+    static {
+        kce.h(new le4());
+    }
 
-    void b(long j, long j2, long j3, List list, sz6[] sz6VarArr);
+    public static lce i(String str, CharSequence charSequence, int i) {
+        lce M = lce.M(le4.class);
+        M.b = false;
+        M.A = i;
+        M.m = str;
+        M.n = charSequence;
+        return M;
+    }
 
-    hlc c();
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        ((me4) view).a(lceVar.A, lceVar.m, lceVar.n);
+    }
 
-    int d();
-
-    int e(gx4 gx4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, fm2 fm2Var, List list);
-
-    void h(boolean z);
-
-    gx4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    gx4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new me4(0, krdVar, context);
+    }
 }

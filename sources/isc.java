@@ -1,35 +1,29 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class isc implements Executor {
-    public static final isc a;
-    public static final Handler b;
-    public static final /* synthetic */ isc[] c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class isc extends TLMethod {
+    public long hash;
 
-    static {
-        isc iscVar = new isc("INSTANCE", 0);
-        a = iscVar;
-        c = new isc[]{iscVar};
-        b = new Handler(Looper.getMainLooper());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.EmojiList.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static isc valueOf(String str) {
-        return (isc) Enum.valueOf(isc.class, str);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getDefaultBackgroundEmojis";
     }
 
-    public static isc[] values() {
-        return (isc[]) c.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1509246514);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

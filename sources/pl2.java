@@ -1,35 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pl2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ql2 b;
+public final class pl2 {
+    public final long a;
+    public final bq9 b = new bq9(0, false);
+    public final bq9 c = new bq9(0, false);
+    public bq9 d;
 
-    public /* synthetic */ pl2(ql2 ql2Var, byte b) {
-        this.a = b;
-        this.b = ql2Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ql2 ql2Var = this.b;
-        switch (b) {
-            case 0:
-                za zaVar = ql2Var.a;
-                if (zaVar != null) {
-                    zaVar.j3.O(true);
-                    break;
-                }
-                break;
-            default:
-                za zaVar2 = ql2Var.a;
-                if (zaVar2 != null) {
-                    zaVar2.j3.O(true);
-                    break;
-                }
-                break;
-        }
+    public pl2(long j) {
+        this.a = j;
     }
 }

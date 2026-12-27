@@ -1,64 +1,29 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ka7 implements Parcelable {
-    public static final Parcelable.Creator<ka7> CREATOR = new ha7(2);
-    public final MediaSession.Token b;
-    public uw5 c;
-    public final Object a = new Object();
-    public nyc d = null;
-
-    public ka7(MediaSession.Token token, aa7 aa7Var) {
-        this.b = token;
-        this.c = aa7Var;
-    }
-
-    public final uw5 a() {
-        uw5 uw5Var;
-        synchronized (this.a) {
-            uw5Var = this.c;
+public class ka7 extends ga7 {
+    @Override // ga7
+    public final ub7 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ub7 ub7Var = new ub7();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            yaf.i("package shouldn't be null");
+            return null;
         }
-        return uw5Var;
-    }
-
-    public final void b(uw5 uw5Var) {
-        synchronized (this.a) {
-            this.c = uw5Var;
+        if (TextUtils.isEmpty(packageName)) {
+            po6.j("packageName should be nonempty");
+            return null;
         }
+        ub7Var.a = new xb7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return ub7Var;
     }
 
-    public final void c(nyc nycVar) {
-        synchronized (this.a) {
-            this.d = nycVar;
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ka7) {
-            return this.b.equals(((ka7) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeParcelable(this.b, i);
+    @Override // ga7
+    public final void e(ub7 ub7Var) {
     }
 }

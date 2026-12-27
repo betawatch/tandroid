@@ -1,29 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o09 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r09 b;
+import java.io.Serializable;
+import java.util.List;
 
-    public /* synthetic */ o09(r09 r09Var, byte b) {
-        this.a = b;
-        this.b = r09Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class o09 implements n09, Serializable {
+    public final List a;
+
+    public o09(List list) {
+        this.a = list;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        r09 r09Var = this.b;
-        switch (b) {
-            case 0:
-                r09Var.invalidate();
-                break;
-            default:
-                yi9 yi9Var = r09Var.L;
-                yi9Var.getAnimatedDrawable().J(0, true, false);
-                yi9Var.d();
-                break;
+    @Override // n09
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
+            }
+            if (!((n09) list.get(i)).apply(obj)) {
+                return false;
+            }
+            i++;
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof o09) {
+            return this.a.equals(((o09) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

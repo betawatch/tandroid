@@ -1,52 +1,43 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lic extends lo9 {
-    public int a;
-    public int b;
-    public final /* synthetic */ gjc c;
+public final class lic extends TLObject {
+    private int flags;
+    public String next_offset;
+    public ArrayList<TLRPC.User> users;
 
-    public lic(gjc gjcVar) {
-        this.c = gjcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.popularAppBots";
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // lo9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        gjc gjcVar = this.c;
-        int K0 = gjcVar.J.K0();
-        if (K0 != -1) {
-            vo9 N = recyclerView.N(K0);
-            int top = N != null ? N.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        gjcVar.P0(z || !gjcVar.O, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
-                }
-            } else {
-                z = K0 > i3;
-            }
-            z2 = true;
-            if (z2) {
-            }
-            this.a = K0;
-            this.b = top;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
         }
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(428978491);
+        int flag = TLObject.setFlag(this.flags, 1, this.next_offset != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

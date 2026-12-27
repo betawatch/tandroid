@@ -1,72 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v5g {
-    public static c5e k;
-    public static final u5e l;
-    public final String a;
+public final class v5g extends c4 {
+    public static final Parcelable.Creator<v5g> CREATOR = new n1g((byte) 20);
+    public final int a;
     public final String b;
-    public final q5g c;
-    public final f1b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new u5e(objArr);
+    public v5g(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public v5g(Context context, f1b f1bVar, q5g q5gVar) {
-        this.a = context.getPackageName();
-        this.b = yr2.a(context);
-        this.d = f1bVar;
-        this.c = q5gVar;
-        f6g.a();
-        this.g = "subject-segmentation";
-        bw6.b0();
-        this.e = bw6.g0(new au7(this, (byte) 9));
-        bw6.b0();
-        f1bVar.getClass();
-        this.f = bw6.g0(new mof(f1bVar, (byte) 4));
-        u5e u5eVar = l;
-        this.h = u5eVar.containsKey("subject-segmentation") ? pz3.d(context, (String) u5eVar.get("subject-segmentation"), false) : -1;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final void b(t5g t5gVar, uwf uwfVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (d(uwfVar, elapsedRealtime)) {
-            this.i.put(uwfVar, Long.valueOf(elapsedRealtime));
-            u9e.a(1, new gg1(this, t5gVar.zza(), uwfVar, c(), (byte) 5));
-        }
-    }
-
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
-        }
-        return xf6.c.a(this.g);
-    }
-
-    public final boolean d(uwf uwfVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(uwfVar) == null || j - ((Long) hashMap.get(uwfVar)).longValue() > 30000;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.s(parcel, r);
     }
 }

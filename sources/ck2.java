@@ -1,39 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ck2 extends rh3 {
-    public final rp F = new rp((int[]) null);
-    public final /* synthetic */ ok2 G;
+public final /* synthetic */ class ck2 implements rw6, d6b {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk2 b;
 
-    public ck2(ok2 ok2Var) {
-        this.G = ok2Var;
+    public /* synthetic */ ck2(dk2 dk2Var, byte b) {
+        this.a = b;
+        this.b = dk2Var;
     }
 
-    @Override // rh3
-    public final void N() {
-        this.F.e();
+    @Override // rw6
+    public final boolean c(sw6 sw6Var, boolean z) {
+        hk2 hk2Var = this.b.d;
+        return hk2Var.q0(hk2Var.a.E(((Integer) sw6Var.getTag()).intValue()), !z, sw6Var);
     }
 
-    @Override // rh3
-    public final void O() {
-        this.G.c.invalidate();
-    }
-
-    @Override // rh3
-    public final void P(vo9 vo9Var) {
-        this.G.c.invalidate();
-    }
-
-    @Override // rh3, eo9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            this.F.d();
+    @Override // d6b
+    public final void m(int i) {
+        byte b = this.a;
+        boolean z = true;
+        dk2 dk2Var = this.b;
+        switch (b) {
+            case 1:
+                hk2 hk2Var = dk2Var.d;
+                if (hk2Var.r != null) {
+                    int i2 = hk2Var.s1;
+                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
+                        z = false;
+                    }
+                    hk2Var.s1 = i;
+                    if (z) {
+                        bk2 I0 = hk2Var.I0();
+                        hk2Var.N0();
+                        hk2Var.L0(I0);
+                    }
+                    hk2Var.a.g(hk2Var.S0);
+                    break;
+                }
+                break;
+            default:
+                dk2Var.d.v1 = i + 1;
+                break;
         }
-        super.m();
+    }
+
+    @Override // d6b
+    public final void p() {
+        byte b = this.a;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

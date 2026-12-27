@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class voe implements k68 {
-    public static final voe a = new voe();
+import android.content.Context;
 
-    static {
-        bxb.w(bxb.p(uzd.class, new nyd(1)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class voe extends epe {
+    public final /* synthetic */ fpe y0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public voe(fpe fpeVar, Context context, boolean z, int i, krd krdVar) {
+        super(i, krdVar, context, z);
+        this.y0 = fpeVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // epe
+    public final void g(float f, int i, int i2) {
+        super.g(f, i, i2);
+        this.y0.y(f <= 0.5f ? i : i2, i < i2);
     }
 }

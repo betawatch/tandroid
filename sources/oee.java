@@ -1,38 +1,122 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class oee extends c4 {
-    public static final Parcelable.Creator<oee> CREATOR = new yge((byte) 15);
-    public final long a;
-    public final vq5[] b;
-    public final int c;
-    public final boolean d;
+public final class oee extends qee {
+    public final /* synthetic */ byte b;
 
-    public oee(long j, vq5[] vq5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = vq5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ oee(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // qee
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (ree.g) {
+                    break;
+                } else if (((byte) ((ree.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & e38.d4)) != 0) {
+                }
+                break;
+            default:
+                if (ree.g) {
+                    break;
+                } else if (((byte) ((ree.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & e38.d4)) != 0) {
+                }
+                break;
+        }
+        return ree.e(j, obj);
+    }
+
+    @Override // qee
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
+    }
+
+    @Override // qee
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
+    }
+
+    @Override // qee
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!ree.g) {
+                    ree.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    ree.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!ree.g) {
+                    ree.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    ree.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
         }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        nlf.o(parcel, 3, this.b, i);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        nlf.s(parcel, r);
+    @Override // qee
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!ree.g) {
+                    ree.l(j, obj, b);
+                    break;
+                } else {
+                    ree.k(j, obj, b);
+                    break;
+                }
+            default:
+                if (!ree.g) {
+                    ree.l(j, obj, b);
+                    break;
+                } else {
+                    ree.k(j, obj, b);
+                    break;
+                }
+        }
+    }
+
+    @Override // qee
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
+    }
+
+    @Override // qee
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
+    }
+
+    @Override // qee
+    public final boolean i() {
+        byte b = this.b;
+        return false;
     }
 }

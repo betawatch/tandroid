@@ -1,44 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.ScrollView;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class od2 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ xd2 b;
+public final class od2 implements co9 {
+    public final /* synthetic */ pd2 a;
 
-    public od2(xd2 xd2Var, Context context) {
-        this.b = xd2Var;
-        this.a = context;
+    public od2(pd2 pd2Var) {
+        this.a = pd2Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        xd2 xd2Var = this.b;
-        if (i == -1) {
-            xd2Var.finishFragment();
+    @Override // co9
+    public final void e(int i, View view) {
+        cgc cgcVar;
+        pd2 pd2Var = this.a;
+        qd2 qd2Var = pd2Var.l3;
+        if (!(view instanceof qh1) || (cgcVar = ((qh1) view).w) == null) {
             return;
         }
-        if (i == 1) {
-            y3b y3bVar = xd2Var.r;
-            if (y3bVar == null || !y3bVar.y.f) {
-                String K = fh2.K(xd2Var.b0, false);
-                if (!xd2Var.Z || TextUtils.isEmpty(K)) {
-                    xd2Var.m0();
-                    return;
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, xd2Var.getResourceProvider(), this.a);
-                String M0 = uo6.M0(xd2Var.e0 ? 2131748341 : 2131748339, null);
-                ef efVar = alertDialog$Builder.a;
-                efVar.V = M0;
-                efVar.X = cn.W2(uo6.a0(null, null, xd2Var.e0 ? 2131748342 : 2131748340, jz6.p(xd2Var.getMessagesController().S2, "/", K, new StringBuilder())));
-                alertDialog$Builder.j(uo6.M0(2131751694, null), new ye1(this, (byte) 24));
-                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                xd2Var.showDialog(efVar);
+        if (cgcVar.editable) {
+            if (qd2Var.fragmentView instanceof ScrollView) {
+                qd2Var.a.smoothScrollTo(0, qd2Var.H.getTop() - an.M(128.0f));
             }
+            qd2Var.b.requestFocus();
+            an.J3(qd2Var.b);
+            return;
         }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, qd2Var.getResourceProvider(), pd2Var.getContext());
+        String M0 = qo6.M0(cgcVar.active ? 2131743113 : 2131743120, null);
+        df dfVar = alertDialog$Builder.a;
+        dfVar.V = M0;
+        dfVar.X = qo6.M0(cgcVar.active ? 2131743112 : 2131743119, null);
+        alertDialog$Builder.j(qo6.M0(cgcVar.active ? 2131748967 : 2131744909, null), new dg((Object) this, (Object) cgcVar, (Object) view, (byte) 27));
+        alertDialog$Builder.g(qo6.M0(2131752532, null), new uz1((byte) 12));
+        alertDialog$Builder.o();
     }
 }

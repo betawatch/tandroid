@@ -1,53 +1,33 @@
 // default package
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class s4d {
-    public final WeakReference a;
+public final class s4d extends TLMethod {
+    public long chat_id;
+    public boolean is_admin;
+    public TLRPC.InputUser user_id;
 
-    public s4d(View view) {
-        this.a = new WeakReference(view);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.editChatAdmin";
     }
 
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(v4d v4dVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (v4dVar != null) {
-                view.animate().setListener(new fg8((Object) v4dVar, view, (byte) 23));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1470377534);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.is_admin);
     }
 }

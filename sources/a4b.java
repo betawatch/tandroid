@@ -1,71 +1,56 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class a4b implements dk6, il3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a4b implements qhe {
+    public final /* synthetic */ c4b a;
+    public final /* synthetic */ qhe b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
 
-    public a4b(View view) {
-        this.a = view;
+    public /* synthetic */ a4b(c4b c4bVar, qhe qheVar, long j, boolean z) {
+        this.a = c4bVar;
+        this.b = qheVar;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // il3
-    public final void a() {
-        View view = this.a;
-        if (b4b.g(view)) {
+    @Override // qhe
+    public final void a(Object obj) {
+        v8c v8cVar;
+        c4b c4bVar = this.a;
+        qhe qheVar = this.b;
+        long j = this.c;
+        boolean z = this.d;
+        int i = 2;
+        if (!((Boolean) obj).booleanValue()) {
+            c4bVar.l(2, qheVar);
             return;
         }
-        if (view instanceof c4b) {
-            ((c4b) view).X();
-        } else {
-            view.setVisibility(8);
-        }
-        c(1.0f, 1.0f);
-    }
-
-    @Override // dk6
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
+        TL_account.simBindState simbindstate = c4bVar.c;
+        if (!c4bVar.a && !c4bVar.p() && (simbindstate == null || ((v8cVar = simbindstate.prompt) != v8c.a && v8cVar != v8c.b))) {
+            c4bVar.l(0, qheVar);
             return;
         }
-        View view = this.a;
-        if (f3 == 1.0f) {
-            this.e = view.getAlpha();
+        boolean z2 = true;
+        if (simbindstate != null && simbindstate.last_seq >= j) {
+            i = 1;
+        } else if (!z) {
+            StringBuilder o = g19.o(j, "verify: report ", " not taken, last_seq ");
+            o.append(simbindstate != null ? simbindstate.last_seq : 0L);
+            c4bVar.v(o.toString());
+            long d = c4bVar.d("recovery", true);
+            if (d == 0) {
+                c4bVar.l(2, qheVar);
+                return;
+            } else {
+                c4bVar.K = d;
+                c4bVar.L = new a4b(c4bVar, qheVar, d, z2);
+                return;
+            }
         }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(cn.V1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof a4b) && ((a4b) obj).a == this.a;
-    }
-
-    @Override // dk6
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override // dk6
-    public final int getWidth() {
-        return b4b.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        c4bVar.l(i, qheVar);
     }
 }

@@ -1,552 +1,174 @@
 // default package
 
-import android.content.Context;
-import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Trace;
-import android.view.Surface;
-import j$.util.Objects;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.SystemClock;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.util.Pair;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xf3 {
-    public final MediaCodec.BufferInfo a;
-    public final MediaFormat b;
-    public final gx4 c;
-    public final MediaCodec d;
-    public final Surface e;
-    public final int f;
-    public final boolean g;
-    public final boolean h;
-    public final AtomicBoolean i;
-    public gx4 j;
-    public ByteBuffer k;
-    public int l;
-    public int m;
-    public boolean n;
-    public boolean o;
+public final class xf3 extends Handler {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xf3(Context context, gx4 gx4Var, MediaFormat mediaFormat, String str, boolean z, Surface surface) {
-        MediaCodec mediaCodec;
-        this.c = gx4Var;
-        this.b = mediaFormat;
-        this.g = z;
-        String str2 = gx4Var.t;
-        str2.getClass();
-        boolean m = lt7.m(str2);
-        this.h = m;
-        this.a = new MediaCodec.BufferInfo();
-        this.l = -1;
-        this.m = -1;
-        this.i = new AtomicBoolean();
-        pe3.a(z, m);
-        int i = Build.VERSION.SDK_INT;
-        boolean z2 = false;
-        Object[] objArr = i >= 31 && ue.j(mediaFormat, "color-transfer-request", 0) == 3;
-        Surface surface2 = null;
-        try {
-            mediaCodec = MediaCodec.createByCodecName(str);
-        } catch (Exception e) {
-            e = e;
-            mediaCodec = null;
-        }
-        try {
-            Trace.beginSection("configureCodec");
-            mediaCodec.configure(mediaFormat, surface, (MediaCrypto) null, !z ? 1 : 0);
-            Trace.endSection();
-            if (objArr != false) {
-                MediaFormat inputFormat = mediaCodec.getInputFormat();
-                if (i >= 31 && ue.j(inputFormat, "color-transfer-request", 0) == 3) {
-                    z2 = true;
-                }
-                tjf.e("Tone-mapping requested but not supported by the decoder.", z2);
-            }
-            if (m && !z) {
-                surface2 = mediaCodec.createInputSurface();
-            }
-            Trace.beginSection("startCodec");
-            mediaCodec.start();
-            Trace.endSection();
-            this.d = mediaCodec;
-            this.e = surface2;
-            this.f = swc.Q(context) ? 1 : 5;
-        } catch (Exception e2) {
-            e = e2;
-            b2e.c("DefaultCodec", "MediaCodec error", e);
-            if (surface2 != null) {
-                surface2.release();
-            }
-            if (mediaCodec != null) {
-                mediaCodec.release();
-            }
-            throw ve4.c(e, ((e instanceof IOException) || (e instanceof MediaCodec.CodecException)) ? z ? 3001 : 4001 : e instanceof IllegalArgumentException ? z ? 3003 : 4003 : 1001, new ba4(mediaFormat.toString(), str, this.h, z));
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xf3(b87 b87Var, Looper looper) {
+        super(looper);
+        this.c = b87Var;
+        this.b = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0310  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x038d  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x034f A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static gx4 a(MediaFormat mediaFormat, boolean z, ct7 ct7Var) {
-        String string;
-        int i;
-        int i2;
-        rq2 rq2Var;
-        int j;
-        int j2;
-        int j3;
-        Object[] objArr;
-        int i3;
-        ByteBuffer byteBuffer;
-        byte[] bArr;
-        int i4;
-        fx4 fx4Var = new fx4();
-        fx4Var.s = lt7.n(mediaFormat.getString("mime"));
-        fx4Var.d = mediaFormat.getString("language");
-        fx4Var.j = ue.j(mediaFormat, "max-bitrate", -1);
-        fx4Var.i = ue.j(mediaFormat, "bitrate", -1);
-        if (Objects.equals(mediaFormat.getString("mime"), "video/3gpp") && mediaFormat.containsKey("profile") && mediaFormat.containsKey("level")) {
-            int integer = mediaFormat.getInteger("profile");
-            byte[] bArr2 = gp2.a;
-            int i5 = integer != 1 ? integer != 2 ? integer != 4 ? integer != 8 ? integer != 16 ? integer != 32 ? integer != 64 ? integer != 128 ? integer != 256 ? -1 : 8 : 7 : 6 : 5 : 4 : 3 : 2 : 1 : 0;
-            int integer2 = mediaFormat.getInteger("level");
-            int i6 = integer2 != 1 ? integer2 != 2 ? integer2 != 4 ? integer2 != 8 ? integer2 != 16 ? integer2 != 32 ? integer2 != 64 ? integer2 != 128 ? -1 : 70 : 60 : 50 : 45 : 40 : 30 : 20 : 10;
-            String str = swc.a;
-            Locale locale = Locale.US;
-            string = y50.h(i5, i6, "s263.", ".");
-        } else if (Objects.equals(mediaFormat.getString("mime"), "video/dolby-vision") && mediaFormat.containsKey("profile")) {
-            int j4 = ue.j(mediaFormat, "level", -1);
-            if (j4 == -1) {
-                int j5 = ue.j(mediaFormat, "width", -1);
-                int j6 = ue.j(mediaFormat, "height", -1);
-                float i7 = ue.i(mediaFormat);
-                byte[] bArr3 = gp2.a;
-                int max = Math.max(j5, j6);
-                tjf.q(max <= 7680);
-                float f = j5 * j6 * i7;
-                j4 = max <= 1280 ? f <= 2.21184E7f ? 1 : 2 : (max > 1920 || f > 4.97664E7f) ? (max > 2560 || f > 6.2208E7f) ? max <= 3840 ? f <= 1.24416E8f ? 16 : f <= 1.990656E8f ? 32 : f <= 2.48832E8f ? 64 : f <= 3.981312E8f ? 128 : f <= 4.97664E8f ? 256 : 512 : max <= 7680 ? f <= 9.95328E8f ? 1024 : 2048 : -1 : 8 : 4;
-            }
-            int integer3 = mediaFormat.getInteger("profile");
-            byte[] bArr4 = gp2.a;
-            if (integer3 == 1) {
-                i = 0;
-            } else if (integer3 == 2) {
-                i = 1;
-            } else if (integer3 == 4) {
-                i = 2;
-            } else if (integer3 == 8) {
-                i = 3;
-            } else if (integer3 == 16) {
-                i = 4;
-            } else if (integer3 == 32) {
-                i = 5;
-            } else if (integer3 == 64) {
-                i = 6;
-            } else if (integer3 == 128) {
-                i = 7;
-            } else if (integer3 == 256) {
-                i = 8;
-            } else if (integer3 == 512) {
-                i = 9;
-            } else {
-                if (integer3 != 1024) {
-                    to6.k(bxb.i(integer3, "Unknown Dolby Vision profile: "));
-                    return null;
-                }
-                i = 10;
-            }
-            if (j4 == 1) {
-                i2 = 1;
-            } else if (j4 != 2) {
-                switch (j4) {
-                    case 4:
-                        i2 = 3;
+    public final boolean a(Message message, v57 v57Var) {
+        long min;
+        yf3 yf3Var = (yf3) message.obj;
+        if (yf3Var.b) {
+            int i = yf3Var.e + 1;
+            yf3Var.e = i;
+            ((zf3) this.c).i.getClass();
+            if (i <= 3) {
+                jn6 jn6Var = new jn6(yf3Var.a, v57Var.a, SystemClock.elapsedRealtime());
+                jn6Var.d = v57Var.b;
+                jn6Var.e = v57Var.c;
+                jn6Var.f = SystemClock.elapsedRealtime() - yf3Var.c;
+                jn6Var.g = v57Var.d;
+                kn6 kn6Var = new kn6(jn6Var);
+                yhg yhgVar = ((zf3) this.c).i;
+                int i2 = yf3Var.e;
+                yhgVar.getClass();
+                for (Throwable fp2Var = v57Var.getCause() instanceof IOException ? (IOException) v57Var.getCause() : new fp2(v57Var.getCause()); fp2Var != null; fp2Var = fp2Var.getCause()) {
+                    if ((fp2Var instanceof we8) || (fp2Var instanceof FileNotFoundException) || (fp2Var instanceof mu5) || (fp2Var instanceof rn6) || ((fp2Var instanceof hc3) && ((hc3) fp2Var).a == 2008)) {
+                        min = -9223372036854775807L;
                         break;
-                    case 8:
-                        i2 = 4;
-                        break;
-                    case 16:
-                        i2 = 5;
-                        break;
-                    case 32:
-                        i2 = 6;
-                        break;
-                    case 64:
-                        i2 = 7;
-                        break;
-                    case 128:
-                        i2 = 8;
-                        break;
-                    case 256:
-                        i2 = 9;
-                        break;
-                    case 512:
-                        i2 = 10;
-                        break;
-                    case 1024:
-                        i2 = 11;
-                        break;
-                    case 2048:
-                        i2 = 12;
-                        break;
-                    case TLObject.FLAG_12 /* 4096 */:
-                        i2 = 13;
-                        break;
-                    default:
-                        to6.k(bxb.i(j4, "Unknown Dolby Vision level: "));
-                        return null;
-                }
-            } else {
-                i2 = 2;
-            }
-            if (i > 9) {
-                Object[] objArr2 = {Integer.valueOf(i), Integer.valueOf(i2)};
-                String str2 = swc.a;
-                string = String.format(Locale.US, "dvh1.%02d.%02d", objArr2);
-            } else if (i > 8) {
-                Object[] objArr3 = {Integer.valueOf(i), Integer.valueOf(i2)};
-                String str3 = swc.a;
-                string = String.format(Locale.US, "dvav.%02d.%02d", objArr3);
-            } else {
-                Object[] objArr4 = {Integer.valueOf(i), Integer.valueOf(i2)};
-                String str4 = swc.a;
-                string = String.format(Locale.US, "dvhe.%02d.%02d", objArr4);
-            }
-        } else {
-            string = mediaFormat.getString("codecs-string");
-        }
-        fx4Var.k = string;
-        float i8 = ue.i(mediaFormat);
-        if (i8 <= 0.0f) {
-            i8 = -1.0f;
-        }
-        fx4Var.a(i8);
-        fx4Var.z = ue.j(mediaFormat, "width", -1);
-        fx4Var.A = ue.j(mediaFormat, "height", -1);
-        fx4Var.H = (mediaFormat.containsKey("sar-width") && mediaFormat.containsKey("sar-height")) ? mediaFormat.getInteger("sar-width") / mediaFormat.getInteger("sar-height") : 1.0f;
-        fx4Var.t = ue.j(mediaFormat, "max-input-size", -1);
-        int i9 = 0;
-        fx4Var.F = ue.j(mediaFormat, "rotation-degrees", 0);
-        if (Build.VERSION.SDK_INT >= 24) {
-            int j7 = ue.j(mediaFormat, "color-standard", -1);
-            int j8 = ue.j(mediaFormat, "color-range", -1);
-            int j9 = ue.j(mediaFormat, "color-transfer", -1);
-            ByteBuffer byteBuffer2 = mediaFormat.getByteBuffer("hdr-static-info");
-            if (byteBuffer2 != null) {
-                byte[] bArr5 = new byte[byteBuffer2.remaining()];
-                byteBuffer2.get(bArr5);
-                bArr = bArr5;
-            } else {
-                bArr = null;
-            }
-            if (j7 == 2 || j7 == 1 || j7 == 6) {
-                i4 = -1;
-            } else {
-                i4 = -1;
-                if (j7 != -1) {
-                    j7 = -1;
-                }
-            }
-            if (j8 != 2 && j8 != 1 && j8 != i4) {
-                j8 = i4;
-            }
-            if (j9 != 1 && j9 != 3 && j9 != 2 && j9 != 6 && j9 != 7 && j9 != i4) {
-                j9 = i4;
-            }
-            if (j7 != i4 || j8 != i4 || j9 != i4 || bArr != null) {
-                rq2Var = new rq2(j7, j8, j9, bArr, -1, -1);
-                fx4Var.K = rq2Var;
-                fx4Var.O = ue.j(mediaFormat, "sample-rate", -1);
-                j = ue.j(mediaFormat, "exo-pcm-encoding-int", -1);
-                if (j == -1) {
-                    j = ue.j(mediaFormat, "pcm-encoding", -1);
-                }
-                fx4Var.P = j;
-                j2 = ue.j(mediaFormat, "channel-count", -1);
-                j3 = ue.j(mediaFormat, "channel-mask", -1);
-                if (j2 != -1 && j3 != -1 && Integer.bitCount(j3) != j2) {
-                    j3 = -1;
-                }
-                fx4Var.M = j2;
-                fx4Var.N = j3;
-                fle.b(4, "initialCapacity");
-                objArr = new Object[4];
-                i3 = 0;
-                while (true) {
-                    byteBuffer = mediaFormat.getByteBuffer("csd-" + i9);
-                    if (byteBuffer != null) {
-                        fx4Var.v = x06.o(i3, objArr);
-                        if (mediaFormat.containsKey("track-id")) {
-                            fx4Var.a = Integer.toString(mediaFormat.getInteger("track-id"));
-                        }
-                        gx4 gx4Var = new gx4(fx4Var);
-                        fx4 a = gx4Var.a();
-                        a.l = ct7Var;
-                        if (z && gx4Var.Q == -1 && Objects.equals(gx4Var.t, "audio/raw")) {
-                            a.P = 2;
-                        }
-                        return new gx4(a);
                     }
-                    byte[] bArr6 = new byte[byteBuffer.remaining()];
-                    byteBuffer.get(bArr6);
-                    byteBuffer.rewind();
-                    int i10 = i3 + 1;
-                    int b = r06.b(objArr.length, i10);
-                    if (b > objArr.length) {
-                        objArr = Arrays.copyOf(objArr, b);
-                    }
-                    objArr[i3] = bArr6;
-                    i9++;
-                    i3 = i10;
                 }
-            }
-        }
-        rq2Var = null;
-        fx4Var.K = rq2Var;
-        fx4Var.O = ue.j(mediaFormat, "sample-rate", -1);
-        j = ue.j(mediaFormat, "exo-pcm-encoding-int", -1);
-        if (j == -1) {
-        }
-        fx4Var.P = j;
-        j2 = ue.j(mediaFormat, "channel-count", -1);
-        j3 = ue.j(mediaFormat, "channel-mask", -1);
-        if (j2 != -1) {
-            j3 = -1;
-        }
-        fx4Var.M = j2;
-        fx4Var.N = j3;
-        fle.b(4, "initialCapacity");
-        objArr = new Object[4];
-        i3 = 0;
-        while (true) {
-            byteBuffer = mediaFormat.getByteBuffer("csd-" + i9);
-            if (byteBuffer != null) {
-            }
-            objArr[i3] = bArr6;
-            i9++;
-            i3 = i10;
-        }
-    }
-
-    public final ve4 b(RuntimeException runtimeException) {
-        boolean z = this.g;
-        return ve4.c(runtimeException, z ? 3002 : 4002, new ba4(this.b.toString(), c(), this.h, z));
-    }
-
-    public final String c() {
-        int i = Build.VERSION.SDK_INT;
-        MediaCodec mediaCodec = this.d;
-        return i >= 29 ? ue.f(mediaCodec) : mediaCodec.getName();
-    }
-
-    public final ByteBuffer d() {
-        if (!g(true)) {
-            return null;
-        }
-        long j = this.a.presentationTimeUs;
-        pe3.a(this.g, this.h);
-        return this.k;
-    }
-
-    public final boolean e() {
-        return this.o && this.m == -1;
-    }
-
-    public final boolean f(ze3 ze3Var) {
-        MediaCodec mediaCodec = this.d;
-        if (this.n) {
-            return false;
-        }
-        if (this.l < 0) {
-            try {
-                int dequeueInputBuffer = mediaCodec.dequeueInputBuffer(0L);
-                this.l = dequeueInputBuffer;
-                if (dequeueInputBuffer < 0) {
-                    return false;
-                }
-                try {
-                    ze3Var.c = mediaCodec.getInputBuffer(dequeueInputBuffer);
-                    ze3Var.clear();
-                } catch (RuntimeException e) {
-                    b2e.c("DefaultCodec", "MediaCodec error", e);
-                    throw b(e);
-                }
-            } catch (RuntimeException e2) {
-                b2e.c("DefaultCodec", "MediaCodec error", e2);
-                throw b(e2);
-            }
-        }
-        ze3Var.c.getClass();
-        return true;
-    }
-
-    public final boolean g(boolean z) {
-        MediaCodec mediaCodec = this.d;
-        MediaCodec.BufferInfo bufferInfo = this.a;
-        if (this.m < 0) {
-            if (!this.o) {
-                try {
-                    int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 0L);
-                    this.m = dequeueOutputBuffer;
-                    boolean z2 = this.h;
-                    boolean z3 = this.g;
-                    if (dequeueOutputBuffer >= 0) {
-                        int i = bufferInfo.flags;
-                        if ((i & 4) != 0) {
-                            this.o = true;
-                            pe3.a(z3, z2);
-                            if (bufferInfo.size == 0) {
-                                j();
-                                return false;
-                            }
-                            i = bufferInfo.flags & (-5);
-                            bufferInfo.flags = i;
+                min = Math.min((i2 - 1) * 1000, 5000);
+                if (min != -9223372036854775807L) {
+                    synchronized (((zf3) this.c).o) {
+                        zo4 zo4Var = ((zf3) this.c).y;
+                        if (zo4Var != null) {
+                            ((r06) zo4Var.b).c(kn6Var);
                         }
-                        if ((i & 2) != 0) {
-                            j();
+                    }
+                    synchronized (this) {
+                        if (this.b) {
                             return false;
                         }
-                        if (z) {
-                            try {
-                                ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(this.m);
-                                outputBuffer.getClass();
-                                this.k = outputBuffer;
-                                outputBuffer.position(bufferInfo.offset);
-                                this.k.limit(bufferInfo.offset + bufferInfo.size);
-                                return true;
-                            } catch (RuntimeException e) {
-                                b2e.c("DefaultCodec", "MediaCodec error", e);
-                                throw b(e);
-                            }
-                        }
-                    } else if (dequeueOutputBuffer == -2) {
-                        MediaFormat outputFormat = mediaCodec.getOutputFormat();
-                        gx4 gx4Var = this.c;
-                        this.j = a(outputFormat, z3, gx4Var.m);
-                        if (z3) {
-                            if (Objects.equals(gx4Var.t, "audio/raw")) {
-                                fx4 a = this.j.a();
-                                a.M = gx4Var.N;
-                                a.P = gx4Var.Q;
-                                this.j = new gx4(a);
-                            }
-                        } else if (z2) {
-                            this.i.set(true);
-                        } else if (Objects.equals(c(), "c2.android.aac.encoder")) {
-                            fx4 a2 = this.j.a();
-                            a2.Q = 1600;
-                            this.j = new gx4(a2);
-                        }
-                        long j = bufferInfo.presentationTimeUs;
-                        pe3.a(z3, z2);
+                        sendMessageDelayed(Message.obtain(message), min);
+                        return true;
                     }
-                } catch (RuntimeException e2) {
-                    b2e.c("DefaultCodec", "MediaCodec error", e2);
-                    throw b(e2);
                 }
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
-    public final void h(ze3 ze3Var) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        long j;
-        boolean z = true;
-        tjf.p("Input buffer can not be queued after the input stream has ended.", !this.n);
-        ByteBuffer byteBuffer = ze3Var.c;
-        if (byteBuffer == null || !byteBuffer.hasRemaining()) {
-            i = 0;
-            i2 = 0;
-        } else {
-            i = ze3Var.c.position();
-            i2 = ze3Var.c.remaining();
-        }
-        long j2 = ze3Var.e;
-        boolean isEndOfStream = ze3Var.isEndOfStream();
-        boolean z2 = this.h;
-        boolean z3 = this.g;
-        if (isEndOfStream) {
-            this.n = true;
-            pe3.a(z3, z2);
-            if (z3) {
-                ByteBuffer byteBuffer2 = ze3Var.c;
-                if (byteBuffer2 != null && byteBuffer2.hasRemaining()) {
-                    z = false;
+    public final synchronized void b() {
+        removeCallbacksAndMessages(null);
+        this.b = true;
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        Object obj;
+        kn6 kn6Var;
+        switch (this.a) {
+            case 0:
+                yf3 yf3Var = (yf3) message.obj;
+                try {
+                    int i = message.what;
+                    if (i == 1) {
+                        obj = ((zf3) this.c).k.n((ad4) yf3Var.d);
+                    } else {
+                        if (i != 2) {
+                            throw new RuntimeException();
+                        }
+                        zf3 zf3Var = (zf3) this.c;
+                        u57 m = zf3Var.k.m(zf3Var.l, (zc4) yf3Var.d);
+                        synchronized (((zf3) this.c).o) {
+                            try {
+                                zo4 zo4Var = ((zf3) this.c).y;
+                                if (zo4Var != null && (kn6Var = m.b) != null) {
+                                    jn6 a = kn6Var.a();
+                                    a.a = yf3Var.a;
+                                    a.f = SystemClock.elapsedRealtime() - yf3Var.c;
+                                    ((r06) zo4Var.b).c(new kn6(a));
+                                }
+                            } finally {
+                            }
+                        }
+                    }
+                } catch (v57 e) {
+                    boolean a2 = a(message, e);
+                    obj = e;
+                    if (a2) {
+                        return;
+                    }
+                } catch (Exception e2) {
+                    rmf.h("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                    obj = e2;
                 }
-                tjf.q(z);
-                j2 = 0;
-                i3 = 0;
-                i5 = 0;
-            } else {
-                i3 = i;
-                i5 = i2;
-            }
-            j = j2;
-            i4 = 4;
-        } else {
-            i3 = i;
-            i4 = 0;
-            i5 = i2;
-            j = j2;
-        }
-        try {
-            this.d.queueInputBuffer(this.l, i3, i5, j, i4);
-            pe3.a(z3, z2);
-            this.l = -1;
-            ze3Var.c = null;
-        } catch (RuntimeException e) {
-            b2e.c("DefaultCodec", "MediaCodec error", e);
-            throw b(e);
+                yhg yhgVar = ((zf3) this.c).i;
+                long j = yf3Var.a;
+                yhgVar.getClass();
+                synchronized (this) {
+                    if (!this.b) {
+                        ((zf3) this.c).n.obtainMessage(message.what, Pair.create(yf3Var.d, obj)).sendToTarget();
+                    }
+                }
+                return;
+            default:
+                b87 b87Var = (b87) this.c;
+                if (this.b) {
+                    switch (message.what) {
+                        case 1:
+                            ta7.B(message.getData());
+                            return;
+                        case 2:
+                            b87Var.b((PlaybackStateCompat) message.obj);
+                            return;
+                        case 3:
+                            b87Var.a((MediaMetadataCompat) message.obj);
+                            return;
+                        case 4:
+                            return;
+                        case 5:
+                            return;
+                        case 6:
+                            return;
+                        case 7:
+                            ta7.B((Bundle) message.obj);
+                            return;
+                        case 8:
+                            b87Var.d();
+                            return;
+                        case 9:
+                            ((Integer) message.obj).getClass();
+                            return;
+                        case 10:
+                        default:
+                            return;
+                        case 11:
+                            ((Boolean) message.obj).getClass();
+                            return;
+                        case 12:
+                            ((Integer) message.obj).getClass();
+                            return;
+                    }
+                }
+                return;
         }
     }
 
-    public final void i() {
-        this.k = null;
-        Surface surface = this.e;
-        if (surface != null) {
-            surface.release();
-        }
-        this.d.release();
-    }
-
-    public final void j() {
-        MediaCodec.BufferInfo bufferInfo = this.a;
-        bufferInfo.getClass();
-        k(bufferInfo.presentationTimeUs, false);
-    }
-
-    public final void k(long j, boolean z) {
-        this.k = null;
-        try {
-            MediaCodec mediaCodec = this.d;
-            int i = this.m;
-            if (z) {
-                mediaCodec.releaseOutputBuffer(i, j * 1000);
-                pe3.a(this.g, this.h);
-            } else {
-                mediaCodec.releaseOutputBuffer(i, false);
-            }
-            this.m = -1;
-        } catch (RuntimeException e) {
-            b2e.c("DefaultCodec", "MediaCodec error", e);
-            throw b(e);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xf3(zf3 zf3Var, Looper looper) {
+        super(looper);
+        this.c = zf3Var;
     }
 }

@@ -1,47 +1,38 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class f86 extends CancellationException {
-    public final transient e86 a;
+public final class f86 extends d86 {
+    public final n86 e;
+    public final g86 f;
+    public final fl2 h;
+    public final Object n;
 
-    public f86(String str, Throwable th, e86 e86Var) {
-        super(str);
-        this.a = e86Var;
-        if (th != null) {
-            initCause(th);
+    public f86(n86 n86Var, g86 g86Var, fl2 fl2Var, Object obj) {
+        this.e = n86Var;
+        this.f = g86Var;
+        this.h = fl2Var;
+        this.n = obj;
+    }
+
+    @Override // d86
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // d86
+    public final void l(Throwable th) {
+        fl2 fl2Var = this.h;
+        fl2 E = n86.E(fl2Var);
+        n86 n86Var = this.e;
+        g86 g86Var = this.f;
+        Object obj = this.n;
+        if (E == null || !n86Var.O(g86Var, E, obj)) {
+            g86Var.a.c(new gk6(2), 2);
+            fl2 E2 = n86.E(fl2Var);
+            if (E2 == null || !n86Var.O(g86Var, E2, obj)) {
+                n86Var.f(n86Var.p(g86Var, obj));
+            }
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof f86)) {
-            return false;
-        }
-        f86 f86Var = (f86) obj;
-        return n46.a(f86Var.getMessage(), getMessage()) && n46.a(f86Var.a, this.a) && n46.a(f86Var.getCause(), getCause());
-    }
-
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        return hashCode + (cause != null ? cause.hashCode() : 0);
-    }
-
-    @Override // java.lang.Throwable
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
     }
 }

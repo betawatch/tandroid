@@ -2,61 +2,53 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wm1 extends ey5 implements vm1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final ey5[] g;
+public final class wm1 {
+    public final /* synthetic */ byte a;
+    public char[] b;
+    public int c;
 
-    public wm1(String str, int i, int i2, long j, long j2, ey5[] ey5VarArr) {
-        super("CHAP");
-        String str2;
-        tjf.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = ey5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
-                break;
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
             }
-            ey5 ey5Var = ey5VarArr[i3];
-            if (ey5Var instanceof n4c) {
-                n4c n4cVar = (n4c) ey5Var;
-                x06 x06Var = n4cVar.c;
-                if (n4cVar.a.equals("TIT2") && !x06Var.isEmpty()) {
-                    str2 = (String) x06Var.get(0);
-                    break;
-                }
-            }
-            i3++;
+            this.b = Arrays.copyOf(cArr, i3);
         }
-        if (str2 != null) {
-            new xb6(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = ey5VarArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b() {
+        vm1 vm1Var = vm1.c;
+        char[] cArr = this.b;
+        vm1Var.getClass();
+        cArr.getClass();
+        synchronized (vm1Var) {
+            int i = vm1Var.b;
+            if (cArr.length + i < qu.a) {
+                vm1Var.b = i + cArr.length;
+                vm1Var.a.addLast(cArr);
+            }
         }
-        if (obj == null || wm1.class != obj.getClass()) {
-            return false;
-        }
-        wm1 wm1Var = (wm1) obj;
-        return this.c == wm1Var.c && this.d == wm1Var.d && this.e == wm1Var.e && this.f == wm1Var.f && this.b.equals(wm1Var.b) && Arrays.equals(this.g, wm1Var.g);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+        }
+        return new String(this.b, 0, this.c);
     }
 }

@@ -1,24 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.Activity;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class en2 extends c4 {
-    public static final Parcelable.Creator<en2> CREATOR = new e61((byte) 6);
-    public final boolean a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class en2 extends LinearLayout {
+    public final /* synthetic */ hn2 a;
 
-    public en2(boolean z) {
-        this.a = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public en2(hn2 hn2Var, Activity activity) {
+        super(activity);
+        this.a = hn2Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        nlf.s(parcel, r);
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.z0();
     }
 }

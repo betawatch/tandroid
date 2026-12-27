@@ -1,49 +1,51 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iq1 implements View.OnLongClickListener {
+public final /* synthetic */ class iq1 implements jhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ rx1 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ fy0 d;
 
-    public /* synthetic */ iq1(wx1 wx1Var, byte b) {
+    public /* synthetic */ iq1(byte b, fy0 fy0Var, rx1 rx1Var, String str) {
         this.a = b;
-        this.b = wx1Var;
+        this.b = rx1Var;
+        this.c = str;
+        this.d = fy0Var;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        qh7 qh7Var;
-        qh7 qh7Var2;
+    @Override // jhe
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        wx1 wx1Var = this.b;
+        fy0 fy0Var = this.d;
+        String str = this.c;
+        rx1 rx1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        rx1Var.getClass();
         switch (b) {
             case 0:
-                return wx1Var.U9();
-            case 1:
-                wx1 wx1Var2 = this.b;
-                byte b2 = wx1Var2.vc;
-                if (b2 == 1 && (qh7Var2 = wx1Var2.L5) != null) {
-                    wx1Var2.l(qh7Var2.i1(), 0, true, 0, true, 0);
-                    return true;
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        rx1Var.getMessagesController().m(str, false);
+                    }
+                    fy0Var.run();
+                    rx1Var.getParentActivity();
+                    g31.p(str);
+                    break;
                 }
-                if (wx1Var2.B5 == null || b2 != 2 || (qh7Var = wx1Var2.J5) == null) {
-                    return false;
-                }
-                wx1Var2.l(qh7Var.i1(), 0, true, 0, true, 0);
-                return true;
+                break;
             default:
-                qh7 qh7Var3 = wx1Var.z5;
-                if (qh7Var3 == null) {
-                    return false;
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        rx1Var.getMessagesController().m(str, true);
+                    }
+                    fy0Var.run();
+                    g31.o(rx1Var.getParentActivity(), str, false, null);
+                    break;
                 }
-                if (!cn.g(qh7Var3.T0)) {
-                    return true;
-                }
-                new b61(n41.a(wx1Var.getParentActivity()), wx1Var.Ma).k(false).j();
-                return true;
+                break;
         }
     }
 }

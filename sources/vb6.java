@@ -1,17 +1,24 @@
 // default package
 
-import android.graphics.PointF;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class vb6 {
-    public final PointF a;
-    public final float b;
-    public final float c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class vb6 implements u15, Serializable {
+    public final byte a;
 
-    public /* synthetic */ vb6(PointF pointF, float f, float f2) {
-        this.a = pointF;
-        this.b = f;
-        this.c = f2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public vb6(int i) {
+        this.a = i;
+    }
+
+    @Override // u15
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        cq9.a.getClass();
+        return dq9.a(this);
     }
 }

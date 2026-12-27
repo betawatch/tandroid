@@ -1,39 +1,35 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hbd implements we, axc, bxc {
-    public final /* synthetic */ ycd a;
+public final class hbd extends TLMethod {
+    public TLRPC.InputUser bot;
+    public String button_text;
+    public String data;
+    public long random_id;
 
-    public /* synthetic */ hbd(ycd ycdVar) {
-        this.a = ycdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // bxc
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(yrcVar, view));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.sendWebViewData";
     }
 
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((yrc) obj, (View) obj2);
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        ycd ycdVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            ycdVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-603831608);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeString(this.button_text);
+        outputSerializedData.writeString(this.data);
     }
 }

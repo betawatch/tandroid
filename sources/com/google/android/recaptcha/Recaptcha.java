@@ -6,7 +6,7 @@ import com.google.android.recaptcha.internal.zzdz;
 import com.google.android.recaptcha.internal.zzeq;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class Recaptcha {
     public static final Recaptcha INSTANCE = new Recaptcha();
@@ -18,19 +18,19 @@ public final class Recaptcha {
         return zzdz.zze(application, str);
     }
 
-    public static /* synthetic */ Object getClient-BWLJW6A$default(Recaptcha recaptcha, Application application, String str, long j, v13 v13Var, int i, Object obj) {
+    public static /* synthetic */ Object getClient-BWLJW6A$default(Recaptcha recaptcha, Application application, String str, long j, p13 p13Var, int i, Object obj) {
         if ((i & 4) != 0) {
             j = 10000;
         }
-        return recaptcha.getClient-BWLJW6A(application, str, j, v13Var);
+        return recaptcha.getClient-BWLJW6A(application, str, j, p13Var);
     }
 
     public static final Task<RecaptchaTasksClient> getTasksClient(Application application, String str) {
         return zzdz.zzc(application, str, 10000L);
     }
 
-    public final Object fetchClient(Application application, String str, v13 v13Var) {
-        return zzdz.zzd(application, str, v13Var);
+    public final Object fetchClient(Application application, String str, p13 p13Var) {
+        return zzdz.zzd(application, str, p13Var);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:17:0x002c  */
@@ -38,31 +38,31 @@ public final class Recaptcha {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object getClient-BWLJW6A(Application application, String str, long j, v13 v13Var) {
+    public final Object getClient-BWLJW6A(Application application, String str, long j, p13 p13Var) {
         Recaptcha$getClient$1 recaptcha$getClient$1;
         int i;
         try {
-            if (v13Var instanceof Recaptcha$getClient$1) {
-                recaptcha$getClient$1 = (Recaptcha$getClient$1) v13Var;
+            if (p13Var instanceof Recaptcha$getClient$1) {
+                recaptcha$getClient$1 = (Recaptcha$getClient$1) p13Var;
                 int i2 = recaptcha$getClient$1.zzc;
                 if ((i2 & TLObject.FLAG_31) != 0) {
                     recaptcha$getClient$1.zzc = i2 - TLObject.FLAG_31;
                     Object obj = recaptcha$getClient$1.zza;
                     i = recaptcha$getClient$1.zzc;
                     if (i != 0) {
-                        blf.b(obj);
+                        q5h.b(obj);
                         recaptcha$getClient$1.zzc = 1;
                         obj = zzdz.zzb(application, str, j, recaptcha$getClient$1);
-                        r23 r23Var = r23.a;
-                        if (obj == r23Var) {
-                            return r23Var;
+                        l23 l23Var = l23.a;
+                        if (obj == l23Var) {
+                            return l23Var;
                         }
                     } else {
                         if (i != 1) {
-                            qac.g("call to 'resume' before 'invoke' with coroutine");
+                            dld.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        blf.b(obj);
+                        q5h.b(obj);
                     }
                     return (zzeq) obj;
                 }
@@ -71,9 +71,9 @@ public final class Recaptcha {
             }
             return (zzeq) obj;
         } catch (Throwable th) {
-            return new tu9(th);
+            return new ov9(th);
         }
-        recaptcha$getClient$1 = new Recaptcha$getClient$1(this, v13Var);
+        recaptcha$getClient$1 = new Recaptcha$getClient$1(this, p13Var);
         Object obj2 = recaptcha$getClient$1.zza;
         i = recaptcha$getClient$1.zzc;
     }

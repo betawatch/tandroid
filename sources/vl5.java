@@ -1,54 +1,134 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class vl5 implements fg4 {
-    public final gg4 a;
-    public final gg4 b;
-    public final ep0 c;
-    public final ep0 d;
-    public final i8d e;
-    public final w85 f;
-    public boolean h;
+public final class vl5 extends no9 {
+    public wg2 c;
+    public final int d;
+    public ArrayList h;
+    public kj5 n;
+    public final pl5 r;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public boolean s = false;
 
-    public vl5(i8d i8dVar, w85 w85Var) {
-        k93 k93Var = k93.h;
-        this.a = new gg4(1, this, k93Var, 350L);
-        this.b = new gg4(2, this, k93Var, 350L);
-        this.c = new ep0(0, this, k93Var, 350L, true);
-        this.d = new ep0(3, this, k93Var, 350L, true);
-        this.h = true;
-        this.e = i8dVar;
-        this.f = w85Var;
+    public vl5(wg2 wg2Var, int i, pl5 pl5Var) {
+        this.c = wg2Var;
+        this.d = i;
+        this.r = pl5Var;
     }
 
-    @Override // fg4
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        i8d i8dVar = this.e;
-        if (i == 1) {
-            i8dVar.setTranslationX(this.a.f);
-        }
-        if (i == 2) {
-            i8dVar.setTranslationY(this.b.f);
-        }
-        ep0 ep0Var = this.d;
-        ep0 ep0Var2 = this.c;
-        if (i == 0) {
-            i8dVar.setAlpha(cn.V1(0.5f, 1.0f, ep0Var.e) * ep0Var2.e);
-            i8dVar.setScaleX(cn.V1(0.3f, 1.0f, f));
-            i8dVar.setScaleY(cn.V1(0.3f, 1.0f, f));
-            i8dVar.setVisibility(f > 0.0f ? 0 : 8);
-        }
-        if (i == 3) {
-            i8dVar.setAlpha(cn.V1(0.5f, 1.0f, ep0Var.e) * ep0Var2.e);
-        }
-        w85 w85Var = this.f;
-        if (w85Var != null) {
-            w85Var.run();
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        return false;
+    }
+
+    public final void E(ArrayList arrayList, kj5 kj5Var) {
+        this.h = arrayList;
+        this.n = kj5Var;
+    }
+
+    public final void F(gj5 gj5Var, boolean z) {
+        this.s = z;
+        for (int i = 0; i < gj5Var.getChildCount(); i++) {
+            View childAt = gj5Var.getChildAt(i);
+            if (childAt instanceof ul5) {
+                ul5 ul5Var = (ul5) childAt;
+                if (ul5Var.getVideoParticipant() != null) {
+                    ul5Var.b(z);
+                }
+            }
         }
     }
 
-    @Override // fg4
-    public final void u0(float f, int i) {
+    public final void G(oo9 oo9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.f;
+        if (!z) {
+            arrayList2.clear();
+            wg2 wg2Var = this.c;
+            if (!wg2Var.b.rtmp_stream) {
+                arrayList2.addAll(wg2Var.g);
+            }
+            arrayList.clear();
+            wg2 wg2Var2 = this.c;
+            if (!wg2Var2.b.rtmp_stream) {
+                arrayList.addAll(wg2Var2.f);
+            }
+            f();
+            return;
+        }
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        ArrayList arrayList4 = new ArrayList(arrayList);
+        arrayList2.clear();
+        wg2 wg2Var3 = this.c;
+        if (!wg2Var3.b.rtmp_stream) {
+            arrayList2.addAll(wg2Var3.g);
+        }
+        arrayList.clear();
+        wg2 wg2Var4 = this.c;
+        if (!wg2Var4.b.rtmp_stream) {
+            arrayList.addAll(wg2Var4.f);
+        }
+        re8.a(new sl5(this, arrayList4, arrayList3), true).c(this);
+        an.a4(oo9Var);
+    }
+
+    @Override // to9
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        xg2 xg2Var;
+        ul5 ul5Var = (ul5) pp9Var.a;
+        xg2 xg2Var2 = ul5Var.f;
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            xg2Var = (xg2) arrayList.get(i);
+            groupCallParticipant = ((xg2) arrayList.get(i)).a;
+        } else {
+            int size = i - arrayList.size();
+            ArrayList arrayList2 = this.f;
+            if (size >= arrayList2.size()) {
+                return;
+            }
+            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
+            xg2Var = null;
+        }
+        ul5Var.e(xg2Var, groupCallParticipant);
+        if (xg2Var2 != null && !xg2Var2.equals(xg2Var) && ul5Var.O && ul5Var.getRenderer() != null) {
+            ul5Var.b(false);
+            if (xg2Var != null) {
+                ul5Var.b(true);
+                return;
+            }
+            return;
+        }
+        if (ul5Var.O) {
+            if (ul5Var.getRenderer() == null && xg2Var != null && this.s) {
+                ul5Var.b(true);
+            } else {
+                if (ul5Var.getRenderer() == null || xg2Var != null) {
+                    return;
+                }
+                ul5Var.b(false);
+            }
+        }
+    }
+
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        return new yn9(new ul5(this, viewGroup.getContext()));
     }
 }

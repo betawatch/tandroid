@@ -4,7 +4,7 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class SQLiteCursor {
     public static final int FIELD_TYPE_BYTEARRAY = 4;
@@ -109,13 +109,13 @@ public class SQLiteCursor {
                     break;
                 }
                 try {
-                    if (e41.a) {
-                        rk4.b("sqlite busy, waiting...");
+                    if (a41.a) {
+                        mk4.b("sqlite busy, waiting...");
                     }
                     Thread.sleep(500L);
                     step = this.preparedStatement.step();
                 } catch (Exception e) {
-                    rk4.g(e, true);
+                    mk4.g(e, true);
                 }
                 if (step == 0) {
                     break;

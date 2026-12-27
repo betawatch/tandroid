@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z6g extends b7g {
-    @Override // b7g
-    public final void a(long j, Object obj) {
-        o4g o4gVar = (o4g) ((g6g) j8g.g(obj, j));
-        if (o4gVar.a) {
-            o4gVar.a = false;
-        }
+public final class z6g implements t68 {
+    public static final z6g a = new z6g();
+
+    static {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // b7g
-    public final void b(long j, Object obj, Object obj2) {
-        g6g g6gVar = (g6g) j8g.g(obj, j);
-        g6g g6gVar2 = (g6g) j8g.g(obj2, j);
-        int size = g6gVar.size();
-        int size2 = g6gVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((o4g) g6gVar).a) {
-                g6gVar = g6gVar.zzg(size2 + size);
-            }
-            g6gVar.addAll(g6gVar2);
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (size > 0) {
-            g6gVar2 = g6gVar;
-        }
-        j8g.i(obj, j, g6gVar2);
+        throw null;
     }
 }

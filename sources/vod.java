@@ -1,52 +1,25 @@
 // default package
 
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class vod extends yod {
-    public final WindowInsets.Builder c;
+public final class vod {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public vod(ipd ipdVar) {
-        super(ipdVar);
-        WindowInsets g = ipdVar.g();
-        this.c = g != null ? yx1.i(g) : yx1.h();
+    static {
+        String str = ghe.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // yod
-    public ipd b() {
-        a();
-        ipd h = ipd.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override // yod
-    public void e(x26 x26Var) {
-        this.c.setMandatorySystemGestureInsets(x26Var.d());
-    }
-
-    @Override // yod
-    public void f(x26 x26Var) {
-        this.c.setStableInsets(x26Var.d());
-    }
-
-    @Override // yod
-    public void g(x26 x26Var) {
-        this.c.setSystemGestureInsets(x26Var.d());
-    }
-
-    @Override // yod
-    public void h(x26 x26Var) {
-        this.c.setSystemWindowInsets(x26Var.d());
-    }
-
-    @Override // yod
-    public void i(x26 x26Var) {
-        this.c.setTappableElementInsets(x26Var.d());
-    }
-
-    public vod() {
-        this.c = yx1.h();
+    public vod(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

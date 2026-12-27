@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pc implements vwc {
+public final /* synthetic */ class pc implements jhe {
     public final /* synthetic */ byte a;
     public final /* synthetic */ qc b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class pc implements vwc {
         this.b = qcVar;
     }
 
-    @Override // vwc
+    @Override // jhe
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         qc qcVar = this.b;
@@ -29,20 +29,20 @@ public final /* synthetic */ class pc implements vwc {
                 }
                 break;
             case 1:
-                TL_agent.Providers providers = (TL_agent.Providers) obj;
+                eic eicVar = (eic) obj;
                 ArrayList arrayList = qcVar.b;
                 qcVar.f = -1;
-                if (!(providers instanceof TL_agent.TL_providers)) {
-                    if (providers instanceof TL_agent.TL_providersNotModified) {
+                if (!(eicVar instanceof fic)) {
+                    if (eicVar instanceof gic) {
                         qcVar.g = System.currentTimeMillis();
                         break;
                     }
                 } else {
                     qcVar.g = System.currentTimeMillis();
-                    TL_agent.TL_providers tL_providers = (TL_agent.TL_providers) providers;
-                    qcVar.c = tL_providers.hash;
+                    fic ficVar = (fic) eicVar;
+                    qcVar.c = ficVar.hash;
                     arrayList.clear();
-                    arrayList.addAll(tL_providers.providers);
+                    arrayList.addAll(ficVar.providers);
                     qcVar.i();
                     break;
                 }
@@ -58,20 +58,20 @@ public final /* synthetic */ class pc implements vwc {
                 }
             case 3:
                 TL_agent.settings settingsVar3 = (TL_agent.settings) obj;
-                if (settingsVar3 != null) {
-                    qcVar.a(settingsVar3);
-                    break;
-                }
-                break;
-            case 4:
-                TL_agent.settings settingsVar4 = (TL_agent.settings) obj;
-                if (settingsVar4 == null) {
+                if (settingsVar3 == null) {
                     qcVar.h();
                     break;
                 } else {
+                    qcVar.a(settingsVar3);
+                    break;
+                }
+            case 4:
+                TL_agent.settings settingsVar4 = (TL_agent.settings) obj;
+                if (settingsVar4 != null) {
                     qcVar.a(settingsVar4);
                     break;
                 }
+                break;
             default:
                 TL_agent.settings settingsVar5 = (TL_agent.settings) obj;
                 if (settingsVar5 == null) {

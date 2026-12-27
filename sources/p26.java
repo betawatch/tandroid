@@ -1,69 +1,63 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import android.text.TextUtils;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class p26 extends InputConnectionWrapper {
-    public final /* synthetic */ q26 a;
+public final class p26 {
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p26(InputConnection inputConnection, q26 q26Var) {
-        super(inputConnection, false);
-        this.a = q26Var;
+    public p26(int i, Bitmap bitmap) {
+        g4h.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        }
+        g4h.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean performPrivateCommand(String str, Bundle bundle) {
-        Object[] objArr;
-        ResultReceiver resultReceiver;
-        q26 q26Var = this.a;
-        boolean z = false;
-        z = false;
-        z = false;
-        z = false;
-        if (bundle != null) {
-            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = false;
-            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = true;
-            }
-            try {
-                resultReceiver = (ResultReceiver) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
-                try {
-                    Uri uri = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
-                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
-                    Uri uri2 = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
-                    int i = bundle.getInt(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
-                    Bundle bundle2 = (Bundle) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
-                    if (uri != null && clipDescription != null) {
-                        z = q26Var.b(new mo4(uri, clipDescription, uri2), i, bundle2);
-                    }
-                    if (resultReceiver != null) {
-                        resultReceiver.send(z ? 1 : 0, null);
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (resultReceiver != null) {
-                        resultReceiver.send(0, null);
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                resultReceiver = null;
-            }
+    public static p26 a(int i, Bitmap bitmap) {
+        zch b;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        p26 p26Var = new p26(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (tdh.class) {
+            b = tdh.b(new dch());
         }
-        if (z) {
-            return true;
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        oxg oxgVar = oxg.b;
+        Task task = b.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = b.i;
+        if (hashMap.get(oxgVar) != null && elapsedRealtime3 - ((Long) hashMap.get(oxgVar)).longValue() <= 30000) {
+            return p26Var;
         }
-        return super.performPrivateCommand(str, bundle);
+        hashMap.put(oxgVar, Long.valueOf(elapsedRealtime3));
+        tl4 tl4Var = new tl4();
+        tl4Var.c = hvg.b;
+        tl4Var.b = iwg.b;
+        tl4Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        tl4Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        tl4Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        tl4Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        tl4Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        rwg rwgVar = new rwg(tl4Var);
+        nof nofVar = new nof((byte) 14);
+        nofVar.d = rwgVar;
+        kuf.a(1, new q12(b, new l8b(nofVar), task.isSuccessful() ? (String) task.getResult() : sf6.c.a(b.g)));
+        return p26Var;
     }
 }

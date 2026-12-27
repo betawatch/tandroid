@@ -1,92 +1,26 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v2g extends pxf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public final class v2g extends c4 {
+    public static final Parcelable.Creator<v2g> CREATOR = new n1g((byte) 3);
+    public final int a;
+    public final rkf b;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 6));
-            }
-            try {
-                c = unsafe.objectFieldOffset(y2g.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(y2g.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(y2g.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(w2g.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(w2g.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                qac.k(e2);
-            } catch (RuntimeException e3) {
-                throw e3;
-            }
-        } catch (PrivilegedActionException e4) {
-            qac.h("Could not initialize intrinsics", e4.getCause());
-        }
+    public v2g(int i, rkf rkfVar) {
+        this.a = i;
+        this.b = rkfVar;
     }
 
-    @Override // pxf
-    public final s2g a(y2g y2gVar) {
-        s2g s2gVar;
-        s2g s2gVar2 = s2g.d;
-        do {
-            s2gVar = y2gVar.b;
-            if (s2gVar2 == s2gVar) {
-                break;
-            }
-        } while (!e(y2gVar, s2gVar, s2gVar2));
-        return s2gVar;
-    }
-
-    @Override // pxf
-    public final w2g b(y2g y2gVar) {
-        w2g w2gVar;
-        w2g w2gVar2 = w2g.c;
-        do {
-            w2gVar = y2gVar.c;
-            if (w2gVar2 == w2gVar) {
-                break;
-            }
-        } while (!g(y2gVar, w2gVar, w2gVar2));
-        return w2gVar;
-    }
-
-    @Override // pxf
-    public final void c(w2g w2gVar, w2g w2gVar2) {
-        a.putObject(w2gVar, f, w2gVar2);
-    }
-
-    @Override // pxf
-    public final void d(w2g w2gVar, Thread thread) {
-        a.putObject(w2gVar, e, thread);
-    }
-
-    @Override // pxf
-    public final boolean e(y2g y2gVar, s2g s2gVar, s2g s2gVar2) {
-        return txf.a(a, y2gVar, b, s2gVar, s2gVar2);
-    }
-
-    @Override // pxf
-    public final boolean f(y2g y2gVar, Object obj, Object obj2) {
-        return txf.a(a, y2gVar, d, obj, obj2);
-    }
-
-    @Override // pxf
-    public final boolean g(y2g y2gVar, w2g w2gVar, w2g w2gVar2) {
-        return txf.a(a, y2gVar, c, w2gVar, w2gVar2);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        g6h.k(parcel, 3, this.b, i);
+        g6h.s(parcel, r);
     }
 }

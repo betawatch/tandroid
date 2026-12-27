@@ -1,54 +1,52 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class l01 extends View implements w6c {
-    public final /* synthetic */ n01 a;
+public final class l01 {
+    public final p01 a;
+    public final RectF b = new RectF();
+    public final float[] c = new float[8];
+    private final Path d = new Path();
+    public final Paint e = new Paint(1);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l01(n01 n01Var, Context context) {
-        super(context);
-        this.a = n01Var;
+    public l01(p01 p01Var) {
+        this.a = p01Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.n);
-        setTranslationY(cn.n);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        n01 n01Var = this.a;
-        Paint paint = n01Var.d;
-        try {
-            z01 z01Var = n01Var.a;
-            if (z01Var != null) {
-                int e = z01Var.e(d7c.v0(null, d7c.U6, false));
-                if (paint.getColor() != e) {
-                    paint.setColor(e);
-                    invalidate();
-                    cn.s3(n01Var, e, true, null);
-                    cn.m3(n01Var, cn.B(e) >= 0.721f);
-                }
-            }
-        } catch (Exception e2) {
-            rk4.g(e2, true);
+    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
+        p01 p01Var = this.a;
+        int i2 = (int) ((z2 ? 0 : (int) p01Var.K) * f);
+        int M = an.M(10.0f) * Math.min(1, i2 / an.M(60.0f));
+        if (i2 <= 0) {
+            return;
         }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+        float[] fArr = this.c;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float f2 = M;
+        fArr[7] = f2;
+        fArr[6] = f2;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        this.d.rewind();
+        float y = (p01Var.getY() + p01Var.getHeight()) - i2;
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, i, y);
+        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
+        Paint paint = this.e;
+        paint.setAlpha(0);
+        if (z) {
+            paint.setShadowLayer(an.M(2.0f), 0.0f, an.M(1.0f), TLObject.FLAG_28);
+            canvas.drawPath(this.d, paint);
+        }
+        canvas.clipPath(this.d);
     }
 }

@@ -1,29 +1,29 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class bwc extends vuc {
-    public final z6c f0;
-    public qr2 g0;
-    public boolean h0;
+public final class bwc extends TLMethod {
+    public long hash;
 
-    public bwc(Context context, z6c z6cVar) {
-        super(6, 0, z6cVar, context, false, false);
-        this.f0 = z6cVar;
-        this.c.setTextSize(14);
-        this.b.setTranslationY(-cn.O(0.33f));
-        this.c.setTranslationY(-cn.O(0.67f));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_aicompose.Tones.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // vuc
-    public final void i(int i) {
-        qr2 qr2Var;
-        super.i(i);
-        if (!this.h0 || (qr2Var = this.g0) == null) {
-            return;
-        }
-        this.a.setImageDrawable(qr2Var);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "aicompose.getTones";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1412066815);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,384 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Message;
-import android.text.TextUtils;
-import android.webkit.GeolocationPermissions;
-import android.webkit.JsPromptResult;
-import android.webkit.JsResult;
-import android.webkit.PermissionRequest;
-import android.webkit.ValueCallback;
-import android.webkit.WebChromeClient;
-import android.webkit.WebView;
-import android.widget.LinearLayout;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class dy0 extends WebChromeClient {
-    public ef a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ gy0 e;
+public final class dy0 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-    public dy0(gy0 gy0Var, Context context, boolean z, long j) {
-        this.e = gy0Var;
-        this.b = context;
-        this.c = z;
-        this.d = j;
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final Bitmap getDefaultVideoPoster() {
-        return Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888);
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onCloseWindow(WebView webView) {
-        ox0 ox0Var;
-        gy0 gy0Var = this.e;
-        gy0Var.b("onCloseWindow " + webView);
-        ly0 ly0Var = gy0Var.U;
-        if (ly0Var == null || (ox0Var = ly0Var.c) == null) {
-            Runnable runnable = gy0Var.b0;
-            if (runnable != null) {
-                runnable.run();
-                gy0Var.b0 = null;
-            }
-        } else {
-            ox0Var.z();
-        }
-        super.onCloseWindow(webView);
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final boolean onCreateWindow(WebView webView, boolean z, boolean z2, Message message) {
-        e T;
-        String str = "onCreateWindow isDialog=" + z + " isUserGesture=" + z2 + " resultMsg=" + message;
-        gy0 gy0Var = this.e;
-        gy0Var.b(str);
-        String url = gy0Var.getUrl();
-        if (!cq7.w1(yuc.w0).W2()) {
-            WebView webView2 = new WebView(webView.getContext());
-            webView2.setWebViewClient(new cy0(this, webView2));
-            ((WebView.WebViewTransport) message.obj).setWebView(webView2);
-            message.sendToTarget();
-            return true;
-        }
-        if (gy0Var.U == null || (T = LaunchActivity.T()) == null) {
-            return false;
-        }
-        if (T.getParentLayout() instanceof ActionBarLayout) {
-            T = ((ActionBarLayout) T.getParentLayout()).getSheetFragment();
-        }
-        o createArticleViewer = T.createArticleViewer(true);
-        if (createArticleViewer.y0 != null) {
-            int i = 0;
-            while (true) {
-                m[] mVarArr = createArticleViewer.y0;
-                if (i >= mVarArr.length) {
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    public dy0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = ord.k7;
                     break;
                 }
-                m mVar = mVarArr[i];
-                if (mVar != null) {
-                    mVar.f.setOpener(gy0Var);
-                }
-                i++;
-            }
-        }
-        gy0 gy0Var2 = null;
-        createArticleViewer.L(null, null, null, null);
-        m mVar2 = createArticleViewer.y0[0];
-        if (mVar2 != null && mVar2.e()) {
-            if (createArticleViewer.y0[0].getWebView() == null) {
-                createArticleViewer.y0[0].f.a();
-            }
-            gy0Var2 = createArticleViewer.y0[0].getWebView();
-        }
-        if (!TextUtils.isEmpty(url)) {
-            gy0Var2.H = url;
-        }
-        gy0Var.b("onCreateWindow: newWebView=" + gy0Var2);
-        if (gy0Var2 == null) {
-            createArticleViewer.l(true, true);
-            return false;
-        }
-        ((WebView.WebViewTransport) message.obj).setWebView(gy0Var2);
-        message.sendToTarget();
-        return true;
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onGeolocationPermissionsHidePrompt() {
-        ef efVar = this.a;
-        gy0 gy0Var = this.e;
-        if (efVar == null) {
-            gy0Var.b("onGeolocationPermissionsHidePrompt: no dialog");
-            return;
-        }
-        gy0Var.b("onGeolocationPermissionsHidePrompt: dialog.dismiss");
-        this.a.dismiss();
-        this.a = null;
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onGeolocationPermissionsShowPrompt(String str, GeolocationPermissions.Callback callback) {
-        gy0 gy0Var = this.e;
-        ly0 ly0Var = gy0Var.U;
-        byte b = 0;
-        if (ly0Var == null || ly0Var.d0 == null) {
-            gy0Var.b("onGeolocationPermissionsShowPrompt: no container");
-            callback.invoke(str, false, false);
-            return;
-        }
-        gy0Var.b("onGeolocationPermissionsShowPrompt " + str);
-        boolean z = this.c;
-        String r = z ? lvc.r(gy0Var.U.b0) : cn.L0(gy0Var.getUrl(), false);
-        ly0 ly0Var2 = gy0Var.U;
-        ef W = el.W(ly0Var2.d0, ly0Var2.e, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, R.raw.permission_request_location, uo6.a0(null, null, z ? 2131752846 : 2131742252, r), uo6.a0(null, null, z ? 2131752845 : 2131742251, r), new xx0(this, callback, str, b));
-        this.a = W;
-        W.show();
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final boolean onJsAlert(WebView webView, String str, String str2, JsResult jsResult) {
-        boolean[] zArr = {false};
-        ly0 ly0Var = this.e.U;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ly0Var == null ? null : ly0Var.e, this.b);
-        String k = this.c ? im3.k(yuc.w0, this.d) : uo6.a0(null, null, 2131742248, str);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = k;
-        efVar.X = str2;
-        alertDialog$Builder.j(uo6.M0(2131747396, null), new zx0(zArr, jsResult, (byte) 2));
-        efVar.setOnDismissListener(new ay0(zArr, jsResult, (byte) 1));
-        alertDialog$Builder.o();
-        return true;
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final boolean onJsConfirm(WebView webView, String str, String str2, JsResult jsResult) {
-        byte b = 1;
-        byte b2 = 0;
-        boolean[] zArr = {false};
-        ly0 ly0Var = this.e.U;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ly0Var == null ? null : ly0Var.e, this.b);
-        String k = this.c ? im3.k(yuc.w0, this.d) : uo6.a0(null, null, 2131742248, str);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = k;
-        efVar.X = str2;
-        alertDialog$Builder.g(uo6.M0(2131752532, null), new zx0(zArr, jsResult, b2));
-        alertDialog$Builder.j(uo6.M0(2131747396, null), new zx0(zArr, jsResult, b));
-        efVar.setOnDismissListener(new ay0(zArr, jsResult, (byte) 0));
-        alertDialog$Builder.o();
-        return true;
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final boolean onJsPrompt(WebView webView, String str, String str2, String str3, JsPromptResult jsPromptResult) {
-        ly0 ly0Var = this.e.U;
-        z6c z6cVar = ly0Var == null ? null : ly0Var.e;
-        byte b = 0;
-        boolean[] zArr = {false};
-        Context context = this.b;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z6cVar, context);
-        String k = this.c ? im3.k(yuc.w0, this.d) : uo6.a0(null, null, 2131742248, str);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = k;
-        efVar.X = str2;
-        r04 r04Var = new r04(context, z6cVar);
-        r04Var.v0 = true;
-        r04Var.setTextSize(1, 18.0f);
-        f8c.X(r04Var, d7c.d5, z6cVar);
-        f8c.l(r04Var, 34, d7c.Gi, z6cVar);
-        r04Var.setFocusable(true);
-        r04Var.setInputType(147457);
-        f8c.F(r04Var, d7c.e6, d7c.f6, d7c.j7, z6cVar);
-        r04Var.setImeOptions(6);
-        r04Var.setBackgroundDrawable(null);
-        r04Var.setPadding(0, cn.M(6.0f), 0, cn.M(6.0f));
-        r04Var.setText(str3);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(r04Var, eff.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        efVar.a = cn.M(292.0f);
-        alertDialog$Builder.g(uo6.M0(2131752532, null), new n(zArr, jsPromptResult, (byte) 26));
-        alertDialog$Builder.j(uo6.M0(2131747396, null), new eg(zArr, (Object) jsPromptResult, (Object) r04Var, (byte) 6));
-        alertDialog$Builder.i(new ch(zArr, jsPromptResult, (byte) 8));
-        efVar.S = new yx0(r04Var, b);
-        r04Var.setOnEditorActionListener(new by0(zArr, jsPromptResult, r04Var, alertDialog$Builder.o()));
-        cn.g3(new pu0(r04Var, (byte) 4));
-        return true;
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onPermissionRequest(PermissionRequest permissionRequest) {
-        ef efVar = this.a;
-        if (efVar != null) {
-            efVar.dismiss();
-            this.a = null;
-        }
-        gy0 gy0Var = this.e;
-        if (gy0Var.U == null) {
-            gy0Var.b("onPermissionRequest: no container");
-            permissionRequest.deny();
-            return;
-        }
-        gy0Var.b("onPermissionRequest " + permissionRequest);
-        byte b = 0;
-        boolean z = this.c;
-        String r = z ? lvc.r(gy0Var.U.b0) : cn.L0(gy0Var.getUrl(), false);
-        String[] resources = permissionRequest.getResources();
-        byte b2 = 1;
-        if (resources.length != 1) {
-            if (resources.length == 2) {
-                if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[0]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[0])) {
-                    if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[1]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[1])) {
-                        ly0 ly0Var = gy0Var.U;
-                        ef W = el.W(ly0Var.d0, ly0Var.e, new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, R.raw.permission_request_camera, uo6.a0(null, null, z ? 2131752851 : 2131742256, r), uo6.a0(null, null, z ? 2131752850 : 2131742255, r), new wx0(this, permissionRequest, resources, b));
-                        this.a = W;
-                        W.show();
-                        return;
-                    }
+                break;
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = qo6.M0(2131752532, null);
                     return;
                 }
-                return;
-            }
-            return;
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = qo6.M0(2131747396, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = qo6.M0(2131751964, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
+                break;
         }
-        String str = resources[0];
-        ly0 ly0Var2 = gy0Var.U;
-        if (ly0Var2.d0 == null) {
-            permissionRequest.deny();
-            return;
-        }
-        if (ly0Var2.T0 != null) {
-            permissionRequest.grant(resources);
-            return;
-        }
-        str.getClass();
-        if (str.equals("android.webkit.resource.VIDEO_CAPTURE")) {
-            ly0 ly0Var3 = gy0Var.U;
-            ef W2 = el.W(ly0Var3.d0, ly0Var3.e, new String[]{"android.permission.CAMERA"}, R.raw.permission_request_camera, uo6.a0(null, null, z ? 2131752849 : 2131742254, r), uo6.a0(null, null, z ? 2131752848 : 2131742253, r), new vx0(this, permissionRequest, str, b2));
-            this.a = W2;
-            W2.show();
-            return;
-        }
-        if (str.equals("android.webkit.resource.AUDIO_CAPTURE")) {
-            ly0 ly0Var4 = gy0Var.U;
-            ef W3 = el.W(ly0Var4.d0, ly0Var4.e, new String[]{"android.permission.RECORD_AUDIO"}, R.raw.permission_request_microphone, uo6.a0(null, null, z ? 2131752844 : 2131742250, r), uo6.a0(null, null, z ? 2131752843 : 2131742249, r), new vx0(this, permissionRequest, str, b));
-            this.a = W3;
-            W3.show();
-        }
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onPermissionRequestCanceled(PermissionRequest permissionRequest) {
-        ef efVar = this.a;
-        gy0 gy0Var = this.e;
-        if (efVar == null) {
-            gy0Var.b("onPermissionRequestCanceled: no dialog");
-            return;
-        }
-        gy0Var.b("onPermissionRequestCanceled: dialog.dismiss");
-        this.a.dismiss();
-        this.a = null;
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onProgressChanged(WebView webView, int i) {
-        gy0 gy0Var = this.e;
-        ly0 ly0Var = gy0Var.U;
-        if (ly0Var == null || ly0Var.x == null) {
-            gy0Var.b("onProgressChanged " + i + "%: no container");
-            return;
-        }
-        gy0Var.b("onProgressChanged " + i + "%");
-        gy0Var.U.x.accept(Float.valueOf(((float) i) / 100.0f));
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onReceivedIcon(WebView webView, Bitmap bitmap) {
-        String str;
-        gy0 gy0Var = this.e;
-        HashMap hashMap = gy0Var.T;
-        if (bitmap == null) {
-            str = "null";
-        } else {
-            str = bitmap.getWidth() + "x" + bitmap.getHeight();
-        }
-        gy0Var.b("onReceivedIcon favicon=".concat(str));
-        if (bitmap != null && (!TextUtils.equals(gy0Var.getUrl(), gy0Var.P) || gy0Var.S == null || bitmap.getWidth() > gy0Var.S.getWidth())) {
-            gy0Var.S = bitmap;
-            gy0Var.P = gy0Var.getUrl();
-            gy0Var.Q = true;
-            gy0Var.e();
-        }
-        Bitmap bitmap2 = (Bitmap) hashMap.get(gy0Var.getUrl());
-        if (bitmap != null && (bitmap2 == null || bitmap2.getWidth() < bitmap.getWidth())) {
-            hashMap.put(gy0Var.getUrl(), bitmap);
-        }
-        super.onReceivedIcon(webView, bitmap);
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onReceivedTitle(WebView webView, String str) {
-        gy0 gy0Var = this.e;
-        gy0Var.b("onReceivedTitle title=" + str);
-        if (!gy0Var.h) {
-            gy0Var.N = true;
-            gy0Var.O = str;
-        }
-        ly0 ly0Var = gy0Var.U;
-        if (ly0Var != null) {
-            ly0Var.F();
-        }
-        super.onReceivedTitle(webView, str);
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onReceivedTouchIconUrl(WebView webView, String str, boolean z) {
-        this.e.b("onReceivedTouchIconUrl url=" + str + " precomposed=" + z);
-        super.onReceivedTouchIconUrl(webView, str, z);
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final boolean onShowFileChooser(WebView webView, ValueCallback valueCallback, WebChromeClient.FileChooserParams fileChooserParams) {
-        gy0 gy0Var = this.e;
-        Activity X = cn.X(gy0Var.getContext());
-        if (X == null) {
-            gy0Var.b("onShowFileChooser: no activity, false");
-            return false;
-        }
-        ly0 ly0Var = gy0Var.U;
-        if (ly0Var == null) {
-            gy0Var.b("onShowFileChooser: no container, false");
-            return false;
-        }
-        ValueCallback valueCallback2 = ly0Var.y;
-        if (valueCallback2 != null) {
-            valueCallback2.onReceiveValue(null);
-        }
-        gy0Var.U.y = valueCallback;
-        boolean z = fileChooserParams.getMode() == 1;
-        Intent createIntent = fileChooserParams.createIntent();
-        if (z) {
-            createIntent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-        }
-        X.startActivityForResult(createIntent, 3000);
-        gy0Var.b("onShowFileChooser: true");
-        return true;
+        this.b = jSONObject.getString("text");
     }
 }

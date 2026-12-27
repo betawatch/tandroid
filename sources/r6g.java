@@ -1,10 +1,18 @@
 // default package
 
-import android.os.Binder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class r6g extends Binder implements s6g, IInterface {
-    public static final /* synthetic */ int a = 0;
+public interface r6g {
+    Object a();
+
+    void b(Object obj);
+
+    void c(Object obj, byte[] bArr, int i, int i2, tmf tmfVar);
+
+    void d(uuf uufVar, uuf uufVar2);
+
+    int e(uuf uufVar);
+
+    boolean f(uuf uufVar, uuf uufVar2);
+
+    boolean g(Object obj);
 }

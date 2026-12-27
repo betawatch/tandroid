@@ -1,50 +1,36 @@
 // default package
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jod extends w4d {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jod extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lod b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ lod c;
 
-    public /* synthetic */ jod(lod lodVar, byte b) {
+    public /* synthetic */ jod(lod lodVar, int i, byte b) {
         this.a = b;
-        this.b = lodVar;
+        this.c = lodVar;
+        this.b = i;
     }
 
-    @Override // v4d
-    public final void c() {
-        View view;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        lod lodVar = this.b;
+        int i = this.b;
+        lod lodVar = this.c;
         switch (b) {
             case 0:
-                if (lodVar.o && (view = lodVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    lodVar.d.setTranslationY(0.0f);
-                }
-                lodVar.d.setVisibility(8);
-                lodVar.d.setTransitioning(false);
-                lodVar.s = null;
-                la7 la7Var = lodVar.k;
-                if (la7Var != null) {
-                    la7Var.u(lodVar.j);
-                    lodVar.j = null;
-                    lodVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = lodVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = b3d.a;
-                    r2d.c(actionBarOverlayLayout);
-                    break;
-                }
+                lodVar.r = 0;
+                lodVar.setBackgroundColor(i);
+                lodVar.invalidate();
                 break;
             default:
-                lodVar.s = null;
-                lodVar.d.requestLayout();
+                lodVar.setBackgroundColor(i);
+                lodVar.r = 0;
+                lodVar.invalidate();
                 break;
         }
     }

@@ -1,156 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class qdb extends View {
-    public final pdb a;
-    public float b;
-    public float c;
-    public Drawable d;
+public final class qdb extends ndb {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public qdb(int i, z6c z6cVar, Context context) {
-        super(context);
-        pdb pdbVar = new pdb(i, z6cVar, this);
-        this.a = pdbVar;
-        pdbVar.y.setCallback(this);
-        v28.i(this);
+    public qdb(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        wib.m1(imageReceiver, stargiftattributemodel.document, e38.p2);
     }
 
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
-        pdb pdbVar = this.a;
-        pn pnVar = pdbVar.e;
-        y85 y85Var = pdbVar.j;
-        ImageReceiver imageReceiver = pdbVar.d;
-        pdbVar.N = false;
-        pdbVar.Q = null;
-        pdbVar.R = null;
-        pdbVar.p = false;
-        pdbVar.k = (TL_stars.starGiftAttributeBackdrop) zfb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        pdbVar.l = (TL_stars.starGiftAttributePattern) zfb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeModel stargiftattributemodel = pdbVar.m;
-        pdbVar.m = (TL_stars.starGiftAttributeModel) zfb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
-        Paint paint = pdbVar.f;
-        pdbVar.h = null;
-        paint.setShader(null);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = pdbVar.l;
-        if (stargiftattributepattern != null) {
-            pnVar.i(stargiftattributepattern.document, false);
-        } else {
-            pnVar.g(null, false);
+    @Override // ndb
+    public final void a() {
+        if (this.c) {
+            this.d.J();
         }
-        TL_stars.starGiftAttributeModel stargiftattributemodel2 = pdbVar.m;
-        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
-            imageReceiver.M(0);
-            imageReceiver.e();
-            imageReceiver.L(0);
-            eib.m1(imageReceiver, pdbVar.m.document, v28.u1);
-        }
-        boolean z2 = tL_starGiftUnique.burned;
-        pdbVar.L = z2;
-        if (z2) {
-            y85Var.f(d7c.u0(d7c.k7, pdbVar.c));
-            pdbVar.M = f8c.b;
-            y85Var.h(11, uo6.M0(2131749759, null), true);
-        } else {
-            y85Var.e(pdbVar.k, true, false);
-            y85Var.h(11, uo6.M0(2131749760, null), true);
-        }
-        if (pdbVar.S) {
-            imageReceiver.H();
-            pnVar.a();
-            pdbVar.y.d.H();
-        }
-        pdbVar.O = y50.z(64.0f, (cn.q.y - a.getCurrentActionBarHeight()) - cn.m, (int) (cn.S1() ? cn.S0() * 0.6f : (cn.q.x * 0.62f) - cn.M(34.0f)));
-        if (!cn.S1()) {
-            pdbVar.O = (int) (pdbVar.O * 1.2f);
-        }
-        pdbVar.O -= cn.M(8.0f);
-        pdbVar.m(tL_starGiftUnique, j, tL_textWithEntities, str);
-        gg4 gg4Var = pdbVar.T;
-        if (z) {
-            int round = Math.round(gg4Var.h ? gg4Var.g : gg4Var.f);
-            int i = pdbVar.O;
-            if (round != i) {
-                gg4Var.a(i);
-            }
-        } else {
-            gg4Var.c(pdbVar.O);
-        }
-        requestLayout();
-        invalidate();
     }
 
-    public pdb getLayout() {
-        return this.a;
+    @Override // ndb
+    public final boolean b() {
+        return this.d.x() != null;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.h();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.c();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        pdb pdbVar = this.a;
-        this.b = (getWidth() - ((int) pdbVar.T.f)) / 2.0f;
-        float M = pdbVar.T.f + cn.M(8.0f);
-        float width = (getWidth() - M) / 2.0f;
-        float M2 = this.c - cn.M(4.0f);
-        RectF rectF = cn.P;
-        rectF.set(width, M2, M + width, pdbVar.P + M2 + cn.M(8.0f));
-        Rect rect = cn.Q;
-        rectF.round(rect);
-        this.d.setBounds(rect);
-        this.d.draw(canvas);
-        canvas.save();
-        canvas.translate(this.b, this.c);
-        pdbVar.b(canvas);
-        pdbVar.e(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = (int) this.a.T.f;
-        this.b = (size - i3) / 2.0f;
-        float paddingTop = getPaddingTop();
-        this.c = paddingTop;
-        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + r4.P);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.g(this.b, this.c, motionEvent);
-    }
-
-    public void setLayoutBackground(Drawable drawable) {
-        this.d = drawable;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a.y;
+    public qdb(vg0 vg0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = vg0Var.getImageReceiver();
     }
 }

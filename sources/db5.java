@@ -1,11 +1,13 @@
 // default package
 
-import android.graphics.Matrix;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public interface db5 {
-    long o();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class db5 implements wa5 {
+    public static final db5 a = new db5();
 
-    void z(int i, int i2, float f, float f2, Matrix matrix);
+    @Override // wa5
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+    }
 }

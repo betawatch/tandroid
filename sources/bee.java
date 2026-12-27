@@ -1,19 +1,45 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bee extends lh3 {
+    public final /* synthetic */ cee F;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class bee {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection == null || editorInfo.hintText != null) {
-            return;
+    public bee(cee ceeVar) {
+        this.F = ceeVar;
+    }
+
+    @Override // lh3
+    public final void M() {
+        cee ceeVar = this.F;
+        if (ceeVar.h1()) {
+            ceeVar.invalidate();
         }
-        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
+        ceeVar.O1();
+    }
+
+    @Override // lh3
+    public final void O() {
+        cee ceeVar = this.F;
+        if (ceeVar.h1()) {
+            ceeVar.invalidate();
         }
+        ceeVar.O1();
+    }
+
+    @Override // lh3
+    public final void P(pp9 pp9Var) {
+        cee ceeVar = this.F;
+        ceeVar.invalidate();
+        ceeVar.O1();
+    }
+
+    @Override // lh3
+    public final void Q() {
+        cee ceeVar = this.F;
+        if (ceeVar.h1()) {
+            ceeVar.invalidate();
+        }
+        ceeVar.O1();
     }
 }

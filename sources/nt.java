@@ -1,17 +1,78 @@
 // default package
 
-import android.util.DisplayMetrics;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nt extends ci6 {
-    @Override // ci6
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return cn.M(16.0f) + (i3 - i);
+public final class nt extends LinearLayout implements hrd {
+    public static final /* synthetic */ int h = 0;
+    public Paint a;
+    public Paint b;
+    public mt c;
+    public TextView d;
+    public float e;
+    public boolean f;
+
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int v0 = ord.v0(null, ord.A6, false);
+        int i = ord.C6;
+        textView.setTextColor(gr2.f(f, v0, ord.v0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(gr2.f(f, gr2.p(ord.v0(null, ord.G6, false), 63), ord.v0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, an.M(an.V1(0.5f, 2.0f, f))));
+        invalidate();
     }
 
-    @Override // ci6
-    public final float l(DisplayMetrics displayMetrics) {
-        return super.l(displayMetrics) * 3.0f;
+    public final void b(boolean z, boolean z2) {
+        float f = z ? 1.0f : 0.0f;
+        float f2 = this.e;
+        if (f == f2 && z2) {
+            return;
+        }
+        if (!z2) {
+            a(f);
+            return;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+        duration.setInterpolator(tz3.e);
+        duration.addUpdateListener(new f0(this, (byte) 8));
+        duration.start();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = an.P;
+        mt mtVar = this.c;
+        rectF.set(mtVar.getLeft() + strokeWidth, mtVar.getTop() + strokeWidth, mtVar.getRight() - strokeWidth, mtVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), paint);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        try {
+            if (!this.f || this.d == null) {
+                return;
+            }
+            a(this.e);
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

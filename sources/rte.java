@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class rte implements k68 {
-    public static final rte a = new rte();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class rte extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tte b;
+
+    public /* synthetic */ rte(tte tteVar, byte b) {
+        this.a = b;
+        this.b = tteVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tte tteVar = this.b;
+        switch (b) {
+            case 0:
+                tteVar.r = 0;
+                tteVar.invalidate();
+                break;
+            default:
+                tteVar.s = 0;
+                tteVar.invalidate();
+                break;
         }
-        throw null;
     }
 }

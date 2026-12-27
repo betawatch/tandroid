@@ -1,30 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class pdd extends FrameLayout {
-    public final /* synthetic */ sdd a;
+public final class pdd extends TLMethod {
+    public long gift_id;
+    public int limit;
+    public String offset;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pdd(sdd sddVar, Context context) {
-        super(context);
-        this.a = sddVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.TL_payments_savedStarGifts.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        mgd mgdVar = this.a.j;
-        mgdVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (mgdVar.d()) {
-            postInvalidateOnAnimation();
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getCraftStarGifts";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-49947392);
+        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,25 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class bgf {
-    public static long[] a(long[]... jArr) {
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        tjf.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+public final class bgf implements wp {
+    public static final bgf c;
+    public final boolean a;
+    public final String b;
+
+    static {
+        l8b l8bVar = new l8b((byte) 14, false);
+        l8bVar.b = Boolean.FALSE;
+        c = new bgf(l8bVar);
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public bgf(l8b l8bVar) {
+        this.a = ((Boolean) l8bVar.b).booleanValue();
+        this.b = (String) l8bVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof bgf)) {
+            return false;
+        }
+        bgf bgfVar = (bgf) obj;
+        return a3h.a(null, null) && this.a == bgfVar.a && a3h.a(this.b, bgfVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

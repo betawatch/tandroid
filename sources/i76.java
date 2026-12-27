@@ -1,14 +1,18 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class i76 extends u2 {
+    public static final i76 e = new i76(new Object[0]);
+    public final Object[] d;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class i76 extends g76 {
-    public byte e;
+    public i76(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
+    }
 
-    @Override // g76
-    public final int f(RecyclerView recyclerView, vo9 vo9Var) {
-        return g76.m(vo9Var.f == 3 ? (byte) 0 : ((cnb) this).e, 0);
+    @Override // u2
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

@@ -1,179 +1,39 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.Switch;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class f22 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final View c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class f22 {
+    public static final f22 a;
+    public static final f22 b;
+    public static final f22 c;
+    public static final f22 d;
+    public static final f22 e;
+    public static final f22 f;
+    public static final /* synthetic */ f22[] h;
 
-    public f22(Activity activity, boolean z) {
-        super(activity);
-        this.b = false;
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, eff.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, eff.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(2, 16.0f);
-        textView.setGravity(3);
-        f8c.X(textView, d7c.A6, null);
-        linearLayout.addView(textView, eff.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(2, 13.0f);
-        textView2.setGravity(3);
-        f8c.X(textView2, d7c.s6, null);
-        linearLayout.addView(textView2, eff.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
-        setPadding(0, cn.M(4.0f), 0, cn.M(4.0f));
-        if (z) {
-            Switch r3 = new Switch(activity, null);
-            this.f = r3;
-            r3.setDrawIconType(1);
-            addView(r3, eff.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
-        }
+    static {
+        f22 f22Var = new f22("VOICE", 0);
+        a = f22Var;
+        f22 f22Var2 = new f22("VIDEO", 1);
+        b = f22Var2;
+        f22 f22Var3 = new f22("STICKER", 2);
+        c = f22Var3;
+        f22 f22Var4 = new f22("KEYBOARD", 3);
+        d = f22Var4;
+        f22 f22Var5 = new f22("SMILE", 4);
+        e = f22Var5;
+        f22 f22Var6 = new f22("GIF", 5);
+        f = f22Var6;
+        h = new f22[]{f22Var, f22Var2, f22Var3, f22Var4, f22Var5, f22Var6};
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.dispatchDraw(canvas);
-                if (this.b) {
-                    canvas.drawRect(cn.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), d7c.h0);
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
+    public static f22 valueOf(String str) {
+        return (f22) Enum.valueOf(f22.class, str);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                if (!(view instanceof q4b) || !this.b) {
-                    return super.drawChild(canvas, view, j);
-                }
-                q4b q4bVar = (q4b) view;
-                canvas.save();
-                canvas.scale(0.8f, 0.8f);
-                canvas.translate(-cn.M(12.0f), cn.M(6.0f));
-                int color = q4bVar.getTextPaint().getColor();
-                q4bVar.getTextPaint().setColor(-1);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                q4bVar.getTextPaint().setColor(color);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = (Drawable) this.f;
-                RectF rectF = (RectF) this.d;
-                if (this.b) {
-                    canvas.save();
-                    int M = cn.M(26.0f);
-                    canvas.translate(cn.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
-                    float f = M;
-                    rectF.set(-cn.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
-                    float f2 = f / 2.0f;
-                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
-                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - cn.M(6.0f)) - drawable.getIntrinsicWidth(), cn.M(5.0f));
-                    drawable.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                Switch r0 = (Switch) this.f;
-                if (r0 != null) {
-                    accessibilityNodeInfo.setClassName("android.widget.Switch");
-                    accessibilityNodeInfo.setCheckable(true);
-                    accessibilityNodeInfo.setChecked(r0.h);
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((Object) ((TextView) this.d).getText());
-                    sb.append("\n");
-                    sb.append((Object) ((TextView) this.e).getText());
-                    sb.append("\n");
-                    sb.append(uo6.M0(r0.h ? 2131747457 : 2131747459, null));
-                    accessibilityNodeInfo.setText(sb.toString());
-                    break;
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    public f22(Activity activity) {
-        super(activity);
-        this.d = new RectF();
-        this.e = new Paint(1);
-        this.b = false;
-        q4b q4bVar = new q4b(activity);
-        this.c = q4bVar;
-        addView(q4bVar, eff.c(-1.0f, -1));
-        setWillNotDraw(false);
-        Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
-        this.f = drawable;
-        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        setClipToPadding(false);
-        setClipChildren(false);
-        slf.a(this);
+    public static f22[] values() {
+        return (f22[]) h.clone();
     }
 }

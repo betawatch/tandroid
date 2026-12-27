@@ -1,31 +1,35 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class a42 extends e22 {
-    public final /* synthetic */ y42 C0;
+public final class a42 implements x52 {
+    public final /* synthetic */ t42 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a42(y42 y42Var, z6c z6cVar, Context context) {
-        super(R.drawable.send_plane_24, z6cVar, context, false);
-        this.C0 = y42Var;
+    public a42(t42 t42Var) {
+        this.a = t42Var;
     }
 
-    @Override // e22
-    public final boolean b() {
-        return false;
+    @Override // x52
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+        ((rx1) this.a.n1).Mb(arrayList, str, z, i, j, z2);
     }
 
-    @Override // e22
-    public final boolean c() {
-        return !this.C0.g2;
-    }
-
-    @Override // e22
-    public final int getFillColor() {
-        return d7c.u0(d7c.M5, this.C0.a);
+    @Override // x52
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        rx1 rx1Var = (rx1) this.a.n1;
+        if (rx1Var.y5()) {
+            upa g = upa.g(tL_userContact_old2, rx1Var.q6, rx1Var.K5, rx1Var.q4, null, null, z, i, 0);
+            g.K = rx1Var.h7();
+            g.Q = 0L;
+            g.L = false;
+            g.S = j;
+            g.T = rx1Var.t7();
+            g.V = rx1Var.D5;
+            rx1Var.getSendMessagesHelper().q0(g);
+            rx1Var.K4();
+        }
     }
 }

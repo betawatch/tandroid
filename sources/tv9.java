@@ -1,60 +1,40 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class tv9 implements p5c {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ vv9 d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class tv9 extends Binder implements ex5 {
+    public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ uv9 a;
 
-    public tv9(vv9 vv9Var, Layout layout, int i, int i2) {
-        this.d = vv9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public tv9(uv9 uv9Var) {
+        this.a = uv9Var;
+        attachInterface(this, ex5.h);
     }
 
-    @Override // p5c, zv7
-    public final Layout a() {
-        return this.a;
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        String str = ex5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
+        }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        }
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
+        return true;
     }
 
-    @Override // p5c
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // p5c
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // p5c
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // p5c
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        mn0 Z0 = this.d.c.Z0();
-        return (Z0 == null || (pageBlock = Z0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : x2a.r(richText, null, true);
-    }
-
-    @Override // p5c
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // p5c
-    public final int getY() {
-        return this.c;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

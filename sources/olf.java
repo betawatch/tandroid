@@ -1,18 +1,8 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class olf {
-    public static q9a a(byte[] bArr, Parcelable.Creator creator) {
-        rjf.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        q9a q9aVar = (q9a) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return q9aVar;
-    }
+public interface olf extends IInterface {
 }

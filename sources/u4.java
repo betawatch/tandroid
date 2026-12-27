@@ -14,7 +14,7 @@ import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class u4 {
     public static boolean a(float[] fArr) {
@@ -23,27 +23,27 @@ public abstract class u4 {
         return f == f2 && f2 == fArr[2];
     }
 
-    public static t53 b(Intent intent) {
+    public static n53 b(Intent intent) {
         CreateCredentialException createCredentialException = (CreateCredentialException) intent.getSerializableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_EXCEPTION", CreateCredentialException.class);
         if (createCredentialException == null) {
             return null;
         }
         String type = createCredentialException.getType();
         type.getClass();
-        return k1f.a(createCredentialException.getMessage(), type);
+        return zlg.a(createCredentialException.getMessage(), type);
     }
 
-    public static b63 c(String str, Intent intent) {
+    public static v53 c(String str, Intent intent) {
         CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_RESPONSE", CreateCredentialResponse.class);
         if (createCredentialResponse == null) {
             return null;
         }
         Bundle data = createCredentialResponse.getData();
         data.getClass();
-        return b3f.a(str, data);
+        return qng.a(str, data);
     }
 
-    public static u45 d(Intent intent) {
+    public static r45 d(Intent intent) {
         intent.getClass();
         GetCredentialException getCredentialException = (GetCredentialException) intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
         if (getCredentialException == null) {
@@ -51,10 +51,10 @@ public abstract class u4 {
         }
         String type = getCredentialException.getType();
         type.getClass();
-        return k1f.b(getCredentialException.getMessage(), type);
+        return zlg.b(getCredentialException.getMessage(), type);
     }
 
-    public static x45 e(Intent intent) {
+    public static u45 e(Intent intent) {
         intent.getClass();
         GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
         if (getCredentialResponse == null) {
@@ -66,7 +66,7 @@ public abstract class u4 {
         type.getClass();
         Bundle data = credential.getData();
         data.getClass();
-        return new x45(z3f.a(type, data));
+        return new u45(oog.a(type, data));
     }
 
     public static AccessibilityNodeInfo.AccessibilityAction f() {
@@ -97,23 +97,23 @@ public abstract class u4 {
         return accessibilityNodeInfo.isAccessibilityDataSensitive();
     }
 
-    public static void m(bh0 bh0Var, Gainmap gainmap) {
+    public static void m(yg0 yg0Var, Gainmap gainmap) {
         int i = gainmap.getGainmapContents().getConfig() == Bitmap.Config.ALPHA_8 ? 1 : 0;
         float[] gamma = gainmap.getGamma();
         int i2 = (gamma[0] == 1.0f && gamma[1] == 1.0f && gamma[2] == 1.0f) ? 1 : 0;
         int i3 = (a(gamma) && a(gainmap.getRatioMax()) && a(gainmap.getRatioMin())) ? 1 : 0;
-        bh0Var.i(i, "uGainmapIsAlpha");
-        bh0Var.i(i2, "uNoGamma");
-        bh0Var.i(i3, "uSingleChannel");
+        yg0Var.i(i, "uGainmapIsAlpha");
+        yg0Var.i(i2, "uNoGamma");
+        yg0Var.i(i3, "uSingleChannel");
         float[] ratioMin = gainmap.getRatioMin();
-        bh0Var.h("uLogRatioMin", new float[]{(float) Math.log(ratioMin[0]), (float) Math.log(ratioMin[1]), (float) Math.log(ratioMin[2])});
+        yg0Var.h("uLogRatioMin", new float[]{(float) Math.log(ratioMin[0]), (float) Math.log(ratioMin[1]), (float) Math.log(ratioMin[2])});
         float[] ratioMax = gainmap.getRatioMax();
-        bh0Var.h("uLogRatioMax", new float[]{(float) Math.log(ratioMax[0]), (float) Math.log(ratioMax[1]), (float) Math.log(ratioMax[2])});
-        bh0Var.h("uEpsilonSdr", gainmap.getEpsilonSdr());
-        bh0Var.h("uEpsilonHdr", gainmap.getEpsilonHdr());
-        bh0Var.h("uGainmapGamma", gamma);
-        bh0Var.g("uDisplayRatioHdr", gainmap.getDisplayRatioForFullHdr());
-        bh0Var.g("uDisplayRatioSdr", gainmap.getMinDisplayRatioForHdrTransition());
-        i1e.d();
+        yg0Var.h("uLogRatioMax", new float[]{(float) Math.log(ratioMax[0]), (float) Math.log(ratioMax[1]), (float) Math.log(ratioMax[2])});
+        yg0Var.h("uEpsilonSdr", gainmap.getEpsilonSdr());
+        yg0Var.h("uEpsilonHdr", gainmap.getEpsilonHdr());
+        yg0Var.h("uGainmapGamma", gamma);
+        yg0Var.g("uDisplayRatioHdr", gainmap.getDisplayRatioForFullHdr());
+        yg0Var.g("uDisplayRatioSdr", gainmap.getMinDisplayRatioForHdrTransition());
+        ylf.d();
     }
 }

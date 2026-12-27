@@ -1,39 +1,43 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class uq5 implements Executor {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class uq5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ wq5 b;
 
-    public uq5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new rp9(looper, (byte) 4);
+    public /* synthetic */ uq5(wq5 wq5Var, byte b) {
+        this.a = b;
+        this.b = wq5Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        zx1 zx1Var;
+        cw cwVar;
         byte b = this.a;
-        Object obj = this.b;
+        wq5 wq5Var = this.b;
         switch (b) {
             case 0:
-                ((rp9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new p9a(runnable, (byte) 0));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wq5Var.x = floatValue;
+                wq5Var.e.setTranslationY(floatValue * an.M(48.0f));
+                wq5Var.e.setPadding(0, 0, 0, (int) (wq5Var.x * an.M(48.0f)));
                 break;
             default:
-                ((rp9) obj).post(runnable);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wq5Var.I = floatValue2;
+                wq5Var.n.setScaleX(an.V1(0.95f, 1.0f, floatValue2));
+                wq5Var.n.setScaleY(an.V1(0.95f, 1.0f, wq5Var.I));
+                au1 au1Var = wq5Var.f;
+                if (au1Var != null && (zx1Var = au1Var.a) != null && (cwVar = zx1Var.e4) != null) {
+                    cwVar.setScaleX(an.V1(1.0f, 0.95f, wq5Var.I));
+                    wq5Var.f.a.e4.setScaleY(an.V1(1.0f, 0.95f, wq5Var.I));
+                }
+                wq5Var.h.setAlpha(wq5Var.I);
                 break;
         }
-    }
-
-    public /* synthetic */ uq5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
     }
 }

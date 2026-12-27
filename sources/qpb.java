@@ -1,103 +1,94 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.media.AudioManager;
-import android.os.Build;
-import android.view.KeyEvent;
+import android.text.TextPaint;
+import android.util.TypedValue;
 import android.view.View;
-import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
 public final class qpb extends View {
-    public Paint a;
-    public boolean b;
-    public l2b c;
-    public io d;
-    public io e;
-    public float f;
+    public final String a;
+    public final String b;
+    public final qj9 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public final void a(boolean z) {
-        l2b l2bVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamVolume = audioManager.getStreamVolume(3);
-        float f = streamMaxVolume;
-        int max = (int) Math.max(1.0f, f / 15.0f);
-        if (z) {
-            int i = streamVolume + max;
-            if (i <= streamMaxVolume) {
-                streamMaxVolume = i;
-            }
-        } else {
-            streamMaxVolume = streamVolume - max;
-            if (streamMaxVolume < 0) {
-                streamMaxVolume = 0;
-            }
-        }
-        audioManager.setStreamVolume(3, streamMaxVolume, 0);
-        float f2 = streamMaxVolume / f;
-        this.f = f2;
-        if (!this.b) {
-            this.e.f(true, f2);
-        }
-        invalidate();
-        this.b = true;
-        cn.r(l2bVar);
-        cn.h3(l2bVar, 2000L);
-    }
-
-    public final void b() {
-        l2b l2bVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamMinVolume = Build.VERSION.SDK_INT >= 28 ? audioManager.getStreamMinVolume(3) : 0;
-        int streamVolume = audioManager.getStreamVolume(3);
-        if (streamVolume <= streamMinVolume) {
-            a(true);
-            return;
-        }
-        if (this.b) {
-            return;
-        }
-        float f = streamVolume / streamMaxVolume;
-        this.f = f;
-        this.e.f(true, f);
-        this.b = true;
-        invalidate();
-        cn.r(l2bVar);
-        cn.h3(l2bVar, 2000L);
+    public qpb(Context context, int i, String str, String str2) {
+        super(context);
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        qj9 qj9Var = new qj9(i, an.M(36.0f), an.M(36.0f), true, null);
+        this.c = qj9Var;
+        qj9Var.G(1);
+        qj9Var.N(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(an.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Paint paint = this.a;
         super.onDraw(canvas);
-        io ioVar = this.e;
-        ioVar.f(false, this.f);
-        io ioVar2 = this.d;
-        ioVar2.f(false, this.b ? 1.0f : 0.0f);
-        if (ioVar2.c != 0.0f) {
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            paint.setAlpha((int) (ioVar2.c * 255.0f));
-            RectF rectF = cn.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth() * ioVar.c, getMeasuredHeight());
-            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
+        int M = an.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = (int) ((an.M(8.0f) * this.n) + an.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int i3 = measuredHeight - i;
+        qj9 qj9Var = this.c;
+        qj9Var.setBounds(i2, i3, i2 + M2, M2 + i3);
+        qj9Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * an.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i4 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i4);
+            canvas.drawRoundRect(rectF, an.O(12.0f), an.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        }
+        canvas.drawText(this.a, an.O(80.0f), (getMeasuredHeight() / 2.0f) - an.O(4.0f), this.e);
+        canvas.drawText(this.b, an.O(80.0f), an.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
         }
     }
 
-    @Override // android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 0 && i == 24) {
-            a(true);
-            return true;
-        }
-        if (keyEvent.getAction() != 0 || i != 25) {
-            return super.onKeyDown(i, keyEvent);
-        }
-        a(false);
-        return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = an.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = an.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int i5 = measuredHeight - i3;
+        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
     }
 }

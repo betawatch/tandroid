@@ -1,37 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class m65 extends LinearLayout implements w6c {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ q65 b;
+public final class m65 implements wn0 {
+    public float a = 1.0f;
+    public Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m65(q65 q65Var, Context context, int i) {
-        super(context);
-        this.b = q65Var;
-        this.a = i;
+    public m65(jo0 jo0Var) {
+        this.b = jo0Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() != 0 || ebf.a(this, motionEvent, this.a)) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // wn0
+    public final int E1() {
+        jo0 jo0Var = (jo0) this.b;
+        int a = jo0Var.a(jo0Var.b);
+        if (this.a >= 1.0f) {
+            return a;
         }
-        return false;
+        return gr2.p(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
     }
 
-    @Override // w6c
-    public final void updateColors() {
-        this.b.a();
+    @Override // wn0
+    public final int G0() {
+        jo0 jo0Var = (jo0) this.b;
+        return jo0Var.a(jo0Var.d);
     }
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // wn0
+    public final float J0() {
+        return ((jo0) this.b).r;
+    }
+
+    @Override // wn0
+    public final float K0() {
+        return ((jo0) this.b).n;
+    }
+
+    @Override // wn0
+    public final int l() {
+        jo0 jo0Var = (jo0) this.b;
+        return jo0Var.a(jo0Var.e);
+    }
+
+    @Override // wn0
+    public final int m0() {
+        jo0 jo0Var = (jo0) this.b;
+        return jo0Var.a(jo0Var.c);
+    }
+
+    @Override // wn0
+    public final float o1() {
+        return 0.0f;
+    }
+
+    @Override // wn0
+    public final int p1() {
+        return 0;
+    }
+
+    @Override // wn0
+    public final int z0() {
+        return 0;
     }
 }

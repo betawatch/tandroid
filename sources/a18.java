@@ -1,48 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a18 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d18 b;
-    public final /* synthetic */ qba c;
-    public final /* synthetic */ String d;
+public final class a18 {
+    public final int a;
+    public final boolean b;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int e = 1;
+    public int f = 10;
+    public boolean g;
+    public boolean h;
+    public boolean i;
 
-    public /* synthetic */ a18(d18 d18Var, qba qbaVar, String str, byte b) {
-        this.a = b;
-        this.b = d18Var;
-        this.c = qbaVar;
-        this.d = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        qba qbaVar = this.c;
-        d18 d18Var = this.b;
-        switch (b) {
-            case 0:
-                qbaVar.dismiss();
-                cn.g(str);
-                b61.b0(d18Var.a).i(uo6.M0(2131742645, null)).j();
-                break;
-            case 1:
-                d18Var.getClass();
-                qbaVar.dismiss();
-                cn.g("@".concat(str));
-                b61.b0(d18Var.a).i(uo6.M0(2131743114, null)).j();
-                break;
-            case 2:
-                qbaVar.dismiss();
-                cn.g(str);
-                b61.b0(d18Var.a).i(uo6.M0(2131752496, null)).j();
-                break;
-            default:
-                qbaVar.dismiss();
-                cn.g(str);
-                b61.b0(d18Var.a).i(uo6.M0(2131745899, null)).j();
-                break;
-        }
+    public a18(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 }

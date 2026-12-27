@@ -1,19 +1,12 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.graphics.drawable.BitmapDrawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class uy5 extends wt7 implements ty5 {
-    public final ng4 f;
-
-    public uy5(aw6 aw6Var, Executor executor, ng4 ng4Var) {
-        super(aw6Var, executor);
-        this.f = ng4Var;
-    }
-
-    @Override // r98
-    public final ng4[] a() {
-        return new ng4[]{this.f};
+public final class uy5 extends hs {
+    @Override // hs
+    public final int v(Object obj) {
+        return nz5.a0((BitmapDrawable) obj);
     }
 }

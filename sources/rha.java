@@ -1,70 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class rha extends FrameLayout {
-    private final Path a;
-    public final Paint b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ z6c e;
-    public final /* synthetic */ Integer f;
-    public final /* synthetic */ xia h;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class rha {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final z5e[] c;
+    public final t35 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rha(xia xiaVar, Context context, boolean z, boolean z2, z6c z6cVar, Integer num) {
-        super(context);
-        this.h = xiaVar;
-        this.c = z;
-        this.d = z2;
-        this.e = z6cVar;
-        this.f = num;
-        this.a = new Path();
-        this.b = new Paint(1);
+    public rha(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new z5e[list.size()];
+                t35 t35Var = new t35(new ryb((Object) this, (byte) 19));
+                this.d = t35Var;
+                t35Var.o(3);
+                break;
+            default:
+                this.b = list;
+                this.c = new z5e[list.size()];
+                this.d = new t35(new qha(this, (byte) 0));
+                break;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        xia xiaVar = this.h;
-        if (!xiaVar.U0) {
-            super.dispatchDraw(canvas);
-            return;
+    public final void a(long j, te8 te8Var) {
+        if (te8Var.a() >= 9) {
+            int m = te8Var.m();
+            int m2 = te8Var.m();
+            int A = te8Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, te8Var);
+            }
         }
-        if (!this.c) {
-            super.dispatchDraw(canvas);
-            return;
+    }
+
+    public final void b(of4 of4Var, vae vaeVar) {
+        byte b = this.a;
+        List list = this.b;
+        z5e[] z5eVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < z5eVarArr.length; i++) {
+                    vaeVar.a();
+                    vaeVar.b();
+                    z5e E0 = of4Var.E0(vaeVar.d, 3);
+                    cx4 cx4Var = (cx4) list.get(i);
+                    String str = cx4Var.t;
+                    i4h.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = cx4Var.a;
+                    if (str2 == null) {
+                        vaeVar.b();
+                        str2 = vaeVar.e;
+                    }
+                    bx4 bx4Var = new bx4();
+                    bx4Var.a = str2;
+                    bx4Var.r = vt7.n("video/mp2t");
+                    bx4Var.s = vt7.n(str);
+                    bx4Var.e = cx4Var.e;
+                    bx4Var.d = cx4Var.d;
+                    bx4Var.S = cx4Var.T;
+                    bx4Var.v = cx4Var.w;
+                    ayb.t(bx4Var, E0);
+                    z5eVarArr[i] = E0;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < z5eVarArr.length; i2++) {
+                    vaeVar.a();
+                    vaeVar.b();
+                    z5e E02 = of4Var.E0(vaeVar.d, 3);
+                    cx4 cx4Var2 = (cx4) list.get(i2);
+                    String str3 = cx4Var2.t;
+                    i4h.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
+                    bx4 bx4Var2 = new bx4();
+                    vaeVar.b();
+                    bx4Var2.a = vaeVar.e;
+                    bx4Var2.r = vt7.n("video/mp2t");
+                    bx4Var2.s = vt7.n(str3);
+                    bx4Var2.e = cx4Var2.e;
+                    bx4Var2.d = cx4Var2.d;
+                    bx4Var2.S = cx4Var2.T;
+                    bx4Var2.v = cx4Var2.w;
+                    ayb.t(bx4Var2, E02);
+                    z5eVarArr[i2] = E02;
+                }
+                break;
         }
-        canvas.save();
-        boolean z = this.d;
-        Paint paint = this.b;
-        if (z) {
-            d7c.m(paint);
-        }
-        paint.setColor(d7c.u0(d7c.A8, this.e));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + cn.M(20.0f);
-        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
-        if (xiaVar.l()) {
-            rectF = cn.P;
-            rectF.set((width - (xiaVar.e1 * width)) + getPaddingLeft(), pl4.z(1.0f, xiaVar.f1, height, getPaddingTop()), ((width2 - width) * xiaVar.e1) + getPaddingLeft() + width, getPaddingTop() + height);
-        } else {
-            rectF = cn.P;
-            rectF.set((width - (xiaVar.e1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * xiaVar.e1) + getPaddingLeft() + width, (height * xiaVar.f1) + getPaddingTop());
-        }
-        this.a.rewind();
-        this.a.addRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 }

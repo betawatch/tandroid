@@ -1,57 +1,48 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class k5e extends g2e {
-    public final transient ryd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class k5e extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public k5e(ryd rydVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = rydVar;
-        this.n = objArr;
-        this.r = true;
+    static {
+        kce.h(new k5e());
     }
 
-    @Override // i0e
-    public final int c(Object[] objArr) {
-        l1e l1eVar = this.f;
-        if (l1eVar == null) {
-            l1eVar = new f5e(this);
-            this.f = l1eVar;
-        }
-        return l1eVar.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        l5e l5eVar = (l5e) view;
+        boolean z2 = false;
+        if (lceVar.s) {
+            l5eVar.e();
+        } else {
+            Object obj = lceVar.H;
+            if (obj == null) {
+                if (lceVar.C == -2) {
+                    l5eVar.b(lceVar.r, lceVar.e);
+                } else {
+                    l5eVar.c((lceVar.z & 1) != 0, lceVar.r, lceVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (lceVar.J) {
+                    l5eVar.a(lceVar.y, (TLRPC.TL_forumTopic) obj, lceVar.e);
+                } else {
+                    l5eVar.f((TLRPC.TL_forumTopic) obj, lceVar.e);
+                }
             }
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        l1e l1eVar = this.f;
-        if (l1eVar == null) {
-            l1eVar = new f5e(this);
-            this.f = l1eVar;
+        if (ceeVar != null && ceeVar.n3 && l5eVar.I) {
+            z2 = true;
         }
-        return l1eVar.listIterator(0);
+        l5eVar.setReorder(z2);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new l5e(i, krdVar, context);
     }
 }

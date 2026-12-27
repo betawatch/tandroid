@@ -1,131 +1,50 @@
 // default package
 
-import android.os.Build;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.WorkSource;
-import com.google.android.gms.location.LocationRequest;
-import java.util.ArrayList;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class rfe extends c4 {
-    public static final Parcelable.Creator<rfe> CREATOR = new q7e((byte) 28);
-    public final LocationRequest a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class rfe extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x008a  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00b2  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x006a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public rfe(LocationRequest locationRequest, ArrayList arrayList, boolean z, boolean z2, String str, boolean z3, boolean z4, String str2, long j) {
-        kee keeVar;
-        long j2;
-        int i = locationRequest.a;
-        long j3 = locationRequest.b;
-        long j4 = locationRequest.c;
-        long j5 = locationRequest.d;
-        long j6 = locationRequest.e;
-        int i2 = locationRequest.f;
-        float f = locationRequest.h;
-        boolean z5 = locationRequest.n;
-        long j7 = locationRequest.r;
-        boolean z6 = z5;
-        int i3 = locationRequest.s;
-        int i4 = locationRequest.w;
-        String str3 = locationRequest.x;
-        boolean z7 = locationRequest.y;
-        WorkSource workSource = locationRequest.H;
-        kee keeVar2 = locationRequest.I;
-        if (arrayList == null) {
-            keeVar = keeVar2;
+    static {
+        kce.h(new rfe());
+    }
+
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        sfe sfeVar = (sfe) view;
+        int i = lceVar.k;
+        CharSequence charSequence = lceVar.m;
+        CharSequence charSequence2 = lceVar.n;
+        boolean z2 = lceVar.r;
+        boolean z3 = lceVar.s;
+        int i2 = lceVar.A;
+        TextView textView = sfeVar.e;
+        sfeVar.h = z2;
+        sfeVar.n = z3;
+        sfeVar.b.setImageResource(i);
+        ImageView imageView = sfeVar.f;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
         } else {
-            if (!arrayList.isEmpty()) {
-                workSource = new WorkSource();
-                keeVar = keeVar2;
-                j2 = j6;
-                int i5 = 0;
-                for (int size = arrayList.size(); i5 < size; size = size) {
-                    Object obj = arrayList.get(i5);
-                    i5++;
-                    tn2 tn2Var = (tn2) obj;
-                    bqd.a(workSource, tn2Var.a, tn2Var.b);
-                }
-                boolean z8 = true;
-                i3 = z ? 1 : i3;
-                i4 = z2 ? 2 : i4;
-                if (str == null) {
-                    if (Build.VERSION.SDK_INT < 30) {
-                        str3 = str;
-                    }
-                } else if (str2 != null && Build.VERSION.SDK_INT < 30) {
-                    str3 = str2;
-                }
-                z7 = z3 ? true : z7;
-                z6 = z4 ? true : z6;
-                if (j != Long.MAX_VALUE) {
-                    if (j != -1 && j < 0) {
-                        z8 = false;
-                    }
-                    rjf.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
-                    j7 = j;
-                }
-                if (j4 != -1) {
-                    j4 = j3;
-                } else if (i != 105) {
-                    j4 = Math.min(j4, j3);
-                }
-                this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), keeVar);
-            }
-            keeVar = keeVar2;
-            workSource = null;
+            imageView.setVisibility(8);
         }
-        j2 = j6;
-        boolean z82 = true;
-        if (z) {
-        }
-        if (z2) {
-        }
-        if (str == null) {
-        }
-        if (z3) {
-        }
-        if (z4) {
-        }
-        if (j != Long.MAX_VALUE) {
-        }
-        if (j4 != -1) {
-        }
-        this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), keeVar);
+        sfeVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
+        int M = an.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
+        sfeVar.c.setPadding(0, M, 0, M);
+        sfeVar.updateColors();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof rfe) {
-            return lif.a(this.a, ((rfe) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 1, this.a, i);
-        nlf.s(parcel, r);
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new sfe(context, krdVar);
     }
 }

@@ -1,239 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.TextView;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class dmb extends q51 {
-    /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0078 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0111  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x01d2  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x026e  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0280  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0292  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x02a4  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x031d  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x0388  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public dmb(Context context, TLObject tLObject, int i, int i2, TLRPC.Document document, z6c z6cVar) {
-        super(context, z6cVar);
-        TLRPC.Document document2;
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered;
-        ArrayList<TLRPC.Document> arrayList;
-        TLRPC.Document document3;
-        tz5 k;
-        TLRPC.TL_messages_stickerSet o0;
-        boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
+public abstract class dmb extends z71 {
+    public final to0 p0;
+    public final RectF q0;
+    public byte r0;
+    public final umb s0;
+    public final krd t0;
+    public int u0;
+    public boolean v0;
+
+    public dmb(umb umbVar, ContextThemeWrapper contextThemeWrapper, krd krdVar, po0 po0Var) {
+        super(krdVar, contextThemeWrapper, false);
+        this.q0 = new RectF();
+        this.u0 = 8;
+        this.t0 = krdVar;
+        this.s0 = umbVar;
+        this.p0 = new to0(po0Var, this, 0, true);
+        setWillNotDraw(false);
+        setTextColor(-1);
+        setFlickeringLoading(true);
+        this.d.x(an.o());
+        removeView(this.r);
+        setForeground(ord.W(ord.q1(0.08f, -1), 8, 8));
+        setPadding(an.M(24.0f), 0, an.M(24.0f), 0);
+    }
+
+    @Override // z71, android.view.View
+    public void onDraw(Canvas canvas) {
+        boolean z = this.l0;
+        RectF rectF = this.q0;
         if (z) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
-            stickerSet = tL_messages_stickerSet.set;
-            ArrayList<TLRPC.Document> arrayList2 = tL_messages_stickerSet.documents;
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                document3 = arrayList2.get(0);
-                document2 = document3;
-                if (stickerSet == null && document2 != null && (o0 = i57.e0(yuc.w0).o0(qh7.m1(document2), true)) != null) {
-                    stickerSet = o0.set;
-                }
-                TLRPC.StickerSet stickerSet2 = stickerSet;
-                if (document2 == null) {
-                    TLObject y = stickerSet2 == null ? null : mk4.y(stickerSet2.thumbs, 90, false, null, false);
-                    y = y == null ? document2 : y;
-                    boolean z2 = y instanceof TLRPC.Document;
-                    if (z2) {
-                        k = tz5.c(mk4.y(document2.thumbs, 90, false, null, false), document2);
-                    } else {
-                        k = tz5.k((TLRPC.PhotoSize) y, document2, tLObject instanceof TLRPC.StickerSetCovered ? ((TLRPC.StickerSetCovered) tLObject).set.thumb_version : z ? ((TLRPC.TL_messages_stickerSet) tLObject).set.thumb_version : 0);
-                    }
-                    tz5 tz5Var = k;
-                    if (z2 && (qh7.U2(document2, true) || qh7.Z4(document2) || qh7.E3(document2, false))) {
-                        this.a.j(tz5.b(document2), "50_50", tz5Var, null, 0, tLObject);
-                    } else if (tz5Var == null || tz5Var.p != 1) {
-                        this.a.o(tz5Var, "50_50", "webp", null, tLObject);
-                    } else {
-                        this.a.o(tz5Var, "50_50", "tgs", null, tLObject);
-                    }
-                } else {
-                    this.a.o(null, null, "webp", null, tLObject);
-                }
-                if (qh7.N4(document2)) {
-                    this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                }
-                switch (i2) {
-                    case 0:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(uo6.M0(2131748311, null));
-                                this.c.setText(uo6.a0("MasksRemovedInfo", null, 2131748310, stickerSet2.title));
-                                return;
-                            }
-                            boolean z3 = stickerSet2.emojis;
-                            TextView textView = this.b;
-                            if (!z3) {
-                                textView.setText(uo6.M0(2131744306, null));
-                                this.c.setText(uo6.a0("StickersRemovedInfo", null, 2131744305, stickerSet2.title));
-                                return;
-                            }
-                            textView.setText(uo6.M0(2131751094, null));
-                            TextView textView2 = this.c;
-                            if (i > 1) {
-                                textView2.setText(uo6.G(i, "EmojiRemovedMultipleInfo", new Object[0]));
-                                return;
-                            } else {
-                                textView2.setText(uo6.a0("EmojiRemovedInfo", null, 2131751093, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 1:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(uo6.M0(2131748317, null));
-                                this.c.setText(uo6.a0("MasksArchivedInfo", null, 2131748316, stickerSet2.title));
-                                return;
-                            }
-                            boolean z4 = stickerSet2.emojis;
-                            TextView textView3 = this.b;
-                            if (z4) {
-                                textView3.setText(uo6.M0(2131751110, null));
-                                this.c.setText(uo6.a0("EmojiArchivedInfo", null, 2131751109, stickerSet2.title));
-                                return;
-                            } else {
-                                textView3.setText(uo6.M0(2131744321, null));
-                                this.c.setText(uo6.a0("StickersArchivedInfo", null, 2131744320, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 2:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(uo6.M0(2131754396, null));
-                                this.c.setText(uo6.a0("AddMasksInstalledInfo", null, 2131754395, stickerSet2.title));
-                                return;
-                            }
-                            boolean z5 = stickerSet2.emojis;
-                            TextView textView4 = this.b;
-                            if (!z5) {
-                                textView4.setText(uo6.M0(2131754380, null));
-                                this.c.setText(uo6.a0("AddStickersInstalledInfo", null, 2131754379, stickerSet2.title));
-                                return;
-                            }
-                            textView4.setText(uo6.M0(2131754433, null));
-                            TextView textView5 = this.c;
-                            if (i > 1) {
-                                textView5.setText(uo6.G(i, "AddEmojiMultipleInstalledInfo", new Object[0]));
-                                return;
-                            } else {
-                                textView5.setText(uo6.a0("AddEmojiInstalledInfo", null, 2131754432, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 3:
-                        this.b.setText(uo6.M0(2131745846, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 4:
-                        this.b.setText(uo6.M0(2131745847, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 5:
-                        this.b.setText(uo6.M0(2131754347, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 6:
-                        if (yuc.h(yuc.w0).p() || cq7.w1(yuc.w0).S3()) {
-                            this.b.setText(uo6.a0("LimitReachedFavoriteStickers", null, 2131748605, Integer.valueOf(cq7.w1(yuc.w0).r4.l1.f())));
-                            this.c.setText(uo6.a0("LimitReachedFavoriteStickersSubtitlePremium", null, 2131748603, new Object[0]));
-                            return;
-                        } else {
-                            this.b.setText(uo6.a0("LimitReachedFavoriteStickers", null, 2131748605, Integer.valueOf(cq7.w1(yuc.w0).r4.k1.f())));
-                            this.c.setText(cn.R2(uo6.a0("LimitReachedFavoriteStickersSubtitle", null, 2131748604, Integer.valueOf(cq7.w1(yuc.w0).r4.l1.f())), -1, 2, new zi1(context, (byte) 22), null));
-                            return;
-                        }
-                    case 7:
-                        boolean p = yuc.h(yuc.w0).p();
-                        if (!cq7.w1(yuc.w0).S3() && !p) {
-                            this.b.setText(uo6.a0(null, null, 2131748608, Integer.valueOf(cq7.w1(yuc.w0).r4.i1.f())));
-                            this.c.setText(cn.R2(uo6.a0(null, null, 2131748607, Integer.valueOf(cq7.w1(yuc.w0).r4.j1.f())), -1, 2, new zi1(context, (byte) 23), null));
-                            return;
-                        } else {
-                            TextView textView6 = this.b;
-                            ht htVar = cq7.w1(yuc.w0).r4;
-                            textView6.setText(uo6.a0(null, null, 2131748608, Integer.valueOf((p ? htVar.j1 : htVar.i1).f())));
-                            this.c.setText(uo6.M0(2131748606, null));
-                            return;
-                        }
-                    default:
-                        return;
-                }
-            }
-            document3 = document;
-            document2 = document3;
-            if (stickerSet == null) {
-                stickerSet = o0.set;
-            }
-            TLRPC.StickerSet stickerSet22 = stickerSet;
-            if (document2 == null) {
-            }
-            if (qh7.N4(document2)) {
-            }
-            switch (i2) {
-            }
-        } else if (tLObject instanceof TLRPC.StickerSetCovered) {
-            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) tLObject;
-            stickerSet = stickerSetCovered.set;
-            TLRPC.Document document4 = stickerSetCovered.cover;
-            if (document4 != null) {
-                document3 = document4;
-            } else if (stickerSetCovered.covers.isEmpty()) {
-                if ((stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) && (arrayList = (tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents) != null && !arrayList.isEmpty()) {
-                    document3 = tL_stickerSetFullCovered.documents.get(0);
-                }
-                document3 = document;
-            } else {
-                document3 = stickerSetCovered.covers.get(0);
-            }
-            document2 = document3;
-            if (stickerSet == null) {
-            }
-            TLRPC.StickerSet stickerSet222 = stickerSet;
-            if (document2 == null) {
-            }
-            if (qh7.N4(document2)) {
-            }
-            switch (i2) {
-            }
+            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
+            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
         } else {
-            if (document == null && tLObject != null) {
-                boolean z6 = e41.a;
-                zz1.d(tLObject.getClass(), "Invalid type of the given setObject: ");
-                throw null;
-            }
-            document2 = document;
-            stickerSet = null;
-            if (stickerSet == null) {
-            }
-            TLRPC.StickerSet stickerSet2222 = stickerSet;
-            if (document2 == null) {
-            }
-            if (qh7.N4(document2)) {
-            }
-            switch (i2) {
-            }
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override // z71, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.v0) {
+            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        rmb[] rmbVarArr;
+        umb umbVar = this.s0;
+        if (!umbVar.H || (rmbVarArr = umbVar.L) == null || rmbVarArr.length <= 0) {
+            f = 0.0f;
+        }
+        super.setAlpha(f);
+    }
+
+    public void setCancelState(boolean z) {
+        this.r0 = (byte) 2;
+        i(qo6.M0(2131752532, null), z, true);
+    }
+
+    public void setCutOutState(boolean z) {
+        this.r0 = (byte) 0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        hr2 hr2Var = new hr2(R.drawable.media_magic_cut, 0);
+        hr2Var.c(an.M(22.0f));
+        hr2Var.r = an.M(1.0f);
+        hr2Var.s = an.M(2.0f);
+        hr2Var.K = 1.2f;
+        spannableStringBuilder.setSpan(hr2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qo6.M0(2131745236, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setEraseState(boolean z) {
+        this.r0 = (byte) 3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        hr2 hr2Var = new hr2(R.drawable.media_button_erase, 0);
+        hr2Var.c(an.M(20.0f));
+        hr2Var.r = an.M(-3.0f);
+        spannableStringBuilder.setSpan(hr2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qo6.M0(2131745234, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setOutlineState(boolean z) {
+        this.r0 = (byte) 6;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        hr2 hr2Var = new hr2(R.drawable.media_sticker_stroke, 0);
+        hr2Var.c(an.M(20.0f));
+        hr2Var.r = an.M(-3.0f);
+        spannableStringBuilder.setSpan(hr2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qo6.M0(2131745233, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setRad(int i) {
+        this.u0 = i;
+        setForeground(ord.W(ord.u0(ord.c6, this.t0), i, i));
+    }
+
+    public void setRestoreState(boolean z) {
+        this.r0 = (byte) 4;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        hr2 hr2Var = new hr2(R.drawable.media_button_restore, 0);
+        hr2Var.c(an.M(20.0f));
+        hr2Var.r = an.M(-3.0f);
+        spannableStringBuilder.setSpan(hr2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qo6.M0(2131745232, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setUndoCutState(boolean z) {
+        this.r0 = (byte) 1;
+    }
+
+    public void setUndoState(boolean z) {
+        this.r0 = (byte) 5;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        hr2 hr2Var = new hr2(R.drawable.photo_undo2, 0);
+        hr2Var.c(an.M(20.0f));
+        hr2Var.r = an.M(-3.0f);
+        spannableStringBuilder.setSpan(hr2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qo6.M0(2131745230, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        if (Build.VERSION.SDK_INT < 24) {
+            super.setVisibility(8);
+        } else {
+            super.setVisibility(i);
         }
     }
 }

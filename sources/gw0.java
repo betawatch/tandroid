@@ -1,49 +1,25 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
-import java.util.HashSet;
-import java.util.function.Predicate;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gw0 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ HashSet b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class gw0 extends FrameLayout {
+    public TextView a;
 
-    public /* synthetic */ gw0(HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = hashSet;
+    public TextView getTextView() {
+        return this.a;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(36.0f), TLObject.FLAG_30));
     }
 
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        iw0 iw0Var = (iw0) obj;
-        switch (b) {
-            case 0:
-                contains = hashSet.contains(Long.valueOf(iw0Var.b));
-                break;
-            default:
-                contains = hashSet.contains(Long.valueOf(iw0Var.b));
-                break;
-        }
-        return !contains;
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

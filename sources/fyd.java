@@ -1,48 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class fyd {
-    public static final pr6 a = new pr6("CastDynamiteModule", null);
-
-    public static yyd a(Context context, og1 og1Var, y3e y3eVar, HashMap hashMap) {
-        yyd oydVar;
-        azd b = b(context);
-        m68 m68Var = new m68(context.getApplicationContext());
-        Parcel R = b.R();
-        r7e.d(R, m68Var);
-        r7e.c(R, og1Var);
-        r7e.d(R, y3eVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = uyd.b;
-        if (readStrongBinder == null) {
-            oydVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            oydVar = queryLocalInterface instanceof yyd ? (yyd) queryLocalInterface : new oyd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return oydVar;
+public enum fyd extends u0e {
+    public fyd() {
+        super("TagName", 9);
     }
 
-    public static azd b(Context context) {
-        try {
-            IBinder b = pz3.c(context, pz3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
+    
+        r0 = in1.c(r2, r14.h, r0, r3 - r0);
+     */
+    @Override // u0e
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(eyd eydVar, in1 in1Var) {
+        char c;
+        in1Var.b();
+        int i = in1Var.e;
+        int i2 = in1Var.c;
+        char[] cArr = in1Var.a;
+        while (true) {
+            int i3 = in1Var.e;
+            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
+                break;
+            } else {
+                in1Var.e = i3 + 1;
             }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof azd ? (azd) queryLocalInterface : new azd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (mz3 e) {
-            throw new gu7(e);
         }
+        String str = "";
+        eydVar.i.y(str);
+        char d = in1Var.d();
+        if (d == 0) {
+            eydVar.i.y(u0e.M0);
+            return;
+        }
+        if (d != ' ') {
+            if (d == '/') {
+                eydVar.c = u0e.i0;
+                return;
+            }
+            pyd pydVar = u0e.a;
+            if (d == '>') {
+                eydVar.k();
+                eydVar.c = pydVar;
+                return;
+            }
+            if (d == 65535) {
+                eydVar.l(this);
+                eydVar.c = pydVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                zxd zxdVar = eydVar.i;
+                zxdVar.getClass();
+                zxdVar.y(String.valueOf(d));
+                return;
+            }
+        }
+        eydVar.c = u0e.a0;
     }
 }

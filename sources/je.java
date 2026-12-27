@@ -2,29 +2,29 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class je implements lo0, we {
-    public final /* synthetic */ ef a;
+public final /* synthetic */ class je implements io0, ve {
+    public final /* synthetic */ df a;
 
-    public /* synthetic */ je(ef efVar) {
-        this.a = efVar;
+    public /* synthetic */ je(df dfVar) {
+        this.a = dfVar;
     }
 
-    @Override // lo0
-    public final int n(z6c z6cVar, boolean z) {
-        ef efVar = this.a;
-        df dfVar = efVar.j1;
-        return mr2.l(d7c.q1(efVar.E0, efVar.V0), mr2.p(-16777216, (int) ((dfVar != null ? dfVar.h() : efVar.R0) * 255.0f)));
+    @Override // io0
+    public final int f(krd krdVar, boolean z) {
+        df dfVar = this.a;
+        cf cfVar = dfVar.j1;
+        return gr2.l(ord.q1(dfVar.E0, dfVar.V0), gr2.p(-16777216, (int) ((cfVar != null ? cfVar.h() : dfVar.R0) * 255.0f)));
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
-        ef efVar2 = this.a;
-        DialogInterface.OnCancelListener onCancelListener = efVar2.N;
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        df dfVar2 = this.a;
+        DialogInterface.OnCancelListener onCancelListener = dfVar2.N;
         if (onCancelListener != null) {
-            onCancelListener.onCancel(efVar2);
+            onCancelListener.onCancel(dfVar2);
         }
-        efVar2.dismiss();
+        dfVar2.dismiss();
     }
 }

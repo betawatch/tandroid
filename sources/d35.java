@@ -1,44 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import java.util.AbstractList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class d35 extends View {
-    public int a;
-    public final /* synthetic */ g35 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class d35 extends AbstractList implements List, RandomAccess {
+    public final Object[] a;
+    public final o25[] b;
+    public final h35 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d35(g35 g35Var, Context context) {
-        super(context);
-        this.b = g35Var;
+    public d35(List list, o25[] o25VarArr, h35 h35Var) {
+        this.a = list.toArray();
+        this.b = o25VarArr;
+        this.c = h35Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        g35 g35Var = this.b;
-        u52 u52Var = g35Var.e;
-        ArrayList arrayList = g35Var.f0;
-        int size = View.MeasureSpec.getSize(i);
-        int i4 = this.a;
-        if (i4 != -1) {
-            setMeasuredDimension(size, i4);
-            return;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        Object[] objArr = this.a;
+        if (i < objArr.length) {
+            return objArr[i];
         }
-        if (g35Var.i0 == g35.p0) {
-            i3 = arrayList.size();
-        } else {
-            List list = g35Var.j0;
-            if (list != null) {
-                i3 = (g35Var.h0 ? arrayList.size() : 0) + list.size() + (g35Var.g0 ? 1 : 0);
-            } else {
-                i3 = 0;
+        return this.c.a(this.b[i - objArr.length]);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        int binarySearch;
+        int i = 0;
+        while (true) {
+            Object[] objArr = this.a;
+            if (i >= objArr.length) {
+                if (!(obj instanceof t17)) {
+                    return -1;
+                }
+                o25 b = this.c.b((t17) obj);
+                o25[] o25VarArr = this.b;
+                if (b != null && (binarySearch = Arrays.binarySearch(o25VarArr, b, o25.k)) >= 0 && o25VarArr[binarySearch] == b) {
+                    return objArr.length + binarySearch;
+                }
+                if (b == null) {
+                    return -1;
+                }
+                for (int i2 = 0; i2 < o25VarArr.length; i2++) {
+                    if (o25VarArr[i2].a == b.a) {
+                        return objArr.length + i2;
+                    }
+                }
+                return -1;
             }
+            if (objArr[i] == obj) {
+                return i;
+            }
+            i++;
         }
-        setMeasuredDimension(size, Math.max(0, (cn.q.y - cn.M(62.0f)) - (((int) (((int) (size / u52Var.J)) * g35Var.S)) * ((int) Math.ceil(i3 / u52Var.J)))));
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.length + this.b.length;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
+        sb.append(this.a.length);
+        sb.append(" + ");
+        return ayb.j(sb, this.b.length, "]");
     }
 }

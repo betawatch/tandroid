@@ -1,101 +1,197 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tta extends bzb implements o15 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ vta c;
+public class tta extends AbstractCollection implements Set {
+    public final Set a;
+    public final n09 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tta(vta vtaVar, v13 v13Var, byte b) {
-        super(2, v13Var);
-        this.a = b;
-        this.c = vtaVar;
+    public tta(Set set, n09 n09Var) {
+        this.a = set;
+        this.b = n09Var;
     }
 
-    @Override // ki0
-    public final v13 create(Object obj, v13 v13Var) {
-        byte b = this.a;
-        vta vtaVar = this.c;
-        switch (b) {
-            case 0:
-                return new tta(vtaVar, v13Var, (byte) 0);
-            default:
-                return new tta(vtaVar, v13Var, (byte) 1);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        i4h.f(this.b.apply(obj));
+        return this.a.add(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            i4h.f(this.b.apply(it.next()));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        n09 n09Var = this.b;
+        if (!z || !(set instanceof List)) {
+            Iterator it = set.iterator();
+            n09Var.getClass();
+            while (it.hasNext()) {
+                if (n09Var.apply(it.next())) {
+                    it.remove();
+                }
+            }
+            return;
+        }
+        List list = (List) set;
+        n09Var.getClass();
+        int i = 0;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            if (!n09Var.apply(obj)) {
+                if (i2 > i) {
+                    try {
+                        list.set(i, obj);
+                    } catch (IllegalArgumentException unused) {
+                        hyg.d(list, n09Var, i, i2);
+                        return;
+                    } catch (UnsupportedOperationException unused2) {
+                        hyg.d(list, n09Var, i, i2);
+                        return;
+                    }
+                }
+                i++;
+            }
+        }
+        list.subList(i, list.size()).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (z) {
+            return this.b.apply(obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return u6h.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return u6h.c(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return !hyg.a(this.a, this.b);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        n09 n09Var = this.b;
+        n09Var.getClass();
+        return new g76(it, n09Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        return contains(obj) && this.a.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.apply(it.next())) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            g76 g76Var = (g76) it;
+            if (!g76Var.hasNext()) {
+                return arrayList.toArray();
+            }
+            arrayList.add(g76Var.next());
         }
     }
 
-    @Override // o15
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        etc etcVar = etc.a;
-        q23 q23Var = (q23) obj;
-        v13 v13Var = (v13) obj2;
-        switch (b) {
-        }
-        return ((tta) create(q23Var, v13Var)).invokeSuspend(etcVar);
-    }
-
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        vta vtaVar = this.c;
-        r23 r23Var = r23.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    blf.b(obj);
-                    gv4 data = vtaVar.b.getData();
-                    final AtomicReference atomicReference = vtaVar.c;
-                    hv4 hv4Var = new hv4() { // from class: sta
-                        @Override // hv4
-                        public final Object c(Object obj2, v13 v13Var) {
-                            atomicReference.set((hra) obj2);
-                            return etc.a;
-                        }
-
-                        public final boolean equals(Object obj2) {
-                            if ((obj2 instanceof hv4) && (obj2 instanceof sta)) {
-                                return new ja(atomicReference).equals(new ja(atomicReference));
-                            }
-                            return false;
-                        }
-
-                        public final int hashCode() {
-                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
-                        }
-                    };
-                    this.b = true;
-                    if (data.e(hv4Var, this) == r23Var) {
-                        return r23Var;
-                    }
-                } else {
-                    if (!z) {
-                        qac.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    blf.b(obj);
-                }
-                return etc.a;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        blf.b(obj);
-                        return obj;
-                    }
-                    qac.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                blf.b(obj);
-                gv4 data2 = vtaVar.b.getData();
-                this.b = true;
-                Object a = gaf.a(data2, this);
-                return a == r23Var ? r23Var : a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            g76 g76Var = (g76) it;
+            if (g76Var.hasNext()) {
+                arrayList.add(g76Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
         }
     }
 }

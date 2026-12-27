@@ -1,43 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public enum kfc extends hgc {
-    public kfc() {
-        super("CommentEndBang", 49);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class kfc extends x9c {
+    public int id;
+    public long random_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateStoryID";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hdc hdcVar = rdcVar.n;
-        char d = mn1Var.d();
-        gfc gfcVar = hgc.n0;
-        if (d == 0) {
-            rdcVar.m(this);
-            StringBuilder sb = hdcVar.e;
-            sb.append("--!");
-            sb.append((char) 65533);
-            rdcVar.c = gfcVar;
-            return;
-        }
-        if (d == '-') {
-            hdcVar.e.append("--!");
-            rdcVar.c = hgc.o0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.i();
-            rdcVar.c = cecVar;
-        } else if (d == 65535) {
-            rdcVar.l(this);
-            rdcVar.i();
-            rdcVar.c = cecVar;
-        } else {
-            StringBuilder sb2 = hdcVar.e;
-            sb2.append("--!");
-            sb2.append(d);
-            rdcVar.c = gfcVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(468923833);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

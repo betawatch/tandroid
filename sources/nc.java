@@ -13,25 +13,24 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_agent;
-import org.telegram.tlgen.TLMethod_agent_connect;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class nc extends az7 implements r28 {
+public final class nc extends lz7 implements a38 {
     public final qc V1;
-    public final j59 W1;
+    public final d69 W1;
     public final boolean X1;
     public final mc Y1;
-    public final ptc Z1;
-    public final ptc a2;
+    public final cee Z1;
+    public final cee a2;
     public final FrameLayout b2;
     public final FrameLayout c2;
     public final FrameLayout d2;
     public final TextView e2;
-    public final t04 f2;
+    public final q04 f2;
     public final TextView g2;
     public final FrameLayout h2;
-    public final d81 i2;
+    public final z71 i2;
     public TL_agent.agentProvider j2;
     public boolean k2;
 
@@ -41,8 +40,8 @@ public final class nc extends az7 implements r28 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public nc(Activity activity, int i, j59 j59Var, z6c z6cVar) {
-        super(activity, r8, z6cVar);
+    public nc(Activity activity, int i, d69 d69Var, krd krdVar) {
+        super(activity, r8, krdVar);
         mc mcVar = new mc(activity);
         View[] viewArr = new View[2];
         mcVar.a = viewArr;
@@ -53,12 +52,12 @@ public final class nc extends az7 implements r28 {
         this.j2 = null;
         final byte b = 0;
         this.X1 = false;
-        this.W1 = j59Var;
+        this.W1 = d69Var;
         final byte b2 = 1;
         this.R0 = true;
         this.S0 = true;
-        this.b2 = W0(activity, uo6.M0(2131754283, null), null);
-        this.c2 = W0(activity, uo6.M0(2131754289, null), new View.OnClickListener(this) { // from class: ic
+        this.b2 = W0(activity, qo6.M0(2131754283, null), null);
+        this.c2 = W0(activity, qo6.M0(2131754289, null), new View.OnClickListener(this) { // from class: ic
             public final /* synthetic */ nc b;
 
             {
@@ -72,7 +71,7 @@ public final class nc extends az7 implements r28 {
                 switch (b3) {
                     case 0:
                         if (!ncVar.k2) {
-                            cn.x1(ncVar.f2.d);
+                            an.x1(ncVar.f2.d);
                             ncVar.Y1.b(0, true);
                             break;
                         }
@@ -87,42 +86,42 @@ public final class nc extends az7 implements r28 {
         this.d2 = frameLayout;
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 15.0f);
-        textView.setTypeface(cn.o());
-        textView.setTextColor(d7c.u0(d7c.F6, this.K0));
-        textView.setText(uo6.M0(2131754288, null));
-        frameLayout.addView(textView, eff.d(-2, -2.0f, (uo6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 0.0f));
+        textView.setTypeface(an.o());
+        textView.setTextColor(ord.u0(ord.F6, this.K0));
+        textView.setText(qo6.M0(2131754288, null));
+        frameLayout.addView(textView, tzg.d(-2, -2.0f, (qo6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.e2 = textView2;
         textView2.setTextSize(1, 14.0f);
-        textView2.setTextColor(d7c.u0(d7c.j7, this.K0));
-        textView2.setText(uo6.M0(2131754286, null));
+        textView2.setTextColor(ord.u0(ord.j7, this.K0));
+        textView2.setText(qo6.M0(2131754286, null));
         textView2.setAlpha(0.0f);
-        frameLayout.addView(textView2, eff.d(-2, -2.0f, (uo6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 0.0f));
-        t04 t04Var = new t04(activity, "", true, false, -1, z6cVar);
-        this.f2 = t04Var;
-        s04 s04Var = t04Var.d;
-        s04Var.setInputType(655361);
-        s04Var.setTypeface(Typeface.MONOSPACE);
+        frameLayout.addView(textView2, tzg.d(-2, -2.0f, (qo6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 0.0f));
+        q04 q04Var = new q04(activity, "", true, false, -1, krdVar);
+        this.f2 = q04Var;
+        p04 p04Var = q04Var.d;
+        p04Var.setInputType(655361);
+        p04Var.setTypeface(Typeface.MONOSPACE);
         TextView textView3 = new TextView(activity);
         this.g2 = textView3;
         textView3.setTextSize(1, 17.0f);
-        textView3.setTextColor(d7c.u0(d7c.B6, this.K0));
-        textView3.setText(uo6.M0(2131754285, null));
+        textView3.setTextColor(ord.u0(ord.B6, this.K0));
+        textView3.setText(qo6.M0(2131754285, null));
         textView3.setSingleLine();
         textView3.setEllipsize(TextUtils.TruncateAt.END);
-        textView3.setGravity((uo6.a0 ? 5 : 3) | 48);
-        textView3.setPadding(cn.M(21.0f), cn.M(15.0f), cn.M(21.0f), cn.M(15.0f));
+        textView3.setGravity((qo6.a0 ? 5 : 3) | 48);
+        textView3.setPadding(an.M(21.0f), an.M(15.0f), an.M(21.0f), an.M(15.0f));
         textView3.setClickable(false);
         textView3.setFocusable(false);
-        t04Var.addView(textView3, eff.e(-1, -2, 48));
-        t04Var.d(new jc(this, b));
-        s04Var.addTextChangedListener(new lc(this));
+        q04Var.addView(textView3, tzg.e(-1, -2, 48));
+        q04Var.d(new jc(this, b));
+        p04Var.addTextChangedListener(new lc(this));
         FrameLayout frameLayout2 = new FrameLayout(activity);
         this.h2 = frameLayout2;
-        d81 d81Var = new d81(z6cVar, activity, true);
-        d81Var.setRoundRadius(24);
-        this.i2 = d81Var;
-        d81Var.setOnClickListener(new View.OnClickListener(this) { // from class: ic
+        z71 z71Var = new z71(krdVar, activity, true);
+        z71Var.setRoundRadius(24);
+        this.i2 = z71Var;
+        z71Var.setOnClickListener(new View.OnClickListener(this) { // from class: ic
             public final /* synthetic */ nc b;
 
             {
@@ -136,7 +135,7 @@ public final class nc extends az7 implements r28 {
                 switch (b3) {
                     case 0:
                         if (!ncVar.k2) {
-                            cn.x1(ncVar.f2.d);
+                            an.x1(ncVar.f2.d);
                             ncVar.Y1.b(0, true);
                             break;
                         }
@@ -147,15 +146,15 @@ public final class nc extends az7 implements r28 {
                 }
             }
         });
-        frameLayout2.addView(d81Var, eff.d(-1, 48.0f, v28.D1, 12.0f, 12.0f, 12.0f, 12.0f));
-        ptc X0 = X0(activity, new vwc(this) { // from class: kc
+        frameLayout2.addView(z71Var, tzg.d(-1, 48.0f, e38.D1, 12.0f, 12.0f, 12.0f, 12.0f));
+        cee X0 = X0(activity, new jhe(this) { // from class: kc
             public final /* synthetic */ nc b;
 
             {
                 this.b = this;
             }
 
-            @Override // vwc
+            @Override // jhe
             public final void a(Object obj, Object obj2) {
                 byte b3 = b;
                 nc ncVar = this.b;
@@ -165,45 +164,45 @@ public final class nc extends az7 implements r28 {
                         qc qcVar = ncVar.V1;
                         if (qcVar != null) {
                             ArrayList arrayList2 = qcVar.b;
-                            arrayList.add(yrc.m(ncVar.b2));
-                            arrayList.add(yrc.v(uo6.M0(2131754265, null)));
+                            arrayList.add(lce.m(ncVar.b2));
+                            arrayList.add(lce.v(qo6.M0(2131754265, null)));
                             for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                                 TL_agent.agentProvider agentprovider = (TL_agent.agentProvider) arrayList2.get(i2);
                                 int i3 = gd.b;
-                                yrc M = yrc.M(gd.class);
+                                lce M = lce.M(gd.class);
                                 M.d = 1;
                                 M.H = agentprovider;
                                 M.A = 1;
                                 arrayList.add(M);
                             }
                             if (arrayList2.isEmpty()) {
-                                arrayList.add(yrc.p(6));
+                                arrayList.add(lce.p(6));
                             }
-                            arrayList.add(yrc.E(uo6.M0(2131754264, null)));
-                            arrayList.add(yrc.F(cn.M(8.0f)));
+                            arrayList.add(lce.E(qo6.M0(2131754264, null)));
+                            arrayList.add(lce.F(an.M(8.0f)));
                             break;
                         }
                         break;
                     default:
                         if (ncVar.V1 != null && ncVar.j2 != null) {
-                            arrayList.add(yrc.m(ncVar.c2));
+                            arrayList.add(lce.m(ncVar.c2));
                             TL_agent.agentProvider agentprovider2 = ncVar.j2;
                             int i4 = gd.b;
-                            yrc M2 = yrc.M(gd.class);
+                            lce M2 = lce.M(gd.class);
                             M2.d = 0;
                             M2.H = agentprovider2;
                             M2.A = 0;
                             M2.g = false;
                             arrayList.add(M2);
-                            arrayList.add(yrc.E(null));
-                            arrayList.add(yrc.k(ncVar.d2));
-                            arrayList.add(yrc.k(ncVar.f2));
+                            arrayList.add(lce.E(null));
+                            arrayList.add(lce.k(ncVar.d2));
+                            arrayList.add(lce.k(ncVar.f2));
                             if (TextUtils.isEmpty(ncVar.j2.key_url)) {
-                                arrayList.add(yrc.E(uo6.M0(2131754287, null).replace("**", "")));
+                                arrayList.add(lce.E(qo6.M0(2131754287, null).replace("**", "")));
                             } else {
-                                arrayList.add(yrc.E(cn.R2(uo6.M0(2131754287, null), -1, 0, new hj2(ncVar, ncVar.j2.key_url, (byte) 23), null)));
+                                arrayList.add(lce.E(an.S2(qo6.M0(2131754287, null), -1, 0, new aj2(ncVar, ncVar.j2.key_url, (byte) 23), null)));
                             }
-                            arrayList.add(yrc.m(ncVar.h2));
+                            arrayList.add(lce.m(ncVar.h2));
                             break;
                         }
                         break;
@@ -211,14 +210,14 @@ public final class nc extends az7 implements r28 {
             }
         }, new l0(this, (byte) 8));
         this.Z1 = X0;
-        ptc X02 = X0(activity, new vwc(this) { // from class: kc
+        cee X02 = X0(activity, new jhe(this) { // from class: kc
             public final /* synthetic */ nc b;
 
             {
                 this.b = this;
             }
 
-            @Override // vwc
+            @Override // jhe
             public final void a(Object obj, Object obj2) {
                 byte b3 = b2;
                 nc ncVar = this.b;
@@ -228,45 +227,45 @@ public final class nc extends az7 implements r28 {
                         qc qcVar = ncVar.V1;
                         if (qcVar != null) {
                             ArrayList arrayList2 = qcVar.b;
-                            arrayList.add(yrc.m(ncVar.b2));
-                            arrayList.add(yrc.v(uo6.M0(2131754265, null)));
+                            arrayList.add(lce.m(ncVar.b2));
+                            arrayList.add(lce.v(qo6.M0(2131754265, null)));
                             for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                                 TL_agent.agentProvider agentprovider = (TL_agent.agentProvider) arrayList2.get(i2);
                                 int i3 = gd.b;
-                                yrc M = yrc.M(gd.class);
+                                lce M = lce.M(gd.class);
                                 M.d = 1;
                                 M.H = agentprovider;
                                 M.A = 1;
                                 arrayList.add(M);
                             }
                             if (arrayList2.isEmpty()) {
-                                arrayList.add(yrc.p(6));
+                                arrayList.add(lce.p(6));
                             }
-                            arrayList.add(yrc.E(uo6.M0(2131754264, null)));
-                            arrayList.add(yrc.F(cn.M(8.0f)));
+                            arrayList.add(lce.E(qo6.M0(2131754264, null)));
+                            arrayList.add(lce.F(an.M(8.0f)));
                             break;
                         }
                         break;
                     default:
                         if (ncVar.V1 != null && ncVar.j2 != null) {
-                            arrayList.add(yrc.m(ncVar.c2));
+                            arrayList.add(lce.m(ncVar.c2));
                             TL_agent.agentProvider agentprovider2 = ncVar.j2;
                             int i4 = gd.b;
-                            yrc M2 = yrc.M(gd.class);
+                            lce M2 = lce.M(gd.class);
                             M2.d = 0;
                             M2.H = agentprovider2;
                             M2.A = 0;
                             M2.g = false;
                             arrayList.add(M2);
-                            arrayList.add(yrc.E(null));
-                            arrayList.add(yrc.k(ncVar.d2));
-                            arrayList.add(yrc.k(ncVar.f2));
+                            arrayList.add(lce.E(null));
+                            arrayList.add(lce.k(ncVar.d2));
+                            arrayList.add(lce.k(ncVar.f2));
                             if (TextUtils.isEmpty(ncVar.j2.key_url)) {
-                                arrayList.add(yrc.E(uo6.M0(2131754287, null).replace("**", "")));
+                                arrayList.add(lce.E(qo6.M0(2131754287, null).replace("**", "")));
                             } else {
-                                arrayList.add(yrc.E(cn.R2(uo6.M0(2131754287, null), -1, 0, new hj2(ncVar, ncVar.j2.key_url, (byte) 23), null)));
+                                arrayList.add(lce.E(an.S2(qo6.M0(2131754287, null), -1, 0, new aj2(ncVar, ncVar.j2.key_url, (byte) 23), null)));
                             }
-                            arrayList.add(yrc.m(ncVar.h2));
+                            arrayList.add(lce.m(ncVar.h2));
                             break;
                         }
                         break;
@@ -276,8 +275,8 @@ public final class nc extends az7 implements r28 {
         this.a2 = X02;
         viewArr[0] = X0;
         viewArr[1] = X02;
-        mcVar.addView(X0, eff.e(-1, -2, 48));
-        mcVar.addView(X02, eff.e(-1, -2, 48));
+        mcVar.addView(X0, tzg.e(-1, -2, 48));
+        mcVar.addView(X02, tzg.e(-1, -2, 48));
         mcVar.a();
         c.g();
         X0.j3.O(false);
@@ -293,19 +292,19 @@ public final class nc extends az7 implements r28 {
         }
         byte b = 1;
         this.k2 = true;
-        String M0 = uo6.M0(2131754281, null);
-        d81 d81Var = this.i2;
-        d81Var.i(M0, true, true);
-        d81Var.setLoading(true);
+        String M0 = qo6.M0(2131754281, null);
+        z71 z71Var = this.i2;
+        z71Var.i(M0, true, true);
+        z71Var.setLoading(true);
         Z0();
         String str = this.j2.id;
         x0 x0Var = new x0(this, str, b);
         qc qcVar = this.V1;
         qcVar.getClass();
-        TLMethod_agent_connect tLMethod_agent_connect = new TLMethod_agent_connect();
-        tLMethod_agent_connect.provider = str;
-        tLMethod_agent_connect.key = trim;
-        ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_connect, new oc((byte) 0), new cj2(qcVar, x0Var, b));
+        pvc pvcVar = new pvc();
+        pvcVar.provider = str;
+        pvcVar.key = trim;
+        ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(pvcVar, new oc((byte) 0), new vi2(qcVar, x0Var, b));
     }
 
     public final FrameLayout W0(Activity activity, String str, ic icVar) {
@@ -314,57 +313,57 @@ public final class nc extends az7 implements r28 {
             ImageView imageView = new ImageView(activity);
             imageView.setImageResource(R.drawable.ic_ab_back);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setColorFilter(new PorterDuffColorFilter(d7c.u0(d7c.A6, this.K0), PorterDuff.Mode.SRC_IN));
-            imageView.setBackground(d7c.d0(d7c.u0(d7c.c6, this.K0), 1, -1));
+            imageView.setColorFilter(new PorterDuffColorFilter(ord.u0(ord.A6, this.K0), PorterDuff.Mode.SRC_IN));
+            imageView.setBackground(ord.d0(ord.u0(ord.c6, this.K0), 1, -1));
             imageView.setOnClickListener(icVar);
-            slf.a(imageView);
-            frameLayout.addView(imageView, eff.d(48, 48.0f, (uo6.a0 ? 5 : 3) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+            m6h.a(imageView);
+            frameLayout.addView(imageView, tzg.d(48, 48.0f, (qo6.a0 ? 5 : 3) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
         }
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 20.0f);
-        textView.setTypeface(cn.o());
-        textView.setTextColor(d7c.u0(d7c.A6, this.K0));
+        textView.setTypeface(an.o());
+        textView.setTextColor(ord.u0(ord.A6, this.K0));
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setText(str);
-        frameLayout.addView(textView, eff.d(-1, -2.0f, 23, icVar != null ? 60.0f : 22.0f, 0.0f, 22.0f, 0.0f));
-        frameLayout.setMinimumHeight(cn.M(56.0f));
+        frameLayout.addView(textView, tzg.d(-1, -2.0f, 23, icVar != null ? 60.0f : 22.0f, 0.0f, 22.0f, 0.0f));
+        frameLayout.setMinimumHeight(an.M(56.0f));
         return frameLayout;
     }
 
-    public final ptc X0(Activity activity, vwc vwcVar, l0 l0Var) {
-        ptc ptcVar = new ptc(activity, this.a, 0, true, vwcVar, l0Var, null, this.K0);
-        ptcVar.j3.r = false;
-        ptcVar.z1();
-        ptcVar.setNestedScrollingEnabled(false);
-        ptcVar.setOverScrollMode(2);
-        ptcVar.setItemAnimator(null);
-        return ptcVar;
+    public final cee X0(Activity activity, jhe jheVar, l0 l0Var) {
+        cee ceeVar = new cee(activity, this.a, 0, true, jheVar, l0Var, null, this.K0);
+        ceeVar.j3.r = false;
+        ceeVar.z1();
+        ceeVar.setNestedScrollingEnabled(false);
+        ceeVar.setOverScrollMode(2);
+        ceeVar.setItemAnimator(null);
+        return ceeVar;
     }
 
     public final void Y0(boolean z) {
-        k09.t(this.e2.animate(), z ? 1.0f : 0.0f, 220L);
+        g19.t(this.e2.animate(), z ? 1.0f : 0.0f, 220L);
     }
 
     public final void Z0() {
         this.i2.setEnabled((this.k2 || TextUtils.isEmpty(this.f2.getText().toString().trim())) ? false : true);
     }
 
-    @Override // r28
+    @Override // a38
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.g4) {
+        if (i == e38.g4) {
             this.Z1.j3.O(false);
         }
     }
 
-    @Override // h01, android.app.Dialog, android.content.DialogInterface, vi0
+    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
     public final void dismiss() {
-        v28.f(this.a).n(this, v28.g4);
-        cn.x1(this.f2.d);
+        e38.f(this.a).n(this, e38.g4);
+        an.x1(this.f2.d);
         super.dismiss();
     }
 
-    @Override // h01, android.app.Dialog
+    @Override // d01, android.app.Dialog
     public final void onBackPressed() {
         mc mcVar = this.Y1;
         if (!mcVar.b || this.X1) {
@@ -373,14 +372,14 @@ public final class nc extends az7 implements r28 {
             if (this.k2) {
                 return;
             }
-            cn.x1(this.f2.d);
+            an.x1(this.f2.d);
             mcVar.b(0, true);
         }
     }
 
-    @Override // az7, h01, android.app.Dialog
+    @Override // lz7, d01, android.app.Dialog
     public final void show() {
         super.show();
-        v28.f(this.a).b(this, v28.g4);
+        e38.f(this.a).b(this, e38.g4);
     }
 }

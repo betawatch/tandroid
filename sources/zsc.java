@@ -1,35 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zsc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UndoView b;
+public final class zsc extends TLMethod {
+    public b4c password;
+    public int period;
 
-    public /* synthetic */ zsc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (whc) TLObject.TLdeserialize("account.tmpPassword", -614138572 != i ? null : new whc(), inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.m0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    break;
-                }
-                break;
-            default:
-                int i2 = UndoView.m0;
-                undoView.d(1, false);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getTmpPassword";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1151208273);
+        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

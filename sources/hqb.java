@@ -1,304 +1,339 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import android.view.Surface;
-import java.io.Closeable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.ShortBuffer;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.Context;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class hqb implements at3 {
-    public boolean H;
-    public boolean I;
-    public boolean J;
-    public float[] K;
-    public int L;
-    public int M;
-    public final MediaExtractor a;
-    public final MediaCodec b;
-    public final Closeable c;
-    public final rqb d;
-    public final AtomicBoolean e;
-    public final long f;
-    public final long h;
-    public final MediaCodec.BufferInfo n;
-    public int r;
-    public int s;
-    public long w;
-    public final long x;
-    public double y;
+public abstract class hqb extends poe {
+    public long A0;
+    public ArrayList B0;
+    public int C0;
+    public final fqb D0;
+    public ArrayList E0;
+    public bn8 F0;
+    public boolean G0;
+    public boolean H0;
+    public int I0;
+    public int J0;
+    public Runnable K0;
+    public final dn8 L0;
+    public int M0;
+    public int N0;
+    public float O0;
+    public boolean P0;
+    public final d3b Q0;
+    public final ewb R0;
+    public int S0;
+    public final ArrayList T0;
+    public float U0;
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00d1 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    public hqb(int i, Context context, ewb ewbVar, ua3 ua3Var) {
+        super(context);
+        this.E0 = new ArrayList();
+        byte b = 1;
+        this.H0 = true;
+        uvb uvbVar = (uvb) this;
+        this.Q0 = new d3b((Object) uvbVar, (byte) 5);
+        this.S0 = -1;
+        this.T0 = new ArrayList();
+        this.C0 = i;
+        this.L0 = new dn8(context);
+        this.R0 = ewbVar;
+        fqb fqbVar = new fqb(uvbVar, context, ewbVar, ua3Var);
+        this.D0 = fqbVar;
+        setAdapter(fqbVar);
+        qha qhaVar = new qha(uvbVar, (byte) 26);
+        boolean z = this.q0 == null;
+        this.q0 = qhaVar;
+        setChildrenDrawingOrderEnabled(true);
+        this.s0 = (byte) 1;
+        this.r0 = (byte) 2;
+        if (z) {
+            s();
+        }
+        setOffscreenPageLimit(0);
+        b(new t19(uvbVar, ewbVar, b));
+        setOverScrollMode(2);
+    }
+
+    public static boolean C(ArrayList arrayList, ArrayList arrayList2) {
+        if (arrayList != null) {
+            if (arrayList2 == null || arrayList.size() != arrayList2.size()) {
+                return false;
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != arrayList2.get(i)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (arrayList2 == null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void A() {
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            if (i >= getChildCount()) {
+                z = true;
+                break;
+            }
+            gqb gqbVar = (gqb) getChildAt(i);
+            if (gqbVar.d && !gqbVar.a.s1.a()) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        this.R0.c(z);
+    }
+
+    public final void B() {
+        if (this.S0 >= 0) {
+            for (int i = 0; i < getChildCount(); i++) {
+                if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && getCurrentItem() == this.S0) {
+                    gqb gqbVar = (gqb) getChildAt(i);
+                    if (!gqbVar.d) {
+                        this.S0 = -1;
+                        gqbVar.a(true);
+                        ArrayList arrayList = this.B0;
+                        fn8 fn8Var = gqbVar.a;
+                        long j = gqbVar.b;
+                        if (arrayList != null) {
+                            ArrayList arrayList2 = gqbVar.c;
+                            fn8Var.f1 = j;
+                            fn8Var.d1 = arrayList2;
+                            fn8Var.Y(0);
+                        } else {
+                            fn8Var.J0(0, j);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x000b, code lost:
+    
+        if (r10 == null) goto L17;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00af  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public hqb(pqb pqbVar, long j, long j2, rqb rqbVar, AtomicBoolean atomicBoolean) {
-        Closeable closeable;
-        MediaFormat mediaFormat;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.a = mediaExtractor;
-        this.n = new MediaCodec.BufferInfo();
-        this.w = -1L;
-        this.K = new float[0];
-        this.d = rqbVar;
-        this.e = atomicBoolean;
-        long max = Math.max(0L, j);
-        this.x = max;
-        this.f = max * 1000;
-        this.h = j2 > j ? j2 * 1000 : Long.MAX_VALUE;
-        MediaCodec mediaCodec = null;
-        try {
-            closeable = pqbVar.p(mediaExtractor);
-            if (rqbVar != null && closeable != null) {
-                try {
-                    rqbVar.a.add(closeable);
-                    if (rqbVar.i) {
-                        ((qqb) closeable).close();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (mediaCodec != null) {
-                        try {
-                            mediaCodec.stop();
-                            mediaCodec.release();
-                        } catch (Throwable unused) {
+    public final void D(int i, long j, ArrayList arrayList) {
+        boolean z;
+        fqb fqbVar;
+        int size;
+        ewb ewbVar;
+        ArrayList arrayList2;
+        int i2 = 0;
+        if (this.A0 == j) {
+            ArrayList arrayList3 = this.B0;
+            if (arrayList3 != null) {
+                if (arrayList != null && arrayList3.size() == arrayList.size()) {
+                    for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                        if (!C((ArrayList) arrayList3.get(i3), (ArrayList) arrayList.get(i3))) {
+                            break;
                         }
                     }
-                    this.a.release();
-                    if (closeable != null) {
-                        throw th;
-                    }
-                    if (rqbVar != null) {
-                        rqbVar.a.remove(closeable);
-                    }
-                    try {
-                        ((qqb) closeable).close();
-                        throw th;
-                    } catch (Throwable unused2) {
-                        throw th;
+                    if (this.C0 == i) {
+                        return;
                     }
                 }
             }
-            int i = 0;
+        }
+        if (this.A0 == j && this.C0 == i && (arrayList2 = this.B0) != null && arrayList != null && arrayList.size() > arrayList2.size()) {
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                if (C((ArrayList) arrayList2.get(i4), (ArrayList) arrayList.get(i4))) {
+                }
+            }
+            z = true;
+            this.A0 = j;
+            this.B0 = arrayList;
+            this.C0 = i;
+            fqbVar = this.D0;
+            if (!z && fqbVar != null) {
+                fqbVar.g();
+                this.G0 = true;
+                return;
+            }
+            setAdapter(null);
+            setAdapter(fqbVar);
             while (true) {
-                if (i >= this.a.getTrackCount()) {
-                    mediaFormat = null;
+                size = arrayList.size();
+                ewbVar = this.R0;
+                if (i2 < size || ((ArrayList) arrayList.get(i2)).contains(Integer.valueOf(ewbVar.S0))) {
                     break;
-                }
-                mediaFormat = this.a.getTrackFormat(i);
-                String string = mediaFormat.getString("mime");
-                if (string != null && string.startsWith("audio/")) {
-                    this.a.selectTrack(i);
-                    break;
-                }
-                i++;
-            }
-            if (mediaFormat != null) {
-                long j3 = this.f;
-                if (j3 > 0) {
-                    this.a.seekTo(j3, 0);
-                }
-                MediaCodec createDecoderByType = MediaCodec.createDecoderByType(mediaFormat.getString("mime"));
-                try {
-                    createDecoderByType.configure(mediaFormat, (Surface) null, (MediaCrypto) null, 0);
-                    createDecoderByType.start();
-                    this.r = mediaFormat.containsKey("sample-rate") ? mediaFormat.getInteger("sample-rate") : 48000;
-                    this.s = mediaFormat.containsKey("channel-count") ? mediaFormat.getInteger("channel-count") : 1;
-                    mediaCodec = createDecoderByType;
-                } catch (Throwable th2) {
-                    th = th2;
-                    mediaCodec = createDecoderByType;
-                    if (mediaCodec != null) {
-                    }
-                    this.a.release();
-                    if (closeable != null) {
-                    }
+                } else {
+                    i2++;
                 }
             }
-            this.c = closeable;
-            this.b = mediaCodec;
-            if (mediaCodec == null) {
-                this.I = true;
+            if (ewbVar.U0) {
+                i2 = (arrayList.size() - 1) - i2;
             }
-        } catch (Throwable th3) {
-            th = th3;
-            closeable = null;
+            setCurrentItem(i2);
+            this.G0 = true;
         }
-    }
-
-    @Override // at3
-    public final int c(int i, int i2, float[] fArr) {
-        MediaCodec mediaCodec;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        double d;
-        double d2;
-        int dequeueInputBuffer;
-        int i7 = 0;
-        if (this.J || (mediaCodec = this.b) == null || i2 <= 0) {
-            return 0;
+        z = false;
+        this.A0 = j;
+        this.B0 = arrayList;
+        this.C0 = i;
+        fqbVar = this.D0;
+        if (!z) {
         }
-        int i8 = this.L;
-        int i9 = this.M;
-        if (i8 < i9) {
-            i3 = Math.min(i2, i9 - i8);
-            System.arraycopy(this.K, this.L, fArr, i, i3);
-            int i10 = this.L + i3;
-            this.L = i10;
-            if (i10 >= this.M) {
-                this.M = 0;
-                this.L = 0;
-            }
-        } else {
-            i3 = 0;
-        }
-        while (i3 < i2 && !this.I) {
-            AtomicBoolean atomicBoolean = this.e;
-            if (atomicBoolean != null && atomicBoolean.get()) {
+        setAdapter(null);
+        setAdapter(fqbVar);
+        while (true) {
+            size = arrayList.size();
+            ewbVar = this.R0;
+            if (i2 < size) {
+                break;
+            } else {
                 break;
             }
-            boolean z = true;
-            if (this.H || (dequeueInputBuffer = mediaCodec.dequeueInputBuffer(5000L)) < 0) {
-                i4 = i3;
-            } else {
-                ByteBuffer inputBuffer = mediaCodec.getInputBuffer(dequeueInputBuffer);
-                MediaExtractor mediaExtractor = this.a;
-                int readSampleData = mediaExtractor.readSampleData(inputBuffer, i7);
-                if (readSampleData >= 0) {
-                    i4 = i3;
-                    long j = this.h;
-                    if (j == Long.MAX_VALUE || mediaExtractor.getSampleTime() <= j) {
-                        this.b.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, mediaExtractor.getSampleTime(), 0);
-                        mediaExtractor.advance();
-                    }
-                } else {
-                    i4 = i3;
-                }
-                this.b.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                this.H = true;
-            }
-            MediaCodec.BufferInfo bufferInfo = this.n;
-            int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 5000L);
-            if (dequeueOutputBuffer == -2) {
-                MediaFormat outputFormat = mediaCodec.getOutputFormat();
-                if (outputFormat.containsKey("sample-rate")) {
-                    this.r = outputFormat.getInteger("sample-rate");
-                }
-                if (outputFormat.containsKey("channel-count")) {
-                    this.s = outputFormat.getInteger("channel-count");
-                }
-            } else if (dequeueOutputBuffer >= 0) {
-                if ((bufferInfo.flags & 4) != 0) {
-                    this.I = true;
-                }
-                if (bufferInfo.size > 0) {
-                    long j2 = bufferInfo.presentationTimeUs;
-                    if (100000 + j2 >= this.f) {
-                        if (this.w < 0) {
-                            this.w = j2;
-                        }
-                        ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(dequeueOutputBuffer);
-                        outputBuffer.position(bufferInfo.offset);
-                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                        ShortBuffer asShortBuffer = outputBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
-                        int max = Math.max(1, this.s);
-                        int remaining = asShortBuffer.remaining() / max;
-                        double d3 = this.r / 16000.0d;
-                        i5 = i4;
-                        while (true) {
-                            d = this.y;
-                            boolean z2 = z;
-                            double d4 = d3;
-                            d2 = remaining;
-                            if (d >= d2) {
-                                break;
-                            }
-                            int i11 = (int) d;
-                            int max2 = Math.max(i11 + 1, Math.min(remaining, (int) (d + d4)));
-                            int i12 = 0;
-                            for (int i13 = i11; i13 < max2; i13++) {
-                                for (int i14 = 0; i14 < max; i14++) {
-                                    i12 += asShortBuffer.get((i13 * max) + i14);
-                                }
-                            }
-                            float f = (i12 / ((max2 - i11) * max)) / 32768.0f;
-                            if (i5 < i2) {
-                                fArr[i + i5] = f;
-                                i5++;
-                            } else {
-                                int i15 = this.M;
-                                float[] fArr2 = this.K;
-                                if (i15 == fArr2.length) {
-                                    fArr2 = Arrays.copyOf(fArr2, Math.max(2048, fArr2.length << 1));
-                                    this.K = fArr2;
-                                }
-                                int i16 = this.M;
-                                this.M = i16 + 1;
-                                fArr2[i16] = f;
-                            }
-                            this.y += d4;
-                            z = z2;
-                            d3 = d4;
-                        }
-                        this.y = d - d2;
-                        i6 = 0;
-                        mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                        i3 = i5;
-                        i7 = i6;
-                    }
-                }
-                i5 = i4;
-                i6 = 0;
-                mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                i3 = i5;
-                i7 = i6;
-            }
-            i6 = 0;
-            i3 = i4;
-            i7 = i6;
+            i2++;
         }
-        return i3;
+        if (ewbVar.U0) {
+        }
+        setCurrentItem(i2);
+        this.G0 = true;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final synchronized void close() {
-        if (this.J) {
+    public final boolean E(boolean z) {
+        ewb ewbVar = this.R0;
+        boolean z2 = false;
+        if (z) {
+            int currentItem = getCurrentItem();
+            ArrayList arrayList = this.B0;
+            if (arrayList == null) {
+                arrayList = this.E0;
+            }
+            if (currentItem < arrayList.size() - 1) {
+                int currentItem2 = getCurrentItem() + 1;
+                if (ewbVar.a && Build.VERSION.SDK_INT < 33) {
+                    z2 = true;
+                }
+                x(currentItem2, !z2);
+                return true;
+            }
+        }
+        if (z || getCurrentItem() <= 0) {
+            return false;
+        }
+        int currentItem3 = getCurrentItem() - 1;
+        if (ewbVar.a && Build.VERSION.SDK_INT < 33) {
+            z2 = true;
+        }
+        x(currentItem3, !z2);
+        return true;
+    }
+
+    public final void F() {
+        for (int i = 0; i < getChildCount(); i++) {
+            fn8 fn8Var = (fn8) ((FrameLayout) getChildAt(i)).getChildAt(0);
+            fn8Var.setActive(((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && !fn8Var.x3);
+        }
+    }
+
+    public long getCurrentDialogId() {
+        if (this.B0 != null) {
+            return this.A0;
+        }
+        if (getCurrentItem() < this.E0.size()) {
+            return ((Long) this.E0.get(getCurrentItem())).longValue();
+        }
+        return 0L;
+    }
+
+    public fn8 getCurrentPeerView() {
+        for (int i = 0; i < getChildCount(); i++) {
+            if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem()) {
+                return (fn8) ((FrameLayout) getChildAt(i)).getChildAt(0);
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<Long> getDialogIds() {
+        return this.E0;
+    }
+
+    @Override // poe, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.H0 && !this.P0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+        }
+        return false;
+    }
+
+    @Override // poe, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.G0) {
+            this.G0 = false;
+            fn8 currentPeerView = getCurrentPeerView();
+            if (currentPeerView != null) {
+                bn8 bn8Var = this.F0;
+                vvb vvbVar = (vvb) bn8Var;
+                vvbVar.a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+            }
+        }
+        B();
+        F();
+    }
+
+    @Override // poe, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.H0 && !this.P0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.P0) {
+            return motionEvent.getAction() == 0 || motionEvent.getAction() == 2;
+        }
+        return false;
+    }
+
+    public void setDelegate(bn8 bn8Var) {
+        this.F0 = bn8Var;
+    }
+
+    public void setHorizontalProgressToDismiss(float f) {
+        if (Math.abs(f) > 1.0f || this.U0 == f) {
             return;
         }
-        this.J = true;
-        try {
-            MediaCodec mediaCodec = this.b;
-            if (mediaCodec != null) {
-                mediaCodec.stop();
-                this.b.release();
+        this.U0 = f;
+        setCameraDistance(getWidth() * 15);
+        setPivotX(f < 0.0f ? getWidth() : 0.0f);
+        setPivotY(getHeight() * 0.5f);
+        setRotationY(f * 90.0f);
+    }
+
+    public void setKeyboardHeight(int i) {
+        if (this.I0 != i) {
+            this.I0 = i;
+            fn8 currentPeerView = getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.requestLayout();
             }
-        } catch (Throwable unused) {
         }
-        try {
-            this.a.release();
-        } catch (Throwable unused2) {
-        }
-        Closeable closeable = this.c;
-        if (closeable != null) {
-            rqb rqbVar = this.d;
-            if (rqbVar != null) {
-                rqbVar.a.remove(closeable);
-            }
-            try {
-                this.c.close();
-            } catch (Throwable unused3) {
-            }
+    }
+
+    public void setPaused(boolean z) {
+        for (int i = 0; i < getChildCount(); i++) {
+            ((fn8) ((FrameLayout) getChildAt(i)).getChildAt(0)).setPaused(z);
         }
     }
 }

@@ -1,70 +1,106 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Intent;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ef8 extends xrc {
-    public static final /* synthetic */ int b = 0;
+public final class ef8 extends d6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ e c;
 
-    static {
-        xrc.h(new ef8());
+    public /* synthetic */ ef8(e eVar, Object obj, byte b) {
+        this.a = b;
+        this.c = eVar;
+        this.b = obj;
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ff8 ff8Var = (ff8) view;
-        TL_account.Passkey passkey = (TL_account.Passkey) yrcVar.H;
-        View.OnClickListener onClickListener = yrcVar.E;
-        z6c z6cVar = ff8Var.d;
-        FrameLayout frameLayout = ff8Var.e;
-        yg0 yg0Var = ff8Var.f;
-        ff8Var.w = passkey.id;
-        long j = passkey.software_emoji_id;
-        if (j != 0) {
-            yg0Var.setAnimatedEmojiDrawable(rn.m(ff8Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            yg0Var.setColorFilter(null);
-            ff8Var.a = false;
-            yg0Var.setScaleX(1.0f);
-            yg0Var.setScaleY(1.0f);
-        } else {
-            int M = cn.M(4.0f);
-            int i = d7c.A6;
-            f8c.B(frameLayout, d7c.Z(M, d7c.q1(0.04f, d7c.u0(i, z6cVar))), f8c.K(0.04f, i), z6cVar);
-            ff8Var.a();
-            yg0Var.setImageResource(R.drawable.msg2_permissions);
-            yg0Var.setScaleX(0.666f);
-            yg0Var.setScaleY(0.666f);
-            yg0Var.setAnimatedEmojiDrawable(null);
+    @Override // d6
+    public final void b(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        int i2 = 0;
+        e eVar = this.c;
+        switch (b) {
+            case 0:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (i != -1) {
+                    if (i == 1) {
+                        passcodeActivity.H = !passcodeActivity.H;
+                        an.i3(new y18(this, (c8) obj, (byte) 20), 150L);
+                        passcodeActivity.h.setText("");
+                        wo2[] wo2VarArr = passcodeActivity.n.f;
+                        int length = wo2VarArr.length;
+                        while (i2 < length) {
+                            wo2VarArr[i2].setText("");
+                            i2++;
+                        }
+                        passcodeActivity.G0();
+                        break;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                    break;
+                }
+                break;
+            default:
+                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
+                ArrayList arrayList = proxyListActivity.I;
+                if (i == -1) {
+                    if (!arrayList.isEmpty()) {
+                        proxyListActivity.a.F();
+                        break;
+                    } else {
+                        proxyListActivity.finishFragment();
+                        break;
+                    }
+                } else if (i == 0) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
+                    String M0 = qo6.M0(arrayList.size() > 1 ? 2131751433 : 2131751434, null);
+                    df dfVar = alertDialog$Builder.a;
+                    dfVar.X = M0;
+                    alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+                    dfVar.V = qo6.M0(2131751432, null);
+                    alertDialog$Builder.j(qo6.M0(2131751521, null), new ha8(this, (byte) 28));
+                    proxyListActivity.showDialog(dfVar);
+                    TextView textView = (TextView) dfVar.d(-1);
+                    if (textView != null) {
+                        qsd.X(textView, ord.k7, null);
+                        break;
+                    }
+                } else if (i == 1) {
+                    StringBuilder sb = new StringBuilder();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj2 = arrayList.get(i2);
+                        i2++;
+                        oxa oxaVar = (oxa) obj2;
+                        if (sb.length() > 0) {
+                            sb.append("\n\n");
+                        }
+                        sb.append(oxaVar.a.e());
+                    }
+                    Intent intent = new Intent("android.intent.action.SEND");
+                    intent.setType("text/plain");
+                    intent.putExtra("android.intent.extra.TEXT", sb.toString());
+                    Intent createChooser = Intent.createChooser(intent, qo6.M0(arrayList.size() > 1 ? 2131745013 : 2131745014, null));
+                    createChooser.setFlags(TLObject.FLAG_28);
+                    ((Context) obj).startActivity(createChooser);
+                    ma2 ma2Var = proxyListActivity.a;
+                    if (ma2Var != null) {
+                        ma2Var.F();
+                        break;
+                    }
+                }
+                break;
         }
-        boolean isEmpty = TextUtils.isEmpty(passkey.name);
-        TextView textView = ff8Var.h;
-        if (isEmpty) {
-            textView.setText(uo6.M0(2131747193, null));
-        } else {
-            textView.setText(passkey.name);
-        }
-        int i2 = passkey.last_usage_date;
-        TextView textView2 = ff8Var.n;
-        if (i2 != 0) {
-            textView2.setText(uo6.a0(null, null, 2131747199, uo6.x(i2, false)));
-        } else {
-            textView2.setText(uo6.a0(null, null, 2131747212, uo6.x(passkey.date, false)));
-        }
-        ff8Var.r.setOnClickListener(onClickListener);
-        ff8Var.s = z;
-        ff8Var.setWillNotDraw(!z);
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new ff8(i, z6cVar, context);
     }
 }

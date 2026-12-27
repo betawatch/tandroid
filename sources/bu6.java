@@ -1,34 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bu6 implements DialogInterface.OnDismissListener {
+public final class bu6 extends TimerTask {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fu6 b;
+    public final /* synthetic */ cu6 b;
 
-    public /* synthetic */ bu6(fu6 fu6Var, byte b) {
+    public /* synthetic */ bu6(cu6 cu6Var, byte b) {
         this.a = b;
-        this.b = fu6Var;
+        this.b = cu6Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        fu6 fu6Var = this.b;
-        switch (b) {
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                fu6Var.y0.finishFragment();
-                break;
-            case 1:
-                fu6Var.y0.finishFragment();
-                break;
-            case 2:
-                fu6Var.y0.finishFragment();
+                an.h3(new m46(this, (byte) 20));
                 break;
             default:
-                fu6Var.y0.finishFragment();
+                if (this.b.a0 != null) {
+                    an.h3(new m46(this, (byte) 21));
+                    break;
+                }
                 break;
         }
     }

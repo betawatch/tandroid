@@ -1,17 +1,33 @@
 // default package
 
-import android.text.TextPaint;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class k4d {
-    public int a;
-    public CharSequence b;
-    public int c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class k4d extends TLMethod {
+    public ArrayList<Integer> id;
+    public int shortcut_id;
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(ss5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteQuickReplyMessages";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-519706352);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

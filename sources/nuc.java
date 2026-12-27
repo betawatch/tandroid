@@ -1,49 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class nuc implements g23 {
-    public final nuc a;
-    public final rd3 b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public nuc(nuc nucVar, rd3 rd3Var) {
-        this.a = nucVar;
-        this.b = rd3Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class nuc extends TLMethod {
+    public boolean paused;
+    public TLRPC.InputPeer peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a(rd3 rd3Var) {
-        if (this.b == rd3Var) {
-            qac.g("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
-            return;
-        }
-        nuc nucVar = this.a;
-        if (nucVar != null) {
-            nucVar.a(rd3Var);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.toggleConnectedBotPaused";
     }
 
-    @Override // i23
-    public final Object fold(Object obj, o15 o15Var) {
-        return o15Var.invoke(obj, this);
-    }
-
-    @Override // i23
-    public final g23 get(h23 h23Var) {
-        return q1f.a(this, h23Var);
-    }
-
-    @Override // g23
-    public final h23 getKey() {
-        return mqf.e;
-    }
-
-    @Override // i23
-    public final i23 minusKey(h23 h23Var) {
-        return q1f.b(this, h23Var);
-    }
-
-    @Override // i23
-    public final i23 plus(i23 i23Var) {
-        return q1f.c(this, i23Var);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1684934807);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.paused);
     }
 }

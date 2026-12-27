@@ -1,42 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zc0 extends xy7 {
-    public final wy7 a;
-    public final vy7 b;
+public final class zc0 {
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public zc0(wy7 wy7Var, vy7 vy7Var) {
-        this.a = wy7Var;
-        this.b = vy7Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ad0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new ad0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        if (obj instanceof xy7) {
-            xy7 xy7Var = (xy7) obj;
-            wy7 wy7Var = this.a;
-            if (wy7Var != null ? wy7Var.equals(((zc0) xy7Var).a) : ((zc0) xy7Var).a == null) {
-                vy7 vy7Var = this.b;
-                zc0 zc0Var = (zc0) xy7Var;
-                if (vy7Var != null ? vy7Var.equals(zc0Var.b) : zc0Var.b == null) {
-                    return true;
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        wy7 wy7Var = this.a;
-        int hashCode = ((wy7Var == null ? 0 : wy7Var.hashCode()) ^ 1000003) * 1000003;
-        vy7 vy7Var = this.b;
-        return hashCode ^ (vy7Var != null ? vy7Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
+        }
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        dld.b(sw2.o("Missing required properties:", sb));
+        return null;
     }
 }

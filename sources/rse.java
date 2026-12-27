@@ -1,22 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum rse implements gff {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final /* synthetic */ class rse implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ AudioManager c;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    rse(int i) {
-        this.a = i;
+    public /* synthetic */ rse(VoIPService voIPService, AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + rse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                break;
+            default:
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                break;
+        }
     }
 }

@@ -1,75 +1,92 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_channels_getParticipants;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.os.Process;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k59 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLMethod_channels_getParticipants e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class k59 {
+    public final Context a;
+    public final w0c b;
+    public final int c;
+    public final w0c d;
+    public final w0c e;
+    public boolean f;
 
-    public /* synthetic */ k59(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLMethod_channels_getParticipants tLMethod_channels_getParticipants, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.e = tLMethod_channels_getParticipants;
+    public k59(Context context, whe wheVar) {
+        context.getClass();
+        wheVar.getClass();
+        this.a = context;
+        final byte b = 0;
+        this.b = new w0c(new u05(this) { // from class: j59
+            public final /* synthetic */ k59 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // u05
+            public final Object invoke() {
+                byte b2 = b;
+                k59 k59Var = this.b;
+                switch (b2) {
+                    case 0:
+                        return ((m59) k59Var.e.getValue()).a;
+                    default:
+                        return t4.f(k59Var.a);
+                }
+            }
+        });
+        this.c = Process.myPid();
+        this.d = new w0c(new ru2(wheVar, (byte) 2));
+        final byte b2 = 1;
+        this.e = new w0c(new u05(this) { // from class: j59
+            public final /* synthetic */ k59 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // u05
+            public final Object invoke() {
+                byte b22 = b2;
+                k59 k59Var = this.b;
+                switch (b22) {
+                    case 0:
+                        return ((m59) k59Var.e.getValue()).a;
+                    default:
+                        return t4.f(k59Var.a);
+                }
+            }
+        });
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                ProfileActivity profileActivity = this.b;
-                if (this.c == null) {
-                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
-                    profileActivity.getMessagesController().p4(tL_channels_channelParticipants.users, false);
-                    profileActivity.getMessagesController().i4(tL_channels_channelParticipants.chats, false);
-                    if (tL_channels_channelParticipants.users.size() < 200) {
-                        profileActivity.G1 = true;
-                    }
-                    if (this.e.offset == 0) {
-                        profileActivity.F1.b();
-                        profileActivity.y2.participants = new TLRPC.TL_chatParticipants();
-                        profileActivity.getMessagesStorage().q1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
-                        qs7 messagesStorage = profileActivity.getMessagesStorage();
-                        messagesStorage.a.b(new yr7(messagesStorage, profileActivity.i1, tL_channels_channelParticipants.participants, (byte) 6));
-                    }
-                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-                        long F1 = qh7.F1(channelParticipant.peer);
-                        tL_chatChannelParticipant.user_id = F1;
-                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
-                        if (profileActivity.F1.h(F1) < 0) {
-                            TLRPC.ChatFull chatFull = profileActivity.y2;
-                            if (chatFull.participants == null) {
-                                chatFull.participants = new TLRPC.TL_chatParticipants();
-                            }
-                            profileActivity.y2.participants.participants.add(tL_chatChannelParticipant);
-                            profileActivity.F1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
-                        }
-                    }
-                }
-                profileActivity.E1 = false;
-                profileActivity.G3();
-                profileActivity.w4(true, false);
-                break;
-            default:
-                RectF rectF2 = ProfileActivity.o7;
-                ProfileActivity profileActivity2 = this.b;
-                profileActivity2.getNotificationCenter().d(new k59(profileActivity2, this.c, this.d, this.e, (byte) 0));
-                break;
+    public final String a() {
+        return (String) this.b.getValue();
+    }
+
+    public final Map b(Map map) {
+        w0c w0cVar = this.d;
+        if (map == null) {
+            Map singletonMap = Collections.singletonMap(a(), new i59(Process.myPid(), (String) w0cVar.getValue()));
+            singletonMap.getClass();
+            return singletonMap;
         }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
+        linkedHashMap.put(a(), new i59(Process.myPid(), (String) w0cVar.getValue()));
+        int size = linkedHashMap.size();
+        if (size == 0) {
+            return t94.a;
+        }
+        if (size != 1) {
+            return new LinkedHashMap(linkedHashMap);
+        }
+        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
+        singletonMap2.getClass();
+        return singletonMap2;
     }
 }

@@ -1,23 +1,26 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class lx2 extends kv6 {
-    public final TimeUnit j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class lx2 {
+    public final Object a;
+    public final m11 b;
+    public wra d;
+    public vw8 e;
+    public boolean f;
+    public awd h;
+    public g6e i;
+    public final ArrayDeque c = new ArrayDeque();
+    public vw8 g = vw8.b;
 
-    public lx2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
-    }
-
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
-    }
-
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    public lx2(Object obj, m11 m11Var, wra wraVar, vw8 vw8Var, awd awdVar, g6e g6eVar) {
+        this.a = obj;
+        this.b = m11Var;
+        this.d = wraVar;
+        this.e = vw8Var;
+        this.h = awdVar;
+        this.i = g6eVar;
     }
 }

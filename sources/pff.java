@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class pff implements k68 {
-    public static final pff a = new pff();
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pff extends sb5 {
+    @Override // aj0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        return queryLocalInterface instanceof qef ? (qef) queryLocalInterface : new qef(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // aj0
+    public final ig4[] f() {
+        return dqf.b;
+    }
+
+    @Override // aj0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // aj0
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    }
+
+    @Override // aj0
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override // aj0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // aj0
+    public final boolean x() {
+        return true;
     }
 }

@@ -3,52 +3,20 @@ package org.telegram.tgnet.tl;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public class TL_stars {
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class CheckCanSendGiftResult extends TLObject {
-        public static CheckCanSendGiftResult TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (CheckCanSendGiftResult) TLObject.TLdeserialize(CheckCanSendGiftResult.class, i != -706379148 ? i != 927967149 ? null : new checkCanSendGiftResultOk() : new checkCanSendGiftResultFail(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class InputSavedStarGift extends TLObject {
-        public static InputSavedStarGift TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (InputSavedStarGift) TLObject.TLdeserialize(InputSavedStarGift.class, i != -251549057 ? i != 545636920 ? i != 1764202389 ? null : new TL_inputSavedStarGiftUser() : new TL_inputSavedStarGiftSlug() : new TL_inputSavedStarGiftChat(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static abstract class InputStarGiftAuction extends TLObject {
-        public static InputStarGiftAuction TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (InputStarGiftAuction) TLObject.TLdeserialize(InputStarGiftAuction.class, fromConstructor(i), inputSerializedData, i, z);
-        }
-
-        private static InputStarGiftAuction fromConstructor(int i) {
-            if (i == 48327832) {
-                return new TL_inputStarGiftAuction();
-            }
-            if (i != 2058715912) {
-                return null;
-            }
-            return new TL_inputStarGiftAuctionSlug();
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class PaidReactionPrivacy extends TLObject {
         public TLRPC.InputPeer peer;
 
         public static PaidReactionPrivacy TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (PaidReactionPrivacy) TLObject.TLdeserialize(PaidReactionPrivacy.class, i != -596837136 ? i != 520887001 ? i != 543872158 ? null : new paidReactionPrivacyDefault() : new paidReactionPrivacyAnonymous() : new paidReactionPrivacyPeer(), inputSerializedData, i, z);
+            return (PaidReactionPrivacy) TLObject.TLdeserialize((Class<TLObject>) PaidReactionPrivacy.class, i != -596837136 ? i != 520887001 ? i != 543872158 ? null : new paidReactionPrivacyDefault() : new paidReactionPrivacyAnonymous() : new paidReactionPrivacyPeer(), inputSerializedData, i, z);
         }
 
         public long getDialogId() {
@@ -59,13 +27,13 @@ public class TL_stars {
                 return 2666000L;
             }
             if (this instanceof paidReactionPrivacyPeer) {
-                return im3.m(this.peer);
+                return dm3.m(this.peer);
             }
             return 0L;
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class SavedStarGift extends TLObject {
         public int can_craft_at;
         public int can_export_at;
@@ -123,11 +91,11 @@ public class TL_stars {
                     tL_savedStarGift_layer219 = null;
                     break;
             }
-            return (SavedStarGift) TLObject.TLdeserialize(SavedStarGift.class, tL_savedStarGift_layer219, inputSerializedData, i, z);
+            return (SavedStarGift) TLObject.TLdeserialize((Class<TLObject>) SavedStarGift.class, tL_savedStarGift_layer219, inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarGift extends TLObject {
         public ArrayList<StarGiftAttribute> attributes = new ArrayList<>();
         public boolean auction;
@@ -137,7 +105,7 @@ public class TL_stars {
         public int availability_remains;
         public long availability_resale;
         public int availability_total;
-        public TL_starGiftBackground background;
+        public f9c background;
         public boolean birthday;
         public boolean burned;
         public boolean can_upgrade;
@@ -190,7 +158,7 @@ public class TL_stars {
         public long value_week_ago_usd_amount;
 
         public static StarGift TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGift) TLObject.TLdeserialize(StarGift.class, fromConstructor(i), inputSerializedData, i, z);
+            return (StarGift) TLObject.TLdeserialize((Class<StarGift>) StarGift.class, fromConstructor(i), inputSerializedData, i, z);
         }
 
         private static StarGift fromConstructor(int i) {
@@ -269,10 +237,10 @@ public class TL_stars {
             return null;
         }
 
-        public jl getResellAmount(kl klVar) {
+        public hl getResellAmount(il ilVar) {
             ArrayList<StarsAmount> arrayList = this.resell_amount;
             if (arrayList == null || arrayList.isEmpty()) {
-                return jl.j(0L, klVar);
+                return hl.j(0L, ilVar);
             }
             ArrayList<StarsAmount> arrayList2 = this.resell_amount;
             int size = arrayList2.size();
@@ -281,16 +249,16 @@ public class TL_stars {
                 StarsAmount starsAmount = arrayList2.get(i);
                 i++;
                 StarsAmount starsAmount2 = starsAmount;
-                if (starsAmount2.getCurrency() == klVar) {
-                    return jl.m(starsAmount2);
+                if (starsAmount2.getCurrency() == ilVar) {
+                    return hl.m(starsAmount2);
                 }
             }
-            return jl.j(0L, klVar);
+            return hl.j(0L, ilVar);
         }
 
         @Deprecated
         public long getResellStars() {
-            jl resellAmount = getResellAmount(kl.a);
+            hl resellAmount = getResellAmount(il.a);
             if (resellAmount != null) {
                 return resellAmount.a();
             }
@@ -298,12 +266,12 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarGiftAttribute extends TLObject {
         public boolean crafted;
         public int flags;
         public String name;
-        public StarGiftAttributeRarity rarity;
+        public z8c rarity;
 
         public static StarGiftAttribute TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             TLObject stargiftattributebackdrop_layer202;
@@ -339,53 +307,29 @@ public class TL_stars {
                     stargiftattributebackdrop_layer202 = null;
                     break;
             }
-            return (StarGiftAttribute) TLObject.TLdeserialize(StarGiftAttribute.class, stargiftattributebackdrop_layer202, inputSerializedData, i, z);
+            return (StarGiftAttribute) TLObject.TLdeserialize((Class<TLObject>) StarGiftAttribute.class, stargiftattributebackdrop_layer202, inputSerializedData, i, z);
         }
 
         public int getRarityPermille() {
-            StarGiftAttributeRarity starGiftAttributeRarity = this.rarity;
-            if (starGiftAttributeRarity instanceof TL_starGiftAttributeRarity) {
-                return ((TL_starGiftAttributeRarity) starGiftAttributeRarity).permille;
+            z8c z8cVar = this.rarity;
+            if (z8cVar instanceof a9c) {
+                return ((a9c) z8cVar).permille;
             }
             return 0;
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarGiftAttributeId extends TLObject {
         public int backdrop_id;
         public long document_id;
 
         public static StarGiftAttributeId TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGiftAttributeId) TLObject.TLdeserialize(StarGiftAttributeId.class, i != 520210263 ? i != 1219145276 ? i != 1242965043 ? null : new starGiftAttributeIdPattern() : new starGiftAttributeIdModel() : new starGiftAttributeIdBackdrop(), inputSerializedData, i, z);
+            return (StarGiftAttributeId) TLObject.TLdeserialize((Class<TLObject>) StarGiftAttributeId.class, i != 520210263 ? i != 1219145276 ? i != 1242965043 ? null : new starGiftAttributeIdPattern() : new starGiftAttributeIdModel() : new starGiftAttributeIdBackdrop(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class StarGiftAttributeRarity extends TLObject {
-        public static StarGiftAttributeRarity TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGiftAttributeRarity) TLObject.TLdeserialize(StarGiftAttributeRarity.class, fromConstructor(i), inputSerializedData, i, z);
-        }
-
-        private static StarGiftAttributeRarity fromConstructor(int i) {
-            switch (i) {
-                case TL_starGiftAttributeRarityLegendary.constructor /* -822614104 */:
-                    return new TL_starGiftAttributeRarityLegendary();
-                case TL_starGiftAttributeRarityUncommon.constructor /* -607231095 */:
-                    return new TL_starGiftAttributeRarityUncommon();
-                case TL_starGiftAttributeRarityRare.constructor /* -259174037 */:
-                    return new TL_starGiftAttributeRarityRare();
-                case TL_starGiftAttributeRarity.constructor /* 910391095 */:
-                    return new TL_starGiftAttributeRarity();
-                case TL_starGiftAttributeRarityEpic.constructor /* 2029777832 */:
-                    return new TL_starGiftAttributeRarityEpic();
-                default:
-                    return null;
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarGiftAuctionRound extends TLObject {
         public int current_window;
         public int duration;
@@ -393,14 +337,14 @@ public class TL_stars {
         public int num;
 
         public static StarGiftAuctionRound TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGiftAuctionRound) TLObject.TLdeserialize(StarGiftAuctionRound.class, i != 178266597 ? i != 984483112 ? null : new TL_starGiftAuctionRound() : new TL_starGiftAuctionRoundExtendable(), inputSerializedData, i, z);
+            return (StarGiftAuctionRound) TLObject.TLdeserialize((Class<TLObject>) StarGiftAuctionRound.class, i != 178266597 ? i != 984483112 ? null : new TL_starGiftAuctionRound() : new TL_starGiftAuctionRoundExtendable(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static abstract class StarGiftAuctionState extends TLObject {
         public static StarGiftAuctionState TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGiftAuctionState) TLObject.TLdeserialize(StarGiftAuctionState.class, fromConstructor(i), inputSerializedData, i, z);
+            return (StarGiftAuctionState) TLObject.TLdeserialize((Class<StarGiftAuctionState>) StarGiftAuctionState.class, fromConstructor(i), inputSerializedData, i, z);
         }
 
         private static StarGiftAuctionState fromConstructor(int i) {
@@ -417,61 +361,13 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class StarGiftCollections extends TLObject {
-        public ArrayList<TL_starGiftCollection> collections = new ArrayList<>();
-
-        public static StarGiftCollections TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGiftCollections) TLObject.TLdeserialize(StarGiftCollections.class, i != -1977011469 ? i != -1598402793 ? null : new TL_starGiftCollectionsNotModified() : new TL_starGiftCollections(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class StarGiftOnchainSalePayload extends TLObject {
-        public static StarGiftOnchainSalePayload TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGiftOnchainSalePayload) TLObject.TLdeserialize(StarGiftOnchainSalePayload.class, i != -2097560905 ? i != 1024677616 ? null : new TL_payments_starGiftOnchainSalePayload() : new TL_payments_starGiftOnchainFixedSalePayload(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class StarGiftUpgradePrice extends TLObject {
-        public static final int constructor = -1712704739;
-        public int date;
-        public long upgrade_stars;
-
-        public static StarGiftUpgradePrice TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGiftUpgradePrice) TLObject.TLdeserialize(StarGiftUpgradePrice.class, -1712704739 != i ? null : new StarGiftUpgradePrice(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.date = inputSerializedData.readInt32(z);
-            this.upgrade_stars = inputSerializedData.readInt64(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeInt64(this.upgrade_stars);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    /* loaded from: classes3.dex */
-    public static class StarGifts extends TLObject {
-        public static StarGifts TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarGifts) TLObject.TLdeserialize(StarGifts.class, i != -1551326360 ? i != 785918357 ? null : new TL_starGifts() : new TL_starGiftsNotModified(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static abstract class StarsAmount extends TLObject {
         public long amount;
         public int nanos;
 
         public static StarsAmount TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarsAmount) TLObject.TLdeserialize(StarsAmount.class, i != -1145654109 ? i != 1957618656 ? null : new TL_starsTonAmount() : new TL_starsAmount(), inputSerializedData, i, z);
+            return (StarsAmount) TLObject.TLdeserialize((Class<TLObject>) StarsAmount.class, i != -1145654109 ? i != 1957618656 ? null : new TL_starsTonAmount() : new TL_starsAmount(), inputSerializedData, i, z);
         }
 
         public static StarsAmount ofStars(long j) {
@@ -484,7 +380,7 @@ public class TL_stars {
             return starsAmount != null && this.amount == starsAmount.amount && this.nanos == starsAmount.nanos;
         }
 
-        public abstract kl getCurrency();
+        public abstract il getCurrency();
 
         public boolean negative() {
             long j = this.amount;
@@ -501,7 +397,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarsStatus extends TLObject {
         public int flags;
         public String next_offset;
@@ -514,11 +410,11 @@ public class TL_stars {
         public ArrayList<TLRPC.User> users = new ArrayList<>();
 
         public static StarsStatus TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarsStatus) TLObject.TLdeserialize(StarsStatus.class, i != -1141231252 ? i != 1822222573 ? null : new TL_payments_starsStatus() : new TL_payments_starsStatus_layer194(), inputSerializedData, i, z);
+            return (StarsStatus) TLObject.TLdeserialize((Class<TLObject>) StarsStatus.class, i != -1141231252 ? i != 1822222573 ? null : new TL_payments_starsStatus() : new TL_payments_starsStatus_layer194(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarsSubscription extends TLObject {
         public boolean bot_canceled;
         public boolean can_refulfill;
@@ -530,16 +426,16 @@ public class TL_stars {
         public boolean missing_balance;
         public TLRPC.Peer peer;
         public TLRPC.WebDocument photo;
-        public TL_starsSubscriptionPricing pricing;
+        public i9c pricing;
         public String title;
         public int until_date;
 
         public static StarsSubscription TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarsSubscription) TLObject.TLdeserialize(StarsSubscription.class, i != -797707802 ? i != 779004698 ? i != 1401868056 ? null : new TL_starsSubscription_layer193() : new TL_starsSubscription() : new TL_starsSubscription_old(), inputSerializedData, i, z);
+            return (StarsSubscription) TLObject.TLdeserialize((Class<TLObject>) StarsSubscription.class, i != -797707802 ? i != 779004698 ? i != 1401868056 ? null : new TL_starsSubscription_layer193() : new TL_starsSubscription() : new TL_starsSubscription_old(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarsTransaction extends TLObject {
         public int ads_proceeds_from_date;
         public int ads_proceeds_to_date;
@@ -587,7 +483,7 @@ public class TL_stars {
         public ArrayList<TLRPC.MessageMedia> extended_media = new ArrayList<>();
 
         public static StarsTransaction TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StarsTransaction) TLObject.TLdeserialize(StarsTransaction.class, fromConstructor(i), inputSerializedData, i, z);
+            return (StarsTransaction) TLObject.TLdeserialize((Class<StarsTransaction>) StarsTransaction.class, fromConstructor(i), inputSerializedData, i, z);
         }
 
         private static StarsTransaction fromConstructor(int i) {
@@ -620,7 +516,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class StarsTransactionPeer extends TLObject {
         public TLRPC.Peer peer;
 
@@ -655,65 +551,11 @@ public class TL_stars {
                     tL_starsTransactionPeerUnsupported = null;
                     break;
             }
-            return (StarsTransactionPeer) TLObject.TLdeserialize(StarsTransactionPeer.class, tL_starsTransactionPeerUnsupported, inputSerializedData, i, z);
+            return (StarsTransactionPeer) TLObject.TLdeserialize((Class<TLObject>) StarsTransactionPeer.class, tL_starsTransactionPeerUnsupported, inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_AuctionBidLevel extends TLObject {
-        public static final int constructor = 822231244;
-        public long amount;
-        public int date;
-        public int pos;
-
-        public static TL_AuctionBidLevel TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_AuctionBidLevel) TLObject.TLdeserialize(TL_AuctionBidLevel.class, 822231244 != i ? null : new TL_AuctionBidLevel(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.pos = inputSerializedData.readInt32(z);
-            this.amount = inputSerializedData.readInt64(z);
-            this.date = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.pos);
-            outputSerializedData.writeInt64(this.amount);
-            outputSerializedData.writeInt32(this.date);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_StarGiftActiveAuctionState extends TLObject {
-        public static final int constructor = -753154979;
-        public StarGift gift;
-        public StarGiftAuctionState state;
-        public TL_StarGiftAuctionUserState user_state;
-
-        public static TL_StarGiftActiveAuctionState TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_StarGiftActiveAuctionState) TLObject.TLdeserialize(TL_StarGiftActiveAuctionState.class, -753154979 != i ? null : new TL_StarGiftActiveAuctionState(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.gift = StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.state = StarGiftAuctionState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.user_state = TL_StarGiftAuctionUserState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.gift.serializeToStream(outputSerializedData);
-            this.state.serializeToStream(outputSerializedData);
-            this.user_state.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_StarGiftAuctionAcquiredGift extends TLObject {
         public static final int constructor = 1118831432;
         public long bid_amount;
@@ -727,7 +569,7 @@ public class TL_stars {
         public int round;
 
         public static TL_StarGiftAuctionAcquiredGift TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_StarGiftAuctionAcquiredGift) TLObject.TLdeserialize(TL_StarGiftAuctionAcquiredGift.class, 1118831432 != i ? null : new TL_StarGiftAuctionAcquiredGift(), inputSerializedData, i, z);
+            return (TL_StarGiftAuctionAcquiredGift) TLObject.TLdeserialize((Class<TL_StarGiftAuctionAcquiredGift>) TL_StarGiftAuctionAcquiredGift.class, 1118831432 != i ? null : new TL_StarGiftAuctionAcquiredGift(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -770,7 +612,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_StarGiftAuctionUserState extends TLObject {
         public static final int constructor = 787403204;
         public int acquired_count;
@@ -782,7 +624,7 @@ public class TL_stars {
         public boolean returned;
 
         public static TL_StarGiftAuctionUserState TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_StarGiftAuctionUserState) TLObject.TLdeserialize(TL_StarGiftAuctionUserState.class, 787403204 != i ? null : new TL_StarGiftAuctionUserState(), inputSerializedData, i, z);
+            return (TL_StarGiftAuctionUserState) TLObject.TLdeserialize((Class<TL_StarGiftAuctionUserState>) TL_StarGiftAuctionUserState.class, 787403204 != i ? null : new TL_StarGiftAuctionUserState(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -815,95 +657,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static final class TL_inputSavedStarGiftChat extends InputSavedStarGift {
-        public static final int constructor = -251549057;
-        public TLRPC.InputPeer peer;
-        public long saved_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peer = TLRPC.InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.saved_id = inputSerializedData.readInt64(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.saved_id);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static final class TL_inputSavedStarGiftSlug extends InputSavedStarGift {
-        public static final int constructor = 545636920;
-        public String slug;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.slug = inputSerializedData.readString(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeString(this.slug);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static final class TL_inputSavedStarGiftUser extends InputSavedStarGift {
-        public static final int constructor = 1764202389;
-        public int msg_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.msg_id = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_inputStarGiftAuction extends InputStarGiftAuction {
-        public static final int constructor = 48327832;
-        public long gift_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.gift_id = inputSerializedData.readInt64(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt64(this.gift_id);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_inputStarGiftAuctionSlug extends InputStarGiftAuction {
-        public static final int constructor = 2058715912;
-        public String slug;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.slug = inputSerializedData.readString(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeString(this.slug);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static final class TL_payments_savedStarGifts extends TLObject {
         public static final int constructor = -1779201615;
         public boolean chat_notifications_enabled;
@@ -915,7 +669,7 @@ public class TL_stars {
         public ArrayList<TLRPC.User> users = new ArrayList<>();
 
         public static TL_payments_savedStarGifts TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_payments_savedStarGifts) TLObject.TLdeserialize(TL_payments_savedStarGifts.class, -1779201615 != i ? null : new TL_payments_savedStarGifts(), inputSerializedData, i, z);
+            return (TL_payments_savedStarGifts) TLObject.TLdeserialize((Class<TL_payments_savedStarGifts>) TL_payments_savedStarGifts.class, -1779201615 != i ? null : new TL_payments_savedStarGifts(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -925,12 +679,13 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.chat_notifications_enabled = inputSerializedData.readBool(z);
             }
-            this.gifts = Vector.deserialize(inputSerializedData, new r0c((byte) 14), z);
+            byte b = 5;
+            this.gifts = Vector.deserialize(inputSerializedData, new dld(b), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new akd(b), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -950,203 +705,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_payments_starGiftOnchainFixedSalePayload extends StarGiftOnchainSalePayload {
-        public static final int constructor = -2097560905;
-        public int flags;
-        public ArrayList<TL_payments_starGiftOnchainOfferTxMessage> gasless_messages;
-        public ArrayList<TL_payments_starGiftOnchainOfferTxMessage> messages = new ArrayList<>();
-        public String sale_address;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.flags = inputSerializedData.readInt32(z);
-            this.sale_address = inputSerializedData.readString(z);
-            byte b = 15;
-            this.messages = Vector.deserialize(inputSerializedData, new r0c(b), z);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.gasless_messages = Vector.deserialize(inputSerializedData, new r0c(b), z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.gasless_messages != null);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.sale_address);
-            Vector.serialize(outputSerializedData, this.messages);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                Vector.serialize(outputSerializedData, this.gasless_messages);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_payments_starGiftOnchainOfferTx extends TLObject {
-        public static final int constructor = -27885105;
-        public long execution_allowance;
-        public int expires_at;
-        public long fine;
-        public int flags;
-        public long forward_amount;
-        public TL_payments_starGiftOnchainOfferTxMessage gasless_message;
-        public TL_payments_starGiftOnchainOfferTxMessage message;
-        public String offer_address;
-        public long offer_id;
-        public long rent_budget;
-
-        public static TL_payments_starGiftOnchainOfferTx TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_payments_starGiftOnchainOfferTx) TLObject.TLdeserialize(TL_payments_starGiftOnchainOfferTx.class, -27885105 != i ? null : new TL_payments_starGiftOnchainOfferTx(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.flags = inputSerializedData.readInt32(z);
-            this.offer_id = inputSerializedData.readInt64(z);
-            this.offer_address = inputSerializedData.readString(z);
-            this.expires_at = inputSerializedData.readInt32(z);
-            this.message = TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.gasless_message = TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.rent_budget = inputSerializedData.readInt64(z);
-                this.execution_allowance = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.forward_amount = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.fine = inputSerializedData.readInt64(z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 8, this.gasless_message != null);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.offer_id);
-            outputSerializedData.writeString(this.offer_address);
-            outputSerializedData.writeInt32(this.expires_at);
-            this.message.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.gasless_message.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt64(this.rent_budget);
-                outputSerializedData.writeInt64(this.execution_allowance);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt64(this.forward_amount);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt64(this.fine);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_payments_starGiftOnchainOfferTxInitState extends TLObject {
-        public static final int constructor = 148300917;
-        public byte[] code;
-        public byte[] data;
-
-        public static TL_payments_starGiftOnchainOfferTxInitState TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_payments_starGiftOnchainOfferTxInitState) TLObject.TLdeserialize(TL_payments_starGiftOnchainOfferTxInitState.class, 148300917 != i ? null : new TL_payments_starGiftOnchainOfferTxInitState(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.code = inputSerializedData.readByteArray(z);
-            this.data = inputSerializedData.readByteArray(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeByteArray(this.code);
-            outputSerializedData.writeByteArray(this.data);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_payments_starGiftOnchainOfferTxMessage extends TLObject {
-        public static final int constructor = -2003007979;
-        public byte[] body;
-        public String destination;
-        public int flags;
-        public TL_payments_starGiftOnchainOfferTxInitState init_state;
-        public int mode;
-        public long value;
-
-        public static TL_payments_starGiftOnchainOfferTxMessage TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_payments_starGiftOnchainOfferTxMessage) TLObject.TLdeserialize(TL_payments_starGiftOnchainOfferTxMessage.class, -2003007979 != i ? null : new TL_payments_starGiftOnchainOfferTxMessage(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.flags = inputSerializedData.readInt32(z);
-            this.destination = inputSerializedData.readString(z);
-            this.value = inputSerializedData.readInt64(z);
-            this.mode = inputSerializedData.readInt32(z);
-            this.body = inputSerializedData.readByteArray(z);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.init_state = TL_payments_starGiftOnchainOfferTxInitState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.init_state != null);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.destination);
-            outputSerializedData.writeInt64(this.value);
-            outputSerializedData.writeInt32(this.mode);
-            outputSerializedData.writeByteArray(this.body);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.init_state.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_payments_starGiftOnchainSalePayload extends StarGiftOnchainSalePayload {
-        public static final int constructor = 1024677616;
-        public long amount;
-        public int flags;
-        public boolean gasless_available;
-        public String nft_address;
-        public byte[] payload;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.gasless_available = TLObject.hasFlag(readInt32, 1);
-            this.nft_address = inputSerializedData.readString(z);
-            this.amount = inputSerializedData.readInt64(z);
-            this.payload = inputSerializedData.readByteArray(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.gasless_available);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.nft_address);
-            outputSerializedData.writeInt64(this.amount);
-            outputSerializedData.writeByteArray(this.payload);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_payments_starsStatus extends StarsStatus {
         public static final int constructor = 1822222573;
 
@@ -1154,9 +713,8 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.balance = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            byte b = 16;
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.subscriptions = Vector.deserialize(inputSerializedData, new r0c(b), z);
+                this.subscriptions = Vector.deserialize(inputSerializedData, new dld((byte) 6), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.subscriptions_next_offset = inputSerializedData.readString(z);
@@ -1165,13 +723,13 @@ public class TL_stars {
                 this.subscriptions_missing_balance = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.history = Vector.deserialize(inputSerializedData, new r0c((byte) 17), z);
+                this.history = Vector.deserialize(inputSerializedData, new dld((byte) 7), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1199,7 +757,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_payments_starsStatus_layer194 extends TL_payments_starsStatus {
         public static final int constructor = -1141231252;
 
@@ -1207,9 +765,8 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.balance = StarsAmount.ofStars(inputSerializedData.readInt64(z));
-            byte b = 16;
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.subscriptions = Vector.deserialize(inputSerializedData, new r0c(b), z);
+                this.subscriptions = Vector.deserialize(inputSerializedData, new dld((byte) 6), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.subscriptions_next_offset = inputSerializedData.readString(z);
@@ -1218,13 +775,13 @@ public class TL_stars {
                 this.subscriptions_missing_balance = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.history = Vector.deserialize(inputSerializedData, new r0c((byte) 17), z);
+                this.history = Vector.deserialize(inputSerializedData, new dld((byte) 7), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_stars.TL_payments_starsStatus, org.telegram.tgnet.TLObject
@@ -1252,7 +809,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static final class TL_payments_uniqueStarGift extends TLObject {
         public static final int constructor = 1097619176;
         public StarGift gift;
@@ -1260,14 +817,14 @@ public class TL_stars {
         public ArrayList<TLRPC.User> users = new ArrayList<>();
 
         public static TL_payments_uniqueStarGift TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_payments_uniqueStarGift) TLObject.TLdeserialize(TL_payments_uniqueStarGift.class, 1097619176 != i ? null : new TL_payments_uniqueStarGift(), inputSerializedData, i, z);
+            return (TL_payments_uniqueStarGift) TLObject.TLdeserialize((Class<TL_payments_uniqueStarGift>) TL_payments_uniqueStarGift.class, 1097619176 != i ? null : new TL_payments_uniqueStarGift(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.gift = StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1279,7 +836,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift extends SavedStarGift {
         public static final int constructor = 1105150972;
 
@@ -1408,7 +965,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift_layer202 extends TL_savedStarGift {
         public static final int constructor = 1616305061;
 
@@ -1492,7 +1049,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift_layer209 extends TL_savedStarGift {
         public static final int constructor = -539360103;
 
@@ -1588,7 +1145,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift_layer211 extends TL_savedStarGift {
         public static final int constructor = 514213599;
 
@@ -1690,7 +1247,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift_layer214 extends TL_savedStarGift {
         public static final int constructor = 430552434;
 
@@ -1801,7 +1358,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift_layer219 extends TL_savedStarGift {
         public static final int constructor = -1987861422;
 
@@ -1918,7 +1475,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift_layer221 extends TL_savedStarGift {
         public static final int constructor = -355041186;
 
@@ -2041,7 +1598,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_savedStarGift_layer221_2 extends TL_savedStarGift {
         public static final int constructor = 949728281;
 
@@ -2172,7 +1729,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift extends StarGift {
         public static final int constructor = 825922887;
 
@@ -2232,7 +1789,8 @@ public class TL_stars {
                 this.upgrade_variants = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-                this.background = TL_starGiftBackground.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                int readInt322 = inputSerializedData.readInt32(z);
+                this.background = (f9c) TLObject.TLdeserialize("starGiftBackground", -1342872680 != readInt322 ? null : new f9c(), inputSerializedData, readInt322, z);
             }
         }
 
@@ -2308,24 +1866,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftAttributeRarity extends StarGiftAttributeRarity {
-        public static final int constructor = 910391095;
-        public int permille;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.permille = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.permille);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftAuctionRound extends StarGiftAuctionRound {
         public static final int constructor = 984483112;
 
@@ -2343,7 +1884,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftAuctionRoundExtendable extends StarGiftAuctionRound {
         public static final int constructor = 178266597;
 
@@ -2365,7 +1906,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftAuctionState extends StarGiftAuctionState {
         public static final int constructor = 1998212710;
         public int current_round;
@@ -2377,7 +1918,7 @@ public class TL_stars {
         public int start_date;
         public int total_rounds;
         public int version;
-        public ArrayList<TL_AuctionBidLevel> bid_levels = new ArrayList<>();
+        public ArrayList<n1c> bid_levels = new ArrayList<>();
         public ArrayList<Long> top_bidders = new ArrayList<>();
         public ArrayList<StarGiftAuctionRound> rounds = new ArrayList<>();
 
@@ -2387,14 +1928,14 @@ public class TL_stars {
             this.start_date = inputSerializedData.readInt32(z);
             this.end_date = inputSerializedData.readInt32(z);
             this.min_bid_amount = inputSerializedData.readInt64(z);
-            this.bid_levels = Vector.deserialize(inputSerializedData, new r0c((byte) 18), z);
+            this.bid_levels = Vector.deserialize(inputSerializedData, new dld((byte) 8), z);
             this.top_bidders = Vector.deserializeLong(inputSerializedData, z);
             this.next_round_at = inputSerializedData.readInt32(z);
             this.last_gift_num = inputSerializedData.readInt32(z);
             this.gifts_left = inputSerializedData.readInt32(z);
             this.current_round = inputSerializedData.readInt32(z);
             this.total_rounds = inputSerializedData.readInt32(z);
-            this.rounds = Vector.deserialize(inputSerializedData, new r0c((byte) 19), z);
+            this.rounds = Vector.deserialize(inputSerializedData, new dld((byte) 9), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -2415,7 +1956,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftAuctionStateFinished extends StarGiftAuctionState {
         public static final int constructor = -1758614593;
         public long average_price;
@@ -2458,34 +1999,8 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftBackground extends TLObject {
-        public static final int constructor = -1342872680;
-        public int center_color;
-        public int edge_color;
-        public int text_color;
-
-        public static TL_starGiftBackground TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_starGiftBackground) TLObject.TLdeserialize(TL_starGiftBackground.class, -1342872680 != i ? null : new TL_starGiftBackground(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.center_color = inputSerializedData.readInt32(z);
-            this.edge_color = inputSerializedData.readInt32(z);
-            this.text_color = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.center_color);
-            outputSerializedData.writeInt32(this.edge_color);
-            outputSerializedData.writeInt32(this.text_color);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* loaded from: classes3.dex */
     public static class TL_starGiftCollection extends TLObject {
         public static final int constructor = -1653926992;
         public int collection_id;
@@ -2496,7 +2011,7 @@ public class TL_stars {
         public String title;
 
         public static TL_starGiftCollection TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_starGiftCollection) TLObject.TLdeserialize(TL_starGiftCollection.class, i == -1653926992 ? new TL_starGiftCollection() : null, inputSerializedData, i, z);
+            return (TL_starGiftCollection) TLObject.TLdeserialize((Class<TL_starGiftCollection>) TL_starGiftCollection.class, i == -1653926992 ? new TL_starGiftCollection() : null, inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -2525,33 +2040,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftCollections extends StarGiftCollections {
-        public static final int constructor = -1977011469;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.collections = Vector.deserialize(inputSerializedData, new r0c((byte) 20), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            Vector.serialize(outputSerializedData, this.collections);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftCollectionsNotModified extends StarGiftCollections {
-        public static final int constructor = -1598402793;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique extends StarGift {
         public static final int constructor = -957108301;
 
@@ -2587,14 +2076,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -2706,7 +2195,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer196 extends TL_starGiftUnique {
         public static final int constructor = 1779697613;
 
@@ -2718,7 +2207,7 @@ public class TL_stars {
             TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
             this.owner_id = tL_peerUser;
             tL_peerUser.user_id = inputSerializedData.readInt64(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -2736,7 +2225,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer197 extends TL_starGiftUnique {
         public static final int constructor = 880997154;
 
@@ -2755,7 +2244,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -2780,7 +2269,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer198 extends TL_starGiftUnique {
         public static final int constructor = -218202550;
 
@@ -2800,7 +2289,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -2828,7 +2317,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer202 extends TL_starGiftUnique {
         public static final int constructor = 1549979985;
 
@@ -2848,7 +2337,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -2882,7 +2371,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer206 extends TL_starGiftUnique {
         public static final int constructor = 1678891913;
 
@@ -2902,7 +2391,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -2944,7 +2433,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer210 extends TL_starGiftUnique {
         public static final int constructor = -164136786;
 
@@ -2966,7 +2455,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -3016,7 +2505,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer211 extends TL_starGiftUnique {
         public static final int constructor = 975654224;
 
@@ -3039,14 +2528,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3093,7 +2582,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer213 extends TL_starGiftUnique {
         public static final int constructor = 648369470;
 
@@ -3117,14 +2606,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3180,7 +2669,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer214 extends TL_starGiftUnique {
         public static final int constructor = 468707429;
 
@@ -3205,14 +2694,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3276,7 +2765,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer215 extends TL_starGiftUnique {
         public static final int constructor = 973640632;
 
@@ -3301,14 +2790,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3378,7 +2867,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer219 extends TL_starGiftUnique {
         public static final int constructor = -1329630181;
 
@@ -3403,14 +2892,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3486,7 +2975,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer221 extends TL_starGiftUnique {
         public static final int constructor = 1453155529;
 
@@ -3511,14 +3000,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3602,7 +3091,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer233 extends TL_starGiftUnique {
         public static final int constructor = -2047825459;
 
@@ -3630,14 +3119,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3733,7 +3222,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer234_old extends TL_starGiftUnique {
         public static final int constructor = 1413083032;
 
@@ -3764,14 +3253,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3870,7 +3359,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftUnique_layer238 extends TL_starGiftUnique {
         public static final int constructor = -2027863662;
 
@@ -3906,14 +3395,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new r0c((byte) 22), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new dld((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -4019,7 +3508,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer190 extends TL_starGift {
         public static final int constructor = -1365150482;
 
@@ -4056,7 +3545,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer195 extends TL_starGift {
         public static final int constructor = 1237678029;
 
@@ -4106,7 +3595,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer202 extends TL_starGift {
         public static final int constructor = 46953416;
 
@@ -4165,7 +3654,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer206 extends TL_starGift {
         public static final int constructor = -970274264;
 
@@ -4242,7 +3731,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer209 extends TL_starGift {
         public static final int constructor = 2139438098;
 
@@ -4325,7 +3814,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer212 extends TL_starGift {
         public static final int constructor = 12386139;
 
@@ -4422,7 +3911,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer217 extends TL_starGift {
         public static final int constructor = -2136190013;
 
@@ -4528,7 +4017,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGift_layer219 extends TL_starGift {
         public static final int constructor = 463097215;
 
@@ -4645,40 +4134,13 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    /* loaded from: classes3.dex */
-    public static class TL_starGifts extends StarGifts {
-        public static final int constructor = 785918357;
-        public int hash;
-        public ArrayList<StarGift> gifts = new ArrayList<>();
-        public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-        public ArrayList<TLRPC.User> users = new ArrayList<>();
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.hash = inputSerializedData.readInt32(z);
-            this.gifts = Vector.deserialize(inputSerializedData, new r0c((byte) 23), z);
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.hash);
-            Vector.serialize(outputSerializedData, this.gifts);
-            Vector.serialize(outputSerializedData, this.chats);
-            Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsAmount extends StarsAmount {
         public static final int constructor = -1145654109;
 
         @Override // org.telegram.tgnet.tl.TL_stars.StarsAmount
-        public kl getCurrency() {
-            return kl.a;
+        public il getCurrency() {
+            return il.a;
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -4695,7 +4157,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsGiftOption extends TLObject {
         public static final int constructor = 1577421297;
         public long amount;
@@ -4708,7 +4170,7 @@ public class TL_stars {
         public String store_product;
 
         public static TL_starsGiftOption TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_starsGiftOption) TLObject.TLdeserialize(TL_starsGiftOption.class, 1577421297 != i ? null : new TL_starsGiftOption(), inputSerializedData, i, z);
+            return (TL_starsGiftOption) TLObject.TLdeserialize((Class<TL_starsGiftOption>) TL_starsGiftOption.class, 1577421297 != i ? null : new TL_starsGiftOption(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -4739,7 +4201,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsGiveawayOption extends TLObject {
         public static final int constructor = -1798404822;
         public long amount;
@@ -4751,11 +4213,11 @@ public class TL_stars {
         public boolean missingStorePrice;
         public long stars;
         public String store_product;
-        public ArrayList<TL_starsGiveawayWinnersOption> winners = new ArrayList<>();
+        public ArrayList<h9c> winners = new ArrayList<>();
         public int yearly_boosts;
 
         public static TL_starsGiveawayOption TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_starsGiveawayOption) TLObject.TLdeserialize(TL_starsGiveawayOption.class, -1798404822 != i ? null : new TL_starsGiveawayOption(), inputSerializedData, i, z);
+            return (TL_starsGiveawayOption) TLObject.TLdeserialize((Class<TL_starsGiveawayOption>) TL_starsGiveawayOption.class, -1798404822 != i ? null : new TL_starsGiveawayOption(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -4771,7 +4233,7 @@ public class TL_stars {
             }
             this.currency = inputSerializedData.readString(z);
             this.amount = inputSerializedData.readInt64(z);
-            this.winners = Vector.deserialize(inputSerializedData, new r0c((byte) 24), z);
+            this.winners = Vector.deserialize(inputSerializedData, new dld((byte) 12), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -4793,39 +4255,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starsGiveawayWinnersOption extends TLObject {
-        public static final int constructor = 1411605001;
-        public int flags;
-        public boolean isDefault;
-        public long per_user_stars;
-        public int users;
-
-        public static TL_starsGiveawayWinnersOption TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_starsGiveawayWinnersOption) TLObject.TLdeserialize(TL_starsGiveawayWinnersOption.class, 1411605001 != i ? null : new TL_starsGiveawayWinnersOption(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.isDefault = TLObject.hasFlag(readInt32, 1);
-            this.users = inputSerializedData.readInt32(z);
-            this.per_user_stars = inputSerializedData.readInt64(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.isDefault);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt32(this.users);
-            outputSerializedData.writeInt64(this.per_user_stars);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsSubscription extends StarsSubscription {
         public static final int constructor = 779004698;
 
@@ -4840,7 +4270,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.until_date = inputSerializedData.readInt32(z);
-            this.pricing = TL_starsSubscriptionPricing.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.pricing = i9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.chat_invite_hash = inputSerializedData.readString(z);
             }
@@ -4886,31 +4316,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starsSubscriptionPricing extends TLObject {
-        public static final int constructor = 88173912;
-        public long amount;
-        public int period;
-
-        public static TL_starsSubscriptionPricing TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_starsSubscriptionPricing) TLObject.TLdeserialize(TL_starsSubscriptionPricing.class, 88173912 != i ? null : new TL_starsSubscriptionPricing(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.period = inputSerializedData.readInt32(z);
-            this.amount = inputSerializedData.readInt64(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.period);
-            outputSerializedData.writeInt64(this.amount);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsSubscription_layer193 extends StarsSubscription {
         public static final int constructor = 1401868056;
 
@@ -4924,7 +4330,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.until_date = inputSerializedData.readInt32(z);
-            this.pricing = TL_starsSubscriptionPricing.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.pricing = i9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.chat_invite_hash = inputSerializedData.readString(z);
             }
@@ -4950,7 +4356,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsSubscription_old extends TL_starsSubscription {
         public static final int constructor = -797707802;
 
@@ -4964,7 +4370,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.until_date = inputSerializedData.readInt32(z);
-            this.pricing = TL_starsSubscriptionPricing.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.pricing = i9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_stars.TL_starsSubscription, org.telegram.tgnet.TLObject
@@ -4984,13 +4390,13 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTonAmount extends StarsAmount {
         public static final int constructor = 1957618656;
 
         @Override // org.telegram.tgnet.tl.TL_stars.StarsAmount
-        public kl getCurrency() {
-            return kl.b;
+        public il getCurrency() {
+            return il.b;
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -5005,8 +4411,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    /* loaded from: classes3.dex */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTopupOption extends TLObject {
         public static final int constructor = 198776256;
         public long amount;
@@ -5019,7 +4424,7 @@ public class TL_stars {
         public String store_product;
 
         public static TL_starsTopupOption TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_starsTopupOption) TLObject.TLdeserialize(TL_starsTopupOption.class, 198776256 != i ? null : new TL_starsTopupOption(), inputSerializedData, i, z);
+            return (TL_starsTopupOption) TLObject.TLdeserialize((Class<TL_starsTopupOption>) TL_starsTopupOption.class, 198776256 != i ? null : new TL_starsTopupOption(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -5050,7 +4455,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction extends StarsTransaction {
         public static final int constructor = 325426864;
 
@@ -5100,7 +4505,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5231,7 +4636,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeer extends StarsTransactionPeer {
         public static final int constructor = -670195363;
 
@@ -5247,7 +4652,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer181 extends StarsTransaction {
         public static final int constructor = -865044046;
 
@@ -5293,7 +4698,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer182 extends TL_starsTransaction {
         public static final int constructor = -1442789224;
 
@@ -5353,7 +4758,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer185 extends TL_starsTransaction {
         public static final int constructor = 766853519;
 
@@ -5389,7 +4794,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
         }
 
@@ -5434,7 +4839,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer186 extends TL_starsTransaction {
         public static final int constructor = 1127934763;
 
@@ -5472,7 +4877,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5527,7 +4932,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer188 extends TL_starsTransaction {
         public static final int constructor = -294313259;
 
@@ -5565,7 +4970,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5626,7 +5031,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer191 extends TL_starsTransaction {
         public static final int constructor = 178185410;
 
@@ -5664,7 +5069,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5731,7 +5136,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer194 extends TL_starsTransaction {
         public static final int constructor = 903148150;
 
@@ -5770,7 +5175,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5845,7 +5250,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer199 extends TL_starsTransaction {
         public static final int constructor = 1692387622;
 
@@ -5886,7 +5291,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5979,7 +5384,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer199_2 extends TL_starsTransaction {
         public static final int constructor = -321582812;
 
@@ -6021,7 +5426,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -6122,7 +5527,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransaction_layer205 extends TL_starsTransaction {
         public static final int constructor = -1549805238;
 
@@ -6165,7 +5570,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new r0c((byte) 25), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new dld((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -6274,7 +5679,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class Tl_starsRating extends TLObject {
         public static final int constructor = 453922567;
         public long current_level_stars;
@@ -6284,7 +5689,7 @@ public class TL_stars {
         public long stars;
 
         public static Tl_starsRating TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (Tl_starsRating) TLObject.TLdeserialize(Tl_starsRating.class, 453922567 != i ? null : new Tl_starsRating(), inputSerializedData, i, z);
+            return (Tl_starsRating) TLObject.TLdeserialize((Class<Tl_starsRating>) Tl_starsRating.class, 453922567 != i ? null : new Tl_starsRating(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6311,7 +5716,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     /* loaded from: classes3.dex */
     public static class UniqueStarGiftValueInfo extends TLObject {
         public static final int constructor = 1362093126;
@@ -6332,7 +5737,7 @@ public class TL_stars {
         public boolean value_is_average;
 
         public static UniqueStarGiftValueInfo TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (UniqueStarGiftValueInfo) TLObject.TLdeserialize(UniqueStarGiftValueInfo.class, i == 1362093126 ? new UniqueStarGiftValueInfo() : null, inputSerializedData, i, z);
+            return (UniqueStarGiftValueInfo) TLObject.TLdeserialize((Class<UniqueStarGiftValueInfo>) UniqueStarGiftValueInfo.class, i == 1362093126 ? new UniqueStarGiftValueInfo() : null, inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6398,34 +5803,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class checkCanSendGiftResultFail extends CheckCanSendGiftResult {
-        public static final int constructor = -706379148;
-        public TLRPC.TL_textWithEntities reason;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.reason = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.reason.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class checkCanSendGiftResultOk extends CheckCanSendGiftResult {
-        public static final int constructor = 927967149;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class paidReactionPrivacyAnonymous extends PaidReactionPrivacy {
         public static final int constructor = 520887001;
 
@@ -6435,7 +5813,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class paidReactionPrivacyDefault extends PaidReactionPrivacy {
         public static final int constructor = 543872158;
 
@@ -6445,7 +5823,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class paidReactionPrivacyPeer extends PaidReactionPrivacy {
         public static final int constructor = -596837136;
 
@@ -6461,7 +5839,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class resaleStarGifts extends TLObject {
         public static final int constructor = 1330206437;
         public static final int constructor_layer238 = -1803939105;
@@ -6477,30 +5855,29 @@ public class TL_stars {
         public ArrayList<TLRPC.User> users = new ArrayList<>();
 
         public static resaleStarGifts TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (resaleStarGifts) TLObject.TLdeserialize(resaleStarGifts.class, (1330206437 == i || -1803939105 == i) ? new resaleStarGifts() : null, inputSerializedData, i, z);
+            return (resaleStarGifts) TLObject.TLdeserialize((Class<resaleStarGifts>) resaleStarGifts.class, (1330206437 == i || -1803939105 == i) ? new resaleStarGifts() : null, inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.gifts = Vector.deserialize(inputSerializedData, new r0c((byte) 23), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new dld((byte) 14), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            byte b = 21;
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new r0c(b), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
                 this.attributes_hash = inputSerializedData.readInt64(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.counters = Vector.deserialize(inputSerializedData, new r0c((byte) 26), z);
+                this.counters = Vector.deserialize(inputSerializedData, new dld((byte) 15), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.unlisted_count = inputSerializedData.readInt32(z);
             }
-            this.users = Vector.deserialize(inputSerializedData, new b0c(b), z);
+            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6527,7 +5904,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeBackdrop extends StarGiftAttribute {
         public static final int constructor = -1624963868;
         public int backdrop_id;
@@ -6544,7 +5921,7 @@ public class TL_stars {
             this.edge_color = inputSerializedData.readInt32(z);
             this.pattern_color = inputSerializedData.readInt32(z);
             this.text_color = inputSerializedData.readInt32(z);
-            this.rarity = StarGiftAttributeRarity.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.rarity = z8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6560,7 +5937,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeBackdrop_layer202 extends starGiftAttributeBackdrop {
         public static final int constructor = -1809377438;
 
@@ -6571,9 +5948,9 @@ public class TL_stars {
             this.edge_color = inputSerializedData.readInt32(z);
             this.pattern_color = inputSerializedData.readInt32(z);
             this.text_color = inputSerializedData.readInt32(z);
-            TL_starGiftAttributeRarity tL_starGiftAttributeRarity = new TL_starGiftAttributeRarity();
-            this.rarity = tL_starGiftAttributeRarity;
-            tL_starGiftAttributeRarity.permille = inputSerializedData.readInt32(z);
+            a9c a9cVar = new a9c();
+            this.rarity = a9cVar;
+            a9cVar.permille = inputSerializedData.readInt32(z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_stars.starGiftAttributeBackdrop, org.telegram.tgnet.TLObject
@@ -6584,16 +5961,16 @@ public class TL_stars {
             outputSerializedData.writeInt32(this.edge_color);
             outputSerializedData.writeInt32(this.pattern_color);
             outputSerializedData.writeInt32(this.text_color);
-            StarGiftAttributeRarity starGiftAttributeRarity = this.rarity;
-            if (starGiftAttributeRarity instanceof TL_starGiftAttributeRarity) {
-                outputSerializedData.writeInt32(((TL_starGiftAttributeRarity) starGiftAttributeRarity).permille);
+            z8c z8cVar = this.rarity;
+            if (z8cVar instanceof a9c) {
+                outputSerializedData.writeInt32(((a9c) z8cVar).permille);
             } else {
                 outputSerializedData.writeInt32(0);
             }
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeBackdrop_layer221 extends starGiftAttributeBackdrop {
         public static final int constructor = -650279524;
 
@@ -6605,9 +5982,9 @@ public class TL_stars {
             this.edge_color = inputSerializedData.readInt32(z);
             this.pattern_color = inputSerializedData.readInt32(z);
             this.text_color = inputSerializedData.readInt32(z);
-            TL_starGiftAttributeRarity tL_starGiftAttributeRarity = new TL_starGiftAttributeRarity();
-            this.rarity = tL_starGiftAttributeRarity;
-            tL_starGiftAttributeRarity.permille = inputSerializedData.readInt32(z);
+            a9c a9cVar = new a9c();
+            this.rarity = a9cVar;
+            a9cVar.permille = inputSerializedData.readInt32(z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_stars.starGiftAttributeBackdrop, org.telegram.tgnet.TLObject
@@ -6619,23 +5996,23 @@ public class TL_stars {
             outputSerializedData.writeInt32(this.edge_color);
             outputSerializedData.writeInt32(this.pattern_color);
             outputSerializedData.writeInt32(this.text_color);
-            StarGiftAttributeRarity starGiftAttributeRarity = this.rarity;
-            if (starGiftAttributeRarity instanceof TL_starGiftAttributeRarity) {
-                outputSerializedData.writeInt32(((TL_starGiftAttributeRarity) starGiftAttributeRarity).permille);
+            z8c z8cVar = this.rarity;
+            if (z8cVar instanceof a9c) {
+                outputSerializedData.writeInt32(((a9c) z8cVar).permille);
             } else {
                 outputSerializedData.writeInt32(0);
             }
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeCounter extends TLObject {
         public static int constructor = 783398488;
         public StarGiftAttributeId attribute;
         public int count;
 
         public static starGiftAttributeCounter TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (starGiftAttributeCounter) TLObject.TLdeserialize(starGiftAttributeCounter.class, constructor != i ? null : new starGiftAttributeCounter(), inputSerializedData, i, z);
+            return (starGiftAttributeCounter) TLObject.TLdeserialize((Class<starGiftAttributeCounter>) starGiftAttributeCounter.class, constructor != i ? null : new starGiftAttributeCounter(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6652,7 +6029,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeIdBackdrop extends StarGiftAttributeId {
         public static final int constructor = 520210263;
 
@@ -6668,7 +6045,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeIdModel extends StarGiftAttributeId {
         public static final int constructor = 1219145276;
 
@@ -6684,7 +6061,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeIdPattern extends StarGiftAttributeId {
         public static final int constructor = 1242965043;
 
@@ -6700,7 +6077,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeModel extends StarGiftAttribute {
         public static final int constructor = 1448235490;
         public TLRPC.Document document;
@@ -6711,7 +6088,7 @@ public class TL_stars {
             this.flags = inputSerializedData.readInt32(z);
             this.name = inputSerializedData.readString(z);
             this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.rarity = StarGiftAttributeRarity.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.rarity = z8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6725,7 +6102,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeModel_layer221 extends starGiftAttributeModel {
         public static final int constructor = 970559507;
 
@@ -6733,9 +6110,9 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.name = inputSerializedData.readString(z);
             this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            TL_starGiftAttributeRarity tL_starGiftAttributeRarity = new TL_starGiftAttributeRarity();
-            this.rarity = tL_starGiftAttributeRarity;
-            tL_starGiftAttributeRarity.permille = inputSerializedData.readInt32(z);
+            a9c a9cVar = new a9c();
+            this.rarity = a9cVar;
+            a9cVar.permille = inputSerializedData.readInt32(z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_stars.starGiftAttributeModel, org.telegram.tgnet.TLObject
@@ -6743,16 +6120,16 @@ public class TL_stars {
             outputSerializedData.writeInt32(constructor);
             outputSerializedData.writeString(this.name);
             this.document.serializeToStream(outputSerializedData);
-            StarGiftAttributeRarity starGiftAttributeRarity = this.rarity;
-            if (starGiftAttributeRarity instanceof TL_starGiftAttributeRarity) {
-                outputSerializedData.writeInt32(((TL_starGiftAttributeRarity) starGiftAttributeRarity).permille);
+            z8c z8cVar = this.rarity;
+            if (z8cVar instanceof a9c) {
+                outputSerializedData.writeInt32(((a9c) z8cVar).permille);
             } else {
                 outputSerializedData.writeInt32(0);
             }
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeOriginalDetails extends StarGiftAttribute {
         public static final int constructor = -524291476;
         public int date;
@@ -6790,7 +6167,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributeOriginalDetails_layer197 extends starGiftAttributeOriginalDetails {
         public static final int constructor = -1070837941;
 
@@ -6827,7 +6204,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributePattern extends StarGiftAttribute {
         public static final int constructor = 1315997162;
         public TLRPC.Document document;
@@ -6836,7 +6213,7 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.name = inputSerializedData.readString(z);
             this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.rarity = StarGiftAttributeRarity.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.rarity = z8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6848,7 +6225,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftAttributePattern_layer221 extends starGiftAttributePattern {
         public static final int constructor = 330104601;
 
@@ -6856,9 +6233,9 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.name = inputSerializedData.readString(z);
             this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            TL_starGiftAttributeRarity tL_starGiftAttributeRarity = new TL_starGiftAttributeRarity();
-            this.rarity = tL_starGiftAttributeRarity;
-            tL_starGiftAttributeRarity.permille = inputSerializedData.readInt32(z);
+            a9c a9cVar = new a9c();
+            this.rarity = a9cVar;
+            a9cVar.permille = inputSerializedData.readInt32(z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_stars.starGiftAttributePattern, org.telegram.tgnet.TLObject
@@ -6866,55 +6243,27 @@ public class TL_stars {
             outputSerializedData.writeInt32(constructor);
             outputSerializedData.writeString(this.name);
             this.document.serializeToStream(outputSerializedData);
-            StarGiftAttributeRarity starGiftAttributeRarity = this.rarity;
-            if (starGiftAttributeRarity instanceof TL_starGiftAttributeRarity) {
-                outputSerializedData.writeInt32(((TL_starGiftAttributeRarity) starGiftAttributeRarity).permille);
+            z8c z8cVar = this.rarity;
+            if (z8cVar instanceof a9c) {
+                outputSerializedData.writeInt32(((a9c) z8cVar).permille);
             } else {
                 outputSerializedData.writeInt32(0);
             }
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    /* loaded from: classes3.dex */
-    public static final class starGiftDepositPayload extends TLObject {
-        public static final int constructor = 1918612715;
-        public long amount;
-        public String nft_address;
-        public byte[] payload;
-
-        public static starGiftDepositPayload TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (starGiftDepositPayload) TLObject.TLdeserialize(starGiftDepositPayload.class, 1918612715 != i ? null : new starGiftDepositPayload(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.nft_address = inputSerializedData.readString(z);
-            this.payload = inputSerializedData.readByteArray(z);
-            this.amount = inputSerializedData.readInt64(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeString(this.nft_address);
-            outputSerializedData.writeByteArray(this.payload);
-            outputSerializedData.writeInt64(this.amount);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class starGiftUpgradeAttributes extends TLObject {
         public static final int constructor = 1187439471;
         public ArrayList<StarGiftAttribute> attributes = new ArrayList<>();
 
         public static starGiftUpgradeAttributes TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (starGiftUpgradeAttributes) TLObject.TLdeserialize(starGiftUpgradeAttributes.class, 1187439471 != i ? null : new starGiftUpgradeAttributes(), inputSerializedData, i, z);
+            return (starGiftUpgradeAttributes) TLObject.TLdeserialize((Class<starGiftUpgradeAttributes>) starGiftUpgradeAttributes.class, 1187439471 != i ? null : new starGiftUpgradeAttributes(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.attributes = Vector.deserialize(inputSerializedData, (Vector.TLDeserializer) new r0c((byte) 21), false);
+            this.attributes = Vector.deserialize(inputSerializedData, (Vector.TLDeserializer) new dld((byte) 10), false);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6924,24 +6273,24 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     /* loaded from: classes3.dex */
     public static class starGiftUpgradePreview extends TLObject {
         public static final int constructor = 1038213101;
         public ArrayList<StarGiftAttribute> sample_attributes = new ArrayList<>();
-        public ArrayList<StarGiftUpgradePrice> prices = new ArrayList<>();
-        public ArrayList<StarGiftUpgradePrice> next_prices = new ArrayList<>();
+        public ArrayList<g9c> prices = new ArrayList<>();
+        public ArrayList<g9c> next_prices = new ArrayList<>();
 
         public static starGiftUpgradePreview TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (starGiftUpgradePreview) TLObject.TLdeserialize(starGiftUpgradePreview.class, 1038213101 != i ? null : new starGiftUpgradePreview(), inputSerializedData, i, z);
+            return (starGiftUpgradePreview) TLObject.TLdeserialize((Class<starGiftUpgradePreview>) starGiftUpgradePreview.class, 1038213101 != i ? null : new starGiftUpgradePreview(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.sample_attributes = Vector.deserialize(inputSerializedData, new r0c((byte) 21), z);
-            byte b = 27;
-            this.prices = Vector.deserialize(inputSerializedData, new r0c(b), z);
-            this.next_prices = Vector.deserialize(inputSerializedData, new r0c(b), z);
+            this.sample_attributes = Vector.deserialize(inputSerializedData, new dld((byte) 10), z);
+            byte b = 16;
+            this.prices = Vector.deserialize(inputSerializedData, new dld(b), z);
+            this.next_prices = Vector.deserialize(inputSerializedData, new dld(b), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -6953,154 +6302,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    /* loaded from: classes3.dex */
-    public static final class starGiftWithdrawalUrl extends TLObject {
-        public static final int constructor = -2069218660;
-        public String url;
-
-        public static starGiftWithdrawalUrl TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (starGiftWithdrawalUrl) TLObject.TLdeserialize(starGiftWithdrawalUrl.class, -2069218660 != i ? null : new starGiftWithdrawalUrl(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.url = inputSerializedData.readString(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeString(this.url);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class unlistedStarGifts extends TLObject {
-        public static final int constructor = -16212822;
-        public int count;
-        public int flags;
-        public String next_offset;
-        public ArrayList<StarGift> gifts = new ArrayList<>();
-        public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-        public ArrayList<TLRPC.User> users = new ArrayList<>();
-
-        public static unlistedStarGifts TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (unlistedStarGifts) TLObject.TLdeserialize(unlistedStarGifts.class, -16212822 != i ? null : new unlistedStarGifts(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.flags = inputSerializedData.readInt32(z);
-            this.count = inputSerializedData.readInt32(z);
-            this.gifts = Vector.deserialize(inputSerializedData, new r0c((byte) 23), z);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.next_offset = inputSerializedData.readString(z);
-            }
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.next_offset != null);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt32(this.count);
-            Vector.serialize(outputSerializedData, this.gifts);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.next_offset);
-            }
-            Vector.serialize(outputSerializedData, this.chats);
-            Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_changeStarsSubscription extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -948500360;
-        public Boolean canceled;
-        public int flags;
-        public TLRPC.InputPeer peer;
-        public String subscription_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.canceled != null);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.subscription_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeBool(this.canceled.booleanValue());
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftAttributeRarityEpic extends StarGiftAttributeRarity {
-        public static final int constructor = 2029777832;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftAttributeRarityLegendary extends StarGiftAttributeRarity {
-        public static final int constructor = -822614104;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftAttributeRarityRare extends StarGiftAttributeRarity {
-        public static final int constructor = -259174037;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftAttributeRarityUncommon extends StarGiftAttributeRarity {
-        public static final int constructor = -607231095;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starGiftAuctionStateNotModified extends StarGiftAuctionState {
         public static final int constructor = -30197422;
 
@@ -7114,21 +6316,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_starGiftsNotModified extends StarGifts {
-        public static final int constructor = -1551326360;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeerAPI extends StarsTransactionPeer {
         public static final int constructor = -110658899;
 
@@ -7142,7 +6330,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeerAds extends StarsTransactionPeer {
         public static final int constructor = 1617438738;
 
@@ -7156,7 +6344,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeerAppStore extends StarsTransactionPeer {
         public static final int constructor = -1269320843;
 
@@ -7170,7 +6358,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeerFragment extends StarsTransactionPeer {
         public static final int constructor = -382740222;
 
@@ -7184,7 +6372,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeerPlayMarket extends StarsTransactionPeer {
         public static final int constructor = 2069236235;
 
@@ -7198,7 +6386,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeerPremiumBot extends StarsTransactionPeer {
         public static final int constructor = 621656824;
 
@@ -7212,7 +6400,7 @@ public class TL_stars {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_starsTransactionPeerUnsupported extends StarsTransactionPeer {
         public static final int constructor = -1779253276;
 

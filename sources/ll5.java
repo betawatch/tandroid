@@ -1,17 +1,90 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ll5 extends co5 {
-    @Override // co5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (cn.S1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+public final class ll5 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public ImageView g;
+
+    public ll5() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = 1.0f;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(1.5f));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        canvas.drawCircle(centerX, centerY, an.M(10.0f), this.a);
+        int i = this.f ? -1147527 : -1;
+        Paint paint = this.b;
+        paint.setColor(i);
+        paint.setAlpha((int) (this.d * 255.0f));
+        canvas.drawCircle(centerX, centerY, an.M(5.0f), paint);
+        if (this.f) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.c;
+            if (j > 17) {
+                j = 17;
+            }
+            this.c = elapsedRealtime;
+            boolean z = this.e;
+            if (!z) {
+                float f = (j / 2000.0f) + this.d;
+                this.d = f;
+                if (f >= 1.0f) {
+                    this.d = 1.0f;
+                    this.e = true;
+                }
+            } else if (z) {
+                float f2 = this.d - (j / 2000.0f);
+                this.d = f2;
+                if (f2 < 0.5f) {
+                    this.d = 0.5f;
+                    this.e = false;
+                }
+            }
+            this.g.invalidate();
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

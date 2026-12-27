@@ -1,44 +1,60 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class oyc implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ xg8 c;
+public final class oyc extends TLMethod {
+    public ArrayList<TLRPC.InputUser> admins = new ArrayList<>();
+    public TLRPC.InputChannel channel;
+    public z1c events_filter;
+    public int flags;
+    public int limit;
+    public long max_id;
+    public long min_id;
+    public String q;
 
-    public oyc(xg8 xg8Var, View view) {
-        this.c = xg8Var;
-        h8b h8bVar = new h8b((Object) view, (pt4) h8b.p, 0.0f);
-        xg8Var.c = h8bVar;
-        h8bVar.m.a(1.0f);
-        ((h8b) xg8Var.c).m.b(350.0f);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        nic nicVar;
+        if (-309659827 != i) {
+            nicVar = null;
+        } else {
+            nicVar = new nic();
+            nicVar.events = new ArrayList<>();
+            nicVar.chats = new ArrayList<>();
+            nicVar.users = new ArrayList<>();
+        }
+        return (nic) TLObject.TLdeserialize("channels.adminLogResults", nicVar, inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        Point point = cn.q;
-        boolean z = point.x > point.y;
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.getAdminLog";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(870184064);
+        int flag = TLObject.setFlag(this.flags, 1, this.events_filter != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.q);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.events_filter.serializeToStream(outputSerializedData);
         }
-        if (i6 == 0 || i6 == i2 || this.b) {
-            this.b = false;
-            return;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.admins);
         }
-        xg8 xg8Var = this.c;
-        ((h8b) xg8Var.c).d();
-        if (view.getVisibility() != 0) {
-            view.setTranslationY(0.0f);
-            return;
-        }
-        ((h8b) xg8Var.c).m.i = 0.0d;
-        view.setTranslationY((i6 - i2) + 0.0f);
-        ((h8b) xg8Var.c).h();
+        outputSerializedData.writeInt64(this.max_id);
+        outputSerializedData.writeInt64(this.min_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

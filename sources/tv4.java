@@ -2,23 +2,18 @@
 
 import org.telegram.tgnet.TLObject;
 
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tv4 extends w13 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ at4 c;
-    public qv4 d;
+public final class tv4 extends q13 {
+    public zp9 a;
+    public rv4 b;
+    public /* synthetic */ Object c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tv4(at4 at4Var, v13 v13Var) {
-        super(v13Var);
-        this.c = at4Var;
-    }
-
-    @Override // ki0
+    @Override // hi0
     public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.e(null, this);
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return vug.b(null, this);
     }
 }

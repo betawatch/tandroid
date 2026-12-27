@@ -1,36 +1,65 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sha extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final /* synthetic */ Integer b;
-    public final /* synthetic */ xia c;
+public final /* synthetic */ class sha implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pja b;
 
-    public sha(xia xiaVar, Integer num) {
-        this.c = xiaVar;
-        this.b = num;
+    public /* synthetic */ sha(pja pjaVar, byte b) {
+        this.a = b;
+        this.b = pjaVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        xia xiaVar = this.c;
-        byte b = xiaVar.h1;
-        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + cn.M(20.0f);
-        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean l = xiaVar.l();
-        Rect rect = this.a;
-        if (l) {
-            rect.set((int) ((width - (xiaVar.e1 * width)) + view.getPaddingLeft()), (int) pl4.z(1.0f, xiaVar.f1, cn.M(b), pl4.z(1.0f, xiaVar.f1, height, view.getPaddingTop())), (int) (((width2 - width) * xiaVar.e1) + view.getPaddingLeft() + width), (int) pl4.z(1.0f, xiaVar.f1, cn.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((width - (xiaVar.e1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * xiaVar.e1) + view.getPaddingLeft() + width), (int) ((height * xiaVar.f1) + view.getPaddingTop()));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pja pjaVar = this.b;
+        switch (b) {
+            case 0:
+                pjaVar.getClass();
+                pjaVar.D(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                kia kiaVar = pjaVar.e0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pjaVar.setTranslationY((1.0f - floatValue) * an.M(8.0f));
+                View view = pjaVar.q0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
+                }
+                ga2 ga2Var = pjaVar.r0;
+                if (ga2Var != null) {
+                    ga2Var.setAlpha(floatValue * floatValue);
+                }
+                kiaVar.setAlpha(floatValue);
+                kiaVar.invalidate();
+                pjaVar.invalidate();
+                break;
+            case 2:
+                pjaVar.k();
+                break;
+            default:
+                View view2 = pjaVar.x0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int s = ord.s(ord.u0(ord.A8, pjaVar.d1), gr2.p(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = pjaVar.q0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                }
+                ga2 ga2Var2 = pjaVar.r0;
+                if (ga2Var2 != null) {
+                    ga2Var2.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                    break;
+                }
+                break;
         }
-        outline.setRoundRect(rect, cn.M(12.0f));
     }
 }

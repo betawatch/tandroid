@@ -1,34 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class nzb extends t58 {
-    public final /* synthetic */ ozb C0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nzb(ozb ozbVar, Context context) {
-        super(13, null, context);
-        this.C0 = ozbVar;
-    }
-
-    @Override // t58, android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = d7c.v0(null, d7c.d5, false);
-        ozb ozbVar = this.C0;
-        Paint paint = ozbVar.e;
-        if (v0 != ozbVar.a) {
-            ozbVar.a = v0;
-            setTextColor(v0);
-        }
-        super.onDraw(canvas);
-        float M = cn.M(31.0f);
-        paint.setColor(d7c.v0(null, d7c.b7, false));
-        canvas.drawLine(cn.M(2.0f), M, getMeasuredWidth() - cn.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - cn.M(31.0f);
-        canvas.drawLine(cn.M(2.0f), measuredHeight, getMeasuredWidth() - cn.M(2.0f), measuredHeight, paint);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class nzb extends b86 {
+    @Override // n86
+    public final boolean m(Throwable th) {
+        return false;
     }
 }

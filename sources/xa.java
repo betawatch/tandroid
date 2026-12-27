@@ -2,42 +2,42 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa implements we, axc {
+public final /* synthetic */ class xa implements ve, ohe {
     public final /* synthetic */ ib a;
 
     public /* synthetic */ xa(ib ibVar) {
         this.a = ibVar;
     }
 
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        wu wuVar;
-        yrc yrcVar = (yrc) obj;
-        boolean J = yrcVar.J(ab.class);
+    @Override // ohe
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        uu uuVar;
+        lce lceVar = (lce) obj;
+        boolean J = lceVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = yrcVar.m.toString();
-            se seVar = ibVar.P;
-            if (seVar != null) {
-                seVar.a(charSequence);
+            String charSequence = lceVar.m.toString();
+            vo7 vo7Var = ibVar.P;
+            if (vo7Var != null) {
+                vo7Var.a(charSequence);
                 return;
             }
             return;
         }
-        if (!yrcVar.J(eb.class) || (wuVar = ibVar.R) == null) {
+        if (!lceVar.J(eb.class) || (uuVar = ibVar.R) == null) {
             return;
         }
         try {
-            wuVar.a(ib.a((qh7) yrcVar.I));
+            uuVar.a(ib.a((vh7) lceVar.I));
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // ve
+    public final void o(df dfVar, int i) {
         ib ibVar = this.a;
         ibVar.getContext().getSharedPreferences("webhistory", 0).edit().remove("queries_json").apply();
         ibVar.x.j3.O(true);

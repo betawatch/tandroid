@@ -1,125 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
 import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class y55 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    private final Path e;
-    private final Path f;
-    public final PathMeasure h;
-    public float n;
-    public boolean r;
-    public float s;
-    public ValueAnimator w;
+    public final /* synthetic */ d65 a;
 
-    public y55(Context context, z6c z6cVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y55(d65 d65Var, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        this.e = new Path();
-        this.f = new Path();
-        this.h = new PathMeasure();
-        this.n = -1.0f;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(cn.M(1.4f));
-        paint.setColor(mr2.f(0.15f, d7c.u0(d7c.u6, z6cVar), d7c.u0(d7c.X5, z6cVar)));
-        paint2.setColor(d7c.u0(d7c.xi, z6cVar));
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(cn.M(1.6f));
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setStrokeJoin(Paint.Join.ROUND);
-        paint3.setColor(d7c.u0(d7c.Bi, z6cVar));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.r == z && (z2 || this.w == null)) {
-            return;
-        }
-        this.r = z;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.w = null;
-        }
-        if (!z2 || !isAttachedToWindow()) {
-            this.s = z ? 1.0f : 0.0f;
-            invalidate();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new lh4(this, (byte) 14));
-        this.w.addListener(new qo4(this, (byte) 4));
-        this.w.setDuration(200L);
-        this.w.setInterpolator(k93.g);
-        this.w.start();
+        this.a = d65Var;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        float min = Math.min(1.0f, this.s / 0.6f);
-        float j = yw2.j(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
-        RectF rectF = this.d;
-        if (min < 1.0f) {
-            Paint paint = this.a;
-            float strokeWidth = paint.getStrokeWidth() / 2.0f;
-            f = 0.6f;
-            rectF.set(strokeWidth, strokeWidth, width - strokeWidth, height - strokeWidth);
-            paint.setAlpha((int) ((1.0f - min) * 255.0f));
-            canvas.drawRoundRect(rectF, cn.M(5.0f) - strokeWidth, cn.M(5.0f) - strokeWidth, paint);
-        } else {
-            f = 0.6f;
-        }
-        if (min > 0.0f) {
-            float interpolation = (k93.k.getInterpolation(min) * 0.4f) + f;
-            canvas.save();
-            canvas.scale(interpolation, interpolation, width / 2.0f, height / 2.0f);
-            Paint paint2 = this.b;
-            paint2.setAlpha((int) (min * 255.0f));
-            rectF.set(0.0f, 0.0f, width, height);
-            canvas.drawRoundRect(rectF, cn.M(5.0f), cn.M(5.0f), paint2);
-            canvas.restore();
-        }
-        if (j > 0.0f) {
-            float f2 = this.n;
-            PathMeasure pathMeasure = this.h;
-            if (f2 != width) {
-                this.n = width;
-                float f3 = width / 18.0f;
-                this.e.rewind();
-                this.e.moveTo(4.5f * f3, 9.3f * f3);
-                this.e.lineTo(7.6f * f3, 12.3f * f3);
-                this.e.lineTo(13.6f * f3, f3 * 6.2f);
-                pathMeasure.setPath(this.e, false);
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = d65.U1;
+        d65 d65Var = this.a;
+        ArrayList arrayList = d65Var.m1;
+        cw cwVar = d65Var.q1;
+        int measuredHeight = cwVar.getMeasuredHeight();
+        int i4 = 0;
+        if (measuredHeight > 0) {
+            if (arrayList.isEmpty()) {
+                M = 0;
+            } else {
+                M = an.M(44.0f) * (arrayList.size() + 1);
             }
-            this.f.rewind();
-            pathMeasure.getSegment(0.0f, pathMeasure.getLength() * j, this.f, true);
-            canvas.drawPath(this.f, this.c);
+            i4 = Math.max(0, (((measuredHeight + d65Var.C1) - cwVar.getPaddingTop()) - M) - cwVar.getPaddingBottom());
         }
-    }
-
-    public void setChecked(boolean z) {
-        a(z, false);
+        setMeasuredDimension(size, i4);
     }
 }

@@ -1,24 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class on2 extends c4 {
-    public static final Parcelable.Creator<on2> CREATOR = new e61((byte) 9);
-    public final boolean a;
+public final class on2 {
+    public static final on2 a;
+    public static final /* synthetic */ on2[] b;
 
-    public on2(boolean z) {
-        this.a = z;
+    /* JADX INFO: Fake field, exist only in values array */
+    on2 EF0;
+
+    static {
+        on2 on2Var = new on2("UNKNOWN", 0);
+        on2 on2Var2 = new on2("ANDROID_FIREBASE", 1);
+        a = on2Var2;
+        b = new on2[]{on2Var, on2Var2};
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        nlf.s(parcel, r);
+    public static on2 valueOf(String str) {
+        return (on2) Enum.valueOf(on2.class, str);
+    }
+
+    public static on2[] values() {
+        return (on2[]) b.clone();
     }
 }

@@ -1,38 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class drc implements we {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lrc b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    public /* synthetic */ drc(lrc lrcVar, byte b) {
-        this.a = b;
-        this.b = lrcVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class drc extends TLObject {
+    public ArrayList<TL_wallet.walletUserAddress> addresses;
+    public ArrayList<TLRPC.User> users;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.userAddresses";
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        lrc lrcVar = this.b;
-        switch (b) {
-            case 0:
-                lrcVar.finishFragment();
-                break;
-            case 1:
-                lrcVar.J0();
-                lrcVar.finishFragment();
-                break;
-            case 2:
-                lrcVar.U = "";
-                lrcVar.M0(false);
-                break;
-            case 3:
-                lrcVar.p0();
-                break;
-            default:
-                lrcVar.w0();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.addresses = Vector.deserialize(inputSerializedData, new npc((byte) 14), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1836156075);
+        Vector.serialize(outputSerializedData, this.addresses);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

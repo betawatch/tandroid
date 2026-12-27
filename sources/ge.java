@@ -6,29 +6,29 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ge implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ef b;
+    public final /* synthetic */ df b;
 
-    public /* synthetic */ ge(ef efVar, byte b) {
+    public /* synthetic */ ge(df dfVar, byte b) {
         this.a = b;
-        this.b = efVar;
+        this.b = dfVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ef efVar = this.b;
+        df dfVar = this.b;
         switch (b) {
             case 0:
-                efVar.dismiss();
+                dfVar.dismiss();
                 break;
             case 1:
-                if (!efVar.isShowing()) {
+                if (!dfVar.isShowing()) {
                     try {
-                        efVar.show();
+                        dfVar.show();
                         break;
                     } catch (Exception unused) {
                         return;
@@ -36,37 +36,37 @@ public final /* synthetic */ class ge implements Runnable {
                 }
                 break;
             case 2:
-                int i = ef.n1;
-                efVar.c();
+                int i = df.n1;
+                dfVar.c();
                 break;
             case 3:
                 try {
-                    efVar.dismiss();
+                    dfVar.dismiss();
                     break;
                 } catch (Exception e) {
-                    rk4.g(e, true);
+                    mk4.g(e, true);
                     return;
                 }
             case 4:
-                efVar.dismiss();
+                dfVar.dismiss();
                 break;
             case 5:
-                efVar.dismiss();
+                dfVar.dismiss();
                 break;
             case 6:
                 ConcurrentHashMap concurrentHashMap = MediaController.N1;
                 try {
-                    efVar.dismiss();
+                    dfVar.dismiss();
                     break;
                 } catch (Exception e2) {
-                    rk4.g(e2, true);
+                    mk4.g(e2, true);
                     return;
                 }
             default:
-                efVar.dismiss();
+                dfVar.dismiss();
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    u51 Q = b61.b0(T).Q(R.raw.error, 36, uo6.M0(2131748191, null));
+                    q51 Q = x51.b0(T).Q(R.raw.error, 36, qo6.M0(2131748191, null));
                     Q.u = true;
                     Q.j();
                     break;

@@ -1,101 +1,64 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ip7 implements a38 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ zp7 e;
+    public final /* synthetic */ kq7 f;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ip7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
-
-    public ip7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ip7(kq7 kq7Var, int i, int i2, int i3, long j, zp7 zp7Var) {
+        this.f = kq7Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = zp7Var;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) cq7.w1(k5Var.a).W.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.X0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.w2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
-        TLRPC.Chat O0;
-        int i = k5Var.a;
-        if (!cq7.w1(i).H2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
-                    cq7 w1 = cq7.w1(i);
-                    h03 r = h03.r(i);
-                    if ((this.g & 32) == 0 || !w1.t2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
-                        }
-                        if (j > 0) {
-                            TLRPC.User b2 = w1.b2(Long.valueOf(j));
-                            if (b2 != null) {
-                                if (!b2.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (O0 = w1.O0(Long.valueOf(-j))) != null) {
-                            if (fh2.Y(O0)) {
-                                int i2 = this.g;
-                                int i3 = cq7.B5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (fh2.X(i, O0) || (!fh2.T(O0) || O0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
-                    }
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = e38.H;
+        zp7 zp7Var = this.e;
+        int i4 = this.a;
+        kq7 kq7Var = this.f;
+        int i5 = e38.G;
+        if (i != i5 || ((Integer) objArr[0]).intValue() != i4) {
+            if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
+                kq7Var.getNotificationCenter().n(this, i5);
+                kq7Var.getNotificationCenter().n(this, i3);
+                if (zp7Var != null) {
+                    zp7Var.a();
+                    return;
                 }
+                return;
             }
-            return true;
+            return;
         }
-        return false;
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = cq7.A5;
-        return (i & 512) > 0;
-    }
-
-    public final boolean d() {
-        return this.a == 0;
-    }
-
-    public final boolean e() {
-        if (!c()) {
-            return false;
+        int intValue = ((Integer) objArr[1]).intValue();
+        boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
+        boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
+        int intValue2 = ((Integer) objArr[4]).intValue();
+        byte b = this.b;
+        if (intValue >= b / 2 || booleanValue2 || !booleanValue) {
+            kq7Var.getNotificationCenter().n(this, i5);
+            kq7Var.getNotificationCenter().n(this, i3);
+            if (zp7Var != null) {
+                zp7Var.b();
+                return;
+            }
+            return;
         }
-        int i = this.g;
-        int i2 = cq7.A5;
-        return (i & 1024) > 0;
+        int i6 = this.c;
+        long j = this.d;
+        if (i6 != 0) {
+            kq7Var.m3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+        } else {
+            kq7Var.m3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+        }
     }
 }

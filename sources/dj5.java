@@ -1,69 +1,13 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class dj5 extends yi9 {
-    public final /* synthetic */ ul5 r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dj5(ul5 ul5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.r = ul5Var;
-    }
-
+public final class dj5 extends View {
     @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        ul5 ul5Var = this.r;
-        byte b = ul5Var.y3;
-        accessibilityNodeInfo.setEnabled(b == 0 || b == 1);
-        if (ul5Var.y3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, uo6.M0(2131742738, null)));
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ul5 ul5Var = this.r;
-        ji5 ji5Var = ul5Var.p4;
-        ArrayList arrayList = ul5Var.R3;
-        if (motionEvent.getAction() == 0 && ul5Var.y3 == 0 && ul5Var.S2 != null) {
-            cn.h3(ji5Var, 300L);
-            ul5Var.J3 = true;
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (ul5Var.J3) {
-                cn.r(ji5Var);
-                ul5Var.J3 = false;
-            } else if (ul5Var.K3) {
-                cn.r(ul5Var.o4);
-                ul5Var.D1(0, true);
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, true, false);
-                    try {
-                        ul5Var.u1.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                }
-                arrayList.clear();
-                arrayList.addAll(ul5Var.Q3);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((um5) arrayList.get(i)).j(true);
-                }
-                ul5Var.K3 = false;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(obtain);
-                obtain.recycle();
-                return true;
-            }
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
     }
 }

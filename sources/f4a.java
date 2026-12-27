@@ -1,25 +1,30 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class f4a {
-    public static final AtomicLong c = new AtomicLong(1);
-    public final long a = c.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class f4a {
+    public static final bl3 a;
 
-    public final void a(String str, Throwable th) {
-        rk4.d(c() + str + ": " + th);
-        rk4.g(th, true);
+    static {
+        o96 o96Var = new o96();
+        ga0 ga0Var = ga0.a;
+        o96Var.c(f4a.class, ga0Var);
+        o96Var.c(cd0.class, ga0Var);
+        a = new bl3((Object) o96Var, (byte) 14);
     }
 
-    public final void b(String str) {
-        rk4.b(c().concat(str));
-    }
-
-    public final String c() {
-        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
+    public static cd0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
+        }
+        return new cd0(string, string2, string3, string4, j);
     }
 }

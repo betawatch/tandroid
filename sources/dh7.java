@@ -1,194 +1,165 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class dh7 {
-    public static final char[] a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class dh7 implements krd {
+    public final TextPaint a = new TextPaint();
+    public final TextPaint b = new TextPaint();
+    public final TextPaint c = new TextPaint();
+    public final era d = new era();
+    public final /* synthetic */ kd8 e;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public dh7(kd8 kd8Var) {
+        this.e = kd8Var;
+        for (int i : g19.G(3)) {
+            this.d.i(i).c.a(-16777216);
+        }
+        this.a.setTextSize(an.M(Math.max(16, pxa.S0) - 2));
+        this.b.setTextSize(an.M(Math.max(16, pxa.S0) - 2));
+        this.c.setTextSize(an.M(15.0f));
+        this.c.setTypeface(an.o());
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
+    @Override // krd
+    public final boolean a() {
+        return this.e.G0;
+    }
+
+    @Override // krd
+    public final ColorFilter b() {
+        return ord.p3;
+    }
+
+    @Override // krd
+    public final Paint c(String str) {
+        str.getClass();
+        switch (str) {
+            case "paintChatActionText2":
+                return this.b;
+            case "paintChatBotButton":
+                return this.c;
+            case "paintChatActionText":
+                return this.a;
+            default:
+                return ord.W0(str);
         }
     }
 
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                b(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                b(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        a(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
-                }
-                sb2.append(Character.toLowerCase(charAt));
-            }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            o81 o81Var = o81.c;
-            sb.append(cof.a(new o81(((String) obj).getBytes(i46.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof o81) {
-            sb.append(": \"");
-            sb.append(cof.a((o81) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof f45) {
-            sb.append(" {");
-            c((f45) obj, sb, i + 2);
-            sb.append("\n");
-            a(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        int i3 = i + 2;
-        b(sb, i3, "key", entry.getKey());
-        b(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        a(i, sb);
-        sb.append("}");
+    @Override // krd
+    public final era d() {
+        return this.d;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
-    
-        r13 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
-    
-        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
-    
-        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void c(f45 f45Var, StringBuilder sb, int i) {
-        int i2;
-        boolean booleanValue;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = f45Var.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
+    @Override // krd
+    public final boolean e() {
+        return pxa.B0;
+    }
+
+    @Override // krd
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override // krd
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // krd
+    public final Drawable getDrawable(String str) {
+        kd8 kd8Var = this.e;
+        dh7 dh7Var = kd8Var.I0;
+        if (str.equals("drawableMsgIn")) {
+            vg7 vg7Var = kd8Var.J0;
+            if (vg7Var != null) {
+                return vg7Var;
             }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
+            vg7 vg7Var2 = new vg7(0, false, false, dh7Var);
+            kd8Var.J0 = vg7Var2;
+            return vg7Var2;
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                b(sb, i, yw2.n(4, 0, substring), f45.e(method2, f45Var, new Object[0]));
-            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                b(sb, i, yw2.n(3, 0, substring), f45.e(method, f45Var, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object e = f45.e(method4, f45Var, new Object[0]);
-                    if (method5 == null) {
-                        booleanValue = true;
-                        if (e instanceof Boolean) {
-                            equals = !((Boolean) e).booleanValue();
-                        } else if (!(e instanceof Integer)) {
-                            if (!(e instanceof Float)) {
-                                if (!(e instanceof Double)) {
-                                    equals = e instanceof String ? e.equals("") : e instanceof o81 ? e.equals(o81.c) : !(e instanceof p3) ? false : false;
-                                }
-                            }
-                        }
-                        if (equals) {
-                            booleanValue = false;
-                        }
-                    } else {
-                        booleanValue = ((Boolean) f45.e(method5, f45Var, new Object[0])).booleanValue();
-                    }
-                    if (booleanValue) {
-                        b(sb, i, substring, e);
-                    }
-                }
+        if (str.equals("drawableMsgInSelected")) {
+            vg7 vg7Var3 = kd8Var.K0;
+            if (vg7Var3 != null) {
+                return vg7Var3;
             }
-            i2 = 3;
+            vg7 vg7Var4 = new vg7(0, false, true, dh7Var);
+            kd8Var.K0 = vg7Var4;
+            return vg7Var4;
         }
-        rtc rtcVar = f45Var.unknownFields;
-        if (rtcVar != null) {
-            for (int i4 = 0; i4 < rtcVar.a; i4++) {
-                b(sb, i, String.valueOf(rtcVar.b[i4] >>> 3), rtcVar.c[i4]);
+        if (str.equals("drawableMsgOut")) {
+            vg7 vg7Var5 = kd8Var.L0;
+            if (vg7Var5 != null) {
+                return vg7Var5;
             }
+            vg7 vg7Var6 = new vg7(0, true, false, dh7Var);
+            kd8Var.L0 = vg7Var6;
+            return vg7Var6;
         }
+        if (str.equals("drawableMsgOutSelected")) {
+            vg7 vg7Var7 = kd8Var.M0;
+            if (vg7Var7 != null) {
+                return vg7Var7;
+            }
+            vg7 vg7Var8 = new vg7(0, true, true, dh7Var);
+            kd8Var.M0 = vg7Var8;
+            return vg7Var8;
+        }
+        if (str.equals("drawableMsgInMedia")) {
+            vg7 vg7Var9 = kd8Var.N0;
+            if (vg7Var9 == null) {
+                vg7Var9 = new vg7(1, false, false, dh7Var);
+                kd8Var.N0 = vg7Var9;
+            }
+            vg7Var9.invalidateSelf();
+            return kd8Var.N0;
+        }
+        if (str.equals("drawableMsgInMediaSelected")) {
+            vg7 vg7Var10 = kd8Var.O0;
+            if (vg7Var10 != null) {
+                return vg7Var10;
+            }
+            vg7 vg7Var11 = new vg7(1, false, true, dh7Var);
+            kd8Var.O0 = vg7Var11;
+            return vg7Var11;
+        }
+        if (str.equals("drawableMsgOutMedia")) {
+            vg7 vg7Var12 = kd8Var.P0;
+            if (vg7Var12 != null) {
+                return vg7Var12;
+            }
+            vg7 vg7Var13 = new vg7(1, true, false, dh7Var);
+            kd8Var.P0 = vg7Var13;
+            return vg7Var13;
+        }
+        if (!str.equals("drawableMsgOutMediaSelected")) {
+            return ord.R0(str);
+        }
+        vg7 vg7Var14 = kd8Var.Q0;
+        if (vg7Var14 != null) {
+            return vg7Var14;
+        }
+        vg7 vg7Var15 = new vg7(1, true, true, dh7Var);
+        kd8Var.Q0 = vg7Var15;
+        return vg7Var15;
+    }
+
+    @Override // krd
+    public final int h(int i) {
+        return this.e.H0.get(i, ord.v0(null, i, false));
+    }
+
+    @Override // krd
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override // krd
+    public final void i(int i, int i2) {
     }
 }

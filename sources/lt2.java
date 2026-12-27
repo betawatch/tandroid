@@ -1,53 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class lt2 extends rh3 {
-    public final /* synthetic */ mt2 F;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public lt2(mt2 mt2Var) {
-        this.F = mt2Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lt2 implements us7, rs7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ a38 d;
+    public final /* synthetic */ Object e;
+
+    public /* synthetic */ lt2(df dfVar, e eVar, int i, long j, boolean z) {
+        this.d = dfVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // rh3
-    public final void M() {
-        mt2 mt2Var = this.F;
-        ot2 ot2Var = mt2Var.f;
-        int i = ot2.O1;
-        ot2Var.b.invalidate();
-        mt2Var.c.invalidate();
+    @Override // rs7
+    public final void p(boolean z) {
+        zp3 zp3Var = (zp3) this.d;
+        TLRPC.Chat chat = (TLRPC.Chat) this.e;
+        zp3Var.h4(this.a, this.b, chat, this.c, z);
     }
 
-    @Override // rh3
-    public final void O() {
-        mt2 mt2Var = this.F;
-        ot2 ot2Var = mt2Var.f;
-        int i = ot2.O1;
-        ot2Var.b.invalidate();
-        mt2Var.c.invalidate();
+    @Override // us7
+    public final void run(long j) {
+        df dfVar = (df) this.d;
+        e eVar = (e) this.e;
+        dfVar.dismiss();
+        if (j == 0) {
+            return;
+        }
+        kq7.w1(this.a).d3(-j, this.b, false, this.c, new y00((Object) eVar, j, (byte) 1));
     }
 
-    @Override // rh3
-    public final void P(vo9 vo9Var) {
-        mt2 mt2Var = this.F;
-        ot2 ot2Var = mt2Var.f;
-        int i = ot2.O1;
-        ot2Var.b.invalidate();
-        mt2Var.c.invalidate();
-        mt2Var.d.invalidate();
-    }
-
-    @Override // rh3
-    public final void Q() {
-        mt2 mt2Var = this.F;
-        ot2 ot2Var = mt2Var.f;
-        int i = ot2.O1;
-        ot2Var.b.invalidate();
-        mt2Var.c.invalidate();
-    }
-
-    @Override // o4b
-    public final boolean t(vo9 vo9Var) {
-        return true;
+    public /* synthetic */ lt2(zp3 zp3Var, int i, TLRPC.Chat chat, long j, boolean z) {
+        this.d = zp3Var;
+        this.a = i;
+        this.e = chat;
+        this.b = j;
+        this.c = z;
     }
 }

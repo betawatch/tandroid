@@ -1,75 +1,198 @@
 // default package
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rx3 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vx3 b;
+public final class rx3 {
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public File g;
 
-    public /* synthetic */ rx3(vx3 vx3Var, byte b) {
-        this.a = b;
-        this.b = vx3Var;
+    public rx3(int i) {
+        this.a = i;
+        if (this.e || this.f) {
+            return;
+        }
+        this.f = true;
+        nx3 nx3Var = new nx3(this, (byte) 0);
+        at7 b0 = at7.b0(i);
+        b0.a.b(new pn7((Object) b0, true, (Object) nx3Var, (byte) 18));
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        File file;
-        File file2;
-        byte b = this.a;
-        vx3 vx3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    crb a = ((ux3) arrayList.get(i)).a();
-                    if ((a.v() || ((file = a.L) != null && file.exists())) && currentTimeMillis - a.d <= 604800000) {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
-                    } else {
-                        arrayList3.add(a);
-                    }
-                }
-                vx3Var.c(arrayList3);
-                vx3Var.f = false;
-                vx3Var.e = true;
-                uob S1 = cq7.w1(vx3Var.a).S1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    tob tobVar = new tob(S1, (crb) obj2);
-                    S1.c(tobVar.N, tobVar, S1.b, false);
-                }
-                v28.f(S1.a).k(v28.E5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                vx3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    crb a2 = ((ux3) arrayList5.get(i3)).a();
-                    if ((a2.v() || ((file2 = a2.L) != null && file2.exists())) && (!a2.g ? currentTimeMillis2 - a2.d <= 604800000 : currentTimeMillis2 <= a2.J)) {
-                        vx3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
-                    } else {
-                        arrayList7.add(a2);
-                    }
-                }
-                vx3Var.c(arrayList7);
-                vx3Var.d = false;
-                vx3Var.c = true;
-                v28.f(vx3Var.a).k(v28.H5, new Object[0]);
-                break;
+    public final void a(qx3 qx3Var) {
+        String str;
+        StringBuilder sb;
+        long j;
+        int i = this.a;
+        at7 b0 = at7.b0(i);
+        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
+        sb2.append(qx3Var.a);
+        sb2.append(" (edit=");
+        sb2.append(qx3Var.G);
+        if (qx3Var.G) {
+            StringBuilder sb3 = new StringBuilder(", storyId=");
+            sb3.append(qx3Var.H);
+            sb3.append(", ");
+            if (qx3Var.J != 0) {
+                sb = new StringBuilder("documentId=");
+                j = qx3Var.J;
+            } else {
+                sb = new StringBuilder("photoId=");
+                j = qx3Var.K;
+            }
+            sb.append(j);
+            sb3.append(sb.toString());
+            sb3.append(", expireDate=");
+            sb3.append(qx3Var.L);
+            str = sb3.toString();
+        } else {
+            str = "";
         }
+        sb2.append(str);
+        sb2.append(", now=");
+        sb2.append(System.currentTimeMillis());
+        sb2.append(")");
+        mk4.b(sb2.toString());
+        b0.a.b(new px3(b0, qx3Var, (byte) 1));
+        e38.f(i).k(e38.H5, new Object[0]);
+    }
+
+    public final void b(urb urbVar) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(urbVar);
+        c(arrayList);
+    }
+
+    public final void c(ArrayList arrayList) {
+        byte b;
+        String str;
+        StringBuilder sb;
+        long j;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            int i = 0;
+            while (true) {
+                b = 1;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                urb urbVar = (urb) arrayList.get(i);
+                if (urbVar != null) {
+                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
+                    sb2.append(urbVar.b);
+                    sb2.append(" (edit=");
+                    sb2.append(urbVar.g);
+                    if (urbVar.g) {
+                        StringBuilder sb3 = new StringBuilder(", storyId=");
+                        sb3.append(urbVar.f);
+                        sb3.append(", ");
+                        if (urbVar.H != 0) {
+                            sb = new StringBuilder("documentId=");
+                            j = urbVar.H;
+                        } else {
+                            sb = new StringBuilder("photoId=");
+                            j = urbVar.I;
+                        }
+                        sb.append(j);
+                        sb3.append(sb.toString());
+                        sb3.append(", expireDate=");
+                        sb3.append(urbVar.J);
+                        str = sb3.toString();
+                    } else {
+                        str = "";
+                    }
+                    sb2.append(str);
+                    sb2.append(", now=");
+                    sb2.append(System.currentTimeMillis());
+                    sb2.append(")");
+                    mk4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(urbVar.b));
+                    urbVar.i(true);
+                }
+                i++;
+            }
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.removeAll(arrayList);
+            int i2 = this.a;
+            at7 b0 = at7.b0(i2);
+            b0.a.b(new k71(b0, arrayList2, b));
+            e38.f(i2).k(e38.H5, new Object[0]);
+        }
+    }
+
+    public final void d(urb urbVar) {
+        if (urbVar == null) {
+            return;
+        }
+        e(urbVar);
+        ArrayList arrayList = this.b;
+        arrayList.remove(urbVar);
+        byte b = 0;
+        if (!urbVar.w) {
+            arrayList.add(0, urbVar);
+        }
+        qx3 qx3Var = new qx3(urbVar);
+        int i = this.a;
+        at7 b0 = at7.b0(i);
+        b0.a.b(new px3(b0, qx3Var, b));
+        e38.f(i).k(e38.H5, new Object[0]);
+    }
+
+    public final void e(urb urbVar) {
+        if (urbVar == null) {
+            return;
+        }
+        if (urbVar.b == 0) {
+            urbVar.b = Utilities.b.nextLong();
+        }
+        urbVar.d = System.currentTimeMillis();
+        urbVar.c = true;
+        boolean z = urbVar.M;
+        File file = urbVar.L;
+        if (z) {
+            urbVar.L = f(file);
+        } else if (file != null) {
+            File w = urb.w(this.a, urbVar.K ? "mp4" : "jpg");
+            try {
+                an.E(urbVar.L, w);
+                urbVar.L = f(w);
+                urbVar.M = true;
+            } catch (IOException e) {
+                mk4.g(e, true);
+            }
+        }
+        urbVar.Z0 = f(urbVar.Z0);
+        urbVar.P0 = f(urbVar.P0);
+        urbVar.O0 = f(urbVar.O0);
+    }
+
+    public final File f(File file) {
+        if (file == null) {
+            return null;
+        }
+        if (this.g == null) {
+            File file2 = new File(hk4.B(4), "drafts");
+            this.g = file2;
+            if (!file2.exists()) {
+                this.g.mkdir();
+            }
+        }
+        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
+            File file3 = new File(this.g, file.getName());
+            if (file.renameTo(file3)) {
+                return file3;
+            }
+        }
+        return file;
     }
 }

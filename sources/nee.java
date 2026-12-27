@@ -1,13 +1,22 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class nee {
-    public static final int a;
+public final class nee extends we8 {
+    public final t06 c;
 
-    static {
-        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
+    public nee(String str, tq9 tq9Var) {
+        super(str, null, false, 1);
+        this.c = t06.q(tq9Var);
+    }
+
+    @Override // we8, java.lang.Throwable
+    public final String getMessage() {
+        String message = super.getMessage();
+        t06 t06Var = this.c;
+        if (t06Var.isEmpty()) {
+            return message;
+        }
+        return message + "\nsniff failures: " + t06Var;
     }
 }

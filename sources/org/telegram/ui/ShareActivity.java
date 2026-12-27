@@ -13,17 +13,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public jwa a;
+    public bxa a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        cn.v(this, getResources().getConfiguration());
-        cn.v3(getWindow());
+        an.v(this, getResources().getConfiguration());
+        an.w3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        qh7 qh7Var = new qh7(yuc.w0, TLdeserialize, false, true);
-        qh7Var.k.with_my_score = true;
+        vh7 vh7Var = new vh7(mfe.w0, TLdeserialize, false, true);
+        vh7Var.k.with_my_score = true;
         try {
-            jwa C0 = jwa.C0(this, qh7Var, null, false, string2);
+            bxa C0 = bxa.C0(this, vh7Var, null, false, string2);
             this.a = C0;
             C0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new fq8(this, (byte) 8));
+            this.a.setOnDismissListener(new ar8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            jwa jwaVar = this.a;
-            if (jwaVar == null || !jwaVar.isShowing()) {
+            bxa bxaVar = this.a;
+            if (bxaVar == null || !bxaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 }

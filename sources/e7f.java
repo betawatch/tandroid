@@ -1,23 +1,14 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class e7f {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return zz3.b(edgeEffect);
-        }
-        return 0.0f;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public interface e7f {
+    Bitmap canvasBitmap(int i);
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return zz3.c(edgeEffect, f, f2);
-        }
-        yz3.a(edgeEffect, f, f2);
-        return f;
-    }
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

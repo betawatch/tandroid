@@ -1,29 +1,36 @@
 // default package
 
-import android.view.ViewTreeObserver;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class p85 extends zt9 {
-    public final /* synthetic */ ViewTreeObserver W;
-    public final /* synthetic */ h85 X;
+public final /* synthetic */ class p85 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r85 b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p85(long j, String str, long j2, z6c z6cVar, ViewTreeObserver viewTreeObserver, h85 h85Var) {
-        super(j, str, j2, z6cVar);
-        this.W = viewTreeObserver;
-        this.X = h85Var;
+    public /* synthetic */ p85(r85 r85Var, boolean z, byte b) {
+        this.a = b;
+        this.b = r85Var;
+        this.c = z;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        this.W.removeOnPreDrawListener(this.X);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        this.W.addOnPreDrawListener(this.X);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        r85 r85Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    r85Var.K.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    r85Var.w.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,71 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class j87 extends vo9 {
-    public e97 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final /* synthetic */ r87 y;
+public final class j87 {
+    public final Bundle a;
+    public f97 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j87(r87 r87Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = r87Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = r87Var.H;
-        Drawable a = fee.a(context, R.drawable.mr_cast_mute_button);
-        if (vgf.h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+    public j87(f97 f97Var, boolean z) {
+        if (f97Var == null) {
+            po6.j("selector must not be null");
+            throw null;
         }
-        imageButton.setImageDrawable(a);
-        if (vgf.h(context)) {
-            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
-            color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
-        } else {
-            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_dark);
-            color2 = context.getColor(R.color.mr_cast_progressbar_background_dark);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        this.b = f97Var;
+        bundle.putBundle("selector", f97Var.a);
+        bundle.putBoolean("activeScan", z);
     }
 
-    public final void t(e97 e97Var) {
-        this.v = e97Var;
-        int i = e97Var.p;
-        boolean z = i == 0;
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new h6(this, (byte) 10));
-        e97 e97Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(e97Var2);
-        mediaRouteVolumeSlider.setMax(e97Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.O);
+    public final void a() {
+        if (this.b == null) {
+            f97 b = f97.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = f97.c;
+            }
+        }
     }
 
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
-            return;
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof j87) {
+            j87 j87Var = (j87) obj;
+            a();
+            f97 f97Var = this.b;
+            j87Var.a();
+            if (f97Var.equals(j87Var.b) && b() == j87Var.b()) {
+                return true;
+            }
         }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.R;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ (b() ? 1 : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        this.b.a();
+        sb.append(!r2.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

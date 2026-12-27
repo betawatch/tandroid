@@ -1,32 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class bd0 {
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+    public final Integer a;
 
-    public final cd0 a() {
-        if (this.h == 3 && this.b != 0) {
-            return new cd0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+    public bd0(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.b == 0) {
-            sb.append(" registrationStatus");
+        if (obj instanceof bd0) {
+            return this.a.equals(((bd0) obj).a);
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" expiresInSecs");
-        }
-        if ((this.h & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        qac.g(yw2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ProductData{productId=" + this.a + "}";
     }
 }

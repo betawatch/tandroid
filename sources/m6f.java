@@ -1,53 +1,13 @@
 // default package
 
-import java.util.Arrays;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class m6f extends x6f {
-    public final String a;
+public final class m6f {
+    public final WebViewProviderBoundaryInterface a;
 
-    public m6f(String str) {
-        this.a = str;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        x6f x6fVar = (x6f) obj;
-        int zza = x6fVar.zza();
-        int c = x6f.c((byte) 96);
-        if (c != zza) {
-            return c - x6fVar.zza();
-        }
-        String str = ((m6f) x6fVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() == length) {
-            return str2.compareTo(str);
-        }
-        return str2.length() - str.length();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || m6f.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((m6f) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(x6f.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return y50.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override // x6f
-    public final int zza() {
-        return x6f.c((byte) 96);
+    public m6f(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
+        this.a = webViewProviderBoundaryInterface;
     }
 }

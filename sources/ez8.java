@@ -1,50 +1,59 @@
 // default package
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PopupNotificationActivity;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ez8 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PopupNotificationActivity b;
+public final class ez8 extends wf2 {
+    public final /* synthetic */ byte Ke;
+    public final /* synthetic */ int Le;
+    public final /* synthetic */ int Me;
 
-    public /* synthetic */ ez8(PopupNotificationActivity popupNotificationActivity, byte b) {
-        this.a = b;
-        this.b = popupNotificationActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ez8(Context context, int i, krd krdVar, int i2, int i3, byte b) {
+        super(context, i, false, null, krdVar);
+        this.Ke = b;
+        this.Le = i2;
+        this.Me = i3;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        PopupNotificationActivity popupNotificationActivity = this.b;
-        switch (b) {
+    @Override // wf2
+    public final void l1(Canvas canvas) {
+        switch (this.Ke) {
             case 0:
-                FrameLayout frameLayout = popupNotificationActivity.f;
-                if (frameLayout != null) {
-                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                int E = k09.E(48.0f, a.getCurrentActionBarHeight(), 2);
-                FrameLayout frameLayout2 = popupNotificationActivity.f;
-                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.l1(canvas);
                 break;
             default:
-                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
-                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
-                    marginLayoutParams.bottomMargin = cn.M(48.0f);
-                    marginLayoutParams.width = -1;
-                    marginLayoutParams.height = -1;
-                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
-                    popupNotificationActivity.a(0);
-                    break;
-                }
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.l1(canvas);
                 break;
         }
-        return true;
+    }
+
+    @Override // wf2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.Ke) {
+            case 0:
+                setMeasuredDimension(this.Le, this.Me);
+                break;
+            default:
+                setMeasuredDimension(this.Le, this.Me);
+                break;
+        }
+    }
+
+    @Override // wf2, android.view.View
+    public final void setPressed(boolean z) {
+        byte b = this.Ke;
+    }
+
+    private final void A4(boolean z) {
+    }
+
+    private final void B4(boolean z) {
     }
 }

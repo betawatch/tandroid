@@ -1,66 +1,45 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fe6 implements ks7 {
-    public final /* synthetic */ LaunchActivity a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ eq3 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ Uri f;
-    public final /* synthetic */ ef h;
+public final /* synthetic */ class fe6 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ fe6(LaunchActivity launchActivity, int i, eq3 eq3Var, boolean z, ArrayList arrayList, Uri uri, ef efVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = eq3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = efVar;
+    public /* synthetic */ fe6(int i, long j, qhe qheVar, boolean z) {
+        this.b = z;
+        this.c = i;
+        this.d = j;
+        this.e = qheVar;
     }
 
-    @Override // ks7
-    public final void run(long j) {
-        ef efVar = this.h;
-        String str = LaunchActivity.I1;
-        LaunchActivity launchActivity = this.a;
-        if (j != 0) {
-            Bundle m = yw2.m("scrollToTopOnResume", true);
-            if (!cn.S1()) {
-                v28.f(this.b).k(v28.s, new Object[0]);
-            }
-            if (im3.D(j)) {
-                m.putLong("user_id", j);
-            } else {
-                m.putLong("chat_id", -j);
-            }
-            wx1 wx1Var = new wx1(m);
-            wx1Var.W9 = true;
-            dx5 O = launchActivity.O();
-            eq3 eq3Var = this.c;
-            ((ActionBarLayout) O).U(wx1Var, eq3Var != null || this.d, eq3Var == null);
-        } else {
-            ArrayList arrayList = this.e;
-            launchActivity.a0 = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.a0 = arrayList;
-            }
-            arrayList.add(0, this.f);
-            launchActivity.k0(true);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                an.h3(new vt3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                break;
+            default:
+                an.h3(new vt3(tL_error, this.b, this.c, this.d, (qhe) obj));
+                break;
         }
-        try {
-            efVar.dismiss();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    }
+
+    public /* synthetic */ fe6(LaunchActivity launchActivity, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.c = i;
+        this.d = j;
+        this.b = z;
     }
 }

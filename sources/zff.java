@@ -1,75 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zff extends jte {
-    private static final zff zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private qcf zzg;
-    private cdf zzh;
+public final class zff {
+    public tn6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile oz g;
+    public volatile oz h;
+    public final Semaphore i;
+    public final Set j;
 
-    static {
-        zff zffVar = new zff();
-        zzb = zffVar;
-        jte.k(zff.class, zffVar);
+    public zff(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    public static /* synthetic */ void n(zff zffVar, k8f k8fVar) {
-        zffVar.zzf = k8fVar;
-        zffVar.zze = 2;
-    }
-
-    public static /* synthetic */ void o(zff zffVar, k9f k9fVar) {
-        zffVar.zzf = k9fVar;
-        zffVar.zze = 3;
-    }
-
-    public static /* synthetic */ void p(zff zffVar, abf abfVar) {
-        abfVar.getClass();
-        zffVar.zzf = abfVar;
-        zffVar.zze = 7;
-    }
-
-    public static /* synthetic */ void q(zff zffVar, qcf qcfVar) {
-        qcfVar.getClass();
-        zffVar.zzg = qcfVar;
-        zffVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void r(zff zffVar, ehf ehfVar) {
-        zffVar.zzf = ehfVar;
-        zffVar.zze = 8;
-    }
-
-    public static /* synthetic */ void s(zff zffVar, thf thfVar) {
-        zffVar.zzf = thfVar;
-        zffVar.zze = 4;
-    }
-
-    public static qff t() {
-        return (qff) zzb.f();
-    }
-
-    @Override // jte
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
         }
-        if (i2 == 2) {
-            return new a2f(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", k8f.class, k9f.class, thf.class, acf.class, "zzh", abf.class, ehf.class});
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
         }
-        if (i2 == 3) {
-            return new zff();
+        oz ozVar = this.g;
+        Executor executor = this.f;
+        if (ozVar.b == 1) {
+            ozVar.b = 2;
+            executor.execute(ozVar.a);
+            return;
         }
-        if (i2 == 4) {
-            return new qff(zzb);
+        int F = g19.F(ozVar.b);
+        if (F == 1) {
+            dld.b("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            dld.b("We should never reach this state");
+        } else {
+            dld.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
         }
-        if (i2 == 5) {
-            return zzb;
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
         }
-        throw null;
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        oz ozVar = this.h;
+        oz ozVar2 = this.g;
+        if (ozVar != null) {
+            ozVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        ozVar2.getClass();
+        oz ozVar3 = this.g;
+        ozVar3.c.set(true);
+        boolean cancel = ozVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new oz(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

@@ -1,24 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class id1 extends nd1 {
-    public final /* synthetic */ jd1 l0;
+public interface id1 {
+    boolean C(String str, bd1 bd1Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public id1(jd1 jd1Var, int i) {
-        super(i);
-        this.l0 = jd1Var;
-    }
+    void C0(xv7 xv7Var);
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void finishFragment() {
-        setFinishing(true);
-        this.l0.dismiss();
-    }
+    String Y();
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void removeSelfFromStack() {
-        this.l0.dismiss();
-    }
+    void onDismiss();
+
+    void t(String str);
 }

@@ -1,19 +1,30 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class k9c extends p7 {
-    @Override // p7
-    public final void h() {
+public final class k9c extends TLObject {
+    public int max_date;
+    public int min_date;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "statsDateRangeDays";
     }
 
-    @Override // p7
-    public final void i() {
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.min_date = inputSerializedData.readInt32(z);
+        this.max_date = inputSerializedData.readInt32(z);
     }
 
-    @Override // p7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1237848657);
+        outputSerializedData.writeInt32(this.min_date);
+        outputSerializedData.writeInt32(this.max_date);
     }
 }

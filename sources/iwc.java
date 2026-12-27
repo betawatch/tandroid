@@ -1,29 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class iwc extends mz4 {
-    public final n7 O;
-    public final /* synthetic */ jwc P;
+public final class iwc extends TLMethod {
+    public b4c password;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iwc(jwc jwcVar, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.P = jwcVar;
-        n7 n7Var = this.r;
-        this.O = n7Var;
-        n7Var.setImeOptions(268435459);
-        n7Var.setHint(uo6.M0(2131742784, null));
-        n7Var.addTextChangedListener(new ms6(this, (byte) 25));
-        n7Var.setOnEditorActionListener(new irc(this, (byte) 1));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.auth_Authorization.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.P.A0(motionEvent, this.O);
-        return super.onInterceptTouchEvent(motionEvent);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.checkPassword";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-779399914);
+        this.password.serializeToStream(outputSerializedData);
     }
 }

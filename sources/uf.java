@@ -1,73 +1,83 @@
 // default package
 
-import j$.time.YearMonth;
+import j$.time.LocalDate;
+import j$.time.ZoneOffset;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uf implements Runnable {
-    public final /* synthetic */ t58 a;
+public final /* synthetic */ class uf implements y58, io0, zn9, bl6, fy2 {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ t58 c;
-    public final /* synthetic */ t58 d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
 
-    public /* synthetic */ uf(t58 t58Var, int i, t58 t58Var2, t58 t58Var3, int i2, int i3, int i4) {
-        this.a = t58Var;
+    public /* synthetic */ uf(int i, byte b) {
+        this.a = b;
         this.b = i;
-        this.c = t58Var2;
-        this.d = t58Var3;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        t58 t58Var = this.a;
-        int value = t58Var.getValue();
+    @Override // fy2
+    public final void accept(Object obj) {
+        byte b = this.a;
         int i = this.b;
-        t58 t58Var2 = this.c;
-        t58 t58Var3 = this.d;
-        if (value == i) {
-            t58Var2.setMinValue(1);
-            try {
-                t58Var2.setMaxValue(YearMonth.of(2024, t58Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e) {
-                rk4.g(e, true);
-                t58Var2.setMaxValue(31);
-            }
-            t58Var3.setMinValue(0);
-            t58Var3.setMaxValue(11);
-            return;
+        kx8 kx8Var = (kx8) obj;
+        switch (b) {
+            case 7:
+                kx8Var.e0(i);
+                break;
+            case 8:
+                kx8Var.K(i);
+                break;
+            case 9:
+                kx8Var.n0(i);
+                break;
+            default:
+                kx8Var.I0(i);
+                break;
         }
-        if (t58Var.getValue() != this.e) {
-            t58Var2.setMinValue(1);
-            try {
-                t58Var2.setMaxValue(YearMonth.of(t58Var.getValue(), t58Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e2) {
-                rk4.g(e2, true);
-                t58Var2.setMaxValue(31);
-            }
-            t58Var3.setMinValue(0);
-            t58Var3.setMaxValue(11);
-            return;
+    }
+
+    @Override // y58
+    public final String c(int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
+            default:
+                if (i == 0) {
+                    return qo6.M0(2131748170, null);
+                }
+                LocalDate plusDays = LocalDate.now().plusDays(i);
+                int year = plusDays.getYear();
+                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
+                if (year != i2) {
+                    return qo6.D0().x0().format(epochMilli);
+                }
+                return qo6.D0().z0().format(epochMilli) + ", " + qo6.D0().v0().format(epochMilli);
         }
-        t58Var3.setMinValue(0);
-        int i2 = this.f;
-        t58Var3.setMaxValue(i2);
-        if (t58Var3.getValue() == i2) {
-            t58Var2.setMinValue(1);
-            t58Var2.setMaxValue(this.h);
-            return;
+    }
+
+    @Override // io0
+    public final int f(krd krdVar, boolean z) {
+        return r1g.n(il6.e(262144) ? 0.85f : 0.8f, ord.u0(this.b, krdVar), ord.u0(ord.X5, krdVar));
+    }
+
+    @Override // bl6
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        xw8 xw8Var = (xw8) obj;
+        switch (b) {
+            case 4:
+                xw8Var.g(i);
+                break;
+            default:
+                xw8Var.h(i);
+                break;
         }
-        t58Var2.setMinValue(1);
-        try {
-            t58Var2.setMaxValue(YearMonth.of(t58Var.getValue(), t58Var3.getValue() + 1).lengthOfMonth());
-        } catch (Exception e3) {
-            rk4.g(e3, true);
-            t58Var2.setMaxValue(31);
-        }
+    }
+
+    @Override // zn9
+    public final int run() {
+        return this.b;
     }
 }

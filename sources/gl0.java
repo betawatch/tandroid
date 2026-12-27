@@ -1,32 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gl0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+public interface gl0 {
+    fl0 b(pg3 pg3Var, long j);
 
-    public gl0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
-    }
-
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
-        }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return swc.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
-    }
+    void c();
 }

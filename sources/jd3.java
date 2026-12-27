@@ -2,26 +2,24 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class jd3 extends w13 {
-    public rd3 a;
-    public zib b;
-    public boolean c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ rd3 e;
-    public int f;
+public final class jd3 extends q13 {
+    public xp9 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ ld3 c;
+    public int d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jd3(rd3 rd3Var, v13 v13Var) {
-        super(v13Var);
-        this.e = rd3Var;
+    public jd3(ld3 ld3Var, q13 q13Var) {
+        super(q13Var);
+        this.c = ld3Var;
     }
 
-    @Override // ki0
+    @Override // hi0
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.g(false, this);
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.i(null, false, this);
     }
 }

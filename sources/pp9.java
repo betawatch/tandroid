@@ -1,79 +1,215 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pp9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final de b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final /* synthetic */ vp9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+public abstract class pp9 {
+    public static final List u = Collections.EMPTY_LIST;
+    public final View a;
+    public WeakReference b;
+    public int l;
+    public RecyclerView t;
+    public int c = -1;
+    public int d = -1;
+    public long e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public pp9 j = null;
+    public pp9 k = null;
+    public ArrayList m = null;
+    public List n = null;
+    public int o = 0;
+    public vl2 p = null;
+    public boolean q = false;
+    public int r = 0;
+    public int s = -1;
 
-    public pp9(vp9 vp9Var, Messenger messenger) {
-        this.r = vp9Var;
-        this.a = messenger;
-        de deVar = new de(this);
-        this.b = deVar;
-        this.c = new Messenger(deVar);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i == 2) {
-                return false;
-            }
-            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-            return false;
+    public pp9(View view) {
+        if (view != null) {
+            this.a = view;
+        } else {
+            po6.j("itemView may not be null");
+            throw null;
         }
     }
 
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.r.s.post(new op9(this, (byte) 1));
+    public final void a(int i) {
+        this.l |= i;
     }
 
-    public final void c(int i, int i2) {
-        Bundle i3 = hd9.i(i2, "volume");
-        int i4 = this.d;
-        this.d = i4 + 1;
-        b(7, i4, i, null, i3);
+    public final int b() {
+        RecyclerView recyclerView = this.t;
+        if (recyclerView == null) {
+            return -1;
+        }
+        return recyclerView.Q(this);
     }
 
-    public final void d(int i, int i2) {
-        Bundle i3 = hd9.i(i2, "volume");
-        int i4 = this.d;
-        this.d = i4 + 1;
-        b(8, i4, i, null, i3);
+    public final int c() {
+        int i = this.g;
+        return i == -1 ? this.c : i;
+    }
+
+    public final List d() {
+        ArrayList arrayList;
+        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
+    }
+
+    public final boolean e(int i) {
+        return (this.l & i) != 0;
+    }
+
+    public final boolean f() {
+        View view = this.a;
+        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
+    }
+
+    public final boolean g() {
+        return (this.l & 1) != 0;
+    }
+
+    public final boolean h() {
+        return (this.l & 4) != 0;
+    }
+
+    public final boolean i() {
+        if ((this.l & 16) != 0) {
+            return false;
+        }
+        WeakHashMap weakHashMap = sne.a;
+        return !this.a.hasTransientState();
+    }
+
+    public final boolean j() {
+        return (this.l & 8) != 0;
+    }
+
+    public final boolean k() {
+        return this.p != null;
+    }
+
+    public final boolean l() {
+        return (this.l & 256) != 0;
+    }
+
+    public final boolean m() {
+        return (this.l & 2) != 0;
+    }
+
+    public final void n(int i, boolean z) {
+        if (this.d == -1) {
+            this.d = this.c;
+        }
+        int i2 = this.g;
+        if (i2 == -1) {
+            i2 = this.c;
+            this.g = i2;
+        }
+        if (z) {
+            this.g = i2 + i;
+        }
+        this.c += i;
+        View view = this.a;
+        if (view.getLayoutParams() != null) {
+            ((bp9) view.getLayoutParams()).c = true;
+        }
+    }
+
+    public final void o() {
+        this.l = 0;
+        int i = this.c;
+        if (i != -1) {
+            this.h = i;
+        }
+        this.c = -1;
+        this.d = -1;
+        this.e = -1L;
+        this.g = -1;
+        this.o = 0;
+        this.j = null;
+        this.k = null;
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        this.l &= -1025;
+        this.r = 0;
+        this.s = -1;
+        RecyclerView.p(this);
+    }
+
+    public final void p(int i, int i2) {
+        this.l = (this.l & (~i2)) | (i & i2);
+    }
+
+    public final void q(boolean z) {
+        int i = this.o;
+        int i2 = z ? i - 1 : i + 1;
+        this.o = i2;
+        if (i2 < 0) {
+            this.o = 0;
+            boolean z2 = a41.a;
+            zwd.g(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+        } else if (z) {
+            if (i2 == 0) {
+                this.l &= -17;
+            }
+        } else if (i2 == 1) {
+            this.l |= 16;
+        }
+    }
+
+    public final boolean r() {
+        return (this.l & 128) != 0;
+    }
+
+    public final boolean s() {
+        return (this.l & 32) != 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
+        if (k()) {
+            sb.append(" scrap ");
+            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
+        }
+        if (h()) {
+            sb.append(" invalid");
+        }
+        if (!g()) {
+            sb.append(" unbound");
+        }
+        if ((this.l & 2) != 0) {
+            sb.append(" update");
+        }
+        if (j()) {
+            sb.append(" removed");
+        }
+        if (r()) {
+            sb.append(" ignored");
+        }
+        if (l()) {
+            sb.append(" tmpDetached");
+        }
+        if (!i()) {
+            sb.append(" not recyclable(" + this.o + ")");
+        }
+        if ((this.l & 512) != 0 || h()) {
+            sb.append(" undefined adapter position");
+        }
+        if (this.a.getParent() == null) {
+            sb.append(" no parent");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

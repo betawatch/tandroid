@@ -1,32 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h8d implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i8d b;
+public final class h8d extends TLMethod {
+    public int hash;
 
-    public /* synthetic */ h8d(i8d i8dVar, byte b) {
-        this.a = b;
-        this.b = i8dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.ShareThemeBackdrops.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        i8d i8dVar = this.b;
-        switch (b) {
-            case 0:
-                i8dVar.getClass();
-                i8dVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i8dVar.a(i8dVar.V, i8dVar.W);
-                break;
-            default:
-                i8dVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i8dVar.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getShareThemeBackdrops";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-195453198);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

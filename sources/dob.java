@@ -1,24 +1,13 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class dob implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ tc6 b;
-    public final /* synthetic */ uob c;
-
-    public dob(uob uobVar, long j, tc6 tc6Var) {
-        this.c = uobVar;
-        this.a = j;
-        this.b = tc6Var;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cn.g3(new th9(this, tLObject, this.a, this.b, (byte) 11));
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class dob extends AlertDialog$Builder {
+    public ArrayList c;
+    public boolean d;
+    public e e;
 }

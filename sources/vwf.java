@@ -1,44 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vwf extends y5g {
-    private static final vwf zzb;
-    private int zzd;
-    private long zzf;
-    private long zzg;
-    private int zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zze = "";
-    private g6g zzh = u7g.d;
-    private String zzk = "";
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        vwf vwfVar = new vwf();
-        zzb = vwfVar;
-        y5g.e(vwf.class, vwfVar);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class vwf extends uyg {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ cyf c;
+
+    public vwf(TaskCompletionSource taskCompletionSource, cyf cyfVar) {
+        this.b = taskCompletionSource;
+        this.c = cyfVar;
     }
 
-    @Override // y5g
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new v7g(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", swf.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
-        }
-        if (i2 == 3) {
-            return new vwf();
-        }
-        if (i2 == 4) {
-            return new a0f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // a4h
+    public final void t(shg shgVar) {
+        t8h.a(shgVar.a, null, this.b);
+    }
+
+    @Override // a4h
+    public final void zze() {
+        this.c.T();
     }
 }

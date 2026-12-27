@@ -1,174 +1,21 @@
 // default package
 
-import android.net.Uri;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.URLSpan;
-import android.text.util.Linkify;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mm implements uwc {
-    public final /* synthetic */ SpannableStringBuilder a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
+public final class mm implements View.OnLayoutChangeListener {
+    public final /* synthetic */ oo9 a;
+    public final /* synthetic */ Runnable b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ mm(SpannableStringBuilder spannableStringBuilder, int i, boolean z, boolean z2) {
-        this.a = spannableStringBuilder;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+    public mm(oo9 oo9Var, Runnable runnable) {
+        this.a = oo9Var;
+        this.b = runnable;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // uwc
-    public final Object run() {
-        int i;
-        boolean z;
-        boolean z2;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        boolean z3;
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        String obj = spannableStringBuilder.toString();
-        int i7 = 0;
-        if (!obj.contains("\u202c") && !obj.contains("\u202d") && !obj.contains("\u202e")) {
-            if (!cn.T.matcher(obj).find()) {
-                URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class);
-                boolean z4 = true;
-                int length = uRLSpanArr.length - 1;
-                while (true) {
-                    z2 = this.d;
-                    if (length < 0) {
-                        break;
-                    }
-                    URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof esc) || z2) {
-                        spannableStringBuilder.removeSpan(uRLSpan);
-                    }
-                    length--;
-                }
-                ArrayList arrayList = new ArrayList();
-                boolean z5 = this.c;
-                int i8 = 4;
-                if (!z5 && (this.b & 4) != 0) {
-                    Linkify.addLinks(spannableStringBuilder, 4);
-                }
-                Pattern pattern = zj6.a;
-                String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
-                dm dmVar = cn.d0;
-                SpannableStringBuilder spannableStringBuilder2 = TextUtils.indexOf((CharSequence) spannableStringBuilder, (char) 9472) >= 0 ? new SpannableStringBuilder(spannableStringBuilder.toString().replace((char) 9472, ' ')) : spannableStringBuilder;
-                if (!TextUtils.isEmpty(spannableStringBuilder2) && TextUtils.lastIndexOf(spannableStringBuilder2, '_') == spannableStringBuilder2.length() - 1) {
-                    spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder2.toString()).replace(spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), (CharSequence) "a");
-                }
-                Matcher matcher = pattern.matcher(spannableStringBuilder2);
-                while (matcher.find()) {
-                    int start = matcher.start();
-                    int end = matcher.end();
-                    if (dmVar == null || dmVar.acceptMatch(spannableStringBuilder2, start, end)) {
-                        zm zmVar = new zm();
-                        String group = matcher.group(i7);
-                        i5 = i7;
-                        while (true) {
-                            if (i7 >= i8) {
-                                i6 = i5;
-                                break;
-                            }
-                            String str = strArr[i7];
-                            if (group.regionMatches(true, 0, str, 0, str.length())) {
-                                String str2 = strArr[i7];
-                                if (!group.regionMatches(false, 0, str2, 0, str2.length())) {
-                                    group = strArr[i7] + group.substring(strArr[i7].length());
-                                }
-                                i6 = 1;
-                            } else {
-                                i7++;
-                                i8 = 4;
-                            }
-                        }
-                        if (i6 == 0) {
-                            group = y50.k(new StringBuilder(), strArr[i5], group);
-                        }
-                        if (z5) {
-                            z3 = true;
-                            if (!k31.g(Uri.parse(group), true, null)) {
-                            }
-                        } else {
-                            z3 = true;
-                        }
-                        zmVar.a = group;
-                        zmVar.b = start;
-                        zmVar.c = end;
-                        arrayList.add(zmVar);
-                    } else {
-                        i5 = i7;
-                        z3 = z4;
-                    }
-                    z4 = z3;
-                    i7 = i5;
-                    i8 = 4;
-                }
-                i = i7;
-                boolean z6 = z4;
-                Collections.sort(arrayList, new wa((byte) 2));
-                int size = arrayList.size();
-                int i9 = i;
-                while (i9 < size - 1) {
-                    zm zmVar2 = (zm) arrayList.get(i9);
-                    int i10 = i9 + 1;
-                    zm zmVar3 = (zm) arrayList.get(i10);
-                    int i11 = zmVar2.b;
-                    int i12 = zmVar3.b;
-                    if (i11 <= i12 && (i2 = zmVar2.c) > i12) {
-                        int i13 = zmVar3.c;
-                        int i14 = (i13 <= i2 || (i3 = i2 - i11) > (i4 = i13 - i12)) ? i10 : i3 < i4 ? i9 : -1;
-                        if (i14 != -1) {
-                            arrayList.remove(i14);
-                            size--;
-                        }
-                    }
-                    i9 = i10;
-                }
-                if (arrayList.size() != 0) {
-                    int size2 = arrayList.size();
-                    for (int i15 = i; i15 < size2; i15++) {
-                        zm zmVar4 = (zm) arrayList.get(i15);
-                        URLSpan[] uRLSpanArr2 = (URLSpan[]) spannableStringBuilder.getSpans(zmVar4.b, zmVar4.c, URLSpan.class);
-                        if (uRLSpanArr2 != null && uRLSpanArr2.length > 0) {
-                            for (int i16 = i; i16 < uRLSpanArr2.length; i16++) {
-                                URLSpan uRLSpan2 = uRLSpanArr2[i16];
-                                spannableStringBuilder.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof esc) || z2) {
-                                    spannableStringBuilder.removeSpan(uRLSpan2);
-                                }
-                            }
-                        }
-                        String str3 = zmVar4.a;
-                        if (str3 != null) {
-                            str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
-                        }
-                        if (!k31.l(str3)) {
-                            spannableStringBuilder.setSpan(new URLSpan(str3), zmVar4.b, zmVar4.c, 33);
-                        }
-                    }
-                    z = z6;
-                    return Boolean.valueOf(z);
-                }
-                z = i;
-                return Boolean.valueOf(z);
-            }
-        }
-        i = 0;
-        z = i;
-        return Boolean.valueOf(z);
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.removeOnLayoutChangeListener(this);
+        this.b.run();
     }
 }

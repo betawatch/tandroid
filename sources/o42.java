@@ -1,57 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class o42 extends p42 {
-    public byte b;
-    public final /* synthetic */ y42 c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o42(y42 y42Var, Context context) {
-        super(context);
-        this.c = y42Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        z6c z6cVar = y42Var.a;
-        mb5 mb5Var = new mb5(context);
-        mb5Var.d = z6cVar;
-        mb5Var.U = true;
-        mb5Var.a0 = true;
-        TextView textView = mb5Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
-        mb5Var.b(false);
-        mb5Var.b.setLayoutParams(eff.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        mb5Var.x = d7c.u0(d7c.Ll, z6cVar);
-        mb5Var.s = d7c.u0(d7c.Jl, z6cVar);
-        mb5Var.w = d7c.u0(d7c.Kl, z6cVar);
-        mb5Var.a();
-        this.a = mb5Var;
-        addView(mb5Var, eff.c(-1.0f, -1));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, String str, lb5 lb5Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(lb5Var);
-        this.b = i;
-    }
-
-    public final void b(boolean z) {
-        this.a.f(((long) this.b) == this.c.i2, z);
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
-    }
+public final class o42 {
+    public CharSequence a;
+    public d82 b;
+    public CharSequence c;
+    public Runnable d;
+    public byte e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
 }

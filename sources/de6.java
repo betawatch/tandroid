@@ -1,37 +1,52 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class de6 implements RequestDelegate {
+public final /* synthetic */ class de6 implements ve {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ de6(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ de6(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        switch (this.a) {
             case 0:
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
                 String str = LaunchActivity.I1;
-                if (tLObject != null) {
-                    cn.g3(new mc6(launchActivity, (TL_account.Password) tLObject, (byte) 6));
-                    break;
-                }
+                Utilities.e.b(new mz2(b03.r(i2), hashMap, z, z2, false, (byte) 0));
+                break;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.I1;
+                Utilities.e.b(new mz2(b03.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 break;
             default:
-                String str2 = LaunchActivity.I1;
-                cn.g3(new mc6(launchActivity, tLObject, (byte) 1));
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.I1;
+                Utilities.e.b(new mz2(b03.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 break;
         }
     }

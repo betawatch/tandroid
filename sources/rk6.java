@@ -1,46 +1,29 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
+import android.widget.AbsListView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class rk6 implements AdapterView.OnItemSelectedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class rk6 implements AbsListView.OnScrollListener {
+    public final /* synthetic */ sk6 a;
 
-    public /* synthetic */ rk6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public rk6(sk6 sk6Var) {
+        this.a = sk6Var;
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        py3 py3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1 && (py3Var = ((wk6) obj).c) != null) {
-                    py3Var.setListSelectionHidden(false);
-                    break;
-                }
-                break;
-            default:
-                ((SearchView) obj).n(i);
-                break;
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        sk6 sk6Var = this.a;
+        qk6 qk6Var = sk6Var.K;
+        mr mrVar = sk6Var.S;
+        if (i != 1 || mrVar.getInputMethodMode() == 2 || mrVar.getContentView() == null) {
+            return;
         }
+        sk6Var.O.removeCallbacks(qk6Var);
+        qk6Var.run();
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

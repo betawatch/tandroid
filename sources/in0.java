@@ -1,13 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class in0 {
-    public final byte[] a;
-    public final byte[] b;
+public final class in0 extends x1 {
+    public final gn0 a = new gn0();
 
-    public in0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    @Override // x1
+    public final en0 e() {
+        return this.a;
     }
 }

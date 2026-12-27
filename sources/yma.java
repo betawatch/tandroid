@@ -1,40 +1,85 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ epa b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
-    public final /* synthetic */ long d;
-
-    public /* synthetic */ yma(epa epaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
-        this.a = b;
-        this.b = epaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yma implements wn1 {
+    @Override // wn1
+    public final boolean Y0(zn1 zn1Var, float f, float f2) {
+        return false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        epa epaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                epaVar.getMessagesStorage().i2(-j, arrayList, true, -1, 0, false, null);
-                break;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                epaVar.getMessagesStorage().i2(-j, arrayList2, true, -1, 0, false, null);
-                break;
-        }
+    @Override // wn1
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // wn1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // wn1
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // wn1
+    public final e y() {
+        return null;
+    }
+
+    @Override // wn1
+    public final void c0(long j) {
+    }
+
+    @Override // wn1
+    public final void h0(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void k(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void p(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void w0(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void x0(zn1 zn1Var) {
+    }
+
+    @Override // wn1
+    public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // wn1
+    public final void G(zn1 zn1Var, int i) {
+    }
+
+    @Override // wn1
+    public final void m(zn1 zn1Var, String str) {
+    }
+
+    @Override // wn1
+    public final void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // wn1
+    public final void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // wn1
+    public final void o(zn1 zn1Var, int i, int i2) {
+    }
+
+    @Override // wn1
+    public final void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

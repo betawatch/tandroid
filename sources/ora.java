@@ -1,51 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ora {
-    public static final nra Companion = new nra();
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ora(int i, String str, String str2, int i2, long j) {
-        if (15 != (i & 15)) {
-            pjf.a(i, 15, mra.a.d());
-            throw null;
-        }
-        this.a = str;
-        this.b = str2;
-        this.c = i2;
-        this.d = j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ora implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ tra b;
+
+    public ora(tra traVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = traVar;
+        this.a = tL_authorization;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ora)) {
-            return false;
-        }
-        ora oraVar = (ora) obj;
-        return n46.a(this.a, oraVar.a) && n46.a(this.b, oraVar.b) && this.c == oraVar.c && this.d == oraVar.d;
-    }
-
-    public final int hashCode() {
-        int k = (yw2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j = this.d;
-        return k + ((int) (j ^ (j >>> 32)));
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public ora(String str, String str2, int i, long j) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.z0(this.a.ip);
     }
 }

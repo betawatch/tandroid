@@ -1,196 +1,39 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.content.res.AssetFileDescriptor;
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
+import android.content.ClipData;
+import android.view.ContentInfo;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class p03 extends mi0 {
-    public final ContentResolver a;
-    public Uri b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
+public final class p03 implements q03 {
+    public final ContentInfo a;
 
-    public p03(Context context) {
-        super(false);
-        this.a = context.getContentResolver();
+    public p03(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
     }
 
-    @Override // kc3
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new o03(e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new o03(e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new o03(e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
-        }
+    @Override // q03
+    public final int a() {
+        return this.a.getFlags();
     }
 
-    @Override // kc3
-    public final Uri getUri() {
-        return this.b;
+    @Override // q03
+    public final ClipData b() {
+        return this.a.getClip();
     }
 
-    @Override // kc3
-    public final long open(qc3 qc3Var) {
-        int i;
-        AssetFileDescriptor openAssetFileDescriptor;
-        long j;
-        try {
-            try {
-                Uri uri = qc3Var.a;
-                long j2 = qc3Var.f;
-                long j3 = qc3Var.e;
-                Uri normalizeScheme = uri.normalizeScheme();
-                this.b = normalizeScheme;
-                transferInitializing(qc3Var);
-                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
-                ContentResolver contentResolver = this.a;
-                if (equals) {
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
-                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
-                } else {
-                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
-                }
-                this.c = openAssetFileDescriptor;
-                if (openAssetFileDescriptor == null) {
-                    i = 2000;
-                    try {
-                        throw new o03(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
-                    } catch (IOException e) {
-                        e = e;
-                        throw new o03(e, e instanceof FileNotFoundException ? 2005 : i);
-                    }
-                }
-                long length = openAssetFileDescriptor.getLength();
-                FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
-                this.d = fileInputStream;
-                if (length != -1 && j3 > length) {
-                    throw new o03(null, 2008);
-                }
-                long startOffset = openAssetFileDescriptor.getStartOffset();
-                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                if (skip != j3) {
-                    throw new o03(null, 2008);
-                }
-                if (length == -1) {
-                    FileChannel channel = fileInputStream.getChannel();
-                    long size = channel.size();
-                    if (size == 0) {
-                        this.e = -1L;
-                        j = -1;
-                    } else {
-                        j = size - channel.position();
-                        this.e = j;
-                        if (j < 0) {
-                            throw new o03(null, 2008);
-                        }
-                    }
-                } else {
-                    j = length - skip;
-                    this.e = j;
-                    if (j < 0) {
-                        throw new o03(null, 2008);
-                    }
-                }
-                if (j2 != -1) {
-                    this.e = j == -1 ? j2 : Math.min(j, j2);
-                }
-                this.f = true;
-                transferStarted(qc3Var);
-                return j2 != -1 ? j2 : this.e;
-            } catch (o03 e2) {
-                throw e2;
-            }
-        } catch (IOException e3) {
-            e = e3;
-            i = 2000;
-        }
+    @Override // q03
+    public final ContentInfo e() {
+        return this.a;
     }
 
-    @Override // cc3
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new o03(e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = swc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.e;
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-        }
-        return -1;
+    @Override // q03
+    public final int f() {
+        return this.a.getSource();
+    }
+
+    public final String toString() {
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

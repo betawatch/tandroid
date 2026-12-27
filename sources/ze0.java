@@ -1,27 +1,20 @@
 // default package
 
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ze0 extends ue0 {
-    @Override // ue0
-    public final void a() {
-        cq7.w1(yuc.w0).t3(this.d, (TLRPC.User) this.c, false);
-    }
-
-    @Override // ue0
-    public final void b(Object... objArr) {
-        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
-            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
-            boolean z = this.g;
-            if (z) {
-                if (z) {
-                    this.g = false;
-                    this.b.n(this.a, this.e);
-                }
-                this.f.accept(userFull);
-            }
-        }
-    }
+public final class ze0 {
+    public je0 a;
+    public co5 b;
+    public long c;
+    public long d;
+    public ImageReceiver e;
+    public TLRPC.GroupCallParticipant f;
+    public long g;
+    public TLObject h;
+    public int i;
+    public int j;
 }

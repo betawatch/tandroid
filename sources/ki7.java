@@ -1,43 +1,45 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ki7 extends dg2 {
-    public final /* synthetic */ lt Ke;
+public final class ki7 extends c8 {
+    public final /* synthetic */ byte e0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ki7(lt ltVar, Context context, int i, ma7 ma7Var, z6c z6cVar) {
-        super(context, i, false, ma7Var, z6cVar);
-        this.Ke = ltVar;
+    public /* synthetic */ ki7(Context context, int i, boolean z, boolean z2, krd krdVar, byte b) {
+        super(i, krdVar, context, z, z2);
+        this.e0 = b;
     }
 
-    @Override // dg2
-    public final void M3(qh7 qh7Var, lh7 lh7Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.M3(qh7Var, lh7Var, z, z2, z3, z4);
-        mi7 mi7Var = (mi7) this.Ke.d;
-        int i = mi7.h0;
-        mi7Var.h(this);
+    @Override // c8
+    public final void m() {
+        switch (this.e0) {
+            case 0:
+                setBackground(null);
+                break;
+            default:
+                setBackground(null);
+                break;
+        }
     }
 
-    @Override // dg2, android.view.View, m5c
-    public final void invalidate() {
-        super.invalidate();
-        ((mi7) this.Ke.d).f.invalidate();
-    }
-
-    @Override // dg2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        mi7 mi7Var = (mi7) this.Ke.d;
-        int i5 = mi7.h0;
-        mi7Var.h(this);
-    }
-
-    @Override // dg2, android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((mi7) this.Ke.d).f.invalidate();
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.e0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

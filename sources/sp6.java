@@ -1,45 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sp6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
-
-    public sp6(aq6 aq6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
-        le0 le0Var = new le0((z6c) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        le0Var.q(aq6Var.getUserConfig().f());
-        imageReceiver.T(aq6Var.getUserConfig().f(), le0Var, null);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = cn.M(62.0f);
-        int M2 = cn.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = cn.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.p0(M3);
-        imageReceiver.h0(cn.M(6.0f), cn.M(6.0f), cn.M(50.0f), cn.M(50.0f));
-        imageReceiver.g(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(85.0f), TLObject.FLAG_30));
-    }
+public final class sp6 {
+    public long a;
+    public TLRPC.Message b;
+    public TLRPC.User c;
+    public TLRPC.Chat d;
+    public lc5 e;
+    public lc5 f;
+    public boolean g;
+    public ImageReceiver h;
 }

@@ -1,47 +1,22 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class r7e {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class r7e extends a8e {
+    public final /* synthetic */ bq1 S1;
 
-    static {
-        r7e.class.getClassLoader();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r7e(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, r7c r7cVar, bq1 bq1Var) {
+        super(activity, str, str2, null, inputPeer, i, false, r7cVar);
+        this.S1 = bq1Var;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(bxb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
-    }
-
-    public static void d(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    @Override // a8e, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        this.S1.run();
     }
 }

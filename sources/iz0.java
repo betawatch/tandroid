@@ -1,133 +1,371 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class iz0 extends r52 {
-    public final /* synthetic */ byte g0;
-    public final /* synthetic */ Object h0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class iz0 implements kx0 {
+    public boolean a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ krd c;
+    public final /* synthetic */ nz0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ iz0(byte b, Context context, Object obj) {
-        super(context);
-        this.g0 = b;
-        this.h0 = obj;
+    public iz0(nz0 nz0Var, Context context, krd krdVar) {
+        this.d = nz0Var;
+        this.b = context;
+        this.c = krdVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0096  */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        float f;
-        int size;
-        byte b = this.g0;
-        Object obj = this.h0;
-        switch (b) {
-            case 0:
-                rz0 rz0Var = (rz0) obj;
-                nz0 nz0Var = rz0Var.q0;
-                int size2 = View.MeasureSpec.getSize(i2);
-                if (!cn.S1()) {
-                    Point point = cn.q;
-                    if (point.x > point.y) {
-                        i3 = (int) (size2 / 3.5f);
-                        if (i3 < 0) {
-                            i3 = 0;
-                        }
-                        f = i3;
-                        if (getOffsetY() != f && !rz0Var.h0 && rz0Var.Y0) {
-                            rz0Var.K = true;
-                            setOffsetY(f);
-                            rz0Var.K = false;
-                            rz0Var.Y0 = false;
-                        }
-                        if (!rz0Var.i0 && cn.S1() && !cn.E && !cn.R1()) {
-                            Point point2 = cn.q;
-                            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point2.x, point2.y) * 0.8f), TLObject.FLAG_30);
-                        }
-                        size = View.MeasureSpec.getSize(i2);
-                        if (!rz0Var.i0) {
-                            size = (size - cn.m) - a.getCurrentActionBarHeight();
-                        }
-                        if (nz0Var != null && nz0Var.getTotalHeight() > 0) {
-                            size -= nz0Var.getTotalHeight();
-                        }
-                        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(24.0f) + size, TLObject.FLAG_30));
-                        break;
-                    }
-                }
-                i3 = (size2 / 5) << 1;
-                if (i3 < 0) {
-                }
-                f = i3;
-                if (getOffsetY() != f) {
-                    rz0Var.K = true;
-                    setOffsetY(f);
-                    rz0Var.K = false;
-                    rz0Var.Y0 = false;
-                }
-                if (!rz0Var.i0) {
-                    Point point22 = cn.q;
-                    i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point22.x, point22.y) * 0.8f), TLObject.FLAG_30);
-                }
-                size = View.MeasureSpec.getSize(i2);
-                if (!rz0Var.i0) {
-                }
-                if (nz0Var != null) {
-                    size -= nz0Var.getTotalHeight();
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(24.0f) + size, TLObject.FLAG_30));
-            default:
-                s52 s52Var = (s52) obj;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - s52Var.d.N0()) - cn.M(84.0f)) + s52Var.e0, TLObject.FLAG_30));
-                break;
+    @Override // kx0
+    public final ou0 A() {
+        nz0 nz0Var = this.d;
+        if (nz0Var.G0 == null) {
+            ou0 ou0Var = new ou0(this.b);
+            nz0Var.G0 = ou0Var;
+            ou0Var.k = nz0Var.H.getWebView();
+        }
+        return nz0Var.G0;
+    }
+
+    @Override // kx0
+    public final void a() {
+        nz0 nz0Var = this.d;
+        TLRPC.User b2 = kq7.w1(nz0Var.L).b2(Long.valueOf(nz0Var.M));
+        sa7 sa7Var = new sa7((byte) 10);
+        sa7Var.b = new gz0(this, (byte) 0);
+        q51 V = new x51(nz0Var.u0, nz0Var.J).V(Arrays.asList(b2), an.X2(qo6.a0(null, null, 2131753042, zfe.r(b2))), null, sa7Var);
+        V.j = 5000;
+        V.k(true);
+    }
+
+    @Override // kx0
+    public final void b() {
+        this.d.m(true);
+    }
+
+    @Override // kx0
+    public final void c() {
+        nz0 nz0Var = this.d;
+        if (nz0Var.I0 != null) {
+            p01 P = LaunchActivity.N1.P();
+            if (P != null) {
+                P.e(nz0Var.I0);
+            }
+            nz0Var.I0 = null;
         }
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.g0) {
-            case 0:
-                if (!((rz0) this.h0).K) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                super.requestLayout();
-                break;
+    @Override // kx0
+    public final void d(TLRPC.Document document) {
+        nz0 nz0Var = this.d;
+        new x51(nz0Var.u0, nz0Var.J).q(document, qo6.M0(2131753030, null)).k(true);
+    }
+
+    @Override // kx0
+    public final void e(String str) {
+        nz0 nz0Var = this.d;
+        if (nz0Var.o() || nz0Var.O != 0 || this.a) {
+            return;
+        }
+        this.a = true;
+        hbd hbdVar = new hbd();
+        hbdVar.bot = kq7.w1(nz0Var.L).s1(nz0Var.M);
+        hbdVar.random_id = Utilities.b.nextLong();
+        hbdVar.button_text = nz0Var.R;
+        hbdVar.data = str;
+        ConnectionsManager.getInstance(nz0Var.L).sendRequest(hbdVar, new hz0(this, (byte) 0));
+    }
+
+    @Override // kx0
+    public final void f(ArrayList arrayList) {
+        int size = arrayList.size();
+        nz0 nz0Var = this.d;
+        new x51(nz0Var.u0, nz0Var.J).Q(R.raw.forward, 36, an.X2(size == 1 ? qo6.a0(null, null, 2131752916, kq7.w1(nz0Var.L).E1(((Long) arrayList.get(0)).longValue(), false)) : qo6.G(arrayList.size(), "BotSharedToMany", new Object[0]))).k(true);
+    }
+
+    @Override // kx0
+    public final String g(boolean z, boolean z2) {
+        nz0 nz0Var = this.d;
+        boolean z3 = nz0Var.i0;
+        if (z3 != z) {
+            nz0Var.C(z, true, z2);
+            return null;
+        }
+        if (z3) {
+            return "ALREADY_FULLSCREEN";
+        }
+        return null;
+    }
+
+    @Override // kx0
+    public final boolean h() {
+        nz0 nz0Var = this.d;
+        if (nz0Var.o()) {
+            return false;
+        }
+        return q57.e0(nz0Var.L).m(nz0Var.M) || kq7.w1(nz0Var.L).Y3.contains(Long.valueOf(nz0Var.M));
+    }
+
+    @Override // kx0
+    public final void i(boolean z) {
+        nz0 nz0Var = this.d;
+        ImageView backButton = nz0Var.b0.getBackButton();
+        nz0Var.B0 = z;
+        an.Q3(backButton, z ? R.drawable.ic_ab_back : R.drawable.ic_close_white);
+        ss0 ss0Var = nz0Var.r0;
+        if (ss0Var != null) {
+            ss0Var.O = z;
+            ss0Var.invalidate();
         }
     }
 
-    @Override // r52, android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.g0) {
-            case 0:
-                super.setTranslationY(f);
-                rz0 rz0Var = (rz0) this.h0;
-                ws0 ws0Var = rz0Var.r0;
-                if (ws0Var != null) {
-                    ws0Var.setTranslationY(cn.M(24.0f) + f);
-                }
-                FrameLayout frameLayout = rz0Var.u0;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationY(rz0Var.x.getTranslationY() + cn.Y1(rz0Var.k0, a.getCurrentActionBarHeight() - cn.M(24.0f), cn.M(70.0f) + rz0Var.n.top));
-                    break;
-                }
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
+    @Override // kx0
+    public final void j() {
+        z();
+    }
+
+    @Override // kx0
+    public final void k(boolean z) {
+        this.d.w0 = z;
+    }
+
+    @Override // kx0
+    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
+        nz0 nz0Var = this.d;
+        jz0 jz0Var = nz0Var.q0;
+        sr0 sr0Var = new sr0();
+        sr0Var.a = z;
+        sr0Var.b = z2;
+        sr0Var.c = z3;
+        sr0Var.d = z4;
+        sr0Var.e = str;
+        sr0Var.f = j;
+        sr0Var.g = i;
+        sr0Var.h = i2;
+        sr0Var.i = str2;
+        int totalHeight = jz0Var.getTotalHeight();
+        jz0Var.e.d = sr0Var;
+        tr0.b(jz0Var.f[1].l, sr0Var, true);
+        jz0Var.invalidate();
+        if (totalHeight != jz0Var.getTotalHeight() && jz0Var.r != null) {
+            int totalHeight2 = jz0Var.getTotalHeight();
+            Runnable runnable = jz0Var.r;
+            if (totalHeight < totalHeight2) {
+                an.i3(runnable, 200L);
+            } else {
+                runnable.run();
+            }
         }
+        if (nz0Var.i0) {
+            nz0Var.I();
+            nz0Var.L();
+        }
+    }
+
+    @Override // kx0
+    public final void m(int i) {
+        this.d.A(i, true);
+    }
+
+    @Override // kx0
+    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
+        nz0 nz0Var = this.d;
+        ez0 ez0Var = nz0Var.x;
+        mz0 mz0Var = nz0Var.f;
+        e lastFragment = ((LaunchActivity) nz0Var.p0).O().getLastFragment();
+        p pVar = null;
+        if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
+            an.x1(mz0Var);
+            df dfVar = new df(3, null, nz0Var.getContext());
+            dfVar.r(150L);
+            sgb.v(nz0Var.L, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new ge(dfVar, (byte) 4), new x0(this, str, (byte) 9));
+            return;
+        }
+        if (tLObject instanceof TLRPC.PaymentForm) {
+            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+            kq7.w1(nz0Var.L).q4(paymentForm.users, false);
+            pVar = new p(paymentForm, null, str, lastFragment);
+        } else if (tLObject instanceof doc) {
+            pVar = new p((doc) tLObject);
+        }
+        if (pVar != null) {
+            ez0Var.d(ez0Var.getTopActionBarOffsetY() + (-ez0Var.getOffsetY()));
+            an.x1(mz0Var);
+            xa8 xa8Var = new xa8(this.b);
+            xa8Var.show();
+            pVar.d1 = new dg((Object) this, (Object) xa8Var, (Object) str, (byte) 7);
+            pVar.c1 = this.c;
+            xa8Var.c(pVar);
+        }
+    }
+
+    @Override // kx0
+    public final void p(boolean z) {
+        this.d.t(z);
+    }
+
+    @Override // kx0
+    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
+        nz0 nz0Var = this.d;
+        jz0 jz0Var = nz0Var.q0;
+        sr0 sr0Var = new sr0();
+        sr0Var.a = z;
+        sr0Var.b = z2;
+        sr0Var.c = z3;
+        sr0Var.d = z4;
+        sr0Var.e = str;
+        sr0Var.f = j;
+        sr0Var.g = i;
+        sr0Var.h = i2;
+        sr0Var.i = null;
+        int totalHeight = jz0Var.getTotalHeight();
+        jz0Var.e.c = sr0Var;
+        rr0[] rr0VarArr = jz0Var.f;
+        rr0VarArr[0].l.a();
+        if (sr0Var.f != 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            spannableStringBuilder.append((CharSequence) "* ");
+            spannableStringBuilder.append((CharSequence) sr0Var.e);
+            spannableStringBuilder.setSpan(new ao(sr0Var.f, 1.4f, rr0VarArr[0].l.a.getFontMetricsInt()), 0, 1, 33);
+            rr0VarArr[0].l.t(spannableStringBuilder, true, true);
+        } else {
+            rr0VarArr[0].l.t(sr0Var.e, true, true);
+        }
+        jz0Var.invalidate();
+        if (totalHeight != jz0Var.getTotalHeight() && jz0Var.r != null) {
+            int totalHeight2 = jz0Var.getTotalHeight();
+            Runnable runnable = jz0Var.r;
+            if (totalHeight < totalHeight2) {
+                an.i3(runnable, 200L);
+            } else {
+                runnable.run();
+            }
+        }
+        if (nz0Var.i0) {
+            nz0Var.I();
+            nz0Var.L();
+        }
+    }
+
+    @Override // kx0
+    public final void r(int i) {
+        this.d.D(i, true);
+    }
+
+    @Override // kx0
+    public final void s() {
+        ez0 ez0Var = this.d.x;
+        if (ez0Var.c) {
+            return;
+        }
+        ez0Var.d(ez0Var.getTopActionBarOffsetY() + (-ez0Var.getOffsetY()));
+    }
+
+    @Override // kx0
+    public final void t(boolean z) {
+        this.d.g0 = z;
+    }
+
+    @Override // kx0
+    public final void u(int i, int i2, boolean z) {
+        nz0 nz0Var = this.d;
+        nz0Var.z0 = i;
+        nz0Var.y(i2, z, true);
+    }
+
+    @Override // kx0
+    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
+        boolean isEmpty = arrayList.isEmpty();
+        nz0 nz0Var = this.d;
+        if (isEmpty) {
+            Activity activity = nz0Var.p0;
+            if (activity instanceof LaunchActivity) {
+                e lastFragment = ((LaunchActivity) activity).O().getLastFragment();
+                if (lastFragment instanceof rx1) {
+                    ((rx1) lastFragment).e0.setFieldText("@" + zfe.p(user) + " " + str);
+                    nz0Var.m(false);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putInt("dialogsType", 14);
+        bundle.putBoolean("onlySelect", true);
+        bundle.putBoolean("allowGroups", arrayList.contains("groups"));
+        bundle.putBoolean("allowMegagroups", arrayList.contains("groups"));
+        bundle.putBoolean("allowLegacyGroups", arrayList.contains("groups"));
+        bundle.putBoolean("allowUsers", arrayList.contains("users"));
+        bundle.putBoolean("allowChannels", arrayList.contains("channels"));
+        bundle.putBoolean("allowBots", arrayList.contains("bots"));
+        zp3 zp3Var = new zp3(bundle);
+        an.x1(nz0Var.f);
+        xa8 xa8Var = new xa8(this.b);
+        zp3Var.H2 = new mv((Object) this, (Object) user, (Object) xa8Var, str, (byte) 2);
+        xa8Var.show();
+        xa8Var.c(zp3Var);
+    }
+
+    @Override // kx0
+    public final void w(boolean z) {
+        nz0 nz0Var = this.d;
+        krd krdVar = nz0Var.J;
+        FrameLayout frameLayout = nz0Var.u0;
+        TLRPC.User b2 = kq7.w1(nz0Var.L).b2(Long.valueOf(nz0Var.M));
+        byte b = 1;
+        if (z) {
+            sa7 sa7Var = new sa7((byte) 10);
+            qo6.M0(2131743334, null);
+            sa7Var.b = new gz0(this, b);
+            q51 V = new x51(frameLayout, krdVar).V(Arrays.asList(b2), an.X2(qo6.a0(null, null, 2131753000, zfe.r(b2))), null, sa7Var);
+            V.j = 5000;
+            V.k(true);
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        qz6.u(null, null, 2131753002, new Object[]{zfe.r(b2)}, spannableStringBuilder);
+        spannableStringBuilder.append((CharSequence) " ");
+        spannableStringBuilder.append((CharSequence) an.I2(an.m2(qo6.M0(2131753001, null), new gz0(this, (byte) 2)), true));
+        q51 P = new x51(frameLayout, krdVar).P(R.raw.error, spannableStringBuilder);
+        P.j = 5000;
+        P.k(true);
+    }
+
+    @Override // kx0
+    public final void x(int i) {
+        r(i);
+    }
+
+    @Override // kx0
+    public final void y(boolean z) {
+        ez0 ez0Var = this.d.x;
+        if (ez0Var != null) {
+            ez0Var.setAllowSwipes(z);
+        }
+    }
+
+    @Override // kx0
+    public final void z() {
+        this.d.m(false);
+    }
+
+    @Override // kx0
+    public final void o(int i, boolean z) {
     }
 }

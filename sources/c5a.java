@@ -1,48 +1,164 @@
 // default package
 
 import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class c5a extends lf0 {
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class c5a extends xi0 {
+    public final d5a h;
+    public final yg0 i;
+    public final d7a j;
+    public final m11[] k;
+    public final float[] l;
+    public final float[] m;
+    public final float[] n;
+    public int o;
+    public int p;
+    public int q;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public c5a(boolean z, boolean z2) {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
-        String replace;
-        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
-        if (z2) {
-            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
-        } else {
-            replace = str.replace("sampleOldMip", "texture2D");
+    public c5a(d5a d5aVar) {
+        super(1, false);
+        this.j = new d7a();
+        this.k = new m11[]{new m11((byte) 2), new m11((byte) 2)};
+        this.l = new float[4];
+        this.m = new float[4];
+        this.n = new float[3];
+        this.h = d5aVar;
+        try {
+            yg0 yg0Var = new yg0("attribute vec4 aPosition;\nuniform vec4 uWindow;\nvarying vec2 vLocal;\nvoid main() {\n  vLocal = aPosition.xy;\n  vec2 p = uWindow.xy + aPosition.xy * uWindow.z;\n  gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);\n}\n", "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform sampler2D uTexSampler;\nuniform sampler2D uRadii;\nuniform vec4 uSource;\nuniform float uAlpha;\nuniform float uEdge;\nuniform float uRim;\nuniform float uShadow;\nvarying vec2 vLocal;\nfloat shapeSample(float k) {\n  vec2 rg = texture2D(uRadii, vec2((k + 0.5) / 512.0, 0.5)).rg;\n  return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(vec2 p) {\n  float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n  float x = u * 512.0 - 0.5;\n  float i = floor(x);\n  float f = x - i;\n  float r0 = shapeSample(i - 1.0), r1 = shapeSample(i), r2 = shapeSample(i + 1.0), r3 = shapeSample(i + 2.0);\n  return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n  vec2 p = vLocal * 2.0 - 1.0;\n  float d = length(p);\n  if (uShadow > 0.0) {\n    float s = 1.0 - smoothstep(0.55, 1.0, d);\n    gl_FragColor = vec4(0.0, 0.0, 0.0, s * s * uShadow);\n    return;\n  }\n  float q = d / max(shapeRadius(p), 1e-3);\n  float a = (1.0 - smoothstep(1.0 - uEdge, 1.0, q)) * uAlpha;\n  if (a <= 0.0) discard;\n  vec2 frame = uSource.xy + vLocal * uSource.zw;\n  vec3 color = texture2D(uTexSampler, vec2(frame.x, 1.0 - frame.y)).rgb;\n  float rim = smoothstep(1.0 - uEdge * 3.5, 1.0 - uEdge, q) * (1.0 - smoothstep(1.0 - uEdge, 1.0, q));\n  color = mix(color, vec3(1.0), rim * uRim);\n  gl_FragColor = vec4(color * a, a);\n}\n");
+            this.i = yg0Var;
+            yg0Var.f("aPosition", new float[]{0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f});
+        } catch (q95 e) {
+            throw new ake(e);
         }
-        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
-        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
-        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
-        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
-        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
-        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
-        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
-        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
-        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
-        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
-        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
-        GLES20.glUseProgram(this.a);
-        GLES20.glUniform1i(glGetUniformLocation, 1);
-        GLES20.glUniform1i(glGetUniformLocation2, 2);
-        GLES20.glUniform1i(glGetUniformLocation3, 3);
-        if (z) {
-            GLES20.glUniform1i(glGetUniformLocation4, 4);
-            GLES20.glUniform1i(glGetUniformLocation5, 5);
-            GLES20.glUniform1i(glGetUniformLocation6, 6);
+    }
+
+    @Override // xi0
+    public final w5b a(int i, int i2) {
+        this.o = i;
+        this.p = i2;
+        float f = this.h.a.f;
+        int min = Math.min(i, i2);
+        if (f < 1.0f) {
+            min = Math.min(min, Math.max(16, ((int) Math.ceil((min * f) / 16.0f)) << 4));
+        }
+        this.q = Math.min(1280, min);
+        int i3 = this.q;
+        return new w5b(i3, i3);
+    }
+
+    @Override // xi0
+    public final void h(int i, long j) {
+        long j2 = j / 1000;
+        long j3 = this.h.b;
+        if (j3 > 0) {
+            j2 %= j3;
+        }
+        this.h.a.e(Math.max(0L, j2), this.j);
+        try {
+            float f = 0.0f;
+            if (this.h.c) {
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+                GLES20.glClear(TLObject.FLAG_14);
+            }
+            GLES20.glUseProgram(this.i.a);
+            ylf.d();
+            this.i.j(i, 0, "uTexSampler");
+            int i2 = 3042;
+            GLES20.glEnable(3042);
+            int i3 = 1;
+            GLES20.glBlendFunc(1, 771);
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                d7a d7aVar = this.j;
+                if (i4 >= d7aVar.e) {
+                    GLES20.glDisable(i2);
+                    ylf.d();
+                    return;
+                }
+                int i7 = d7aVar.c[i4];
+                c7a c7aVar = d7aVar.b[i7];
+                float f2 = d7aVar.d[i4];
+                int i8 = i2;
+                int i9 = i3;
+                if ((i7 == 0 ? i6 : i5) == 0 && c7aVar.i > f) {
+                    float f3 = c7aVar.g / 2.0f;
+                    float f4 = 1.1f * f3;
+                    float[] fArr = this.l;
+                    fArr[0] = c7aVar.e - f4;
+                    fArr[i9] = ((f3 * 0.06f) + c7aVar.f) - f4;
+                    fArr[2] = f4 * 2.0f;
+                    this.i.h("uWindow", fArr);
+                    this.i.g("uShadow", c7aVar.i * 0.24f * f2);
+                    this.i.b();
+                    GLES20.glDrawArrays(5, 0, 4);
+                }
+                if (i7 == 0) {
+                    i6 = i9;
+                } else {
+                    i5 = i9;
+                }
+                f = 0.0f;
+                this.i.g("uShadow", 0.0f);
+                this.i.j(this.k[i7].h(c7aVar.h), i9, "uRadii");
+                float[] fArr2 = this.l;
+                float f5 = c7aVar.e;
+                float f6 = c7aVar.g;
+                float f7 = f6 / 2.0f;
+                fArr2[0] = f5 - f7;
+                fArr2[1] = c7aVar.f - f7;
+                fArr2[2] = f6;
+                this.i.h("uWindow", fArr2);
+                float[] fArr3 = this.m;
+                float f8 = this.o;
+                float f9 = this.p;
+                float[] fArr4 = this.n;
+                c7aVar.a(f8, f9, fArr4);
+                float f10 = fArr4[0];
+                float f11 = this.o;
+                fArr3[0] = f10 / f11;
+                float f12 = fArr4[1];
+                float f13 = this.p;
+                fArr3[1] = f12 / f13;
+                fArr3[2] = fArr4[2] / f11;
+                fArr3[3] = fArr4[2] / f13;
+                this.i.h("uSource", this.m);
+                this.i.g("uAlpha", f2);
+                this.i.g("uEdge", Math.max(0.004f, 1.5f / Math.max(1.0f, (c7aVar.g * this.q) / 2.0f)));
+                this.i.g("uRim", c7aVar.i * 0.17f);
+                this.i.b();
+                GLES20.glDrawArrays(5, 0, 4);
+                i4++;
+                i2 = i8;
+                i3 = 1;
+            }
+        } catch (q95 e) {
+            throw new ake(e, j);
+        }
+    }
+
+    @Override // n95
+    public final void release() {
+        try {
+            this.a.b();
+            try {
+                this.i.c();
+                for (m11 m11Var : this.k) {
+                    int i = m11Var.a;
+                    if (i != 0) {
+                        GLES20.glDeleteTextures(1, new int[]{i}, 0);
+                        m11Var.a = 0;
+                    }
+                    m11Var.b = false;
+                }
+            } catch (q95 e) {
+                throw new ake(e);
+            }
+        } catch (q95 e2) {
+            throw new ake(e2);
         }
     }
 }

@@ -1,102 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class quc extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final k93 h = new k93(0.0f, 0.5f, 0.5f, 1.0f);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class quc extends TLMethod {
+    public boolean active;
+    public String username;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
-                    i2 = 3;
-                }
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            quc qucVar = new quc();
-            qucVar.a = textView;
-            qucVar.n = false;
-            spannableStringBuilder.setSpan(qucVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        return spannableStringBuilder == null ? str : spannableStringBuilder;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
-        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
-        float f5 = f3 - f4;
-        if (!this.e) {
-            float f6 = this.d + 0.053333335f;
-            this.d = f6;
-            if (f6 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
-            }
-        } else if (System.currentTimeMillis() - this.f > 1000) {
-            this.e = false;
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f7 = measureText / 2.0f;
-            float f8 = (i7 * measureText) + f + f7;
-            if (i7 == this.b) {
-                f8 = cn.V1(f8, yw2.i(measureText, i7 + 1, f, f7), this.d);
-                float f9 = this.d;
-                f2 = cn.V1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : pl4.y(f9, 0.5f, 0.5f, 1.0f)));
-            } else {
-                if (i7 == this.c) {
-                    f8 = cn.V1(f8, yw2.i(measureText, i7 - 1, f, f7), this.d);
-                }
-                f2 = f5;
-            }
-            canvas.drawCircle(f8, f2, f4, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.toggleUsername";
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1490465654);
+        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeBool(this.active);
     }
 }

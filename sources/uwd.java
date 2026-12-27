@@ -1,36 +1,68 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class uwd implements IInterface {
-    public final IBinder a;
+public final class uwd {
+    public final String b;
+    public int a = 0;
+    public final ArrayList d = new ArrayList();
+    public final long c = System.currentTimeMillis();
 
-    public uwd(IBinder iBinder) {
-        this.a = iBinder;
+    public uwd(String str) {
+        this.b = str;
     }
 
-    public final void a(wee weeVar, c55 c55Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(weeVar);
-            obtain.writeInt(1);
-            grf.a(c55Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public static void a(twd twdVar) {
+        if (twdVar != null) {
+            if (twdVar.b < 0) {
+                uwd uwdVar = twdVar.e;
+                int i = uwdVar.a;
+                uwdVar.a = i - 1;
+                twdVar.d = i;
+            }
+            twdVar.b = System.currentTimeMillis();
         }
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public static void b(uwd uwdVar) {
+        if (uwdVar != null) {
+            ArrayList arrayList = uwdVar.d;
+            long currentTimeMillis = System.currentTimeMillis() - uwdVar.c;
+            StringBuilder sb = new StringBuilder(uwdVar.b);
+            sb.append(" total=");
+            sb.append(currentTimeMillis);
+            sb.append("ms\n");
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != null) {
+                    sb.append("#");
+                    sb.append(i);
+                    int i2 = ((twd) arrayList.get(i)).d;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        sb.append(" ");
+                    }
+                    sb.append(" ");
+                    sb.append(arrayList.get(i));
+                    sb.append("\n");
+                }
+            }
+            mk4.b(sb.toString());
+        }
+    }
+
+    public static void c(uwd uwdVar, String str) {
+        if (uwdVar != null) {
+            uwdVar.d.add(new swd(uwdVar, str));
+        }
+    }
+
+    public static twd d(uwd uwdVar, String str) {
+        if (uwdVar == null) {
+            return null;
+        }
+        twd twdVar = new twd(uwdVar, str);
+        uwdVar.d.add(twdVar);
+        return twdVar;
     }
 }

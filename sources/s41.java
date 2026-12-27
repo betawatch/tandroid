@@ -1,42 +1,112 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.LinkedList;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class s41 extends pt4 {
+public final /* synthetic */ class s41 implements fz3 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ s41(byte b) {
+    public /* synthetic */ s41(Object obj, Object obj2, byte b) {
         this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // pt4
-    public final float a(Object obj) {
-        switch (this.a) {
+    @Override // fz3
+    public final void a(z8b z8bVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                return ((y41) obj).inOutOffset;
-            case 1:
-                return ((rw6) obj).R;
-            default:
-                return ((rw6) obj).Q;
-        }
-    }
-
-    @Override // pt4
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 0:
-                ((y41) obj).setInOutOffset(f);
+                lu0 lu0Var = (lu0) obj;
+                ((u41) obj2).setInOutOffset(0.0f);
+                if (!z) {
+                    lu0Var.run();
+                    break;
+                }
                 break;
             case 1:
-                rw6 rw6Var = (rw6) obj;
-                rw6Var.R = f;
-                rw6Var.invalidate();
+                t42 t42Var = (t42) obj2;
+                pt0 pt0Var = (pt0) obj;
+                if (t42Var.C2 == z8bVar) {
+                    t42Var.K1.D(1.0f);
+                    t42Var.L1.D(1.0f);
+                    t42Var.K1.u();
+                    t42Var.L1.u();
+                    t42Var.d.invalidate();
+                    pt0Var.run();
+                    break;
+                }
+                break;
+            case 2:
+                m52 m52Var = (m52) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (z8bVar == m52Var.K) {
+                    m52Var.K = null;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    Runnable runnable2 = m52Var.I;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                    }
+                    float f3 = m52Var.h;
+                    if (f3 != -1.0f) {
+                        boolean z2 = m52Var.s;
+                        m52Var.s = true;
+                        m52Var.setOffsetY(f3);
+                        m52Var.h = -1.0f;
+                        m52Var.s = z2;
+                    }
+                    m52Var.n = -2.1474836E9f;
+                    break;
+                }
+                break;
+            case 3:
+                ((t65) obj2).b(0.0f);
+                ((bp4) obj).run();
+                break;
+            case 4:
+                vf8 vf8Var = (vf8) obj2;
+                zu7 zu7Var = (zu7) obj;
+                LinkedList linkedList = vf8Var.b0;
+                vf8Var.a0 = null;
+                zu7Var.A = null;
+                zu7Var.A();
+                if (!z) {
+                    zu7Var.f = 1.0f;
+                    zu7Var.A();
+                    if (!linkedList.isEmpty()) {
+                        ((Runnable) linkedList.poll()).run();
+                        vf8Var.c0.poll();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                gqa gqaVar = (gqa) obj2;
+                z8b z8bVar2 = (z8b) obj;
+                if (!z) {
+                    gqaVar.A.remove(z8bVar2);
+                    z8bVar.d();
+                    break;
+                }
                 break;
             default:
-                rw6 rw6Var2 = (rw6) obj;
-                rw6Var2.Q = f;
-                rw6Var2.invalidate();
-                break;
+                f02 f02Var = (f02) obj2;
+                z8b z8bVar3 = (z8b) obj;
+                if (!z) {
+                    f02Var.A.remove(z8bVar3);
+                    z8bVar.d();
+                    break;
+                } else {
+                    f02Var.getClass();
+                    break;
+                }
         }
     }
 }

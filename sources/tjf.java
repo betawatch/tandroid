@@ -1,144 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class tjf {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return omf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return omf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        to6.k(bxb.i(i2, "negative size: "));
-        return null;
-    }
+public abstract class tjf extends kbf implements Set, j$.util.Set {
+    public transient tif n;
 
-    public static void b(int i, int i2, String str, boolean z) {
-        if (z) {
-            return;
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        to6.k(omf.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
-    }
-
-    public static void c(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        to6.k(omf.a(str, Integer.valueOf(i)));
-    }
-
-    public static void d(long j, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        to6.k(omf.a(str, Long.valueOf(j)));
-    }
-
-    public static void e(Object obj, boolean z) {
-        if (!z) {
-            throw new IllegalArgumentException(String.valueOf(obj));
-        }
-    }
-
-    public static void f(boolean z) {
-        if (z) {
-            return;
-        }
-        qe8.d();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        to6.k(omf.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Object obj) {
-        if (z) {
-            return;
-        }
-        to6.k(omf.a(str, obj));
-    }
-
-    public static void i(boolean z, String str, Object obj, Object obj2) {
-        if (z) {
-            return;
-        }
-        to6.k(omf.a(str, obj, obj2));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = omf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    to6.k(bxb.i(i2, "negative size: "));
-                    return;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
                 }
-                a = omf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            } catch (ClassCastException | NullPointerException unused) {
             }
-            throw new IndexOutOfBoundsException(a);
         }
+        return false;
     }
 
-    public static void k(Object obj) {
-        obj.getClass();
-    }
-
-    public static void l(Object obj, String str) {
-        if (obj != null) {
-            return;
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        pod.j(str);
-    }
-
-    public static void m(int i, int i2) {
-        if (i < 0 || i > i2) {
-            fv3.g(a(i, i2, "index"));
-        }
-    }
-
-    public static void n(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? a(i, i3, "start index") : (i2 < 0 || i2 > i3) ? a(i2, i3, "end index") : omf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static void o(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        qac.g(omf.a(str, Integer.valueOf(i)));
-    }
-
-    public static void p(Object obj, boolean z) {
-        if (!z) {
-            throw new IllegalStateException(String.valueOf(obj));
-        }
-    }
-
-    public static void q(boolean z) {
-        if (z) {
-            return;
-        }
-        qac.e();
-    }
-
-    public static void r(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        qac.g(omf.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void s(boolean z, String str, Object obj) {
-        if (z) {
-            return;
-        }
-        qac.g(omf.a(str, obj));
+        return i;
     }
 }

@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class d7g implements g7g {
-    public final g7g[] a;
+public final class d7g implements t68 {
+    public static final d7g a = new d7g();
 
-    public d7g(g7g... g7gVarArr) {
-        this.a = g7gVarArr;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
     }
 
-    @Override // g7g
-    public final v7g zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            g7g g7gVar = this.a[i];
-            if (g7gVar.zzc(cls)) {
-                return g7gVar.zzb(cls);
-            }
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        bid.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override // g7g
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+        throw null;
     }
 }

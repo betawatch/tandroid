@@ -1,36 +1,35 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class hz0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ my0 c;
-    public final /* synthetic */ rz0 d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hz0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iz0 b;
 
-    public hz0(rz0 rz0Var, int i, int i2, my0 my0Var) {
-        this.d = rz0Var;
-        this.a = i;
-        this.b = i2;
-        this.c = my0Var;
+    public /* synthetic */ hz0(iz0 iz0Var, byte b) {
+        this.a = b;
+        this.b = iz0Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = mr2.f(1.0f, this.a, this.b);
-        rz0 rz0Var = this.d;
-        rz0Var.V = f;
-        rz0Var.h();
-        qz0 qz0Var = rz0Var.f;
-        qz0Var.invalidate();
-        oz0 oz0Var = rz0Var.b0;
-        oz0Var.setBackgroundColor(rz0Var.V);
-        my0 my0Var = this.c;
-        my0Var.b(oz0Var, 1.0f);
-        rz0Var.a = my0Var.a(d7c.rj);
-        qz0Var.invalidate();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        iz0 iz0Var = this.b;
+        switch (b) {
+            case 0:
+                nz0 nz0Var = iz0Var.d;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    kq7.w1(nz0Var.L).f4((TLRPC.TL_updates) tLObject, false);
+                }
+                an.h3(new my0(nz0Var, (byte) 16));
+                break;
+            default:
+                an.h3(new fy0(iz0Var, tLObject, tL_error, (byte) 1));
+                break;
+        }
     }
 }

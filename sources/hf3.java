@@ -1,116 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hf3 implements fl6 {
-    public final /* synthetic */ byte a;
+public final class hf3 {
+    public final long a;
+    public final long b;
+    public final Comparable c;
 
-    public /* synthetic */ hf3(pl plVar) {
-        this.a = (byte) 13;
+    public hf3(long j, long j2, String str) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
     }
 
-    @Override // fl6
-    public final void invoke(Object obj) {
-        ql qlVar = (ql) obj;
-        switch (this.a) {
-            case 0:
-                qlVar.getClass();
-                break;
-            case 1:
-                qlVar.getClass();
-                break;
-            case 2:
-                qlVar.getClass();
-                break;
-            case 3:
-                qlVar.getClass();
-                break;
-            case 4:
-                qlVar.getClass();
-                break;
-            case 5:
-                qlVar.getClass();
-                break;
-            case 6:
-                qlVar.getClass();
-                break;
-            case 7:
-                qlVar.getClass();
-                break;
-            case 8:
-                qlVar.getClass();
-                break;
-            case 9:
-                qlVar.getClass();
-                break;
-            case 10:
-                qlVar.getClass();
-                break;
-            case 11:
-                qlVar.getClass();
-                break;
-            case 12:
-                qlVar.getClass();
-                break;
-            case 13:
-                qlVar.getClass();
-                break;
-            case 14:
-                qlVar.getClass();
-                break;
-            case 15:
-                qlVar.getClass();
-                break;
-            case 16:
-                qlVar.getClass();
-                break;
-            case 17:
-                qlVar.getClass();
-                break;
-            case 18:
-                qlVar.getClass();
-                break;
-            case 19:
-                qlVar.getClass();
-                break;
-            case 20:
-                qlVar.getClass();
-                break;
-            case 21:
-                qlVar.getClass();
-                break;
-            case 22:
-                qlVar.getClass();
-                break;
-            case 23:
-                qlVar.getClass();
-                break;
-            case 24:
-                qlVar.getClass();
-                break;
-            case 25:
-                qlVar.getClass();
-                break;
-            case 26:
-                qlVar.getClass();
-                break;
-            case 27:
-                qlVar.getClass();
-                break;
-            case 28:
-                qlVar.getClass();
-                break;
-            default:
-                qlVar.getClass();
-                break;
-        }
-    }
-
-    public /* synthetic */ hf3(pl plVar, int i, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ hf3(pl plVar, String str, long j, long j2) {
-        this.a = (byte) 10;
+    public hf3(ByteBuffer byteBuffer, long j, long j2) {
+        this.c = byteBuffer;
+        this.a = j;
+        this.b = j2;
     }
 }

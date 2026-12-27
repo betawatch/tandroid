@@ -1,112 +1,83 @@
 // default package
 
-import java.util.LinkedList;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w41 implements jz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class w41 extends pj6 {
+    public final /* synthetic */ byte P;
 
-    public /* synthetic */ w41(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ w41(Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.P = b;
     }
 
-    @Override // jz3
-    public final void a(h8b h8bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                pu0 pu0Var = (pu0) obj;
-                ((y41) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    pu0Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                y42 y42Var = (y42) obj2;
-                tt0 tt0Var = (tt0) obj;
-                if (y42Var.C2 == h8bVar) {
-                    y42Var.K1.E(1.0f);
-                    y42Var.L1.E(1.0f);
-                    y42Var.K1.u();
-                    y42Var.L1.u();
-                    y42Var.d.invalidate();
-                    tt0Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                r52 r52Var = (r52) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (h8bVar == r52Var.K) {
-                    r52Var.K = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = r52Var.I;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = r52Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = r52Var.s;
-                        r52Var.s = true;
-                        r52Var.setOffsetY(f3);
-                        r52Var.h = -1.0f;
-                        r52Var.s = z2;
-                    }
-                    r52Var.n = -2.1474836E9f;
-                    break;
-                }
-                break;
-            case 3:
-                ((w65) obj2).b(0.0f);
-                ((yo4) obj).run();
-                break;
-            case 4:
-                af8 af8Var = (af8) obj2;
-                pu7 pu7Var = (pu7) obj;
-                LinkedList linkedList = af8Var.b0;
-                af8Var.a0 = null;
-                pu7Var.A = null;
-                pu7Var.A();
-                if (!z) {
-                    pu7Var.f = 1.0f;
-                    pu7Var.A();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        af8Var.c0.poll();
-                        break;
-                    }
-                }
-                break;
+    @Override // pj6
+    public final int a() {
+        switch (this.P) {
             case 5:
-                opa opaVar = (opa) obj2;
-                h8b h8bVar2 = (h8b) obj;
-                if (!z) {
-                    opaVar.A.remove(h8bVar2);
-                    h8bVar.d();
-                    break;
+                return 3;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.P) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
                 }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // pj6, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.P) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
                 break;
             default:
-                k02 k02Var = (k02) obj2;
-                h8b h8bVar3 = (h8b) obj;
-                if (!z) {
-                    k02Var.A.remove(h8bVar3);
-                    h8bVar.d();
-                    break;
-                } else {
-                    k02Var.getClass();
-                    break;
-                }
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // pj6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.P) {
+            case 0:
+                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 1:
+                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 2:
+                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
         }
     }
 }

@@ -1,39 +1,33 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class r6d extends c96 {
-    public final /* synthetic */ TLRPC.User l1;
-    public final /* synthetic */ TLRPC.Chat m1;
-    public final /* synthetic */ String n1;
-    public final /* synthetic */ TLRPC.InputPeer o1;
-    public final /* synthetic */ boolean p1;
-    public final /* synthetic */ boolean q1;
-    public final /* synthetic */ Activity r1;
-    public final /* synthetic */ e s1;
-    public final /* synthetic */ k5 t1;
+public final class r6d extends TLMethod {
+    public TLRPC.InputPeer peer;
+    public ArrayList<Integer> topics = new ArrayList<>();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r6d(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
-        super(context, chat);
-        this.l1 = user;
-        this.m1 = chat2;
-        this.n1 = str;
-        this.o1 = inputPeer;
-        this.p1 = z;
-        this.q1 = z2;
-        this.r1 = activity;
-        this.s1 = eVar;
-        this.t1 = k5Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_forumTopics.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // c96
-    public final void z0() {
-        t6d.b(this.l1, this.m1, this.n1, this.o1, true, this.p1, this.q1, false, this.r1, this.s1, this.t1, false, false, false);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getForumTopicsByID";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1358280184);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.topics);
     }
 }

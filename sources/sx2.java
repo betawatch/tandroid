@@ -1,53 +1,41 @@
 // default package
 
-import android.os.Bundle;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class sx2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final int a;
-    public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
+public final /* synthetic */ class sx2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
 
-    static {
-        String str = swc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
+    public /* synthetic */ sx2(boolean z, int i, int i2) {
+        this.a = (byte) 2;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
     }
 
-    public sx2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static sx2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        tjf.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$21(this.b, this.c, this.d);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$16(this.b, this.c, this.d);
+                break;
+            default:
+                ConnectionsManager.lambda$onPremiumFloodWait$20(this.c, this.b, this.d);
+                break;
         }
-        return new sx2(i2, i3, string, i4, bundle2, i5);
+    }
+
+    public /* synthetic */ sx2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 }

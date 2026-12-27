@@ -1,87 +1,221 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import java.util.Random;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.Drawable;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mm2 {
-    public float g;
-    public float j;
-    private Path a = new Path();
-    public final float[] b = new float[4];
-    public final float[] c = new float[4];
-    public final Matrix d = new Matrix();
-    public final Random h = new Random();
-    public final byte f = 6;
-    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
-    public final float[] i = new float[6];
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class mm2 extends Drawable implements Animatable {
+    public static final LinearInterpolator h = new LinearInterpolator();
+    public static final fg4 n = new fg4((byte) 1);
+    public static final int[] r = {-16777216};
+    public final km2 a;
+    public float b;
+    public final Resources c;
+    public final ValueAnimator d;
+    public float e;
+    public boolean f;
 
-    public mm2() {
-        for (int i = 0; i < this.f; i++) {
-            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
+    public mm2(Context context) {
+        context.getClass();
+        this.c = context.getResources();
+        km2 km2Var = new km2();
+        this.a = km2Var;
+        km2Var.i = r;
+        km2Var.a(0);
+        km2Var.h = 2.5f;
+        km2Var.b.setStrokeWidth(2.5f);
+        invalidateSelf();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new im2(this, km2Var, (byte) 0));
+        ofFloat.setRepeatCount(-1);
+        ofFloat.setRepeatMode(1);
+        ofFloat.setInterpolator(h);
+        ofFloat.addListener(new jm2(this, km2Var));
+        this.d = ofFloat;
+    }
+
+    public static void b(float f, km2 km2Var) {
+        if (f <= 0.75f) {
+            km2Var.u = km2Var.i[km2Var.j];
+            return;
+        }
+        float f2 = (f - 0.75f) / 0.25f;
+        int[] iArr = km2Var.i;
+        int i = km2Var.j;
+        int i2 = iArr[i];
+        int i3 = iArr[(i + 1) % iArr.length];
+        km2Var.u = ((((i2 >> 24) & e38.d4) + ((int) ((((i3 >> 24) & e38.d4) - r1) * f2))) << 24) | ((((i2 >> 16) & e38.d4) + ((int) ((((i3 >> 16) & e38.d4) - r3) * f2))) << 16) | ((((i2 >> 8) & e38.d4) + ((int) ((((i3 >> 8) & e38.d4) - r4) * f2))) << 8) | ((i2 & e38.d4) + ((int) (f2 * ((i3 & e38.d4) - r2))));
+    }
+
+    public final void a(float f, km2 km2Var, boolean z) {
+        float f2;
+        if (this.f) {
+            b(f, km2Var);
+            float floor = (float) (Math.floor(km2Var.m / 0.8f) + 1.0d);
+            float f3 = km2Var.k;
+            float f4 = km2Var.l;
+            km2Var.e = (((f4 - 0.01f) - f3) * f) + f3;
+            km2Var.f = f4;
+            float f5 = km2Var.m;
+            km2Var.g = kl4.z(floor, f5, f, f5);
+            return;
+        }
+        if (f != 1.0f || z) {
+            float f6 = km2Var.m;
+            float f7 = km2Var.k;
+            fg4 fg4Var = n;
+            if (f < 0.5f) {
+                f2 = (fg4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
+            } else {
+                float f8 = f7 + 0.79f;
+                f7 = f8 - (((1.0f - fg4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
+                f2 = f8;
+            }
+            float f9 = (0.20999998f * f) + f6;
+            float f10 = (f + this.e) * 216.0f;
+            km2Var.e = f7;
+            km2Var.f = f2;
+            km2Var.g = f9;
+            this.b = f10;
         }
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        float f3 = this.g;
-        float f4 = (f3 - 0.0f) - 0.0f;
-        float f5 = f3 + 0.0f + 0.0f;
-        float max = Math.max(f4, f5);
-        float f6 = this.e;
-        float f7 = max * f6 * 1.0f;
-        this.a.reset();
-        int i = 0;
-        while (true) {
-            byte b = this.f;
-            if (i >= b) {
-                canvas.save();
-                canvas.rotate(0.0f, f, f2);
-                canvas.drawPath(this.a, paint);
-                canvas.restore();
-                return;
-            }
-            Matrix matrix = this.d;
-            matrix.reset();
-            float f8 = 360.0f / b;
-            matrix.setRotate(i * f8, f, f2);
-            float f9 = i % 2 == 0 ? f4 : f5;
-            float f10 = this.j;
-            float[] fArr = this.i;
-            float f11 = (fArr[i] * f10) + f9;
-            float[] fArr2 = this.b;
-            fArr2[0] = f;
-            float f12 = f2 - f11;
-            fArr2[1] = f12;
-            float f13 = f5;
-            fArr2[2] = y50.y(f10, fArr[i], f6, f + f7);
-            fArr2[3] = f12;
-            matrix.mapPoints(fArr2);
-            int i2 = i + 1;
-            int i3 = i2 >= b ? 0 : i2;
-            float f14 = i3 % 2 == 0 ? f4 : f13;
-            float f15 = this.j;
-            float f16 = (fArr[i3] * f15) + f14;
-            float[] fArr3 = this.c;
-            fArr3[0] = f;
-            float f17 = f2 - f16;
-            fArr3[1] = f17;
-            float f18 = f4;
-            fArr3[2] = y50.y(f15, fArr[i3], f6, f - f7);
-            fArr3[3] = f17;
-            matrix.reset();
-            matrix.setRotate(f8 * i3, f, f2);
-            matrix.mapPoints(fArr3);
-            if (i == 0) {
-                this.a.moveTo(fArr2[0], fArr2[1]);
-            }
-            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
-            i = i2;
-            f5 = f13;
-            f4 = f18;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.rotate(this.b, bounds.exactCenterX(), bounds.exactCenterY());
+        km2 km2Var = this.a;
+        Paint paint = km2Var.b;
+        RectF rectF = km2Var.a;
+        float f = km2Var.q;
+        float f2 = (km2Var.h / 2.0f) + f;
+        if (f <= 0.0f) {
+            f2 = (Math.min(bounds.width(), bounds.height()) / 2.0f) - Math.max((km2Var.r * km2Var.p) / 2.0f, km2Var.h / 2.0f);
         }
+        rectF.set(bounds.centerX() - f2, bounds.centerY() - f2, bounds.centerX() + f2, bounds.centerY() + f2);
+        float f3 = km2Var.e;
+        float f4 = km2Var.g;
+        float f5 = (f3 + f4) * 360.0f;
+        float f6 = ((km2Var.f + f4) * 360.0f) - f5;
+        paint.setColor(km2Var.u);
+        paint.setAlpha(km2Var.t);
+        float f7 = km2Var.h / 2.0f;
+        rectF.inset(f7, f7);
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, km2Var.d);
+        float f8 = -f7;
+        rectF.inset(f8, f8);
+        canvas.drawArc(rectF, f5, f6, false, paint);
+        Paint paint2 = km2Var.c;
+        if (km2Var.n) {
+            Path path = km2Var.o;
+            if (path == null) {
+                Path path2 = new Path();
+                km2Var.o = path2;
+                path2.setFillType(Path.FillType.EVEN_ODD);
+            } else {
+                path.reset();
+            }
+            float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+            float f9 = (km2Var.r * km2Var.p) / 2.0f;
+            km2Var.o.moveTo(0.0f, 0.0f);
+            km2Var.o.lineTo(km2Var.r * km2Var.p, 0.0f);
+            Path path3 = km2Var.o;
+            float f10 = km2Var.r;
+            float f11 = km2Var.p;
+            path3.lineTo((f10 * f11) / 2.0f, km2Var.s * f11);
+            km2Var.o.offset((rectF.centerX() + min) - f9, (km2Var.h / 2.0f) + rectF.centerY());
+            km2Var.o.close();
+            paint2.setColor(km2Var.u);
+            paint2.setAlpha(km2Var.t);
+            canvas.save();
+            canvas.rotate(f5 + f6, rectF.centerX(), rectF.centerY());
+            canvas.drawPath(km2Var.o, paint2);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.a.t;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final boolean isRunning() {
+        return this.d.isRunning();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.t = i;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.b.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void start() {
+        ValueAnimator valueAnimator = this.d;
+        valueAnimator.cancel();
+        km2 km2Var = this.a;
+        float f = km2Var.e;
+        km2Var.k = f;
+        float f2 = km2Var.f;
+        km2Var.l = f2;
+        km2Var.m = km2Var.g;
+        if (f2 != f) {
+            this.f = true;
+            valueAnimator.setDuration(666L);
+            valueAnimator.start();
+            return;
+        }
+        km2Var.a(0);
+        km2Var.k = 0.0f;
+        km2Var.l = 0.0f;
+        km2Var.m = 0.0f;
+        km2Var.e = 0.0f;
+        km2Var.f = 0.0f;
+        km2Var.g = 0.0f;
+        valueAnimator.setDuration(1332L);
+        valueAnimator.start();
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void stop() {
+        this.d.cancel();
+        this.b = 0.0f;
+        km2 km2Var = this.a;
+        if (km2Var.n) {
+            km2Var.n = false;
+        }
+        km2Var.a(0);
+        km2Var.k = 0.0f;
+        km2Var.l = 0.0f;
+        km2Var.m = 0.0f;
+        km2Var.e = 0.0f;
+        km2Var.f = 0.0f;
+        km2Var.g = 0.0f;
+        invalidateSelf();
     }
 }

@@ -1,206 +1,50 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ra5 implements kf7 {
-    public final zi0 a;
-    public final zn0 b;
-    public final z6c c;
+public final class ra5 {
+    public final float a;
+    public final int b;
+    public final float c;
     public final int d;
-    public FrameLayout e;
-    public View f;
-    public e4b h;
-    public boolean n;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-    public ra5(zi0 zi0Var, zn0 zn0Var, z6c z6cVar, int i) {
-        this.a = zi0Var;
-        this.b = zn0Var;
-        this.c = z6cVar;
-        this.d = i;
+    public ra5(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    @Override // kf7
     public final boolean a() {
-        return false;
-    }
-
-    @Override // kf7
-    public final void b(e4b e4bVar, t7 t7Var) {
-        boolean z = e4bVar != null;
-        this.n = z;
-        this.e.setVisibility(z ? 4 : 0);
-    }
-
-    @Override // kf7
-    public final boolean c(t7 t7Var, RectF rectF) {
-        int i = this.d;
-        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
-        return true;
-    }
-
-    @Override // kf7
-    public final boolean d() {
-        return false;
-    }
-
-    public final boolean e(FrameLayout frameLayout, View view, e4b e4bVar, d76 d76Var) {
-        FrameLayout frameLayout2;
-        if (e4bVar == null || e4bVar.L || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(d76Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
             return false;
         }
-        if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
-            frameLayout2.setVisibility(0);
-        }
-        this.e = frameLayout;
-        this.f = view;
-        this.h = e4bVar;
-        d76Var.p = new wz0(e4bVar, (byte) 2);
-        e4bVar.h(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) d76Var.H);
-        return true;
+        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
     }
 
-    @Override // kf7
-    public final boolean f() {
-        return true;
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        return f == f2 && this.h == f2;
     }
 
-    @Override // kf7
-    public final boolean g(t7 t7Var) {
-        return false;
-    }
-
-    @Override // kf7
-    public final int getButtonsGlassBackgroundColor() {
-        return this.b.i();
-    }
-
-    @Override // kf7
-    public final zn0 getButtonsGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override // kf7
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // kf7
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override // kf7
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override // kf7
-    public final zn0 getMenuGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override // kf7
-    public final View getMenuHostView() {
-        return this.e;
-    }
-
-    @Override // kf7
-    public final int getMenuLiftedClipTop() {
-        return 0;
-    }
-
-    @Override // kf7
-    public final View getMenuLiftedView() {
-        return null;
-    }
-
-    @Override // kf7
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override // kf7
-    public final z6c getMenuResourcesProvider() {
-        return this.c;
-    }
-
-    @Override // kf7
-    public final int getMenuRise() {
-        return cn.M(8.0f);
-    }
-
-    @Override // kf7
-    public final int getMenuShiftX() {
-        return 0;
-    }
-
-    @Override // kf7
-    public final int getMenuShiftY() {
-        return 0;
-    }
-
-    @Override // kf7
-    public final View getMenuView() {
-        return this.f;
-    }
-
-    @Override // kf7
-    public final e4b getOpenMenuOverlay() {
-        if (this.n) {
-            return this.h;
-        }
-        return null;
-    }
-
-    @Override // kf7
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // kf7
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // kf7
-    public final /* synthetic */ float j(RectF rectF) {
-        jz6.a(this, rectF);
-        return 0.0f;
-    }
-
-    @Override // kf7
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // kf7
-    public final boolean l(t7 t7Var) {
-        return true;
-    }
-
-    @Override // kf7
-    public final ho0 m(e4b e4bVar) {
-        ho0 c = this.a.e.c(e4bVar, null, false);
-        c.q(this.b);
-        k09.s(c, cn.M(23.0f), 6.0f);
-        return c;
-    }
-
-    @Override // kf7
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // kf7
-    public final void setMenuGlassFrostedProgress(float f) {
-        gb5 gb5Var = this.a.f;
-        if (gb5Var != null) {
-            gb5Var.l(f);
-        }
+    public ra5(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

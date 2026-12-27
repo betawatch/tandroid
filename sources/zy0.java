@@ -1,71 +1,81 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
-import org.telegram.ui.LaunchActivity;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zy0 implements RequestDelegate {
+public final class zy0 implements View.OnLayoutChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ zy0(int i, byte b) {
+    public /* synthetic */ zy0(Object obj, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         byte b = this.a;
-        byte b2 = 0;
-        int i = this.b;
+        Object[] objArr = 0;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                cn.g3(new az0(i, b2));
+                view.removeOnLayoutChangeListener(this);
+                nz0 nz0Var = (nz0) obj;
+                ss0 ss0Var = nz0Var.r0;
+                ez0 ez0Var = nz0Var.x;
+                ez0Var.setSwipeOffsetY(ez0Var.getHeight());
+                nz0Var.f.setAlpha(1.0f);
+                if (nz0Var.L0 != Float.MAX_VALUE) {
+                    ez0Var.setSwipeOffsetAnimationDisallowed(true);
+                    ez0Var.setOffsetY(nz0Var.L0);
+                    ez0Var.setSwipeOffsetAnimationDisallowed(false);
+                }
+                nz0Var.H.l(true, true);
+                pp ppVar = new pp((int[]) null);
+                ppVar.d();
+                if (nz0Var.K0 || nz0Var.p()) {
+                    ez0Var.e(ez0Var.getTopActionBarOffsetY() + (-ez0Var.getOffsetY()), false, new lu0(ppVar, (byte) 7));
+                } else {
+                    z8b z8bVar = new z8b((Object) ez0Var, (kt4) m52.f0, 0.0f);
+                    a9b a9bVar = new a9b(0.0f);
+                    a9bVar.a(0.75f);
+                    a9bVar.b(500.0f);
+                    z8bVar.m = a9bVar;
+                    z8bVar.a(new yy0(ppVar, objArr == true ? 1 : 0));
+                    z8bVar.h();
+                }
+                ez0Var.O = true;
+                if (nz0Var.i0 && ss0Var != null) {
+                    ss0Var.setAlpha(0.0f);
+                    ss0Var.animate().alpha(1.0f).setDuration(220L).start();
+                    break;
+                }
                 break;
             case 1:
-                String str = LaunchActivity.I1;
-                cn.g3(new be6(tLObject, i, b2));
-                break;
-            case 2:
-                String str2 = LaunchActivity.I1;
-                cn.g3(new be6(tLObject, i, (byte) 1));
-                break;
-            case 3:
-                if (tLObject instanceof TL_feed.FeedSettings) {
-                    g18.a(i, (TL_feed.FeedSettings) tLObject);
-                    break;
-                }
-                break;
-            case 4:
-                if (tLObject instanceof TL_feed.FeedSettings) {
-                    g18.a(i, (TL_feed.FeedSettings) tLObject);
-                    break;
-                }
-                break;
-            case 5:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
-                break;
-            case 6:
-                cn.g3(new be6(i, tLObject));
-                break;
-            case 7:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
-                break;
-            case 8:
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    cq7.w1(i).e4((TLRPC.TL_updates) tLObject, false);
-                    break;
-                }
+                ((a71) obj).u0();
                 break;
             default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                SearchView searchView = (SearchView) obj;
+                SearchView.SearchAutoComplete searchAutoComplete = searchView.J;
+                View view2 = searchView.R;
+                if (view2.getWidth() > 1) {
+                    Resources resources = searchView.getContext().getResources();
+                    int paddingLeft = searchView.L.getPaddingLeft();
+                    Rect rect = new Rect();
+                    boolean a = ppe.a(searchView);
+                    int dimensionPixelSize = searchView.j0 ? resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_icon_width) + resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_text_padding_left) : 0;
+                    searchAutoComplete.getDropDownBackground().getPadding(rect);
+                    int i9 = rect.left;
+                    searchAutoComplete.setDropDownHorizontalOffset(a ? -i9 : paddingLeft - (i9 + dimensionPixelSize));
+                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + dimensionPixelSize) - paddingLeft);
+                    break;
+                }
                 break;
         }
     }

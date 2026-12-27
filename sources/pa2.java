@@ -1,47 +1,28 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pa2 extends ay8 {
-    public final /* synthetic */ ra2 J;
+public final class pa2 extends yh6 {
+    public final /* synthetic */ v52 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pa2(ra2 ra2Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = ra2Var;
+    public pa2(v52 v52Var, Context context) {
+        super(context);
+        this.r = v52Var;
     }
 
-    @Override // ay8
-    public final void h(g10 g10Var, ActionMode actionMode) {
-        if (g10Var.isFocused() && g10Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                wx1.L6(menu, ((wx1) ((ta2) this.J.e).d.n1).h, false, true, true, true);
-            }
-        }
+    @Override // yh6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        ta2 ta2Var = (ta2) this.r.V;
+        return de9.f(8.0f, ta2Var.O.getPaddingTop() - ta2Var.d.W.c, k);
     }
 
-    @Override // ay8
-    public final void j(boolean z) {
-        ta2 ta2Var = (ta2) this.J.e;
-        k93 k93Var = ta2.H1;
-        ta2Var.p0(this, z);
-    }
-
-    @Override // ay8
-    public final void k(ay8 ay8Var) {
-        ta2 ta2Var = (ta2) this.J.e;
-        k93 k93Var = ta2.H1;
-        ta2Var.q0(ay8Var);
-    }
-
-    @Override // ay8
-    public final void l(g10 g10Var) {
-        ((ta2) this.J.e).d.A0(g10Var, true);
+    @Override // yh6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

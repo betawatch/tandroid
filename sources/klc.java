@@ -1,35 +1,40 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class klc {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class klc extends TLObject {
+    public TLRPC.TL_textWithEntities diff_text;
+    private int flags;
+    public TLRPC.TL_textWithEntities result_text;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public klc(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.composedMessageWithAI";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.result_text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.diff_text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (obj == null || klc.class != obj.getClass()) {
-            return false;
-        }
-        klc klcVar = (klc) obj;
-        return this.a == klcVar.a && this.c == klcVar.c && this.d == klcVar.d && Arrays.equals(this.b, klcVar.b);
     }
 
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1864913414);
+        int flag = TLObject.setFlag(this.flags, 1, this.diff_text != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.result_text.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.diff_text.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,27 +1,565 @@
 // default package
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.text.SpannableStringBuilder;
+import android.util.Log;
+import android.util.SparseIntArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.appcompat.widget.ActionBarContextView;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
 import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
+import java.io.FileInputStream;
+import java.lang.reflect.Method;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.concurrent.Callable;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xv6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+public class xv6 implements s78, ps, xj6, id1, uga, bf7, do9, h3b, o36, sp9, xje, np4, SuccessContinuation, cv4, w68, u1b, u9 {
+    public static xv6 c;
+    public Object a;
+    public static final Object b = new Object();
+    public static final kzg d = new kzg(1);
 
-    public final FilterInputStream a() {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new wv6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        yv6 yv6Var = (yv6) hashMap.get("content-transfer-encoding");
-        if ("base64".equals(yv6Var == null ? null : yv6Var.a)) {
-            return new Base64InputStream(bufferedInputStream, 0);
+    public xv6(byte b2) {
+        y5h y5hVar;
+        switch (b2) {
+            case 2:
+                if (Build.VERSION.SDK_INT < 26) {
+                    this.a = new w4(this);
+                    break;
+                } else {
+                    this.a = new x4(this);
+                    break;
+                }
+            case 26:
+                this.a = new fv6();
+                break;
+            default:
+                try {
+                    y5hVar = (y5h) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+                } catch (Exception unused) {
+                    y5hVar = d;
+                }
+                y5h[] y5hVarArr = {kzg.b, y5hVar};
+                p4h p4hVar = new p4h();
+                p4hVar.a = y5hVarArr;
+                Charset charset = a0h.a;
+                this.a = p4hVar;
+                break;
         }
-        yv6 yv6Var2 = (yv6) hashMap.get("content-transfer-encoding");
-        return "quoted-printable".equalsIgnoreCase(yv6Var2 != null ? yv6Var2.a : null) ? new zv6(bufferedInputStream, (byte) 0) : bufferedInputStream;
+    }
+
+    public static xv6 G() {
+        xv6 xv6Var;
+        synchronized (b) {
+            xv6Var = c;
+            if (xv6Var == null) {
+                HandlerThread handlerThread = new HandlerThread("MLHandler", 9);
+                handlerThread.start();
+                Looper looper = handlerThread.getLooper();
+                xv6 xv6Var2 = new xv6();
+                lq9 lq9Var = new lq9(looper);
+                Looper.getMainLooper();
+                xv6Var2.a = lq9Var;
+                c = xv6Var2;
+                xv6Var = xv6Var2;
+            }
+        }
+        return xv6Var;
+    }
+
+    public static Task K(Callable callable) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        kuf.a(1, new z15((Object) callable, (Object) taskCompletionSource, (byte) 21));
+        return taskCompletionSource.getTask();
+    }
+
+    @Override // xj6
+    public final void A() {
+        ((df0) this.a).a.invalidate();
+    }
+
+    @Override // sp9
+    public final boolean B(int i) {
+        t17 N = ((ChatAttachAlertPhotoLayout) this.a).V.N(i);
+        return N != null && ChatAttachAlertPhotoLayout.V1.containsKey(Integer.valueOf(N.C));
+    }
+
+    @Override // id1
+    public final boolean C(String str, bd1 bd1Var) {
+        return false;
+    }
+
+    public v4 D(int i) {
+        return null;
+    }
+
+    @Override // bf7
+    public final void D0(int i, int i2, CharSequence charSequence, boolean z) {
+        he1 he1Var = ((ne1) this.a).f;
+        if (he1Var == null) {
+            return;
+        }
+        try {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(he1Var.getText());
+            spannableStringBuilder.replace(i, i2 + i, charSequence);
+            if (z) {
+                p24.l(spannableStringBuilder, he1Var.getEditText().getPaint().getFontMetricsInt(), false);
+            }
+            he1Var.setText(spannableStringBuilder);
+            he1Var.setSelection(i + charSequence.length());
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override // s78
+    public final w9f D1(View view, w9f w9fVar) {
+        boolean z;
+        int b2;
+        int c2;
+        boolean z2;
+        int d2 = w9fVar.d();
+        ar arVar = (ar) this.a;
+        Context context = arVar.e;
+        int d3 = w9fVar.d();
+        ActionBarContextView actionBarContextView = arVar.H;
+        if (actionBarContextView == null || !(actionBarContextView.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) {
+            z = false;
+        } else {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) arVar.H.getLayoutParams();
+            if (arVar.H.isShown()) {
+                if (arVar.p0 == null) {
+                    arVar.p0 = new Rect();
+                    arVar.q0 = new Rect();
+                }
+                Rect rect = arVar.p0;
+                Rect rect2 = arVar.q0;
+                rect.set(w9fVar.b(), w9fVar.d(), w9fVar.c(), w9fVar.a());
+                ViewGroup viewGroup = arVar.N;
+                Method method = ppe.a;
+                if (method != null) {
+                    try {
+                        method.invoke(viewGroup, rect, rect2);
+                    } catch (Exception e) {
+                        Log.d("ViewUtils", "Could not invoke computeFitSystemWindows", e);
+                    }
+                }
+                int i = rect.top;
+                int i2 = rect.left;
+                int i3 = rect.right;
+                ViewGroup viewGroup2 = arVar.N;
+                WeakHashMap weakHashMap = sne.a;
+                w9f a = lne.a(viewGroup2);
+                if (a == null) {
+                    c2 = 0;
+                    b2 = 0;
+                } else {
+                    b2 = a.b();
+                    c2 = a.c();
+                }
+                if (marginLayoutParams.topMargin == i && marginLayoutParams.leftMargin == i2 && marginLayoutParams.rightMargin == i3) {
+                    z2 = false;
+                } else {
+                    marginLayoutParams.topMargin = i;
+                    marginLayoutParams.leftMargin = i2;
+                    marginLayoutParams.rightMargin = i3;
+                    z2 = true;
+                }
+                if (i <= 0 || arVar.P != null) {
+                    View view2 = arVar.P;
+                    if (view2 != null) {
+                        ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
+                        int i4 = marginLayoutParams2.height;
+                        int i5 = marginLayoutParams.topMargin;
+                        if (i4 != i5 || marginLayoutParams2.leftMargin != b2 || marginLayoutParams2.rightMargin != c2) {
+                            marginLayoutParams2.height = i5;
+                            marginLayoutParams2.leftMargin = b2;
+                            marginLayoutParams2.rightMargin = c2;
+                            arVar.P.setLayoutParams(marginLayoutParams2);
+                        }
+                    }
+                } else {
+                    View view3 = new View(context);
+                    arVar.P = view3;
+                    view3.setVisibility(8);
+                    FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, marginLayoutParams.topMargin, 51);
+                    layoutParams.leftMargin = b2;
+                    layoutParams.rightMargin = c2;
+                    arVar.N.addView(arVar.P, -1, layoutParams);
+                }
+                View view4 = arVar.P;
+                r7 = view4 != null;
+                if (r7 && view4.getVisibility() != 0) {
+                    View view5 = arVar.P;
+                    view5.setBackgroundColor((view5.getWindowSystemUiVisibility() & TLObject.FLAG_13) != 0 ? context.getColor(R.color.abc_decor_view_status_guard_light) : context.getColor(R.color.abc_decor_view_status_guard));
+                }
+                if (!arVar.U && r7) {
+                    d3 = 0;
+                }
+                z = r7;
+                r7 = z2;
+            } else if (marginLayoutParams.topMargin != 0) {
+                marginLayoutParams.topMargin = 0;
+                z = false;
+            } else {
+                z = false;
+                r7 = false;
+            }
+            if (r7) {
+                arVar.H.setLayoutParams(marginLayoutParams);
+            }
+        }
+        View view6 = arVar.P;
+        if (view6 != null) {
+            view6.setVisibility(z ? 0 : 8);
+        }
+        return sne.i(view, d2 != d3 ? w9fVar.f(w9fVar.b(), d3, w9fVar.c(), w9fVar.a()) : w9fVar);
+    }
+
+    public v4 E(int i) {
+        return null;
+    }
+
+    public final SparseIntArray F(long j) {
+        return (SparseIntArray) ((fv6) this.a).f(j);
+    }
+
+    public final StringBuilder H() {
+        x1 x1Var = (x1) this.a;
+        if (!(x1Var instanceof qe8)) {
+            return null;
+        }
+        StringBuilder sb = ((qe8) x1Var).b.b;
+        if (sb.length() != 0) {
+            return sb;
+        }
+        return null;
+    }
+
+    public boolean I(int i, int i2, Bundle bundle) {
+        return false;
+    }
+
+    public final JSONObject J() {
+        FileInputStream fileInputStream;
+        JSONObject jSONObject;
+        FileInputStream fileInputStream2 = null;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Checking for cached settings...", null);
+        }
+        try {
+            File file = (File) this.a;
+            if (file.exists()) {
+                fileInputStream = new FileInputStream(file);
+                try {
+                    try {
+                        jSONObject = new JSONObject(tr2.l(fileInputStream));
+                        fileInputStream2 = fileInputStream;
+                    } catch (Exception e) {
+                        e = e;
+                        Log.e("FirebaseCrashlytics", "Failed to fetch cached settings", e);
+                        tr2.b(fileInputStream, "Error while closing settings cache file.");
+                        return null;
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    fileInputStream2 = fileInputStream;
+                    tr2.b(fileInputStream2, "Error while closing settings cache file.");
+                    throw th;
+                }
+            } else {
+                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                    Log.v("FirebaseCrashlytics", "Settings file does not exist.", null);
+                }
+                jSONObject = null;
+            }
+            tr2.b(fileInputStream2, "Error while closing settings cache file.");
+            return jSONObject;
+        } catch (Exception e2) {
+            e = e2;
+            fileInputStream = null;
+        } catch (Throwable th2) {
+            th = th2;
+            tr2.b(fileInputStream2, "Error while closing settings cache file.");
+            throw th;
+        }
+    }
+
+    @Override // w68
+    public final void V0(Object obj) {
+        fg6 fg6Var = (fg6) obj;
+        am3 am3Var = (am3) this.a;
+        if (fg6Var == null || !am3Var.v0) {
+            return;
+        }
+        ar4.f(am3Var, " did not return a View from onCreateView() or this was called before onCreateView().", "Fragment ");
+    }
+
+    @Override // bf7
+    public final Paint.FontMetricsInt W() {
+        return ((ne1) this.a).f.getEditText().getPaint().getFontMetricsInt();
+    }
+
+    @Override // id1
+    public final String Y() {
+        return ((hy0) this.a).m0;
+    }
+
+    @Override // np4
+    public final boolean b(gp4 gp4Var) {
+        return false;
+    }
+
+    @Override // h3b
+    public final float b0() {
+        return w50.d(9.66f, wi0.h(((jm1) this.a).X0), 0);
+    }
+
+    @Override // do9
+    public final void d(float f, float f2, int i, View view) {
+        vh7 messageObject;
+        ui1 ui1Var = (ui1) this.a;
+        HashSet hashSet = ui1Var.u0;
+        if ((view instanceof zn1) && (messageObject = ((zn1) view).getMessageObject()) != null) {
+            long j = messageObject.J0;
+            if (j != -1) {
+                if (hashSet.contains(Long.valueOf(j))) {
+                    hashSet.remove(Long.valueOf(messageObject.J0));
+                } else {
+                    hashSet.add(Long.valueOf(messageObject.J0));
+                }
+                ui1Var.i1(true);
+                ui1Var.W0();
+                ui1Var.I.f();
+                return;
+            }
+        }
+        ui1Var.U0(view, f, f2);
+    }
+
+    @Override // sp9
+    public final void e(boolean z) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a;
+        chatAttachAlertPhotoLayout.d0 = z ? (byte) 1 : (byte) 0;
+        chatAttachAlertPhotoLayout.T.j1(true);
+    }
+
+    @Override // cv4
+    public final Object f(dv4 dv4Var, p13 p13Var) {
+        Object f = ((ti4) this.a).f(new wc3(dv4Var, (byte) 0), p13Var);
+        return f == l23.a ? f : rde.a;
+    }
+
+    @Override // h3b
+    public final int f0() {
+        jm1 jm1Var = (jm1) this.a;
+        return jm1Var.Y0 + jm1Var.Z0;
+    }
+
+    @Override // uga
+    public final CharSequence getContentDescription() {
+        return " ";
+    }
+
+    @Override // xj6
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // uga
+    public final int h0() {
+        return 0;
+    }
+
+    @Override // xj6
+    public final boolean i(float f) {
+        return false;
+    }
+
+    @Override // xje
+    public final void invalidate() {
+        ((wf2) ((nf2) this.a).b).invalidate();
+    }
+
+    @Override // u9
+    public final void j(Object obj) {
+        Map map = (Map) obj;
+        bz4 bz4Var = (bz4) this.a;
+        ArrayList arrayList = new ArrayList(map.values());
+        int[] iArr = new int[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++) {
+            iArr[i] = ((Boolean) arrayList.get(i)).booleanValue() ? 0 : -1;
+        }
+        xy4 xy4Var = (xy4) bz4Var.F.pollFirst();
+        if (xy4Var == null) {
+            Log.w("FragmentManager", "No permissions were requested for " + this);
+        } else {
+            String str = xy4Var.a;
+            if (bz4Var.c.q(str) == null) {
+                Log.w("FragmentManager", "Permission request result delivered for unknown Fragment " + str);
+            }
+        }
+    }
+
+    @Override // sp9
+    public final boolean m(int i) {
+        return ((ChatAttachAlertPhotoLayout) this.a).V.d(i) == 0;
+    }
+
+    @Override // uga
+    public final void o(boolean z, float f) {
+        bsd bsdVar = (bsd) ((v11) this.a);
+        int i = (int) (ord.q * 100.0f);
+        int i2 = (int) (f * 100.0f);
+        ord.q = f;
+        if (i != i2) {
+            ThemeActivity themeActivity = bsdVar.f.e;
+            yn9 yn9Var = (yn9) themeActivity.b.N(themeActivity.j0);
+            if (yn9Var != null) {
+                ((xod) yn9Var.a).setText(qo6.a0("AutoNightBrightnessInfo", null, 2131753748, Integer.valueOf((int) (ord.q * 100.0f))));
+            }
+            ord.B(true);
+        }
+    }
+
+    @Override // id1
+    public final void onDismiss() {
+        hy0 hy0Var = (hy0) this.a;
+        hy0Var.v("scan_qr_popup_closed", null);
+        hy0Var.l0 = false;
+    }
+
+    @Override // np4
+    public final void p(vh7 vh7Var) {
+        it2 it2Var = (it2) this.a;
+        it2Var.s1.presentFragment(kfa.M(it2Var.a, vh7Var));
+        it2Var.dismiss();
+    }
+
+    @Override // h3b
+    public final void r(boolean z) {
+        Runnable runnable = ((jm1) this.a).V0;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override // id1
+    public final void t(String str) {
+        hy0 hy0Var = (hy0) this.a;
+        try {
+            hy0Var.T = System.currentTimeMillis();
+            hy0Var.v("qr_text_received", new JSONObject().put("data", str));
+        } catch (JSONException e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.SuccessContinuation
+    public final Task then(Object obj) {
+        xta xtaVar = (xta) obj;
+        n33 n33Var = ((l33) this.a).e;
+        if (xtaVar == null) {
+            Log.w("FirebaseCrashlytics", "Received null app settings, cannot send reports at crash time.", null);
+            return Tasks.forResult(null);
+        }
+        i33 i33Var = n33.r;
+        return Tasks.whenAll((Task<?>[]) new Task[]{n33Var.h(), n33Var.m.h((y43) n33Var.e.b, null)});
+    }
+
+    @Override // do9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // sp9
+    public final void v(View view, boolean z) {
+        if (z == ((ChatAttachAlertPhotoLayout) this.a).c0 && (view instanceof uo8)) {
+            uo8 uo8Var = (uo8) view;
+            uo8Var.y.c(uo8Var);
+        }
+    }
+
+    @Override // np4
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // xj6
+    public final void a() {
+    }
+
+    @Override // np4
+    public final void c() {
+    }
+
+    @Override // xj6
+    public final void k() {
+    }
+
+    @Override // uga
+    public final void x() {
+    }
+
+    @Override // id1
+    public final void C0(xv7 xv7Var) {
+    }
+
+    @Override // bf7
+    public final void L0(String str) {
+    }
+
+    @Override // xj6
+    public final void g(boolean z) {
+    }
+
+    public void s(int i) {
+    }
+
+    public void y(int i) {
+    }
+
+    @Override // bf7
+    public final void j0(TLRPC.TL_document tL_document, String str, Object obj) {
+    }
+
+    @Override // np4
+    public final void l(vh7 vh7Var, View view, int i) {
+    }
+
+    @Override // do9
+    public final void q(View view, float f, float f2) {
+    }
+
+    @Override // bf7
+    public final void w(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+    }
+
+    public /* synthetic */ xv6(Object obj) {
+        this.a = obj;
     }
 }

@@ -1,69 +1,106 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class lv7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+public final class lv7 implements aha {
+    public final long a;
+    public final mv7[] b;
+    public final int c;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return false;
-        }
-        this.a = i2;
-        this.b = k2e.a[3 - i3];
-        int i6 = k2e.b[i5];
-        this.d = i6;
-        if (i2 == 2) {
-            i6 /= 2;
-            this.d = i6;
-        } else if (i2 == 0) {
-            i6 /= 4;
-            this.d = i6;
-        }
-        int i7 = (i >>> 9) & 1;
-        int i8 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 != 3) {
-                    qe8.d();
-                    return false;
-                }
-                i8 = 384;
-            }
-        } else if (i2 != 3) {
-            i8 = 576;
-        }
-        this.g = i8;
-        if (i3 == 3) {
-            int i9 = i2 == 3 ? k2e.c[i4 - 1] : k2e.d[i4 - 1];
-            this.f = i9;
-            this.c = hd9.g(i9, 12, i6, i7) << 2;
-        } else {
-            int i10 = v28.Z1;
-            if (i2 == 3) {
-                int i11 = i3 == 2 ? k2e.e[i4 - 1] : k2e.f[i4 - 1];
-                this.f = i11;
-                this.c = hd9.g(i11, v28.Z1, i6, i7);
-            } else {
-                int i12 = k2e.g[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i10 = 72;
-                }
-                this.c = hd9.g(i10, i12, i6, i7);
-            }
-        }
-        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
+    public lv7(long j, mv7[] mv7VarArr, int i) {
+        this.a = j;
+        this.b = mv7VarArr;
+        this.c = i;
+    }
+
+    @Override // aha
+    public final boolean c() {
         return true;
+    }
+
+    @Override // aha
+    public final boolean d() {
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0061  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00a7  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00ae  */
+    @Override // aha
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final zga e(long j) {
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        int i;
+        int b;
+        mv7[] mv7VarArr = this.b;
+        int length = mv7VarArr.length;
+        cha chaVar = cha.c;
+        if (length == 0) {
+            return new zga(chaVar, chaVar);
+        }
+        int i2 = this.c;
+        if (i2 != -1) {
+            a6e a6eVar = mv7VarArr[i2].b;
+            int a = a6eVar.a(j);
+            if (a == -1) {
+                a = a6eVar.b(j);
+            }
+            long[] jArr = a6eVar.c;
+            long[] jArr2 = a6eVar.f;
+            if (a == -1) {
+                return new zga(chaVar, chaVar);
+            }
+            j3 = jArr2[a];
+            j2 = jArr[a];
+            if (j3 < j && a < a6eVar.b - 1 && (b = a6eVar.b(j)) != -1 && b != a) {
+                j5 = jArr2[b];
+                j4 = jArr[b];
+                long j6 = j2;
+                for (i = 0; i < mv7VarArr.length; i++) {
+                    if (i != i2) {
+                        a6e a6eVar2 = mv7VarArr[i].b;
+                        long[] jArr3 = a6eVar2.c;
+                        int a2 = a6eVar2.a(j3);
+                        if (a2 == -1) {
+                            a2 = a6eVar2.b(j3);
+                        }
+                        if (a2 != -1) {
+                            j6 = Math.min(jArr3[a2], j6);
+                        }
+                        if (j5 != -9223372036854775807L) {
+                            int a3 = a6eVar2.a(j5);
+                            if (a3 == -1) {
+                                a3 = a6eVar2.b(j5);
+                            }
+                            if (a3 != -1) {
+                                j4 = Math.min(jArr3[a3], j4);
+                            }
+                        }
+                    }
+                }
+                cha chaVar2 = new cha(j3, j6);
+                return j5 != -9223372036854775807L ? new zga(chaVar2, chaVar2) : new zga(chaVar2, new cha(j5, j4));
+            }
+        } else {
+            j2 = Long.MAX_VALUE;
+            j3 = j;
+        }
+        j4 = -1;
+        j5 = -9223372036854775807L;
+        long j62 = j2;
+        while (i < mv7VarArr.length) {
+        }
+        cha chaVar22 = new cha(j3, j62);
+        return j5 != -9223372036854775807L ? new zga(chaVar22, chaVar22) : new zga(chaVar22, new cha(j5, j4));
+    }
+
+    @Override // aha
+    public final long h() {
+        return this.a;
     }
 }

@@ -1,130 +1,38 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class f0e extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cu2 b;
-
-    public /* synthetic */ f0e(cu2 cu2Var, byte b) {
-        this.a = b;
-        this.b = cu2Var;
+public enum f0e extends u0e {
+    public f0e() {
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        cu2 cu2Var = this.b;
-        switch (b) {
-            case 0:
-                cu2Var.clear();
-                break;
-            default:
-                cu2Var.clear();
-                break;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        vxd vxdVar = eydVar.m;
+        char d = in1Var.d();
+        if (d == 0) {
+            eydVar.m(this);
+            vxdVar.f.append((char) 65533);
+            return;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        cu2 cu2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = cu2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = cu2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = cu2Var.e;
-                        objArr.getClass();
-                        if (nxf.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return cu2Var.containsKey(obj);
+        if (d == '\'') {
+            eydVar.c = u0e.z0;
+            return;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        cu2 cu2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = cu2Var.n();
-                return n != null ? n.entrySet().iterator() : new vzd(cu2Var, (byte) 1);
-            default:
-                Map n2 = cu2Var.n();
-                return n2 != null ? n2.keySet().iterator() : new vzd(cu2Var, (byte) 0);
+        pyd pydVar = u0e.a;
+        if (d == '>') {
+            eydVar.m(this);
+            eydVar.j();
+            eydVar.c = pydVar;
+        } else {
+            if (d != 65535) {
+                vxdVar.f.append(d);
+                return;
+            }
+            eydVar.l(this);
+            eydVar.j();
+            eydVar.c = pydVar;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        cu2 cu2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = cu2Var.n();
-                if (n == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!cu2Var.t()) {
-                            int w = cu2Var.w();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = cu2Var.b;
-                            obj2.getClass();
-                            int[] iArr = cu2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = cu2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = cu2Var.e;
-                            objArr2.getClass();
-                            int a = asf.a(key, value, w, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                cu2Var.r(a, w);
-                                cu2Var.h--;
-                                cu2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map n2 = cu2Var.n();
-                if (n2 == null) {
-                    if (cu2Var.z(obj) == cu2.y) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        cu2 cu2Var = this.b;
-        switch (b) {
-        }
-        return cu2Var.size();
     }
 }

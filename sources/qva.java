@@ -1,42 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qva implements as3 {
-    public final /* synthetic */ jwa a;
+public final class qva extends sva {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ pva g;
+    public final /* synthetic */ tva h;
 
-    public qva(jwa jwaVar) {
-        this.a = jwaVar;
+    public /* synthetic */ qva(tva tvaVar, pva pvaVar, byte b) {
+        this.f = b;
+        this.h = tvaVar;
+        this.g = pvaVar;
     }
 
-    @Override // as3
-    public final void a(jv6 jv6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((bs3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !fh2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+    @Override // sva
+    public final void a() {
+        byte b = this.f;
+        tva tvaVar = this.h;
+        switch (b) {
+            case 0:
+                kva kvaVar = tvaVar.h;
+                float f = kvaVar.i;
+                float f2 = kvaVar.j;
+                this.d = f;
+                this.e = f2;
+                break;
+            default:
+                kva kvaVar2 = tvaVar.h;
+                float f3 = kvaVar2.d;
+                float f4 = kvaVar2.e;
+                this.d = f3;
+                this.e = f4;
+                break;
         }
-        jwa jwaVar = this.a;
-        jwaVar.y2 = arrayList;
-        for (int i2 = 0; i2 < jwaVar.y2.size(); i2++) {
-            bs3 bs3Var = (bs3) jwaVar.y2.get(i2);
-            TLObject tLObject2 = bs3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                cq7.w1(jwaVar.a).o4((TLRPC.User) bs3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                cq7.w1(jwaVar.a).g4((TLRPC.Chat) bs3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                cq7.w1(jwaVar.a).l4((TLRPC.EncryptedChat) bs3Var.a, true);
-            }
+    }
+
+    @Override // sva
+    public final void b(float f, float f2) {
+        byte b = this.f;
+        pva pvaVar = this.g;
+        tva tvaVar = this.h;
+        switch (b) {
+            case 0:
+                kva kvaVar = tvaVar.h;
+                kvaVar.i = f;
+                kvaVar.j = f2;
+                this.d = f;
+                this.e = f2;
+                pvaVar.a();
+                break;
+            default:
+                kva kvaVar2 = tvaVar.h;
+                kvaVar2.d = f;
+                kvaVar2.e = f2;
+                this.d = f;
+                this.e = f2;
+                pvaVar.a();
+                break;
         }
-        jwaVar.G1.f();
     }
 }

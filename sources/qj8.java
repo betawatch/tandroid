@@ -1,52 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qj8 extends dac {
-    public final /* synthetic */ byte N = 1;
+public final class qj8 extends ClickableSpan {
+    public final /* synthetic */ p a;
 
-    public /* synthetic */ qj8(Context context, dx5 dx5Var, int i) {
-        super(context, dx5Var, i);
+    public qj8(p pVar) {
+        this.a = pVar;
     }
 
-    public final /* synthetic */ void c(Canvas canvas) {
-        super.draw(canvas);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        p pVar = this.a;
+        pVar.presentFragment(new ybe(6, pVar.e0));
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.N) {
-            case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    s3d.a(canvas, this, new bi7(this, (byte) 12));
-                    break;
-                } else {
-                    super.draw(canvas);
-                    break;
-                }
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // dac, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.N) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    public /* synthetic */ qj8(Context context, dx5 dx5Var, int i, long j, z6c z6cVar) {
-        super(context, dx5Var, i, j, z6cVar);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
     }
 }

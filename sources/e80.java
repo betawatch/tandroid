@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class e80 implements k68 {
+public final class e80 implements t68 {
     public static final e80 a = new e80();
-    public static final hj4 b = hj4.c("clearBlob");
-    public static final hj4 c = hj4.c("encryptedBlob");
+    public static final cj4 b = cj4.c("prequest");
 
-    @Override // la4
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        me4 me4Var = (me4) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, ((nc0) me4Var).a);
-        l68Var.a(c, ((nc0) me4Var).b);
+        ((u68) obj2).a(b, ((nc0) ((if4) obj)).a);
     }
 }

@@ -4,7 +4,7 @@ import android.webkit.JavascriptInterface;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class zzld {
     final /* synthetic */ zzly zza;
@@ -57,12 +57,12 @@ public final class zzld {
             zzcg zza = zzcf.zza(zzg.zzi());
             zzly zzlyVar = this.zza;
             zzlyVar.zzz().hashCode();
-            ((mu2) zzlyVar.zzz()).P(zza);
+            ((gu2) zzlyVar.zzz()).P(zza);
             return;
         }
         zzly zzlyVar2 = this.zza;
         zzlyVar2.zzz().hashCode();
-        if (((mu2) zzlyVar2.zzz()).B(etc.a)) {
+        if (((gu2) zzlyVar2.zzz()).B(rde.a)) {
             return;
         }
         zzlyVar2.zzz().hashCode();
@@ -85,9 +85,9 @@ public final class zzld {
         zzxx zzi = zzxx.zzi(zzdb.zza(str));
         zzi.toString();
         map = this.zza.zzd;
-        lu2 lu2Var = (lu2) map.remove(zzi.zzk());
-        if (lu2Var != null) {
-            ((mu2) lu2Var).B(zzi);
+        fu2 fu2Var = (fu2) map.remove(zzi.zzk());
+        if (fu2Var != null) {
+            ((gu2) fu2Var).B(zzi);
         }
     }
 }

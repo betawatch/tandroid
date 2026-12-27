@@ -1,44 +1,52 @@
 // default package
 
-import android.content.Context;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class hj7 extends e22 {
-    public final /* synthetic */ e22 C0;
-    public final /* synthetic */ boolean D0;
-    public final /* synthetic */ qj7 E0;
+public final /* synthetic */ class hj7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vj7 b;
+    public final /* synthetic */ EditText c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hj7(qj7 qj7Var, Context context, int i, z6c z6cVar, e22 e22Var, boolean z) {
-        super(i, z6cVar, context, false);
-        this.E0 = qj7Var;
-        this.C0 = e22Var;
-        this.D0 = z;
+    public /* synthetic */ hj7(vj7 vj7Var, EditText editText, byte b) {
+        this.a = b;
+        this.b = vj7Var;
+        this.c = editText;
     }
 
-    @Override // e22
-    public final boolean b() {
-        return this.C0.b();
-    }
-
-    @Override // e22
-    public final boolean c() {
-        return this.C0.c();
-    }
-
-    @Override // e22
-    public final boolean f() {
-        return (this.D0 && this.E0.x0 && this.w <= 0) ? false : true;
-    }
-
-    @Override // e22
-    public final int getFillColor() {
-        return this.C0.getFillColor();
-    }
-
-    @Override // e22
-    public final boolean j() {
-        return this.C0.j();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        EditText editText = this.c;
+        vj7 vj7Var = this.b;
+        switch (b) {
+            case 0:
+                byte b2 = 1;
+                if (!vj7Var.w0) {
+                    try {
+                        Window window = vj7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        vj7Var.w0 = true;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                    }
+                }
+                an.i3(new hj7(vj7Var, editText, b2), 100L);
+                break;
+            default:
+                an.J3(editText);
+                if (vj7Var.Z != null) {
+                    vj7Var.b(vj7Var.u0);
+                    vj7Var.a0.setScaleX(vj7Var.Z.getScaleX());
+                    vj7Var.a0.setScaleY(vj7Var.Z.getScaleY());
+                    break;
+                }
+                break;
+        }
     }
 }

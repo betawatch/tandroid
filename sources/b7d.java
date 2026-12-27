@@ -1,129 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.z;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b7d implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class b7d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
 
-    public /* synthetic */ b7d(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
-        this.e = intent;
-        this.f = phoneCall;
-        this.h = context;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 18));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        mnd mndVar;
-        TLRPC.User user;
-        switch (this.a) {
-            case 0:
-                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
-                break;
-            default:
-                z zVar = (z) this.e;
-                int i = this.b;
-                long j = this.c;
-                JSONObject jSONObject = (JSONObject) this.f;
-                String str = (String) this.h;
-                boolean z = this.d;
-                if (!zVar.A && (mndVar = zVar.R) != null) {
-                    byte b = 19;
-                    if (i != 19) {
-                        cnd cndVar = mndVar.d;
-                        if (cndVar == null) {
-                            mndVar.b(3, null, j);
-                            break;
-                        } else {
-                            cndVar.getClass();
-                            dnd g = gnd.g(mndVar);
-                            if (g != null && g.i && (!z || gnd.F(g))) {
-                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
-                                tL_widgetQueryTypeData.with_wallet = z;
-                                gnd.x(g, mndVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
-                                break;
-                            } else {
-                                mndVar.b(3, null, j);
-                                break;
-                            }
-                        }
-                    } else if (mndVar.d == null) {
-                        mndVar.b(3, null, j);
-                        break;
-                    } else {
-                        dnd g2 = gnd.g(mndVar);
-                        if (g2 != null) {
-                            long j2 = g2.n;
-                            if (j2 != 0) {
-                                user = cq7.w1(g2.b).b2(Long.valueOf(j2));
-                                e T = LaunchActivity.T();
-                                if (g2 != null || !gnd.F(g2) || user == null || !user.bot) {
-                                    mndVar.b(5, null, j);
-                                    break;
-                                } else if (T != null && T.getContext() != null) {
-                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
-                                    Context context = T.getContext();
-                                    int i2 = g2.b;
-                                    z6c resourceProvider = T.getResourceProvider();
-                                    bnd bndVar = new bnd(g2, mndVar, j, bytes);
-                                    ArrayList arrayList = ph5.a;
-                                    mh5 mh5Var = new mh5(new boolean[]{false}, bndVar);
-                                    c F = c.F(i2);
-                                    boolean[] zArr = {false};
-                                    rv rvVar = new rv((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) mh5Var, (byte) 7);
-                                    if (!F.R()) {
-                                        ph5.a.add(rvVar);
-                                        F.H0(rvVar);
-                                        cn.h3(new on4(rvVar, zArr, mh5Var, b), 10000L);
-                                        break;
-                                    } else {
-                                        rvVar.run();
-                                        break;
-                                    }
-                                } else {
-                                    mndVar.b(3, null, j);
-                                    break;
-                                }
-                            }
-                        }
-                        user = null;
-                        e T2 = LaunchActivity.T();
-                        if (g2 != null) {
-                        }
-                        mndVar.b(5, null, j);
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getMessageReadParticipants";
     }
 
-    public /* synthetic */ b7d(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
-        this.e = zVar;
-        this.b = i;
-        this.c = j;
-        this.f = jSONObject;
-        this.h = str;
-        this.d = z;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(834782287);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

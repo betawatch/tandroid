@@ -1,47 +1,23 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class rwd extends m8g {
-    public final transient ryd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class rwd extends fca implements Runnable {
+    public final long f;
 
-    public rwd(ryd rydVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = rydVar;
-        this.n = objArr;
-        this.r = true;
+    public rwd(long j, p13 p13Var) {
+        super(p13Var, p13Var.getContext());
+        this.f = j;
     }
 
-    @Override // i0e
-    public final int c(Object[] objArr) {
-        return l().c(objArr);
+    @Override // b2, n86
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        eqg.b(this.d);
+        i(new qwd("Timed out waiting for " + this.f + " ms", this));
     }
 }

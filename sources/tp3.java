@@ -1,40 +1,13 @@
 // default package
 
-import org.telegram.ui.FiltersSetupActivity;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ vp3 b;
-    public final /* synthetic */ ip7 c;
-    public final /* synthetic */ boolean d;
+public interface tp3 {
+    boolean I();
 
-    public /* synthetic */ tp3(vp3 vp3Var, ip7 ip7Var, boolean z) {
-        this.b = vp3Var;
-        this.c = ip7Var;
-        this.d = z;
-    }
+    boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        ip7 ip7Var = this.c;
-        vp3 vp3Var = this.b;
-        switch (b) {
-            case 0:
-                vp3Var.b.presentFragment(z ? new FiltersSetupActivity() : new eo4(ip7Var, null));
-                break;
-            default:
-                vp3Var.b.getMessagesController().c5(ip7Var, !z);
-                break;
-        }
-    }
-
-    public /* synthetic */ tp3(vp3 vp3Var, boolean z, ip7 ip7Var) {
-        this.b = vp3Var;
-        this.d = z;
-        this.c = ip7Var;
-    }
+    boolean w(zp3 zp3Var);
 }

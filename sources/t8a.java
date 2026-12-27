@@ -1,54 +1,30 @@
 // default package
 
-import android.view.Surface;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.VideoSink;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class t8a implements r8a {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class t8a extends bxa {
+    public final /* synthetic */ y8a T2;
 
-    public t8a() {
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new z21(this, (byte) 1));
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t8a(y8a y8aVar, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.T2 = y8aVar;
     }
 
-    @Override // r8a
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
-        }
-    }
-
-    @Override // r8a
-    public final boolean b() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            VideoSink videoSink = (VideoSink) it.next();
-            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
-                return true;
+    @Override // bxa
+    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = fv6Var.m();
+            UndoView undoView = this.T2.M;
+            if (m == 1) {
+                undoView.m(((TLRPC.Dialog) fv6Var.n(0)).id, Integer.valueOf(i), 41);
+            } else {
+                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(fv6Var.m()), null, null);
             }
         }
-        return false;
-    }
-
-    @Override // r8a
-    public final Surface getSurface() {
-        return this.c;
     }
 }

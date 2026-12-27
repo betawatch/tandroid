@@ -1,35 +1,11 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r90 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iz8 b;
+public interface r90 {
+    void dismiss();
 
-    public /* synthetic */ r90(iz8 iz8Var, byte b) {
-        this.a = b;
-        this.b = iz8Var;
-    }
+    void o(int i, int i2);
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        iz8 iz8Var = this.b;
-        switch (b) {
-            case 0:
-                iz8Var.b(true);
-                break;
-            case 1:
-                iz8Var.b(true);
-                break;
-            case 2:
-                iz8Var.b(true);
-                break;
-            default:
-                iz8Var.b(true);
-                break;
-        }
-    }
+    void r();
 }

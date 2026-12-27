@@ -1,29 +1,48 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fwd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ owd b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class fwd implements z3e, nz3, kv2, c6g {
-    @Override // nz3
-    public final int a(Context context, String str, boolean z) {
-        return pz3.d(context, str, z);
+    public /* synthetic */ fwd(owd owdVar, byte b) {
+        this.a = b;
+        this.b = owdVar;
     }
 
-    @Override // nz3
-    public final int b(Context context, String str) {
-        return pz3.a(context, str);
-    }
-
-    @Override // z3e
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override // kv2
-    public final Object w(pq2 pq2Var) {
-        return new nq9(pq2Var.c(jxe.class));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        owd owdVar = this.b;
+        switch (b) {
+            case 0:
+                owdVar.x();
+                break;
+            case 1:
+                mwd mwdVar = owdVar.Q;
+                if (mwdVar != null) {
+                    long j = mwdVar.a;
+                    if (j > 0) {
+                        owdVar.L = j;
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                hwd hwdVar = owdVar.a;
+                if (hwdVar != null) {
+                    hwdVar.T1();
+                    break;
+                }
+                break;
+            default:
+                hwd hwdVar2 = owdVar.a;
+                if (hwdVar2 != null) {
+                    hwdVar2.S();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,27 +1,14 @@
 // default package
 
-import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class a6g implements p5g {
-    public final kf6 a;
-    public final j5g b;
-
-    public a6g(Context context, j5g j5gVar) {
-        this.b = j5gVar;
-        r81 r81Var = r81.e;
-        fpc.b(context);
-        dpc c = fpc.a().c(r81Var);
-        if (r81.d.contains(new pa4("json"))) {
-            new kf6(new opf(c, (byte) 6));
-        }
-        this.a = new kf6(new opf(c, (byte) 7));
-    }
-
-    @Override // p5g
-    public final void a(tz tzVar) {
-        this.b.getClass();
-        ((epc) this.a.get()).a(tzVar.b ? jc0.a(tzVar.l()) : new jc0(null, tzVar.l(), v29.b, null), new qac((byte) 10));
+public abstract class a6g {
+    public static List a(List list) {
+        return list == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 }

@@ -1,203 +1,76 @@
 // default package
 
-import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class g34 implements l13 {
-    @Override // l13
-    public final qh7 B() {
-        return null;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class g34 extends we4 {
+    public final v5b X;
+    public final /* synthetic */ h34 Y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g34(h34 h34Var) {
+        super(100, true);
+        this.Y = h34Var;
+        this.X = new v5b();
+        this.O = new rt0(this, (byte) 4);
     }
 
-    @Override // l13
-    public final boolean D() {
-        return false;
+    @Override // we4
+    public final v5b B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize y;
+        int i2;
+        int i3;
+        v5b v5bVar = this.X;
+        v5bVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
+                }
+            }
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                v5bVar.c = true;
+                return v5bVar;
+            }
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
+        }
+        v5bVar.b = 100.0f;
+        v5bVar.a = 100.0f;
+        v5bVar.c = false;
+        if (document != null && (y = hk4.y(document.thumbs, 90, false, null, false)) != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
+            v5bVar.a = i2;
+            v5bVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    v5bVar.a = documentAttribute.w;
+                    v5bVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return v5bVar;
     }
 
-    @Override // l13
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // l13
-    public final boolean G(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // l13
-    public final String I(boolean z) {
-        return null;
-    }
-
-    @Override // l13
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // l13
-    public final d76 N(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // l13
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override // l13
-    public final boolean U(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // l13
-    public final Boolean X(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // l13
-    public final boolean Z() {
-        return true;
-    }
-
-    @Override // l13
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // l13
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // l13
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // l13
-    public final TLRPC.TL_messageMediaPoll e() {
-        return null;
-    }
-
-    @Override // l13
-    public final boolean f(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // l13
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // l13
-    public final TLRPC.PollAnswer j() {
-        return null;
-    }
-
-    @Override // l13
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // l13
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // l13
-    public final boolean o(int i) {
-        return false;
-    }
-
-    @Override // l13
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // l13
-    public final boolean y() {
-        return true;
-    }
-
-    @Override // l13
-    public final void R() {
-    }
-
-    @Override // l13
-    public final void S() {
-    }
-
-    @Override // l13
-    public final void u() {
-    }
-
-    @Override // l13
-    public final void v() {
-    }
-
-    @Override // l13
-    public final void A(String str) {
-    }
-
-    @Override // l13
-    public final void E(TLRPC.Document document) {
-    }
-
-    @Override // l13
-    public final void H(TLRPC.Document document) {
-    }
-
-    @Override // l13
-    public final void K(TLRPC.Document document) {
-    }
-
-    @Override // l13
-    public final void O(xoa xoaVar) {
-    }
-
-    @Override // l13
-    public final void V(String str) {
-    }
-
-    @Override // l13
-    public final void q(String str) {
-    }
-
-    @Override // l13
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // l13
-    public final void t(TLRPC.Document document) {
-    }
-
-    @Override // l13
-    public final void w(TLRPC.Document document) {
-    }
-
-    @Override // l13
-    public final void P(Object obj, Object obj2) {
-    }
-
-    @Override // l13
-    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // l13
-    public final void x(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // l13
-    public final void m(CharSequence charSequence, String str, uw1 uw1Var) {
-    }
-
-    @Override // l13
-    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // l13
-    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // ap9
+    public final int z() {
+        return A();
     }
 }

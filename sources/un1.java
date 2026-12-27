@@ -1,155 +1,246 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class un1 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public boolean e;
-    public boolean f;
-    public final Drawable h;
-    public final int n;
-    public final z6c r;
+public final class un1 {
+    public gi0 a;
+    public float b;
+    public boolean c;
+    public float d;
+    public float e;
+    public long f;
+    public ValueAnimator g;
+    public Rect h;
+    public Rect i;
+    public Rect j;
+    public float k;
+    public float l;
+    public float m;
+    public sn1[] n;
 
-    public un1(Context context, z6c z6cVar) {
-        super(context);
-        this.e = true;
-        new SimpleDateFormat("d MMM yyyy");
-        this.r = z6cVar;
-        TextPaint textPaint = new TextPaint();
-        textPaint.setTextSize(14.0f);
-        textPaint.setTypeface(cn.o());
-        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
-        this.n = measureText;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        yw2.t(textView, 1, 15.0f);
-        addView(textView, eff.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 15.0f);
-        textView2.setTypeface(Typeface.DEFAULT_BOLD);
-        textView2.setGravity(8388627);
-        addView(textView2, eff.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.b = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTypeface(cn.o());
-        textView3.setGravity(8388629);
-        addView(textView3, eff.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        TextView textView4 = new TextView(context);
-        this.c = textView4;
-        textView4.setTextSize(1, 13.0f);
-        textView4.setTypeface(cn.o());
-        textView4.setGravity(8388629);
-        addView(textView4, eff.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        textView4.setVisibility(8);
-        textView2.setVisibility(8);
-        textView2.setText(uo6.M0(2131742133, null));
-        Drawable drawable = getContext().getDrawable(R.drawable.msg_zoomout_stats);
-        this.h = drawable;
-        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
-        textView2.setCompoundDrawablePadding(cn.M(4.0f));
-        textView2.setPadding(cn.M(8.0f), cn.M(4.0f), cn.M(8.0f), cn.M(4.0f));
-        textView2.setBackground(d7c.H0(cn.M(3.0f), d7c.u0(d7c.Ai, z6cVar)));
-        textView4.addOnLayoutChangeListener(new tn1(this, (byte) 0));
-        a();
-    }
-
-    public final void a() {
-        int i = d7c.d5;
-        TextView textView = this.a;
-        z6c z6cVar = this.r;
-        f8c.X(textView, i, z6cVar);
-        f8c.X(this.b, i, z6cVar);
-        f8c.X(this.c, i, z6cVar);
-        int i2 = d7c.Oj;
-        f8c.X(this.d, i2, z6cVar);
-        f8c.x(this, this.h, i2, z6cVar, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void b(long j, long j2) {
-        String format;
-        boolean z = this.e;
-        TextView textView = this.b;
-        if (!z) {
-            textView.setVisibility(8);
-            this.c.setVisibility(8);
-            return;
+    public final boolean a(int i, int i2, int i3) {
+        sn1 sn1Var;
+        Rect rect = this.i;
+        Rect rect2 = this.h;
+        sn1[] sn1VarArr = this.n;
+        if (i3 != 0) {
+            if (i3 == 1 && (sn1Var = sn1VarArr[0]) != null && sn1Var.a != 4) {
+                if (rect2.contains(i, i2) && sn1VarArr[0].a != 1) {
+                    sn1 sn1Var2 = new sn1(this, 1);
+                    sn1VarArr[1] = sn1Var2;
+                    sn1Var2.c = this.k;
+                    sn1Var2.b = i;
+                    sn1Var2.a();
+                    ValueAnimator valueAnimator = this.g;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        return true;
+                    }
+                } else if (rect.contains(i, i2) && sn1VarArr[0].a != 2) {
+                    sn1 sn1Var3 = new sn1(this, 2);
+                    sn1VarArr[1] = sn1Var3;
+                    sn1Var3.d = this.l;
+                    sn1Var3.b = i;
+                    sn1Var3.a();
+                    ValueAnimator valueAnimator2 = this.g;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.cancel();
+                    }
+                }
+                return true;
+            }
+            return false;
         }
-        if (this.f) {
-            j2 += 604800000;
-        }
-        if (j2 - j >= 86400000) {
-            format = uo6.D0().B0().format(new Date(j)) + " — " + uo6.D0().B0().format(new Date(j2));
+        if (rect2.contains(i, i2)) {
+            sn1 sn1Var4 = sn1VarArr[0];
+            if (sn1Var4 != null) {
+                sn1VarArr[1] = sn1Var4;
+            }
+            sn1 sn1Var5 = new sn1(this, 1);
+            sn1VarArr[0] = sn1Var5;
+            sn1Var5.c = this.k;
+            sn1Var5.b = i;
+            sn1Var5.a();
+            ValueAnimator valueAnimator3 = this.g;
+            if (valueAnimator3 != null) {
+                valueAnimator3.cancel();
+                return true;
+            }
+        } else if (rect.contains(i, i2)) {
+            sn1 sn1Var6 = sn1VarArr[0];
+            if (sn1Var6 != null) {
+                sn1VarArr[1] = sn1Var6;
+            }
+            sn1 sn1Var7 = new sn1(this, 2);
+            sn1VarArr[0] = sn1Var7;
+            sn1Var7.d = this.l;
+            sn1Var7.b = i;
+            sn1Var7.a();
+            ValueAnimator valueAnimator4 = this.g;
+            if (valueAnimator4 != null) {
+                valueAnimator4.cancel();
+                return true;
+            }
         } else {
-            format = uo6.D0().B0().format(new Date(j));
+            if (!this.j.contains(i, i2)) {
+                if (i2 < rect2.bottom && i2 > rect2.top) {
+                    this.c = true;
+                    this.d = i;
+                    this.e = i2;
+                    this.f = System.currentTimeMillis();
+                    ValueAnimator valueAnimator5 = this.g;
+                    if (valueAnimator5 != null) {
+                        if (valueAnimator5.isRunning()) {
+                            this.a.a(this.k, this.l, true);
+                        }
+                        this.g.cancel();
+                        return true;
+                    }
+                }
+                return false;
+            }
+            sn1 sn1Var8 = new sn1(this, 4);
+            sn1VarArr[0] = sn1Var8;
+            sn1Var8.d = this.l;
+            sn1Var8.c = this.k;
+            sn1Var8.b = i;
+            sn1Var8.a();
+            ValueAnimator valueAnimator6 = this.g;
+            if (valueAnimator6 != null) {
+                valueAnimator6.cancel();
+                return true;
+            }
         }
-        textView.setText(format);
-        textView.setVisibility(0);
+        return true;
     }
 
-    public final void c(boolean z) {
-        this.e = z;
-        TextView textView = this.a;
+    public final boolean b(int i, int i2) {
+        sn1 sn1Var;
+        boolean z;
+        if (this.c || (sn1Var = this.n[i2]) == null) {
+            return false;
+        }
+        byte b = sn1Var.a;
+        float f = sn1Var.c;
+        float f2 = sn1Var.d;
+        int i3 = sn1Var.b;
+        if (b == 1) {
+            float f3 = f - ((i3 - i) / this.b);
+            this.k = f3;
+            if (f3 < 0.0f) {
+                this.k = 0.0f;
+                f3 = 0.0f;
+            }
+            float f4 = this.l;
+            float f5 = f4 - f3;
+            float f6 = this.m;
+            if (f5 < f6) {
+                this.k = f4 - f6;
+            }
+            z = true;
+        } else {
+            z = false;
+        }
+        if (b == 2) {
+            float f7 = f2 - ((i3 - i) / this.b);
+            this.l = f7;
+            if (f7 > 1.0f) {
+                this.l = 1.0f;
+                f7 = 1.0f;
+            }
+            float f8 = this.k;
+            float f9 = f7 - f8;
+            float f10 = this.m;
+            if (f9 < f10) {
+                this.l = f8 + f10;
+            }
+            z = true;
+        }
+        if (b == 4) {
+            float f11 = (i3 - i) / this.b;
+            float f12 = f - f11;
+            this.k = f12;
+            float f13 = f2 - f11;
+            this.l = f13;
+            if (f12 < 0.0f) {
+                this.k = 0.0f;
+                f13 = f2 - f;
+                this.l = f13;
+            }
+            if (f13 > 1.0f) {
+                this.l = 1.0f;
+                this.k = 1.0f - (f2 - f);
+            }
+            z = true;
+        }
         if (z) {
-            textView.setLayoutParams(eff.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
-            return;
+            this.a.A(true, false, false);
         }
-        this.c.setVisibility(8);
-        this.b.setVisibility(8);
-        textView.setLayoutParams(eff.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
-        textView.requestLayout();
+        return true;
     }
 
-    public final void d(long j, boolean z) {
-        b(j, j);
-        TextView textView = this.d;
-        textView.setVisibility(0);
-        TextView textView2 = this.a;
-        if (!z) {
-            textView.setAlpha(1.0f);
-            textView.setTranslationX(0.0f);
-            textView.setTranslationY(0.0f);
-            textView.setScaleX(1.0f);
-            textView.setScaleY(1.0f);
-            textView2.setAlpha(0.0f);
-            return;
+    public final boolean c(int i, MotionEvent motionEvent) {
+        ValueAnimator valueAnimator;
+        ValueAnimator valueAnimator2;
+        float f;
+        float f2;
+        sn1[] sn1VarArr = this.n;
+        if (i != 0) {
+            sn1 sn1Var = sn1VarArr[1];
+            if (sn1Var != null && (valueAnimator = sn1Var.e) != null) {
+                valueAnimator.cancel();
+            }
+            sn1VarArr[1] = null;
+            return false;
         }
-        textView.setAlpha(0.0f);
-        textView.setScaleX(0.3f);
-        textView.setScaleY(0.3f);
-        textView.setPivotX(0.0f);
-        textView.setPivotY(cn.M(40.0f));
-        textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
-        textView2.setAlpha(1.0f);
-        textView2.setTranslationX(0.0f);
-        textView2.setTranslationY(0.0f);
-        textView2.setScaleX(1.0f);
-        textView2.setScaleY(1.0f);
-        textView2.setPivotX(0.0f);
-        textView2.setPivotY(0.0f);
-        textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
-    }
-
-    public void setTitle(String str) {
-        this.a.setText(str);
-    }
-
-    public void setUseWeekInterval(boolean z) {
-        this.f = z;
+        if (!this.c) {
+            sn1 sn1Var2 = sn1VarArr[0];
+            if (sn1Var2 != null && (valueAnimator2 = sn1Var2.e) != null) {
+                valueAnimator2.cancel();
+            }
+            sn1VarArr[0] = null;
+            sn1 sn1Var3 = sn1VarArr[1];
+            if (sn1Var3 != null) {
+                sn1VarArr[0] = sn1Var3;
+                sn1VarArr[1] = null;
+            }
+            return false;
+        }
+        this.c = false;
+        float x = this.d - motionEvent.getX();
+        float y = this.e - motionEvent.getY();
+        if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
+            if (Math.sqrt((y * y) + (x * x)) < an.M(10.0f)) {
+                float f3 = (this.d - gi0.o1) / this.b;
+                float f4 = this.l;
+                float f5 = this.k;
+                float f6 = f4 - f5;
+                float f7 = f6 / 2.0f;
+                float f8 = f3 - f7;
+                float f9 = f3 + f7;
+                if (f8 < 0.0f) {
+                    f = f6;
+                    f2 = 0.0f;
+                } else {
+                    if (f9 > 1.0f) {
+                        f8 = 1.0f - f6;
+                        f = 1.0f;
+                    } else {
+                        f = f9;
+                    }
+                    f2 = f8;
+                }
+                this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.a.a(f2, f, true);
+                this.g.addUpdateListener(new tn(this, f5, f2, f4, f, (byte) 1));
+                this.g.setInterpolator(gi0.G1);
+                this.g.start();
+            }
+        }
+        return true;
     }
 }

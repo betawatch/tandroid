@@ -1,36 +1,30 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class as9 {
+    public static final as9 c = new as9(0, false);
+    public final byte a;
+    public final boolean b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class as9 implements cs9 {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ b61 b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ z6c d;
-    public final /* synthetic */ Runnable e;
-
-    public as9(Runnable runnable, b61 b61Var, Context context, z6c z6cVar, Runnable runnable2) {
-        this.a = runnable;
-        this.b = b61Var;
-        this.c = context;
-        this.d = z6cVar;
-        this.e = runnable2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public as9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // cs9
-    public final void e() {
-        cn.h3(new yr9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || as9.class != obj.getClass()) {
+            return false;
+        }
+        as9 as9Var = (as9) obj;
+        return this.a == as9Var.a && this.b == as9Var.b;
     }
 
-    @Override // cs9
-    public final void f() {
-        cn.h3(new jg9(this.a, this.b, (byte) 16), 200L);
-    }
-
-    @Override // cs9
-    public final void l() {
-        this.e.run();
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

@@ -1,36 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jm implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class jm implements PixelCopy.OnPixelCopyFinishedListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ jm(View view, byte b) {
+    public /* synthetic */ jm(Object obj, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
         byte b = this.a;
-        View view = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                view.setTranslationX((float) (Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d * 4.0d) * (1.0f - r8) * r8 * 4.0f * cn.M(4.0f)));
+                ((CountDownLatch) obj).countDown();
                 break;
             case 1:
-                float f = ChatActivityEnterView.s9;
-                view.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((CountDownLatch) obj).countDown();
                 break;
             default:
-                float sin = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
-                view.setScaleX(sin);
-                view.setScaleY(sin);
+                ((Runnable) obj).run();
                 break;
         }
     }

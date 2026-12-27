@@ -1,44 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gkd implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hkd b;
+public final class gkd extends TLMethod {
+    private int flags;
+    public boolean inbound;
+    public int limit;
+    public String offset;
+    public boolean outbound;
 
-    public /* synthetic */ gkd(hkd hkdVar, byte b) {
-        this.a = b;
-        this.b = hkdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return crc.a(inputSerializedData, i, z);
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        hkd hkdVar = this.b;
-        jkd jkdVar = (jkd) obj;
-        switch (b) {
-            case 0:
-                hkdVar.l = null;
-                hkdVar.i = true;
-                TLRPC.TL_webPage tL_webPage = hkdVar.j;
-                if (tL_webPage != null) {
-                    jkd.o(tL_webPage);
-                }
-                hkdVar.j = jkdVar.c;
-                hkdVar.c();
-                break;
-            default:
-                hkdVar.l = null;
-                hkdVar.i = true;
-                TLRPC.TL_webPage tL_webPage2 = hkdVar.j;
-                if (tL_webPage2 != null) {
-                    jkd.o(tL_webPage2);
-                }
-                hkdVar.j = jkdVar.c;
-                hkdVar.c();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.getTransactions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1467807101);
+        int flag = TLObject.setFlag(this.flags, 1, this.inbound);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.outbound);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

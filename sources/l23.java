@@ -1,64 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class l23 extends c2 implements g23 {
-    public static final k23 b = new k23(xr5.a, new j23((byte) 0));
+public final class l23 {
+    public static final l23 a;
+    public static final /* synthetic */ l23[] b;
 
-    public l23() {
-        super(xr5.a);
+    static {
+        l23 l23Var = new l23("COROUTINE_SUSPENDED", 0);
+        a = l23Var;
+        b = new l23[]{l23Var, new l23("UNDECIDED", 1), new l23("RESUMED", 2)};
     }
 
-    public void d(i23 i23Var, Runnable runnable) {
-        ih3.d.d(i23Var, runnable);
+    public static l23 valueOf(String str) {
+        return (l23) Enum.valueOf(l23.class, str);
     }
 
-    public boolean e(i23 i23Var) {
-        return !(this instanceof msc);
-    }
-
-    public l23 f(int i) {
-        sff.a(i);
-        return new qh6(this, i);
-    }
-
-    @Override // c2, i23
-    public final g23 get(h23 h23Var) {
-        g23 g23Var;
-        h23Var.getClass();
-        if (!(h23Var instanceof k23)) {
-            if (xr5.a == h23Var) {
-                return this;
-            }
-            return null;
-        }
-        k23 k23Var = (k23) h23Var;
-        h23 h23Var2 = this.a;
-        if ((h23Var2 == k23Var || k23Var.b == h23Var2) && (g23Var = (g23) k23Var.a.invoke(this)) != null) {
-            return g23Var;
-        }
-        return null;
-    }
-
-    @Override // c2, i23
-    public final i23 minusKey(h23 h23Var) {
-        h23Var.getClass();
-        if (h23Var instanceof k23) {
-            k23 k23Var = (k23) h23Var;
-            h23 h23Var2 = this.a;
-            if (h23Var2 != k23Var && k23Var.b != h23Var2) {
-                return this;
-            }
-            if (((g23) k23Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (xr5.a != h23Var) {
-            return this;
-        }
-        return t94.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + oe3.a(this);
+    public static l23[] values() {
+        return (l23[]) b.clone();
     }
 }

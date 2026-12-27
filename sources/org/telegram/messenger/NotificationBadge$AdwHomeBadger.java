@@ -4,21 +4,21 @@ import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class NotificationBadge$AdwHomeBadger implements j28 {
-    @Override // j28
+public class NotificationBadge$AdwHomeBadger implements r28 {
+    @Override // r28
     public final void a(int i) {
         Intent intent = new Intent("org.adw.launcher.counter.SEND");
-        intent.putExtra("PNAME", l28.d.getPackageName());
-        intent.putExtra("CNAME", l28.d.getClassName());
+        intent.putExtra("PNAME", u28.d.getPackageName());
+        intent.putExtra("CNAME", u28.d.getClassName());
         intent.putExtra("COUNT", i);
-        if (l28.a(intent)) {
-            cn.g3(new cm(intent, (byte) 1));
+        if (u28.a(intent)) {
+            an.h3(new am(intent, (byte) 1));
         }
     }
 
-    @Override // j28
+    @Override // r28
     public final List b() {
         return Arrays.asList("org.adw.launcher", "org.adwfreak.launcher");
     }

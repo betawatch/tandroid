@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class r80 implements k68 {
+public final class r80 implements t68 {
     public static final r80 a = new r80();
-    public static final hj4 b = hj4.c("trigger");
 
-    @Override // la4
+    static {
+        cj4.c("clsId");
+    }
+
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        ((l68) obj2).e(b, ((fb0) ((c43) obj)).a);
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

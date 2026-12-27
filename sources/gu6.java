@@ -1,47 +1,26 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gu6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ku6 b;
+    public final /* synthetic */ eq3 b;
 
-    public /* synthetic */ gu6(ku6 ku6Var, byte b) {
+    public /* synthetic */ gu6(eq3 eq3Var, byte b) {
         this.a = b;
-        this.b = ku6Var;
+        this.b = eq3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i;
         byte b = this.a;
-        ku6 ku6Var = this.b;
+        eq3 eq3Var = this.b;
         switch (b) {
             case 0:
-                ku6Var.o();
-                break;
-            case 1:
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
-                bv6 bv6Var = ku6Var.w;
-                i = ((e) bv6Var).currentAccount;
-                premiumPreviewFragment.setCurrentAccount(i);
-                bv6Var.presentFragment(premiumPreviewFragment);
-                break;
-            case 2:
-                bv6 bv6Var2 = ku6Var.w;
-                bv6Var2.a2(0, true, null, true);
-                bv6Var2.P1(uo6.M0(2131745632, null), uo6.M0(2131751944, null));
-                break;
-            case 3:
-                bv6 bv6Var3 = ku6Var.w;
-                bv6Var3.a2(0, true, null, true);
-                bv6Var3.P1(uo6.M0(2131745632, null), uo6.M0(2131751944, null));
+                an.h3(new gu6(eq3Var, (byte) 1));
                 break;
             default:
-                ku6Var.b.setLoading(false);
+                eq3Var.a("CANCELLED");
                 break;
         }
     }

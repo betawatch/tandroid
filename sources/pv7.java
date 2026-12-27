@@ -1,98 +1,107 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class pv7 extends Drawable {
-    public ov7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pv7 implements tx7 {
+    public static final tq9 h;
+    public static final tq9 n;
+    public final ok4 a;
+    public final ira b;
+    public final tv7 c;
+    public final ArrayList d;
+    public final ArrayList e;
     public int f;
 
-    public pv7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = v28.d4;
-        this.d = v28.d4;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(cn.M(1.0f));
-        this.e = System.currentTimeMillis();
+    static {
+        vv4 vv4Var = t06.b;
+        Object[] objArr = {"video/av01", "video/3gpp", "video/avc", "video/hevc", "video/mp4v-es", "video/x-vnd.on2.vp9", "video/apv", "video/dolby-vision"};
+        u2h.a(8, objArr);
+        h = t06.o(8, objArr);
+        Object[] objArr2 = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb", "audio/opus", "audio/vorbis", "audio/raw", "audio/iamf"};
+        u2h.a(7, objArr2);
+        n = t06.o(7, objArr2);
     }
 
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(mr2.p(i, (int) ((alpha / 255.0f) * this.c)));
+    public pv7(ok4 ok4Var) {
+        this.a = ok4Var;
+        ira iraVar = new ira((byte) 10);
+        this.b = iraVar;
+        this.c = new tv7(ok4Var, iraVar);
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        ux7 ux7Var;
+        try {
+            byte[] bArr = new byte[8];
+            int i = 7;
+            while (true) {
+                if (i < 0) {
+                    break;
+                }
+                bArr[i] = 0;
+                i--;
+            }
+            i4h.f(bArr.length == 8);
+            this.c.b();
+            ux7Var = null;
+        } catch (IOException e) {
+            ux7Var = new ux7("Failed to finish writing data", e);
         }
-        this.f = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float M = (min >> 1) - cn.M(0.5f);
-        Paint paint = this.b;
-        canvas.drawCircle(centerX, centerY, M, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate((((currentTimeMillis - j) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - cn.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate((((currentTimeMillis - j) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), cn.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        ov7 ov7Var = this.a;
-        if (ov7Var != null) {
-            return ov7Var;
+        try {
+            this.a.close();
+        } catch (IOException e2) {
+            if (ux7Var == null) {
+                ux7Var = new ux7("Failed to close output stream", e2);
+            } else {
+                rmf.e("Mp4Muxer", "Failed to close output stream", e2);
+            }
         }
-        ov7 ov7Var2 = new ov7();
-        this.a = ov7Var2;
-        return ov7Var2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            this.b.setAlpha((int) ((this.d / 255.0f) * i));
+        if (ux7Var != null) {
+            throw ux7Var;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // tx7
+    public final void g(kt7 kt7Var) {
+        i4h.e("Unsupported metadata", f2h.a(kt7Var));
+        this.b.c(kt7Var);
+    }
+
+    @Override // tx7
+    public final void h(int i, ByteBuffer byteBuffer, r31 r31Var) {
+        ArrayList arrayList = this.d;
+        i4h.e("Track id is invalid", i < arrayList.size());
+        byteBuffer.getClass();
+        int i2 = r31Var.b;
+        i4h.f(byteBuffer.remaining() == i2);
+        q5e q5eVar = (q5e) arrayList.get(i);
+        try {
+            if (this.e.contains(q5eVar)) {
+                throw null;
+            }
+            this.c.h(q5eVar, byteBuffer, r31Var);
+        } catch (IOException e) {
+            throw new ux7("Failed to write sample for presentationTimeUs=" + r31Var.a + ", size=" + i2, e);
+        }
+    }
+
+    @Override // tx7
+    public final int k(cx4 cx4Var) {
+        int i = this.f;
+        this.f = i + 1;
+        q5e q5eVar = new q5e(i, cx4Var);
+        ArrayList arrayList = this.c.c;
+        arrayList.add(q5eVar);
+        Collections.sort(arrayList, new sv7((byte) 0));
+        this.d.add(q5eVar);
+        return i;
     }
 }

@@ -1,53 +1,77 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ir0 extends na {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+public abstract class ir0 extends View {
+    public final gra a;
+    public final jr0 b;
+    public final f2e c;
+    public int d;
+    public float e;
 
-    public ir0(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public ir0(int i, krd krdVar, Context context) {
+        super(context);
+        gra graVar = new gra(krdVar);
+        this.a = graVar;
+        this.b = new jr0(context, i, krdVar, graVar);
+        f2e f2eVar = new f2e(i, this, krdVar, graVar, true);
+        this.c = f2eVar;
+        f2eVar.f = new eod("", 14.0f, an.o());
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ir0.class != obj.getClass()) {
-            return false;
-        }
-        ir0 ir0Var = (ir0) obj;
-        TL_stories.Boost boost = ir0Var.d;
-        boolean z2 = ir0Var.f;
-        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-        if (prepaidGiveaway2 != null && (prepaidGiveaway = ir0Var.e) != null) {
-            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
-        }
-        TL_stories.Boost boost2 = this.d;
-        if (boost2 == null || boost == null) {
-            return true;
-        }
-        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == ir0Var.g;
+    public final void a(float f, int i) {
+        this.d = i;
+        this.e = f;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    public int getSideMenuWidth() {
+        return 0;
     }
 
-    public ir0(int i, String str) {
-        super(i, false);
-        this.c = str;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int sideMenuWidth = getSideMenuWidth();
+        int measuredWidth = getMeasuredWidth();
+        jr0 jr0Var = this.b;
+        int i = ((measuredWidth - jr0Var.i) + sideMenuWidth) / 2;
+        int M = an.M(34.0f);
+        float f = sideMenuWidth;
+        this.a.c(getMeasuredWidth(), this.d, f / 2.0f, this.e);
+        this.c.c(canvas, getWidth(), f, 0.0f, 1.0f, 1.0f, false);
+        jr0Var.setBounds(i, M, jr0Var.i + i, jr0Var.j + M);
+        jr0Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(40.0f) + this.b.j, TLObject.FLAG_30));
+    }
+
+    public void setDialogId(long j) {
+        jr0 jr0Var = this.b;
+        eod eodVar = jr0Var.e;
+        TLRPC.User b2 = kq7.w1(jr0Var.b).b2(Long.valueOf(j));
+        eod eodVar2 = jr0Var.f;
+        eodVar2.l(1);
+        eodVar2.o(9999.0f);
+        eodVar2.p(qo6.a0(null, null, 2131753025, zfe.r(b2)));
+        float b = (eodVar2.b() / 2.0f) * 1.2f;
+        eodVar2.l(4);
+        float f = (int) (an.q.x * 0.95f);
+        eodVar2.o(Math.min(f, b));
+        if (eodVar2.b.getLineCount() > 2) {
+            eodVar2.o(Math.min(f, b * 1.2f));
+        }
+        float min = Math.min(Math.max(Math.max(0.0f, eodVar2.b()), eodVar.b()) + an.M(32.0f), f);
+        float h = eodVar2.h() + eodVar.h() + an.M(17.0f) + 0.0f + an.M(70.0f) + an.M(14.0f) + an.M(4.0f) + an.M(2.0f) + an.M(20.0f) + an.M(5.0f);
+        jr0Var.i = (int) min;
+        jr0Var.j = (int) h;
     }
 }

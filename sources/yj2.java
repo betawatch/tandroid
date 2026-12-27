@@ -1,49 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yj2 implements yh2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ok2 d;
+public final class yj2 implements po5 {
+    public final /* synthetic */ vo5 a;
+    public final /* synthetic */ hk2 b;
 
-    public yj2(ok2 ok2Var, TLObject tLObject, long j, boolean z) {
-        this.d = ok2Var;
-        this.a = tLObject;
-        this.b = j;
-        this.c = z;
+    public yj2(hk2 hk2Var, vo5 vo5Var) {
+        this.b = hk2Var;
+        this.a = vo5Var;
     }
 
-    @Override // yh2
-    public final void a(TLRPC.User user) {
-        this.d.E0(user);
+    @Override // po5
+    public final void g(TLRPC.User user) {
+        this.b.F0(user.id, null, null, null, "", true, 0, false);
     }
 
-    @Override // yh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
+    @Override // po5
+    public final void h(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
-        ok2 ok2Var = this.d;
-        hk2 hk2Var = ok2Var.p1;
-        if (hk2Var != null) {
-            long j = this.b;
-            if (i == 1) {
-                hk2Var.b(j);
-            } else {
-                hk2Var.c(j, tLObject);
-            }
-        }
-        if (this.c) {
-            ok2Var.removeSelfFromStack();
-        }
+        hk2 hk2Var = this.b;
+        hk2Var.getMessagesController().l(hk2Var.n, hk2Var, arrayList, i, new ey(this, (byte) 6), new b82((byte) 1), null);
     }
 }

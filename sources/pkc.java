@@ -1,36 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pkc extends Drawable {
-    public Paint a;
-    public RectF b;
+public final class pkc extends TLObject {
+    public String phone_number;
+    public TLRPC.User user;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(cn.M(1.0f), (rectF.height() - cn.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, cn.M(14.0f), cn.M(14.0f), this.a);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.support";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone_number = inputSerializedData.readString(z);
+        this.user = TLRPC.User.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(398898678);
+        outputSerializedData.writeString(this.phone_number);
+        this.user.serializeToStream(outputSerializedData);
     }
 }

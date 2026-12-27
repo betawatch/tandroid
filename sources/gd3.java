@@ -1,26 +1,31 @@
 // default package
 
+import java.io.Serializable;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gd3 extends w13 {
-    public rd3 a;
-    public ix7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ rd3 d;
-    public int e;
+public final class gd3 extends q13 {
+    public Object a;
+    public Object b;
+    public Serializable c;
+    public zp9 d;
+    public boolean e;
+    public int f;
+    public /* synthetic */ Object h;
+    public final /* synthetic */ ld3 n;
+    public int r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gd3(rd3 rd3Var, w13 w13Var) {
-        super(w13Var);
-        this.d = rd3Var;
+    public gd3(ld3 ld3Var, q13 q13Var) {
+        super(q13Var);
+        this.n = ld3Var;
     }
 
-    @Override // ki0
+    @Override // hi0
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(this);
+        this.h = obj;
+        this.r |= TLObject.FLAG_31;
+        return this.n.h(false, this);
     }
 }

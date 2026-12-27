@@ -1,65 +1,103 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getDiscussionMessage;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rr1 implements Runnable {
+public final /* synthetic */ class rr1 implements zs4, wu8, s78, ve, ud2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ qh7 h;
-    public final /* synthetic */ TLMethod_messages_getDiscussionMessage n;
-    public final /* synthetic */ TLRPC.Chat r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ qh7 w;
+    public final /* synthetic */ rx1 b;
 
-    public /* synthetic */ rr1(wx1 wx1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, qh7 qh7Var, TLMethod_messages_getDiscussionMessage tLMethod_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, qh7 qh7Var2, byte b) {
+    public /* synthetic */ rr1(rx1 rx1Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
-        this.c = i;
-        this.d = tLObject;
-        this.e = tL_error;
-        this.f = i2;
-        this.h = qh7Var;
-        this.n = tLMethod_messages_getDiscussionMessage;
-        this.r = chat;
-        this.s = i3;
-        this.w = qh7Var2;
+        this.b = rx1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                wx1 wx1Var = this.b;
-                wx1Var.F6(new rr1(wx1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+    @Override // s78
+    public final w9f D1(View view, w9f w9fVar) {
+        rx1 rx1Var = this.b;
+        w9f a7 = rx1Var.a7(w9fVar);
+        t26 J0 = an.J0(a7, false);
+        int i = J0.a;
+        int i2 = J0.c;
+        if (rx1Var.Vb != i || rx1Var.Wb != i2) {
+            rx1Var.Vb = i;
+            rx1Var.Wb = i2;
+            rx1Var.q1.requestLayout();
+        }
+        rx1Var.w.j(a7);
+        me meVar = rx1Var.d4;
+        if (meVar != null) {
+            meVar.setPadding(i, 0, i2, 0);
+        }
+        rx1Var.G5();
+        rx1Var.K5();
+        rx1Var.X7();
+        boolean p = a7.a.p(8);
+        if (rx1Var.Ub != p) {
+            rx1Var.Ub = p;
+            rx1Var.q1.K();
+        }
+        zt1 zt1Var = rx1Var.J1;
+        if (zt1Var != null) {
+            sne.b(zt1Var, a7);
+        }
+        return w9f.b;
+    }
+
+    @Override // ud2
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        rx1 rx1Var = this.b;
+        switch (b) {
+            case 4:
+                rx1Var.C8(document);
                 break;
             default:
-                wx1 wx1Var2 = this.b;
-                if (this.c == wx1Var2.ud) {
-                    wx1Var2.wd = -1;
-                    TLObject tLObject = this.d;
-                    if (tLObject == null) {
-                        if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                            cq7.l5(uo6.M0(2131752381, null), wx1Var2);
-                            wx1Var2.xd = 0;
-                            wx1Var2.yd = false;
-                            wx1Var2.E0.n1();
-                            break;
-                        }
-                    } else {
-                        wx1Var2.Bd = (TLRPC.messages_Messages) tLObject;
-                    }
-                    wx1Var2.Xa(wx1Var2.Ad, wx1Var2.Bd, this.f, this.h, this.n, this.r, this.s, this.w);
-                    break;
-                }
+                rx1Var.D8(document);
                 break;
         }
+    }
+
+    @Override // wu8
+    public final void b(float[] fArr) {
+        rx1 rx1Var = this.b;
+        fArr[1] = rx1Var.E0.getBottom() - rx1Var.kb;
+        fArr[0] = (rx1Var.E0.getTop() + rx1Var.Y9) - an.M(4.0f);
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        rx1 rx1Var = this.b;
+        switch (b) {
+            case 3:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    rx1Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
+            default:
+                rx1Var.presentFragment(new ybe(6, null));
+                break;
+        }
+    }
+
+    @Override // zs4
+    public final boolean run() {
+        rx1 rx1Var = this.b;
+        if (rx1Var.h != null || rx1Var.i8()) {
+            return true;
+        }
+        long a = rx1Var.a();
+        return a == 777000 || a == 489000;
     }
 }

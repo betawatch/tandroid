@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qtd {
-    public final iud a;
-    public final int b;
-    public final yb5 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public qtd(iud iudVar, int i, yb5 yb5Var) {
-        this.a = iudVar;
-        this.b = i;
-        this.c = yb5Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class qtd extends AnimatorListenerAdapter {
+    public final /* synthetic */ jud a;
+
+    public qtd(jud judVar) {
+        this.a = judVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        jud judVar = this.a;
+        if (judVar.b1 == null) {
+            judVar.O0[0].setVisibility(4);
+        }
     }
 }

@@ -1,27 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nn5 implements w3d {
-    public final /* synthetic */ rk5 a;
+public final /* synthetic */ class nn5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qn5 b;
 
-    public nn5(rk5 rk5Var) {
-        this.a = rk5Var;
+    public /* synthetic */ nn5(qn5 qn5Var, byte b) {
+        this.a = b;
+        this.b = qn5Var;
     }
 
-    @Override // w3d
-    public final void b(float f, int i, int i2) {
-        rk5 rk5Var = this.a;
-        rk5Var.p1 = i;
-        rk5Var.o1 = f;
-        rk5Var.z0();
-    }
-
-    @Override // w3d
-    public final void a(int i) {
-    }
-
-    @Override // w3d
-    public final void c(int i) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qn5 qn5Var = this.b;
+        switch (b) {
+            case 0:
+                qn5Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qn5Var.invalidate();
+                break;
+            default:
+                qn5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qn5Var.c = floatValue;
+                pl5 pl5Var = qn5Var.n0;
+                pl5Var.t3.setAlpha(1.0f - floatValue);
+                ik5 ik5Var = pl5Var.G1;
+                ik5Var.setAlpha((1.0f - pl5Var.S3.c) * (ik5Var.getTag() != null ? 1.0f : 0.0f));
+                pl5Var.u1(pl5Var.r2);
+                qn5Var.j();
+                break;
+        }
     }
 }

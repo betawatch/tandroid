@@ -1,38 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum rfc extends hgc {
-    public rfc() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+public final class rfc extends x9c {
+    public String phone;
+    public long user_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateUserPhone";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        idc idcVar = rdcVar.m;
-        char d = mn1Var.d();
-        if (d == 0) {
-            rdcVar.m(this);
-            idcVar.f.append((char) 65533);
-            return;
-        }
-        if (d == '\"') {
-            rdcVar.c = hgc.z0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.m(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        } else {
-            if (d != 65535) {
-                idcVar.f.append(d);
-                return;
-            }
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.phone = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(88680979);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.phone);
     }
 }

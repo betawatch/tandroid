@@ -1,49 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class j7e implements o9e {
-    public final short a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j7e implements zb6, yb6 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ jhe c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public j7e(int i) {
-        this.a = i;
+    public /* synthetic */ j7e(jhe jheVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = jheVar;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return o9e.class;
+    @Override // zb6
+    public final void a(String str) {
+        a8e.z0(this.a, str, this.b, this.c);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof o9e)) {
-            return false;
-        }
-        o9e o9eVar = (o9e) obj;
-        return this.a == o9eVar.zza() && i9e.a.equals(o9eVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (i9e.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + i9e.a + ')';
-    }
-
-    @Override // o9e
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // o9e
-    public final i9e zzb() {
-        return i9e.a;
+    @Override // yb6
+    public final void n(Exception exc) {
+        a8e.z0(this.a, "en", this.b, this.c);
     }
 }

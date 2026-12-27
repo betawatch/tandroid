@@ -1,31 +1,26 @@
 // default package
 
-import android.view.Menu;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d5c implements ec6, dc6 {
-    public final /* synthetic */ o04 a;
-    public final /* synthetic */ Menu b;
+public final class d5c extends b5c {
+    public String slug;
 
-    public /* synthetic */ d5c(o04 o04Var, Menu menu) {
-        this.a = o04Var;
-        this.b = menu;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputStarGiftAuctionSlug";
     }
 
-    @Override // ec6
-    public final void a(String str) {
-        o04 o04Var = this.a;
-        o04Var.b = str;
-        o04Var.b(this.b);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
     }
 
-    @Override // dc6
-    public final void j(Exception exc) {
-        rk4.d("mlkit: failed to detect language in selection");
-        rk4.g(exc, true);
-        o04 o04Var = this.a;
-        o04Var.b = null;
-        o04Var.b(this.b);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2058715912);
+        outputSerializedData.writeString(this.slug);
     }
 }

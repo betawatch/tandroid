@@ -1,33 +1,39 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y7d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ AudioManager c;
+public final class y7d extends TLMethod {
+    private int flags;
+    public ArrayList<TLRPC.InputPeer> ids = new ArrayList<>();
+    public TLRPC.InputPeer parent_peer;
 
-    public /* synthetic */ y7d(VoIPService voIPService, AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return zmc.a(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$configureDeviceForCall$108(audioManager);
-                break;
-            default:
-                voIPService.lambda$configureDeviceForCall$109(audioManager);
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getSavedDialogsByID";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1869585558);
+        int flag = TLObject.setFlag(this.flags, 2, this.parent_peer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
+        Vector.serialize(outputSerializedData, this.ids);
     }
 }

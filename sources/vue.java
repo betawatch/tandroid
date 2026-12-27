@@ -1,51 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vue extends bve {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ bve w;
+import java.util.Random;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vue(bve bveVar, int i, int i2) {
-        super((byte) 5);
-        this.w = bveVar;
-        this.r = i;
-        this.s = i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        ptf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // vqd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // vqd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // vqd
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override // bve, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final bve subList(int i, int i2) {
-        ptf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vue extends dn0 {
+    public final void g(float f, float f2) {
+        if (!il6.e(this.r)) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            float f3 = i;
+            float f4 = this.n;
+            if (f3 >= f4) {
+                return;
+            }
+            float[] fArr = this.i;
+            float f5 = fArr[i];
+            float[] fArr2 = this.j;
+            float f6 = fArr2[i];
+            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+            fArr[i] = f7;
+            if (f7 >= 1.0f) {
+                fArr[i] = 0.0f;
+                float[] fArr3 = this.g;
+                this.e[i] = fArr3[i];
+                float[] fArr4 = this.h;
+                this.f[i] = fArr4[i];
+                if (f2 < 1.0f) {
+                    float f8 = 360.0f / f4;
+                    float f9 = this.b;
+                    float f10 = this.a;
+                    Random random = this.m;
+                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                } else {
+                    c(fArr3, fArr4, i);
+                }
+            }
+            i++;
+        }
     }
 }

@@ -1,48 +1,23 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class k58 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+public final class k58 extends hod {
+    public ImageView e0;
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
-        }
-        TLRPC.Document document = this.e;
-        if (document == null) {
-            return null;
-        }
-        String str = document.file_name_fixed;
-        String C = mk4.C(document);
-        if (C == null) {
-            return null;
-        }
-        String lowerCase = C.toLowerCase();
-        if (!str.endsWith(lowerCase)) {
-            str = jz6.n(str, ".", lowerCase);
-        }
-        File file = new File(cn.F0(), str);
-        if (!file.exists()) {
-            try {
-                mk4.I(i);
-                cn.E(mk4.L(this.e), file);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-        return Uri.fromFile(file);
+    @Override // hod, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = qo6.a0 ? an.M(17.0f) : (i3 - i) - an.M(41.0f);
+        int E = g19.E(24.0f, i4 - i2, 2);
+        this.e0.layout(M, E, an.M(24.0f) + M, an.M(24.0f) + E);
+    }
+
+    @Override // hod, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.e0.measure(i, i2);
     }
 }

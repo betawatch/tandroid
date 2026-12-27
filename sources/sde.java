@@ -1,42 +1,48 @@
 // default package
 
-import java.io.Serializable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class sde extends tce implements Serializable {
-    public final tce a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class sde extends FrameLayout {
+    public int a;
+    public boolean b;
 
-    public sde(tce tceVar) {
-        this.a = tceVar;
-    }
-
-    @Override // tce
-    public final tce a() {
-        return this.a;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.a;
+        View view = getParent() instanceof View ? (View) getParent() : null;
+        if (this.b && view != null) {
+            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
         }
-        if (obj instanceof sde) {
-            return this.a.equals(((sde) obj).a);
+        if (view != null && view.getMeasuredHeight() > 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, TLObject.FLAG_30));
+            return;
         }
-        return false;
+        if (View.MeasureSpec.getMode(i2) != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, TLObject.FLAG_30));
+            return;
+        }
+        int size = View.MeasureSpec.getSize(i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        measureChildren(makeMeasureSpec, i2);
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
+        }
+        if (size > 0) {
+            i4 = Math.min(i4, size - i3);
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30));
     }
 
-    public final int hashCode() {
-        return -this.a.hashCode();
+    public void setMinusHeight(int i) {
+        this.a = i;
     }
 
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+    public void setMinusPadding(boolean z) {
+        this.b = z;
     }
 }

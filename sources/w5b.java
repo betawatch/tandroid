@@ -1,43 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class w5b {
+    public static final w5b c = new w5b(-1, -1);
+    public final int a;
+    public final int b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w5b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.Document b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ qh7 d;
-    public final /* synthetic */ dg2 e;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet f;
-
-    public /* synthetic */ w5b(TLRPC.Document document, int i, qh7 qh7Var, dg2 dg2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = qh7Var;
-        this.e = dg2Var;
-        this.f = tL_messages_stickerSet;
+    static {
+        new w5b(0, 0);
+        String str = ghe.a;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        dg2 dg2Var = this.e;
-        qh7 qh7Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
-        switch (b) {
-            case 0:
-                gx3.q(i).a(mk4.t(null, document), qh7Var, dg2Var);
-                mk4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
-                break;
-            default:
-                gx3.q(i).a(mk4.t(null, document), qh7Var, dg2Var);
-                mk4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
-                break;
+    public w5b(int i, int i2) {
+        i4h.f((i == -1 || i >= 0) && (i2 == -1 || i2 >= 0));
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof w5b) {
+            w5b w5bVar = (w5b) obj;
+            if (this.a == w5bVar.a && this.b == w5bVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
+    }
+
+    public final String toString() {
+        return this.a + "x" + this.b;
     }
 }

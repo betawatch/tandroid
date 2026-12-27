@@ -1,27 +1,9 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class fw7 extends w13 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ hw7 e;
-    public int f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fw7(hw7 hw7Var, v13 v13Var) {
-        super(v13Var);
-        this.e = hw7Var;
-    }
-
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.c(null, this);
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface fw7 {
+    void a(ArrayList arrayList);
 }

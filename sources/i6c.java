@@ -1,33 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i6c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k6c b;
-    public final /* synthetic */ j6c c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ i6c(k6c k6cVar, j6c j6cVar, byte b) {
-        this.a = b;
-        this.b = k6cVar;
-        this.c = j6cVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class i6c extends TLObject {
+    public int expires_date;
+    public String provider;
+    public String session_id;
+    public String url;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "onrampSession";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        j6c j6cVar = this.c;
-        k6c k6cVar = this.b;
-        switch (b) {
-            case 0:
-                k6cVar.a(j6cVar);
-                break;
-            case 1:
-                k6cVar.a(j6cVar);
-                break;
-            default:
-                k6cVar.a(j6cVar);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.provider = inputSerializedData.readString(z);
+        this.session_id = inputSerializedData.readString(z);
+        this.url = inputSerializedData.readString(z);
+        this.expires_date = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-773575132);
+        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeString(this.session_id);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.expires_date);
     }
 }

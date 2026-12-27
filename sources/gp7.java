@@ -1,38 +1,108 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getCommonChats;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class gp7 {
-    public final int a;
-    public final long b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e;
-    public int f;
-    public int g;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gp7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y91 b;
 
-    public gp7(int i, long j) {
-        ArrayList arrayList = new ArrayList();
-        this.e = arrayList;
-        this.f = -1;
-        this.a = i;
-        this.b = j;
-        if (this.c || this.d) {
-            return;
+    public /* synthetic */ gp7(y91 y91Var, byte b) {
+        this.a = b;
+        this.b = y91Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        int i2;
+        byte b = this.a;
+        boolean z = true;
+        String str = "";
+        y91 y91Var = this.b;
+        switch (b) {
+            case 0:
+                if (!(tLObject instanceof TLRPC.TL_help_appConfigNotModified)) {
+                    if (!(tLObject instanceof TLRPC.TL_help_appConfig)) {
+                        if (tL_error != null) {
+                            str = tL_error.code + " " + tL_error.text;
+                        }
+                        mk4.d("getting appconfig error ".concat(str));
+                        Boolean bool = Boolean.FALSE;
+                        if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
+                            z = false;
+                        }
+                        y91Var.a(bool, null, 0L, Boolean.valueOf(z));
+                        break;
+                    } else {
+                        y91Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool2 = Boolean.TRUE;
+                    y91Var.a(bool2, null, 0L, bool2);
+                    break;
+                }
+                break;
+            case 1:
+                if (!(tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified)) {
+                    if (!(tLObject instanceof TLRPC.TL_messages_availableEffects)) {
+                        if (tL_error != null) {
+                            str = tL_error.code + " " + tL_error.text;
+                        }
+                        mk4.d("getting available effects error ".concat(str));
+                        Boolean bool3 = Boolean.FALSE;
+                        if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
+                            z = false;
+                        }
+                        y91Var.a(bool3, null, 0L, Boolean.valueOf(z));
+                        break;
+                    } else {
+                        y91Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool4 = Boolean.TRUE;
+                    y91Var.a(bool4, null, 0L, bool4);
+                    break;
+                }
+                break;
+            case 2:
+                if (!(tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified)) {
+                    boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
+                    Boolean bool5 = Boolean.FALSE;
+                    if (!z2) {
+                        y91Var.a(bool5, null, 0L, Boolean.TRUE);
+                        break;
+                    } else {
+                        y91Var.a(bool5, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool6 = Boolean.TRUE;
+                    y91Var.a(bool6, null, 0L, bool6);
+                    break;
+                }
+            default:
+                if (!(tLObject instanceof TLRPC.TL_emojiListNotModified)) {
+                    boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
+                    Boolean bool7 = Boolean.FALSE;
+                    if (!z3) {
+                        y91Var.a(bool7, null, 0L, Boolean.TRUE);
+                        break;
+                    } else {
+                        TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
+                        y91Var.a(bool7, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool8 = Boolean.TRUE;
+                    y91Var.a(bool8, null, 0L, bool8);
+                    break;
+                }
         }
-        boolean isEmpty = arrayList.isEmpty();
-        this.c = true;
-        TLMethod_messages_getCommonChats tLMethod_messages_getCommonChats = new TLMethod_messages_getCommonChats();
-        tLMethod_messages_getCommonChats.user_id = cq7.w1(i).s1(j);
-        tLMethod_messages_getCommonChats.max_id = arrayList.isEmpty() ? 0L : ((TLRPC.Chat) y50.g(1, arrayList)).id;
-        tLMethod_messages_getCommonChats.limit = isEmpty ? 15 : 30;
-        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getCommonChats, new am1((Object) this, (Object) r7, isEmpty, (byte) 10));
-        this.f = sendRequest;
-        int[] iArr = {sendRequest};
     }
 }

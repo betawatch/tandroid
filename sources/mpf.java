@@ -1,49 +1,57 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class mpf {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                yc5 a = yc5.a(context);
-                if (packageInfo != null) {
-                    if (!yc5.b(packageInfo, false)) {
-                        if (yc5.b(packageInfo, true)) {
-                            if (!uc5.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
+public abstract class mpf extends BasePendingResult {
+    public tee o;
+    public final boolean p;
+    public final /* synthetic */ fr9 q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mpf(fr9 fr9Var, boolean z) {
+        super(null);
+        this.q = fr9Var;
+        this.p = z;
     }
 
-    public static boolean b(int i, Context context, String str) {
-        try {
-            AppOpsManager appOpsManager = (AppOpsManager) cqd.a(context).a.getSystemService("appops");
-            if (appOpsManager == null) {
-                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ qv9 d(Status status) {
+        return new vof(status, (byte) 1);
+    }
+
+    public abstract void n();
+
+    public final glf o() {
+        tee teeVar = this.o;
+        if (teeVar != null) {
+            return teeVar;
+        }
+        tee teeVar2 = new tee((Object) this, (byte) 8);
+        this.o = teeVar2;
+        return teeVar2;
+    }
+
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (it.hasNext()) {
+                throw qz6.k(it);
             }
-            appOpsManager.checkPackage(i, str);
-            return true;
-        } catch (SecurityException unused) {
-            return false;
+            Iterator it2 = this.q.i.iterator();
+            while (it2.hasNext()) {
+                ((er9) it2.next()).f();
+            }
+        }
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (okf unused) {
+            a(new vof(new Status(2100, null, null, null), (byte) 1));
         }
     }
 }

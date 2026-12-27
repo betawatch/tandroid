@@ -1,47 +1,101 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class y3g extends c4 {
-    public static final Parcelable.Creator<y3g> CREATOR = new a7g((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
+public abstract class y3g extends AbstractList implements weg {
+    public boolean a;
 
-    public static y3g b(z63 z63Var) {
-        y3g y3gVar = new y3g();
-        lf0 lf0Var = (lf0) z63Var.b;
-        y3gVar.a = lf0Var.a;
-        y3gVar.b = lf0Var.b;
-        y3gVar.e = lf0Var.c;
-        y3gVar.c = 0;
-        y3gVar.d = 0L;
-        return y3gVar;
+    public y3g(boolean z) {
+        this.a = z;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        int i2 = this.a;
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        nlf.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        nlf.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        nlf.s(parcel, r);
+    @Override // java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        yaf.a();
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public abstract Object remove(int i);
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

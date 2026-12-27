@@ -1,76 +1,39 @@
 // default package
 
-import android.app.Notification;
-import java.util.ArrayList;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class d38 extends r38 {
-    public final /* synthetic */ byte e;
-    public Object f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class d38 implements a38 {
+    public final e38 a;
+    public final WeakReference b;
+    public final int c;
 
-    public d38(byte b) {
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = new ArrayList();
-                break;
+    public d38(e38 e38Var, a38 a38Var) {
+        this.a = e38Var;
+        this.b = new WeakReference(a38Var);
+        this.c = System.identityHashCode(a38Var);
+    }
+
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        a38 a38Var = (a38) this.b.get();
+        if (a38Var != null) {
+            a38Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
     }
 
-    @Override // r38
-    public final void b(o61 o61Var) {
-        switch (this.e) {
-            case 0:
-                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) o61Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
-                if (this.d) {
-                    bigText.setSummaryText(this.c);
-                    break;
-                }
-                break;
-            default:
-                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) o61Var.c).setBigContentTitle(this.b);
-                if (this.d) {
-                    bigContentTitle.setSummaryText(this.c);
-                }
-                ArrayList arrayList = (ArrayList) this.f;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    bigContentTitle.addLine((CharSequence) obj);
-                }
-                break;
+    public final boolean equals(Object obj) {
+        a38 a38Var;
+        if (this != obj) {
+            return (obj instanceof d38) && (a38Var = (a38) this.b.get()) != null && a38Var == ((d38) obj).b.get();
         }
+        return true;
     }
 
-    @Override // r38
-    public final String c() {
-        switch (this.e) {
-            case 0:
-                return "androidx.core.app.NotificationCompat$BigTextStyle";
-            default:
-                return "androidx.core.app.NotificationCompat$InboxStyle";
-        }
-    }
-
-    public final void d(String str) {
-        if (str != null) {
-            ((ArrayList) this.f).add(i38.c(str));
-        }
-    }
-
-    public final void e(String str) {
-        this.f = i38.c(str);
-    }
-
-    public final void f(String str) {
-        this.b = i38.c(str);
-    }
-
-    public final void g(String str) {
-        this.c = i38.c(str);
-        this.d = true;
+    public final int hashCode() {
+        return this.c;
     }
 }

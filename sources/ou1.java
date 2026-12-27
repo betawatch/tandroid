@@ -1,20 +1,20 @@
 // default package
 
-import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ou1 extends ztc {
-    public final /* synthetic */ wx1 g0;
+public final class ou1 extends t24 {
+    public final /* synthetic */ rx1 R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ou1(wx1 wx1Var, Context context) {
-        super(context);
-        this.g0 = wx1Var;
+    public ou1(rx1 rx1Var, rx1 rx1Var2, FrameLayout frameLayout, pt1 pt1Var, int i, long j, long j2) {
+        super(rx1Var2, frameLayout, pt1Var, i, j, j2);
+        this.R = rx1Var;
     }
 
-    @Override // ztc
-    public final z6c getResourceProvider() {
-        return this.g0.Ma;
+    @Override // t24
+    public final void h() {
+        this.R.vd();
     }
 }

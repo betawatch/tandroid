@@ -1,36 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
+import java.util.Set;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public abstract class t6f {
-    public static float[] a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class t6f {
+    public String a;
+    public String b;
+    public Set c;
+    public String d;
+    public String e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public float o;
+    public int p;
+    public boolean q;
 
-    public static int a(int i, boolean z) {
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
+    public static int a(int i, int i2, String str, String str2) {
+        if (str.isEmpty() || i == -1) {
+            return i;
         }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f = fArr3[1];
-        if (f > 0.1f && f <= 0.95f) {
-            if (f <= 0.5f) {
-                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
-            } else if (f > 0.8f) {
-                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
-            }
+        if (str.equals(str2)) {
+            return i + i2;
         }
-        return Color.HSVToColor(a);
-    }
-
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+        return -1;
     }
 }

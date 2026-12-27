@@ -1,51 +1,45 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class op6 extends lo9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq6 b;
+public final class op6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    public /* synthetic */ op6(bq6 bq6Var, byte b) {
-        this.a = b;
-        this.b = bq6Var;
+    public op6(wp6 wp6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
+        je0 je0Var = new je0((krd) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        je0Var.q(wp6Var.getUserConfig().f());
+        imageReceiver.T(wp6Var.getUserConfig().f(), je0Var, null);
     }
 
-    @Override // lo9
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        bq6 bq6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && bq6Var.x0 && bq6Var.y0) {
-                    cn.x1(bq6Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            default:
-                boolean z = i != 0;
-                bq6Var.Q = z;
-                if (!z && bq6Var.L != null) {
-                    bq6Var.L = null;
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = an.M(62.0f);
+        int M2 = an.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = an.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.p0(M3);
+        imageReceiver.h0(an.M(6.0f), an.M(6.0f), an.M(50.0f), an.M(50.0f));
+        imageReceiver.g(canvas);
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                bq6 bq6Var = this.b;
-                bq6Var.V0(false);
-                if (bq6Var.L != null) {
-                    bq6Var.N += i2;
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(85.0f), TLObject.FLAG_30));
     }
 }

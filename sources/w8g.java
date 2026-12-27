@@ -1,30 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class w8g extends jyf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class w8g extends c4 {
+    public static final Parcelable.Creator<w8g> CREATOR = new n1g((byte) 28);
+    public final int a;
+    public final String b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public w8g(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public w8g(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        qtf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.s(parcel, r);
     }
 }

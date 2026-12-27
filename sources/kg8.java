@@ -1,85 +1,74 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kg8 implements Runnable {
+public final /* synthetic */ class kg8 implements ve, z23 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mg8 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ rh8 b;
 
-    public /* synthetic */ kg8(mg8 mg8Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = mg8Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    public /* synthetic */ kg8(rh8 rh8Var, byte b) {
+        this.a = b;
+        this.b = rh8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                mg8 mg8Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                wg8 wg8Var = mg8Var.e;
-                if (tLObject instanceof Vector) {
-                    wg8Var.H = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        wg8Var.H.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
-                    }
-                    mg8Var.a();
-                    break;
-                } else {
-                    if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                        el.u0(wg8Var.getParentActivity(), uo6.M0(2131743269, null), true);
-                    } else {
-                        wg8Var.X1(uo6.M0(R.string.AppName, null), tL_error.text);
-                    }
-                    wg8Var.Y1(true, false);
-                    break;
-                }
-            case 1:
-                mg8 mg8Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    mg8Var2.e.N = password;
-                    TwoStepVerificationActivity.m0(password);
-                    mg8Var2.b();
-                    break;
-                }
+    @Override // z23
+    public final void D0(w23 w23Var) {
+        byte b = this.a;
+        rh8 rh8Var = this.b;
+        switch (b) {
+            case 2:
+                rh8Var.c0[5].setText(w23Var.a);
+                rh8Var.s = w23Var.d;
                 break;
             default:
-                mg8 mg8Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    mg8Var3.e.N = password2;
-                    TwoStepVerificationActivity.m0(password2);
-                    Utilities.e.b(new m98((Object) mg8Var3, (Object) mg8Var3.b, (Object) mg8Var3.d, (byte) 3));
-                    break;
+                rh8Var.c0[0].setText(w23Var.a);
+                if (rh8Var.Y0.indexOf(w23Var.a) != -1) {
+                    rh8Var.d1 = true;
+                    String str = (String) rh8Var.Z0.get(w23Var.a);
+                    rh8Var.c0[1].setText(str);
+                    String str2 = (String) rh8Var.b1.get(str);
+                    rh8Var.c0[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
+                    rh8Var.d1 = false;
                 }
+                an.i3(new hg8(rh8Var, (byte) 3), 300L);
+                rh8Var.c0[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor = rh8Var.c0[2];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 break;
         }
     }
 
-    public /* synthetic */ kg8(mg8 mg8Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = mg8Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        rh8 rh8Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    rh8Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
+            case 1:
+                rh8Var.finishFragment();
+                break;
+            case 2:
+            case 3:
+            default:
+                rh8Var.y1();
+                break;
+            case 4:
+                rh8Var.z1();
+                break;
+        }
     }
 }

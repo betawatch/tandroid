@@ -1,70 +1,354 @@
 // default package
 
-import android.util.Pair;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vt7 implements nga {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+public abstract class vt7 {
+    public static final ArrayList a = new ArrayList();
+    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
 
-    public vt7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? swc.X(jArr2[jArr2.length - 1]) : j;
-    }
-
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        int f = swc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    public static boolean a(String str, String str2) {
+        ai9 f;
+        int a2;
+        if (str == null) {
+            return false;
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
-    }
-
-    @Override // nga
-    public final long a() {
-        return -1L;
-    }
-
-    @Override // nga
-    public final long b() {
-        return 0L;
-    }
-
-    @Override // iga
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // nga
-    public final long d(long j) {
-        return swc.X(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override // iga
-    public final boolean e() {
+        switch (str) {
+            case "audio/mp4a-latm":
+                if (str2 != null && (f = f(str2)) != null && (a2 = f.a()) != 0 && a2 != 16) {
+                }
+                break;
+        }
         return false;
     }
 
-    @Override // iga
-    public final hga f(long j) {
-        Pair i = i(swc.n0(swc.k(j, 0L, this.c)), this.b, this.a);
-        kga kgaVar = new kga(swc.X(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new hga(kgaVar, kgaVar);
+    public static String b(String str, String str2) {
+        if (str != null && str2 != null) {
+            String[] j0 = ghe.j0(str);
+            StringBuilder sb = new StringBuilder();
+            for (String str3 : j0) {
+                if (str2.equals(d(str3))) {
+                    if (sb.length() > 0) {
+                        sb.append(",");
+                    }
+                    sb.append(str3);
+                }
+            }
+            if (sb.length() > 0) {
+                return sb.toString();
+            }
+        }
+        return null;
     }
 
-    @Override // nga
-    public final int g() {
-        return -2147483647;
+    public static int c(String str, String str2) {
+        ai9 f;
+        str.getClass();
+        switch (str) {
+            case "audio/eac3-joc":
+                return 18;
+            case "audio/vnd.dts.hd;profile=lbr":
+                return 8;
+            case "audio/vnd.dts":
+                return 7;
+            case "audio/mp4a-latm":
+                if (str2 == null || (f = f(str2)) == null) {
+                    return 0;
+                }
+                return f.a();
+            case "audio/ac3":
+                return 5;
+            case "audio/ac4":
+                return 17;
+            case "audio/dsd":
+                return 31;
+            case "audio/vnd.dts.uhd;profile=p2":
+                return 30;
+            case "audio/eac3":
+                return 6;
+            case "audio/mpeg":
+                return 9;
+            case "audio/opus":
+                return 20;
+            case "audio/vnd.dts.hd":
+                return 8;
+            case "audio/true-hd":
+                return 14;
+            default:
+                return 0;
+        }
     }
 
-    @Override // iga
-    public final long h() {
-        return this.c;
+    public static String d(String str) {
+        ai9 f;
+        String str2 = null;
+        if (str != null) {
+            String c = xzf.c(str.trim());
+            if (c.startsWith("avc1") || c.startsWith("avc3")) {
+                return "video/avc";
+            }
+            if (c.startsWith("hev1") || c.startsWith("hvc1")) {
+                return "video/hevc";
+            }
+            if (c.startsWith("vvc1") || c.startsWith("vvi1")) {
+                return "video/vvc";
+            }
+            if (c.startsWith("dvav") || c.startsWith("dva1") || c.startsWith("dvhe") || c.startsWith("dvh1") || c.startsWith("dav1")) {
+                return "video/dolby-vision";
+            }
+            if (c.startsWith("av01")) {
+                return "video/av01";
+            }
+            if (c.startsWith("vp9") || c.startsWith("vp09")) {
+                return "video/x-vnd.on2.vp9";
+            }
+            if (c.startsWith("vp8") || c.startsWith("vp08")) {
+                return "video/x-vnd.on2.vp8";
+            }
+            if (c.startsWith("mp4a")) {
+                if (c.startsWith("mp4a.") && (f = f(c)) != null) {
+                    str2 = e(f.b);
+                }
+                return str2 == null ? "audio/mp4a-latm" : str2;
+            }
+            if (c.startsWith("mha1")) {
+                return "audio/mha1";
+            }
+            if (c.startsWith("mhm1")) {
+                return "audio/mhm1";
+            }
+            if (c.startsWith("ac-3") || c.startsWith("dac3")) {
+                return "audio/ac3";
+            }
+            if (c.startsWith("ec-3") || c.startsWith("dec3")) {
+                return "audio/eac3";
+            }
+            if (c.startsWith("ec+3")) {
+                return "audio/eac3-joc";
+            }
+            if (c.startsWith("ac-4") || c.startsWith("dac4")) {
+                return "audio/ac4";
+            }
+            if (c.startsWith("dtsc")) {
+                return "audio/vnd.dts";
+            }
+            if (c.startsWith("dtse")) {
+                return "audio/vnd.dts.hd;profile=lbr";
+            }
+            if (c.startsWith("dtsh") || c.startsWith("dtsl")) {
+                return "audio/vnd.dts.hd";
+            }
+            if (c.startsWith("dtsx")) {
+                return "audio/vnd.dts.uhd;profile=p2";
+            }
+            if (c.startsWith("opus")) {
+                return "audio/opus";
+            }
+            if (c.startsWith("vorbis")) {
+                return "audio/vorbis";
+            }
+            if (c.startsWith("flac")) {
+                return "audio/flac";
+            }
+            if (c.startsWith("stpp")) {
+                return "application/ttml+xml";
+            }
+            if (c.startsWith("wvtt")) {
+                return "text/vtt";
+            }
+            if (c.contains("cea708")) {
+                return "application/cea-708";
+            }
+            if (c.contains("eia608") || c.contains("cea608")) {
+                return "application/cea-608";
+            }
+            ArrayList arrayList = a;
+            if (arrayList.size() > 0) {
+                arrayList.get(0).getClass();
+                zwd.f();
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public static String e(int i) {
+        if (i == 32) {
+            return "video/mp4v-es";
+        }
+        if (i == 33) {
+            return "video/avc";
+        }
+        if (i == 35) {
+            return "video/hevc";
+        }
+        if (i == 64) {
+            return "audio/mp4a-latm";
+        }
+        if (i == 163) {
+            return "video/wvc1";
+        }
+        if (i == 177) {
+            return "video/x-vnd.on2.vp9";
+        }
+        if (i == 221) {
+            return "audio/vorbis";
+        }
+        if (i == 165) {
+            return "audio/ac3";
+        }
+        if (i == 166) {
+            return "audio/eac3";
+        }
+        switch (i) {
+            case 96:
+            case e38.h1 /* 97 */:
+            case e38.i1 /* 98 */:
+            case e38.j1 /* 99 */:
+            case e38.k1 /* 100 */:
+            case 101:
+                return "video/mpeg2";
+            case e38.m1 /* 102 */:
+            case e38.n1 /* 103 */:
+            case e38.o1 /* 104 */:
+                return "audio/mp4a-latm";
+            case e38.p1 /* 105 */:
+            case e38.r1 /* 107 */:
+                return "audio/mpeg";
+            case e38.q1 /* 106 */:
+                return "video/mpeg";
+            case e38.s1 /* 108 */:
+                return "image/jpeg";
+            default:
+                switch (i) {
+                    case e38.y2 /* 169 */:
+                    case e38.B2 /* 172 */:
+                        return "audio/vnd.dts";
+                    case e38.z2 /* 170 */:
+                    case e38.A2 /* 171 */:
+                        return "audio/vnd.dts.hd";
+                    case e38.C2 /* 173 */:
+                        return "audio/opus";
+                    case e38.D2 /* 174 */:
+                        return "audio/ac4";
+                    default:
+                        return null;
+                }
+        }
+    }
+
+    public static ai9 f(String str) {
+        Matcher matcher = b.matcher(str);
+        if (!matcher.matches()) {
+            return null;
+        }
+        String group = matcher.group(1);
+        group.getClass();
+        String group2 = matcher.group(2);
+        try {
+            return new ai9(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
+        } catch (NumberFormatException unused) {
+            return null;
+        }
+    }
+
+    public static String g(String str) {
+        int indexOf;
+        if (str == null || (indexOf = str.indexOf(47)) == -1) {
+            return null;
+        }
+        return str.substring(0, indexOf);
+    }
+
+    public static int h(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return -1;
+        }
+        if (i(str)) {
+            return 1;
+        }
+        if (m(str)) {
+            return 2;
+        }
+        if (l(str)) {
+            return 3;
+        }
+        if (k(str)) {
+            return 4;
+        }
+        if ("application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str) || "application/meta".equals(str) || "application/x-itut-t35".equals(str)) {
+            return 5;
+        }
+        if ("application/x-camera-motion".equals(str)) {
+            return 6;
+        }
+        ArrayList arrayList = a;
+        if (arrayList.size() <= 0) {
+            return -1;
+        }
+        arrayList.get(0).getClass();
+        zwd.f();
+        return 0;
+    }
+
+    public static boolean i(String str) {
+        return MediaStreamTrack.AUDIO_TRACK_KIND.equals(g(str));
+    }
+
+    public static boolean j(String str, String str2) {
+        if (str == null) {
+            return false;
+        }
+        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
+            return true;
+        }
+        if (str2 == null) {
+            return false;
+        }
+        return (str2.startsWith("dvhe") && str.startsWith("hev1")) || (str2.startsWith("dvh1") && str.startsWith("hvc1")) || ((str2.startsWith("dvav") && str.startsWith("avc3")) || ((str2.startsWith("dva1") && str.startsWith("avc1")) || (str2.startsWith("dav1") && str.startsWith("av01"))));
+    }
+
+    public static boolean k(String str) {
+        return "image".equals(g(str)) || "application/x-image-uri".equals(str);
+    }
+
+    public static boolean l(String str) {
+        return "text".equals(g(str)) || "application/x-media3-cues".equals(str) || "application/cea-608".equals(str) || "application/cea-708".equals(str) || "application/x-mp4-cea-608".equals(str) || "application/x-subrip".equals(str) || "application/ttml+xml".equals(str) || "application/x-quicktime-tx3g".equals(str) || "application/x-mp4-vtt".equals(str) || "application/x-rawcc".equals(str) || "application/vobsub".equals(str) || "application/pgs".equals(str) || "application/dvbsubs".equals(str);
+    }
+
+    public static boolean m(String str) {
+        return MediaStreamTrack.VIDEO_TRACK_KIND.equals(g(str));
+    }
+
+    public static String n(String str) {
+        String c;
+        if (str == null) {
+            return null;
+        }
+        c = xzf.c(str);
+        c.getClass();
+        switch (c) {
+            case "video/x-mvhevc":
+                return "video/mv-hevc";
+            case "audio/x-flac":
+                return "audio/flac";
+            case "application/x-mpegurl":
+                return "application/x-mpegURL";
+            case "audio/x-wav":
+                return "audio/wav";
+            case "audio/mpeg-l1":
+                return "audio/mpeg-L1";
+            case "audio/mpeg-l2":
+                return "audio/mpeg-L2";
+            case "audio/mp3":
+                return "audio/mpeg";
+            default:
+                return c;
+        }
     }
 }

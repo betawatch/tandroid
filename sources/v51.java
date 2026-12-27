@@ -1,27 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v51 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b51 b;
+public enum v51 {
+    d(R.raw.ic_download, 2, "Box", "Arrow"),
+    e(R.raw.ic_save_to_gallery, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
+    f(R.raw.ic_save_to_music, 2, "Box", "Arrow"),
+    h(R.raw.ic_save_to_gifs, 0, "gif");
 
-    public /* synthetic */ v51(b51 b51Var, byte b) {
-        this.a = b;
-        this.b = b51Var;
-    }
+    public final int a;
+    public final String[] b;
+    public final byte c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        b51 b51Var = this.b;
-        switch (b) {
-            case 0:
-                b51Var.performHapticFeedback(3, 2);
-                break;
-            default:
-                b51Var.performHapticFeedback(3, 2);
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    v51(int i, int i2, String... strArr) {
+        this.a = i;
+        this.c = i2;
+        this.b = strArr;
     }
 }

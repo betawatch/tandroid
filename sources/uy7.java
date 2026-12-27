@@ -1,157 +1,110 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class uy7 extends j5b implements sy7, View.OnLayoutChangeListener {
-    public final gh9 a0;
-    public View b0;
-    public ty7 c0;
-    public f01 d0;
-    public int e0;
-    public boolean f0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class uy7 extends d01 {
+    public final zt1 k1;
+    public final ArrayList l1;
+    public boolean m1;
+    public FrameLayout n1;
+    public Integer o1;
 
-    public uy7(Context context) {
-        super(context, null);
-        this.a0 = new gh9((byte) 3);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uy7(Context context, krd krdVar, View... viewArr) {
+        super(1, krdVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.l1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        sy7 sy7Var = new sy7(this, context);
+        this.b = sy7Var;
+        zt1 zt1Var = new zt1((byte) 3, context, this);
+        this.k1 = zt1Var;
+        int i = this.v0;
+        zt1Var.setPadding(i, 0, i, an.n);
+        sy7Var.addView(zt1Var, tzg.e(-1, -1, e38.D1));
     }
 
-    public final void R() {
-        View view = this.b0;
-        if (view == null || this.c0 == null) {
+    public final void A0(int i) {
+        this.o1 = Integer.valueOf(i);
+        p0(i);
+        E(i);
+        ((sy7) this.b).invalidate();
+    }
+
+    @Override // d01
+    public final boolean B(MotionEvent motionEvent) {
+        return this.k1.getCurrentPosition() == 0;
+    }
+
+    public final void B0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.n1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.n1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.n1.setClipToPadding(false);
+            this.b.addView(this.n1, tzg.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.n1.addView(linearLayout, tzg.e(-1, -2, 80));
+        zt1 zt1Var = this.k1;
+        int i = this.v0;
+        zt1Var.setPadding(i, 0, i, 0);
+        ((sy7) this.b).requestLayout();
+    }
+
+    @Override // d01, android.app.Dialog
+    public final void onBackPressed() {
+        zt1 zt1Var = this.k1;
+        if (zt1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
             return;
         }
-        this.e0 = (view.getMeasuredHeight() - this.b0.getPaddingBottom()) - this.c0.getMeasuredHeight();
-    }
-
-    @Override // ry7
-    public final void k(int i, View view) {
-        this.a0.b = 0;
-        f01 f01Var = this.d0;
-        if (f01Var != null) {
-            f01Var.onStopNestedScroll(view);
-        }
-    }
-
-    @Override // sy7
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        ty7 ty7Var;
-        if (view != this.b0 || (ty7Var = this.c0) == null || ((ya1) ty7Var).getListView() == null) {
-            return;
-        }
-        un9 listView = ((ya1) this.c0).getListView();
-        if (this.c0.getTop() == this.e0) {
-            iArr[1] = i4;
-            listView.scrollBy(0, i4);
-        }
-    }
-
-    @Override // ry7
-    public final boolean n(View view, View view2, int i, int i2) {
-        return view.isAttachedToWindow() && i == 2;
-    }
-
-    @Override // j5b, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f0 = true;
-        ty7 ty7Var = this.c0;
-        if (ty7Var != null) {
-            ty7Var.addOnLayoutChangeListener(this);
-        }
-    }
-
-    @Override // j5b, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f0 = false;
-        ty7 ty7Var = this.c0;
-        if (ty7Var != null) {
-            ty7Var.removeOnLayoutChangeListener(this);
-        }
-    }
-
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        R();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        R();
-    }
-
-    @Override // ry7
-    public final void q(View view, View view2, int i, int i2) {
-        this.a0.b = i;
-    }
-
-    @Override // ry7
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        ty7 ty7Var;
-        if (view != this.b0 || (ty7Var = this.c0) == null || ((ya1) ty7Var).getListView() == null) {
-            return;
-        }
-        int top = this.c0.getTop();
-        if (i2 >= 0) {
-            f01 f01Var = this.d0;
-            if (f01Var != null) {
-                f01Var.onNestedPreScroll(view, i, i2, iArr);
-                return;
-            }
-            return;
-        }
-        if (top > this.e0) {
-            if (this.d0 == null || this.b0.canScrollVertically(i2)) {
-                return;
-            }
-            this.d0.onNestedScroll(view, 0, 0, i, i2);
-            return;
-        }
-        un9 listView = ((ya1) this.c0).getListView();
-        int K0 = ((bi6) listView.getLayoutManager()).K0();
-        if (K0 != -1) {
-            vo9 N = listView.N(K0);
-            int top2 = N != null ? N.a.getTop() : -1;
-            int paddingTop = listView.getPaddingTop();
-            if (top2 == paddingTop && K0 == 0) {
-                return;
-            }
-            iArr[1] = K0 != 0 ? i2 : Math.max(i2, top2 - paddingTop);
-            listView.scrollBy(0, i2);
-        }
-    }
-
-    public void setBottomSheetContainerView(f01 f01Var) {
-        this.d0 = f01Var;
-    }
-
-    public void setChildLayout(ty7 ty7Var) {
-        if (this.c0 != ty7Var) {
-            this.c0 = ty7Var;
-            if (this.f0 && ty7Var != null) {
-                ya1 ya1Var = (ya1) ty7Var;
-                if (ya1Var.getListView() != null) {
-                    ya1Var.getListView().addOnLayoutChangeListener(this);
-                }
+        for (View view : zt1Var.getViewPages()) {
+            if (view != null) {
+                an.x1(view);
             }
         }
-        R();
+        zt1Var.E(zt1Var.getCurrentPosition() - 1);
     }
 
-    public void setTargetListView(View view) {
-        this.b0 = view;
-        R();
+    @Override // d01, android.app.Dialog
+    public final void show() {
+        if (!this.m1) {
+            this.m1 = true;
+            this.k1.setAdapter(new xq2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.o1;
+        if (num != null) {
+            u0(num.intValue());
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onStopNestedScroll(View view) {
+    @Override // d01
+    public final boolean z() {
+        return this.k1.getCurrentPosition() == 0;
     }
 
-    @Override // ry7
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+    public final void z0(ty7 ty7Var) {
+        this.l1.add(ty7Var);
+        if (this.m1) {
+            zt1 zt1Var = this.k1;
+            zt1Var.D(false);
+            zt1Var.m(false);
+        }
     }
 }

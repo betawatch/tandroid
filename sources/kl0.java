@@ -1,46 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kl0 extends ndc {
-    public final int c;
-    public final int d;
+public final class kl0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tl0 b;
 
-    public kl0(ndc ndcVar, int i, int i2) {
-        super(ndcVar);
-        this.c = i;
-        this.d = i2;
+    public /* synthetic */ kl0(tl0 tl0Var, byte b) {
+        this.a = b;
+        this.b = tl0Var;
     }
 
-    @Override // ndc
-    public final void a(lm0 lm0Var, byte[] bArr) {
-        int i = 0;
-        while (true) {
-            int i2 = this.d;
-            if (i >= i2) {
-                return;
-            }
-            if (i == 0 || (i == 31 && i2 <= 62)) {
-                lm0Var.b(31, 5);
-                if (i2 > 62) {
-                    lm0Var.b(i2 - 31, 16);
-                } else if (i == 0) {
-                    lm0Var.b(Math.min(i2, 31), 5);
-                } else {
-                    lm0Var.b(i2 - 31, 5);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tl0 tl0Var = this.b;
+        switch (b) {
+            case 0:
+                em0 em0Var = tl0Var.p0;
+                v0g v0gVar = em0Var.c;
+                if (v0gVar == null) {
+                    v0gVar = new bm0();
+                    em0Var.c = v0gVar;
                 }
-            }
-            lm0Var.b(bArr[this.c + i], 8);
-            i++;
+                v0gVar.b();
+                break;
+            default:
+                tl0Var.p0.u = false;
+                break;
         }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("<");
-        sb.append(this.c);
-        sb.append("::");
-        sb.append((r1 + this.d) - 1);
-        sb.append('>');
-        return sb.toString();
     }
 }

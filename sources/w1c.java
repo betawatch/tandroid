@@ -1,22 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface w1c extends p5c {
-    int b();
+public final class w1c extends TLObject {
+    public int no_activity_days;
+    public TL_account.TL_businessRecipients recipients;
+    public int shortcut_id;
 
-    void d(Canvas canvas, View view);
+    public static w1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (w1c) TLObject.TLdeserialize("businessGreetingMessage", -451302485 != i ? null : new w1c(), inputSerializedData, i, z);
+    }
 
-    void h(View view);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "businessGreetingMessage";
+    }
 
-    void i(int i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.recipients = TL_account.TL_businessRecipients.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.no_activity_days = inputSerializedData.readInt32(z);
+    }
 
-    void j(int i);
-
-    void k(View view);
-
-    void l(int i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-451302485);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        this.recipients.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.no_activity_days);
+    }
 }

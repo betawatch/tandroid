@@ -1,97 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class s89 extends Drawable {
-    public final jp a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final om1 f;
-    public do1 g;
+public final class s89 extends URLSpan {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ b99 b;
 
-    public s89(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new om1(this);
-        jp jpVar = new jp(false, false, false);
-        this.a = jpVar;
-        jpVar.setCallback(new lp(this, (byte) 7));
-        jpVar.t(str, true, true);
-        jpVar.w(cn.M(11.0f));
-        jpVar.b = 17;
-        paint.setColor(520093696);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s89(b99 b99Var, String str, String str2) {
+        super(str);
+        this.b = b99Var;
+        this.a = str2;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
-        }
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        g31.u(this.b.e.getParentActivity(), this.a);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
-        }
-        RectF rectF = cn.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, cn.M(20.0f), cn.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        jp jpVar = this.a;
-        jpVar.u(i);
-        jpVar.C = (int) (f * 255.0f);
-        jpVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        jpVar.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(17.33f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + cn.M(11.0f));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(true);
     }
 }

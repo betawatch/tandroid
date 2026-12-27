@@ -1,45 +1,49 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eb6 implements DialogInterface.OnDismissListener {
+public final class eb6 implements ud8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ k5b c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ hpd b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ eb6(k5b k5bVar, Object obj, int i, byte b) {
+    public /* synthetic */ eb6(hpd hpdVar, float f, byte b) {
         this.a = b;
-        this.c = k5bVar;
-        this.d = obj;
-        this.b = i;
+        this.b = hpdVar;
+        this.c = f;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // ud8
+    public final void N1(float f) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        k5b k5bVar = this.c;
+        float f2 = this.c;
+        hpd hpdVar = this.b;
         switch (b) {
             case 0:
-                wb6 wb6Var = (wb6) k5bVar;
-                if (wb6Var.F1 == ((kb6) obj)) {
-                    wb6Var.F1 = null;
-                }
-                wb6Var.l0(false);
-                wb6Var.z0(i);
+                hpdVar.E0 = true;
+                hpdVar.setBaseFontSize((int) (f2 * f));
                 break;
             default:
-                xc8 xc8Var = (xc8) k5bVar;
-                xc8Var.U1 = null;
-                if (((boolean[]) obj)[0]) {
-                    xc8Var.s0(false);
-                }
-                xc8Var.L0(i);
+                hpdVar.E0 = true;
+                hpdVar.setBaseFontSize((int) (f2 * f));
                 break;
         }
+    }
+
+    @Override // ud8
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

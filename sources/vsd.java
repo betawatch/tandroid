@@ -1,74 +1,62 @@
 // default package
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vsd extends rp9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vsd {
+    public final String a;
+    public final String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vsd(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
-        this.a = b;
-        this.b = obj;
+    public vsd(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        switch (this.a) {
-            case 0:
-                xsd xsdVar = (xsd) this.b;
-                int i = message.what;
-                if (i == 1) {
-                    ReentrantLock reentrantLock = xsdVar.b;
-                    reentrantLock.lock();
-                    try {
-                        if (xsdVar.e()) {
-                            xsdVar.k();
-                        }
-                        return;
-                    } finally {
-                        reentrantLock.unlock();
-                    }
-                }
-                if (i == 2) {
-                    xsdVar.h();
-                    return;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Unknown message id: ");
-                sb.append(i);
-                Log.w("GoogleApiClientImpl", sb.toString());
-                return;
-            default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        throw ((RuntimeException) message.obj);
-                    }
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                    sb2.append("Unknown message id: ");
-                    sb2.append(i2);
-                    Log.w("GACStateManager", sb2.toString());
-                    return;
-                }
-                btd btdVar = (btd) message.obj;
-                ctd ctdVar = (ctd) this.b;
-                btdVar.getClass();
-                ctdVar.a.lock();
-                try {
-                    if (ctdVar.m == btdVar.a) {
-                        btdVar.a();
-                    }
-                    return;
-                } finally {
-                    ctdVar.a.unlock();
-                }
+    public static boolean a(vsd vsdVar, vsd vsdVar2) {
+        if (vsdVar == vsdVar2) {
+            return true;
         }
+        if (vsdVar == null || vsdVar2 == null) {
+            return false;
+        }
+        return vsdVar.equals(vsdVar2);
+    }
+
+    public static vsd c(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatTheme) {
+            return new vsd(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
+        }
+        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+            return new vsd(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+        }
+        return null;
+    }
+
+    public static vsd d(String str) {
+        return new vsd(str, null);
+    }
+
+    public final boolean b() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vsd)) {
+            return false;
+        }
+        vsd vsdVar = (vsd) obj;
+        String str = this.a;
+        String replace = str == null ? null : str.replace("️", "");
+        String str2 = vsdVar.a;
+        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, vsdVar.b);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
+        String str2 = this.b;
+        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
     }
 }

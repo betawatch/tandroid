@@ -1,39 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class eia extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gia b;
+public final class eia extends rh5 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ pja R;
 
-    public /* synthetic */ eia(gia giaVar, byte b) {
-        this.a = b;
-        this.b = giaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ eia(pja pjaVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = pjaVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gia giaVar = this.b;
-        switch (b) {
+    @Override // ap9
+    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
+        switch (this.Q) {
             case 0:
-                super.onAnimationEnd(animator);
-                giaVar.K = null;
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                giaVar.K = null;
-                break;
+                try {
+                    a34 a34Var = new a34((byte) 3, recyclerView.getContext(), this);
+                    a34Var.a = i;
+                    v0(a34Var);
+                    break;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
             default:
-                super.onAnimationEnd(animator);
-                giaVar.P = 0.0f;
-                giaVar.K = null;
-                giaVar.O = false;
-                giaVar.d(true, false);
-                break;
+                try {
+                    a34 a34Var2 = new a34((byte) 5, recyclerView.getContext(), this);
+                    a34Var2.a = i;
+                    v0(a34Var2);
+                    break;
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                    return;
+                }
         }
     }
 }

@@ -1,15 +1,23 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class gee {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            qac.k(e);
-        }
+public final class gee extends f23 {
+    public static final gee c = new gee();
+
+    @Override // f23
+    public final void d(c23 c23Var, Runnable runnable) {
+        di3.d.c.b(runnable, true);
+    }
+
+    @Override // f23
+    public final f23 f(int i) {
+        h0h.a(i);
+        return i >= nnd.d ? this : super.f(i);
+    }
+
+    @Override // f23
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

@@ -1,36 +1,36 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ahc extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public tsb d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ahc extends TLObject {
+    private int flags;
+    public boolean sensitive_can_change;
+    public boolean sensitive_enabled;
 
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - cn.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.contentSettings";
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.sensitive_enabled = TLObject.hasFlag(readInt32, 1);
+        this.sensitive_can_change = TLObject.hasFlag(this.flags, 2);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1474462241);
+        int flag = TLObject.setFlag(this.flags, 1, this.sensitive_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.sensitive_can_change);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

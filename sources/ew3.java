@@ -1,46 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ew3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final c7c c;
-    public final b7c d;
+public final class ew3 extends ReplacementSpan {
+    public int b;
+    public final Paint a = new Paint(1);
+    public float c = 3.0f;
+    public float d = 3.0f;
 
-    public ew3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        c7c Q0 = d7c.Q0(d7c.p0(themeSettings));
-        this.c = Q0;
-        Q0.getClass();
-        b7c b7cVar = new b7c();
-        c7c.g(b7cVar, themeSettings);
-        b7cVar.b = Q0;
-        this.d = b7cVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (!(wallPaper instanceof TLRPC.TL_wallPaper)) {
-            this.id = -2147483648L;
-            this.dc_id = TLObject.FLAG_31;
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        if (color != 0) {
+            paint2.setColor(paint.getColor());
         }
-        TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-        this.b = document;
-        this.id = document.id;
-        this.access_hash = document.access_hash;
-        this.file_reference = document.file_reference;
-        this.user_id = document.user_id;
-        this.date = document.date;
-        this.file_name = document.file_name;
-        this.mime_type = document.mime_type;
-        this.size = document.size;
-        this.thumbs = document.thumbs;
-        this.version = document.version;
-        this.dc_id = document.dc_id;
-        this.key = document.key;
-        this.iv = document.iv;
-        this.attributes = document.attributes;
+        canvas.drawCircle(f + (an.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, an.O(this.d) / 2.0f, paint2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(this.c);
     }
 }

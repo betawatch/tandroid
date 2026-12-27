@@ -1,27 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class y5e {
-    public static final ng4 a;
-    public static final ng4 b;
-    public static final ng4 c;
-    public static final ng4 d;
-    public static final ng4[] e;
+import java.util.Arrays;
 
-    static {
-        ng4 ng4Var = new ng4("client_side_logging", 1L);
-        ng4 ng4Var2 = new ng4("cxless_client_minimal", 1L);
-        a = ng4Var2;
-        ng4 ng4Var3 = new ng4("cxless_caf_control", 1L);
-        ng4 ng4Var4 = new ng4("module_flag_control", 1L);
-        b = ng4Var4;
-        ng4 ng4Var5 = new ng4("discovery_hint_supply", 1L);
-        ng4 ng4Var6 = new ng4("relay_casting_set_active_account", 1L);
-        ng4 ng4Var7 = new ng4("analytics_proto_enum_translation", 1L);
-        c = ng4Var7;
-        ng4 ng4Var8 = new ng4("integer_to_integer_map", 1L);
-        d = ng4Var8;
-        e = new ng4[]{ng4Var, ng4Var2, ng4Var3, ng4Var4, ng4Var5, ng4Var6, ng4Var7, ng4Var8, new ng4("relay_casting_set_remote_casting_mode", 1L), new ng4("get_relay_access_token", 1L), new ng4("get_cast_settings", 1L), new ng4("set_bundle_setting", 1L), new ng4("get_client_updated_info", 1L)};
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class y5e {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public y5e(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || y5e.class != obj.getClass()) {
+            return false;
+        }
+        y5e y5eVar = (y5e) obj;
+        return this.a == y5eVar.a && this.c == y5eVar.c && this.d == y5eVar.d && Arrays.equals(this.b, y5eVar.b);
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

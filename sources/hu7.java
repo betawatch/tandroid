@@ -1,89 +1,30 @@
 // default package
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class hu7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+public enum hu7 {
+    c(new int[]{0, 0, 0}, 0),
+    d(new int[]{10, 12, 14}, 1),
+    e(new int[]{9, 11, 13}, 2),
+    f(new int[]{0, 0, 0}, 3),
+    h(new int[]{8, 16, 16}, 4),
+    n(new int[]{0, 0, 0}, 7),
+    r(new int[]{8, 10, 12}, 8),
+    s(new int[]{0, 0, 0}, 5),
+    w(new int[]{0, 0, 0}, 9),
+    x(new int[]{8, 10, 12}, 13);
 
-    public hu7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public final int[] a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    hu7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    public final bl6 a(Callable callable) {
-        return (bl6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public /* synthetic */ void close() {
-        a3.f(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new fqc(Executors.callable(runnable, obj));
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return (bl6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return (bl6) super.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return (bl6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new fqc(callable);
+    public final int a(bje bjeVar) {
+        byte b = bjeVar.a;
+        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
     }
 }

@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class m60 extends Exception {
-    public final gx4 a;
+public interface m60 {
+    void D();
 
-    public m60(Exception exc, gx4 gx4Var) {
-        super(exc);
-        this.a = gx4Var;
-    }
+    void I0();
 
-    public m60(gx4 gx4Var, String str) {
-        super(str);
-        this.a = gx4Var;
-    }
+    void K();
+
+    void M0(long j, int i, long j2);
+
+    void Z(yhg yhgVar);
+
+    void h(int i);
+
+    void k(boolean z);
+
+    void k0();
+
+    void n(long j);
+
+    void n0(Exception exc);
+
+    void o0();
+
+    void r0(yhg yhgVar);
 }

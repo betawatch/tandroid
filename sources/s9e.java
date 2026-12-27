@@ -1,36 +1,68 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class s9e extends m6e {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+public final class s9e {
+    public static volatile ra3 e;
+    public final xn2 a;
+    public final xn2 b;
+    public final ei3 c;
+    public final tc0 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public s9e(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public s9e(xn2 xn2Var, xn2 xn2Var2, ei3 ei3Var, tc0 tc0Var, ira iraVar) {
+        this.a = xn2Var;
+        this.b = xn2Var2;
+        this.c = ei3Var;
+        this.d = tc0Var;
+        ((Executor) iraVar.b).execute(new t7f(iraVar, (byte) 3));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        hsf.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    public static s9e a() {
+        ra3 ra3Var = e;
+        if (ra3Var != null) {
+            return (s9e) ra3Var.f.get();
+        }
+        dld.b("Not initialized!");
+        return null;
     }
 
-    @Override // v5e
-    public final boolean l() {
-        return true;
+    public static void b(Context context) {
+        if (e == null) {
+            synchronized (s9e.class) {
+                if (e == null) {
+                    qa3 qa3Var = new qa3();
+                    context.getClass();
+                    qa3Var.a = context;
+                    e = qa3Var.a();
+                }
+            }
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.e;
+    public final q9e c(n81 n81Var) {
+        byte[] bytes;
+        Set unmodifiableSet = g19.B(n81Var) ? DesugarCollections.unmodifiableSet(n81.d) : Collections.singleton(new la4("proto"));
+        ta7 a = ld0.a();
+        n81Var.getClass();
+        a.b = "cct";
+        String str = n81Var.a;
+        String str2 = n81Var.b;
+        if (str2 == null && str == null) {
+            bytes = null;
+        } else {
+            if (str2 == null) {
+                str2 = "";
+            }
+            bytes = qz6.o("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
+        }
+        a.c = bytes;
+        return new q9e(unmodifiableSet, a.q(), this);
     }
 }

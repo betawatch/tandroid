@@ -1,46 +1,8 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class vpc implements hnb {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ aqc b;
-
-    public vpc(aqc aqcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = aqcVar;
-        this.a = inputStickerSet;
-    }
-
-    @Override // hnb
-    public final void a() {
-        aqc aqcVar = this.b;
-        zn9 adapter = aqcVar.n.getAdapter();
-        zpc zpcVar = aqcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == zpcVar) {
-            while (i < zpcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) zpcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    zpcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        qnb qnbVar = aqcVar.w;
-        ArrayList arrayList = qnbVar.I;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                qnbVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
-        }
-    }
+public abstract class vpc extends TLObject {
 }

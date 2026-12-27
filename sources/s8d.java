@@ -1,52 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s8d implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u8d b;
+public final class s8d extends TLMethod {
+    public int hash;
+    public String url;
 
-    public /* synthetic */ s8d(u8d u8dVar, byte b) {
-        this.a = b;
-        this.b = u8dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        tnc tncVar;
+        if (-44166467 != i) {
+            tncVar = null;
+        } else {
+            tncVar = new tnc();
+            tncVar.chats = new ArrayList<>();
+            tncVar.users = new ArrayList<>();
+        }
+        return (tnc) TLObject.TLdeserialize("messages.webPage", tncVar, inputSerializedData, i, z);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        u8d u8dVar = this.b;
-        switch (b) {
-            case 0:
-                u8dVar.getClass();
-                u8dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u8dVar.invalidate();
-                u8dVar.a0.c();
-                break;
-            case 1:
-                u8dVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u8dVar.invalidate();
-                u8dVar.a0.c();
-                break;
-            case 2:
-                u8dVar.getClass();
-                u8dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u8dVar.invalidate();
-                u8dVar.a0.c();
-                break;
-            case 3:
-                u8dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u8dVar.invalidate();
-                break;
-            case 4:
-                u8dVar.J = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u8dVar.invalidate();
-                break;
-            default:
-                u8dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u8dVar.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getWebPage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1919511901);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

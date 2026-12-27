@@ -1,24 +1,27 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zac extends c4 {
-    public static final Parcelable.Creator<zac> CREATOR = new w8f(23);
-    public long a;
-    public long b;
+public final class zac extends x9c {
+    public TLRPC.ChatParticipants participants;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        long j = this.a;
-        nlf.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        nlf.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        nlf.s(parcel, r);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateChatParticipants";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.participants = TLRPC.ChatParticipants.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(125178264);
+        this.participants.serializeToStream(outputSerializedData);
     }
 }

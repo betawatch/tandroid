@@ -1,66 +1,65 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.HashSet;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ph6 b;
+public final class zg6 extends View {
+    public final /* synthetic */ byte a = 1;
+    public final Paint b;
+    public final Drawable c;
 
-    public /* synthetic */ zg6(ph6 ph6Var, byte b) {
-        this.a = b;
-        this.b = ph6Var;
+    public zg6(Context context, Context context2) {
+        super(context);
+        this.b = new Paint(1);
+        this.c = context2.getDrawable(R.drawable.large_ads_info).mutate();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        ph6 ph6Var = this.b;
+        Paint paint = this.b;
+        Drawable drawable = this.c;
         switch (b) {
             case 0:
-                if (LaunchActivity.R() != null) {
-                    wi0 wi0Var = new wi0();
-                    wi0Var.a = true;
-                    ph6Var.E2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), wi0Var);
-                    break;
-                }
-                break;
-            case 1:
-                ph6Var.r2.h(ph6Var.V1, false);
-                ph6Var.g1();
-                break;
-            case 2:
-                HashSet hashSet = ph6Var.s2;
-                b61 Y = b61.Y();
-                if (Y != null) {
-                    y50.w(hashSet.size() == 1 ? uo6.a0(null, null, 2131748785, h03.p((TLRPC.User) hashSet.iterator().next())) : uo6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size())), Y, R.raw.voip_invite, 36);
-                    break;
-                }
-                break;
-            case 3:
-                d81 d81Var = ph6Var.M2;
-                TLRPC.ChatFull P0 = cq7.w1(ph6Var.a).P0(-ph6Var.U1);
-                d81Var.c(Math.max(P0.boosts_unrestrict - P0.boosts_applied, 0), false);
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
+                a29.d().f(-an.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - an.M(2.0f), a29.d().e());
+                float M = an.M(18.0f) / 2.0f;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
                 break;
             default:
-                if (fh2.N(ph6Var.a1())) {
-                    if (ph6Var.y2.getParent() != null) {
-                        ((ViewGroup) ph6Var.y2.getParent()).removeView(ph6Var.y2);
-                    }
-                    wb wbVar = ph6Var.F2;
-                    if (wbVar != null && wbVar.getParent() != null) {
-                        ((ViewGroup) ph6Var.F2.getParent()).removeView(ph6Var.F2);
-                    }
-                    ph6Var.m1.setPadding(0, 0, 0, 0);
-                    break;
+                float width = getWidth();
+                float height = getHeight();
+                if (paint.getShader() == null) {
+                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
                 }
+                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
+                int min = (int) (Math.min(width, height) * 0.68f);
+                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                float f = min;
+                drawable.setBounds(((int) (width - f)) / 2, ((int) (height - f)) / 2, ((int) (width + f)) / 2, ((int) (height + f)) / 2);
+                drawable.draw(canvas);
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zg6(Context context, Paint paint, Drawable drawable) {
+        super(context);
+        this.b = paint;
+        this.c = drawable;
     }
 }

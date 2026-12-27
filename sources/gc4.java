@@ -1,39 +1,36 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class gc4 {
-    public final String a;
-    public final long b;
-    public final Map c;
+    public final double a;
+    public final fc4 b = new fc4(9.0d);
+    public final fc4 c = new fc4(3.0d);
+    public final fc4 d = new fc4(9.0d);
 
-    public gc4(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
+    public gc4(double d) {
+        this.a = d;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final double a() {
+        fc4 fc4Var = this.c;
+        return fc4Var.c >= 0.001d ? Math.min(fc4Var.a(), this.b.a()) : this.a;
+    }
+
+    public final double b() {
+        fc4 fc4Var = this.d;
+        if (fc4Var.c >= 0.001d) {
+            return fc4Var.a();
         }
-        if (!(obj instanceof gc4)) {
-            return false;
+        return 100.0d;
+    }
+
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
         }
-        gc4 gc4Var = (gc4) obj;
-        return this.a.equals(gc4Var.a) && this.b == gc4Var.b && n46.a(this.c, gc4Var.c);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        long j = this.b;
-        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
-    }
-
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

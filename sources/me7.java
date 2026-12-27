@@ -1,15 +1,19 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class me7 {
-    public final TLRPC.Document a;
-    public final Object b;
+public final class me7 extends dr {
+    public final /* synthetic */ ue7 h;
 
-    public me7(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public me7(ue7 ue7Var, le7 le7Var) {
+        super(le7Var);
+        this.h = ue7Var;
+    }
+
+    @Override // dr
+    public final void o() {
+        super.o();
+        this.h.D0 = null;
     }
 }

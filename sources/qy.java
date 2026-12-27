@@ -1,291 +1,460 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.graphics.Bitmap;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qy extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class qy implements si0, u01 {
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public boolean J;
+    public boolean K;
+    public boolean L;
+    public float M;
+    public boolean N;
+    public final /* synthetic */ o O;
+    public final pp a = new pp((int[]) null);
+    public e b;
+    public final py c;
+    public View d;
+    public i01 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public pm8 w;
+    public float x;
+    public float y;
 
-    public /* synthetic */ qy(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = obj2;
-        this.b = z;
+    public qy(o oVar, e eVar) {
+        this.O = oVar;
+        this.b = eVar;
+        eVar.getResourceProvider();
+        py pyVar = new py(this, eVar.getContext());
+        this.c = pyVar;
+        new ka6(pyVar, true, new yi2(this, (byte) 3));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 8:
-                this.b = true;
-                break;
-            case 9:
-            default:
-                super.onAnimationCancel(animator);
-                break;
-            case 10:
-                this.b = true;
-                break;
+    public final void A() {
+        View view = this.d;
+        if (view == null) {
+            return;
+        }
+        view.setTranslationY(Math.max(1.0f - this.x, this.n ? 0.0f : this.y) * x());
+        this.c.invalidate();
+    }
+
+    @Override // si0
+    public final void a(boolean z) {
+        if (this.h) {
+            return;
+        }
+        this.h = true;
+        this.n = z;
+        if (z) {
+            LaunchActivity.N1.A0.b(this);
+        } else {
+            n(true, new b1(this, (byte) 27));
+        }
+        u();
+        r();
+    }
+
+    @Override // si0
+    public final void b(boolean z) {
+        this.N = z;
+        o oVar = this.O;
+        oVar.y0[0].setLastVisible(z);
+        oVar.y0[1].setLastVisible(false);
+    }
+
+    @Override // u01
+    public final o01 c() {
+        o01 o01Var = new o01();
+        o oVar = this.O;
+        o01Var.E = oVar.l0.getTitle();
+        o01Var.J = oVar;
+        m mVar = oVar.y0[0];
+        Bitmap bitmap = null;
+        o01Var.q = (mVar == null || !pxa.q0) ? ord.v0(null, ord.yl, false) : mVar.getActionBarColor();
+        m mVar2 = oVar.y0[0];
+        o01Var.r = (mVar2 == null || !pxa.q0) ? ord.v0(null, ord.yl, false) : mVar2.getBackgroundColor();
+        o01Var.n = true;
+        o01Var.I = !this.J ? 0.0f : oVar.y0[0].getProgress();
+        m mVar3 = oVar.y0[0];
+        o01Var.c = mVar3;
+        if (mVar3 != null && mVar3.getWebView() != null) {
+            bitmap = oVar.y0[0].getWebView().getFavicon();
+        }
+        o01Var.F = bitmap;
+        m mVar4 = o01Var.c;
+        if (mVar4 != null) {
+            o01Var.g = mVar4.getWidth();
+            o01Var.h = o01Var.c.getHeight();
+        }
+        o01Var.i = y();
+        o01Var.D = ord.I.o();
+        return o01Var;
+    }
+
+    @Override // u01
+    public final v01 d() {
+        return this.c;
+    }
+
+    @Override // si0, android.content.DialogInterface
+    public final void dismiss() {
+        a(true);
+    }
+
+    @Override // si0
+    public final int e(int i) {
+        float min = this.n ? 0.0f : Math.min(this.x, 1.0f - this.y) * (1.0f - this.M);
+        int v = v();
+        tv tvVar = this.O.l0;
+        if (tvVar != null) {
+            v = gr2.f(tvVar.e0, v, tvVar.y);
+        }
+        return gr2.f(min, i, v);
+    }
+
+    @Override // si0
+    public final boolean f() {
+        int f;
+        float min = this.n ? 0.0f : (1.0f - this.M) * Math.min(this.x, 1.0f - this.y);
+        if (this.J && min > 0.25f) {
+            if (pxa.q0) {
+                o oVar = this.O;
+                f = gr2.f(1.0f - (oVar.y0[0].getVisibility() == 0 ? 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth()) : 0.0f), oVar.y0[0].getActionBarColor(), oVar.y0[1].getActionBarColor());
+            } else {
+                f = ord.v0(null, ord.yl, false);
+            }
+            if (an.B(f) >= 0.721f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // si0
+    public final boolean h() {
+        return this.K && this.y <= 0.0f && this.x >= 1.0f && this.M <= 0.0f && !this.n && !this.h;
+    }
+
+    @Override // u01
+    public final boolean i() {
+        return this.f;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0025, code lost:
+    
+        if (r0 == null) goto L9;
+     */
+    @Override // si0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final x51 j() {
+        FrameLayout frameLayout;
+        o oVar = this.O;
+        boolean e = oVar.y0[0].e();
+        m[] mVarArr = oVar.y0;
+        if (e) {
+            if (mVarArr[0].getWebView() != null) {
+                frameLayout = oVar.y0[0].f;
+                return new x51(frameLayout, null);
+            }
+            return null;
+        }
+        m mVar = mVarArr[0];
+        TLRPC.WebPage webPage = mVar.c.I;
+        frameLayout = mVar;
+    }
+
+    @Override // u01
+    public final boolean k(i01 i01Var) {
+        this.e = i01Var;
+        if (i01Var != null) {
+            this.f = true;
+        }
+        return true;
+    }
+
+    public final ValueAnimator l(float f) {
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M, f);
+        ofFloat.addUpdateListener(new ny(this, (byte) 0));
+        return ofFloat;
+    }
+
+    @Override // si0
+    public final void m(Runnable runnable) {
+        this.w = (pm8) runnable;
+    }
+
+    public final void n(boolean z, b1 b1Var) {
+        ValueAnimator valueAnimator = this.I;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.y, z ? 1.0f : 0.0f);
+        this.I = ofFloat;
+        ofFloat.addUpdateListener(new ny(this, (byte) 2));
+        this.I.addListener(new oy((Object) this, z, (Object) b1Var, (byte) 0));
+        this.I.setInterpolator(d93.h);
+        this.I.setDuration(250L);
+        this.I.start();
+    }
+
+    public final void o() {
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, 1.0f);
+        this.H = ofFloat;
+        ofFloat.addUpdateListener(new ny(this, (byte) 1));
+        this.H.addListener(new g0(this, (byte) 15));
+        this.H.setInterpolator(d93.h);
+        this.H.setDuration(320L);
+        this.H.start();
+    }
+
+    @Override // si0
+    public final void p() {
+        o oVar = this.O;
+        if (oVar.s0) {
+            an.x1(this.c);
+            return;
+        }
+        tv tvVar = oVar.l0;
+        if (tvVar.a0) {
+            tvVar.h(false);
+            return;
+        }
+        if (tvVar.d0) {
+            tvVar.k(false);
+            return;
+        }
+        if (oVar.G()) {
+            m mVar = oVar.y0[0];
+            if (mVar.s) {
+                if (!mVar.e() || mVar.getWebView() == null) {
+                    return;
+                }
+                mVar.getWebView().goBack();
+                return;
+            }
+        }
+        if (oVar.h0.size() > 1) {
+            oVar.D();
+        } else {
+            a(false);
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        m7a m7aVar;
-        float f;
-        pfa pfaVar;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                sy syVar = (sy) obj2;
-                syVar.y = this.b ? 1.0f : 0.0f;
-                if (!syVar.n) {
-                    syVar.A();
+    public final void q(e eVar) {
+        rx1 rx1Var;
+        eu1 eu1Var;
+        this.r = false;
+        this.b = eVar;
+        eVar.getResourceProvider();
+        if ((eVar instanceof rx1) && (eu1Var = (rx1Var = (rx1) eVar).e0) != null) {
+            eu1Var.W();
+            rx1Var.e0.R0(true, false, true);
+        }
+        i01 i01Var = this.e;
+        if (i01Var == null) {
+            py pyVar = this.c;
+            an.F2(pyVar);
+            if (eVar.getLayoutContainer() != null) {
+                eVar.getLayoutContainer().addView(pyVar);
+            }
+        } else if (!i01Var.e) {
+            i01Var.e = true;
+            try {
+                i01Var.show();
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+        }
+        o oVar = this.O;
+        m mVar = oVar.y0[0];
+        if (mVar != null && mVar.J) {
+            if (mVar.getWebView() != null) {
+                mVar.getWebView().onResume();
+            }
+            mVar.J = false;
+        }
+        m mVar2 = oVar.y0[1];
+        if (mVar2 != null && mVar2.J) {
+            if (mVar2.getWebView() != null) {
+                mVar2.getWebView().onResume();
+            }
+            mVar2.J = false;
+        }
+        o.g1.add(oVar);
+    }
+
+    public final void r() {
+        if (this.s != h()) {
+            this.s = h();
+            if (!(this.b.getParentLayout() instanceof ActionBarLayout)) {
+                py pyVar = this.c;
+                if (pyVar.getParent() instanceof View) {
+                    ((View) pyVar.getParent()).invalidate();
+                    return;
                 }
-                syVar.u();
-                b1 b1Var = (b1) obj;
-                if (b1Var != null) {
-                    b1Var.run();
-                }
-                syVar.r();
-                break;
-            case 1:
-                wx1 wx1Var = (wx1) obj2;
-                if (!this.b) {
-                    Bitmap bitmap = wx1Var.Z8;
-                    if (bitmap != null) {
-                        wx1Var.a9 = null;
-                        wx1Var.b9 = null;
-                        bitmap.recycle();
-                        wx1Var.Z8 = null;
-                    }
-                    dg2 dg2Var = (dg2) obj;
-                    if (dg2Var != null) {
-                        dg2Var.invalidate();
-                    }
-                    wx1Var.Xb(null);
-                    wx1Var.k9 = null;
-                    wx1Var.q1.invalidate();
-                    wx1Var.E0.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                ArrayList arrayList = (ArrayList) obj;
-                ((id2) obj2).S.setVisibility(this.b ? 0 : 8);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((View) arrayList.get(i)).setTranslationY(0.0f);
-                }
-                break;
-            case 3:
-                super.onAnimationEnd(animator);
-                ea3 ea3Var = (ea3) obj2;
-                ea3Var.F.remove((ValueAnimator) obj);
-                ea3Var.a(this.b);
-                break;
-            case 4:
-                ul5 ul5Var = (ul5) obj2;
-                tj5 tj5Var = ul5Var.r4;
-                um5 um5Var = (um5) obj;
-                if (um5Var != null) {
-                    um5Var.f = false;
-                }
-                v28.f(ul5Var.m1.a).j(ul5Var.R4);
-                ul5Var.Q4 = false;
-                boolean z = this.b;
-                float f2 = z ? 1.0f : 0.0f;
-                ul5Var.V3 = f2;
-                ul5Var.S3.n = f2;
-                if (z) {
-                    tj5Var.setAlpha(1.0f);
-                    tj5Var.setScaleX(1.0f);
-                    tj5Var.setScaleY(1.0f);
-                    tj5Var.setTranslationX(0.0f);
-                    tj5Var.setTranslationY(0.0f);
-                } else {
-                    ul5Var.K4.setAlpha(0);
-                    ul5Var.N0();
-                    if (ul5Var.W3.getParent() != null) {
-                        ul5Var.b.removeView(ul5Var.W3);
-                    }
-                    ul5Var.W3 = null;
-                    tj5Var.setVisibility(8);
-                    ul5Var.X3 = false;
-                    ul5Var.Q1.X = true;
-                    ul5Var.T3.setVisibility(8);
-                    if (ul5Var.k2) {
-                        ul5Var.k2 = false;
-                        ul5Var.z0(true);
-                    }
-                    um5 um5Var2 = ul5Var.N4;
-                    if (um5Var2 != null) {
-                        um5Var2.a.setRoundCorners(0.0f);
-                    }
-                }
-                ul5Var.E0();
-                ul5Var.b.invalidate();
-                ul5Var.k1.invalidate();
-                ul5Var.I1.invalidate();
-                break;
-            case 5:
-                um5 um5Var3 = (um5) obj2;
-                um5 um5Var4 = (um5) obj;
-                um5Var4.setScaleX(1.0f);
-                um5Var4.setScaleY(1.0f);
-                um5Var4.setAlpha(1.0f);
-                if (this.b) {
-                    um5Var3.y.removeView(um5Var4);
-                    um5Var3.e();
-                }
-                um5Var4.setVisibility(8);
-                break;
-            case 6:
-                p5b p5bVar = (p5b) obj;
-                bv6 bv6Var = (bv6) obj2;
-                if (!bv6Var.N && this.b) {
-                    bv6Var.b2(true, true);
-                }
-                p5bVar.setVisibility(8);
-                p5bVar.g();
-                p5bVar.setX(0.0f);
-                break;
-            case 7:
-                ky8 ky8Var = (ky8) obj2;
-                ky8Var.H = this.b ? 1.0f : 0.0f;
-                ky8Var.c.invalidate();
-                ky8Var.d.invalidate();
-                ky8Var.e();
-                cy8 cy8Var = (cy8) obj;
-                if (cy8Var != null) {
-                    cy8Var.run();
-                    break;
-                }
-                break;
-            case 8:
-                dg9 dg9Var = (dg9) obj2;
-                if (dg9Var.a0 == animator) {
-                    dg9Var.a0 = null;
-                }
-                if (!this.b) {
-                    ((Runnable) obj).run();
-                    break;
-                }
-                break;
-            case 9:
-                ng9 ng9Var = (ng9) obj2;
-                ng9Var.t0();
-                ng9Var.d.setReveal(this.b ? 1.0f : 0.0f);
-                ((Runnable) obj).run();
-                break;
-            case 10:
-                ((e8a) obj2).S.n0 = null;
-                if (!this.b && (m7aVar = (m7a) obj) != null) {
-                    m7aVar.run();
-                    break;
-                }
-                break;
-            case 11:
-                qba qbaVar = (qba) obj2;
-                f = this.b ? 1.0f : 0.0f;
-                qbaVar.r = f;
-                qbaVar.H.setScaleX(cn.V1(0.8f, 1.0f, f));
-                qbaVar.H.setScaleY(cn.V1(0.8f, 1.0f, qbaVar.r));
-                qbaVar.H.setAlpha(qbaVar.r);
-                qbaVar.s.invalidate();
-                qbaVar.w.invalidate();
-                Runnable runnable = (Runnable) obj;
-                if (runnable != null) {
-                    cn.g3(runnable);
-                    break;
-                }
-                break;
-            case 12:
-                qfa qfaVar = (qfa) obj2;
-                qfaVar.s = this.b ? 1.0f : 0.0f;
-                qfaVar.b.invalidate();
-                qfaVar.c.invalidate();
-                qfaVar.e();
-                TextView textView = qfaVar.H;
-                if (textView != null) {
-                    textView.setAlpha(qfaVar.s);
-                }
-                if (qfaVar.W) {
-                    qfaVar.R.invalidate();
-                }
-                if (!qfaVar.W && (pfaVar = qfaVar.R) != null && pfaVar.getSeekBarWaveform() != null) {
-                    gga seekBarWaveform = qfaVar.R.getSeekBarWaveform();
-                    seekBarWaveform.L = qfaVar.s;
-                    dg2 dg2Var2 = seekBarWaveform.n;
-                    if (dg2Var2 != null) {
-                        dg2Var2.invalidate();
-                    }
-                }
-                kfa kfaVar = (kfa) obj;
-                if (kfaVar != null) {
-                    kfaVar.run();
-                    break;
-                }
-                break;
-            case 13:
-                mrb mrbVar = (mrb) obj2;
-                t1 t1Var = mrbVar.c;
-                f = this.b ? 1.0f : 0.0f;
-                mrbVar.H = f;
-                t1Var.setAlpha(f);
-                t1Var.setScaleX(cn.V1(0.9f, 1.0f, mrbVar.H));
-                t1Var.setScaleY(cn.V1(0.9f, 1.0f, mrbVar.H));
-                mrbVar.b.invalidate();
-                frb frbVar = (frb) obj;
-                if (frbVar != null) {
-                    cn.g3(frbVar);
-                    break;
-                }
-                break;
-            case 14:
-                ((uub) obj2).n0();
-                if (!this.b) {
-                    ((View) obj).setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                adc adcVar = (adc) obj2;
-                adcVar.y = this.b ? 1.0f : 0.0f;
-                adcVar.b.invalidate();
-                adcVar.c.invalidate();
-                adcVar.e();
-                mj8 mj8Var = (mj8) obj;
-                if (mj8Var != null) {
-                    mj8Var.run();
-                    break;
-                }
-                break;
+                return;
+            }
+            ActionBarLayout actionBarLayout = (ActionBarLayout) this.b.getParentLayout();
+            b bVar = actionBarLayout.s;
+            if (bVar != null) {
+                bVar.invalidate();
+            }
+            b bVar2 = actionBarLayout.x;
+            if (bVar2 != null) {
+                bVar2.invalidate();
+            }
         }
     }
 
-    public /* synthetic */ qy(FrameLayout frameLayout, Runnable runnable, byte b) {
-        this.a = b;
-        this.d = frameLayout;
-        this.c = runnable;
+    @Override // u01
+    public final void release() {
+        this.r = true;
+        o oVar = this.O;
+        m[] mVarArr = oVar.y0;
+        m mVar = mVarArr[0];
+        if (mVar != null && mVar.h) {
+            gy gyVar = mVar.e;
+            gyVar.setSwipeOffsetY((-gyVar.f) + gyVar.e);
+            mVarArr = oVar.y0;
+            mVarArr[0].h = false;
+        }
+        m mVar2 = mVarArr[0];
+        if (mVar2 != null && !mVar2.J) {
+            if (mVar2.getWebView() != null) {
+                mVar2.getWebView().onPause();
+            }
+            mVar2.J = true;
+        }
+        m mVar3 = oVar.y0[1];
+        if (mVar3 != null && !mVar3.J) {
+            if (mVar3.getWebView() != null) {
+                mVar3.getWebView().onPause();
+            }
+            mVar3.J = true;
+        }
+        i01 i01Var = this.e;
+        if (i01Var != null) {
+            i01Var.b();
+        }
+        this.b.removeSheet(this);
+        if (this.e == null) {
+            an.F2(this.c);
+        }
+        pm8 pm8Var = this.w;
+        if (pm8Var != null) {
+            pm8Var.run();
+            this.w = null;
+        }
+        o.g1.remove(oVar);
     }
 
-    public /* synthetic */ qy(Object obj, boolean z, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = obj2;
+    @Override // si0
+    public final boolean s() {
+        py pyVar;
+        if (!this.h && !this.r && this.x > 0.5f && (pyVar = this.c) != null && pyVar.isAttachedToWindow()) {
+            if (an.Y1(Utilities.l(pyVar.e0.c), pyVar.l0.y() - an.M(20.0f), 0) < pyVar.getHeight() && this.M < 1.0f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // si0
+    public final boolean t(Dialog dialog) {
+        return false;
+    }
+
+    public final void u() {
+        i01 i01Var = this.e;
+        py pyVar = this.c;
+        an.r3(i01Var != null ? i01Var.b : pyVar, f());
+        i01 i01Var2 = this.e;
+        if (i01Var2 == null) {
+            LaunchActivity.N1.H(true, true, true);
+            an.o3(pyVar, an.B(e(ord.v0(null, ord.U6, false))) >= 0.721f);
+            return;
+        }
+        int e = i01Var2.a.e(ord.v0(null, ord.U6, false));
+        i01Var2.d.setColor(e);
+        i01Var2.c.invalidate();
+        an.t3(i01Var2, e, true, null);
+        an.n3(i01Var2, an.B(e) >= 0.721f);
+        LaunchActivity.N1.H(true, true, true);
+    }
+
+    public final int v() {
+        if (!pxa.q0) {
+            return ord.v0(null, ord.Bl, false);
+        }
+        o oVar = this.O;
+        return gr2.f(1.0f - (oVar.y0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth())), oVar.y0[0].getBackgroundColor(), oVar.y0[1].getBackgroundColor());
+    }
+
+    @Override // si0
+    public final boolean w() {
+        return this.c.isAttachedToWindow();
+    }
+
+    public final int x() {
+        int M = an.M(16.0f);
+        View view = this.d;
+        return de9.f(20.0f, y(), M + (view == null ? an.q.y : view.getHeight()));
+    }
+
+    public final int y() {
+        o oVar = this.O;
+        int i = 0;
+        m mVar = oVar.y0[0];
+        float translationX = (mVar == null || mVar.getVisibility() != 0) ? 0.0f : 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth());
+        float f = 1.0f - translationX;
+        m mVar2 = oVar.y0[0];
+        if (mVar2 != null && mVar2.getVisibility() == 0) {
+            i = (int) (oVar.y0[0].getAlpha() * oVar.y0[0].getListTop() * translationX);
+        }
+        m mVar3 = oVar.y0[1];
+        if (mVar3 == null || mVar3.getVisibility() != 0) {
+            return i;
+        }
+        return i + ((int) (oVar.y0[1].getAlpha() * oVar.y0[1].getListTop() * f));
+    }
+
+    public final void z() {
+        o oVar = this.O;
+        oVar.y0[0].setLastVisible(this.N);
+        oVar.y0[1].setLastVisible(false);
+    }
+
+    @Override // si0
+    public final View d() {
+        return this.c;
+    }
+
+    @Override // si0
+    public final void g(int i) {
     }
 }

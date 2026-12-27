@@ -1,43 +1,31 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bj2 implements Executor {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bj2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Bitmap c;
 
-    public /* synthetic */ bj2(Object obj, byte b) {
+    public /* synthetic */ bj2(long j, Bitmap bitmap, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = j;
+        this.c = bitmap;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        Bitmap bitmap = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                ((nv3) obj).b(runnable);
-                break;
-            case 1:
-                ((pb5) obj).post(runnable);
-                break;
-            case 2:
-                swc.c0(((ta7) obj).l, runnable);
-                break;
-            case 3:
-                ((lb7) obj).m0(runnable);
-                break;
-            case 4:
-                ((nc7) obj).R(runnable);
-                break;
-            case 5:
-                ((s8a) obj).b.post(runnable);
+                hbh.d(hbh.c(j), bitmap);
                 break;
             default:
-                ((ov3) obj).postRunnable(runnable);
+                hbh.d("thumb_" + j, bitmap);
                 break;
         }
     }

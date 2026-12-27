@@ -1,34 +1,33 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class nmc implements Iterator {
-    public final Iterator a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class nmc extends TLObject {
+    public int count;
+    public ArrayList<TLRPC.StickerSetCovered> sets;
 
-    public nmc(Iterator it) {
-        it.getClass();
-        this.a = it;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.myStickers";
     }
 
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        this.a.remove();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-83926371);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.sets);
     }
 }

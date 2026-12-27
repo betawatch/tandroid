@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class iwf implements r98 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ng4[] b;
+public final class iwf implements t68 {
+    public static final iwf a = new iwf();
 
-    public /* synthetic */ iwf(ng4[] ng4VarArr, byte b) {
-        this.a = b;
-        this.b = ng4VarArr;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
     }
 
-    @Override // r98
-    public final ng4[] a() {
-        byte b = this.a;
-        ng4[] ng4VarArr = this.b;
-        switch (b) {
-            case 0:
-                ng4[] ng4VarArr2 = s98.a;
-                break;
-            default:
-                ng4[] ng4VarArr3 = s98.a;
-                break;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return ng4VarArr;
+        throw null;
     }
 }

@@ -1,24 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class th0 extends c4 {
-    public static final Parcelable.Creator<th0> CREATOR = new w8f((byte) 27);
-    public String a;
-    public String b;
-    public int c;
+public final class th0 {
+    public static final th0 a;
+    public static final th0 b;
+    public static final th0 c;
+    public static final th0 d;
+    public static final /* synthetic */ th0[] e;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        int i2 = this.c;
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        nlf.s(parcel, r);
+    static {
+        th0 th0Var = new th0("AZTEC", 0);
+        a = th0Var;
+        th0 th0Var2 = new th0("CODABAR", 1);
+        th0 th0Var3 = new th0("CODE_39", 2);
+        th0 th0Var4 = new th0("CODE_93", 3);
+        th0 th0Var5 = new th0("CODE_128", 4);
+        b = th0Var5;
+        th0 th0Var6 = new th0("DATA_MATRIX", 5);
+        th0 th0Var7 = new th0("EAN_8", 6);
+        th0 th0Var8 = new th0("EAN_13", 7);
+        th0 th0Var9 = new th0("ITF", 8);
+        th0 th0Var10 = new th0("MAXICODE", 9);
+        th0 th0Var11 = new th0("PDF_417", 10);
+        c = th0Var11;
+        th0 th0Var12 = new th0("QR_CODE", 11);
+        d = th0Var12;
+        e = new th0[]{th0Var, th0Var2, th0Var3, th0Var4, th0Var5, th0Var6, th0Var7, th0Var8, th0Var9, th0Var10, th0Var11, th0Var12, new th0("RSS_14", 12), new th0("RSS_EXPANDED", 13), new th0("UPC_A", 14), new th0("UPC_E", 15), new th0("UPC_EAN_EXTENSION", 16)};
+    }
+
+    public static th0 valueOf(String str) {
+        return (th0) Enum.valueOf(th0.class, str);
+    }
+
+    public static th0[] values() {
+        return (th0[]) e.clone();
     }
 }

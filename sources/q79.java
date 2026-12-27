@@ -1,53 +1,47 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class q79 implements lub {
-    public final /* synthetic */ ProfileActivity a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class q79 extends ProfileStoriesView {
+    public final /* synthetic */ Context x0;
+    public final /* synthetic */ ProfileActivity y0;
 
-    public q79(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q79(ProfileActivity profileActivity, Context context, int i, long j, boolean z, af6 af6Var, n79 n79Var, krd krdVar, Context context2) {
+        super(context, i, j, z, af6Var, n79Var, krdVar);
+        this.y0 = profileActivity;
+        this.x0 = context2;
     }
 
-    @Override // lub
-    public final pub b(long j) {
-        ProfileActivity profileActivity = this.a;
-        if (j != profileActivity.a()) {
-            return null;
+    @Override // org.telegram.ui.Stories.ProfileStoriesView
+    public final void e(c89 c89Var) {
+        TL_stories.PeerStories peerStories;
+        TL_stories.PeerStories peerStories2;
+        ProfileActivity profileActivity = this.y0;
+        long a = profileActivity.a();
+        npb S1 = profileActivity.getMessagesController().S1();
+        boolean J = S1.J(a);
+        Context context = this.x0;
+        if (J || S1.L(a) || S1.P(a)) {
+            profileActivity.getOrCreateStoryViewer().H(context, a, c89Var);
+            return;
         }
-        profileActivity.i0.setRoundRadiusForExpand((int) cn.V1(profileActivity.C2(), 0.0f, profileActivity.o2));
-        t69 t69Var = profileActivity.i0;
-        boolean c0 = fh2.c0(profileActivity.I2);
-        if (t69Var == null || t69Var.getRootView() == null) {
-            return null;
+        TLRPC.UserFull userFull = profileActivity.z2;
+        if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.h1 != profileActivity.getUserConfig().n) {
+            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.z2.stories, c89Var);
+            return;
         }
-        float scaleX = ((View) t69Var.getParent()).getScaleX();
-        float f = t69Var.getImageReceiver().Q0 * scaleX;
-        float f2 = c0 ? 0.32f * f : f;
-        nub nubVar = new nub(t69Var, (byte) 0);
-        float[] fArr = new float[2];
-        t69Var.getRootView().getLocationOnScreen(new int[2]);
-        cn.t1(t69Var, (ViewGroup) t69Var.getRootView(), fArr);
-        float f3 = (t69Var.getImageReceiver().O0 * scaleX) + r4[0] + fArr[0];
-        float f4 = (t69Var.getImageReceiver().P0 * scaleX) + r4[1] + fArr[1];
-        nubVar.c.set(f3, f4, f3 + f, f + f4);
-        nubVar.e = t69Var.getImageReceiver();
-        nubVar.b = f2;
-        return nubVar;
-    }
-
-    @Override // lub
-    public final void f(long j, t5a t5aVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.i0.setHasStories(profileActivity.j3());
-        if (j == profileActivity.a() && profileActivity.s2 && profileActivity.o2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.r2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new dj6(profileActivity, (byte) 17));
+        TLRPC.ChatFull chatFull = profileActivity.y2;
+        if (chatFull == null || (peerStories = chatFull.stories) == null || peerStories.stories.isEmpty()) {
+            profileActivity.g2();
+        } else {
+            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.y2.stories, c89Var);
         }
-        cn.h3(t5aVar, 30L);
     }
 }

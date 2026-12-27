@@ -1,47 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class wgf {
-    public static aw8 a(aw8 aw8Var, aw8 aw8Var2) {
-        if (aw8Var != null) {
-            ft4 ft4Var = aw8Var.a;
-            if (aw8Var2 != null) {
-                zv8 zv8Var = new zv8();
-                for (int i = 0; i < ft4Var.a.size(); i++) {
-                    if (aw8Var2.a(ft4Var.a(i))) {
-                        zv8Var.a.b(ft4Var.a(i));
-                    }
-                }
-                return zv8Var.b();
-            }
-        }
-        return aw8.b;
-    }
+import android.os.Handler;
+import android.os.Looper;
 
-    public static void b(ew8 ew8Var, t97 t97Var) {
-        int i = t97Var.b;
-        long j = t97Var.c;
-        x06 x06Var = t97Var.a;
-        if (i == -1) {
-            if (ew8Var.m0(20)) {
-                ew8Var.N0(x06Var);
-                return;
-            } else {
-                if (x06Var.isEmpty()) {
-                    return;
-                }
-                ew8Var.D0((d67) x06Var.get(0));
-                return;
-            }
-        }
-        if (ew8Var.m0(20)) {
-            ew8Var.T(x06Var, t97Var.b, j);
-        } else {
-            if (x06Var.isEmpty()) {
-                return;
-            }
-            ew8Var.r((d67) x06Var.get(0), j);
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class wgf extends Handler {
+    public wgf(Looper looper) {
+        super(looper);
+        Looper.getMainLooper();
     }
 }

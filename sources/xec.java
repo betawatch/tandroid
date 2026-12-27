@@ -1,48 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum xec extends hgc {
-    public xec() {
-        super("AttributeValue_singleQuoted", 38);
+public final class xec extends x9c {
+    public TLRPC.Peer peer;
+    public TLRPC.Reaction reaction;
+    public int story_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateSentStoryReaction";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        String g = mn1Var.g(hgc.I0);
-        int length = g.length();
-        mdc mdcVar = rdcVar.i;
-        if (length > 0) {
-            mdcVar.w(g);
-        } else {
-            mdcVar.j = true;
-        }
-        char d = mn1Var.d();
-        if (d == 0) {
-            rdcVar.m(this);
-            rdcVar.i.v((char) 65533);
-            return;
-        }
-        if (d == 65535) {
-            rdcVar.l(this);
-            rdcVar.c = hgc.a;
-            return;
-        }
-        if (d != '&') {
-            if (d != '\'') {
-                rdcVar.i.v(d);
-                return;
-            } else {
-                rdcVar.c = hgc.h0;
-                return;
-            }
-        }
-        int[] c = rdcVar.c('\'', true);
-        mdc mdcVar2 = rdcVar.i;
-        if (c != null) {
-            mdcVar2.x(c);
-        } else {
-            mdcVar2.v('&');
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story_id = inputSerializedData.readInt32(z);
+        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2103604867);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.story_id);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

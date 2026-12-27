@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface y68 {
-    void Z0(long j);
+public final class y68 {
+    public final byte a;
+    public final ByteBuffer b;
 
-    iga e0();
-
-    long u(vg3 vg3Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public y68(int i, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = byteBuffer;
+    }
 }

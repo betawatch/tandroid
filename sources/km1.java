@@ -1,25 +1,41 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class km1 {
-    public String b;
-    public String c;
-    public long d;
-    public long e;
-    public String f;
-    public boolean g;
-    public String h;
-    public long j;
-    public boolean a = true;
-    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
+public final class km1 extends p71 {
+    public final /* synthetic */ byte k;
+    public final /* synthetic */ Object l;
 
-    public static km1 a(String str, String str2) {
-        km1 km1Var = new km1();
-        km1Var.b = str;
-        km1Var.c = str2;
-        return km1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public km1(n99 n99Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = n99Var;
+    }
+
+    @Override // p71
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((wf2) obj).z2();
+                break;
+            case 1:
+                ((wf2) obj).z2();
+                break;
+            default:
+                ((n99) obj).invalidateSelf();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ km1(wf2 wf2Var, wf2 wf2Var2, byte b) {
+        super(wf2Var);
+        this.k = b;
+        this.l = wf2Var2;
     }
 }

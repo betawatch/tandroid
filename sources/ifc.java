@@ -1,49 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public enum ifc extends hgc {
-    public ifc() {
-        super("CommentEnd", 48);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ifc extends x9c {
+    public TL_stories.TL_storiesStealthMode stealth_mode;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateStoriesStealthMode";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hdc hdcVar = rdcVar.n;
-        char d = mn1Var.d();
-        gfc gfcVar = hgc.n0;
-        if (d == 0) {
-            rdcVar.m(this);
-            StringBuilder sb = hdcVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            rdcVar.c = gfcVar;
-            return;
-        }
-        if (d == '!') {
-            rdcVar.m(this);
-            rdcVar.c = hgc.q0;
-            return;
-        }
-        if (d == '-') {
-            rdcVar.m(this);
-            hdcVar.e.append('-');
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.i();
-            rdcVar.c = cecVar;
-        } else if (d == 65535) {
-            rdcVar.l(this);
-            rdcVar.i();
-            rdcVar.c = cecVar;
-        } else {
-            rdcVar.m(this);
-            StringBuilder sb2 = hdcVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            rdcVar.c = gfcVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stealth_mode = TL_stories.TL_storiesStealthMode.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(738741697);
+        this.stealth_mode.serializeToStream(outputSerializedData);
     }
 }

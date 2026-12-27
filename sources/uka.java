@@ -1,30 +1,31 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class uka extends un9 implements apb {
-    public final /* synthetic */ mla i3;
-    public final /* synthetic */ mla j3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uka implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yka b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uka(mla mlaVar, Context context, ab3 ab3Var) {
-        super(context, ab3Var);
-        this.j3 = mlaVar;
-        this.i3 = mlaVar;
+    public /* synthetic */ uka(yka ykaVar, byte b) {
+        this.a = b;
+        this.b = ykaVar;
     }
 
-    @Override // apb
-    public final void b(int[] iArr) {
-        iArr[0] = cn.M(this.i3.e);
-        iArr[1] = getMeasuredHeight();
-    }
-
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.j3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        yka ykaVar = this.b;
+        switch (b) {
+            case 0:
+                ykaVar.Y1.clear();
+                ykaVar.S1.d.b(true);
+                ykaVar.e1(true, false);
+                break;
+            default:
+                ykaVar.Z0(false);
+                break;
+        }
     }
 }

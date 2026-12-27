@@ -1,236 +1,479 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
 import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import java.util.ArrayList;
+import java.io.File;
+import java.util.HashSet;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class z40 extends tn9 {
-    public final Activity c;
-    public ArrayList d = new ArrayList();
-    public String e;
-    public x40 f;
-    public boolean h;
-    public final /* synthetic */ a50 n;
+public final class z40 extends FrameLayout implements ax3, hrd {
+    public final int H;
+    public final int I;
+    public byte J;
+    public int K;
+    public final RadialProgress2 L;
+    public final int M;
+    public final SpannableStringBuilder N;
+    public final krd O;
+    public boolean a;
+    public byte b;
+    public int c;
+    public int d;
+    public final int e;
+    public wn f;
+    public StaticLayout h;
+    public final int n;
+    public wn r;
+    public StaticLayout s;
+    public final ImageView w;
+    public vh7 x;
+    public boolean y;
 
-    public z40(a50 a50Var, Activity activity) {
-        this.n = a50Var;
-        this.c = activity;
-    }
-
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return (this.n.n2 && vo9Var.b() == 0) ? false : true;
-    }
-
-    public final void E(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
+    public z40(int i, krd krdVar, Activity activity) {
+        super(activity);
+        this.e = an.M(9.0f);
+        this.n = an.M(29.0f);
+        int i2 = mfe.w0;
+        this.H = i2;
+        setWillNotDraw(false);
+        this.O = krdVar;
+        this.M = i;
+        ImageView imageView = new ImageView(activity);
+        this.w = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        qsd.s(imageView, ord.g6, krdVar, PorterDuff.Mode.SRC_IN);
+        int i3 = ord.c6;
+        byte b = 1;
+        e4a d0 = ord.d0(ord.u0(i3, krdVar), 1, -1);
+        msd M = qsd.M(i3);
+        imageView.setBackground(d0);
+        qsd.j(imageView, d0, null, M, krdVar);
+        addView(imageView, tzg.d(42, 42.0f, (qo6.a0 ? 3 : 5) | 16, 5.0f, 0.0f, 5.0f, 0.0f));
+        imageView.setOnClickListener(new o30(b));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, krdVar);
+        this.L = radialProgress2;
+        radialProgress2.f(ord.Te, ord.Ue, ord.fd, ord.gd);
+        this.I = cx3.q(i2).k();
+        setFocusable(true);
+        if (i == 1) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
+            this.N = spannableStringBuilder;
+            spannableStringBuilder.setSpan(new ew3(), 0, 1, 0);
         }
-        if (str == null) {
-            this.e = null;
-            this.d.clear();
-            f();
-        } else {
-            nv3 nv3Var = Utilities.g;
-            x40 x40Var = new x40(this, str, (byte) 0);
-            this.f = x40Var;
-            nv3Var.c(x40Var, 300L);
-        }
     }
 
-    @Override // zn9
-    public final int b() {
-        int size;
-        a50 a50Var = this.n;
-        boolean z = a50Var.n2;
-        if (a50Var.o1) {
-            size = this.d.size();
-        } else {
-            if (a50Var.p2.size() <= 1) {
-                return 0;
+    private int getIconForCurrentState() {
+        byte b = this.J;
+        if (b == 1) {
+            return 1;
+        }
+        if (b == 2) {
+            return 2;
+        }
+        return b == 4 ? 3 : 0;
+    }
+
+    private int getMiniIconForCurrentState() {
+        int i = this.K;
+        if (i < 0) {
+            return 4;
+        }
+        return i == 0 ? 2 : 3;
+    }
+
+    @Override // ax3
+    public final void F(boolean z) {
+        b(true, z);
+    }
+
+    @Override // ax3
+    public final void S(String str) {
+        this.L.n(true, 1.0f);
+        b(false, true);
+    }
+
+    public final void a() {
+        boolean z;
+        byte b = this.J;
+        int i = this.H;
+        RadialProgress2 radialProgress2 = this.L;
+        if (b == 0) {
+            if (this.K == 0) {
+                hk4.I(i).a0(this.x.I0(), this.x, 1, 0);
             }
-            size = a50Var.p2.size();
-        }
-        return size + (z ? 1 : 0);
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        return (this.n.n2 && i == 0) ? 1 : 0;
-    }
-
-    @Override // zn9
-    public final void f() {
-        super.f();
-        a50 a50Var = this.n;
-        View view = a50Var.n1;
-        i40 i40Var = a50Var.q1;
-        final byte b = 1;
-        if ((a50Var.p2.size() > 1) != this.h) {
-            boolean z = a50Var.p2.size() > 1;
-            this.h = z;
-            if (z) {
-                i40Var.setVisibility(0);
-                i40Var.setTranslationY(cn.q.y);
-                i40Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: w40
-                    public final /* synthetic */ z40 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b2 = r2;
-                        z40 z40Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                z40Var.n.b.invalidate();
-                                break;
-                            default:
-                                z40Var.n.b.invalidate();
-                                break;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(k93.h).start();
+            MediaController x = MediaController.x();
+            vh7 vh7Var = this.x;
+            int indexOf = x.V0.indexOf(vh7Var);
+            if (indexOf == -1) {
+                z = x.Q(vh7Var);
             } else {
-                i40Var.animate().translationY(cn.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: w40
-                    public final /* synthetic */ z40 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b2 = b;
-                        z40 z40Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                z40Var.n.b.invalidate();
-                                break;
-                            default:
-                                z40Var.n.b.invalidate();
-                                break;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(k93.h).withEndAction(new h00(this, (byte) 7)).start();
+                x.R(indexOf);
+                z = true;
             }
+            if (z) {
+                if (this.b == 2 && this.K != 1) {
+                    this.K = 1;
+                    radialProgress2.n(false, 0.0f);
+                    radialProgress2.j(getMiniIconForCurrentState(), false, true);
+                }
+                this.J = (byte) 1;
+                radialProgress2.setIcon(getIconForCurrentState(), false, true);
+                invalidate();
+                return;
+            }
+            return;
         }
-        int size = a50Var.p2.size();
-        d40 d40Var = a50Var.w1;
-        if (size > 1) {
-            f8c.h(d7c.Aj, a50Var.K0, d40Var);
-            view.setVisibility(0);
-            i40Var.setPadding(0, i40Var.getPaddingTop(), 0, cn.M(231.0f));
-        } else {
-            f8c.h(d7c.Aj, a50Var.K0, d40Var);
-            view.setVisibility(0);
-            i40Var.setPadding(0, i40Var.getPaddingTop(), 0, 0);
+        if (b == 1) {
+            if (MediaController.x().P(this.x, true)) {
+                this.J = (byte) 0;
+                radialProgress2.setIcon(getIconForCurrentState(), false, true);
+                invalidate();
+                return;
+            }
+            return;
         }
-        a50Var.t1.setVisibility((a50Var.p1 && a50Var.s1.b() == 0) ? (byte) 0 : (byte) 8);
-        a50Var.P0();
+        if (b == 2) {
+            radialProgress2.n(false, 0.0f);
+            hk4.I(i).a0(this.x.I0(), this.x, 1, 0);
+            this.J = (byte) 4;
+            radialProgress2.setIcon(getIconForCurrentState(), false, true);
+            invalidate();
+            return;
+        }
+        if (b == 4) {
+            hk4.I(i).g(this.x.I0());
+            this.J = (byte) 2;
+            radialProgress2.setIcon(getIconForCurrentState(), false, true);
+            invalidate();
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0024, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0022, code lost:
     
-        if ((r11 + 1) < r9.d.size()) goto L24;
+        if (r1.exists() == false) goto L6;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0061, code lost:
-    
-        r11 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x005f, code lost:
-    
-        r11 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x005d, code lost:
-    
-        if (((r0.p2.size() - r11) - 2) >= 0) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x0043, code lost:
-    
-        if ((r11 + 1) < r0.p2.size()) goto L24;
-     */
-    @Override // zn9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(vo9 vo9Var, int i) {
-        qh7 qh7Var;
-        boolean z;
-        a50 a50Var = this.n;
-        if (a50Var.n2) {
-            if (i == 0) {
+    public final void b(boolean z, boolean z2) {
+        File file;
+        String W0 = this.x.W0();
+        if (!TextUtils.isEmpty(this.x.k.attachPath)) {
+            file = new File(this.x.k.attachPath);
+        }
+        file = null;
+        int i = this.H;
+        if (file == null) {
+            hk4.I(i);
+            file = hk4.L(this.x.I0());
+        }
+        if (TextUtils.isEmpty(W0)) {
+            return;
+        }
+        if (file.exists() && file.length() == 0) {
+            file.delete();
+        }
+        boolean exists = file.exists();
+        if (!pxa.v0 || ((int) vh7.E0(this.x.k)) == 0) {
+            this.K = -1;
+        } else {
+            this.b = exists ? (byte) 1 : (byte) 2;
+            exists = true;
+        }
+        byte b = this.b;
+        RadialProgress2 radialProgress2 = this.L;
+        if (b == 0) {
+            if (exists) {
+                cx3.q(i).v(this);
+                boolean H = MediaController.x().H(this.x);
+                if (!H || (H && MediaController.x().G())) {
+                    this.J = (byte) 0;
+                } else {
+                    this.J = (byte) 1;
+                }
+                radialProgress2.n(z2, 1.0f);
+                radialProgress2.setIcon(getIconForCurrentState(), z, z2);
+                invalidate();
                 return;
-            } else {
-                i--;
             }
-        }
-        b50 b50Var = (b50) vo9Var.a;
-        byte b = 1;
-        if (a50Var.o1) {
-            qh7Var = (qh7) this.d.get(i);
-        } else if (a50Var.o2 == null ? !xwa.K0 : xwa.K0) {
-            ArrayList arrayList = a50Var.p2;
-            qh7Var = (qh7) arrayList.get((arrayList.size() - i) - 1);
-        } else {
-            qh7Var = (qh7) a50Var.p2.get(i);
-        }
-        if (qh7Var != null) {
-            qh7Var.Y5(this.e, true);
-        }
-        h8 h8Var = a50Var.E0() ? new h8(this, b50Var, b) : null;
-        f8c.h(d7c.b5, a50Var.K0, b50Var);
-        boolean E0 = a50Var.E0();
-        b0 b0Var = (a50Var.E0() || a50Var.r2 || qh7Var.i1() <= 0) ? null : new b0(this, b50Var, qh7Var, (byte) 10);
-        RadialProgress2 radialProgress2 = b50Var.L;
-        ImageView imageView = b50Var.w;
-        b50Var.x = qh7Var;
-        if (b50Var.y != z) {
-            b50Var.invalidate();
-        }
-        b50Var.y = z;
-        imageView.setImageResource(E0 ? R.drawable.list_reorder : R.drawable.ic_ab_other);
-        imageView.setVisibility((E0 || b0Var != null) ? 0 : 8);
-        imageView.setOnClickListener(b0Var);
-        imageView.setOnTouchListener(h8Var);
-        TLRPC.Document I0 = qh7Var.I0();
-        TLRPC.PhotoSize y = I0 != null ? mk4.y(I0.thumbs, 90, false, null, false) : null;
-        if ((y instanceof TLRPC.TL_photoSize) || (y instanceof TLRPC.TL_photoSizeProgressive)) {
-            radialProgress2.h(y, I0, qh7Var);
-        } else {
-            String v0 = qh7Var.v0(true);
-            if (TextUtils.isEmpty(v0)) {
-                radialProgress2.h(null, null, null);
+            cx3.q(i).a(W0, null, this);
+            if (hk4.I(i).V(W0)) {
+                this.J = (byte) 4;
+                Float s = nz5.z().s(W0);
+                if (s != null) {
+                    radialProgress2.n(z2, s.floatValue());
+                } else {
+                    radialProgress2.n(z2, 0.0f);
+                }
+                radialProgress2.setIcon(getIconForCurrentState(), z, z2);
             } else {
-                radialProgress2.g(v0);
+                this.J = (byte) 2;
+                radialProgress2.setIcon(getIconForCurrentState(), z, z2);
             }
+            invalidate();
+            return;
         }
-        b50Var.requestLayout();
-        b50Var.b(false, false);
+        radialProgress2.k(ord.u0(this.x.a4() ? ord.yc : ord.Te, this.O));
+        boolean H2 = MediaController.x().H(this.x);
+        if (!H2 || (H2 && MediaController.x().G())) {
+            this.J = (byte) 0;
+        } else {
+            this.J = (byte) 1;
+        }
+        radialProgress2.setIcon(getIconForCurrentState(), z, z2);
+        if (this.b == 1) {
+            cx3.q(i).v(this);
+            this.K = -1;
+            radialProgress2.j(getMiniIconForCurrentState(), z, z2);
+            return;
+        }
+        cx3.q(i).a(W0, this.x, this);
+        if (!hk4.I(i).V(W0)) {
+            this.K = 0;
+            radialProgress2.j(getMiniIconForCurrentState(), z, z2);
+            return;
+        }
+        this.K = 1;
+        radialProgress2.j(getMiniIconForCurrentState(), z, z2);
+        Float s2 = nz5.z().s(W0);
+        if (s2 != null) {
+            radialProgress2.n(z2, s2.floatValue());
+        } else {
+            radialProgress2.n(z2, 0.0f);
+        }
     }
 
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        Activity activity = this.c;
-        if (i != 1) {
-            return new en9(new b50(MediaController.x().G0 == null ? 0 : 1, this.n.K0, activity));
+    public vh7 getMessageObject() {
+        return this.x;
+    }
+
+    @Override // ax3
+    public int getObserverTag() {
+        return this.I;
+    }
+
+    @Override // ax3
+    public final void i(long j, long j2) {
+        this.L.n(true, Math.min(1.0f, j / j2));
+        if (this.b != 0) {
+            if (this.K != 1) {
+                b(false, true);
+            }
+        } else if (this.J != 4) {
+            b(false, true);
         }
-        la2 la2Var = new la2(activity, (byte) 3);
-        la2Var.setTag(-33024);
-        return new en9(la2Var);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L.d();
+        this.f = ao.update(0, this, this.f, this.h);
+        this.r = ao.update(0, this, this.r, this.s);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.L.e();
+        cx3.q(this.H).v(this);
+        ao.release(this, this.f);
+        ao.release(this, this.r);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint V0;
+        StaticLayout staticLayout = this.h;
+        int i = 0;
+        ImageView imageView = this.w;
+        if (staticLayout != null) {
+            canvas.save();
+            canvas.translate(an.M(qo6.a0 ? 16.0f : an.C) + ((qo6.a0 && imageView.getVisibility() == 0) ? an.M(32.0f) : 0), this.e);
+            this.h.draw(canvas);
+            ao.drawAnimatedEmojis(canvas, this.h, this.f, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
+            canvas.restore();
+        }
+        StaticLayout staticLayout2 = this.s;
+        krd krdVar = this.O;
+        if (staticLayout2 != null) {
+            ord.a3.setColor(ord.u0(ord.t6, krdVar));
+            canvas.save();
+            int M = an.M(qo6.a0 ? 16.0f : an.C);
+            if (qo6.a0 && imageView.getVisibility() == 0) {
+                i = an.M(32.0f);
+            }
+            canvas.translate(M + i, this.n);
+            this.s.draw(canvas);
+            ao.drawAnimatedEmojis(canvas, this.s, this.r, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
+            canvas.restore();
+        }
+        int u0 = ord.u0(ord.Td, krdVar);
+        RadialProgress2 radialProgress2 = this.L;
+        radialProgress2.d = u0;
+        radialProgress2.draw(canvas);
+        super.onDraw(canvas);
+        if (!this.y || (V0 = ord.V0(krdVar)) == null) {
+            return;
+        }
+        if (qo6.a0) {
+            canvas.drawRect(0.0f, getHeight() - 1, getWidth() - an.M(an.C), getHeight(), V0);
+        } else {
+            canvas.drawRect(an.M(an.C), getHeight() - 1, getWidth(), getHeight(), V0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.x.U3()) {
+            accessibilityNodeInfo.setText(qo6.a0("AccDescrMusicInfo", null, 2131754827, this.x.A1(true), this.x.C1(true)));
+            return;
+        }
+        accessibilityNodeInfo.setText(((Object) this.h.getText()) + ", " + ((Object) this.s.getText()));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        krd krdVar = this.O;
+        this.s = null;
+        this.h = null;
+        int size = (View.MeasureSpec.getSize(i) - an.M(an.C)) - an.M(48.0f);
+        try {
+            CharSequence ellipsize = TextUtils.ellipsize(this.x.C1(true).replace('\n', ' '), ord.Z2, Math.min((int) Math.ceil(ord.Z2.measureText(r0)), size), TextUtils.TruncateAt.END);
+            CharSequence z1 = an.z1(ellipsize, this.x.b2, krdVar);
+            StaticLayout staticLayout = new StaticLayout(z1 == null ? ellipsize : z1, ord.Z2, size + an.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.h = staticLayout;
+            this.f = ao.update(0, this, this.f, staticLayout);
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+        try {
+            CharSequence replace = this.x.A1(true).replace('\n', ' ');
+            if (this.M == 1) {
+                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.N).append(' ').append(op4.c(this.x, true, 2, null));
+            }
+            CharSequence ellipsize2 = TextUtils.ellipsize(replace, ord.a3, size, TextUtils.TruncateAt.END);
+            CharSequence z12 = an.z1(ellipsize2, this.x.b2, krdVar);
+            StaticLayout staticLayout2 = new StaticLayout(z12 == null ? ellipsize2 : z12, ord.a3, size + an.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.s = staticLayout2;
+            this.r = ao.update(0, this, this.r, staticLayout2);
+        } catch (Exception e2) {
+            mk4.g(e2, true);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(56.0f), TLObject.FLAG_30));
+        int z = qo6.a0 ? qz6.z(8.0f, View.MeasureSpec.getSize(i), an.M(52.0f)) : an.M(8.0f);
+        int M = an.M(4.0f) + z;
+        this.c = M;
+        int M2 = an.M(6.0f);
+        this.d = M2;
+        this.L.o(M, M2, an.M(48.0f) + z, an.M(50.0f));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00dd A[RETURN] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int M;
+        int M2;
+        int i;
+        if (this.x == null) {
+            return super.onTouchEvent(motionEvent);
+        }
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int M3 = an.M(36.0f);
+        boolean z = true;
+        boolean z2 = this.K >= 0 && x >= (M2 = this.c + (M = an.M(27.0f))) && x <= M2 + M3 && y >= (i = this.d + M) && y <= i + M3;
+        int action = motionEvent.getAction();
+        RadialProgress2 radialProgress2 = this.L;
+        if (action == 0) {
+            if (z2) {
+                this.a = true;
+                radialProgress2.m(true, true);
+                invalidate();
+                if (motionEvent.getAction() == 3) {
+                    return z;
+                }
+                this.a = false;
+                return false;
+            }
+        } else if (this.a) {
+            if (motionEvent.getAction() == 1) {
+                this.a = false;
+                playSoundEffect(0);
+                int i2 = this.K;
+                int i3 = this.H;
+                if (i2 == 0) {
+                    this.K = 1;
+                    radialProgress2.n(false, 0.0f);
+                    hk4.I(i3).a0(this.x.I0(), this.x, 3, 0);
+                    radialProgress2.j(getMiniIconForCurrentState(), false, true);
+                    invalidate();
+                } else if (i2 == 1) {
+                    if (MediaController.x().H(this.x)) {
+                        MediaController.x().l(true, true, false, false);
+                    }
+                    this.K = 0;
+                    hk4.I(i3).g(this.x.I0());
+                    radialProgress2.j(getMiniIconForCurrentState(), false, true);
+                    invalidate();
+                }
+                invalidate();
+            } else if (motionEvent.getAction() == 3) {
+                this.a = false;
+                invalidate();
+            } else if (motionEvent.getAction() == 2 && !z2) {
+                this.a = false;
+                invalidate();
+            }
+            radialProgress2.m(this.a, true);
+        }
+        z = false;
+        if (motionEvent.getAction() == 3) {
+        }
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        vh7 vh7Var;
+        try {
+            RadialProgress2 radialProgress2 = this.L;
+            if (radialProgress2 == null || (vh7Var = this.x) == null || this.b == 0) {
+                return;
+            }
+            radialProgress2.k(ord.u0(vh7Var.a4() ? ord.yc : ord.Te, this.O));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // ax3
+    public final void n(long j, long j2) {
     }
 }

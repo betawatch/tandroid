@@ -1,46 +1,29 @@
 // default package
 
-import androidx.car.app.model.CarIconSpan;
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ClickableSpan;
-import androidx.car.app.model.DistanceSpan;
-import androidx.car.app.model.DurationSpan;
-import androidx.car.app.model.ForegroundCarColorSpan;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ag1 {
-    public static final ag1 b;
-    public final HashSet a;
+public final class ag1 extends c4 {
+    public static final Parcelable.Creator<ag1> CREATOR = new n1g((byte) 18);
+    public String a;
+    public String b;
+    public String c;
+    public int d;
+    public UserAddress e;
 
-    static {
-        new ag1(Collections.EMPTY_LIST);
-        new ag1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
-        new ag1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
-        new ag1(Arrays.asList(ForegroundCarColorSpan.class));
-        b = new ag1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
-        new ag1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
-        new ag1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
-        new ag1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
-    }
-
-    public ag1(List list) {
-        this.a = new HashSet(list);
-    }
-
-    public final void a(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
-            if (!this.a.contains(cls)) {
-                to6.k("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
-                return;
-            }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 1, this.a);
+        g6h.l(parcel, 2, this.b);
+        g6h.l(parcel, 3, this.c);
+        int i2 = this.d;
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        g6h.k(parcel, 5, this.e, i);
+        g6h.s(parcel, r);
     }
 }

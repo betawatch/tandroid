@@ -1,52 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jse extends sef {
-    private static final jse zzd;
-    private static volatile hnf zze;
-    private pgf zzc = ynf.d;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
 
-    static {
-        jse jseVar = new jse();
-        zzd = jseVar;
-        sef.g(jse.class, jseVar);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jse implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ HashSet c;
+    public final /* synthetic */ String d;
+
+    public /* synthetic */ jse(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
-    @Override // sef
-    public final Object d(int i) {
-        hnf hnfVar;
-        switch (ste.a[i - 1]) {
-            case 1:
-                return new jse();
-            case 2:
-                return new gse(zzd);
-            case 3:
-                return new wnf(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", bte.class});
-            case 4:
-                return zzd;
-            case 5:
-                hnf hnfVar2 = zze;
-                if (hnfVar2 != null) {
-                    return hnfVar2;
-                }
-                synchronized (jse.class) {
-                    hnf hnfVar3 = zze;
-                    hnfVar = hnfVar3;
-                    if (hnfVar3 == null) {
-                        ?? nefVar = new nef();
-                        zze = nefVar;
-                        hnfVar = nefVar;
-                    }
-                }
-                return hnfVar;
-            case 6:
-                return (byte) 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                break;
             default:
-                pod.b();
-            case 7:
-                return null;
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                break;
         }
     }
 }

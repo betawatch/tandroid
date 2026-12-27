@@ -1,33 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.ImageView;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class oe1 extends ImageView {
-    public final float a;
-    public final t71 b;
+public final /* synthetic */ class oe1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ re1 b;
 
-    public oe1(Context context) {
-        super(context);
-        this.b = new t71(this);
-        this.a = 0.2f;
+    public /* synthetic */ oe1(re1 re1Var, byte b) {
+        this.a = b;
+        this.b = re1Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float a = this.b.a(this.a);
-        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.b.c(z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        re1 re1Var = this.b;
+        switch (b) {
+            case 0:
+                if (re1Var.r1) {
+                    re1Var.r1 = false;
+                    re1Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                re1Var.setVisibility(8);
+                break;
+        }
     }
 }

@@ -1,156 +1,100 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class wm9 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ zn9 a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ xm9 d;
-    public final /* synthetic */ c97 e;
+public final class wm9 extends e11 {
+    public final ArrayList R1;
+    public final ArrayList S1;
+    public final TLRPC.Chat T1;
+    public final xc5 U1;
+    public vm9 V1;
+    public rm9 W1;
 
-    public wm9(c97 c97Var, zn9 zn9Var, ArrayList arrayList, boolean z, xm9 xm9Var) {
-        this.e = c97Var;
-        this.a = zn9Var;
-        this.b = arrayList;
-        this.c = z;
-        this.d = xm9Var;
+    public wm9(e eVar, ppc ppcVar, TLRPC.Chat chat) {
+        super(eVar, false);
+        this.R1 = new ArrayList();
+        this.S1 = new ArrayList();
+        this.t1 = 0.3f;
+        this.T1 = chat;
+        ArrayList<TL_stories.TL_myBoost> arrayList = ppcVar.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost2 = tL_myBoost;
+            TLRPC.Peer peer = tL_myBoost2.peer;
+            if (peer != null && dm3.n(peer) != (-chat.id)) {
+                this.S1.add(tL_myBoost2);
+            }
+        }
+        vt0 vt0Var = new vt0(getContext(), this.K0, this.m1);
+        vt0Var.setClickable(true);
+        vt0Var.setOrientation(1);
+        vt0Var.setPadding(an.M(8.0f), an.M(8.0f), an.M(8.0f), an.M(8.0f));
+        qsd.h(ord.b5, this.K0, vt0Var);
+        xc5 xc5Var = new xc5(getContext(), this.K0);
+        this.U1 = xc5Var;
+        xc5Var.k();
+        xc5Var.setCounterColor(-6785796);
+        xc5Var.setOnClickListener(new n69(this, chat, (byte) 6));
+        vt0Var.addView(xc5Var, tzg.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.v0;
+        viewGroup.addView(vt0Var, tzg.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        oo9 oo9Var = this.m1;
+        int i3 = this.v0;
+        oo9Var.setPadding(i3, 0, i3, an.M(64.0f));
+        this.m1.setOnItemClickListener(new k0(this, chat, (byte) 20));
+        D();
+        S0();
+        U0(false);
+        q51.a(this.c, new qm9());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        ArrayList arrayList;
-        int height;
-        int i9;
-        long min;
-        View view2;
-        c97 c97Var = this.e;
-        HashMap hashMap = (HashMap) c97Var.k;
-        un9 un9Var = (un9) c97Var.e;
-        un9Var.removeOnLayoutChangeListener(this);
-        ArrayList arrayList2 = new ArrayList();
-        un9Var.I0();
-        int childCount = un9Var.getChildCount();
-        int i10 = 0;
-        int i11 = 0;
-        int i12 = 0;
-        int i13 = 0;
-        boolean z = false;
-        while (true) {
-            arrayList = this.b;
-            if (i10 >= childCount) {
-                break;
-            }
-            View childAt = un9Var.getChildAt(i10);
-            arrayList2.add(childAt);
-            if (childAt.getTop() < i11) {
-                i11 = childAt.getTop();
-            }
-            if (childAt.getBottom() > i12) {
-                i12 = childAt.getBottom();
-            }
-            if (childAt instanceof ww5) {
-                ((ww5) childAt).b(true, false);
-            }
-            zn9 zn9Var = this.a;
-            if (zn9Var != null && (zn9Var.b || c97Var.c)) {
-                un9Var.getClass();
-                long c = zn9Var.c(RecyclerView.U(childAt));
-                if (hashMap.containsKey(Long.valueOf(c)) && (view2 = (View) hashMap.get(Long.valueOf(c))) != 0) {
-                    if (view2 instanceof ww5) {
-                        ((ww5) view2).b(false, false);
-                    }
-                    arrayList.remove(view2);
-                    tkf tkfVar = (tkf) c97Var.i;
-                    if (tkfVar != null) {
-                        tkfVar.d(view2);
-                    }
-                    int top = childAt.getTop() - view2.getTop();
-                    if (top != 0) {
-                        i13 = top;
-                    }
-                    z = true;
-                }
-            }
-            i10++;
-        }
-        hashMap.clear();
-        int size = arrayList.size();
-        int i14 = 0;
-        int i15 = 0;
-        int i16 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        while (i15 < size) {
-            Object obj = arrayList.get(i15);
-            i15++;
-            View view3 = (View) obj;
-            int bottom = view3.getBottom();
-            int top2 = view3.getTop();
-            if (bottom > i14) {
-                i14 = bottom;
-            }
-            if (top2 < i16) {
-                i16 = top2;
-            }
-            if (view3.getParent() == null) {
-                un9Var.addView(view3);
-                ((bi6) c97Var.f).L(view3);
-            }
-            if (view3 instanceof ww5) {
-                ((ww5) view3).b(true, true);
-            }
-        }
-        int i17 = i16 == Integer.MAX_VALUE ? 0 : i16;
-        tkf tkfVar2 = (tkf) c97Var.i;
-        if (tkfVar2 != null) {
-            tkfVar2.b();
-        }
-        if (arrayList.isEmpty()) {
-            i9 = Math.abs(i13);
+    @Override // e11
+    public final no9 C0(oo9 oo9Var) {
+        return new sm9(this);
+    }
+
+    @Override // e11
+    public final CharSequence F0() {
+        return qo6.M0(2131753276, null);
+    }
+
+    public final void U0(boolean z) {
+        xc5 xc5Var = this.U1;
+        xc5Var.setShowZero(false);
+        ArrayList arrayList = this.R1;
+        if (arrayList.size() > 1) {
+            xc5Var.i(qo6.M0(2131753271, null), z, true);
         } else {
-            if (this.c) {
-                height = -i11;
-            } else {
-                i14 = un9Var.getHeight() - i17;
-                height = i12 - un9Var.getHeight();
-            }
-            i9 = height + i14;
+            xc5Var.i(qo6.M0(2131753276, null), z, true);
         }
-        int paddingBottom = un9Var.getPaddingBottom();
-        ValueAnimator valueAnimator = (ValueAnimator) c97Var.g;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            ((ValueAnimator) c97Var.g).cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        c97Var.g = ofFloat;
-        int i18 = i9;
-        ofFloat.addUpdateListener(new m32(this, arrayList, this.c, i18, paddingBottom, arrayList2));
-        ((ValueAnimator) c97Var.g).addListener(new fg8(this, arrayList2, (byte) 8));
-        if (!c97Var.d) {
-            if (z) {
-                min = 600;
-            } else {
-                long measuredHeight = (long) (((i18 / un9Var.getMeasuredHeight()) + 1.0f) * 200.0f);
-                min = Math.min(measuredHeight >= 300 ? measuredHeight : 300L, 1300L);
-            }
-            ((ValueAnimator) c97Var.g).setDuration(min);
-            ((ValueAnimator) c97Var.g).setInterpolator(k93.h);
-        } else if (z) {
-            ((ValueAnimator) c97Var.g).setDuration(150L);
-            ((ValueAnimator) c97Var.g).setInterpolator(k93.g);
-        } else {
-            long measuredHeight2 = (long) (((i18 / un9Var.getMeasuredHeight()) + 1.0f) * 200.0f);
-            ((ValueAnimator) c97Var.g).setDuration(Math.min(measuredHeight2 >= 300 ? measuredHeight2 : 300L, 1300L));
-            ((ValueAnimator) c97Var.g).setInterpolator(k93.h);
-        }
-        ((ValueAnimator) c97Var.g).start();
+        xc5Var.c(arrayList.size(), z);
+        xc5Var.setEnabled(arrayList.size() > 0);
+    }
+
+    @Override // d01
+    public final void j0() {
+        this.W1.start();
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.W1 = new rm9(this);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.W1.cancel();
     }
 }

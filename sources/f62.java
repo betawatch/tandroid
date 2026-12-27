@@ -1,132 +1,149 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class f62 extends pn9 {
-    public final int r = yuc.w0;
-    public final Context s;
-    public final /* synthetic */ l62 w;
+public final class f62 extends FrameLayout {
+    public final vg0 a;
+    public final xh0 b;
+    public final i5b c;
+    public final wk2 d;
+    public final je0 e;
+    public TLRPC.User f;
+    public int h;
+    public CharSequence n;
+    public CharSequence r;
+    public TLRPC.User s;
+    public String w;
+    public boolean x;
 
-    public f62(l62 l62Var, Context context) {
-        this.w = l62Var;
-        this.s = context;
+    public f62(Context context, krd krdVar) {
+        super(context);
+        this.e = new je0(krdVar);
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        vg0Var.setRoundRadius(an.M(23.0f));
+        boolean z = qo6.a0;
+        addView(vg0Var, tzg.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 14.0f, 9.0f, z ? 14.0f : 0.0f, 0.0f));
+        xh0 xh0Var = new xh0(context, (byte) 1);
+        this.b = xh0Var;
+        e38.i(xh0Var);
+        qsd.W(xh0Var, ord.d5, krdVar);
+        xh0Var.setTypeface(an.o());
+        xh0Var.setTextSize(16);
+        xh0Var.setGravity((qo6.a0 ? 5 : 3) | 48);
+        boolean z2 = qo6.a0;
+        addView(xh0Var, tzg.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 12.0f, z2 ? 72.0f : 28.0f, 0.0f));
+        i5b i5bVar = new i5b(context);
+        this.c = i5bVar;
+        i5bVar.setTextSize(13);
+        qsd.W(i5bVar, ord.k5, krdVar);
+        i5bVar.setGravity((qo6.a0 ? 5 : 3) | 48);
+        boolean z3 = qo6.a0;
+        addView(i5bVar, tzg.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 36.0f, z3 ? 72.0f : 28.0f, 0.0f));
+        wk2 wk2Var = new wk2(21, krdVar, context);
+        this.d = wk2Var;
+        wk2Var.b(-1, ord.X5, ord.e7);
+        wk2Var.setDrawUnchecked(false);
+        wk2Var.setDrawBackgroundAsArc(3);
+        boolean z4 = qo6.a0;
+        addView(wk2Var, tzg.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 44.0f, 37.0f, z4 ? 44.0f : 0.0f, 0.0f));
     }
 
-    @Override // pn9
-    public final int M(int i) {
-        if (i == 0 || i == R() - 1) {
-            return 1;
-        }
-        int i2 = i - 1;
-        int i3 = this.r;
-        HashMap hashMap = h03.r(i3).f0;
-        ArrayList arrayList = h03.r(i3).g0;
-        if (i2 < arrayList.size()) {
-            return ((ArrayList) hashMap.get(arrayList.get(i2))).size();
-        }
-        return 0;
-    }
-
-    @Override // pn9
-    public final Object O(int i, int i2) {
-        if (i == 0) {
-            return null;
-        }
-        int i3 = i - 1;
-        int i4 = this.r;
-        HashMap hashMap = h03.r(i4).f0;
-        ArrayList arrayList = h03.r(i4).g0;
-        if (i3 < arrayList.size()) {
-            ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i3));
-            if (i2 < arrayList2.size()) {
-                return arrayList2.get(i2);
-            }
-        }
-        return null;
-    }
-
-    @Override // pn9
-    public final int P(int i, int i2) {
-        if (i == 0) {
-            return 1;
-        }
-        return i == R() - 1 ? 2 : 0;
-    }
-
-    @Override // pn9
-    public final int R() {
-        return h03.r(this.r).g0.size() + 2;
-    }
-
-    @Override // pn9
-    public final boolean V(int i, int i2, vo9 vo9Var) {
-        if (i == 0 || i == R() - 1) {
-            return false;
-        }
-        int i3 = this.r;
-        return i2 < ((ArrayList) h03.r(i3).f0.get(h03.r(i3).g0.get(i + (-1)))).size();
-    }
-
-    @Override // pn9
-    public final void W(int i, int i2, vo9 vo9Var) {
-        TLRPC.User user;
-        if (vo9Var.f == 0) {
-            k62 k62Var = (k62) vo9Var.a;
-            Object O = O(i, i2);
-            boolean z = true;
-            if (i == R() - 2 && i2 == M(i) - 1) {
-                z = false;
-            }
-            if (O instanceof e03) {
-                e03 e03Var = (e03) O;
-                user = e03Var.m;
-                if (user == null) {
-                    k62Var.setCurrentId(e03Var.a);
-                    k62Var.a(null, h03.m(0, e03Var.i, e03Var.j), new d62(e03Var, (byte) 0), z);
-                    user = null;
-                }
-            } else {
-                user = (TLRPC.User) O;
-            }
-            if (user != null) {
-                k62Var.a(user, null, new e62(user, (byte) 0), z);
-            }
-            boolean containsKey = this.w.Q.containsKey(b62.a(O));
-            dl2 dl2Var = k62Var.d;
-            if (dl2Var.getVisibility() != 0) {
-                dl2Var.setVisibility(0);
-            }
-            dl2Var.a(containsKey, false);
-        }
-    }
-
-    @Override // pn9, zn9
-    public final void f() {
-        X(false);
-        this.w.f0();
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View k62Var;
-        Context context = this.s;
-        if (i == 0) {
-            k62Var = new k62(context, this.w.c);
-        } else if (i != 1) {
-            k62Var = new View(context);
-            k62Var.setTag(-33024);
+    public final void a(TLRPC.User user, CharSequence charSequence, e62 e62Var, boolean z) {
+        vg0 vg0Var = this.a;
+        xh0 xh0Var = this.b;
+        if (user == null && charSequence == null) {
+            this.r = null;
+            this.n = null;
+            xh0Var.l("", false);
+            this.c.l("", false);
+            vg0Var.setImageDrawable(null);
         } else {
-            k62Var = new View(context);
-            k62Var.setLayoutParams(new ho9(-1, cn.M(56.0f)));
-            k62Var.setTag(-33024);
+            this.r = null;
+            this.n = charSequence;
+            this.f = user;
+            this.x = z;
+            setWillNotDraw(!z);
+            je0 je0Var = this.e;
+            TLRPC.User user2 = this.f;
+            if (user2 != null) {
+                je0Var.q(user2);
+                TLRPC.UserStatus userStatus = this.f.status;
+            } else {
+                CharSequence charSequence2 = this.n;
+                long j = this.h;
+                if (charSequence2 != null) {
+                    je0Var.j(j, charSequence2.toString(), null, null);
+                } else {
+                    je0Var.j(j, "#", null, null);
+                }
+            }
+            CharSequence charSequence3 = this.n;
+            if (charSequence3 != null) {
+                xh0Var.l(charSequence3, false);
+            } else {
+                TLRPC.User user3 = this.f;
+                xh0Var.l(user3 != null ? zfe.r(user3) : "", false);
+            }
+            setStatus(this.r);
+            TLRPC.User user4 = this.f;
+            if (user4 != null) {
+                vg0Var.g(user4, je0Var);
+            } else {
+                vg0Var.setImageDrawable(je0Var);
+            }
         }
-        return new en9(k62Var);
+        Utilities.e.b(new v02(this, e62Var, (byte) 13));
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.x) {
+            canvas.drawLine(qo6.a0 ? 0.0f : an.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(70.0f) : 0), getMeasuredHeight() - 1, ord.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(64.0f) + (this.x ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setCurrentId(int i) {
+        this.h = i;
+    }
+
+    public void setStatus(CharSequence charSequence) {
+        String str;
+        this.r = charSequence;
+        byte b = 0;
+        if (charSequence != null) {
+            this.c.l(charSequence, false);
+            return;
+        }
+        TLRPC.User user = this.f;
+        if (user != null) {
+            if (TextUtils.isEmpty(user.phone)) {
+                this.c.l(qo6.M0(2131747397, null), false);
+            } else if (this.s != this.f && (str = this.w) != null) {
+                this.c.l(str, false);
+            } else {
+                this.c.l("", false);
+                Utilities.e.b(new d62(this, b));
+            }
+        }
     }
 }

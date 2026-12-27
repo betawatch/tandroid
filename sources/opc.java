@@ -1,42 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class opc {
-    public final /* synthetic */ xpc a;
-    public final /* synthetic */ aqc b;
+public final class opc extends TLObject {
+    public String boost_url;
+    public int boosts;
+    public int current_level_boosts;
+    private int flags;
+    public int gift_boosts;
+    public int level;
+    public boolean my_boost;
+    public ArrayList<Integer> my_boost_slots;
+    public int next_level_boosts;
+    public l9c premium_audience;
+    public ArrayList<TL_stories.PrepaidGiveaway> prepaid_giveaways;
 
-    public opc(aqc aqcVar, xpc xpcVar) {
-        this.b = aqcVar;
-        this.a = xpcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "premium.boostsStatus";
     }
 
-    public final int a() {
-        return this.b.s.w;
-    }
-
-    public final void b(boolean z) {
-        aqc aqcVar = this.b;
-        qpc qpcVar = aqcVar.n;
-        if (z) {
-            zn9 adapter = qpcVar.getAdapter();
-            qnb qnbVar = aqcVar.w;
-            if (adapter == qnbVar) {
-                return;
-            } else {
-                qpcVar.setAdapter(qnbVar);
-            }
-        } else {
-            zn9 adapter2 = qpcVar.getAdapter();
-            zpc zpcVar = aqcVar.s;
-            if (adapter2 == zpcVar) {
-                return;
-            } else {
-                qpcVar.setAdapter(zpcVar);
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.my_boost = TLObject.hasFlag(readInt32, 4);
+        this.level = inputSerializedData.readInt32(z);
+        this.current_level_boosts = inputSerializedData.readInt32(z);
+        this.boosts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.gift_boosts = inputSerializedData.readInt32(z);
         }
-        if (qpcVar.getAdapter().b() > 0) {
-            aqcVar.r.h1(0, cn.M(58.0f) + (-qpcVar.getPaddingTop()) + aqcVar.I, false);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_level_boosts = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            int readInt322 = inputSerializedData.readInt32(z);
+            this.premium_audience = (l9c) TLObject.TLdeserialize("statsPercentValue", -875679776 != readInt322 ? null : new l9c(), inputSerializedData, readInt322, z);
+        }
+        this.boost_url = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.prepaid_giveaways = Vector.deserialize(inputSerializedData, new npc((byte) 0), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.my_boost_slots = Vector.deserializeInt(inputSerializedData, z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1230586490);
+        int flag = TLObject.setFlag(this.flags, 2, this.premium_audience != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.level);
+        outputSerializedData.writeInt32(this.current_level_boosts);
+        outputSerializedData.writeInt32(this.boosts);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.gift_boosts);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.next_level_boosts);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.premium_audience.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.boost_url);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.prepaid_giveaways);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serializeInt(outputSerializedData, this.my_boost_slots);
         }
     }
 }

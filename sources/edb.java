@@ -1,102 +1,100 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class edb extends FrameLayout {
-    public final aab a;
-    public final ddb b;
-    public final ddb c;
-    public final ddb d;
-    public boolean e;
-    public final z63 f;
-    public final RectF h;
+public final class edb extends Drawable {
+    public Drawable g;
+    public int h;
+    public int i;
+    public final Paint b = new Paint(1);
+    public final Shader[] c = new Shader[2];
+    public final Matrix d = new Matrix();
+    public final go e = new go(1.0f, new tcb((Object) this, (byte) 4), 0, 420, d93.h);
+    public final RectF f = new RectF();
+    public final boolean a = true;
 
-    public edb(Context context, z6c z6cVar, aab aabVar) {
-        super(context);
-        this.f = new z63((byte) 13);
-        this.h = new RectF();
-        this.a = aabVar;
-        ddb ddbVar = new ddb(context, z6cVar);
-        this.b = ddbVar;
-        ddb ddbVar2 = new ddb(context, z6cVar);
-        this.c = ddbVar2;
-        ddb ddbVar3 = new ddb(context, z6cVar);
-        this.d = ddbVar3;
-        addView(ddbVar, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(ddbVar2, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(ddbVar3, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-    }
-
-    public final void a(ucb ucbVar, float f, boolean z, ucb ucbVar2, float f2, boolean z2, ucb ucbVar3, float f3, boolean z3) {
-        aab aabVar = this.a;
-        ddb ddbVar = this.b;
-        if (ucbVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
-            }
-            ddbVar.setVisibility(0);
-            ddbVar.e(ucbVar.a, ucbVar.b, aabVar);
-            ddbVar.setTranslationY(cn.M(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            ddbVar.setVisibility(4);
-        }
-        ddb ddbVar2 = this.c;
-        if (ucbVar2 != null) {
-            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
-            ddbVar2.setVisibility(0);
-            ddbVar2.e(ucbVar2.a, ucbVar2.b, aabVar);
-            ddbVar2.setTranslationY(cn.M(36.0f) * max);
-            if (z2 && max <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new jm(ddbVar2, (byte) 2));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
-            }
-        } else {
-            ddbVar2.setVisibility(4);
-        }
-        ddb ddbVar3 = this.d;
-        if (ucbVar3 == null) {
-            ddbVar3.setVisibility(4);
+    public final void a(int i, int i2) {
+        if (this.h == i && this.i == i2) {
             return;
         }
-        float f4 = f3;
-        if (z3) {
-            f4 = Math.max(0.5f, f4);
+        Shader[] shaderArr = this.c;
+        shaderArr[0] = shaderArr[1];
+        if (this.a) {
+            float M = an.M(340.0f);
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new RadialGradient(0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        } else {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
         }
-        ddbVar3.setVisibility(0);
-        ddbVar3.e(ucbVar3.a, ucbVar3.b, aabVar);
-        ddbVar3.setTranslationY(cn.M(36.0f) * ((f4 - 0.5f) / 1.5f));
+        this.e.f(true, 0.0f);
+        invalidateSelf();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v28.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float width = getWidth();
-        float M = cn.M(8.0f);
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, width, M);
-        z63 z63Var = this.f;
-        z63Var.l(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - cn.M(8.0f), getWidth(), getHeight());
-        z63Var.l(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        rectF.right = rectF.width() + rectF.left;
+        int i = 0;
+        float f = this.e.f(false, 1.0f);
+        while (true) {
+            Shader[] shaderArr = this.c;
+            if (i >= shaderArr.length) {
+                break;
+            }
+            if (shaderArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.25d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.d;
+                    matrix.reset();
+                    if (this.a) {
+                        matrix.postTranslate(rectF.centerX(), an.M(145.0f));
+                    } else {
+                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+                    }
+                    shaderArr[i].setLocalMatrix(matrix);
+                    Shader shader = shaderArr[i];
+                    Paint paint = this.b;
+                    paint.setShader(shader);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+                }
+            }
+            i++;
+        }
+        if (this.g != null) {
+            canvas.save();
+            canvas.translate(rectF.centerX(), an.M(145.0f));
+            z9b.a(canvas, 0, this.g, rectF.width(), an.M(290.0f), 2.0f, 1.0f);
+            canvas.restore();
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(37.66f), TLObject.FLAG_30));
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

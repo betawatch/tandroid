@@ -1,26 +1,20 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z80 implements k68 {
+public final class z80 implements t68 {
     public static final z80 a = new z80();
-    public static final hj4 b = hj4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final hj4 c = hj4.c("reason");
-    public static final hj4 d = hj4.c("frames");
-    public static final hj4 e = hj4.c("causedBy");
-    public static final hj4 f = hj4.c("overflowCount");
+    public static final cj4 b = cj4.c("name");
+    public static final cj4 c = cj4.c("importance");
+    public static final cj4 d = cj4.c("frames");
 
-    @Override // la4
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        i43 i43Var = (i43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, ((sb0) i43Var).a);
-        sb0 sb0Var = (sb0) i43Var;
-        l68Var.a(c, sb0Var.b);
-        l68Var.a(d, sb0Var.c);
-        l68Var.a(e, sb0Var.d);
-        l68Var.e(f, sb0Var.e);
+        f43 f43Var = (f43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((sb0) f43Var).a);
+        sb0 sb0Var = (sb0) f43Var;
+        u68Var.e(c, sb0Var.b);
+        u68Var.a(d, sb0Var.c);
     }
 }

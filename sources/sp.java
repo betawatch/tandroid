@@ -1,49 +1,26 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sp extends tp {
-    public final /* synthetic */ byte b;
+public abstract class sp {
+    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
+    public static final qp b = new qp("alpha", (byte) 0);
+    public static final po c;
+    public static final qp d;
+    public static final qp e;
+    public static final po f;
+    public static final po g;
+    public static final po h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sp(String str, byte b) {
-        super(str, (byte) 1);
-        this.b = b;
-    }
-
-    @Override // tp
-    public final void b(int i, Object obj) {
-        switch (this.b) {
-            case 0:
-                ((Paint) obj).setAlpha(i);
-                break;
-            case 1:
-                ((Paint) obj).setColor(i);
-                break;
-            case 2:
-                ((Drawable) obj).setAlpha(i);
-                break;
-            default:
-                ((ShapeDrawable) obj).getPaint().setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Integer.valueOf(((Paint) obj).getAlpha());
-            case 1:
-                return Integer.valueOf(((Paint) obj).getColor());
-            case 2:
-                return Integer.valueOf(((Drawable) obj).getAlpha());
-            default:
-                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
-        }
+    static {
+        new qp("color", (byte) 1);
+        c = new po("currentAlpha", (byte) 1);
+        d = new qp("alpha", (byte) 2);
+        e = new qp("alpha", (byte) 3);
+        f = new po("animationProgress", (byte) 2);
+        g = new po("animationValue", (byte) 3);
+        h = new po("clipProgress", (byte) 4);
     }
 }

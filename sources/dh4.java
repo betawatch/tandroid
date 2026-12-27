@@ -1,24 +1,27 @@
 // default package
 
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class dh4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
+public final /* synthetic */ class dh4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qh4 b;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dh4)) {
-            return false;
-        }
-        dh4 dh4Var = (dh4) obj;
-        return this.a == dh4Var.a && this.b == dh4Var.b && this.d == dh4Var.d && TextUtils.equals(this.c, dh4Var.c);
+    public /* synthetic */ dh4(qh4 qh4Var, byte b) {
+        this.a = b;
+        this.b = qh4Var;
     }
 
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b * 7) + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qh4 qh4Var = this.b;
+        switch (b) {
+            case 0:
+                qh4Var.C();
+                break;
+            default:
+                qh4Var.requestLayout();
+                break;
+        }
     }
 }

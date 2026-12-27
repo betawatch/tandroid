@@ -1,34 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class mm3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public FrameLayout c;
-    public un9 d;
-    public bda e;
-    public int f;
-    public final /* synthetic */ nm3 h;
+public final /* synthetic */ class mm3 implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mm3(nm3 nm3Var, Context context) {
-        super(context);
-        this.h = nm3Var;
+    public /* synthetic */ mm3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        mm3 mm3Var;
-        super.setTranslationX(f);
-        nm3 nm3Var = this.h;
-        mm3[] mm3VarArr = nm3Var.f;
-        if (nm3Var.n && (mm3Var = mm3VarArr[0]) == this) {
-            nm3Var.e.j(Math.abs(mm3Var.getTranslationX()) / mm3VarArr[0].getMeasuredWidth(), mm3VarArr[1].f);
+    @Override // qhe
+    public final void a(Object obj) {
+        ArrayList<TLRPC.EmojiGroup> arrayList;
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                wm3 wm3Var = (wm3) ((View) obj);
+                wm3Var.invalidate();
+                wm3Var.H.setTextColor(i);
+                break;
+            default:
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
+                        i2++;
+                        pn.g(i).b(emojiGroup.icon_emoji_id, null);
+                    }
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,36 +1,12 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w7c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y7c b;
-
-    public /* synthetic */ w7c(y7c y7cVar, byte b) {
-        this.a = b;
-        this.b = y7cVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        y7c y7cVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y7cVar.a.setStyleMorphProgress(floatValue);
-                y7cVar.x = floatValue;
-                y7cVar.requestLayout();
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y7cVar.s = floatValue2;
-                y7cVar.x = floatValue2;
-                y7cVar.requestLayout();
-                y7cVar.invalidate();
-                break;
-        }
+public abstract class w7c extends TLObject {
+    public static w7c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (w7c) TLObject.TLdeserialize("SecurePasswordKdfAlgo", i != -2042159726 ? i != -1141711456 ? i != 4883767 ? null : new z7c() : new x7c() : new y7c(), inputSerializedData, i, z);
     }
 }

@@ -1,33 +1,19 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class m7g extends jyf {
-    public final /* synthetic */ y7g h;
+public final class m7g implements t68 {
+    public static final m7g a = new m7g();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m7g(y7g y7gVar) {
-        super((byte) 2);
-        this.h = y7gVar;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        y7g y7gVar = this.h;
-        qtf.a(i, y7gVar.r ? 1 : 0);
-        Object[] objArr = y7gVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class xue implements k68 {
-    public static final xue a = new xue();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xue extends AnimatorListenerAdapter {
+    public final /* synthetic */ yue a;
+
+    public xue(yue yueVar) {
+        this.a = yueVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator, boolean z) {
+        yue yueVar = this.a;
+        yueVar.e = yueVar.c;
+        yueVar.f = yueVar.d;
+        SecureRandom secureRandom = Utilities.b;
+        yueVar.c = an.M(12.0f) + secureRandom.nextInt(an.M(16.0f));
+        yueVar.d = an.M(12.0f) + secureRandom.nextInt(an.M(16.0f));
+        ValueAnimator valueAnimator = yueVar.b;
+        if (valueAnimator != null) {
+            valueAnimator.start();
         }
-        throw null;
     }
 }

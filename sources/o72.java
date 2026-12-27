@@ -1,27 +1,77 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.location.Location;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class o72 implements TextWatcher {
-    public final /* synthetic */ r72 a;
+public final /* synthetic */ class o72 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a82 b;
 
-    public o72(r72 r72Var) {
-        this.a = r72Var;
+    public /* synthetic */ o72(a82 a82Var, byte b) {
+        this.a = b;
+        this.b = a82Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.x0();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        Location location;
+        byte b = this.a;
+        a82 a82Var = this.b;
+        switch (b) {
+            case 0:
+            case 3:
+                a82Var.d0();
+                break;
+            case 1:
+                a82Var.r0();
+                break;
+            case 2:
+                double[] dArr = a82Var.d.C4;
+                a82Var.w0(dArr[0], dArr[1]);
+                break;
+            case 4:
+                a82Var.getClass();
+                an.h3(new o72(a82Var, (byte) 7));
+                break;
+            case 5:
+                yp6 yp6Var = a82Var.i0;
+                a82Var.s0();
+                if (!a82Var.F0) {
+                    mc5 mc5Var = a82Var.b0;
+                    if (mc5Var != null && (location = a82Var.D0) != null) {
+                        location.setLatitude(((cw5) mc5Var.d().b).a);
+                        a82Var.D0.setLongitude(((cw5) a82Var.b0.d().b).b);
+                    }
+                    yp6Var.L(a82Var.D0);
+                    yp6Var.H();
+                    break;
+                } else {
+                    a82Var.F0 = false;
+                    break;
+                }
+                break;
+            case 6:
+                View view = a82Var.g0;
+                if (view.getTag() == null) {
+                    view.animate().alpha(0.0f).setDuration(180L).start();
+                    break;
+                }
+                break;
+            case 7:
+                View view2 = a82Var.g0;
+                view2.setTag(1);
+                view2.animate().alpha(0.0f).setDuration(180L).start();
+                a82Var.s0();
+                break;
+            case 8:
+                a82Var.w0(0.0d, 0.0d);
+                break;
+            default:
+                a82Var.o();
+                a82Var.invalidate();
+                break;
+        }
     }
 }

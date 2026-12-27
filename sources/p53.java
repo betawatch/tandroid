@@ -1,18 +1,9 @@
 // default package
 
-import android.widget.LinearLayout;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class p53 extends LinearLayout implements w6c {
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.U6));
-        hashSet.add(Integer.valueOf(d7c.B6));
-    }
-
-    @Override // w6c
-    public final void updateColors() {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class p53 extends n53 {
+    public p53(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
     }
 }

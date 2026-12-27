@@ -1,67 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class pxf {
-    public s2g a(y2g y2gVar) {
-        s2g s2gVar;
-        s2g s2gVar2 = s2g.d;
-        synchronized (y2gVar) {
-            s2gVar = y2gVar.b;
-            if (s2gVar != s2gVar2) {
-                y2gVar.b = s2gVar2;
-            }
+public final class pxf implements t68 {
+    public static final pxf a = new pxf();
+
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return s2gVar;
-    }
-
-    public w2g b(y2g y2gVar) {
-        w2g w2gVar;
-        w2g w2gVar2 = w2g.c;
-        synchronized (y2gVar) {
-            w2gVar = y2gVar.c;
-            if (w2gVar != w2gVar2) {
-                y2gVar.c = w2gVar2;
-            }
-        }
-        return w2gVar;
-    }
-
-    public void c(w2g w2gVar, w2g w2gVar2) {
-        w2gVar.b = w2gVar2;
-    }
-
-    public void d(w2g w2gVar, Thread thread) {
-        w2gVar.a = thread;
-    }
-
-    public boolean e(y2g y2gVar, s2g s2gVar, s2g s2gVar2) {
-        synchronized (y2gVar) {
-            if (y2gVar.b != s2gVar) {
-                return false;
-            }
-            y2gVar.b = s2gVar2;
-            return true;
-        }
-    }
-
-    public boolean f(y2g y2gVar, Object obj, Object obj2) {
-        synchronized (y2gVar) {
-            if (y2gVar.a != obj) {
-                return false;
-            }
-            y2gVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean g(y2g y2gVar, w2g w2gVar, w2g w2gVar2) {
-        synchronized (y2gVar) {
-            if (y2gVar.c != w2gVar) {
-                return false;
-            }
-            y2gVar.c = w2gVar2;
-            return true;
-        }
+        throw null;
     }
 }

@@ -1,64 +1,19 @@
 // default package
 
-import android.util.Base64;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class nd0 {
-    public final String a;
-    public final byte[] b;
-    public final v29 c;
-
-    public nd0(String str, byte[] bArr, v29 v29Var) {
-        this.a = str;
-        this.b = bArr;
-        this.c = v29Var;
-    }
-
-    public static ma7 a() {
-        ma7 ma7Var = new ma7((byte) 8);
-        ma7Var.d = v29.a;
-        return ma7Var;
-    }
-
-    public final nd0 b(v29 v29Var) {
-        ma7 a = a();
-        a.r0(this.a);
-        if (v29Var == null) {
-            pod.j("Null priority");
-            return null;
-        }
-        a.d = v29Var;
-        a.c = this.b;
-        return a.o();
-    }
-
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (obj instanceof nd0) {
-            nd0 nd0Var = (nd0) obj;
-            if (this.a.equals(nd0Var.a) && Arrays.equals(this.b, nd0Var.b) && this.c.equals(nd0Var.c)) {
-                return true;
-            }
+        if (obj == null || nd0.class != obj.getClass()) {
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        byte[] bArr = this.b;
-        String encodeToString = bArr == null ? "" : Base64.encodeToString(bArr, 2);
-        StringBuilder sb = new StringBuilder("TransportContext(");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.c);
-        sb.append(", ");
-        return y50.k(sb, encodeToString, ")");
+        return 16337;
     }
 }

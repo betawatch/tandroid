@@ -1,142 +1,108 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qa2 extends ay8 {
-    public final /* synthetic */ ra2 J;
+public final class qa2 extends jo9 {
+    public final ArrayList r;
+    public final int s;
+    public final Context w;
+    public final /* synthetic */ ta2 x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qa2(ra2 ra2Var, Context context, int i, ma2 ma2Var, z6c z6cVar) {
-        super(context, i, ma2Var, z6cVar);
-        this.J = ra2Var;
-        ((ta2) ra2Var.e).O.getChildCount();
+    public qa2(ta2 ta2Var, Context context) {
+        this.x = ta2Var;
+        ArrayList arrayList = new ArrayList();
+        this.r = arrayList;
+        int i = mfe.w0;
+        this.s = i;
+        this.w = context;
+        arrayList.addAll(pi9.f(i).e());
     }
 
-    @Override // ay8
-    public final boolean f() {
-        ta2 ta2Var = (ta2) this.J.e;
-        t7c t7cVar = ta2Var.O;
-        View I = t7cVar.I(this);
-        vo9 W = I == null ? null : t7cVar.W(I);
-        if (W != null) {
-            int b = W.b();
-            int i = ta2Var.e0;
-            if (i == ta2Var.b0 && b == (ta2Var.I0 + i) - 1) {
-                return false;
+    @Override // wn9
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override // wn9
+    public final void G(oo9 oo9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override // jo9
+    public final int M(int i) {
+        if (i == 0 || i == 2) {
+            return 1;
+        }
+        return this.r.size();
+    }
+
+    @Override // jo9
+    public final Object O(int i, int i2) {
+        if (i != 0 && i2 >= 0) {
+            ArrayList arrayList = this.r;
+            if (i2 < arrayList.size()) {
+                return arrayList.get(i2);
             }
         }
-        return true;
+        return null;
     }
 
-    @Override // ay8
-    public final boolean g(ay8 ay8Var) {
-        int b;
-        ta2 ta2Var = (ta2) this.J.e;
-        t7c t7cVar = ta2Var.O;
-        View I = t7cVar.I(ay8Var);
-        vo9 W = I == null ? null : t7cVar.W(I);
-        if (W == null || (b = W.b()) == -1) {
-            return false;
-        }
-        return ta2Var.d0[b - ta2Var.I0];
+    @Override // jo9
+    public final View T(int i, View view) {
+        return null;
     }
 
-    @Override // ay8
-    public final void h(g10 g10Var, ActionMode actionMode) {
-        ta2 ta2Var = (ta2) this.J.e;
-        if (ta2Var.M && g10Var.isFocused() && g10Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                wx1.L6(menu, ((wx1) ta2Var.d.n1).h, false, true, true, true);
+    @Override // jo9
+    public final boolean V(int i, int i2, pp9 pp9Var) {
+        return (i == 0 || i == 2 || i2 >= this.r.size()) ? false : true;
+    }
+
+    @Override // jo9
+    public final void W(int i, int i2, pp9 pp9Var) {
+        if (pp9Var.f == 0) {
+            ki9 ki9Var = (ki9) pp9Var.a;
+            Object O = O(i, i2);
+            boolean z = true;
+            if (i == 1 && i2 == M(i) - 1) {
+                z = false;
+            }
+            if (O instanceof oi9) {
+                oi9 oi9Var = (oi9) O;
+                ki9Var.a(oi9Var, null, z);
+                ki9Var.d.a(this.x.Q.contains(Integer.valueOf(oi9Var.a)), false);
             }
         }
     }
 
-    @Override // ay8
-    public final void i(ay8 ay8Var, boolean z) {
-        int b;
-        ta2 ta2Var = (ta2) this.J.e;
-        if (z && ta2Var.r0 && !ta2Var.q0) {
-            Arrays.fill(ta2Var.d0, false);
-            for (int i = ta2Var.I0; i < ta2Var.I0 + ta2Var.e0; i++) {
-                vo9 N = ta2Var.O.N(i);
-                if (N != null) {
-                    View view = N.a;
-                    if (view instanceof ay8) {
-                        ((ay8) view).r.a(false, true);
-                    }
-                }
-            }
+    @Override // jo9, to9
+    public final void f() {
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        arrayList.addAll(pi9.f(this.s).e());
+        X(false);
+        this.x.d0();
+    }
+
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View ki9Var;
+        Context context = this.w;
+        if (i == 0) {
+            ki9Var = new ki9(this.x.c, context, false);
+        } else if (i != 1) {
+            ki9Var = new View(context);
+            ki9Var.setTag(-33024);
+        } else {
+            ki9Var = new View(context);
+            ki9Var.setLayoutParams(new bp9(-1, an.M(56.0f)));
+            ki9Var.setTag(-33024);
         }
-        super.i(ay8Var, z);
-        t7c t7cVar = ta2Var.O;
-        View I = t7cVar.I(ay8Var);
-        vo9 W = I == null ? null : t7cVar.W(I);
-        if (W != null && (b = W.b()) != -1) {
-            ta2Var.d0[b - ta2Var.I0] = z;
-        }
-        ta2Var.h0();
-    }
-
-    @Override // ay8
-    public final void j(boolean z) {
-        ta2 ta2Var = (ta2) this.J.e;
-        k93 k93Var = ta2.H1;
-        ta2Var.p0(this, z);
-    }
-
-    @Override // ay8
-    public final void k(ay8 ay8Var) {
-        ta2 ta2Var = (ta2) this.J.e;
-        k93 k93Var = ta2.H1;
-        ta2Var.q0(ay8Var);
-    }
-
-    @Override // ay8
-    public final void l(g10 g10Var) {
-        ((ta2) this.J.e).d.A0(g10Var, true);
-    }
-
-    @Override // ay8
-    public final boolean m(ArrayList arrayList) {
-        ta2 ta2Var = (ta2) this.J.e;
-        if (!arrayList.isEmpty()) {
-            ta2Var.O.getClass();
-            int U = RecyclerView.U(this) - ta2Var.I0;
-            if (U >= 0) {
-                g10 g10Var = this.d;
-                g10Var.getText().replace(g10Var.getSelectionStart(), g10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-                int i = U + 1;
-                while (!arrayList.isEmpty() && i < ta2Var.b0) {
-                    for (int length = ta2Var.c0.length - 1; length > i; length--) {
-                        CharSequence[] charSequenceArr = ta2Var.c0;
-                        charSequenceArr[length] = charSequenceArr[length - 1];
-                    }
-                    ta2Var.c0[i] = (CharSequence) arrayList.remove(0);
-                    ta2Var.e0++;
-                    i++;
-                }
-                ta2Var.C0();
-                ta2Var.z0 = (ta2Var.I0 + i) - 1;
-                ta2Var.O.setItemAnimator(ta2Var.P);
-                ta2Var.N.f();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // ay8
-    public final boolean p() {
-        return ((ta2) this.J.e).r0;
+        return new yn9(ki9Var);
     }
 }

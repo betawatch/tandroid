@@ -1,29 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ek6 {
-    public final bk6 a;
-    public final nxc b = new nxc(0.0f);
-    public final nxc c = new nxc(0.0f);
-    public final nxc d = new nxc(0.0f);
-    public final nxc e = new nxc(0.0f);
-    public final nxc f = new nxc(0.0f);
-    public final nxc g = new nxc(0.0f);
+public final class ek6 extends x1 {
+    public final ck6 a;
+    public boolean b;
+    public int c;
 
-    public ek6(fk6 fk6Var, bk6 bk6Var) {
-        this.a = bk6Var;
+    public ek6(ck6 ck6Var) {
+        this.a = ck6Var;
     }
 
-    public final void a(int i, boolean z) {
-        nxc nxcVar = this.c;
-        nxc nxcVar2 = this.b;
-        if (z) {
-            nxcVar2.c = i;
-            nxcVar.c = i > 0 ? 1.0f : 0.0f;
-        } else {
-            nxcVar2.d(i);
-            nxcVar.d(i > 0 ? 1.0f : 0.0f);
+    @Override // x1
+    public final boolean b(en0 en0Var) {
+        if (!(en0Var instanceof jk6)) {
+            return false;
         }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
+    }
+
+    @Override // x1
+    public final en0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // x1
+    public final zo2 h(cw3 cw3Var) {
+        if (cw3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return zo2.a(cw3Var.b);
     }
 }

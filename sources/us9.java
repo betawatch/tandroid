@@ -1,24 +1,36 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class us9 implements ybb, axc {
-    public final /* synthetic */ zt9 a;
+public final class us9 implements ws9 {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ x51 b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ krd d;
+    public final /* synthetic */ Runnable e;
 
-    public /* synthetic */ us9(zt9 zt9Var) {
-        this.a = zt9Var;
+    public us9(Runnable runnable, x51 x51Var, Context context, krd krdVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = x51Var;
+        this.c = context;
+        this.d = krdVar;
+        this.e = runnable2;
     }
 
-    @Override // ybb
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.q0(tL_starGiftUnique, j, z);
+    @Override // ws9
+    public final void f() {
+        an.i3(new ss9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
     }
 
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.v0((yrc) obj);
+    @Override // ws9
+    public final void j() {
+        an.i3(new wg9(this.a, this.b, (byte) 19), 200L);
+    }
+
+    @Override // ws9
+    public final void m() {
+        this.e.run();
     }
 }

@@ -1,18 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ncc extends ContextWrapper {
-    public static final Object a = null;
+public final class ncc extends x9c {
+    public v5c difference;
 
-    public static void a(Context context) {
-        if (context.getResources() instanceof occ) {
-            return;
-        }
-        context.getResources();
-        int i = fyc.a;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateLangPack";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.difference = v5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1442983757);
+        this.difference.serializeToStream(outputSerializedData);
     }
 }

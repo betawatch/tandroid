@@ -1,77 +1,31 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class y6c {
-    public String a = "";
-    public String b = "";
-    public String c = "";
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public float k;
-    public long l;
-    public long m;
-    public long n;
-    public boolean o;
-    public c7c p;
-    public b7c q;
-    public float r;
-    public ArrayList s;
-    public TLRPC.WallPaper t;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class y6c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public long client_id;
+    public int importers;
 
-    public final void a() {
-        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
-        uhd.e(this.a).delete();
-        uhd.e(this.b).delete();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "popularContact";
     }
 
-    public final String b() {
-        b7c b7cVar = this.q;
-        c7c c7cVar = this.p;
-        if (b7cVar == null) {
-            return y50.k(new StringBuilder(), c7cVar.a, "_owp");
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(c7cVar.a);
-        sb.append("_");
-        return bxb.j(sb, this.q.a, "_owp");
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.client_id = inputSerializedData.readInt64(z);
+        this.importers = inputSerializedData.readInt32(z);
     }
 
-    public final void c() {
-        try {
-            String b = b();
-            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("wall", this.a);
-            jSONObject.put("owall", this.b);
-            jSONObject.put("pColor", this.d);
-            jSONObject.put("pGrColor", this.e);
-            jSONObject.put("pGrColor2", this.f);
-            jSONObject.put("pGrColor3", this.g);
-            jSONObject.put("pGrAngle", this.h);
-            String str = this.c;
-            if (str == null) {
-                str = "";
-            }
-            jSONObject.put("wallSlug", str);
-            jSONObject.put("wBlur", this.i);
-            jSONObject.put("wMotion", this.j);
-            jSONObject.put("pIntensity", this.k);
-            edit.putString(b, jSONObject.toString());
-            edit.commit();
-        } catch (Throwable th) {
-            rk4.g(th, true);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1558266229);
+        outputSerializedData.writeInt64(this.client_id);
+        outputSerializedData.writeInt32(this.importers);
     }
 }

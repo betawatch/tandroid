@@ -1,57 +1,43 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xzd extends dzd {
-    public final transient ryd r;
-    public final transient Object[] s;
-    public final transient int w;
-
-    public xzd(ryd rydVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = rydVar;
-        this.s = objArr;
-        this.w = i;
+public enum xzd extends u0e {
+    public xzd() {
+        super("CommentEndBang", 49);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        uxd uxdVar = eydVar.n;
+        char d = in1Var.d();
+        tzd tzdVar = u0e.n0;
+        if (d == 0) {
+            eydVar.m(this);
+            StringBuilder sb = uxdVar.e;
+            sb.append("--!");
+            sb.append((char) 65533);
+            eydVar.c = tzdVar;
+            return;
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        dyd dydVar = this.n;
-        if (dydVar == null) {
-            dydVar = new tzd(this);
-            this.n = dydVar;
+        if (d == '-') {
+            uxdVar.e.append("--!");
+            eydVar.c = u0e.o0;
+            return;
         }
-        return dydVar.listIterator(0);
-    }
-
-    @Override // vqd
-    public final int p(Object[] objArr) {
-        dyd dydVar = this.n;
-        if (dydVar == null) {
-            dydVar = new tzd(this);
-            this.n = dydVar;
+        pyd pydVar = u0e.a;
+        if (d == '>') {
+            eydVar.i();
+            eydVar.c = pydVar;
+        } else if (d == 65535) {
+            eydVar.l(this);
+            eydVar.i();
+            eydVar.c = pydVar;
+        } else {
+            StringBuilder sb2 = uxdVar.e;
+            sb2.append("--!");
+            sb2.append(d);
+            eydVar.c = tzdVar;
         }
-        return dydVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
     }
 }

@@ -1,27 +1,51 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class fj0 extends BasePendingResult implements gj0 {
-    public final zp o;
-    public final bq p;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zp6 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fj0(bq bqVar, itd itdVar) {
-        super(itdVar);
-        rjf.i(itdVar, "GoogleApiClient must not be null");
-        rjf.i(bqVar, "Api must not be null");
-        this.o = bqVar.b;
-        this.p = bqVar;
+    public /* synthetic */ fj0(zp6 zp6Var, String str, byte b) {
+        this.a = b;
+        this.b = zp6Var;
+        this.c = str;
     }
 
-    public abstract void n(vb5 vb5Var);
-
-    public final void o(Status status) {
-        rjf.a("Failed result must not be success", !status.b());
-        a(d(status));
+    @Override // java.lang.Runnable
+    public final void run() {
+        Locale locale;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                zp6 zp6Var = this.b;
+                String str = this.c;
+                zp6Var.getClass();
+                an.h3(new fj0(zp6Var, str, b));
+                break;
+            default:
+                zp6 zp6Var2 = this.b;
+                String str2 = this.c;
+                Locale locale2 = null;
+                zp6Var2.r = null;
+                int i = zp6Var2.s + 1;
+                zp6Var2.s = i;
+                Locale locale3 = qo6.D0().y;
+                if (zp6Var2.d) {
+                    if (locale3.getLanguage().contains("en")) {
+                        locale = locale3;
+                        Utilities.e.b(new tk7((Object) zp6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+                        break;
+                    } else {
+                        locale2 = Locale.US;
+                    }
+                }
+                locale = locale2;
+                Utilities.e.b(new tk7((Object) zp6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+        }
     }
 }

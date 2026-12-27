@@ -1,39 +1,63 @@
 // default package
 
-import android.text.TextUtils;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class pb7 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class pb7 implements y97 {
+    public final tb7 a;
 
-    public pb7(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    public pb7(tb7 tb7Var) {
+        this.a = tb7Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof pb7)) {
+        if (obj == null || obj.getClass() != pb7.class) {
             return false;
         }
-        pb7 pb7Var = (pb7) obj;
-        int i = pb7Var.c;
-        String str = pb7Var.a;
-        int i2 = pb7Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+        return Objects.equals(this.a, ((pb7) obj).a);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return Objects.hash(this.a);
+    }
+
+    @Override // y97
+    public final void e() {
+    }
+
+    @Override // y97
+    public final void b(int i) {
+    }
+
+    @Override // y97
+    public final void a(int i, vra vraVar) {
+    }
+
+    @Override // y97
+    public final void d(int i, rf6 rf6Var) {
+    }
+
+    @Override // y97
+    public final void f(int i, vw8 vw8Var) {
+    }
+
+    @Override // y97
+    public final void h(int i, usa usaVar) {
+    }
+
+    @Override // y97
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // y97
+    public final void i(int i, gx8 gx8Var, vw8 vw8Var, boolean z, boolean z2) {
+    }
+
+    @Override // y97
+    public final void j(int i, rsa rsaVar, boolean z, boolean z2, int i2) {
     }
 }

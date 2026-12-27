@@ -1,301 +1,170 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.tlgen.TLMethod_wallet_getNfts;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
 public final class pe5 {
-    public String e;
-    public boolean g;
-    public boolean h;
-    public boolean i;
+    public final String a;
+    public final long b;
+    public final byte[] c;
+    public final byte[] d;
+    public final int e;
+    public pe5 f;
+    public List g;
+    public TL_wallet.WalletOnchainGiftAction h;
+    public TL_stars.StarGift i;
     public boolean j;
-    public boolean k;
+    public pgc k;
     public long l;
-    public String m;
-    public final /* synthetic */ c o;
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public String f = "";
-    public int n = -1;
+    public volatile boolean m;
 
-    public pe5(c cVar) {
-        this.o = cVar;
-        this.e = cVar.A();
+    public pe5(String str, long j, byte[] bArr, byte[] bArr2, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = bArr;
+        this.d = bArr2;
+        this.e = i;
     }
 
-    public final void a() {
-        if (this.n >= 0) {
-            ConnectionsManager.getInstance(this.o.a).cancelRequest(this.n, true);
-            this.n = -1;
-        }
-        if (this.j) {
-            this.g = false;
-            this.h = false;
-        }
-        this.j = false;
-        this.i = false;
-        this.k = false;
-    }
-
-    public final void b() {
-        a();
-        this.a.clear();
-        this.b.clear();
-        this.c.clear();
-        this.f = "";
-        this.g = false;
-        this.h = false;
-        this.m = null;
-        h();
-    }
-
-    public final boolean c(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
+    public static pe5 a(toc tocVar) {
+        byte[] bArr;
+        int[] iArr;
+        soc socVar = tocVar.init_state;
+        cy6 cy6Var = null;
+        if (socVar != null) {
+            byte[] bArr2 = socVar.code;
+            byte[] bArr3 = socVar.data;
+            cy6 b = (bArr2 == null || bArr2.length <= 0) ? null : q9h.b(bArr2);
+            if (bArr3 != null && bArr3.length > 0) {
+                cy6Var = q9h.b(bArr3);
+            }
+            ArrayList arrayList = new ArrayList();
+            w0e w0eVar = new w0e();
+            arrayList.add(w0eVar);
+            ArrayList arrayList2 = new ArrayList();
+            if (b != null) {
+                arrayList2.add(Integer.valueOf(q9h.a(arrayList, b)));
+            }
+            if (cy6Var != null) {
+                arrayList2.add(Integer.valueOf(q9h.a(arrayList, cy6Var)));
+            }
+            w0eVar.c = new byte[]{(byte) ((((b != null ? 4 : 0) | (cy6Var != null ? 2 : 0)) << 3) | 4)};
+            w0eVar.d = new int[arrayList2.size()];
             int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (c.b(((TL_wallet.nftItem) obj).address, str)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void d() {
-        if (this.j) {
-            this.k = true;
-        } else {
-            a();
-            g(true);
-        }
-    }
-
-    public final boolean e(String str) {
-        TL_wallet.nftItem nftitem;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-            if (!wallettransaction.failed && (nftitem = wallettransaction.nft) != null && c.b(nftitem.address, str)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void f() {
-        if (this.i || this.g) {
-            return;
-        }
-        g(!this.h);
-    }
-
-    public final void g(final boolean z) {
-        if (TextUtils.isEmpty(this.e)) {
-            return;
-        }
-        TLMethod_wallet_getNfts tLMethod_wallet_getNfts = new TLMethod_wallet_getNfts();
-        String str = z ? "" : this.f;
-        tLMethod_wallet_getNfts.offset = str;
-        tLMethod_wallet_getNfts.limit = TextUtils.isEmpty(str) ? 5 : 20;
-        this.i = true;
-        this.j = z;
-        this.m = null;
-        h();
-        final long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.n = ConnectionsManager.getInstance(this.o.a).sendRequestTyped(tLMethod_wallet_getNfts, new oc((byte) 0), new vwc() { // from class: oe5
-            @Override // vwc
-            public final void a(Object obj, Object obj2) {
-                TL_wallet.nftItems nftitems = (TL_wallet.nftItems) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                pe5 pe5Var = pe5.this;
-                ArrayList arrayList = pe5Var.b;
-                ArrayList arrayList2 = pe5Var.c;
-                pe5Var.n = -1;
-                pe5Var.j = false;
-                pe5Var.i = false;
-                boolean z2 = z;
-                if (nftitems != null) {
-                    if (z2) {
-                        arrayList.clear();
-                        pe5Var.l = elapsedRealtime;
-                    }
-                    ArrayList<TL_wallet.nftItem> arrayList3 = nftitems.items;
-                    int size = arrayList3.size();
-                    int i = 0;
-                    while (i < size) {
-                        TL_wallet.nftItem nftitem = arrayList3.get(i);
-                        i++;
-                        TL_wallet.nftItem nftitem2 = nftitem;
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= arrayList.size()) {
-                                arrayList.add(nftitem2);
-                                break;
-                            } else {
-                                if (c.b(((TL_wallet.nftItem) arrayList.get(i2)).address, nftitem2.address)) {
-                                    arrayList.set(i2, nftitem2);
-                                    break;
-                                }
-                                i2++;
-                            }
-                        }
-                    }
-                    String str2 = nftitems.next_offset;
-                    pe5Var.f = str2;
-                    boolean isEmpty = TextUtils.isEmpty(str2);
-                    pe5Var.g = isEmpty;
-                    pe5Var.h = true;
-                    if (isEmpty) {
-                        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
-                            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) arrayList2.get(size2);
-                            if (!wallettransaction.pending && !wallettransaction.failed) {
-                                String str3 = wallettransaction.nft.address;
-                                int size3 = arrayList.size();
-                                int i3 = 0;
-                                while (true) {
-                                    if (i3 >= size3) {
-                                        arrayList2.remove(size2);
-                                        break;
-                                    }
-                                    Object obj3 = arrayList.get(i3);
-                                    i3++;
-                                    if (c.b(((TL_wallet.nftItem) obj3).address, str3)) {
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    pe5Var.k();
-                } else {
-                    if (z2) {
-                        pe5Var.g = false;
-                        pe5Var.h = false;
-                    }
-                    pe5Var.m = tL_error == null ? "Could not load collectibles" : tL_error.text;
-                }
-                if (pe5Var.k) {
-                    pe5Var.k = false;
-                    pe5Var.d();
-                    if (pe5Var.i) {
-                        return;
-                    }
-                }
-                pe5Var.h();
-            }
-        });
-    }
-
-    public final void h() {
-        ArrayList arrayList = new ArrayList(this.d);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void i(TL_wallet.walletTransaction wallettransaction) {
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((TL_wallet.walletTransaction) obj) == wallettransaction) {
-                if (wallettransaction.failed) {
-                    String str = wallettransaction.nft.address;
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= size2) {
-                            arrayList2.add(0, wallettransaction.nft);
-                            break;
-                        }
-                        Object obj2 = arrayList2.get(i2);
-                        i2++;
-                        if (c.b(((TL_wallet.nftItem) obj2).address, str)) {
-                            break;
-                        }
-                    }
-                }
-                k();
-                h();
-                return;
-            }
-        }
-    }
-
-    public final void j(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (tL_starGiftUnique == null || TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-            return;
-        }
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        boolean z = false;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-            TL_stars.StarGift starGift = nftitem.gift;
-            if ((starGift instanceof TL_stars.TL_starGiftUnique) && starGift != tL_starGiftUnique && TextUtils.equals(((TL_stars.TL_starGiftUnique) starGift).slug, tL_starGiftUnique.slug)) {
-                c.T(nftitem.gift, tL_starGiftUnique);
-                nftitem.gift = tL_starGiftUnique;
-                z = true;
-            }
-        }
-        if (z) {
-            h();
-        }
-    }
-
-    public final void k() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        ArrayList arrayList2 = this.b;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-            ArrayList arrayList3 = this.c;
-            int size2 = arrayList3.size();
-            int i2 = 0;
             while (true) {
-                if (i2 >= size2) {
-                    arrayList.add(nftitem);
+                iArr = w0eVar.d;
+                if (i >= iArr.length) {
                     break;
                 }
-                Object obj2 = arrayList3.get(i2);
+                iArr[i] = ((Integer) arrayList2.get(i)).intValue();
+                i++;
+            }
+            w0eVar.a = iArr.length;
+            w0eVar.b = 1;
+            int size = arrayList.size();
+            int i2 = 1;
+            while (i2 < 4 && (size >>> (i2 << 3)) != 0) {
                 i2++;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
-                if (wallettransaction.failed || !c.b(wallettransaction.nft.address, nftitem.address)) {
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (i4 < size2) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                w0e w0eVar2 = (w0e) obj;
+                i3 += (w0eVar2.d.length * i2) + w0eVar2.c.length + 2;
+            }
+            int i5 = 1;
+            while (i5 < 4 && (i3 >>> (i5 << 3)) != 0) {
+                i5++;
+            }
+            int max = Math.max(1, i5);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            q9h.d(byteArrayOutputStream, -1242653582, 4);
+            byteArrayOutputStream.write(i2 | 64);
+            byteArrayOutputStream.write(max);
+            q9h.d(byteArrayOutputStream, arrayList.size(), i2);
+            q9h.d(byteArrayOutputStream, 1, i2);
+            q9h.d(byteArrayOutputStream, 0, i2);
+            q9h.d(byteArrayOutputStream, i3, max);
+            q9h.d(byteArrayOutputStream, 0, i2);
+            int size3 = arrayList.size();
+            int i6 = 0;
+            while (i6 < size3) {
+                Object obj2 = arrayList.get(i6);
+                i6++;
+                w0e w0eVar3 = (w0e) obj2;
+                byteArrayOutputStream.write(w0eVar3.a);
+                byteArrayOutputStream.write(w0eVar3.b);
+                byte[] bArr4 = w0eVar3.c;
+                byteArrayOutputStream.write(bArr4, 0, bArr4.length);
+                for (int i7 : w0eVar3.d) {
+                    q9h.d(byteArrayOutputStream, i7, i2);
                 }
             }
+            byte[] byteArray = byteArrayOutputStream.toByteArray();
+            if (q9h.a == null) {
+                int[] iArr2 = new int[256];
+                for (int i8 = 0; i8 < 256; i8++) {
+                    int i9 = i8;
+                    for (int i10 = 0; i10 < 8; i10++) {
+                        int i11 = i9 & 1;
+                        i9 >>>= 1;
+                        if (i11 != 0) {
+                            i9 ^= -2097792136;
+                        }
+                    }
+                    iArr2[i8] = i9;
+                }
+                q9h.a = iArr2;
+            }
+            int i12 = -1;
+            for (byte b2 : byteArray) {
+                i12 = (i12 >>> 8) ^ q9h.a[(b2 ^ i12) & e38.d4];
+            }
+            int i13 = ~i12;
+            byte[] bArr5 = new byte[byteArray.length + 4];
+            System.arraycopy(byteArray, 0, bArr5, 0, byteArray.length);
+            bArr5[byteArray.length] = (byte) i13;
+            bArr5[byteArray.length + 1] = (byte) (i13 >>> 8);
+            bArr5[byteArray.length + 2] = (byte) (i13 >>> 16);
+            bArr5[byteArray.length + 3] = (byte) (i13 >>> 24);
+            bArr = bArr5;
+        } else {
+            bArr = null;
         }
+        return new pe5(tocVar.destination, tocVar.value, tocVar.body, bArr, tocVar.mode);
+    }
+
+    public static pe5 b(ArrayList arrayList) {
+        if (arrayList == null || arrayList.isEmpty() || arrayList.size() > 255) {
+            po6.j("Invalid prepared message count");
+            return null;
+        }
+        if (arrayList.size() == 1) {
+            return a((toc) arrayList.get(0));
+        }
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            pe5 a = a((toc) obj);
+            arrayList2.add(a);
+            j += a.b;
+        }
+        pe5 pe5Var = (pe5) arrayList2.get(0);
+        pe5 pe5Var2 = new pe5(pe5Var.a, j, pe5Var.c, pe5Var.d, pe5Var.e);
+        pe5Var2.g = DesugarCollections.unmodifiableList(arrayList2);
+        return pe5Var2;
     }
 }

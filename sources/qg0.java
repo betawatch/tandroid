@@ -1,42 +1,38 @@
 // default package
 
-import android.graphics.drawable.GradientDrawable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract /* synthetic */ class qg0 {
-    public static final /* synthetic */ int[] a;
+public final /* synthetic */ class qg0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t35 b;
+    public final /* synthetic */ Object c;
 
-    static {
-        int[] iArr = new int[GradientDrawable.Orientation.values().length];
-        a = iArr;
-        try {
-            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
+    public /* synthetic */ qg0(t35 t35Var, Object obj, byte b) {
+        this.a = b;
+        this.b = t35Var;
+        this.c = obj;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        t35 t35Var = this.b;
+        switch (b) {
+            case 0:
+                if (t35Var.a == 0) {
+                    t35Var.t(obj);
+                    break;
+                }
+                break;
+            default:
+                int i = t35Var.a - 1;
+                t35Var.a = i;
+                if (i == 0) {
+                    t35Var.t(obj);
+                    break;
+                }
+                break;
         }
     }
 }

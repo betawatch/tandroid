@@ -1,141 +1,43 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class jqb implements at3 {
-    public final long H;
-    public int I;
-    public boolean J;
-    public long K;
-    public final hqb a;
-    public float[] b;
-    public int c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final long h;
-    public final Long n;
-    public final long[] r;
-    public final long[] s;
-    public final AtomicBoolean w;
-    public long x;
-    public final float[] y;
+public final /* synthetic */ class jqb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qqb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
 
-    public jqb(hqb hqbVar, float[] fArr, long j, long j2, long j3, Long l, long j4, long[] jArr, long[] jArr2, AtomicBoolean atomicBoolean) {
-        this.K = Long.MAX_VALUE;
-        this.a = hqbVar;
-        this.b = fArr;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.n = l;
-        this.h = j4;
-        this.r = jArr;
-        this.s = jArr2;
-        this.w = atomicBoolean;
-        this.H = j3 - 2000;
-        this.y = l == null ? new float[64000] : null;
-        if (l != null) {
-            this.J = true;
-            this.K = Math.max(0L, ((l.longValue() + 1500) - j) << 4);
-        }
+    public /* synthetic */ jqb(qqb qqbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = qqbVar;
+        this.c = f;
+        this.d = f2;
     }
 
-    public final void a(boolean z) {
-        int i;
-        if (this.J) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        qqb qqbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qqbVar.setScrollY((int) an.V1(f2, 0.0f, floatValue));
+                pqb pqbVar = qqbVar.e0;
+                pqbVar.x = an.V1(f, 0.0f, floatValue);
+                pqbVar.invalidate();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qqbVar.setScrollY((int) an.V1(f2, Math.min((qqbVar.getMeasuredHeight() - qqbVar.x0) - an.M(64.0f), qqbVar.u0.getBottom() - qqbVar.getMeasuredHeight()), floatValue2));
+                pqb pqbVar2 = qqbVar.e0;
+                pqbVar2.x = an.V1(f, 1.0f, floatValue2);
+                pqbVar2.invalidate();
+                break;
         }
-        this.J = true;
-        long j = this.x / 16;
-        long j2 = this.d;
-        long j3 = j + j2;
-        long[] jArr = this.s;
-        if (z && j3 < this.h - 1000) {
-            jArr[0] = j3;
-        }
-        long j4 = jArr[0];
-        long j5 = this.f;
-        if (j4 > 2000 + j5) {
-            Long l = this.n;
-            if (l != null) {
-                j4 = l.longValue();
-            } else {
-                j4 = (this.y == null || (i = this.I) <= 0) ? j5 : (rqb.p(0, i, r13) / 16) + this.H;
-            }
-        }
-        long max = Math.max(this.e, Math.min(j3, j4));
-        this.r[0] = max;
-        this.K = Math.max(0L, ((max + 1500) - j2) << 4);
-    }
-
-    public final void b(int i, int i2, float[] fArr) {
-        float[] fArr2 = this.y;
-        if (fArr2 == null || this.J) {
-            return;
-        }
-        long j = this.x;
-        long j2 = (this.H - this.d) << 4;
-        long length = fArr2.length + j2;
-        long max = Math.max(j, j2);
-        long j3 = i2 + j;
-        long min = Math.min(j3, length);
-        if (min > max) {
-            int i3 = i + ((int) (max - j));
-            int i4 = (int) (max - j2);
-            int i5 = (int) (min - max);
-            System.arraycopy(fArr, i3, fArr2, i4, i5);
-            this.I = Math.max(this.I, i4 + i5);
-        }
-        if (j3 >= length) {
-            a(false);
-        }
-    }
-
-    @Override // at3
-    public final int c(int i, int i2, float[] fArr) {
-        int i3;
-        if (!this.w.get()) {
-            long j = this.x;
-            long j2 = this.K;
-            if (j < j2) {
-                int min = (int) Math.min(i2, j2 - j);
-                float[] fArr2 = this.b;
-                if (fArr2 != null && (i3 = this.c) < fArr2.length) {
-                    int min2 = Math.min(min, fArr2.length - i3);
-                    System.arraycopy(this.b, this.c, fArr, i, min2);
-                    int i4 = this.c + min2;
-                    this.c = i4;
-                    if (i4 >= this.b.length) {
-                        this.b = null;
-                    }
-                    b(i, min2, fArr);
-                    this.x += min2;
-                    return min2;
-                }
-                int c = this.a.c(i, min, fArr);
-                if (c <= 0) {
-                    a(true);
-                    return 0;
-                }
-                b(i, c, fArr);
-                long j3 = this.x + c;
-                this.x = j3;
-                long j4 = this.K;
-                if (j3 <= j4) {
-                    return c;
-                }
-                this.x = j4;
-                return Math.max(0, c - ((int) (j3 - j4)));
-            }
-        }
-        return 0;
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
     }
 }

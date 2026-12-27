@@ -1,51 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gyd extends myd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ myd w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gyd(myd mydVar, int i, int i2) {
-        super((byte) 3);
-        this.w = mydVar;
-        this.r = i;
-        this.s = i2;
+public enum gyd extends u0e {
+    public gyd() {
+        super("RcdataLessthanSign", 10);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        oxf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // vqd
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override // vqd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // vqd
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // myd, java.util.List
-    /* renamed from: z */
-    public final myd subList(int i, int i2) {
-        oxf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        if (in1Var.m('/')) {
+            eydVar.e();
+            eydVar.a(u0e.w);
+            return;
+        }
+        if (in1Var.o() && eydVar.o != null) {
+            String str = "</" + eydVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (in1Var.p(lowerCase) <= -1 && in1Var.p(upperCase) <= -1) {
+                zxd d = eydVar.d(false);
+                String str2 = eydVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                eydVar.i = d;
+                eydVar.k();
+                in1Var.q();
+                eydVar.c = u0e.a;
+                return;
+            }
+        }
+        eydVar.h("<");
+        eydVar.c = u0e.c;
     }
 }

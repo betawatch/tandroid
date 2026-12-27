@@ -1,82 +1,35 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mhd implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class mhd extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public int limit;
+    public int msg_id;
+    public String offset;
 
-    public /* synthetic */ mhd(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (spc) TLObject.TLdeserialize("stats.publicForwards", -1828487648 != i ? null : new spc(), inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                nhd nhdVar = (nhd) obj;
-                EditText editText = nhdVar.a;
-                TextView[] textViewArr = nhdVar.R;
-                TextView textView = textViewArr[i];
-                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                    String charSequence = textViewArr[i].getText().toString();
-                    editText.setText(charSequence);
-                    editText.setSelection(charSequence.length());
-                    nhdVar.a();
-                    nhdVar.a();
-                    Runnable runnable = nhdVar.r;
-                    if (runnable != null) {
-                        editText.post(runnable);
-                        break;
-                    }
-                }
-                break;
-            default:
-                luc lucVar = (luc) obj;
-                int i2 = lucVar.b.i.q;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        File g = a.a.g();
-                        if (g != null) {
-                            cn.w2(g, "Telegram.apk", "application/vnd.android.package-archive", lucVar.d, null, false);
-                            break;
-                        }
-                    } else {
-                        ((ApplicationLoaderImpl) a.a).getClass();
-                        kk0 e = kk0.e();
-                        if (e.j) {
-                            HttpGetFileTask httpGetFileTask = e.l;
-                            if (httpGetFileTask != null) {
-                                httpGetFileTask.cancel(false);
-                            }
-                            e.j = false;
-                            v28.e().k(v28.Z4, new Object[0]);
-                        }
-                        lucVar.updateAppUpdateViews(i, true);
-                        break;
-                    }
-                } else {
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    kk0.e().b(false);
-                    lucVar.updateAppUpdateViews(i, true);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stats.getMessagePublicForwards";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1595212100);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

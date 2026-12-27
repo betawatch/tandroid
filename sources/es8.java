@@ -1,17 +1,51 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class es8 extends ty6 {
-    public final /* synthetic */ PhotoViewer O;
+public final class es8 extends xme {
+    private final Path w0;
+    public final to0 x0;
+    public final /* synthetic */ PhotoViewer y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public es8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, d17 d17Var) {
-        super(context, i, bitmap, bitmap2, i2, d17Var);
-        this.O = photoViewer;
+    public es8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.y0 = photoViewer;
+        this.w0 = new Path();
+        this.x0 = new to0(photoViewer.f0, this, 0, false);
+    }
+
+    @Override // xme
+    public final void c(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        float f = -getX();
+        PhotoViewer photoViewer = this.y0;
+        canvas.translate(f - photoViewer.b8.getX(), (-getY()) - photoViewer.b8.getY());
+        photoViewer.Q(canvas, this.x0, -14803426, 855638016, false, true, false);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b;
+        if (pxa.X && ((b = this.y0.p4) == 1 || b == 2 || b == 3)) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.y0.i0.invalidate();
+        }
     }
 }

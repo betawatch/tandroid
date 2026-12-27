@@ -1,59 +1,29 @@
 // default package
 
-import android.content.Context;
-import java.nio.ByteBuffer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class v0d extends ii3 {
-    public final /* synthetic */ a1d d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class v0d extends TLMethod {
+    public TLRPC.InputUser id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v0d(a1d a1dVar, Context context) {
-        super(context);
-        this.d = a1dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
-    @Override // ii3
-    public final uf3 d(Context context) {
-        u50 u50Var = new u50(context, (byte) 2);
-        w2a w2aVar = new w2a();
-        w2aVar.f = this.d;
-        yx4 yx4Var = new yx4();
-        yx4Var.d = new float[0];
-        yx4Var.e = (byte) 3;
-        yx4Var.c = new float[513];
-        yx4Var.a = new float[1024];
-        yx4Var.b = new float[1024];
-        int[] iArr = new int[1024];
-        yx4Var.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = yx4Var.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
-        }
-        yx4Var.g = new float[1024];
-        yx4Var.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            yx4Var.g[i4] = (float) Math.sin(d);
-            yx4Var.h[i4] = (float) Math.cos(d);
-        }
-        w2aVar.c = yx4Var;
-        w2aVar.d = new float[1024];
-        w2aVar.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
-        w2aVar.e = allocateDirect;
-        allocateDirect.position(0);
-        u50Var.d = new z63(new h50[]{new pl1(w2aVar)});
-        return u50Var.b();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.acceptContact";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-130964977);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

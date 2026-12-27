@@ -1,76 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fie {
-    public static final fie b = new fie(0);
-    public static final fie c = new fie(1);
-    public static final fie d = new fie(2);
-    public static final fie e = new fie(3);
-    public static final fie f = new fie(4);
-    public static final fie g = new fie(5);
-    public static final fie h = new fie(6);
-    public static final fie i = new fie(7);
-    public final /* synthetic */ byte a;
+public final class fie implements fha {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-    public /* synthetic */ fie(byte b2) {
-        this.a = b2;
+    public fie(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = y1h.a(j3 - j2, j);
     }
 
-    public final boolean a(int i2) {
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                        }
-                }
-                break;
-            case 2:
-                if (u9e.b(i2) != 0) {
-                    break;
-                }
-                break;
-            case 3:
-                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : ibf.e : ibf.d : ibf.c : ibf.b) != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
-                    break;
-                }
-            case 5:
-                switch (i2) {
-                }
-            case 6:
-                switch (i2) {
-                }
-            default:
-                if (i2 == 0 || i2 == 1) {
-                    break;
-                }
-        }
+    @Override // fha
+    public final long a() {
+        return this.e;
+    }
+
+    @Override // fha
+    public final long b() {
+        return this.d;
+    }
+
+    @Override // aha
+    public final boolean c() {
         return true;
+    }
+
+    @Override // aha
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // aha
+    public final zga e(long j) {
+        long[] jArr = this.a;
+        int f = ghe.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        cha chaVar = new cha(j2, jArr2[f]);
+        if (j2 >= j || f == jArr.length - 1) {
+            return new zga(chaVar, chaVar);
+        }
+        int i = f + 1;
+        return new zga(chaVar, new cha(jArr[i], jArr2[i]));
+    }
+
+    @Override // fha
+    public final long f(long j) {
+        return this.a[ghe.f(this.b, j, true)];
+    }
+
+    @Override // fha
+    public final int g() {
+        return this.f;
+    }
+
+    @Override // aha
+    public final long h() {
+        return this.c;
     }
 }

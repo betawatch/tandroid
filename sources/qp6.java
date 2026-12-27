@@ -1,26 +1,36 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qp6 implements InputFilter {
-    public final /* synthetic */ byte a;
+public final class qp6 extends s1b {
+    public final /* synthetic */ xp6 n2;
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
-                }
-                return null;
-            default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qp6(xp6 xp6Var, Context context, k1b k1bVar, xp6 xp6Var2, pp6 pp6Var, krd krdVar) {
+        super(context, 0L, k1bVar, 0, null, null, null, 8, 0, xp6Var2, pp6Var, 0, krdVar, null);
+        this.n2 = xp6Var;
+    }
+
+    @Override // s1b
+    public final boolean I() {
+        return true;
+    }
+
+    @Override // s1b
+    public final int O0() {
+        return 32;
+    }
+
+    @Override // s1b
+    public final int f1() {
+        return 3;
+    }
+
+    @Override // s1b
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.n2.W0;
     }
 }

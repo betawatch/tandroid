@@ -1,60 +1,19 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class h4g extends y2g implements RunnableFuture {
-    public volatile eqc n;
+public final class h4g implements t68 {
+    public static final h4g a = new h4g();
 
-    public h4g(Callable callable) {
-        this.n = new eqc(this, callable);
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
-    @Override // y2g
-    public final String a() {
-        eqc eqcVar = this.n;
-        return eqcVar != null ? jz6.n("task=[", eqcVar.toString(), "]") : super.a();
-    }
-
-    @Override // y2g
-    public final void d() {
-        eqc eqcVar;
-        Object obj = this.a;
-        if ((obj instanceof q2g) && ((q2g) obj).a && (eqcVar = this.n) != null) {
-            rx rxVar = eqc.h;
-            rx rxVar2 = eqc.f;
-            Runnable runnable = (Runnable) eqcVar.get();
-            if (runnable instanceof Thread) {
-                m3g m3gVar = new m3g(eqcVar);
-                m3gVar.setExclusiveOwnerThread(Thread.currentThread());
-                if (eqcVar.compareAndSet(runnable, m3gVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) eqcVar.getAndSet(rxVar2)) == rxVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) eqcVar.getAndSet(rxVar2)) == rxVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
-            }
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        this.n = null;
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        eqc eqcVar = this.n;
-        if (eqcVar != null) {
-            eqcVar.run();
-        }
-        this.n = null;
+        throw null;
     }
 }

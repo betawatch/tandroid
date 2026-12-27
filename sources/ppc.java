@@ -1,44 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ppc extends ida {
-    public final /* synthetic */ aqc f;
+public final class ppc extends TLObject {
+    public ArrayList<TL_stories.TL_myBoost> my_boosts = new ArrayList<>();
+    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ppc(aqc aqcVar, Context context, z6c z6cVar) {
-        super(context, 14.0f, z6cVar);
-        this.f = aqcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "premium.myBoosts";
     }
 
-    @Override // ida
-    public final void a(String str) {
-        qnb qnbVar = this.f.w;
-        pnb pnbVar = qnbVar.W;
-        int i = qnbVar.c;
-        if (qnbVar.R != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(qnbVar.R, true);
-            qnbVar.R = 0;
-        }
-        if (qnbVar.S != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(qnbVar.S, true);
-            qnbVar.S = 0;
-        }
-        if (TextUtils.isEmpty(str)) {
-            qnbVar.V = null;
-            qnbVar.J.clear();
-            qnbVar.M.clear();
-            qnbVar.I.clear();
-            qnbVar.e.b(false);
-            qnbVar.f();
-        } else {
-            qnbVar.V = str.toLowerCase();
-        }
-        cn.r(pnbVar);
-        cn.h3(pnbVar, 300L);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.my_boosts = Vector.deserialize(inputSerializedData, new npc((byte) 1), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1696454430);
+        Vector.serialize(outputSerializedData, this.my_boosts);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

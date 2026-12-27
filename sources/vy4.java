@@ -1,114 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vy4 implements LayoutInflater.Factory2 {
-    public final fz4 a;
+public final class vy4 {
+    public static final x4b b = new x4b(0);
+    public final /* synthetic */ bz4 a;
 
-    public vy4(fz4 fz4Var) {
-        this.a = fz4Var;
+    public vy4(bz4 bz4Var) {
+        this.a = bz4Var;
     }
 
-    @Override // android.view.LayoutInflater.Factory2
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        sz4 g;
-        boolean equals = gy4.class.getName().equals(str);
-        fz4 fz4Var = this.a;
-        if (equals) {
-            return new gy4(context, attributeSet, fz4Var);
+    public static Class b(ClassLoader classLoader, String str) {
+        x4b x4bVar = b;
+        x4b x4bVar2 = (x4b) x4bVar.get(classLoader);
+        if (x4bVar2 == null) {
+            x4bVar2 = new x4b(0);
+            x4bVar.put(classLoader, x4bVar2);
         }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, oi9.a);
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = cy4.class.isAssignableFrom(zy4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    int id = view != null ? view.getId() : 0;
-                    if (id == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    cy4 C = resourceId != -1 ? fz4Var.C(resourceId) : null;
-                    if (C == null && string != null) {
-                        C = fz4Var.D(string);
-                    }
-                    if (C == null && id != -1) {
-                        C = fz4Var.C(id);
-                    }
-                    if (C == null) {
-                        zy4 H = fz4Var.H();
-                        context.getClassLoader();
-                        C = H.a(attributeValue);
-                        C.H = true;
-                        C.R = resourceId != 0 ? resourceId : id;
-                        C.S = id;
-                        C.T = string;
-                        C.I = true;
-                        C.N = fz4Var;
-                        ey4 ey4Var = fz4Var.w;
-                        C.O = ey4Var;
-                        Context context2 = ey4Var.b;
-                        C.Y = true;
-                        if ((ey4Var == null ? null : ey4Var.a) != null) {
-                            C.Y = true;
-                        }
-                        g = fz4Var.a(C);
-                        if (fz4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        if (C.I) {
-                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
-                        }
-                        C.I = true;
-                        C.N = fz4Var;
-                        ey4 ey4Var2 = fz4Var.w;
-                        C.O = ey4Var2;
-                        Context context3 = ey4Var2.b;
-                        C.Y = true;
-                        if ((ey4Var2 == null ? null : ey4Var2.a) != null) {
-                            C.Y = true;
-                        }
-                        g = fz4Var.g(C);
-                        if (fz4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    tz4 tz4Var = uz4.a;
-                    uz4.b(new kz4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
-                    uz4.a(C).getClass();
-                    C.Z = viewGroup;
-                    g.j();
-                    g.i();
-                    qac.g(jz6.n("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
-            }
+        Class cls = (Class) x4bVar2.get(str);
+        if (cls != null) {
+            return cls;
         }
-        return null;
+        Class<?> cls2 = Class.forName(str, false, classLoader);
+        x4bVar2.put(str, cls2);
+        return cls2;
     }
 
-    @Override // android.view.LayoutInflater.Factory
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new ku2(qz6.n("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new ku2(qz6.n("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
+        }
+    }
+
+    public final yx4 a(String str) {
+        try {
+            return (yx4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new ku2(qz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new ku2(qz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new ku2(qz6.n("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new ku2(qz6.n("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        }
     }
 }

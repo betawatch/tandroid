@@ -1,39 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum efc extends hgc {
-    public efc() {
-        super("CommentStart", 44);
+public final class efc extends x9c {
+    public TL_stars.StarsAmount balance;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateStarsBalance";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hdc hdcVar = rdcVar.n;
-        char d = mn1Var.d();
-        gfc gfcVar = hgc.n0;
-        if (d == 0) {
-            rdcVar.m(this);
-            hdcVar.e.append((char) 65533);
-            rdcVar.c = gfcVar;
-            return;
-        }
-        if (d == '-') {
-            rdcVar.c = hgc.m0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.m(this);
-            rdcVar.i();
-            rdcVar.c = cecVar;
-        } else if (d != 65535) {
-            hdcVar.e.append(d);
-            rdcVar.c = gfcVar;
-        } else {
-            rdcVar.l(this);
-            rdcVar.i();
-            rdcVar.c = cecVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.balance = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1317053305);
+        this.balance.serializeToStream(outputSerializedData);
     }
 }

@@ -1,42 +1,26 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ut4 implements Runnable {
+public final /* synthetic */ class ut4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wt4 b;
+    public final /* synthetic */ nrd b;
 
-    public /* synthetic */ ut4(wt4 wt4Var, byte b) {
+    public /* synthetic */ ut4(nrd nrdVar, byte b) {
         this.a = b;
-        this.b = wt4Var;
+        this.b = nrdVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        wt4 wt4Var = this.b;
+        nrd nrdVar = this.b;
         switch (b) {
             case 0:
-                View view = wt4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    vt4 vt4Var = wt4Var.s;
-                    vt4Var.getClass();
-                    System.currentTimeMillis();
-                    vt4Var.c = false;
-                    wt4Var.s.a();
-                    break;
-                }
+                e38.e().k(e38.C4, nrdVar, Boolean.TRUE, null, -1);
                 break;
             default:
-                View view2 = wt4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    vt4 vt4Var2 = wt4Var.s;
-                    vt4Var2.b = false;
-                    vt4Var2.a();
-                    break;
-                }
+                nrdVar.r();
                 break;
         }
     }

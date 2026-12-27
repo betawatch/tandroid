@@ -1,42 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class abc implements caa {
-    public final caa a;
-    public final long b;
+public final class abc extends x9c {
+    public TLRPC.SendMessageAction action;
+    public long chat_id;
+    public TLRPC.Peer from_id;
 
-    public abc(caa caaVar, long j) {
-        this.a = caaVar;
-        this.b = j;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateChatUserTyping";
     }
 
-    @Override // caa
-    public final int a() {
-        return this.a.a();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.action = TLRPC.SendMessageAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // caa
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override // caa
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override // caa
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override // caa
-    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
-        int r = this.a.r(yi4Var, ze3Var, i);
-        if (r == -4) {
-            ze3Var.e += this.b;
-        }
-        return r;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2092401936);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.from_id.serializeToStream(outputSerializedData);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

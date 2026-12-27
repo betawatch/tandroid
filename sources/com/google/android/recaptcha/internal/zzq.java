@@ -3,14 +3,14 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class zzq {
-    private final jf6 zza;
+    private final ef6 zza;
 
     public zzq() {
         int i = zzby.zza;
-        this.zza = hff.b(zzp.zza);
+        this.zza = wzg.b(zzp.zza);
     }
 
     private final zzi zzf() {
@@ -25,11 +25,11 @@ public final class zzq {
         return (zzzd) zzf.zzk();
     }
 
-    public final Object zzb(String str, long j, v13 v13Var) {
+    public final Object zzb(String str, long j, p13 p13Var) {
         return new zzhf(31, new zzl(this, str, j, null), null);
     }
 
-    public final Object zzc(long j, zzxn zzxnVar, v13 v13Var) {
+    public final Object zzc(long j, zzxn zzxnVar, p13 p13Var) {
         return new zzhf(30, new zzo(this, j, zzxnVar, null), null);
     }
 

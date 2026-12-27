@@ -1,56 +1,31 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class b5d extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class b5d extends TLMethod {
+    public String shortcut;
+    public int shortcut_id;
 
-    public b5d(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // a2, m11
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        odf.d(1, allocate);
-        odf.d(0, allocate);
-        odf.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        odf.d(this.f, allocate);
-        odf.d(this.h, allocate);
-        odf.b(allocate, 72.0d);
-        odf.b(allocate, 72.0d);
-        allocate.putInt(0);
-        odf.d(1, allocate);
-        allocate.put((byte) (ypf.b(this.n) & v28.d4));
-        allocate.put(ypf.a(this.n));
-        int b = ypf.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
-        }
-        odf.d(24, allocate);
-        odf.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.editQuickReplyShortcut";
     }
 
-    @Override // a2, m11
-    public final long getSize() {
-        long b = b();
-        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1543519471);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        outputSerializedData.writeString(this.shortcut);
     }
 }

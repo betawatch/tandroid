@@ -1,39 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class t73 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v73 b;
+public final class t73 extends j73 {
+    public final Context e;
+    public a73 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final i63 i;
 
-    public /* synthetic */ t73(v73 v73Var, byte b) {
-        this.a = b;
-        this.b = v73Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        v73 v73Var = this.b;
-        switch (b) {
-            case 0:
-                g73 g73Var = v73Var.f;
-                if (g73Var != null) {
-                    g73Var.b(new s53("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    n46.e("callback");
-                    throw null;
-                }
-            default:
-                g73 g73Var2 = v73Var.f;
-                if (g73Var2 != null) {
-                    g73Var2.b(new q63(new h1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
-                    return;
-                } else {
-                    n46.e("callback");
-                    throw null;
-                }
-        }
+    public t73(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new i63(this, new Handler(Looper.getMainLooper()), (byte) 3);
     }
 }

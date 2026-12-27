@@ -1,22 +1,25 @@
 // default package
 
 import android.os.Handler;
-import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b70 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Handler b;
+public final class b70 {
+    public final Handler a;
+    public final a70 b;
+    public final /* synthetic */ c70 c;
 
-    public /* synthetic */ b70(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
+    public b70(c70 c70Var) {
+        this.c = c70Var;
+        Handler r = ghe.r(null);
+        this.a = r;
+        a70 a70Var = new a70(this);
+        this.b = a70Var;
+        c70Var.a.registerStreamEventCallback(new z60(r, (byte) 0), a70Var);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
     }
 }

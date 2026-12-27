@@ -1,95 +1,162 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sk3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zk3 b;
+public final class sk3 {
+    public final byte a;
+    public String b;
+    public final ArrayList c;
+    public final boolean[] d;
+    public boolean[] e;
+    public boolean f;
+    public final int g;
+    public int h;
+    public int i;
+    public final /* synthetic */ tk3 j;
 
-    public /* synthetic */ sk3(zk3 zk3Var, byte b) {
-        this.a = b;
-        this.b = zk3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public sk3(tk3 tk3Var, int i, ArrayList arrayList) {
+        this.j = tk3Var;
+        this.a = i;
+        int size = arrayList.size();
+        this.g = size;
+        this.i = 0;
+        if (size > 0) {
+            this.c = arrayList;
+            this.d = new boolean[size];
+            this.f = true;
+            i();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Context context;
-        boolean z;
-        CharSequence charSequence;
-        byte b = this.a;
-        zk3 zk3Var = this.b;
-        boolean z2 = false;
-        switch (b) {
-            case 0:
-                zk3Var.Z0(false);
+    public final boolean a() {
+        boolean[] zArr;
+        for (int i = 0; i < this.g; i++) {
+            if (!this.d[i] || ((zArr = this.e) != null && !zArr[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void b(the theVar) {
+        for (int i = 0; i < this.g; i++) {
+            boolean[] zArr = this.e;
+            if (zArr == null || zArr[i]) {
+                theVar.b(i, (TLObject) this.c.get(i));
+            }
+        }
+    }
+
+    public final void c(the theVar) {
+        boolean[] zArr;
+        for (int i = 0; i < this.g; i++) {
+            if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
+                theVar.b(i, (TLObject) this.c.get(i));
+            }
+        }
+    }
+
+    public final boolean d() {
+        return (this.e != null ? this.h : this.g) > 1;
+    }
+
+    public final boolean e() {
+        return (this.e != null ? this.h : this.g) > 0;
+    }
+
+    public final void f() {
+        boolean[] zArr;
+        boolean[] zArr2;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            int i2 = this.g;
+            zArr = this.d;
+            if (i >= i2) {
                 break;
-            default:
-                Context context2 = zk3Var.getContext();
-                z6c z6cVar = zk3Var.K0;
-                int i = zk3Var.a;
-                long j = zk3Var.k2;
-                ArrayList<Long> arrayList = zk3Var.l2.joined_chat_ids;
-                tk3 tk3Var = new tk3(zk3Var, (byte) 5);
-                Pattern pattern = el.a;
-                LinearLayout j2 = hd9.j(context2, 1);
-                ef[] efVarArr = new ef[1];
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z6cVar, context2);
-                String M0 = uo6.M0(2131751882, null);
-                ef efVar = alertDialog$Builder.a;
-                efVar.V = M0;
-                efVar.X = cn.W2(uo6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", im3.r(i, j)));
-                alertDialog$Builder.j(uo6.M0(2131747396, null), null);
-                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                alertDialog$Builder.n(j2);
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Long l = arrayList.get(i2);
-                    i2++;
-                    Long l2 = l;
-                    ef efVar2 = efVar;
-                    long longValue = l2.longValue();
-                    TLRPC.Chat O0 = cq7.w1(i).O0(l2);
-                    TLRPC.ChatFull P0 = cq7.w1(i).P0(longValue);
-                    if (O0 == null) {
-                        efVar = efVar2;
-                    } else {
-                        db1 db1Var = new db1(z6cVar, context2, z2);
-                        int i3 = size;
-                        ((TextView) db1Var.c).setText(im3.l(O0));
-                        TextView textView = (TextView) db1Var.d;
-                        if (P0 != null) {
-                            context = context2;
-                            z = false;
-                            charSequence = uo6.G(P0.participants_count, "Members", new Object[0]);
-                        } else {
-                            context = context2;
-                            z = false;
-                            charSequence = null;
-                        }
-                        textView.setText(charSequence);
-                        ((yg0) db1Var.b).g(O0, new le0(O0));
-                        db1Var.setBackground(d7c.L0(z));
-                        db1Var.setOnClickListener(new yh(efVarArr, tk3Var, longValue, (byte) 1));
-                        j2.addView(db1Var, eff.o(-1, -2));
-                        efVar = efVar2;
-                        z2 = z;
-                        context2 = context;
-                        size = i3;
-                    }
+            }
+            if (!zArr[i] || ((zArr2 = this.e) != null && !zArr2[i])) {
+                i++;
+            }
+        }
+        z = true;
+        Arrays.fill(zArr, !z);
+        h();
+        this.j.R1.O(true);
+    }
+
+    public final void g(int i) {
+        boolean[] zArr = this.e;
+        if (zArr == null || zArr[i]) {
+            boolean[] zArr2 = this.d;
+            boolean z = zArr2[i];
+            zArr2[i] = !z;
+            int i2 = this.i;
+            if (z) {
+                this.i = i2 - 1;
+            } else {
+                this.i = i2 + 1;
+            }
+            this.j.R1.O(true);
+        }
+    }
+
+    public final void h() {
+        this.i = 0;
+        this.h = 0;
+        for (int i = 0; i < this.g; i++) {
+            boolean[] zArr = this.e;
+            boolean[] zArr2 = this.d;
+            if (zArr == null) {
+                if (zArr2[i]) {
+                    this.i++;
                 }
-                ef efVar3 = efVar;
-                efVarArr[z2 ? 1 : 0] = efVar3;
-                efVar3.show();
-                break;
+            } else if (zArr[i]) {
+                this.h++;
+                if (zArr2[i]) {
+                    this.i++;
+                }
+            }
+        }
+    }
+
+    public final void i() {
+        TLObject tLObject;
+        int i = this.g;
+        if (i != 0) {
+            for (int i2 = 0; i2 < i; i2++) {
+                boolean[] zArr = this.e;
+                if (zArr == null || zArr[i2]) {
+                    tLObject = (TLObject) this.c.get(i2);
+                    break;
+                }
+            }
+            tLObject = null;
+            String l = tLObject instanceof TLRPC.User ? zfe.l((TLRPC.User) tLObject) : b03.o(tLObject);
+            byte b = this.a;
+            if (b == 0) {
+                this.b = qo6.M0(2131751425, null);
+                return;
+            }
+            if (b == 1) {
+                this.b = d() ? qo6.M0(2131751505, null) : qo6.a0(null, null, 2131751510, l);
+                return;
+            }
+            if (b == 3) {
+                this.b = d() ? qo6.M0(2131751500, null) : qo6.a0(null, null, 2131751501, l);
+            } else if (b == 2) {
+                if (this.j.a2) {
+                    this.b = d() ? qo6.M0(2131751423, null) : qo6.a0(null, null, 2131751424, l);
+                } else {
+                    this.b = d() ? qo6.M0(2131751490, null) : qo6.a0(null, null, 2131751491, l);
+                }
+            }
         }
     }
 }

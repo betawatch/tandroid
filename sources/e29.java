@@ -1,45 +1,76 @@
 // default package
 
-import android.view.ViewGroup;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class e29 extends tn9 {
-    public final /* synthetic */ u09 c;
+public final /* synthetic */ class e29 implements co9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ Object d;
 
-    public e29(u09 u09Var) {
-        this.c = u09Var;
+    public /* synthetic */ e29(Object obj, int i, e eVar, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = eVar;
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return false;
-    }
-
-    @Override // zn9
-    public final int b() {
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        ArrayList arrayList = this.c.i3;
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // co9
+    public final void e(int i, View view) {
+        byte b = this.a;
+        e eVar = this.c;
+        int i2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                j29 j29Var = (j29) obj;
+                if (view instanceof x19) {
+                    x19 x19Var = (x19) view;
+                    PremiumPreviewFragment.D0(i2, x19Var.f.a);
+                    j29Var.t(new w19(eVar, (int) x19Var.f.a, false));
+                    break;
+                }
+                break;
+            default:
+                mea meaVar = (mea) obj;
+                ArrayList arrayList = meaVar.r;
+                tda tdaVar = meaVar.d;
+                if (i >= 0 && i < arrayList.size()) {
+                    if (!mfe.h(i2).p()) {
+                        new w19(eVar, 24, true).show();
+                        break;
+                    } else {
+                        long j = ((jea) arrayList.get(i)).a.h;
+                        if (meaVar.f(meaVar.h == j ? null : ((jea) arrayList.get(i)).a)) {
+                            int i3 = 0;
+                            while (i3 < tdaVar.getChildCount()) {
+                                if (tdaVar.getChildAt(i3) == view) {
+                                    if (i3 <= 1) {
+                                        tdaVar.C0(-an.M(i3 == 0 ? 90.0f : 50.0f), 0, null);
+                                    } else if (i3 >= tdaVar.getChildCount() - 2) {
+                                        tdaVar.C0(an.M(i3 == tdaVar.getChildCount() - 1 ? 80.0f : 50.0f), 0, null);
+                                    }
+                                }
+                                i3++;
+                            }
+                            tdaVar.P(new b82((byte) 3));
+                            if (meaVar.h != j) {
+                                meaVar.h = j;
+                                ((lea) view).a(true, true);
+                                break;
+                            } else {
+                                meaVar.h = 0L;
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        g29 g29Var = (g29) vo9Var.a;
-        g29Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        g29Var.s = true;
-        g29Var.a(!r2.n3, false, false);
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        g29 g29Var = new g29(this.c, viewGroup.getContext());
-        g29Var.setLayoutParams(new ho9(-1, -2));
-        return new en9(g29Var);
     }
 }

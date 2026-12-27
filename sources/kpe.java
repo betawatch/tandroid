@@ -1,93 +1,43 @@
 // default package
 
-import java.util.Arrays;
+import java.util.ArrayList;
 
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kpe {
-    public static final kpe e = new kpe(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public boolean d;
+public final class kpe extends npe {
+    public boolean a = false;
+    public int b = 0;
+    public final /* synthetic */ lpe c;
 
-    public kpe(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.d = z;
+    public kpe(lpe lpeVar) {
+        this.c = lpeVar;
     }
 
-    public static kpe b() {
-        return new kpe(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        if (!this.d) {
-            pod.b();
+    @Override // npe, mpe
+    public final void b() {
+        if (this.a) {
             return;
         }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
+        this.a = true;
+        npe npeVar = (npe) this.c.e;
+        if (npeVar != null) {
+            npeVar.b();
         }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof kpe)) {
-            return false;
-        }
-        kpe kpeVar = (kpe) obj;
-        int i = this.a;
-        if (i == kpeVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = kpeVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = kpeVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
+    @Override // mpe
+    public final void c() {
+        int i = this.b + 1;
+        this.b = i;
+        lpe lpeVar = this.c;
+        if (i == ((ArrayList) lpeVar.c).size()) {
+            npe npeVar = (npe) lpeVar.e;
+            if (npeVar != null) {
+                npeVar.c();
             }
+            this.b = 0;
+            this.a = false;
+            lpeVar.b = false;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
     }
 }

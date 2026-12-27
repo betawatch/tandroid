@@ -1,55 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gy2 extends fy2 implements nga {
-    public final long i;
-    public final long j;
-
-    public gy2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
-    }
-
-    @Override // nga
-    public final long a() {
-        return this.j;
-    }
-
-    @Override // nga
-    public final long b() {
-        return this.b;
-    }
-
-    @Override // nga
-    public final long d(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override // fy2, iga
-    public final hga f(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                kga kgaVar = new kga(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new hga(kgaVar, kgaVar);
-            }
-        }
-        return super.f(j);
-    }
-
-    @Override // nga
-    public final int g() {
-        return this.e;
-    }
-
-    @Override // fy2, iga
-    public final long h() {
-        long j = this.i;
-        return j != -9223372036854775807L ? j : this.f;
-    }
+public interface gy2 {
+    void accept(Object obj);
 }

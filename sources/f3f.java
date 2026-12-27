@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public enum f3f implements gff {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    H(12),
-    I(13),
-    J(14),
-    K(16);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
 
-    public final byte a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class f3f extends View {
+    public int a;
+    public final /* synthetic */ WallpapersListActivity b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    f3f(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f3f(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + f3f.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(an.M(25.0f), an.M(31.0f), an.M(18.0f), wallpapersListActivity.s);
+        if (this.a == ord.v0(null, ord.X5, false)) {
+            canvas.drawCircle(an.M(25.0f), an.M(31.0f), an.M(18.0f), wallpapersListActivity.w);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(an.M(50.0f), an.M(62.0f));
     }
 }

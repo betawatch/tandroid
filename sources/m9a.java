@@ -1,48 +1,54 @@
 // default package
 
+import android.view.Surface;
 import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class m9a extends n9a implements Iterator {
-    public l9a a;
-    public boolean b = true;
-    public final /* synthetic */ o9a c;
+public final class m9a implements k9a {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
 
-    public m9a(o9a o9aVar) {
-        this.c = o9aVar;
-    }
-
-    @Override // n9a
-    public final void a(l9a l9aVar) {
-        l9a l9aVar2 = this.a;
-        if (l9aVar == l9aVar2) {
-            l9a l9aVar3 = l9aVar2.d;
-            this.a = l9aVar3;
-            this.b = l9aVar3 == null;
+    public m9a() {
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new v21(this, (byte) 1));
         }
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        if (this.b) {
-            return this.c.a != null;
+    @Override // k9a
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
         }
-        l9a l9aVar = this.a;
-        return (l9aVar == null || l9aVar.c == null) ? false : true;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            this.b = false;
-            l9a l9aVar = this.c.a;
-            this.a = l9aVar;
-            return l9aVar;
+    @Override // k9a
+    public final boolean b() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            VideoSink videoSink = (VideoSink) it.next();
+            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
+                return true;
+            }
         }
-        l9a l9aVar2 = this.a;
-        l9a l9aVar3 = l9aVar2 != null ? l9aVar2.c : null;
-        this.a = l9aVar3;
-        return l9aVar3;
+        return false;
+    }
+
+    @Override // k9a
+    public final Surface getSurface() {
+        return this.c;
     }
 }

@@ -1,26 +1,50 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class i13 extends o8 {
-    public final /* synthetic */ j13 p;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class i13 implements nbg {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public volatile Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i13(j13 j13Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = j13Var;
+    public i13() {
+        this.a = (byte) 0;
+        this.b = new CopyOnWriteArraySet();
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        n13 n13Var = this.p.a;
-        n13Var.k = null;
-        n13Var.K = false;
-        if (n13Var.R) {
-            n13Var.b();
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                Object obj = (nbg) this.c;
+                if (obj == ju7.e) {
+                    obj = qz6.n("<supplier that returned ", String.valueOf(this.b), ">");
+                }
+                return qz6.n("Suppliers.memoize(", String.valueOf(obj), ")");
+            default:
+                return super.toString();
         }
+    }
+
+    @Override // nbg
+    public final Object zza() {
+        nbg nbgVar = (nbg) this.c;
+        ju7 ju7Var = ju7.e;
+        if (nbgVar != ju7Var) {
+            synchronized (this) {
+                if (((nbg) this.c) != ju7Var) {
+                    Object zza = ((nbg) this.c).zza();
+                    this.b = zza;
+                    this.c = ju7Var;
+                    return zza;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public /* synthetic */ i13(byte b) {
+        this.a = b;
     }
 }

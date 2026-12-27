@@ -1,54 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uo1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
-    public final /* synthetic */ int c;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ uo1(wx1 wx1Var, int i, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uo1 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ uo1(Object obj, byte b) {
         this.a = b;
-        this.b = wx1Var;
-        this.c = i;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        int i = this.c;
-        wx1 wx1Var = this.b;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        boolean z;
+        byte b = this.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                wx1Var.i9(i);
-                break;
+                return ((rx1) obj2).y8((TLRPC.MessageEntity) obj);
             case 1:
-                wx1Var.j9(i);
-                break;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
+                TLRPC.Peer peer = ((vh7) obj).k.from_id;
+                if (inputPeer == null) {
+                    if (peer != null) {
+                        return false;
+                    }
+                } else {
+                    if (peer == null) {
+                        return false;
+                    }
+                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
+                        if (inputPeer.chat_id != peer.chat_id) {
+                            return false;
+                        }
+                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
+                        if (inputPeer.channel_id != peer.channel_id) {
+                            return false;
+                        }
+                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
+                        return false;
+                    }
+                }
+                return true;
             case 2:
-                wx1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 3:
-                this.b.l(this.c, 0, false, 0, true, 0);
-                break;
-            case 4:
-                wx1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                wx1Var.K8(i);
-                break;
-            case 6:
-                wx1Var.J8(i);
-                break;
-            case 7:
-                wx1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                wx1Var.O9(i);
-                break;
+                TLObject tLObject = (TLObject) obj2;
+                vh7 vh7Var = (vh7) obj;
+                if (tLObject instanceof TLRPC.User) {
+                    if (vh7Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                        return false;
+                    }
+                } else if (!(tLObject instanceof TLRPC.Chat) || vh7Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                    return false;
+                }
+                return true;
             default:
-                wx1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
+                x85 x85Var = (x85) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    z = x85Var.U1.disallow_unique_stargifts;
+                } else {
+                    boolean z2 = starGift.limited;
+                    o2c o2cVar = x85Var.U1;
+                    if (z2) {
+                        return !o2cVar.disallow_limited_stargifts || (starGift.can_upgrade && !o2cVar.disallow_unique_stargifts);
+                    }
+                    z = o2cVar.disallow_unlimited_stargifts;
+                }
+                return !z;
         }
     }
 }

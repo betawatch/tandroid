@@ -1,43 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class s6d extends c96 {
-    public final /* synthetic */ TLRPC.User l1;
-    public final /* synthetic */ TLRPC.Chat m1;
-    public final /* synthetic */ String n1;
-    public final /* synthetic */ TLRPC.InputPeer o1;
-    public final /* synthetic */ boolean p1;
-    public final /* synthetic */ boolean q1;
-    public final /* synthetic */ boolean r1;
-    public final /* synthetic */ Activity s1;
-    public final /* synthetic */ e t1;
-    public final /* synthetic */ k5 u1;
-    public final /* synthetic */ boolean v1;
+public final class s6d extends TLMethod {
+    public long chat_id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s6d(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
-        super(context, chat);
-        this.l1 = user;
-        this.m1 = chat2;
-        this.n1 = str;
-        this.o1 = inputPeer;
-        this.p1 = z;
-        this.q1 = z2;
-        this.r1 = z3;
-        this.s1 = activity;
-        this.t1 = eVar;
-        this.u1 = k5Var;
-        this.v1 = z4;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (blc) TLObject.TLdeserialize("messages.chatFull", -438840932 != i ? null : new blc(), inputSerializedData, i, z);
     }
 
-    @Override // c96
-    public final void z0() {
-        t6d.b(this.l1, this.m1, this.n1, this.o1, false, this.p1, this.q1, this.r1, this.s1, this.t1, this.u1, false, true, this.v1);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getFullChat";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1364194508);
+        outputSerializedData.writeInt64(this.chat_id);
     }
 }

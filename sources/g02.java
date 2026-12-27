@@ -1,44 +1,21 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g02 implements j2d, cl {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class g02 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ y4b a;
+    public final /* synthetic */ fqa b;
 
-    public /* synthetic */ g02(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public g02(y4b y4bVar, fqa fqaVar) {
+        this.a = y4bVar;
+        this.b = fqaVar;
     }
 
-    @Override // cl
-    public final void B(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.b.L1(z, i, 0, 0L, true);
-                break;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                boolean L1 = chatActivityEnterView.L1(z, i, i2, 0L, true);
-                qj7 qj7Var = chatActivityEnterView.P0;
-                if (qj7Var != null) {
-                    qj7Var.f(!L1);
-                    chatActivityEnterView.P0 = null;
-                    break;
-                }
-                break;
-            default:
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                boolean L12 = chatActivityEnterView2.L1(z, i, i2, 0L, true);
-                qj7 qj7Var2 = chatActivityEnterView2.P0;
-                if (qj7Var2 != null) {
-                    qj7Var2.f(!L12);
-                    chatActivityEnterView2.P0 = null;
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        y4b y4bVar = this.a;
+        y4bVar.post(new dr1(this, y4bVar, this.b, (byte) 7));
     }
 }

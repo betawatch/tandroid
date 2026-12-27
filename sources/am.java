@@ -1,23 +1,74 @@
 // default package
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.content.Intent;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class am extends or6 {
+public final /* synthetic */ class am implements Runnable {
     public final /* synthetic */ byte a;
-    public Object b;
+    public final /* synthetic */ Intent b;
 
-    @Override // or6
-    public final void b(String str) {
-        switch (this.a) {
+    public /* synthetic */ am(Intent intent, byte b) {
+        this.a = b;
+        this.b = intent;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Intent intent = this.b;
+        switch (b) {
             case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
+                try {
+                    int i = mfe.w0;
+                    a.v();
+                    byte b2 = 0;
+                    if (!an.r2(false) && !pxa.A) {
+                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
+                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
+                            TLRPC.User b22 = kq7.w1(i).b2(Long.valueOf(parseLong));
+                            if (b22 == null && (b22 = at7.b0(i).k0(parseLong)) != null) {
+                                kq7.w1(i).p4(b22, true, false);
+                            }
+                            if (b22 != null) {
+                                b03.r(i);
+                                if (stringExtra2 != null) {
+                                    Utilities.h.b(new hz2(stringExtra2, b2));
+                                }
+                                wpa.B(i).q0(upa.b(stringExtra, b22.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
                 break;
+            case 1:
+                a.b.sendBroadcast(intent);
+                break;
+            case 2:
+                a.b.sendBroadcast(intent);
+                break;
+            case 3:
+                a.b.sendBroadcast(intent);
+                break;
+            case 4:
+                try {
+                    a.b.sendBroadcast(intent);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
             default:
-                ((Logger) this.b).log(Level.FINE, str);
+                a.b.sendBroadcast(intent);
                 break;
         }
     }

@@ -1,10 +1,10 @@
 package org.telegram.ui.Wallet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
 public final class a {
     public String a;
-    public ue5 b;
+    public re5 b;
     public byte[] c;
     public final /* synthetic */ c d;
 
@@ -13,12 +13,12 @@ public final class a {
     }
 
     public final void a() {
-        ue5 ue5Var = this.b;
+        re5 re5Var = this.b;
         this.b = null;
         try {
-            this.d.k0(ue5Var, false, new qe5(this, (byte) 0));
+            this.d.k0(re5Var, false, new ne5(this, (byte) 0));
         } finally {
-            ue5Var.close();
+            re5Var.close();
         }
     }
 }

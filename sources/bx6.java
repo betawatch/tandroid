@@ -1,44 +1,84 @@
 // default package
 
-import android.view.View;
-import org.telegram.tlgen.TLMethod_messages_deleteRevokedExportedChatInvites;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bx6 implements kn9, we {
-    public final /* synthetic */ nx6 a;
+public final class bx6 extends uqg {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final /* synthetic */ jx6 l;
 
-    public /* synthetic */ bx6(nx6 nx6Var) {
-        this.a = nx6Var;
+    public bx6(jx6 jx6Var) {
+        this.l = jx6Var;
     }
 
-    @Override // kn9
-    public final boolean d(int i, View view) {
-        nx6 nx6Var = this.a;
-        if ((i < nx6Var.H || i >= nx6Var.I) && (i < nx6Var.L || i >= nx6Var.M)) {
-            return false;
-        }
-        ((kx6) view).y.callOnClick();
-        try {
-            view.performHapticFeedback(0, 2);
-            return true;
-        } catch (Exception unused) {
-            return true;
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
-        TLMethod_messages_deleteRevokedExportedChatInvites tLMethod_messages_deleteRevokedExportedChatInvites = new TLMethod_messages_deleteRevokedExportedChatInvites();
-        nx6 nx6Var = this.a;
-        tLMethod_messages_deleteRevokedExportedChatInvites.peer = nx6Var.getMessagesController().n1(-nx6Var.n);
-        long j = nx6Var.f;
-        if (j == nx6Var.getUserConfig().e()) {
-            tLMethod_messages_deleteRevokedExportedChatInvites.admin_id = nx6Var.getMessagesController().u1(nx6Var.getUserConfig().f());
-        } else {
-            tLMethod_messages_deleteRevokedExportedChatInvites.admin_id = nx6Var.getMessagesController().s1(j);
+    @Override // uqg
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override // uqg
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5 = this.b;
+        jx6 jx6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = jx6Var.H) && i2 < jx6Var.I) || (i2 >= jx6Var.L && i2 < jx6Var.M))) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= jx6Var.I) ? (TLRPC.TL_chatInviteExported) jx6Var.n0.get(i2 - jx6Var.L) : (TLRPC.TL_chatInviteExported) jx6Var.m0.get(i2 - i4);
+            int i6 = this.b;
+            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
         }
-        nx6Var.g0 = true;
-        nx6Var.getConnectionsManager().sendRequest(tLMethod_messages_deleteRevokedExportedChatInvites, new yw6(nx6Var, (byte) 0));
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = jx6Var.Y) && i2 < jx6Var.Z) {
+            return i - i7 == i2 - i3;
+        }
+        int i8 = this.h.get(i, -1);
+        return i8 >= 0 && i8 == this.i.get(i2, -1);
+    }
+
+    @Override // uqg
+    public final int c() {
+        return this.l.b0;
+    }
+
+    @Override // uqg
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        jx6 jx6Var = this.l;
+        f(1, jx6Var.r, sparseIntArray);
+        f(2, jx6Var.s, sparseIntArray);
+        f(3, jx6Var.w, sparseIntArray);
+        f(4, jx6Var.x, sparseIntArray);
+        f(5, jx6Var.y, sparseIntArray);
+        f(6, jx6Var.P, sparseIntArray);
+        f(7, jx6Var.R, sparseIntArray);
+        f(8, jx6Var.S, sparseIntArray);
+        f(9, jx6Var.U, sparseIntArray);
+        f(10, jx6Var.V, sparseIntArray);
+        f(11, jx6Var.W, sparseIntArray);
+        f(12, jx6Var.T, sparseIntArray);
+        f(13, jx6Var.J, sparseIntArray);
     }
 }

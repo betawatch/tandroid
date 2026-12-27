@@ -1,43 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class u5e extends ryd {
-    public final transient Object[] e;
-
-    public u5e(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // ryd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
-        }
-        obj2 = null;
-        if (obj2 != null) {
-        }
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
-    }
+public final class u5e {
+    public ci3 a;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public boolean k;
+    public t5e m;
+    public boolean o;
+    public long p;
+    public boolean q;
+    public long[] f = new long[0];
+    public int[] g = new int[0];
+    public int[] h = new int[0];
+    public long[] i = new long[0];
+    public boolean[] j = new boolean[0];
+    public boolean[] l = new boolean[0];
+    public final te8 n = new te8();
 }

@@ -1,244 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.Locale;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class tj1 extends oa {
-    public int d = -1;
-    public int e = -1;
-    public final /* synthetic */ vj1 f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tj1 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ qhe d;
 
-    public tj1(vj1 vj1Var) {
-        this.f = vj1Var;
+    public /* synthetic */ tj1(sgb sgbVar, TLObject tLObject, TLRPC.TL_error tL_error, qhe qheVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = qheVar;
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return ((uj1) this.f.y.get(vo9Var.b())).b;
-    }
-
-    @Override // zn9
-    public final int b() {
-        return this.f.y.size();
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        return ((uj1) this.f.y.get(i)).a;
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        vj1 vj1Var;
-        int i2;
-        int i3 = vo9Var.f;
-        if (i3 != 4) {
-            if (i3 == 1 || i3 == 12) {
-                un1 un1Var = (un1) vo9Var.a;
-                un1Var.setTitle(((uj1) this.f.y.get(i)).c);
-                un1Var.c(false);
-                if (vo9Var.f == 12) {
-                    un1Var.setPadding(cn.M(3.0f), un1Var.getPaddingTop(), un1Var.getPaddingRight(), un1Var.getPaddingBottom());
-                    return;
-                }
-                return;
-            }
-            if (i3 == 0) {
-                hkb hkbVar = (hkb) vo9Var.a;
-                hkbVar.a(Integer.toString(this.f.d.level), 0, null, uo6.M0(2131753114, null));
-                vj1 vj1Var2 = this.f;
-                TL_stats.TL_statsPercentValue tL_statsPercentValue = vj1Var2.d.premium_audience;
-                if (tL_statsPercentValue != null) {
-                    double d = tL_statsPercentValue.total;
-                    if (d != 0.0d) {
-                        hkbVar.a("≈" + ((int) this.f.d.premium_audience.part), 1, String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%"), uo6.M0(fh2.V(this.f.M) ? 2131746495 : 2131746605, null));
-                        hkbVar.a(String.valueOf(this.f.d.boosts), 2, null, uo6.M0(2131753117, null));
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.f.d;
-                        hkbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, uo6.M0(2131753112, null));
-                        return;
-                    }
-                }
-                hkbVar.a("≈0", 1, "0%", uo6.M0(fh2.V(vj1Var2.M) ? 2131746495 : 2131746605, null));
-                hkbVar.a(String.valueOf(this.f.d.boosts), 2, null, uo6.M0(2131753117, null));
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.f.d;
-                hkbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, uo6.M0(2131753112, null));
-                return;
-            }
-            if (i3 == 5) {
-                TL_stories.Boost boost = ((uj1) this.f.y.get(i)).d;
-                TLRPC.User b2 = cq7.w1(this.f.b).b2(Long.valueOf(boost.user_id));
-                c95 c95Var = (c95) vo9Var.a;
-                int i4 = boost.multiplier;
-                int i5 = boost.expires;
-                c95Var.d(b2, h03.p(b2), i4 > 1 ? uo6.a0("BoostsExpireOn", null, 2131753116, uo6.r(i5, false)) : uo6.a0("BoostExpireOn", null, 2131753616, uo6.r(i5, false)), !((uj1) this.f.y.get(i)).f);
-                c95Var.setStatus(boost);
-                c95Var.setAvatarPadding(5);
-                return;
-            }
-            if (i3 == 6) {
-                ((m4c) vo9Var.a).setText(((uj1) this.f.y.get(i)).c);
-                return;
-            }
-            if (i3 == 9) {
-                sw6 sw6Var = (sw6) vo9Var.a;
-                vj1 vj1Var3 = this.f;
-                if (vj1Var3.H == 0) {
-                    sw6Var.b(R.drawable.arrow_more, 5, uo6.G(vj1Var3.s, "BoostingShowMoreBoosts", new Object[0]), false);
-                    return;
-                } else {
-                    sw6Var.b(R.drawable.arrow_more, 5, uo6.G(vj1Var3.x, "BoostingShowMoreGifts", new Object[0]), false);
-                    return;
-                }
-            }
-            if (i3 == 3) {
-                ((ni6) vo9Var.a).setLink(((uj1) this.f.y.get(i)).c);
-                return;
-            }
-            if (i3 == 11) {
-                TL_stories.PrepaidGiveaway prepaidGiveaway = ((uj1) this.f.y.get(i)).e;
-                f95 f95Var = (f95) vo9Var.a;
-                if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-                    f95Var.d(prepaidGiveaway, uo6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), uo6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", uo6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !r11.f);
-                } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
-                    TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-                    f95Var.d(prepaidGiveaway, uo6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), uo6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !r11.f);
-                }
-                f95Var.setImage(prepaidGiveaway);
-                f95Var.setAvatarPadding(5);
-                return;
-            }
-            if (i3 == 13) {
-                int i6 = this.d;
-                vj1 vj1Var4 = this.f;
-                int i7 = vj1Var4.S;
-                if (i6 == i7 && this.e == vj1Var4.R) {
-                    return;
-                }
-                this.d = i7;
-                this.e = vj1Var4.R;
-                vj1Var4.f.g();
-                vj1 vj1Var5 = this.f;
-                vj1Var5.f.a(0, uo6.G(vj1Var5.S, "BoostingBoostsCount", new Object[0]), null);
-                if (cq7.w1(this.f.b).r4.d2.f && (i2 = (vj1Var = this.f).R) > 0 && i2 != vj1Var.S) {
-                    vj1Var.f.a(1, uo6.G(i2, "BoostingGiftsCount", new Object[0]), null);
-                }
-                vj1 vj1Var6 = this.f;
-                vj1Var6.f.setInitialTabId(vj1Var6.H);
-                this.f.f.c();
-            }
-        }
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View view;
-        vj1 vj1Var = this.f;
-        z6c z6cVar = vj1Var.e;
-        mkb mkbVar = vj1Var.c;
-        byte b = 17;
-        byte b2 = 1;
-        z6c z6cVar2 = null;
-        switch (i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qhe qheVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
+        switch (b) {
             case 0:
-                view = new hkb(vj1Var.getContext(), 2);
-                break;
-            case 1:
-                View un1Var = new un1(vj1Var.getContext(), null);
-                un1Var.setPadding(un1Var.getPaddingLeft(), cn.M(16.0f), un1Var.getRight(), cn.M(16.0f));
-                view = un1Var;
-                break;
-            case 2:
-                Context context = viewGroup.getContext();
-                int i2 = d7c.U6;
-                View quaVar = new qua(context, d7c.v0(null, i2, false), 0);
-                f8c.h(i2, null, quaVar);
-                view = quaVar;
-                break;
-            case 3:
-                ni6 ni6Var = new ni6(vj1Var.getContext(), vj1Var.c, null, false, false);
-                ni6Var.d.setVisibility(8);
-                ni6Var.a.setGravity(17);
-                ni6Var.h.setVisibility(8);
-                ni6Var.w.setVisibility(8);
-                ni6Var.setPadding(cn.M(11.0f), 0, cn.M(11.0f), cn.M(24.0f));
-                view = ni6Var;
-                break;
-            case 4:
-                LimitPreviewView limitPreviewView = new LimitPreviewView(vj1Var.getContext(), R.drawable.filled_limit_boost, 0, 0, vj1Var.e);
-                limitPreviewView.g0 = true;
-                limitPreviewView.setTag(-33024);
-                limitPreviewView.setPadding(0, cn.M(20.0f), 0, cn.M(20.0f));
-                limitPreviewView.h(vj1Var.d, false);
-                view = limitPreviewView;
-                break;
-            case 5:
-                view = new c95(vj1Var.getContext());
-                break;
-            case 6:
-                view = new m4c(20, z6cVar, viewGroup.getContext());
-                break;
-            case 7:
-                view = new us4(vj1Var.getContext(), 8, (byte) 0);
-                break;
-            case 8:
-                b6 b6Var = new b6(vj1Var.getContext(), (byte) 3);
-                TextView textView = new TextView(vj1Var.getContext());
-                pl4.u(14.0f, fh2.V(vj1Var.M) ? 2131747803 : 2131747804, 1, textView, null);
-                f8c.X(textView, d7c.s6, null);
-                textView.setGravity(17);
-                b6Var.addView(textView, eff.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
-                view = b6Var;
-                break;
-            case 9:
-                br0 br0Var = new br0(vj1Var.getContext(), z6cVar2, b2);
-                br0Var.a(d7c.p6, d7c.o6);
-                view = br0Var;
-                break;
-            case 10:
-                w3c w3cVar = new w3c(vj1Var.getContext());
-                w3cVar.o(R.drawable.msg_gift_premium, uo6.a0("BoostingGetBoostsViaGifts", null, 2131753467, new Object[0]), false);
-                w3cVar.s = 64;
-                int i3 = d7c.k6;
-                w3cVar.g(i3, i3);
-                view = w3cVar;
-                break;
-            case 11:
-                view = new f95(vj1Var.getContext());
-                break;
-            case 12:
-                View un1Var2 = new un1(vj1Var.getContext(), null);
-                un1Var2.setPadding(un1Var2.getPaddingLeft(), cn.M(16.0f), un1Var2.getRight(), cn.M(8.0f));
-                view = un1Var2;
-                break;
-            case 13:
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(mkbVar.getParentActivity(), z6cVar);
-                vj1Var.f = scrollSlidingTextTabStrip;
-                int i4 = d7c.oi;
-                int i5 = d7c.ni;
-                scrollSlidingTextTabStrip.P = i4;
-                scrollSlidingTextTabStrip.Q = i5;
-                scrollSlidingTextTabStrip.updateColors();
-                vj1Var.f.setCompactPills(true);
-                xfa xfaVar = new xfa(this, mkbVar.getParentActivity());
-                vj1Var.f.setDelegate(new m3a(this, b));
-                xfaVar.addView(vj1Var.f, eff.c(48.0f, -2));
-                view = xfaVar;
+                if (tLObject == null) {
+                    e R = LaunchActivity.R();
+                    if (tL_error == null || R == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
+                        x51.Y().g0(tL_error, false);
+                    } else {
+                        LaunchActivity launchActivity = LaunchActivity.N1;
+                        if (launchActivity == null || !launchActivity.isFinishing()) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
+                            String M0 = qo6.M0(R.string.AppName, null);
+                            df dfVar = alertDialog$Builder.a;
+                            dfVar.V = M0;
+                            HashMap hashMap = new HashMap();
+                            int i = ord.F5;
+                            hashMap.put("info1", Integer.valueOf(ord.v0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(ord.v0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, ord.v0(null, i, false), hashMap);
+                            dfVar.a0 = true;
+                            dfVar.V = qo6.M0(2131752258, null);
+                            dfVar.X = qo6.M0(2131752377, null);
+                            w50.v(null, 2131751964, alertDialog$Builder, null);
+                        }
+                    }
+                    qheVar.a(null);
+                    break;
+                } else {
+                    qheVar.a((opc) tLObject);
+                    break;
+                }
                 break;
             default:
-                pod.b();
-                return null;
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    sgb.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    qheVar.a(null);
+                    break;
+                } else {
+                    qheVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                    break;
+                }
         }
-        return jz6.h(view, view, -1, -2);
+    }
+
+    public /* synthetic */ tj1(TLObject tLObject, qhe qheVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = qheVar;
+        this.c = tL_error;
     }
 }

@@ -1,34 +1,35 @@
 // default package
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.RtpCapabilities;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lk8 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStreamTrack.MediaType b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class lk8 extends fp9 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ rk8 b;
 
-    public /* synthetic */ lk8(MediaStreamTrack.MediaType mediaType, byte b) {
-        this.a = b;
-        this.b = mediaType;
+    /* JADX WARN: Multi-variable type inference failed */
+    public lk8(rk8 rk8Var, int i) {
+        this.b = rk8Var;
+        this.a = i;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
-        RtpCapabilities lambda$getRtpSenderCapabilities$9;
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
-            case 0:
-                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
-                return lambda$getRtpReceiverCapabilities$8;
-            default:
-                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
-                return lambda$getRtpSenderCapabilities$9;
+    @Override // fp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        rk8 rk8Var = this.b;
+        rk8Var.h();
+        if (rk8Var.O != null) {
+            if (rk8Var.N == null || !rk8Var.b()) {
+                return;
+            }
+            rk8Var.N.q(false);
+            return;
         }
+        yk8 yk8Var = rk8Var.t0;
+        jgb jgbVar = this.a ? yk8Var.c : yk8Var.b;
+        if (jgbVar == null || !rk8Var.b()) {
+            return;
+        }
+        jgbVar.a();
     }
 }

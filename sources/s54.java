@@ -1,32 +1,22 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class s54 extends yg0 {
-    public final /* synthetic */ v54 K;
+public final class s54 extends r54 {
+    public final /* synthetic */ t54 S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s54(v54 v54Var, Context context) {
-        super(context);
-        this.K = v54Var;
+    public s54(t54 t54Var, Context context, int i) {
+        super(t54Var.s, context, i);
+        this.S = t54Var;
     }
 
     @Override // android.view.View
-    public final void invalidate() {
-        if (yu5.b(this)) {
-            return;
-        }
-        super.invalidate();
-        this.K.f();
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (yu5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.S.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

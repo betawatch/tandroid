@@ -1,15 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class h2b {
-    public final String a;
-    public final String b;
-    public final b2b c;
+    public static final h2b a;
+    public static final h2b b;
+    public static final /* synthetic */ h2b[] c;
 
-    public h2b(b2b b2bVar, String str, String str2) {
-        this.c = b2bVar;
-        this.a = str;
-        this.b = str2;
+    static {
+        h2b h2bVar = new h2b("GENERAL", 0);
+        a = h2bVar;
+        h2b h2bVar2 = new h2b("FALLBACK", 1);
+        b = h2bVar2;
+        c = new h2b[]{h2bVar, h2bVar2};
+    }
+
+    public static h2b valueOf(String str) {
+        return (h2b) Enum.valueOf(h2b.class, str);
+    }
+
+    public static h2b[] values() {
+        return (h2b[]) c.clone();
     }
 }

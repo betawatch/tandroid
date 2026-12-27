@@ -1,122 +1,26 @@
 // default package
 
-import android.os.Vibrator;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_createForumTopic;
-import org.telegram.tlgen.TLMethod_messages_editForumTopic;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ihc extends d6 {
-    public final /* synthetic */ mhc a;
+public final class ihc extends hhc {
+    public int retry_date;
 
-    public ihc(mhc mhcVar) {
-        this.a = mhcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.resetPasswordFailedWait";
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        mhc mhcVar = this.a;
-        if (i == -1) {
-            mhcVar.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            String obj = mhcVar.e.getText() == null ? null : mhcVar.e.getText().toString();
-            if (TextUtils.isEmpty(obj)) {
-                Vibrator vibrator = (Vibrator) mhcVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator != null) {
-                    vibrator.vibrate(200L);
-                }
-                cn.D3(mhcVar.e);
-                return;
-            }
-            if (mhcVar.r) {
-                return;
-            }
-            ef efVar = new ef(3, null, mhcVar.getParentActivity());
-            efVar.r(500L);
-            mhcVar.r = true;
-            TLMethod_messages_createForumTopic tLMethod_messages_createForumTopic = new TLMethod_messages_createForumTopic();
-            tLMethod_messages_createForumTopic.peer = mhcVar.getMessagesController().n1(mhcVar.a);
-            tLMethod_messages_createForumTopic.title = obj;
-            long j = mhcVar.b;
-            if (j != 0) {
-                tLMethod_messages_createForumTopic.icon_emoji_id = j;
-                tLMethod_messages_createForumTopic.flags |= 8;
-            }
-            tLMethod_messages_createForumTopic.random_id = Utilities.b.nextLong();
-            tLMethod_messages_createForumTopic.icon_color = mhcVar.I;
-            tLMethod_messages_createForumTopic.flags |= 1;
-            i4 = ((e) mhcVar).currentAccount;
-            ConnectionsManager.getInstance(i4).sendRequest(tLMethod_messages_createForumTopic, new q39(this, obj, efVar, (byte) 28));
-            return;
-        }
-        if (i == 2) {
-            String obj2 = mhcVar.e.getText() != null ? mhcVar.e.getText().toString() : null;
-            if (TextUtils.isEmpty(obj2)) {
-                Vibrator vibrator2 = (Vibrator) mhcVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator2 != null) {
-                    vibrator2.vibrate(200L);
-                }
-                cn.D3(mhcVar.e);
-                return;
-            }
-            if (!mhcVar.x.title.equals(obj2) || mhcVar.x.icon_emoji_id != mhcVar.b) {
-                TLMethod_messages_editForumTopic tLMethod_messages_editForumTopic = new TLMethod_messages_editForumTopic();
-                tLMethod_messages_editForumTopic.peer = mhcVar.getMessagesController().n1(mhcVar.a);
-                TLRPC.TL_forumTopic tL_forumTopic = mhcVar.x;
-                tLMethod_messages_editForumTopic.topic_id = tL_forumTopic.id;
-                if (!tL_forumTopic.title.equals(obj2)) {
-                    tLMethod_messages_editForumTopic.title = obj2;
-                    tLMethod_messages_editForumTopic.flags |= 1;
-                }
-                long j2 = mhcVar.x.icon_emoji_id;
-                long j3 = mhcVar.b;
-                if (j2 != j3) {
-                    tLMethod_messages_editForumTopic.icon_emoji_id = j3;
-                    tLMethod_messages_editForumTopic.flags |= 2;
-                }
-                i2 = ((e) mhcVar).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_messages_editForumTopic, new jj2((byte) 0));
-            }
-            if (mhcVar.d != null) {
-                TLRPC.TL_forumTopic tL_forumTopic2 = mhcVar.x;
-                if (tL_forumTopic2.id == 1 && (!r10.d.h) != tL_forumTopic2.hidden) {
-                    TLMethod_messages_editForumTopic tLMethod_messages_editForumTopic2 = new TLMethod_messages_editForumTopic();
-                    tLMethod_messages_editForumTopic2.peer = mhcVar.getMessagesController().n1(mhcVar.a);
-                    tLMethod_messages_editForumTopic2.topic_id = mhcVar.x.id;
-                    tLMethod_messages_editForumTopic2.hidden = !mhcVar.d.d.h;
-                    tLMethod_messages_editForumTopic2.flags |= 8;
-                    i3 = ((e) mhcVar).currentAccount;
-                    ConnectionsManager.getInstance(i3).sendRequest(tLMethod_messages_editForumTopic2, new jj2((byte) 0));
-                }
-            }
-            TLRPC.TL_forumTopic tL_forumTopic3 = mhcVar.x;
-            long j4 = mhcVar.b;
-            tL_forumTopic3.icon_emoji_id = j4;
-            int i5 = tL_forumTopic3.flags;
-            if (j4 != 0) {
-                tL_forumTopic3.flags = i5 | 1;
-            } else {
-                tL_forumTopic3.flags = i5 & (-2);
-            }
-            tL_forumTopic3.title = obj2;
-            if (mhcVar.d != null) {
-                tL_forumTopic3.hidden = !r11.d.h;
-            }
-            gic gicVar = mhcVar.getMessagesController().m4;
-            long j5 = mhcVar.a;
-            gicVar.getMessagesStorage().l2(j5, mhcVar.x, 35);
-            gicVar.z(-j5, true);
-            mhcVar.finishFragment();
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.retry_date = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-478701471);
+        outputSerializedData.writeInt32(this.retry_date);
     }
 }

@@ -1,40 +1,41 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ogd implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tgd b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ogd extends TLMethod {
+    private int flags;
+    public byte[] g_a_hash;
+    public TL_phone.PhoneCallProtocol protocol;
+    public int random_id;
+    public TLRPC.InputUser user_id;
+    public boolean video;
 
-    public /* synthetic */ ogd(tgd tgdVar, byte b) {
-        this.a = b;
-        this.b = tgdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kpc.a(inputSerializedData, i, z);
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        n7 n7Var;
-        byte b = this.a;
-        tgd tgdVar = this.b;
-        switch (b) {
-            case 0:
-                tgdVar.m0((String) obj);
-                break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!tgdVar.isFinished && (n7Var = tgdVar.R) != null) {
-                    if (user != null) {
-                        cn.x1(n7Var);
-                        tgdVar.t0(null, user);
-                        break;
-                    } else {
-                        cn.g3(new pgd(tgdVar, (byte) 1));
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.requestCall";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1124046573);
+        int flag = TLObject.setFlag(this.flags, 1, this.video);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.random_id);
+        outputSerializedData.writeByteArray(this.g_a_hash);
+        this.protocol.serializeToStream(outputSerializedData);
     }
 }

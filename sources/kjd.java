@@ -1,30 +1,33 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class kjd extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class kjd extends TLMethod {
+    public byte[] file_token;
+    public int limit;
+    public long offset;
 
-    public final String a() {
-        boolean a = ljd.a();
-        float f = this.d;
-        if (!a) {
-            return bxb.j(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
-        }
-        return Math.round(f) + "°C";
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.upload_CdnFile.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "upload.getCdnFile";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+        outputSerializedData.writeInt32(962554330);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeInt64(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

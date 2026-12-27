@@ -1,135 +1,67 @@
 // default package
 
 import android.net.Uri;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import android.os.SystemClock;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wg3 implements uf4 {
-    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
-    public static final la7 f = new la7(new kf3((byte) 17));
-    public static final la7 h = new la7(new kf3((byte) 18));
-    public zp9 a;
-    public ntf b = new ntf((byte) 18);
-    public boolean c;
-    public boolean d;
+public final class wg3 implements qt5 {
+    public final /* synthetic */ zg3 a;
 
-    public final void a(int i, ArrayList arrayList) {
-        switch (i) {
-            case 0:
-                arrayList.add(new f4());
-                break;
-            case 1:
-                arrayList.add(new h4());
-                break;
-            case 2:
-                arrayList.add(new ob(1));
-                break;
-            case 3:
-                arrayList.add(new ll(1));
-                break;
-            case 4:
-                rf4 p = f.p(0);
-                if (p == null) {
-                    arrayList.add(new ys4());
-                    break;
-                } else {
-                    arrayList.add(p);
-                    break;
-                }
-            case 5:
-                arrayList.add(new cw4());
-                break;
-            case 6:
-                arrayList.add(new hz6(this.b, 0));
-                break;
-            case 7:
-                arrayList.add(new vu7(1));
-                break;
-            case 8:
-                ntf ntfVar = this.b;
-                int g = 512 | l05.g(3);
-                zv4 zv4Var = x06.b;
-                arrayList.add(new l05(ntfVar, g, null, zp9.e, null));
-                arrayList.add(new dv7(this.b, 0 | v28.p2));
-                break;
-            case 9:
-                arrayList.add(new u68());
-                break;
-            case 10:
-                arrayList.add(new ke9());
-                break;
-            case 11:
-                if (this.a == null) {
-                    zv4 zv4Var2 = x06.b;
-                    this.a = zp9.e;
-                }
-                arrayList.add(new gqc(1, 0, this.b, new kcc(0L), new re(0, this.a, (byte) 5)));
-                break;
-            case 12:
-                xid xidVar = new xid();
-                xidVar.c = (byte) 0;
-                xidVar.d = -1L;
-                xidVar.f = -1;
-                xidVar.g = -1L;
-                arrayList.add(xidVar);
-                break;
-            case 14:
-                arrayList.add(new es5(this.c ? 1 : 0, (byte) 1));
-                break;
-            case 15:
-                rf4 p2 = h.p(new Object[0]);
-                if (p2 != null) {
-                    arrayList.add(p2);
-                    break;
-                }
-                break;
-            case 16:
-                arrayList.add(new mf0(0, this.b));
-                break;
-            case 17:
-                arrayList.add(new yo0((byte) 1));
-                break;
-            case 18:
-                arrayList.add(new pf0((byte) 1));
-                break;
-            case 19:
-                arrayList.add(new yo0((byte) 0));
-                break;
-            case 20:
-                arrayList.add(new es5(this.d ? 1 : 0, (byte) 0));
-                break;
-            case 21:
-                arrayList.add(new pf0((byte) 0));
-                break;
-        }
+    public wg3(zg3 zg3Var) {
+        this.a = zg3Var;
     }
 
-    public final synchronized void b() {
+    @Override // qt5
+    public final void a() {
+        this.a.e.remove(this);
     }
 
-    @Override // uf4
-    public final synchronized rf4[] e(Uri uri, Map map) {
-        ArrayList arrayList;
-        int[] iArr = e;
-        arrayList = new ArrayList(21);
-        List list = (List) map.get("Content-Type");
-        int a = n9f.a((list == null || list.isEmpty()) ? null : (String) list.get(0));
-        if (a != -1) {
-            a(a, arrayList);
-        }
-        int b = n9f.b(uri);
-        if (b != -1 && b != a) {
-            a(b, arrayList);
-        }
-        for (int i = 0; i < 21; i++) {
-            int i2 = iArr[i];
-            if (i2 != a && i2 != b) {
-                a(i2, arrayList);
+    @Override // qt5
+    public final boolean b(Uri uri, re reVar, boolean z) {
+        zg3 zg3Var = this.a;
+        HashMap hashMap = zg3Var.d;
+        if (zg3Var.M == null) {
+            ws5 ws5Var = zg3Var.y;
+            boolean z2 = ws5Var != null && ws5Var.k;
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            yg3 yg3Var = (yg3) hashMap.get(uri);
+            yg3Var.getClass();
+            st5 st5Var = yg3Var.a;
+            int size = st5Var.b.size();
+            jee it = f16.q(st5Var.b.values()).iterator();
+            int i = 0;
+            while (it.hasNext()) {
+                if (zg3Var.e(elapsedRealtime, (Uri) it.next())) {
+                    i++;
+                }
+            }
+            int size2 = zg3Var.H.size();
+            vv4 listIterator = zg3Var.H.listIterator(0);
+            int i2 = 0;
+            while (listIterator.hasNext()) {
+                st5 st5Var2 = (st5) listIterator.next();
+                if (z2 ? zg3Var.e(elapsedRealtime, st5Var2.b()) : zg3Var.f(st5Var2, elapsedRealtime)) {
+                    i2++;
+                }
+            }
+            hn6 hn6Var = new hn6(z2, size, i, size2, i2);
+            zg3Var.c.getClass();
+            in6 d = yhg.d(hn6Var, reVar);
+            if (d != null) {
+                long j = d.b;
+                if (z2 && d.a == 1) {
+                    ws5 ws5Var2 = zg3Var.y;
+                    ws5Var2.getClass();
+                    return ws5Var2.a(j);
+                }
+                yg3 yg3Var2 = (yg3) hashMap.get(uri);
+                if (yg3Var2 != null) {
+                    return yg3Var2.a(j, uri, null);
+                }
             }
         }
-        return (rf4[]) arrayList.toArray(new rf4[0]);
+        return false;
     }
 }

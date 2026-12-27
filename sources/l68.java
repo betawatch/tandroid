@@ -1,15 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface l68 {
-    l68 a(hj4 hj4Var, Object obj);
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-    l68 d(hj4 hj4Var, boolean z);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l68 implements qhe {
+    public final /* synthetic */ int[] a;
+    public final /* synthetic */ z71 b;
+    public final /* synthetic */ z71 c;
+    public final /* synthetic */ jad d;
+    public final /* synthetic */ d01 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ String g;
+    public final /* synthetic */ TLRPC.UrlAuthResult h;
+    public final /* synthetic */ String[] i;
+    public final /* synthetic */ boolean j;
+    public final /* synthetic */ hy0 k;
+    public final /* synthetic */ String l;
+    public final /* synthetic */ krd m;
 
-    l68 e(hj4 hj4Var, int i);
+    public /* synthetic */ l68(int[] iArr, z71 z71Var, z71 z71Var2, jad jadVar, d01 d01Var, boolean z, String str, TLRPC.UrlAuthResult urlAuthResult, String[] strArr, boolean z2, hy0 hy0Var, String str2, krd krdVar) {
+        this.a = iArr;
+        this.b = z71Var;
+        this.c = z71Var2;
+        this.d = jadVar;
+        this.e = d01Var;
+        this.f = z;
+        this.g = str;
+        this.h = urlAuthResult;
+        this.i = strArr;
+        this.j = z2;
+        this.k = hy0Var;
+        this.l = str2;
+        this.m = krdVar;
+    }
 
-    l68 f(hj4 hj4Var, double d);
-
-    l68 g(hj4 hj4Var, long j);
+    @Override // qhe
+    public final void a(Object obj) {
+        int[] iArr = this.a;
+        z71 z71Var = this.b;
+        z71 z71Var2 = this.c;
+        final jad jadVar = this.d;
+        final d01 d01Var = this.e;
+        final boolean z = this.f;
+        final String str = this.g;
+        final TLRPC.UrlAuthResult urlAuthResult = this.h;
+        final String[] strArr = this.i;
+        final boolean z2 = this.j;
+        final hy0 hy0Var = this.k;
+        final String str2 = this.l;
+        final krd krdVar = this.m;
+        final Integer num = (Integer) obj;
+        byte b = 0;
+        if (iArr[0] == num.intValue() || z71Var.U || z71Var2.U) {
+            return;
+        }
+        final df dfVar = new df(3, null, a.b);
+        dfVar.r(200L);
+        ConnectionsManager.getInstance(num.intValue()).sendRequestTyped(jadVar, new oc(b), new jhe() { // from class: h68
+            @Override // jhe
+            public final void a(Object obj2, Object obj3) {
+                TLRPC.UrlAuthResult urlAuthResult2 = (TLRPC.UrlAuthResult) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                df.this.dismiss();
+                d01 d01Var2 = d01Var;
+                if (urlAuthResult2 != null) {
+                    d01Var2.dismiss();
+                    o68.b(z, num.intValue(), jadVar, urlAuthResult2, str, urlAuthResult, strArr[0], z2, hy0Var);
+                } else if (tL_error != null) {
+                    if (!"URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        g19.v(d01Var2.H, d01Var2.K0, tL_error, false);
+                        return;
+                    }
+                    d01Var2.dismiss();
+                    x51 a = o68.a();
+                    String M0 = qo6.M0(2131753083, null);
+                    String str3 = str2;
+                    a.I(R.raw.error, M0, TextUtils.isEmpty(str3) ? qo6.M0(2131753084, null) : an.Q2(ord.u0(ord.pj, krdVar), qo6.a0(null, null, 2131753085, str3))).j();
+                }
+            }
+        });
+    }
 }

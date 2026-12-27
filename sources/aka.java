@@ -1,31 +1,14 @@
 // default package
 
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aka implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fka b;
-
-    public /* synthetic */ aka(fka fkaVar, byte b) {
-        this.a = b;
-        this.b = fkaVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        fka fkaVar = this.b;
-        switch (b) {
-            case 0:
-                fkaVar.Y1.clear();
-                fkaVar.S1.d.b(true);
-                fkaVar.e1(true, false);
-                break;
-            default:
-                fkaVar.Z0(false);
-                break;
-        }
+public final class aka extends FrameLayout {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(240.0f), TLObject.FLAG_30));
     }
 }

@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class iie implements k68 {
-    public static final iie a = new iie();
+import org.telegram.messenger.ImageReceiver;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class iie extends ImageReceiver {
+    public final /* synthetic */ jie Q1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iie(jie jieVar) {
+        super(null);
+        this.Q1 = jieVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // org.telegram.messenger.ImageReceiver, xn
+    public final void invalidate() {
+        this.Q1.invalidate();
     }
 }

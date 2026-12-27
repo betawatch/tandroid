@@ -1,29 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hy2 {
-    public final float a;
-    public final double b;
-    public final int c;
-    public final long d;
-    public int e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hy2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ty2 b;
 
-    public hy2(float f, int i, long j) {
-        tjf.f(j > 0);
-        tjf.f(f > 0.0f);
-        tjf.f(0 < j);
-        this.d = j;
-        this.a = f;
-        this.c = Math.max(Math.round((j / 1000000.0f) * f), 1);
-        this.b = 1000000.0f / f;
+    public /* synthetic */ hy2(ty2 ty2Var, byte b) {
+        this.a = b;
+        this.b = ty2Var;
     }
 
-    public final hy2 a() {
-        return new hy2(this.a, 0, this.d);
-    }
-
-    public final boolean b() {
-        return this.e < this.c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ty2 ty2Var = this.b;
+        switch (b) {
+            case 0:
+                ty2Var.m0();
+                break;
+            case 1:
+                if (ty2Var.N) {
+                    ty2Var.d.d.requestFocus();
+                    an.J3(ty2Var.d.d);
+                    break;
+                }
+                break;
+            default:
+                ty2Var.presentFragment(rx1.ra(ty2Var.L), true);
+                break;
+        }
     }
 }

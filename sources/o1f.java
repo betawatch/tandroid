@@ -1,626 +1,413 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.Field;
-import java.nio.charset.Charset;
-import org.telegram.tgnet.TLObject;
-import sun.misc.Unsafe;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.PathInterpolator;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
 public final class o1f {
-    public static final o1f c = new o1f();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final ob5 a = new ob5((byte) 2);
+    public final t42 a;
+    public final ViewGroup b;
+    public final View c;
+    public final vye d;
+    public final pxe e;
+    public final TL_wallet.walletTransaction f;
+    public final Runnable g;
+    public final m1f h;
+    public final vye i;
+    public final e1f j = new e1f();
+    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+    public final float l;
+    public final AnimatorSet m;
+    public final RectF n;
+    public final RectF o;
+    public m6e p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public final long t;
+    public final l1f u;
 
-    /* JADX WARN: Removed duplicated region for block: B:114:0x03b8  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x041a  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x02d6  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x02f3  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x02f6  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x02db  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final g2f a(Class cls) {
-        g2f w0fVar;
-        int i;
-        int charAt;
-        int charAt2;
-        int charAt3;
-        int i2;
-        int[] iArr;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        char charAt4;
-        int i7;
-        char charAt5;
-        int i8;
-        char charAt6;
-        int i9;
-        char charAt7;
-        int i10;
-        char charAt8;
-        int i11;
-        char charAt9;
-        int i12;
-        char charAt10;
-        int i13;
-        char charAt11;
-        Object[] objArr;
-        int i14;
-        int i15;
-        int i16;
-        int i17;
-        int i18;
-        int objectFieldOffset;
-        int i19;
-        int i20;
-        Class<?> cls2;
-        int i21;
-        int i22;
-        int i23;
-        int i24;
-        int i25;
-        Field z;
-        char charAt12;
-        int i26;
-        int i27;
-        int i28;
-        Object obj;
-        Field z2;
-        Object obj2;
-        Field z3;
-        int i29;
-        char charAt13;
-        int i30;
-        int i31;
-        char charAt14;
-        int i32;
-        int i33;
-        char charAt15;
-        Object[] objArr2;
-        int i34;
-        char charAt16;
-        Charset charset = oue.a;
-        if (cls == null) {
-            pod.j("messageType");
-            return null;
-        }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        g2f g2fVar = (g2f) concurrentHashMap.get(cls);
-        if (g2fVar != null) {
-            return g2fVar;
-        }
-        i6d i6dVar = u2f.a;
-        jte.class.isAssignableFrom(cls);
-        a2f zzb = ((mkd) this.a.a).zzb(cls);
-        int i35 = 0;
-        if ((zzb.d & 2) == 2) {
-            i6d i6dVar2 = u2f.a;
-            uud uudVar = ipe.a;
-            w0fVar = new w0f(i6dVar2, zzb.a);
-        } else {
-            int i36 = j1f.a;
-            int i37 = axe.a;
-            i6d i6dVar3 = u2f.a;
-            uud uudVar2 = zzb.a() + (-1) != 1 ? ipe.a : null;
-            int i38 = hze.a;
-            int[] iArr2 = q0f.j;
-            if (!(zzb instanceof a2f)) {
-                qac.n();
-                return null;
+    /* JADX WARN: Type inference failed for: r1v3, types: [l1f] */
+    public o1f(ViewGroup viewGroup, View view, vye vyeVar, pxe pxeVar, TL_wallet.walletTransaction wallettransaction, Runnable runnable, t42 t42Var) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.m = animatorSet;
+        this.o = new RectF();
+        this.t = SystemClock.uptimeMillis();
+        final byte b = 0;
+        this.u = new Runnable(this) { // from class: l1f
+            public final /* synthetic */ o1f b;
+
+            {
+                this.b = this;
             }
-            String str = zzb.b;
-            int length = str.length();
-            if (str.charAt(0) >= 55296) {
-                int i39 = 1;
-                while (true) {
-                    i = i39 + 1;
-                    if (str.charAt(i39) < 55296) {
-                        break;
-                    }
-                    i39 = i;
-                }
-            } else {
-                i = 1;
-            }
-            int i40 = i + 1;
-            int charAt17 = str.charAt(i);
-            if (charAt17 >= 55296) {
-                int i41 = charAt17 & 8191;
-                int i42 = 13;
-                while (true) {
-                    i34 = i40 + 1;
-                    charAt16 = str.charAt(i40);
-                    if (charAt16 < 55296) {
-                        break;
-                    }
-                    i41 |= (charAt16 & 8191) << i42;
-                    i42 += 13;
-                    i40 = i34;
-                }
-                charAt17 = i41 | (charAt16 << i42);
-                i40 = i34;
-            }
-            if (charAt17 == 0) {
-                i4 = 0;
-                charAt = 0;
-                charAt2 = 0;
-                charAt3 = 0;
-                i5 = 0;
-                iArr = q0f.j;
-                i3 = 0;
-            } else {
-                int i43 = i40 + 1;
-                int charAt18 = str.charAt(i40);
-                if (charAt18 >= 55296) {
-                    int i44 = charAt18 & 8191;
-                    int i45 = 13;
-                    while (true) {
-                        i13 = i43 + 1;
-                        charAt11 = str.charAt(i43);
-                        if (charAt11 < 55296) {
-                            break;
-                        }
-                        i44 |= (charAt11 & 8191) << i45;
-                        i45 += 13;
-                        i43 = i13;
-                    }
-                    charAt18 = i44 | (charAt11 << i45);
-                    i43 = i13;
-                }
-                int i46 = i43 + 1;
-                int charAt19 = str.charAt(i43);
-                if (charAt19 >= 55296) {
-                    int i47 = charAt19 & 8191;
-                    int i48 = 13;
-                    while (true) {
-                        i12 = i46 + 1;
-                        charAt10 = str.charAt(i46);
-                        if (charAt10 < 55296) {
-                            break;
-                        }
-                        i47 |= (charAt10 & 8191) << i48;
-                        i48 += 13;
-                        i46 = i12;
-                    }
-                    charAt19 = i47 | (charAt10 << i48);
-                    i46 = i12;
-                }
-                int i49 = i46 + 1;
-                charAt = str.charAt(i46);
-                if (charAt >= 55296) {
-                    int i50 = charAt & 8191;
-                    int i51 = 13;
-                    while (true) {
-                        i11 = i49 + 1;
-                        charAt9 = str.charAt(i49);
-                        if (charAt9 < 55296) {
-                            break;
-                        }
-                        i50 |= (charAt9 & 8191) << i51;
-                        i51 += 13;
-                        i49 = i11;
-                    }
-                    charAt = i50 | (charAt9 << i51);
-                    i49 = i11;
-                }
-                int i52 = i49 + 1;
-                charAt2 = str.charAt(i49);
-                if (charAt2 >= 55296) {
-                    int i53 = charAt2 & 8191;
-                    int i54 = 13;
-                    while (true) {
-                        i10 = i52 + 1;
-                        charAt8 = str.charAt(i52);
-                        if (charAt8 < 55296) {
-                            break;
-                        }
-                        i53 |= (charAt8 & 8191) << i54;
-                        i54 += 13;
-                        i52 = i10;
-                    }
-                    charAt2 = i53 | (charAt8 << i54);
-                    i52 = i10;
-                }
-                int i55 = i52 + 1;
-                charAt3 = str.charAt(i52);
-                if (charAt3 >= 55296) {
-                    int i56 = charAt3 & 8191;
-                    int i57 = 13;
-                    while (true) {
-                        i9 = i55 + 1;
-                        charAt7 = str.charAt(i55);
-                        if (charAt7 < 55296) {
-                            break;
-                        }
-                        i56 |= (charAt7 & 8191) << i57;
-                        i57 += 13;
-                        i55 = i9;
-                    }
-                    charAt3 = i56 | (charAt7 << i57);
-                    i55 = i9;
-                }
-                int i58 = i55 + 1;
-                int charAt20 = str.charAt(i55);
-                if (charAt20 >= 55296) {
-                    int i59 = charAt20 & 8191;
-                    int i60 = 13;
-                    while (true) {
-                        i8 = i58 + 1;
-                        charAt6 = str.charAt(i58);
-                        if (charAt6 < 55296) {
-                            break;
-                        }
-                        i59 |= (charAt6 & 8191) << i60;
-                        i60 += 13;
-                        i58 = i8;
-                    }
-                    charAt20 = i59 | (charAt6 << i60);
-                    i58 = i8;
-                }
-                int i61 = i58 + 1;
-                int charAt21 = str.charAt(i58);
-                if (charAt21 >= 55296) {
-                    int i62 = charAt21 & 8191;
-                    int i63 = i61;
-                    int i64 = 13;
-                    while (true) {
-                        i7 = i63 + 1;
-                        charAt5 = str.charAt(i63);
-                        if (charAt5 < 55296) {
-                            break;
-                        }
-                        i62 |= (charAt5 & 8191) << i64;
-                        i64 += 13;
-                        i63 = i7;
-                    }
-                    charAt21 = i62 | (charAt5 << i64);
-                    i2 = i7;
-                } else {
-                    i2 = i61;
-                }
-                int i65 = i2 + 1;
-                int charAt22 = str.charAt(i2);
-                if (charAt22 >= 55296) {
-                    int i66 = charAt22 & 8191;
-                    int i67 = i65;
-                    int i68 = 13;
-                    while (true) {
-                        i6 = i67 + 1;
-                        charAt4 = str.charAt(i67);
-                        if (charAt4 < 55296) {
-                            break;
-                        }
-                        i66 |= (charAt4 & 8191) << i68;
-                        i68 += 13;
-                        i67 = i6;
-                    }
-                    charAt22 = i66 | (charAt4 << i68);
-                    i65 = i6;
-                }
-                int i69 = charAt22 + charAt20 + charAt21;
-                int i70 = (charAt18 << 1) + charAt19;
-                int[] iArr3 = new int[i69];
-                int i71 = charAt20;
-                iArr = iArr3;
-                i3 = i71;
-                i4 = i70;
-                i5 = charAt22;
-                i35 = charAt18;
-                i40 = i65;
-            }
-            Unsafe unsafe = q0f.k;
-            Object[] objArr3 = zzb.c;
-            int i72 = i40;
-            Class<?> cls3 = zzb.a.getClass();
-            int i73 = i3 + i5;
-            int i74 = i35;
-            int i75 = charAt3 << 1;
-            int[] iArr4 = new int[charAt3 * 3];
-            Object[] objArr4 = new Object[i75];
-            int i76 = i4;
-            int i77 = i72;
-            int i78 = i73;
-            int i79 = i5;
-            int i80 = 0;
-            int i81 = 0;
-            while (i77 < length) {
-                int i82 = i77 + 1;
-                int charAt23 = str.charAt(i77);
-                int i83 = length;
-                if (charAt23 >= 55296) {
-                    int i84 = charAt23 & 8191;
-                    int i85 = i82;
-                    int i86 = 13;
-                    while (true) {
-                        i33 = i85 + 1;
-                        charAt15 = str.charAt(i85);
-                        objArr2 = objArr4;
-                        if (charAt15 < 55296) {
-                            break;
-                        }
-                        i84 |= (charAt15 & 8191) << i86;
-                        i86 += 13;
-                        i85 = i33;
-                        objArr4 = objArr2;
-                    }
-                    charAt23 = i84 | (charAt15 << i86);
-                    i14 = i33;
-                    objArr = objArr2;
-                } else {
-                    objArr = objArr4;
-                    i14 = i82;
-                }
-                int i87 = i14 + 1;
-                int charAt24 = str.charAt(i14);
-                if (charAt24 >= 55296) {
-                    int i88 = charAt24 & 8191;
-                    int i89 = i87;
-                    int i90 = 13;
-                    while (true) {
-                        i31 = i89 + 1;
-                        charAt14 = str.charAt(i89);
-                        i32 = i88;
-                        if (charAt14 < 55296) {
-                            break;
-                        }
-                        i88 = i32 | ((charAt14 & 8191) << i90);
-                        i90 += 13;
-                        i89 = i31;
-                    }
-                    charAt24 = i32 | (charAt14 << i90);
-                    i15 = i31;
-                } else {
-                    i15 = i87;
-                }
-                Object[] objArr5 = objArr3;
-                if ((charAt24 & 1024) != 0) {
-                    iArr[i80] = i81;
-                    i80++;
-                }
-                int i91 = charAt24 & v28.d4;
-                int i92 = i73;
-                int i93 = charAt24 & 2048;
-                if (i91 >= 51) {
-                    int i94 = i15 + 1;
-                    int charAt25 = str.charAt(i15);
-                    if (charAt25 >= 55296) {
-                        int i95 = charAt25 & 8191;
-                        int i96 = i94;
-                        int i97 = 13;
-                        while (true) {
-                            i29 = i96 + 1;
-                            charAt13 = str.charAt(i96);
-                            i30 = i95;
-                            if (charAt13 < 55296) {
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                m6e m6eVar;
+                TL_wallet.walletTransaction wallettransaction2;
+                byte b2 = b;
+                o1f o1fVar = this.b;
+                switch (b2) {
+                    case 0:
+                        vye vyeVar2 = o1fVar.d;
+                        ViewGroup viewGroup2 = o1fVar.b;
+                        AnimatorSet animatorSet2 = o1fVar.m;
+                        vye vyeVar3 = o1fVar.i;
+                        RectF rectF = o1fVar.o;
+                        RectF rectF2 = o1fVar.n;
+                        if (!o1fVar.s && !o1fVar.r) {
+                            o1fVar.e();
+                            o1fVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            pxe pxeVar2 = o1fVar.e;
+                            TL_wallet.walletTransaction wallettransaction3 = o1fVar.f;
+                            cee ceeVar = pxeVar2.C0[0];
+                            m6e m6eVar2 = null;
+                            if (ceeVar != null) {
+                                int i = 0;
+                                while (true) {
+                                    if (i < ceeVar.getChildCount()) {
+                                        View childAt = ceeVar.getChildAt(i);
+                                        if ((childAt instanceof m6e) && (wallettransaction2 = (m6eVar = (m6e) childAt).c0) != null && k6e.j(wallettransaction2, wallettransaction3)) {
+                                            m6eVar2 = m6eVar;
+                                        } else {
+                                            i++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (m6eVar2 != null && m6eVar2.getWidth() > 0) {
+                                m6e m6eVar3 = o1fVar.p;
+                                if (m6eVar3 != m6eVar2) {
+                                    if (m6eVar3 != null) {
+                                        m6eVar3.f(false);
+                                    }
+                                    o1fVar.p = m6eVar2;
+                                    m6eVar2.f(true);
+                                }
+                                vye pendingDiamond = o1fVar.p.getPendingDiamond();
+                                if (o1fVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !o1fVar.p.isLayoutRequested()) {
+                                    rectF.set(o1fVar.d(pendingDiamond));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
+                                        o1fVar.r = true;
+                                        vyeVar3.c(vyeVar2);
+                                        vyeVar3.setAlpha(1.0f);
+                                        vyeVar2.setAlpha(0.0f);
+                                        o1fVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - o1fVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
+                                o1fVar.h.postOnAnimation(o1fVar.u);
+                                break;
+                            } else {
+                                o1fVar.r = true;
+                                vyeVar3.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
                                 break;
                             }
-                            i95 = i30 | ((charAt13 & 8191) << i97);
-                            i97 += 13;
-                            i96 = i29;
                         }
-                        charAt25 = i30 | (charAt13 << i97);
-                        i27 = i29;
-                    } else {
-                        i27 = i94;
-                    }
-                    int i98 = charAt25;
-                    int i99 = i91 - 51;
-                    int i100 = i27;
-                    if (i99 == 9 || i99 == 17) {
-                        i28 = i76 + 1;
-                        objArr[((i81 / 3) << 1) + 1] = objArr5[i76];
-                    } else {
-                        if (i99 == 12) {
-                            if (zzb.a() == 1 || i93 != 0) {
-                                i28 = i76 + 1;
-                                objArr[((i81 / 3) << 1) + 1] = objArr5[i76];
-                            } else {
-                                i93 = 0;
-                            }
-                        }
-                        int i101 = i98 << 1;
-                        obj = objArr5[i101];
-                        if (obj instanceof Field) {
-                            z2 = q0f.z(cls3, (String) obj);
-                            objArr5[i101] = z2;
-                        } else {
-                            z2 = (Field) obj;
-                        }
-                        i16 = charAt23;
-                        int objectFieldOffset2 = (int) unsafe.objectFieldOffset(z2);
-                        int i102 = i101 + 1;
-                        obj2 = objArr5[i102];
-                        if (obj2 instanceof Field) {
-                            z3 = q0f.z(cls3, (String) obj2);
-                            objArr5[i102] = z3;
-                        } else {
-                            z3 = (Field) obj2;
-                        }
-                        int i103 = i93;
-                        i19 = (int) unsafe.objectFieldOffset(z3);
-                        i24 = objectFieldOffset2;
-                        i20 = i103;
-                        cls2 = cls3;
-                        i17 = charAt;
-                        i77 = i100;
-                        i23 = 0;
-                    }
-                    i76 = i28;
-                    int i1012 = i98 << 1;
-                    obj = objArr5[i1012];
-                    if (obj instanceof Field) {
-                    }
-                    i16 = charAt23;
-                    int objectFieldOffset22 = (int) unsafe.objectFieldOffset(z2);
-                    int i1022 = i1012 + 1;
-                    obj2 = objArr5[i1022];
-                    if (obj2 instanceof Field) {
-                    }
-                    int i1032 = i93;
-                    i19 = (int) unsafe.objectFieldOffset(z3);
-                    i24 = objectFieldOffset22;
-                    i20 = i1032;
-                    cls2 = cls3;
-                    i17 = charAt;
-                    i77 = i100;
-                    i23 = 0;
-                } else {
-                    i16 = charAt23;
-                    int i104 = i76 + 1;
-                    Field z4 = q0f.z(cls3, (String) objArr5[i76]);
-                    if (i91 == 9 || i91 == 17) {
-                        i17 = charAt;
-                        objArr[((i81 / 3) << 1) + 1] = z4.getType();
-                    } else {
-                        if (i91 == 27) {
-                            i17 = charAt;
-                            i26 = 1;
-                            i76 += 2;
-                        } else if (i91 == 49) {
-                            i76 += 2;
-                            i17 = charAt;
-                            i26 = 1;
-                        } else {
-                            if (i91 == 12 || i91 == 30 || i91 == 44) {
-                                i17 = charAt;
-                                if (zzb.a() == 1 || i93 != 0) {
-                                    i76 += 2;
-                                    objArr[((i81 / 3) << 1) + 1] = objArr5[i104];
-                                    i18 = i93;
-                                } else {
-                                    i76 = i104;
-                                    i18 = 0;
-                                }
-                            } else if (i91 == 50) {
-                                int i105 = i76 + 2;
-                                int i106 = i79 + 1;
-                                iArr[i79] = i81;
-                                int i107 = (i81 / 3) << 1;
-                                objArr[i107] = objArr5[i104];
-                                if (i93 != 0) {
-                                    i76 += 3;
-                                    objArr[i107 + 1] = objArr5[i105];
-                                    i18 = i93;
-                                    i79 = i106;
-                                } else {
-                                    i76 = i105;
-                                    i79 = i106;
-                                    i18 = 0;
-                                }
-                                i17 = charAt;
-                            } else {
-                                i17 = charAt;
-                            }
-                            objectFieldOffset = (int) unsafe.objectFieldOffset(z4);
-                            i19 = 1048575;
-                            if ((charAt24 & TLObject.FLAG_12) != 0 || i91 > 17) {
-                                i20 = i18;
-                                cls2 = cls3;
-                                i21 = i15;
-                                i22 = 0;
-                            } else {
-                                int i108 = i15 + 1;
-                                int charAt26 = str.charAt(i15);
-                                i20 = i18;
-                                if (charAt26 >= 55296) {
-                                    int i109 = charAt26 & 8191;
-                                    int i110 = 13;
-                                    while (true) {
-                                        i25 = i108 + 1;
-                                        charAt12 = str.charAt(i108);
-                                        if (charAt12 < 55296) {
-                                            break;
-                                        }
-                                        i109 |= (charAt12 & 8191) << i110;
-                                        i110 += 13;
-                                        i108 = i25;
-                                    }
-                                    charAt26 = i109 | (charAt12 << i110);
-                                } else {
-                                    i25 = i108;
-                                }
-                                int i111 = (charAt26 / 32) + (i74 << 1);
-                                Object obj3 = objArr5[i111];
-                                if (obj3 instanceof Field) {
-                                    z = (Field) obj3;
-                                } else {
-                                    z = q0f.z(cls3, (String) obj3);
-                                    objArr5[i111] = z;
-                                }
-                                cls2 = cls3;
-                                i22 = charAt26 % 32;
-                                int i112 = i25;
-                                i19 = (int) unsafe.objectFieldOffset(z);
-                                i21 = i112;
-                            }
-                            if (i91 >= 18 || i91 > 49) {
-                                i77 = i21;
-                                i23 = i22;
-                                i24 = objectFieldOffset;
-                            } else {
-                                iArr[i78] = objectFieldOffset;
-                                i77 = i21;
-                                i23 = i22;
-                                i24 = objectFieldOffset;
-                                i78++;
-                            }
-                        }
-                        objArr[((i81 / 3) << i26) + i26] = objArr5[i104];
-                        i18 = i93;
-                        objectFieldOffset = (int) unsafe.objectFieldOffset(z4);
-                        i19 = 1048575;
-                        if ((charAt24 & TLObject.FLAG_12) != 0) {
-                        }
-                        i20 = i18;
-                        cls2 = cls3;
-                        i21 = i15;
-                        i22 = 0;
-                        if (i91 >= 18) {
-                        }
-                        i77 = i21;
-                        i23 = i22;
-                        i24 = objectFieldOffset;
-                    }
-                    i18 = i93;
-                    i76 = i104;
-                    objectFieldOffset = (int) unsafe.objectFieldOffset(z4);
-                    i19 = 1048575;
-                    if ((charAt24 & TLObject.FLAG_12) != 0) {
-                    }
-                    i20 = i18;
-                    cls2 = cls3;
-                    i21 = i15;
-                    i22 = 0;
-                    if (i91 >= 18) {
-                    }
-                    i77 = i21;
-                    i23 = i22;
-                    i24 = objectFieldOffset;
+                        break;
+                    default:
+                        o1fVar.q = true;
+                        break;
                 }
-                int i113 = i81 + 1;
-                iArr4[i81] = i16;
-                int i114 = i81 + 2;
-                String str2 = str;
-                iArr4[i113] = ((charAt24 & 512) != 0 ? TLObject.FLAG_29 : 0) | ((charAt24 & 256) != 0 ? TLObject.FLAG_28 : 0) | (i20 != 0 ? TLObject.FLAG_31 : 0) | (i91 << 20) | i24;
-                i81 += 3;
-                iArr4[i114] = (i23 << 20) | i19;
-                cls3 = cls2;
-                objArr3 = objArr5;
-                length = i83;
-                i73 = i92;
-                objArr4 = objArr;
-                charAt = i17;
-                str = str2;
             }
-            w0fVar = new q0f(iArr4, objArr4, charAt, charAt2, zzb.a, iArr, i5, i73, i6dVar3, uudVar2);
+        };
+        this.a = t42Var;
+        this.b = viewGroup;
+        this.c = view;
+        this.d = vyeVar;
+        this.l = vyeVar.getAlpha();
+        this.e = pxeVar;
+        this.f = wallettransaction;
+        this.g = runnable;
+        RectF a = a(vyeVar, viewGroup);
+        this.n = a;
+        m1f m1fVar = new m1f(this, viewGroup.getContext());
+        this.h = m1fVar;
+        m1fVar.setClipChildren(false);
+        m1fVar.setClipToPadding(false);
+        final byte b2 = 1;
+        m1fVar.setClickable(true);
+        vye vyeVar2 = new vye(60, viewGroup.getContext(), true);
+        this.i = vyeVar2;
+        vyeVar2.setContinuousRotation(540.0f);
+        vyeVar2.c(vyeVar);
+        vyeVar2.setAlpha(0.0f);
+        m1fVar.addView(vyeVar2, tzg.e(60, 60, 51));
+        viewGroup.addView(m1fVar, new ViewGroup.LayoutParams(-1, -1));
+        c(a.centerX(), a.centerY(), a.width());
+        vyeVar2.l(new Runnable(this) { // from class: l1f
+            public final /* synthetic */ o1f b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                m6e m6eVar;
+                TL_wallet.walletTransaction wallettransaction2;
+                byte b22 = b2;
+                o1f o1fVar = this.b;
+                switch (b22) {
+                    case 0:
+                        vye vyeVar22 = o1fVar.d;
+                        ViewGroup viewGroup2 = o1fVar.b;
+                        AnimatorSet animatorSet2 = o1fVar.m;
+                        vye vyeVar3 = o1fVar.i;
+                        RectF rectF = o1fVar.o;
+                        RectF rectF2 = o1fVar.n;
+                        if (!o1fVar.s && !o1fVar.r) {
+                            o1fVar.e();
+                            o1fVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            pxe pxeVar2 = o1fVar.e;
+                            TL_wallet.walletTransaction wallettransaction3 = o1fVar.f;
+                            cee ceeVar = pxeVar2.C0[0];
+                            m6e m6eVar2 = null;
+                            if (ceeVar != null) {
+                                int i = 0;
+                                while (true) {
+                                    if (i < ceeVar.getChildCount()) {
+                                        View childAt = ceeVar.getChildAt(i);
+                                        if ((childAt instanceof m6e) && (wallettransaction2 = (m6eVar = (m6e) childAt).c0) != null && k6e.j(wallettransaction2, wallettransaction3)) {
+                                            m6eVar2 = m6eVar;
+                                        } else {
+                                            i++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (m6eVar2 != null && m6eVar2.getWidth() > 0) {
+                                m6e m6eVar3 = o1fVar.p;
+                                if (m6eVar3 != m6eVar2) {
+                                    if (m6eVar3 != null) {
+                                        m6eVar3.f(false);
+                                    }
+                                    o1fVar.p = m6eVar2;
+                                    m6eVar2.f(true);
+                                }
+                                vye pendingDiamond = o1fVar.p.getPendingDiamond();
+                                if (o1fVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !o1fVar.p.isLayoutRequested()) {
+                                    rectF.set(o1fVar.d(pendingDiamond));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
+                                        o1fVar.r = true;
+                                        vyeVar3.c(vyeVar22);
+                                        vyeVar3.setAlpha(1.0f);
+                                        vyeVar22.setAlpha(0.0f);
+                                        o1fVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - o1fVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
+                                o1fVar.h.postOnAnimation(o1fVar.u);
+                                break;
+                            } else {
+                                o1fVar.r = true;
+                                vyeVar3.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        o1fVar.q = true;
+                        break;
+                }
+            }
+        });
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setDuration(600L);
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.addUpdateListener(new gze(this, (byte) 5));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.addListener(new n1f(this, t42Var, vyeVar));
+        pxeVar.h1();
+        pxeVar.q1(false);
+        za zaVar = pxeVar.a;
+        if (zaVar != null) {
+            zaVar.I0();
+            pxeVar.a.i3.g1(0, 0);
+            cee ceeVar = pxeVar.C0[0];
+            if (ceeVar != null) {
+                wde wdeVar = ceeVar.j3;
+                ceeVar.I0();
+                wdeVar.O(false);
+                for (int i = 0; i < wdeVar.H.size(); i++) {
+                    lce G = wdeVar.G(i);
+                    if (G != null) {
+                        Object obj = G.H;
+                        if (obj instanceof TL_wallet.walletTransaction) {
+                            TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
+                            int i2 = k6e.b;
+                            if ((wallettransaction2 instanceof j6e ? ((j6e) wallettransaction2).a : wallettransaction2) == wallettransaction || c.D0((TL_wallet.walletTransaction) obj, wallettransaction)) {
+                                ceeVar.i3.g1(i, 0);
+                                break;
+                            }
+                        } else {
+                            continue;
+                        }
+                    }
+                }
+            }
         }
-        Charset charset2 = oue.a;
-        g2f g2fVar2 = (g2f) concurrentHashMap.putIfAbsent(cls, w0fVar);
-        return g2fVar2 != null ? g2fVar2 : w0fVar;
+        this.h.post(this.u);
+    }
+
+    public static RectF a(View view, ViewGroup viewGroup) {
+        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
+        while (view != viewGroup) {
+            view.getMatrix().mapRect(rectF);
+            rectF.offset(view.getLeft(), view.getTop());
+            Object parent = view.getParent();
+            if (!(parent instanceof View)) {
+                break;
+            }
+            view = (View) parent;
+            rectF.offset(-view.getScrollX(), -view.getScrollY());
+        }
+        return rectF;
+    }
+
+    public static void f(View view, View view2, ViewGroup viewGroup, RectF rectF) {
+        if (!view.isAttachedToWindow() || view.getWidth() <= 0 || view.getHeight() <= 0) {
+            return;
+        }
+        RectF rectF2 = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
+        while (view != viewGroup) {
+            view.getMatrix().mapRect(rectF2);
+            if (view == view2) {
+                rectF2.offset(0.0f, -view2.getTranslationY());
+            }
+            rectF2.offset(view.getLeft(), view.getTop());
+            Object parent = view.getParent();
+            if (!(parent instanceof View)) {
+                return;
+            }
+            view = (View) parent;
+            rectF2.offset(-view.getScrollX(), -view.getScrollY());
+        }
+        rectF.set(rectF2);
+    }
+
+    public final void b() {
+        TL_wallet.walletTransaction wallettransaction;
+        if (this.s) {
+            return;
+        }
+        this.s = true;
+        l1f l1fVar = this.u;
+        m1f m1fVar = this.h;
+        m1fVar.removeCallbacks(l1fVar);
+        vye vyeVar = this.i;
+        vyeVar.l(null);
+        m6e m6eVar = this.p;
+        if (m6eVar != null && (wallettransaction = m6eVar.c0) != null && k6e.j(wallettransaction, this.f)) {
+            vye pendingDiamond = this.p.getPendingDiamond();
+            if (pendingDiamond != null) {
+                pendingDiamond.c(vyeVar);
+            }
+            this.p.f(false);
+            RectF rectF = this.o;
+            if (!rectF.isEmpty()) {
+                float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - an.M(150.0f))) * 2.0f) / 0.6f) / an.p;
+                m6e m6eVar2 = this.p;
+                m6eVar2.d();
+                z8b z8bVar = new z8b(new mt4(0.0f));
+                m6eVar2.P = z8bVar;
+                a9b a9bVar = new a9b(0.0f);
+                a9bVar.a(0.65f);
+                a9bVar.b(200.0f);
+                z8bVar.m = a9bVar;
+                m6eVar2.P.f(0.001f);
+                m6eVar2.P.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
+                m6eVar2.P.b(new y30(m6eVar2, (byte) 18));
+                m6eVar2.P.h();
+            }
+        }
+        vyeVar.setPaused(true);
+        m1fVar.removeView(vyeVar);
+        m1fVar.setClickable(false);
+        this.d.setAlpha(this.l);
+        t42 t42Var = this.a;
+        ViewGroup viewGroup = this.b;
+        if (t42Var == null) {
+            this.c.setTranslationY(0.0f);
+        } else {
+            t42Var.V0(1.0f);
+            if (this.j.d()) {
+                pxe pxeVar = this.e;
+                if (pxeVar.getParentLayout() != null) {
+                    ViewGroup view = pxeVar.getParentLayout().getView();
+                    if (view.isAttachedToWindow()) {
+                        viewGroup.getLocationOnScreen(new int[2]);
+                        view.getLocationOnScreen(new int[2]);
+                        viewGroup.removeView(m1fVar);
+                        m1fVar.setTranslationX(r6[0] - r4[0]);
+                        m1fVar.setTranslationY(r6[1] - r4[1]);
+                        view.addView(m1fVar, new ViewGroup.LayoutParams(-1, -1));
+                        viewGroup = view;
+                    }
+                }
+            }
+        }
+        this.g.run();
+        an.i3(new lse(this, viewGroup, (byte) 25), 650L);
+    }
+
+    public final void c(float f, float f2, float f3) {
+        float M = an.M(60.0f);
+        m1f m1fVar = this.h;
+        float f4 = M / 2.0f;
+        vye vyeVar = this.i;
+        vyeVar.setTranslationX((f - m1fVar.getLeft()) - f4);
+        vyeVar.setTranslationY((f2 - m1fVar.getTop()) - f4);
+        float f5 = f3 / M;
+        vyeVar.setScaleX(f5);
+        vyeVar.setScaleY(f5);
+    }
+
+    public final RectF d(vye vyeVar) {
+        t42 t42Var = this.a;
+        ViewGroup viewGroup = this.b;
+        if (t42Var == null) {
+            return a(vyeVar, viewGroup);
+        }
+        ViewGroup viewGroup2 = (ViewGroup) vyeVar.getRootView();
+        RectF a = a(vyeVar, viewGroup2);
+        int[] iArr = new int[2];
+        viewGroup2.getLocationOnScreen(iArr);
+        a.offset(iArr[0], iArr[1]);
+        viewGroup.getLocationOnScreen(iArr);
+        a.offset(-iArr[0], -iArr[1]);
+        return a;
+    }
+
+    public final void e() {
+        RectF rectF = this.n;
+        ViewGroup viewGroup = this.b;
+        t42 t42Var = this.a;
+        vye vyeVar = this.d;
+        if (t42Var == null) {
+            f(vyeVar, this.c, viewGroup, rectF);
+        } else if (vyeVar.isAttachedToWindow() && vyeVar.getRootView() == viewGroup.getRootView()) {
+            rectF.set(a(vyeVar, viewGroup));
+            rectF.offset(0.0f, -t42Var.H1);
+        }
     }
 }

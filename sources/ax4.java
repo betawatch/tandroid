@@ -1,19 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ax4 implements xw4 {
-    public final qw4 a;
-    public final qw4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+public interface ax4 {
+    void a();
 
-    public ax4(qw4 qw4Var, qw4 qw4Var2, int i, int i2, String str) {
-        this.a = qw4Var;
-        this.b = qw4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
-    }
+    void b();
 }

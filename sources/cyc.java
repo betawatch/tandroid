@@ -1,40 +1,29 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class cyc extends Drawable.ConstantState {
-    public int a;
-    public byc b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
+public final class cyc extends TLMethod {
+    public TLRPC.InputChannel channel;
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        return new eyc(this);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.deleteChannel";
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        return new eyc(this);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1072619549);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jyc {
-    public final byte a;
-    public final byte b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public jyc(int i) {
-        this.a = (byte) (i & v28.A3);
-        this.b = (byte) (i & 31);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public b4c password;
+    public TLRPC.InputUser user_id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jyc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.editCreator";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1892102881);
+        this.channel.serializeToStream(outputSerializedData);
+        this.user_id.serializeToStream(outputSerializedData);
+        this.password.serializeToStream(outputSerializedData);
     }
 }

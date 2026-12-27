@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements r28 {
+public class NotificationImageProvider extends ContentProvider implements a38 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements r28 {
         return 0;
     }
 
-    @Override // r28
+    @Override // a38
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.a2) {
+        if (i == e38.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements r28 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < yuc.c(); i++) {
-            v28.f(i).a(this, v28.a2);
+        for (int i = 0; i < mfe.c(); i++) {
+            e38.f(i).a(this, e38.a2);
         }
         return true;
     }
@@ -93,7 +93,7 @@ public class NotificationImageProvider extends ContentProvider implements r28 {
         String queryParameter2 = uri.getQueryParameter("fallback");
         File file = new File(queryParameter);
         a.v();
-        if (cn.K1(Uri.fromFile(file), 0)) {
+        if (an.K1(Uri.fromFile(file), 0)) {
             throw new SecurityException("trying to read internal file");
         }
         if (!file.exists()) {
@@ -104,14 +104,14 @@ public class NotificationImageProvider extends ContentProvider implements r28 {
             }
             while (!file.exists()) {
                 if (System.currentTimeMillis() - longValue >= 3000) {
-                    if (e41.a) {
-                        rk4.l("Waiting for " + str3 + " to download timed out");
+                    if (a41.a) {
+                        mk4.l("Waiting for " + str3 + " to download timed out");
                     }
                     if (TextUtils.isEmpty(queryParameter2)) {
                         throw new FileNotFoundException("Download timed out");
                     }
                     File file2 = new File(queryParameter2);
-                    if (cn.K1(Uri.fromFile(file2), 0)) {
+                    if (an.K1(Uri.fromFile(file2), 0)) {
                         throw new SecurityException("trying to read internal file");
                     }
                     return ParcelFileDescriptor.open(file2, TLObject.FLAG_28);
@@ -124,7 +124,7 @@ public class NotificationImageProvider extends ContentProvider implements r28 {
                     }
                 }
             }
-            if (cn.K1(Uri.fromFile(file), 0)) {
+            if (an.K1(Uri.fromFile(file), 0)) {
                 throw new SecurityException("trying to read internal file");
             }
         }
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements r28 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < yuc.c(); i++) {
-            v28.f(i).n(this, v28.a2);
+        for (int i = 0; i < mfe.c(); i++) {
+            e38.f(i).n(this, e38.a2);
         }
     }
 

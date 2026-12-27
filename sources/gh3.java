@@ -1,110 +1,91 @@
 // default package
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gh3 extends maf implements Map {
-    public final Map b;
+public final class gh3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ pp9 b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewPropertyAnimator d;
+    public final /* synthetic */ lh3 e;
 
-    public gh3(Map map) {
-        this.b = map;
+    public gh3(lh3 lh3Var, pp9 pp9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = lh3Var;
+        this.b = pp9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    @Override // java.util.Map
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
-        return obj != null && this.b.containsKey(obj);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsValue(Object obj) {
-        by6 by6Var = new by6(entrySet().iterator());
-        if (obj == null) {
-            while (by6Var.hasNext()) {
-                if (by6Var.next() == null) {
-                    return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (this.e.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                    break;
                 }
-            }
-            return false;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        while (by6Var.hasNext()) {
-            if (obj.equals(by6Var.next())) {
-                return true;
-            }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pp9 pp9Var = this.b;
+        lh3 lh3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (lh3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                lh3Var.Q();
+                lh3Var.d(pp9Var);
+                lh3Var.A.remove(pp9Var);
+                lh3Var.G();
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                lh3Var.M();
+                lh3Var.u(pp9Var);
+                lh3Var.y.remove(pp9Var);
+                lh3Var.G();
+                break;
         }
-        return false;
     }
 
-    @Override // maf
-    public final Object d() {
-        return this.b;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
     }
 
-    @Override // java.util.Map
-    public final Set entrySet() {
-        return amf.b(this.b.entrySet(), new t20((byte) 1));
+    public gh3(lh3 lh3Var, pp9 pp9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = lh3Var;
+        this.b = pp9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
     }
 
-    @Override // java.util.Map
-    public final boolean equals(Object obj) {
-        return obj != null && cgf.b(this, obj);
+    private final void a(Animator animator) {
     }
 
-    @Override // java.util.Map
-    public final Object get(Object obj) {
-        if (obj == null) {
-            return null;
-        }
-        return (List) this.b.get(obj);
-    }
-
-    @Override // java.util.Map
-    public final int hashCode() {
-        return amf.c(entrySet());
-    }
-
-    @Override // java.util.Map
-    public final boolean isEmpty() {
-        Map map = this.b;
-        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
-    }
-
-    @Override // java.util.Map
-    public final Set keySet() {
-        return amf.b(this.b.keySet(), new t20((byte) 2));
-    }
-
-    @Override // java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        return this.b.put(obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final void putAll(Map map) {
-        this.b.putAll(map);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
-        return this.b.remove(obj);
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        Map map = this.b;
-        return map.size() - (map.containsKey(null) ? 1 : 0);
-    }
-
-    @Override // java.util.Map
-    public final Collection values() {
-        return this.b.values();
+    private final void b(Animator animator) {
     }
 }

@@ -1,33 +1,49 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.animation.Interpolator;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final class fa8 {
-    public final BitmapDrawable a;
-    public final Rect c;
-    public Interpolator d;
-    public long e;
-    public final Rect f;
-    public int g;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public yi4 l;
-    public float b = 1.0f;
-    public float h = 1.0f;
+    public int a;
+    public int b;
 
-    public fa8(BitmapDrawable bitmapDrawable, Rect rect) {
-        this.a = bitmapDrawable;
-        this.f = rect;
-        Rect rect2 = new Rect(rect);
-        this.c = rect2;
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
-            bitmapDrawable.setBounds(rect2);
+    public fa8(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        qo6 D0 = qo6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = qo6.c0;
+                    D0.c = qo6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
+                }
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? qo6.a0(null, null, 2131752691, format) : format;
+    }
+
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

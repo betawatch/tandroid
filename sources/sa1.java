@@ -1,20 +1,16 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sa1 extends d1b {
-    public final /* synthetic */ ta1 K0;
+public final class sa1 {
+    public final String a;
+    public final byte b;
+    public final ga1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sa1(ta1 ta1Var, Context context, ov2 ov2Var, int i) {
-        super(context, ov2Var, i);
-        this.K0 = ta1Var;
-    }
-
-    @Override // d1b
-    public final void i() {
-        this.K0.w.J.h(null, (ea1) getTag(), true);
+    /* JADX WARN: Multi-variable type inference failed */
+    public sa1(String str, int i, ga1 ga1Var) {
+        this.a = str;
+        this.b = i;
+        this.c = ga1Var;
     }
 }

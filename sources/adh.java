@@ -1,0 +1,24 @@
+// default package
+
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class adh {
+    public static final void a(StringBuilder sb, Iterator it, qff qffVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(qff.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(qff.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(qff.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(qff.a(entry2.getValue()));
+            }
+        }
+    }
+}

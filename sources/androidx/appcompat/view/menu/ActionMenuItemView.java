@@ -13,18 +13,18 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class ActionMenuItemView extends ts implements xf7, View.OnClickListener, f9 {
+public class ActionMenuItemView extends rs implements dg7, View.OnClickListener, f9 {
     public boolean H;
     public boolean I;
     public final int J;
     public int K;
     public final int L;
-    public ff7 n;
+    public lf7 n;
     public CharSequence r;
     public Drawable s;
-    public af7 w;
+    public gf7 w;
     public z8 x;
     public a9 y;
 
@@ -32,7 +32,7 @@ public class ActionMenuItemView extends ts implements xf7, View.OnClickListener,
         super(context, attributeSet, 0);
         Resources resources = context.getResources();
         this.H = f();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, qi9.c, 0, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, lj9.c, 0, 0);
         this.J = obtainStyledAttributes.getDimensionPixelSize(0, 0);
         obtainStyledAttributes.recycle();
         this.L = (int) ((resources.getDisplayMetrics().density * 32.0f) + 0.5f);
@@ -41,15 +41,15 @@ public class ActionMenuItemView extends ts implements xf7, View.OnClickListener,
         setSaveEnabled(false);
     }
 
-    @Override // xf7
-    public final void a(ff7 ff7Var) {
-        this.n = ff7Var;
-        setIcon(ff7Var.getIcon());
-        setTitle(ff7Var.getTitleCondensed());
-        setId(ff7Var.a);
-        setVisibility(ff7Var.isVisible() ? 0 : 8);
-        setEnabled(ff7Var.isEnabled());
-        if (ff7Var.hasSubMenu() && this.x == null) {
+    @Override // dg7
+    public final void a(lf7 lf7Var) {
+        this.n = lf7Var;
+        setIcon(lf7Var.getIcon());
+        setTitle(lf7Var.getTitleCondensed());
+        setId(lf7Var.a);
+        setVisibility(lf7Var.isVisible() ? 0 : 8);
+        setEnabled(lf7Var.isEnabled());
+        if (lf7Var.hasSubMenu() && this.x == null) {
             this.x = new z8(this);
         }
     }
@@ -90,9 +90,9 @@ public class ActionMenuItemView extends ts implements xf7, View.OnClickListener,
         }
         CharSequence charSequence2 = this.n.r;
         if (TextUtils.isEmpty(charSequence2)) {
-            yof.a(this, z3 ? null : this.n.e);
+            r9h.a(this, z3 ? null : this.n.e);
         } else {
-            yof.a(this, charSequence2);
+            r9h.a(this, charSequence2);
         }
     }
 
@@ -101,16 +101,16 @@ public class ActionMenuItemView extends ts implements xf7, View.OnClickListener,
         return Button.class.getName();
     }
 
-    @Override // xf7
-    public ff7 getItemData() {
+    @Override // dg7
+    public lf7 getItemData() {
         return this.n;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        af7 af7Var = this.w;
-        if (af7Var != null) {
-            af7Var.a(this.n);
+        gf7 gf7Var = this.w;
+        if (gf7Var != null) {
+            gf7Var.a(this.n);
         }
     }
 
@@ -121,7 +121,7 @@ public class ActionMenuItemView extends ts implements xf7, View.OnClickListener,
         g();
     }
 
-    @Override // ts, android.widget.TextView, android.view.View
+    @Override // rs, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         boolean isEmpty = TextUtils.isEmpty(getText());
@@ -160,11 +160,11 @@ public class ActionMenuItemView extends ts implements xf7, View.OnClickListener,
     public void setExpandedFormat(boolean z) {
         if (this.I != z) {
             this.I = z;
-            ff7 ff7Var = this.n;
-            if (ff7Var != null) {
-                bf7 bf7Var = ff7Var.n;
-                bf7Var.k = true;
-                bf7Var.p(true);
+            lf7 lf7Var = this.n;
+            if (lf7Var != null) {
+                hf7 hf7Var = lf7Var.n;
+                hf7Var.k = true;
+                hf7Var.p(true);
             }
         }
     }
@@ -190,8 +190,8 @@ public class ActionMenuItemView extends ts implements xf7, View.OnClickListener,
         g();
     }
 
-    public void setItemInvoker(af7 af7Var) {
-        this.w = af7Var;
+    public void setItemInvoker(gf7 gf7Var) {
+        this.w = gf7Var;
     }
 
     @Override // android.widget.TextView, android.view.View

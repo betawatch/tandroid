@@ -1,40 +1,44 @@
 // default package
 
-import android.content.Context;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ac1 extends FragmentContextView {
-    public final /* synthetic */ byte a1 = 1;
-    public final /* synthetic */ e b1;
+public final class ac1 extends vo5 {
+    public final /* synthetic */ e A0;
+    public final /* synthetic */ int z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ac1(gjc gjcVar, Context context, gjc gjcVar2) {
-        super(context, gjcVar2, null, false, null);
-        this.b1 = gjcVar;
+    public ac1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.z0 = i;
+        this.A0 = eVar;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        e eVar = this.b1;
-        switch (b) {
-            case 0:
-                kc1 kc1Var = (kc1) eVar;
-                kc1Var.L.j(kc1Var.M, i == 0, true);
-                break;
-            default:
-                gjc gjcVar = (gjc) eVar;
-                gjcVar.Y0.j(gjcVar.J0, i == 0, true);
-                break;
+    @Override // vo5
+    public final void z0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.z0;
+        if (size == 1) {
+            TLRPC.User b2 = kq7.w1(i).b2((Long) hashSet.iterator().next());
+            TLRPC.UserFull c2 = kq7.w1(i).c2(b2.id);
+            if (c2 == null) {
+                rjd rjdVar = new rjd();
+                rjdVar.id = kq7.w1(i).s1(b2.id);
+                ConnectionsManager.getInstance(i).sendRequest(rjdVar, new wo7((Object) this, i, (Object) b2, (byte) 2));
+                return;
+            }
+            lre.m(b2, false, c2.video_calls_available, getParentActivity(), c2, k5.a(i));
+        } else {
+            pfd pfdVar = new pfd();
+            pfdVar.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(pfdVar, new wo7(i, (Object) hashSet, (Object) this.A0, (byte) 3));
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ac1(kc1 kc1Var, Context context, kc1 kc1Var2, yb1 yb1Var, z6c z6cVar) {
-        super(context, kc1Var2, yb1Var, false, z6cVar);
-        this.b1 = kc1Var;
+        finishFragment();
     }
 }

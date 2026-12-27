@@ -1,96 +1,92 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tlgen.TLMethod_stories_getStoriesViews;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public class a5d {
-    public static long g;
-    public final uob a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final ulc f = new ulc(this, (byte) 26);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public class a5d extends TLMethod {
+    public static final int constructor = 1453575101;
+    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
+    public int flags;
+    public int id;
+    public boolean invert_media;
+    public TLRPC.InputMedia media;
+    public String message;
+    public boolean no_webpage;
+    public TLRPC.InputPeer peer;
+    public int quick_reply_shortcut_id;
+    public TLRPC.ReplyMarkup reply_markup;
+    public TL_iv.TL_inputRichMessage rich_message;
+    public int schedule_date;
+    public int schedule_repeat_period;
+    public boolean transcribed;
+    public ArrayList<TLRPC.TL_transcriptionTimestamp> transcription_timestamps;
 
-    public a5d(int i, long j, uob uobVar) {
-        this.b = i;
-        this.a = uobVar;
-        this.c = j;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public String getName() {
+        return "messages.editMessage";
     }
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x == null || x.stories == null) {
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 65536, this.invert_media);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16777216, this.transcribed);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2048, this.message != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 33554432, this.transcription_timestamps != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, TLObject.FLAG_14, this.media != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 4, this.reply_markup != null);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, TLObject.FLAG_23, this.rich_message != null);
+        this.flags = flag8;
+        outputSerializedData.writeInt32(flag8);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            outputSerializedData.writeString(this.message);
         }
-        int i = 0;
-        while (i < x.stories.size()) {
-            i = jz6.f(x.stories.get(i).id, i, 1, arrayList);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            Vector.serialize(outputSerializedData, this.transcription_timestamps);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.media.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            outputSerializedData.writeInt32(this.schedule_date);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            outputSerializedData.writeInt32(this.schedule_repeat_period);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            outputSerializedData.writeInt32(this.quick_reply_shortcut_id);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
+            this.rich_message.serializeToStream(outputSerializedData);
         }
     }
 
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-        } else {
-            this.e = false;
-            cn.r(this.f);
-            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-            this.d = 0;
-        }
-    }
-
-    public final void c() {
-        if (this.e) {
-            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-            if (currentTimeMillis > 0) {
-                ulc ulcVar = this.f;
-                cn.r(ulcVar);
-                cn.h3(ulcVar, currentTimeMillis);
-                return;
-            }
-            if (this.d == 0) {
-                TLMethod_stories_getStoriesViews tLMethod_stories_getStoriesViews = new TLMethod_stories_getStoriesViews();
-                a(tLMethod_stories_getStoriesViews.id);
-                if (!tLMethod_stories_getStoriesViews.id.isEmpty()) {
-                    int i = this.b;
-                    tLMethod_stories_getStoriesViews.peer = cq7.w1(i).n1(this.c);
-                    this.d = ConnectionsManager.getInstance(i).sendRequest(tLMethod_stories_getStoriesViews, new g3b(this, tLMethod_stories_getStoriesViews, (byte) 27));
-                    return;
-                }
-            }
-            this.d = 0;
-            this.e = false;
-        }
-    }
-
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        byte b = 0;
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            uob uobVar = this.a;
-            TL_stories.PeerStories x = uobVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
-                }
-                gpb gpbVar = uobVar.k;
-                gpbVar.b.a.b(new fpb(gpbVar, x, b));
-                return true;
-            }
-        }
-        return false;
+    @Override // org.telegram.tgnet.TLMethod
+    public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 }

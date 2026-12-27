@@ -1,86 +1,73 @@
 // default package
 
-import java.io.FileOutputStream;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hm4 extends cl4 {
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(Object obj, w13 w13Var) {
-        gm4 gm4Var;
-        int i;
-        FileOutputStream fileOutputStream;
-        FileOutputStream fileOutputStream2;
-        if (w13Var instanceof gm4) {
-            gm4Var = (gm4) w13Var;
-            int i2 = gm4Var.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                gm4Var.e = i2 - TLObject.FLAG_31;
-                Object obj2 = gm4Var.c;
-                i = gm4Var.e;
-                etc etcVar = etc.a;
-                if (i != 0) {
-                    blf.b(obj2);
-                    if (this.c.get()) {
-                        qac.g("This scope has already been closed.");
-                        return null;
-                    }
-                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
-                    try {
-                        jqa jqaVar = this.b;
-                        lsc lscVar = new lsc(fileOutputStream3);
-                        gm4Var.a = fileOutputStream3;
-                        gm4Var.b = fileOutputStream3;
-                        gm4Var.e = 1;
-                        jqaVar.e(obj, lscVar);
-                        r23 r23Var = r23.a;
-                        if (etcVar == r23Var) {
-                            return r23Var;
-                        }
-                        fileOutputStream2 = fileOutputStream3;
-                        fileOutputStream = fileOutputStream2;
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream3;
-                        throw th;
-                    }
-                } else {
-                    if (i != 1) {
-                        qac.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    fileOutputStream2 = gm4Var.b;
-                    fileOutputStream = gm4Var.a;
-                    try {
-                        blf.b(obj2);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            throw th;
-                        } catch (Throwable th3) {
-                            hke.a(fileOutputStream, th);
-                            throw th3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hm4 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wm4 b;
+
+    public /* synthetic */ hm4(wm4 wm4Var, byte b) {
+        this.a = b;
+        this.b = wm4Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final wm4 wm4Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                an.h3(new Runnable() { // from class: im4
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        wm4 wm4Var2 = wm4Var;
+                        switch (b3) {
+                            case 0:
+                                wm4Var2.I = 0;
+                                if (tL_error2 == null) {
+                                    sw2.v(null, 2131750665, x51.b0(wm4Var2), R.raw.contact_check, 36);
+                                    break;
+                                }
+                                break;
+                            default:
+                                wm4Var2.o0(tL_error2);
+                                break;
                         }
                     }
-                }
-                fileOutputStream2.getFD().sync();
-                hke.a(fileOutputStream, null);
-                return etcVar;
-            }
+                });
+                break;
+            default:
+                wm4Var.getClass();
+                final byte b3 = 1;
+                an.h3(new Runnable() { // from class: im4
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        wm4 wm4Var2 = wm4Var;
+                        switch (b32) {
+                            case 0:
+                                wm4Var2.I = 0;
+                                if (tL_error2 == null) {
+                                    sw2.v(null, 2131750665, x51.b0(wm4Var2), R.raw.contact_check, 36);
+                                    break;
+                                }
+                                break;
+                            default:
+                                wm4Var2.o0(tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        gm4Var = new gm4(this, w13Var);
-        Object obj22 = gm4Var.c;
-        i = gm4Var.e;
-        etc etcVar2 = etc.a;
-        if (i != 0) {
-        }
-        fileOutputStream2.getFD().sync();
-        hke.a(fileOutputStream, null);
-        return etcVar2;
     }
 }

@@ -1,44 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import java.util.concurrent.locks.ReentrantLock;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class tsd implements bc5, cc5 {
-    public final /* synthetic */ usd a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class tsd extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeEditorView b;
 
-    public /* synthetic */ tsd(usd usdVar) {
-        this.a = usdVar;
+    public /* synthetic */ tsd(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
     }
 
-    @Override // bc5
-    public final void onConnected(Bundle bundle) {
-        usd usdVar = this.a;
-        rjf.h(usdVar.L);
-        t2b t2bVar = usdVar.w;
-        rjf.h(t2bVar);
-        t2bVar.B(new ssd(usdVar));
-    }
-
-    @Override // cc5
-    public final void onConnectionFailed(tx2 tx2Var) {
-        usd usdVar = this.a;
-        ReentrantLock reentrantLock = usdVar.b;
-        reentrantLock.lock();
-        try {
-            if (usdVar.x && !tx2Var.b()) {
-                usdVar.g();
-                usdVar.a();
-            } else {
-                usdVar.h(tx2Var);
-            }
-        } finally {
-            reentrantLock.unlock();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    break;
+                }
+                break;
+            default:
+                ord.w1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                break;
         }
-    }
-
-    @Override // bc5
-    public final void onConnectionSuspended(int i) {
     }
 }

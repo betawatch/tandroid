@@ -1,63 +1,63 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Insets;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final class t26 {
-    public volatile Bitmap a;
+    public static final t26 e = new t26(0, 0, 0, 0);
+    public final int a;
     public final int b;
     public final int c;
     public final int d;
 
-    public t26(int i, Bitmap bitmap) {
-        rjf.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        }
-        rjf.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
+    public t26(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public static t26 a(int i, Bitmap bitmap) {
-        ksf a;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        t26 t26Var = new t26(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (etf.class) {
-            a = etf.a(new orf());
+    public static t26 a(t26 t26Var, t26 t26Var2) {
+        return b(Math.max(t26Var.a, t26Var2.a), Math.max(t26Var.b, t26Var2.b), Math.max(t26Var.c, t26Var2.c), Math.max(t26Var.d, t26Var2.d));
+    }
+
+    public static t26 b(int i, int i2, int i3, int i4) {
+        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? e : new t26(i, i2, i3, i4);
+    }
+
+    public static t26 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
+    }
+
+    public final Insets d() {
+        return te.u(this.a, this.b, this.c, this.d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        zcf zcfVar = zcf.b;
-        Task task = a.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = a.i;
-        if (hashMap.get(zcfVar) != null && elapsedRealtime3 - ((Long) hashMap.get(zcfVar)).longValue() <= 30000) {
-            return t26Var;
+        if (obj == null || t26.class != obj.getClass()) {
+            return false;
         }
-        hashMap.put(zcfVar, Long.valueOf(elapsedRealtime3));
-        yl4 yl4Var = new yl4();
-        yl4Var.c = saf.b;
-        yl4Var.b = tbf.b;
-        yl4Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        yl4Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        yl4Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        yl4Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        yl4Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        ccf ccfVar = new ccf(yl4Var);
-        x3e x3eVar = new x3e((byte) 14);
-        x3eVar.d = ccfVar;
-        u9e.a(1, new v12(a, new t7b(x3eVar), task.isSuccessful() ? (String) task.getResult() : xf6.c.a(a.g)));
-        return t26Var;
+        t26 t26Var = (t26) obj;
+        return this.d == t26Var.d && this.a == t26Var.a && this.c == t26Var.c && this.b == t26Var.b;
+    }
+
+    public final int hashCode() {
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
     }
 }

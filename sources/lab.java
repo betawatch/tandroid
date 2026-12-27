@@ -1,37 +1,45 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class lab implements Runnable {
+public final /* synthetic */ class lab implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rfb b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ geb b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ lab(rfb rfbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public /* synthetic */ lab(geb gebVar, int i, byte b) {
         this.a = b;
-        this.b = rfbVar;
-        this.c = tL_starGiftUnique;
+        this.b = gebVar;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        rfb rfbVar = this.b;
+        int i = this.c;
+        geb gebVar = this.b;
         switch (b) {
             case 0:
-                if (rfbVar instanceof ot9) {
-                    ((ot9) rfbVar).s(tL_starGiftUnique);
-                    break;
-                }
+                gebVar.T2 = i;
+                lcb lcbVar = gebVar.T1;
+                lcbVar.E(lcbVar.getCurrentPosition() + (i > gebVar.v1() ? 1 : -1));
+                break;
+            case 1:
+                gebVar.T2 = i;
+                lcb lcbVar2 = gebVar.T1;
+                lcbVar2.E(lcbVar2.getCurrentPosition() + (i > gebVar.v1() ? 1 : -1));
+                break;
+            case 2:
+                gebVar.T2 = i;
+                lcb lcbVar3 = gebVar.T1;
+                lcbVar3.E(lcbVar3.getCurrentPosition() + (i > gebVar.v1() ? 1 : -1));
                 break;
             default:
-                if (rfbVar instanceof ot9) {
-                    ((ot9) rfbVar).s(tL_starGiftUnique);
-                    break;
-                }
+                gebVar.T2 = i;
+                lcb lcbVar4 = gebVar.T1;
+                lcbVar4.E(lcbVar4.getCurrentPosition() + (i > gebVar.v1() ? 1 : -1));
                 break;
         }
     }

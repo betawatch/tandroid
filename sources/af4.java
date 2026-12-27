@@ -1,17 +1,17 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class af4 extends BitmapDrawable {
-    public final int a;
-    public final int b;
+public abstract class af4 {
+    public static final Class a;
 
-    public af4(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("androidx.datastore.preferences.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
+        }
+        a = cls;
     }
 }

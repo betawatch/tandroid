@@ -1,124 +1,182 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t48 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+public final class k48 extends c4 {
+    public static final Parcelable.Creator<k48> CREATOR;
+    public static final ehg c0;
+    public static final int[] d0;
+    public final int H;
+    public final int I;
+    public final int J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final int W;
+    public final int X;
+    public final int Y;
+    public final b5g Z;
+    public final ArrayList a;
+    public final boolean a0;
+    public final int[] b;
+    public final boolean b0;
+    public final long c;
+    public final String d;
+    public final int e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public /* synthetic */ k48(t48 t48Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = t48Var;
-        this.c = j;
-        this.d = i;
+    static {
+        efg efgVar = qfg.n;
+        Object[] objArr = {MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK, MediaIntentReceiver.ACTION_STOP_CASTING};
+        for (int i = 0; i < 2; i++) {
+            if (objArr[i] == null) {
+                yaf.i(ayb.i(i, "at index "));
+                return;
+            }
+        }
+        c0 = qfg.z(2, objArr);
+        d0 = new int[]{0, 1};
+        CREATOR = new zgf((byte) 5);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00cf  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x010f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        int i;
-        boolean z2;
-        byte b = this.a;
-        int i2 = this.d;
-        long j = this.c;
-        t48 t48Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                jv6 jv6Var = t48Var.c;
-                ArrayList arrayList = t48Var.a;
-                jv6 jv6Var2 = t48Var.I;
-                s48 s48Var = (s48) jv6Var2.f(j);
-                if (s48Var != null) {
-                    HashMap hashMap = s48Var.c;
-                    hashMap.remove(Integer.valueOf(i2));
-                    if (hashMap.isEmpty()) {
-                        jv6Var2.l(j);
-                        t48Var.H.remove(s48Var);
-                        qs7 messagesStorage = t48Var.getMessagesStorage();
-                        messagesStorage.a.b(new tr7(messagesStorage, j, b2));
-                        z = true;
-                        i = 0;
-                        while (i < arrayList.size()) {
-                            qh7 qh7Var = (qh7) arrayList.get(i);
-                            if (qh7Var != null && qh7Var.N && qh7Var.i1() == i2) {
-                                arrayList.remove(i);
-                                i--;
-                                SparseArray sparseArray = (SparseArray) jv6Var.f(qh7.E0(qh7Var.k));
-                                if (sparseArray != null) {
-                                    sparseArray.remove(qh7Var.i1());
-                                    if (sparseArray.size() <= 0) {
-                                        jv6Var.l(qh7.E0(qh7Var.k));
-                                    }
-                                }
-                                z = true;
-                            }
-                            i++;
-                        }
-                        if (!z) {
-                            t48Var.Z(false);
-                            break;
-                        }
-                    } else {
-                        qs7 messagesStorage2 = t48Var.getMessagesStorage();
-                        messagesStorage2.a.b(new wq7(messagesStorage2, s48Var, (byte) 12));
-                    }
-                }
-                z = false;
-                i = 0;
-                while (i < arrayList.size()) {
-                }
-                if (!z) {
-                }
-                break;
-            default:
-                jv6 jv6Var3 = t48Var.c;
-                ArrayList arrayList2 = t48Var.a;
-                jv6 jv6Var4 = t48Var.I;
-                s48 s48Var2 = (s48) jv6Var4.f(j);
-                if (s48Var2 != null) {
-                    jv6Var4.l(j);
-                    t48Var.H.remove(s48Var2);
-                    qs7 messagesStorage3 = t48Var.getMessagesStorage();
-                    messagesStorage3.a.b(new tr7(messagesStorage3, j, b2));
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    qh7 qh7Var2 = (qh7) arrayList2.get(i3);
-                    if (qh7Var2 != null && qh7Var2.N && qh7Var2.i1() <= i2) {
-                        arrayList2.remove(i3);
-                        i3--;
-                        SparseArray sparseArray2 = (SparseArray) jv6Var3.f(qh7.E0(qh7Var2.k));
-                        if (sparseArray2 != null) {
-                            sparseArray2.remove(qh7Var2.i1());
-                            if (sparseArray2.size() <= 0) {
-                                jv6Var3.l(qh7.E0(qh7Var2.k));
-                            }
-                        }
-                        z2 = true;
-                    }
-                    i3++;
-                }
-                if (z2) {
-                    t48Var.Z(false);
-                    t48Var.d0();
-                    break;
-                }
-                break;
+    public k48(List list, int[] iArr, long j, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27, IBinder iBinder, boolean z, boolean z2) {
+        b5g b5gVar;
+        this.a = new ArrayList(list);
+        this.b = Arrays.copyOf(iArr, iArr.length);
+        this.c = j;
+        this.d = str;
+        this.e = i;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.H = i10;
+        this.I = i11;
+        this.J = i12;
+        this.K = i13;
+        this.L = i14;
+        this.M = i15;
+        this.N = i16;
+        this.O = i17;
+        this.P = i18;
+        this.Q = i19;
+        this.R = i20;
+        this.S = i21;
+        this.T = i22;
+        this.U = i23;
+        this.V = i24;
+        this.W = i25;
+        this.X = i26;
+        this.Y = i27;
+        this.a0 = z;
+        this.b0 = z2;
+        if (iBinder == null) {
+            b5gVar = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.INotificationActionsProvider");
+            b5gVar = queryLocalInterface instanceof b5g ? (b5g) queryLocalInterface : new b5g(iBinder, "com.google.android.gms.cast.framework.media.INotificationActionsProvider", (byte) 3);
         }
+        this.Z = b5gVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.n(parcel, 2, this.a);
+        int[] iArr = this.b;
+        g6h.g(parcel, 3, Arrays.copyOf(iArr, iArr.length));
+        g6h.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        g6h.l(parcel, 5, this.d);
+        g6h.q(parcel, 6, 4);
+        parcel.writeInt(this.e);
+        g6h.q(parcel, 7, 4);
+        parcel.writeInt(this.f);
+        g6h.q(parcel, 8, 4);
+        parcel.writeInt(this.h);
+        g6h.q(parcel, 9, 4);
+        parcel.writeInt(this.n);
+        g6h.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        g6h.q(parcel, 11, 4);
+        parcel.writeInt(this.s);
+        g6h.q(parcel, 12, 4);
+        parcel.writeInt(this.w);
+        g6h.q(parcel, 13, 4);
+        parcel.writeInt(this.x);
+        g6h.q(parcel, 14, 4);
+        parcel.writeInt(this.y);
+        g6h.q(parcel, 15, 4);
+        parcel.writeInt(this.H);
+        g6h.q(parcel, 16, 4);
+        parcel.writeInt(this.I);
+        g6h.q(parcel, 17, 4);
+        parcel.writeInt(this.J);
+        g6h.q(parcel, 18, 4);
+        parcel.writeInt(this.K);
+        g6h.q(parcel, 19, 4);
+        parcel.writeInt(this.L);
+        g6h.q(parcel, 20, 4);
+        parcel.writeInt(this.M);
+        g6h.q(parcel, 21, 4);
+        parcel.writeInt(this.N);
+        g6h.q(parcel, 22, 4);
+        parcel.writeInt(this.O);
+        g6h.q(parcel, 23, 4);
+        parcel.writeInt(this.P);
+        g6h.q(parcel, 24, 4);
+        parcel.writeInt(this.Q);
+        g6h.q(parcel, 25, 4);
+        parcel.writeInt(this.R);
+        g6h.q(parcel, 26, 4);
+        parcel.writeInt(this.S);
+        g6h.q(parcel, 27, 4);
+        parcel.writeInt(this.T);
+        g6h.q(parcel, 28, 4);
+        parcel.writeInt(this.U);
+        g6h.q(parcel, 29, 4);
+        parcel.writeInt(this.V);
+        g6h.q(parcel, 30, 4);
+        parcel.writeInt(this.W);
+        g6h.q(parcel, 31, 4);
+        parcel.writeInt(this.X);
+        g6h.q(parcel, 32, 4);
+        parcel.writeInt(this.Y);
+        b5g b5gVar = this.Z;
+        g6h.f(parcel, 33, b5gVar == null ? null : b5gVar.b);
+        g6h.q(parcel, 34, 4);
+        parcel.writeInt(this.a0 ? 1 : 0);
+        g6h.q(parcel, 35, 4);
+        parcel.writeInt(this.b0 ? 1 : 0);
+        g6h.s(parcel, r);
     }
 }

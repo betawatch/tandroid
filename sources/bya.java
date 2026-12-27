@@ -1,71 +1,32 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bya implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ef[] b;
+    public final /* synthetic */ o0b b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
 
-    public /* synthetic */ bya(ef[] efVarArr, int i, int i2, byte b) {
+    public /* synthetic */ bya(o0b o0bVar, int i, byte b) {
         this.a = b;
-        this.b = efVarArr;
+        this.b = o0bVar;
         this.c = i;
-        this.d = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        ef[] efVarArr = this.b;
-        final byte b2 = 0;
+        int i = this.c;
+        o0b o0bVar = this.b;
         switch (b) {
             case 0:
-                ef efVar = efVarArr[0];
-                if (efVar != null) {
-                    final byte b3 = 1;
-                    efVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: exa
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    efVarArr[0].show();
-                    break;
-                }
+                o0bVar.h.scrollBy(0, i);
+                break;
+            case 1:
+                o0bVar.h.scrollBy(0, i);
                 break;
             default:
-                ef efVar2 = efVarArr[0];
-                if (efVar2 != null) {
-                    efVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: exa
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b2) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    efVarArr[0].show();
-                    break;
-                }
+                o0bVar.h.scrollBy(0, i);
                 break;
         }
     }

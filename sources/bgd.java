@@ -1,35 +1,35 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bgd implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kgd b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class bgd extends TLMethod {
+    public TLRPC.InputGroupCall call;
+    public int limit;
+    public int offset;
+    public int sub_chain_id;
 
-    public /* synthetic */ bgd(kgd kgdVar, byte b) {
-        this.a = b;
-        this.b = kgdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        kgd kgdVar = this.b;
-        switch (b) {
-            case 0:
-                kgdVar.z0((String) obj);
-                break;
-            case 1:
-                kgdVar.u0 = (TL_wallet.walletTransaction) obj;
-                break;
-            case 2:
-                kgdVar.u0 = (TL_wallet.walletTransaction) obj;
-                break;
-            default:
-                kgdVar.u0 = (TL_wallet.walletTransaction) obj;
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.getGroupCallChainBlocks";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-291534682);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.sub_chain_id);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

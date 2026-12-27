@@ -1,44 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class kxc extends c4 {
-    public static final Parcelable.Creator<kxc> CREATOR = new u0e((byte) 23);
-    public final int a;
-    public final short b;
-    public final short c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class kxc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public String lang_code;
 
-    public kxc(int i, short s, short s2) {
-        this.a = i;
-        this.b = s;
-        this.c = s2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kxc)) {
-            return false;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        mic micVar;
+        if (212278628 != i) {
+            micVar = null;
+        } else {
+            micVar = new mic();
+            micVar.media = new ArrayList<>();
+            micVar.lang_codes = new ArrayList<>();
         }
-        kxc kxcVar = (kxc) obj;
-        return this.a == kxcVar.a && this.b == kxcVar.b && this.c == kxcVar.c;
+        return (mic) TLObject.TLdeserialize("bots.previewInfo", micVar, inputSerializedData, i, z);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.getPreviewInfo";
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        nlf.s(parcel, r);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1111143341);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

@@ -1,112 +1,238 @@
 // default package
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.SecretMediaViewer;
+import org.webrtc.ScreenCapturerAndroid;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ay9 implements f2a, nw9 {
-    public final /* synthetic */ az9 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ay9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ay9(az9 az9Var) {
-        this.a = az9Var;
+    public /* synthetic */ ay9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0051  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(pw9 pw9Var, oz9 oz9Var, boolean z) {
-        int spanEnd;
-        int i;
-        char c;
-        Editable text;
-        az9 az9Var = this.a;
-        yy9 yy9Var = az9Var.s3;
-        Editable text2 = pw9Var.getText();
-        if (text2 == null) {
-            i = -1;
-            spanEnd = -1;
-        } else {
-            int spanStart = text2.getSpanStart(oz9Var);
-            spanEnd = text2.getSpanEnd(oz9Var);
-            i = spanStart;
-        }
-        if (i < 0 || spanEnd <= i) {
-            return;
-        }
-        if (z) {
-            az9Var.t3(false);
-            yy9Var.S(new zy9(az9Var, pw9Var, i, spanEnd, oz9Var), pw9Var);
-            return;
-        }
-        TL_iv.textButton textbutton = oz9Var.a;
-        if (textbutton != null) {
-            ox9 ox9Var = az9Var.U3;
-            if (ox9Var != null) {
-                ox9Var.d();
-            }
-            TL_keyboard.RichButtonStyle richButtonStyle = textbutton.style;
-            if (richButtonStyle != null) {
-                if (richButtonStyle.bg_primary) {
-                    c = 2;
-                } else if (richButtonStyle.bg_danger) {
-                    c = 3;
-                } else if (richButtonStyle.bg_success) {
-                    c = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((by9) obj).invalidateSelf();
+                break;
+            case 1:
+                ((iy9) obj).c();
+                break;
+            case 2:
+                e1a e1aVar = (e1a) obj;
+                m2a m2aVar = e1aVar.e;
+                if (m2aVar == null || !m2aVar.G()) {
+                    e1aVar.w.k0();
+                    break;
                 }
-                if (richButtonStyle == null) {
-                    richButtonStyle = new TL_keyboard.RichButtonStyle();
+                break;
+            case 3:
+                View view = ((k1a) obj).b0;
+                if (view != null) {
+                    view.invalidate();
+                    break;
                 }
-                richButtonStyle.flags = 0;
-                richButtonStyle.bg_primary = c != 1;
-                richButtonStyle.bg_danger = c != 2;
-                richButtonStyle.bg_success = c != 3;
-                richButtonStyle.link = false;
-                textbutton.style = richButtonStyle;
-                text = pw9Var.getText();
-                if (text != null || text.getSpanStart(oz9Var) < 0) {
+                break;
+            case 4:
+                View view2 = ((l1a) obj).h;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
                 }
-                r0a r0aVar = oz9Var.b;
-                if (r0aVar != null && oz9Var.c == pw9Var) {
-                    r0aVar.h = null;
-                    r0aVar.a.a.h(pw9Var);
-                    oz9Var.c = null;
+                break;
+            case 5:
+                pf2 pf2Var = ((m2a) obj).F;
+                if (pf2Var != null) {
+                    pf2Var.j();
+                    break;
                 }
-                text.removeSpan(oz9Var);
-                oz9 oz9Var2 = new oz9(textbutton);
-                oz9Var2.a(az9Var.q3, az9Var.r3, pw9Var);
-                text.setSpan(oz9Var2, i, spanEnd, 33);
-                p04 p04Var = pw9Var.X1;
-                if (p04Var != null) {
-                    p04Var.u();
+                break;
+            case 6:
+                l2a l2aVar = (l2a) obj;
+                l2aVar.N = null;
+                if (l2aVar.U == null) {
+                    if (l2aVar.Q != null) {
+                        l2aVar.O = true;
+                        View view3 = l2aVar.W;
+                        if (view3 != null) {
+                            try {
+                                view3.performHapticFeedback(0);
+                            } catch (Exception unused) {
+                            }
+                        }
+                        l2aVar.g(l2aVar.Q, true);
+                        mj6 mj6Var = l2aVar.M;
+                        if (mj6Var != null) {
+                            mj6Var.e(true);
+                            break;
+                        }
+                    }
+                } else {
+                    l2aVar.O = true;
+                    View view4 = l2aVar.W;
+                    if (view4 != null) {
+                        try {
+                            view4.performHapticFeedback(0);
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    l1a l1aVar = l2aVar.U;
+                    m2a m2aVar2 = l2aVar.a;
+                    wf2 wf2Var = m2aVar2.E;
+                    pf2 pf2Var2 = m2aVar2.F;
+                    l1aVar.getClass();
+                    if (wf2Var != null && pf2Var2 != null) {
+                        pf2Var2.l0(wf2Var, l1aVar.b);
+                        break;
+                    }
                 }
-                pw9Var.z2 = true;
-                pw9Var.invalidate();
-                pw9Var.requestLayout();
-                pw9Var.f();
-                yy9Var.onContentChanged();
-                return;
-            }
-            c = 1;
-            if (richButtonStyle == null) {
-            }
-            richButtonStyle.flags = 0;
-            richButtonStyle.bg_primary = c != 1;
-            richButtonStyle.bg_danger = c != 2;
-            richButtonStyle.bg_success = c != 3;
-            richButtonStyle.link = false;
-            textbutton.style = richButtonStyle;
-            text = pw9Var.getText();
-            if (text != null) {
-            }
+                break;
+            case 7:
+                s3a s3aVar = (s3a) obj;
+                if (s3aVar.k0 && s3aVar.l0() != s3aVar.o0) {
+                    s3aVar.r0("on screen, settled after start", true);
+                    break;
+                }
+                break;
+            case 8:
+                ((ro3) obj).invalidate();
+                break;
+            case 9:
+                c7e c7eVar = ((c7e[]) obj)[0];
+                if (c7eVar != null) {
+                    c7eVar.b();
+                    break;
+                }
+                break;
+            case 10:
+                ve1 ve1Var = (ve1) obj;
+                if (ve1Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) ve1Var.getParent()).removeView(ve1Var);
+                    break;
+                }
+                break;
+            case 11:
+                ((u7a) obj).a.C(false);
+                break;
+            case 12:
+                x7a x7aVar = ((w7a) obj).a;
+                if (!x7aVar.w && x7aVar.Y != null) {
+                    mk4.b("[LivePlayer] stream asks to rejoin");
+                    x7aVar.a0 = true;
+                    x7aVar.n();
+                    break;
+                }
+                break;
+            case 13:
+                e8a e8aVar = ((c8a) obj).a;
+                if (!e8aVar.w && e8aVar.R != null) {
+                    mk4.b("[LivePlayer] stream asks to rejoin");
+                    e8aVar.K();
+                    break;
+                }
+                break;
+            case 14:
+                an6 an6Var = ((d8a) obj).a.b0;
+                if (an6Var != null) {
+                    an6Var.run();
+                    break;
+                }
+                break;
+            case 15:
+                c9a c9aVar = ((z8a) obj).h;
+                hv8 hv8Var = c9aVar.a;
+                if (hv8Var != null) {
+                    hv8Var.e();
+                }
+                b9a b9aVar = c9aVar.f;
+                if (b9aVar != null) {
+                    b9aVar.a();
+                    break;
+                }
+                break;
+            case 16:
+                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
+                saveToGallerySettingsActivity.w.clear();
+                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, saveToGallerySettingsActivity.w);
+                saveToGallerySettingsActivity.m0();
+                break;
+            case 17:
+                ((ScreenCapturerAndroid) obj).updateVirtualDisplay();
+                break;
+            case 18:
+                zp5 zp5Var = (zp5) obj;
+                zp5Var.dismiss();
+                g31.u(zp5Var.getContext(), qo6.M0(2131746182, null));
+                break;
+            case 19:
+                ((bea) obj).invalidateSelf();
+                break;
+            case 20:
+                ((mea) obj).f.setVisibility(8);
+                break;
+            case 21:
+                ((gp3) obj).q();
+                break;
+            case 22:
+                tfa tfaVar = (tfa) obj;
+                ArrayList arrayList = tfaVar.f;
+                if (!arrayList.isEmpty()) {
+                    tfaVar.getMessagesController().e4(arrayList, null, null, false, 0);
+                    arrayList.clear();
+                    break;
+                }
+                break;
+            case 23:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((ah8) obj).c;
+                Runnable runnable = secretMediaViewer.q0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.q0 = null;
+                    break;
+                }
+                break;
+            case 24:
+                iga igaVar = (iga) ((c89) obj).b;
+                igaVar.U = true;
+                igaVar.R.invalidate();
+                igaVar.c.invalidate();
+                break;
+            case 25:
+                ((lga) obj).k();
+                break;
+            case 26:
+                wf2 wf2Var2 = ((yga) obj).n;
+                if (wf2Var2 != null) {
+                    wf2Var2.invalidate();
+                    break;
+                }
+                break;
+            case 27:
+                dha dhaVar = (dha) obj;
+                dhaVar.q = false;
+                dhaVar.b.run();
+                break;
+            case 28:
+                an.U3(((hia) obj).c, true, true);
+                break;
+            default:
+                wde wdeVar = ((gka) obj).c2;
+                if (wdeVar != null) {
+                    wdeVar.O(true);
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,32 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class uq6 extends c4 {
-    public static final Parcelable.Creator<uq6> CREATOR = new a7g((byte) 15);
-    public final ArrayList a;
-    public final boolean b;
-    public final boolean c;
+public final /* synthetic */ class uq6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LocationSharingService b;
 
-    public uq6(ArrayList arrayList, boolean z, boolean z2) {
-        this.a = arrayList;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ uq6(LocationSharingService locationSharingService, byte b) {
+        this.a = b;
+        this.b = locationSharingService;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        nlf.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LocationSharingService locationSharingService = this.b;
+        switch (b) {
+            case 0:
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.b(new xt3((byte) 25));
+                break;
+            default:
+                if (!LocationSharingService.a().isEmpty()) {
+                    locationSharingService.c(true);
+                    break;
+                } else {
+                    locationSharingService.stopSelf();
+                    break;
+                }
+        }
     }
 }

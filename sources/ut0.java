@@ -1,31 +1,39 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ut0 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cu0 b;
+public final class ut0 extends it4 {
+    public final Paint b0;
+    public final /* synthetic */ yt0 c0;
 
-    public /* synthetic */ ut0(cu0 cu0Var, byte b) {
-        this.a = b;
-        this.b = cu0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ut0(yt0 yt0Var, Context context) {
+        super(context, null);
+        this.c0 = yt0Var;
+        this.b0 = new Paint();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        cu0 cu0Var = this.b;
-        switch (b) {
-            case 0:
-                cya cyaVar = cu0Var.J;
-                hob hobVar = cu0Var.a;
-                cyaVar.a(hobVar == null ? "" : hobVar.E);
-                break;
-            default:
-                cu0Var.J.b(cu0Var.a.E);
-                break;
-        }
+    @Override // it4
+    public final int getColumnsCount() {
+        return this.c0.b;
+    }
+
+    @Override // it4
+    public final int getViewType() {
+        setIsSingleCell(false);
+        return 27;
+    }
+
+    @Override // it4, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int u0 = ord.u0(ord.X5, this.c0.J.c);
+        Paint paint = this.b0;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

@@ -4,12 +4,12 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_agent;
-import org.telegram.tlgen.TLMethod_agent_getProviders;
-import org.telegram.tlgen.TLMethod_agent_getSettings;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class qc {
     public static final String[] i = {"fast", "medium", "expert", "ultra"};
@@ -24,7 +24,7 @@ public final class qc {
 
     public qc(int i2) {
         this.a = i2;
-        String string = cq7.w1(i2).d4.getString("agentSettings", null);
+        String string = kq7.w1(i2).d4.getString("agentSettings", null);
         if (TextUtils.isEmpty(string)) {
             return;
         }
@@ -33,12 +33,12 @@ public final class qc {
             this.d = TL_agent.settings.TLdeserialize(serializedData, serializedData.readInt32(false), false);
             serializedData.cleanup();
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 
     public static qc c(int i2) {
-        return cq7.w1(i2).E0();
+        return kq7.w1(i2).E0();
     }
 
     public final void a(TL_agent.settings settingsVar) {
@@ -52,7 +52,7 @@ public final class qc {
         } else {
             str = null;
         }
-        cq7.w1(this.a).d4.edit().putString("agentSettings", str).apply();
+        kq7.w1(this.a).d4.edit().putString("agentSettings", str).apply();
         i();
     }
 
@@ -76,23 +76,31 @@ public final class qc {
     }
 
     public final ArrayList e(String str) {
+        bic bicVar;
         ArrayList arrayList = new ArrayList();
         if (!TextUtils.isEmpty(str)) {
-            String string = cq7.w1(this.a).d4.getString("agentRecentModels_" + str, null);
+            String string = kq7.w1(this.a).d4.getString("agentRecentModels_" + str, null);
             if (!TextUtils.isEmpty(string)) {
                 try {
                     SerializedData serializedData = new SerializedData(Utilities.v(string));
                     int readInt32 = serializedData.readInt32(false);
                     for (int i2 = 0; i2 < readInt32; i2++) {
-                        TL_agent.agentModel TLdeserialize = TL_agent.agentModel.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                        if (TLdeserialize != null && !TextUtils.isEmpty(TLdeserialize.id)) {
-                            arrayList.add(TLdeserialize);
+                        int readInt322 = serializedData.readInt32(false);
+                        if (-707511254 != readInt322) {
+                            int i3 = bic.a;
+                            bicVar = null;
+                        } else {
+                            bicVar = new bic();
+                        }
+                        bic bicVar2 = (bic) TLObject.TLdeserialize("agentModel", bicVar, (InputSerializedData) serializedData, readInt322, false);
+                        if (bicVar2 != null && !TextUtils.isEmpty(bicVar2.id)) {
+                            arrayList.add(bicVar2);
                         }
                     }
                     serializedData.cleanup();
                     return arrayList;
                 } catch (Exception e) {
-                    rk4.g(e, true);
+                    mk4.g(e, true);
                     return arrayList;
                 }
             }
@@ -101,15 +109,15 @@ public final class qc {
     }
 
     public final boolean f(long j) {
-        return cq7.w1(this.a).r4.G0.f.contains(Long.valueOf(j));
+        return kq7.w1(this.a).r4.I0.f.contains(Long.valueOf(j));
     }
 
     public final void g() {
         if (this.f < 0) {
             if (this.b.isEmpty() || System.currentTimeMillis() - this.g >= 1800000) {
-                TLMethod_agent_getProviders tLMethod_agent_getProviders = new TLMethod_agent_getProviders();
-                tLMethod_agent_getProviders.hash = this.c;
-                this.f = ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod_agent_getProviders, new oc((byte) 0), new pc(this, (byte) 1));
+                svc svcVar = new svc();
+                svcVar.hash = this.c;
+                this.f = ConnectionsManager.getInstance(this.a).sendRequestTyped(svcVar, new oc((byte) 0), new pc(this, (byte) 1));
             }
         }
     }
@@ -118,10 +126,10 @@ public final class qc {
         if (this.h >= 0) {
             return;
         }
-        this.h = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TLMethod_agent_getSettings(), new oc((byte) 0), new pc(this, (byte) 0));
+        this.h = ConnectionsManager.getInstance(this.a).sendRequestTyped(new tvc(), new oc((byte) 0), new pc(this, (byte) 0));
     }
 
     public final void i() {
-        v28.f(this.a).k(v28.g4, new Object[0]);
+        e38.f(this.a).k(e38.g4, new Object[0]);
     }
 }

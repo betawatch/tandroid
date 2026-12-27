@@ -1,35 +1,36 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hed implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ vwc c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class hed extends TLMethod {
+    private int flags;
+    public TLRPC.InputUser user_id;
 
-    public /* synthetic */ hed(WalletEngine2 walletEngine2, vwc vwcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = vwcVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 25));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vwc vwcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(vwcVar);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(vwcVar);
-                break;
-            default:
-                walletEngine2.lambda$balance$17(vwcVar);
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarsGiftOptions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-741774392);
+        int flag = TLObject.setFlag(this.flags, 1, this.user_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id.serializeToStream(outputSerializedData);
         }
     }
 }

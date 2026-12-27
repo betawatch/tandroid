@@ -1,45 +1,33 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class n7d implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ VoIPService a;
+public final class n7d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public long poll_hash;
 
-    public /* synthetic */ n7d(VoIPService voIPService) {
-        this.a = voIPService;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        this.a.lambda$createGroupInstance$77(z, z2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getPollResults";
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnRemoteMediaStateUpdatedListener
-    public final void onMediaStateUpdated(int i, int i2) {
-        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalBarsUpdatedListener
-    public final void onSignalBarsUpdated(int i) {
-        this.a.onSignalBarCountChanged(i);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalingDataListener
-    public final void onSignalingData(byte[] bArr) {
-        this.a.onSignalingData(bArr);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.onConnectionStateChanged(i, z);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-308026565);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.poll_hash);
     }
 }

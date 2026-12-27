@@ -1,45 +1,126 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class hdb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jdb b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class hdb extends View implements hrd {
+    public final udb a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public /* synthetic */ hdb(jdb jdbVar, byte b) {
-        this.a = b;
-        this.b = jdbVar;
+    public hdb(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        psd psdVar = qsd.a;
+        udb udbVar = new udb(this, starGift, 60, 0.27f);
+        this.a = udbVar;
+        udbVar.O = (byte) 3;
+        je0 je0Var = new je0((krd) null);
+        je0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.p0(an.M(30.0f));
+        imageReceiver.T(tLObject, je0Var, null);
+        paint.setColor(ord.v0(null, ord.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(an.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -an.M(8.0f));
+        path.lineTo(an.M(6.166f), 0.0f);
+        path.lineTo(0.0f, an.M(8.0f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jdb jdbVar = this.b;
-        switch (b) {
-            case 0:
-                jdbVar.o0 = false;
-                break;
-            case 1:
-                jdbVar.o0 = false;
-                break;
-            case 2:
-                jdbVar.T.setVisibility(4);
-                break;
-            case 3:
-                jdbVar.D0 = jdbVar.C0;
-                jdbVar.d(jdbVar.f0);
-                break;
-            default:
-                jdbVar.E0 = 1.0f;
-                FrameLayout frameLayout = jdbVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(jdbVar.E0);
-                jdbVar.invalidate();
-                break;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (an.M(156.0f) / 2);
+        int height = (getHeight() / 2) - an.M(30.0f);
+        int M = an.M(60.0f) + width;
+        int M2 = an.M(60.0f) + height;
+        udb udbVar = this.a;
+        udbVar.setBounds(width, height, M, M2);
+        udbVar.draw(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (an.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = an.M(60.0f);
+        float M4 = an.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(an.M(96.0f) + width, height, M3, M4);
+        imageReceiver.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        Paint paint = this.d;
+        try {
+            int i = ord.y6;
+            paint.setColor(ord.v0(null, i, false));
+            paint.setColor(ord.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public hdb(Context context, TL_stars.StarGift starGift) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        psd psdVar = qsd.a;
+        udb udbVar = new udb(this, starGift, 60, 0.27f);
+        this.a = udbVar;
+        udbVar.O = (byte) 3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.p0(an.M(30.0f));
+        imageReceiver.f0(ura.a(60, "fragment"));
+        paint.setColor(ord.v0(null, ord.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(an.M(2.33f));
+        path.rewind();
+        path.moveTo(0.0f, -an.M(8.0f));
+        path.lineTo(an.M(6.166f), 0.0f);
+        path.lineTo(0.0f, an.M(8.0f));
     }
 }

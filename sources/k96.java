@@ -1,30 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k96 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m96 b;
-    public final /* synthetic */ boolean c;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
-    public /* synthetic */ k96(m96 m96Var, boolean z, byte b) {
-        this.a = b;
-        this.b = m96Var;
-        this.c = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        m96 m96Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new k96(m96Var, z, (byte) 1));
-                break;
-            default:
-                m96Var.setJoinRequest(z);
-                break;
-        }
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+@Retention(RetentionPolicy.RUNTIME)
+/* loaded from: classes3.dex */
+public @interface k96 {
+    String discriminator();
 }

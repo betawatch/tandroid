@@ -1,19 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class pof implements k68 {
-    public static final pof a = new pof();
-
-    static {
-        bxb.w(u9e.h(o9e.class, new j7e(1)));
-    }
-
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public interface pof {
+    byte[] c(int i, int i2, byte[] bArr);
 }

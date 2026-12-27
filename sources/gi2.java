@@ -1,50 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gi2 extends bl9 {
-    public float q1;
-    public long r1;
+public final class gi2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final /* synthetic */ pud b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ti2 e;
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.r1);
-        this.r1 = System.currentTimeMillis();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.q1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.q1;
-            if (f != 0.0f) {
-                this.q1 = bs1.v(min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.q1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.q1;
-            if (f2 != 1.0f) {
-                this.q1 = jz6.A(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public gi2(ti2 ti2Var, pud pudVar, float f, boolean z) {
+        this.e = ti2Var;
+        this.b = pudVar;
+        this.c = f;
+        this.d = z;
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i != 8 || this.q1 == 0.0f) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ti2 ti2Var = this.e;
+        ti2Var.K1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
+        }
+        this.b.setRadius(this.c * floatValue);
+        if (this.a || ti2Var.K1 <= 0.5f) {
             return;
         }
-        this.q1 = 0.0f;
+        this.a = true;
     }
 }

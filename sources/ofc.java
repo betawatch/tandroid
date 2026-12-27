@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum ofc extends hgc {
-    public ofc() {
-        super("AfterDoctypeName", 53);
+public final class ofc extends x9c {
+    public long user_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateUser";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        boolean j = mn1Var.j();
-        cec cecVar = hgc.a;
-        if (j) {
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-            return;
-        }
-        if (mn1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            mn1Var.a();
-            return;
-        }
-        if (mn1Var.m('>')) {
-            rdcVar.j();
-            rdcVar.a(cecVar);
-        } else if (mn1Var.l("PUBLIC")) {
-            rdcVar.c = hgc.v0;
-        } else if (mn1Var.l("SYSTEM")) {
-            rdcVar.c = hgc.B0;
-        } else {
-            rdcVar.m(this);
-            rdcVar.a(hgc.G0);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(542282808);
+        outputSerializedData.writeInt64(this.user_id);
     }
 }

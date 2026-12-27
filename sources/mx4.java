@@ -1,60 +1,160 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mx4 extends Drawable {
-    public Drawable a;
-    public float b;
-    public int c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class mx4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public lx4 e;
+    public lx4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public final void a(int i) {
-        if (this.c != i) {
-            this.c = i;
-            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    public mx4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    }
+
+    public final void a() {
+        lx4 lx4Var = this.f;
+        View view = this.d;
+        if (lx4Var != null) {
+            view.removeCallbacks(lx4Var);
+        }
+        lx4 lx4Var2 = this.e;
+        if (lx4Var2 != null) {
+            view.removeCallbacks(lx4Var2);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float f = this.b;
-        Drawable drawable = this.a;
-        if (f == 1.0f) {
-            drawable.setBounds(bounds);
+    public abstract a3b b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        a3b b = b();
+        if (b == null || !b.a()) {
+            return true;
+        }
+        b.dismiss();
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
+    
+        if (r14 != false) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
+    
+        if (r4 != 3) goto L53;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        boolean z;
+        ly3 d;
+        boolean z2 = this.h;
+        View view2 = this.d;
+        if (z2) {
+            a3b b = b();
+            if (b != null && b.a() && (d = b.d()) != null && d.isShown()) {
+                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
+                int[] iArr = this.r;
+                view2.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
+                d.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
+                boolean b2 = d.b(this.n, obtainNoHistory);
+                obtainNoHistory.recycle();
+                int actionMasked = motionEvent.getActionMasked();
+                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
+                if (b2) {
+                }
+            }
+            if (d()) {
+                z = false;
+            }
+            z = true;
         } else {
-            drawable.setBounds((int) bxb.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) bxb.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) y50.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) y50.B(bounds.height(), 2.0f, f, bounds.centerY()));
+            if (view2.isEnabled()) {
+                int actionMasked2 = motionEvent.getActionMasked();
+                if (actionMasked2 != 0) {
+                    if (actionMasked2 != 1) {
+                        if (actionMasked2 == 2) {
+                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
+                            if (findPointerIndex >= 0) {
+                                float x = motionEvent.getX(findPointerIndex);
+                                float y = motionEvent.getY(findPointerIndex);
+                                float f = this.a;
+                                float f2 = -f;
+                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
+                                    a();
+                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
+                                    if (c()) {
+                                        z = true;
+                                        if (z) {
+                                            long uptimeMillis = SystemClock.uptimeMillis();
+                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                                            view2.onTouchEvent(obtain);
+                                            obtain.recycle();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    a();
+                } else {
+                    this.n = motionEvent.getPointerId(0);
+                    lx4 lx4Var = this.e;
+                    if (lx4Var == null) {
+                        lx4Var = new lx4(this, (byte) 0);
+                        this.e = lx4Var;
+                    }
+                    view2.postDelayed(lx4Var, this.b);
+                    lx4 lx4Var2 = this.f;
+                    if (lx4Var2 == null) {
+                        lx4Var2 = new lx4(this, (byte) 1);
+                        this.f = lx4Var2;
+                    }
+                    view2.postDelayed(lx4Var2, this.c);
+                }
+            }
+            z = false;
+            if (z) {
+            }
         }
-        drawable.draw(canvas);
+        this.h = z;
+        return z || z2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getColorFilter();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        lx4 lx4Var = this.e;
+        if (lx4Var != null) {
+            this.d.removeCallbacks(lx4Var);
         }
-        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
     }
 }

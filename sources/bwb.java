@@ -1,40 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class bwb {
-    public static final String[] a;
-    public static final byte[] b;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-    static {
-        String[] strArr = new String[93];
-        for (int i = 0; i < 32; i++) {
-            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
-        }
-        strArr[34] = "\\\"";
-        strArr[92] = "\\\\";
-        strArr[9] = "\\t";
-        strArr[8] = "\\b";
-        strArr[10] = "\\n";
-        strArr[13] = "\\r";
-        strArr[12] = "\\f";
-        a = strArr;
-        byte[] bArr = new byte[93];
-        for (int i2 = 0; i2 < 32; i2++) {
-            bArr[i2] = 1;
-        }
-        bArr[34] = 34;
-        bArr[92] = 92;
-        bArr[9] = 116;
-        bArr[8] = 98;
-        bArr[10] = 110;
-        bArr[13] = 114;
-        bArr[12] = 102;
-        b = bArr;
-    }
-
-    public static final char a(int i) {
-        int i2 = i & 15;
-        return (char) (i2 < 10 ? i2 + 48 : i2 + 87);
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class bwb {
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public vj9 d;
+    public zvb e;
+    public yvb f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public aqb m;
+    public boolean n;
+    public int o;
 }

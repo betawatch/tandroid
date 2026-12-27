@@ -1,47 +1,28 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lc6 implements Predicate {
+public final class lc6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+    public double b;
+    public double c;
+    public double d;
+    public double e;
 
-    public /* synthetic */ lc6(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public lc6(double d, double d2, double d3, double d4) {
+        this.a = (byte) 1;
+        this.b = d;
+        this.c = Math.toRadians(d2);
+        this.d = Math.toRadians(d3);
+        this.e = d4;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
             default:
-                return str2 != null && str2.equals(str);
+                return super.toString();
         }
     }
 }

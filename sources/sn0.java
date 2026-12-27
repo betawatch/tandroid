@@ -1,148 +1,69 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sn0 extends FrameLayout implements r28, w6c {
-    public boolean H;
-    public int I;
-    public int J;
-    public TextView a;
-    public TextView b;
-    public me c;
-    public me d;
-    public aj9 e;
-    public ScrollView f;
-    public AnimatorSet h;
-    public TLRPC.TL_help_appUpdate n;
-    public String r;
-    public int s;
-    public int w;
-    public GradientDrawable x;
-    public GradientDrawable y;
+public final class sn0 implements Runnable {
+    public boolean a;
+    public int b;
+    public int c;
+    public final /* synthetic */ tn0 d;
 
-    public final void a(boolean z) {
-        me meVar = this.d;
-        TextView textView = this.b;
-        me meVar2 = this.c;
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.h = new AnimatorSet();
-        byte b = 5;
-        Property property = View.ALPHA;
-        Property property2 = View.SCALE_Y;
-        Property property3 = View.SCALE_X;
-        if (z) {
-            meVar2.setVisibility(0);
-            meVar.setEnabled(false);
-            this.h.playTogether(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(meVar2, (Property<me, Float>) property3, 1.0f), ObjectAnimator.ofFloat(meVar2, (Property<me, Float>) property2, 1.0f), ObjectAnimator.ofFloat(meVar2, (Property<me, Float>) property, 1.0f));
-        } else {
-            textView.setVisibility(0);
-            meVar.setEnabled(true);
-            this.h.playTogether(ObjectAnimator.ofFloat(meVar2, (Property<me, Float>) property3, 0.1f), ObjectAnimator.ofFloat(meVar2, (Property<me, Float>) property2, 0.1f), ObjectAnimator.ofFloat(meVar2, (Property<me, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 1.0f));
-        }
-        this.h.addListener(new a8(b, this, z));
-        this.h.setDuration(150L);
-        this.h.start();
+    public sn0(tn0 tn0Var) {
+        this.d = tn0Var;
     }
 
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.a2) {
-            String str = (String) objArr[0];
-            String str2 = this.r;
-            if (str2 == null || !str2.equals(str)) {
-                return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Bitmap bitmap;
+        tn0 tn0Var = this.d;
+        Paint paint = tn0Var.w;
+        if (tn0Var.f == null) {
+            tn0Var.f = new Bitmap[2];
+            tn0Var.i = new Canvas[2];
+        }
+        int i = (int) (this.b / 15.0f);
+        int i2 = 0;
+        while (i2 < 2) {
+            int i3 = (int) ((i2 == 0 ? tn0Var.s : this.c) / 15.0f);
+            Bitmap bitmap2 = tn0Var.f[i2];
+            if (bitmap2 != null && ((bitmap2.getHeight() != i3 || tn0Var.f[i2].getWidth() != i) && (bitmap = tn0Var.f[i2]) != null)) {
+                bitmap.recycle();
+                tn0Var.f[i2] = null;
             }
-            a(false);
-            a.a.u((Activity) getContext(), this.n.document);
-            return;
-        }
-        if (i == v28.b2) {
-            String str3 = (String) objArr[0];
-            String str4 = this.r;
-            if (str4 == null || !str4.equals(str3)) {
-                return;
-            }
-            a(false);
-            return;
-        }
-        if (i == v28.Z1) {
-            String str5 = (String) objArr[0];
-            String str6 = this.r;
-            if (str6 == null || !str6.equals(str5)) {
-                return;
-            }
-            this.e.e(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        GradientDrawable gradientDrawable = this.x;
-        ScrollView scrollView = this.f;
-        gradientDrawable.setBounds(scrollView.getLeft(), scrollView.getTop(), scrollView.getRight(), cn.M(16.0f) + scrollView.getTop());
-        gradientDrawable.draw(canvas);
-        GradientDrawable gradientDrawable2 = this.y;
-        gradientDrawable2.setBounds(scrollView.getLeft(), scrollView.getBottom() - cn.M(18.0f), scrollView.getRight(), scrollView.getBottom());
-        gradientDrawable2.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8) {
-            v28.f(this.s).n(this, v28.a2);
-            v28.f(this.s).n(this, v28.b2);
-            v28.f(this.s).n(this, v28.Z1);
-        }
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        GradientDrawable gradientDrawable = this.y;
-        GradientDrawable gradientDrawable2 = this.x;
-        try {
-            int v0 = d7c.v0(null, d7c.X5, false);
-            if (!this.H || v0 != this.I) {
-                this.I = v0;
-                if (gradientDrawable2 != null) {
-                    gradientDrawable2.setColors(new int[]{v0, 0});
-                }
-                if (gradientDrawable != null) {
-                    gradientDrawable.setColors(new int[]{v0, 0});
+            System.currentTimeMillis();
+            Bitmap[] bitmapArr = tn0Var.f;
+            if (bitmapArr[i2] == null) {
+                try {
+                    bitmapArr[i2] = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
+                    tn0Var.i[i2] = new Canvas(tn0Var.f[i2]);
+                    tn0Var.i[i2].scale(i / tn0Var.e[i2].getWidth(), i3 / tn0Var.e[i2].getHeight());
+                } catch (Throwable th) {
+                    mk4.g(th, true);
                 }
             }
-            int v02 = d7c.v0(null, d7c.m8, false);
-            ScrollView scrollView = this.f;
-            if (scrollView != null && (!this.H || v02 != this.J)) {
-                this.J = v02;
-                cn.y3(scrollView, v02);
+            Bitmap[] bitmapArr2 = tn0Var.f;
+            if (i2 == 1) {
+                bitmapArr2[i2].eraseColor(ord.u0(ord.X5, tn0Var.y));
+            } else {
+                bitmapArr2[i2].eraseColor(0);
             }
-            this.H = true;
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+            paint.setAlpha(e38.d4);
+            Utilities.stackBlurBitmap(tn0Var.e[i2], 15);
+            Canvas canvas = tn0Var.i[i2];
+            if (canvas != null) {
+                canvas.drawBitmap(tn0Var.e[i2], 0.0f, 0.0f, paint);
+            }
+            if (this.a) {
+                return;
+            } else {
+                i2++;
+            }
         }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+        an.h3(new f00(this, (byte) 14));
     }
 }

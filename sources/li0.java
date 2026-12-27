@@ -1,91 +1,123 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class li0 {
-    protected final int currentAccount;
-    private k5 parentAccountInstance;
+public final class li0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public li0(int i) {
-        this.parentAccountInstance = k5.a(i);
-        this.currentAccount = i;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public li0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (u36.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        v0h.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        ye5.i();
+                        break;
+                }
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[pxg.b(i3 << 3, i4)] = true;
+                }
+                this.h = z;
+            }
+            po6.j(kl4.p(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
+            }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+        }
     }
 
-    public final k5 getAccountInstance() {
-        return this.parentAccountInstance;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof li0)) {
+            return false;
+        }
+        li0 li0Var = (li0) obj;
+        return this.h == li0Var.h && Arrays.equals(this.b, li0Var.b);
     }
 
-    public final ht getAppGlobalConfig() {
-        return getMessagesController().r4;
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
     }
 
-    public final vm8 getColorPalette() {
-        return vm8.e(this.parentAccountInstance.a);
+    public final String toString() {
+        return this.a;
     }
 
-    public final ConnectionsManager getConnectionsManager() {
-        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
-    }
-
-    public final h03 getContactsController() {
-        return h03.r(this.parentAccountInstance.a);
-    }
-
-    public final gx3 getDownloadController() {
-        return gx3.q(this.parentAccountInstance.a);
-    }
-
-    public final mk4 getFileLoader() {
-        return mk4.I(this.parentAccountInstance.a);
-    }
-
-    public final ol4 getFileRefController() {
-        return ol4.n(this.parentAccountInstance.a);
-    }
-
-    public final pq6 getLocationController() {
-        return pq6.f(this.parentAccountInstance.a);
-    }
-
-    public final i57 getMediaDataController() {
-        return i57.e0(this.parentAccountInstance.a);
-    }
-
-    public final qd7 getMemberRequestsController() {
-        return qd7.a(this.parentAccountInstance.a);
-    }
-
-    public final cq7 getMessagesController() {
-        return cq7.w1(this.parentAccountInstance.a);
-    }
-
-    public final qs7 getMessagesStorage() {
-        return qs7.a0(this.parentAccountInstance.a);
-    }
-
-    public final v28 getNotificationCenter() {
-        return v28.f(this.parentAccountInstance.a);
-    }
-
-    public final t48 getNotificationsController() {
-        return t48.n(this.parentAccountInstance.a);
-    }
-
-    public final bfa getSecretChatHelper() {
-        return bfa.i(this.parentAccountInstance.a);
-    }
-
-    public final epa getSendMessagesHelper() {
-        return epa.B(this.parentAccountInstance.a);
-    }
-
-    public final qkb getStatsController() {
-        return qkb.c(this.parentAccountInstance.a);
-    }
-
-    public final yuc getUserConfig() {
-        return yuc.h(this.parentAccountInstance.a);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public li0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                po6.j(h7h.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                po6.j(h7h.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
+        }
     }
 }

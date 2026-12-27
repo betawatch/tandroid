@@ -1,35 +1,18 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.graphics.Point;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class lz0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mz0 b;
-
-    public /* synthetic */ lz0(mz0 mz0Var, byte b) {
-        this.a = b;
-        this.b = mz0Var;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        mz0 mz0Var = this.b;
-        switch (b) {
-            case 0:
-                rz0 rz0Var = mz0Var.d;
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    cq7.w1(rz0Var.L).e4((TLRPC.TL_updates) tLObject, false);
-                }
-                cn.g3(new qy0(rz0Var, (byte) 16));
-                break;
-            default:
-                cn.g3(new jy0(mz0Var, tLObject, tL_error, (byte) 1));
-                break;
+public final class lz0 extends h52 {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (an.S1() && !an.E && !an.R1()) {
+            Point point = an.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
+        super.onMeasure(i, i2);
     }
 }

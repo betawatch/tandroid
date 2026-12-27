@@ -1,37 +1,33 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class g4d {
-    public void b(View view, int i, int i2) {
-        mi7 mi7Var = (mi7) view;
-        mi7Var.i();
-        mi7Var.l(false);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class g4d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer participant;
+    public TLRPC.InputPeer peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public boolean c(int i) {
-        return false;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteParticipantReaction";
     }
 
-    public abstract View d(int i);
-
-    public abstract int e();
-
-    public CharSequence g(int i) {
-        return "";
-    }
-
-    public int h(int i) {
-        return 0;
-    }
-
-    public void a(ArrayList arrayList) {
-    }
-
-    public int f(int i) {
-        return i;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-474482644);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

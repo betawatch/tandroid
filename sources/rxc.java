@@ -1,70 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class rxc implements nga {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    public rxc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = jhf.a(j3 - j2, j);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class rxc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public ArrayList<String> order;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // nga
-    public final long a() {
-        return this.e;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.reorderUsernames";
     }
 
-    @Override // nga
-    public final long b() {
-        return this.d;
-    }
-
-    @Override // iga
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // nga
-    public final long d(long j) {
-        return this.a[swc.f(this.b, j, true)];
-    }
-
-    @Override // iga
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // iga
-    public final hga f(long j) {
-        long[] jArr = this.a;
-        int f = swc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        kga kgaVar = new kga(j2, jArr2[f]);
-        if (j2 >= j || f == jArr.length - 1) {
-            return new hga(kgaVar, kgaVar);
-        }
-        int i = f + 1;
-        return new hga(kgaVar, new kga(jArr[i], jArr2[i]));
-    }
-
-    @Override // nga
-    public final int g() {
-        return this.f;
-    }
-
-    @Override // iga
-    public final long h() {
-        return this.c;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1760972350);
+        this.bot.serializeToStream(outputSerializedData);
+        Vector.serializeString(outputSerializedData, this.order);
     }
 }

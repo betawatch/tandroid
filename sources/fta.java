@@ -1,29 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fta implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rta b;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
 
-    public /* synthetic */ fta(rta rtaVar, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fta implements ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+
+    public /* synthetic */ fta(SessionsActivity sessionsActivity, byte b) {
         this.a = b;
-        this.b = rtaVar;
+        this.b = sessionsActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ve
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        rta rtaVar = this.b;
+        SessionsActivity sessionsActivity = this.b;
         switch (b) {
             case 0:
-                rtaVar.j0();
-                break;
-            case 1:
-                k31.u(rtaVar.getParentActivity(), uo6.M0(2131752077, null));
-                break;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
             default:
-                rtaVar.c.j3.O(true);
+                sessionsActivity.r0();
                 break;
         }
     }

@@ -1,42 +1,43 @@
 // default package
 
-import java.util.Collections;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class gf4 {
-    public static volatile gf4 a;
-    public static final gf4 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class gf4 extends b6b {
+    public final /* synthetic */ byte a0;
 
-    static {
-        gf4 gf4Var = new gf4();
-        Map map = Collections.EMPTY_MAP;
-        b = gf4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gf4(Context context, yw5 yw5Var, byte b) {
+        super(context, yw5Var);
+        this.a0 = b;
     }
 
-    public static gf4 a() {
-        gf4 gf4Var;
-        gd9 gd9Var = gd9.c;
-        gf4 gf4Var2 = a;
-        if (gf4Var2 != null) {
-            return gf4Var2;
+    @Override // b6b
+    public final boolean H() {
+        switch (this.a0) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                return super.H();
         }
-        synchronized (gf4.class) {
-            gf4Var = a;
-            if (gf4Var == null) {
-                Class cls = ff4.a;
-                gf4 gf4Var3 = null;
-                if (cls != null) {
-                    try {
-                        gf4Var3 = (gf4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                    } catch (Exception unused) {
-                    }
-                }
-                gf4Var = gf4Var3 != null ? gf4Var3 : b;
-                a = gf4Var;
-            }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a0) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        return gf4Var;
     }
 }

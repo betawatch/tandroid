@@ -1,32 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum oec extends hgc {
-    public oec() {
-        super("ScriptDataDoubleEscapedDash", 29);
+public final class oec extends x9c {
+    public int max_id;
+    public TLRPC.Peer peer;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateReadStories";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        mec mecVar = hgc.V;
-        if (d == 0) {
-            rdcVar.m(this);
-            rdcVar.f((char) 65533);
-            rdcVar.c = mecVar;
-        } else if (d == '-') {
-            rdcVar.f(d);
-            rdcVar.c = hgc.X;
-        } else if (d == '<') {
-            rdcVar.f(d);
-            rdcVar.c = hgc.Y;
-        } else if (d != 65535) {
-            rdcVar.f(d);
-            rdcVar.c = mecVar;
-        } else {
-            rdcVar.l(this);
-            rdcVar.c = hgc.a;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.max_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-145845461);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

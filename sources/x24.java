@@ -1,54 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x24 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b44 b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ x24(b44 b44Var, byte b) {
-        this.a = b;
-        this.b = b44Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class x24 extends xoe {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ y34 c;
+
+    public x24(y34 y34Var, boolean z, Context context) {
+        this.c = y34Var;
+        this.a = z;
+        this.b = context;
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        b44 b44Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                yz0 yz0Var = b44Var.c;
-                boolean z = b44Var.t1;
-                boolean z2 = b44Var.d;
-                if (z != z2) {
-                    b44Var.t1 = z2;
-                    yz0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (b44Var.d) {
-                        int i = cn.q.y;
-                        int i2 = b44Var.e;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - b44Var.w1, (-i2) / 3.0f));
-                    }
-                    yz0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
-                    break;
-                }
-                break;
-            case 1:
-                eu1 eu1Var = b44Var.o1;
-                if (!eu1Var.s() && eu1Var.getCurrentPosition() != num.intValue()) {
-                    eu1Var.E(num.intValue());
-                    a44 a44Var = b44Var.p1;
-                    a44Var.J = num.intValue();
-                    a44Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int intValue = num.intValue();
-                int i3 = b44.B1;
-                b44Var.D0(intValue);
-                break;
+    @Override // xoe
+    public final void b(View view, int i, int i2) {
+        i34 i34Var = (i34) view;
+        if (this.a) {
+            i = 1;
         }
+        i34Var.a(i);
+    }
+
+    @Override // xoe
+    public final View d(int i) {
+        Context context = this.b;
+        y34 y34Var = this.c;
+        return i == 1 ? new h34(y34Var, context) : new n34(y34Var, context);
+    }
+
+    @Override // xoe
+    public final int e() {
+        return this.a ? 1 : 3;
+    }
+
+    @Override // xoe
+    public final int h(int i) {
+        return (i == 0 || i == 1) ? 0 : 1;
     }
 }

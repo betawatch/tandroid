@@ -1,51 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class u6g extends c4 {
-    public static final Parcelable.Creator<u6g> CREATOR = new grf((byte) 28);
-    public final float[] a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int h;
+public final class u6g implements t68 {
+    public static final u6g a = new u6g();
 
-    public u6g(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
-        this.a = fArr;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = i5;
+    static {
+        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        float[] fArr = this.a;
-        if (fArr != null) {
-            int r2 = nlf.r(parcel, 1);
-            parcel.writeFloatArray(fArr);
-            nlf.s(parcel, r2);
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        nlf.k(parcel, 2, this.b, i);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        nlf.q(parcel, 6, 4);
-        parcel.writeInt(this.f);
-        nlf.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        nlf.s(parcel, r);
+        throw null;
     }
 }

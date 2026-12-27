@@ -1,38 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wz0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e4b b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.WindowManager;
 
-    public /* synthetic */ wz0(e4b e4bVar, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class wz0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d01 b;
+
+    public /* synthetic */ wz0(d01 d01Var, byte b) {
         this.a = b;
-        this.b = e4bVar;
+        this.b = d01Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        e4b e4bVar = this.b;
+        d01 d01Var = this.b;
         switch (b) {
             case 0:
-                e4bVar.a(true);
-                break;
-            case 1:
-                e4bVar.a(true);
-                break;
-            case 2:
-                e4bVar.a(true);
-                break;
-            case 3:
-                if (!e4bVar.L && e4bVar.c0) {
-                    e4bVar.e();
+                AnimatorSet animatorSet = d01Var.B0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    d01Var.B0 = null;
+                    d01Var.C0 = (byte) 0;
                     break;
                 }
                 break;
             default:
-                e4bVar.a(true);
+                AnimatorSet animatorSet2 = d01Var.B0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    d01Var.B0 = null;
+                    d01Var.C0 = (byte) 0;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        d01 d01Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = d01Var.B0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    d01Var.B0 = null;
+                    d01Var.C0 = (byte) 0;
+                    d01Var.j0();
+                    yz0 yz0Var = d01Var.A0;
+                    if (yz0Var != null) {
+                        yz0Var.a();
+                    }
+                    if (d01Var.M) {
+                        d01Var.c.setLayerType(0, null);
+                    }
+                    if (d01Var.Y) {
+                        WindowManager.LayoutParams attributes = d01Var.getWindow().getAttributes();
+                        attributes.flags &= -1025;
+                        d01Var.getWindow().setAttributes(attributes);
+                    }
+                }
+                if (d01Var.M0) {
+                    e38.e().k(e38.m1, 512);
+                }
+                d01Var.N0.e();
+                break;
+            default:
+                AnimatorSet animatorSet2 = d01Var.B0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    d01Var.B0 = null;
+                    d01Var.C0 = (byte) 0;
+                    an.h3(new lu0(this, (byte) 9));
+                }
+                e38.e().k(e38.m1, 512);
                 break;
         }
     }

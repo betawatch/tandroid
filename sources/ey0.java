@@ -1,24 +1,16 @@
 // default package
 
-import android.webkit.WebView;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class ey0 implements WebView.FindListener {
-    public final /* synthetic */ gy0 a;
+public final class ey0 {
+    public long a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
 
-    public ey0(gy0 gy0Var) {
-        this.a = gy0Var;
-    }
-
-    @Override // android.webkit.WebView.FindListener
-    public final void onFindResultReceived(int i, int i2, boolean z) {
-        gy0 gy0Var = this.a;
-        gy0Var.K = i;
-        gy0Var.L = i2;
-        Runnable runnable = gy0Var.M;
-        if (runnable != null) {
-            runnable.run();
-        }
+    public final void a() {
+        this.b = true;
+        ((npb) this.c).g0(this.a, false);
     }
 }

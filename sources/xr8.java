@@ -1,33 +1,26 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xr8 extends v1d {
-    public final /* synthetic */ PhotoViewer l0;
+public final class xr8 extends bob {
+    public final /* synthetic */ yr8 p2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xr8(PhotoViewer photoViewer, Context context, cq8 cq8Var) {
-        super(context, cq8Var);
-        this.l0 = photoViewer;
+    public xr8(yr8 yr8Var, Context context, Object obj, TLObject tLObject, krd krdVar) {
+        super(context, obj, tLObject, krdVar);
+        this.p2 = yr8Var;
     }
 
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.i9;
-        this.l0.S2();
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.i9;
-            this.l0.S2();
+    @Override // bob, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.p2.b;
+        if (photoViewer.X3 == this) {
+            photoViewer.X3 = null;
         }
     }
 }

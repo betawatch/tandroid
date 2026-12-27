@@ -1,24 +1,30 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kb6 extends b44 {
-    public final /* synthetic */ wb6 C1;
+public final class kb6 extends zr9 {
+    public final /* synthetic */ Bitmap I;
+    public final /* synthetic */ bt8 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kb6(wb6 wb6Var, Context context, wa6 wa6Var) {
-        super(wa6Var, context, false, false);
-        this.C1 = wb6Var;
+    public kb6(bt8 bt8Var, Context context, ce8 ce8Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, ce8Var, bitmap, null, null);
+        this.J = bt8Var;
+        this.I = bitmap2;
     }
 
-    @Override // b44
-    public final boolean A0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
+    @Override // zr9
+    public final void g(p31 p31Var) {
+        int indexOf = p31.a.indexOf(p31Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.I != null) {
+            indexOf = i;
         }
-        if1 if1Var = this.C1.E1;
-        return if1Var != null && if1Var.c();
+        bt8 bt8Var = this.J;
+        bt8Var.X0.b(indexOf);
+        bt8Var.s(p31Var);
     }
 }

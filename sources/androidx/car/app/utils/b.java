@@ -1,8 +1,8 @@
 package androidx.car.app.utils;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b implements tq9 {
+public final /* synthetic */ class b implements nr9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ RemoteUtils$SurfaceCallbackStub b;
     public final /* synthetic */ float c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class b implements tq9 {
         this.d = f2;
     }
 
-    @Override // tq9
+    @Override // nr9
     public final Object a() {
         Object lambda$onClick$7;
         Object lambda$onScroll$4;

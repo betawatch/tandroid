@@ -1,40 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class yu7 implements at7 {
-    public final int a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yu7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public yu7(int i) {
-        this.a = i;
+    public final void a(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.d = f3;
+        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
+        this.c = Math.max(f, f3);
+        this.f = this.b <= f4 + 0.5f;
+        this.e = 0.0f;
     }
 
-    @Override // at7
-    public final gx4 a() {
-        return null;
-    }
-
-    @Override // at7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final float b() {
+        if (this.f) {
+            return this.c;
         }
-        return (obj instanceof yu7) && this.a == ((yu7) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override // at7
-    public final void b(j67 j67Var) {
+        float f = this.b;
+        return ((this.c - f) * this.e) + f;
     }
 }

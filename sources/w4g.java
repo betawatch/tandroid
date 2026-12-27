@@ -1,26 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class w4g extends a5g {
-    @Override // a5g
-    public final byte c(int i) {
-        if (((47 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+public abstract class w4g {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                qsg.a(th, th2);
+            }
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(bxb.i(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(pl4.p(i, "Index > length: ", ", 47"));
-    }
-
-    @Override // a5g
-    public final byte g(int i) {
-        return this.b[i];
-    }
-
-    @Override // a5g
-    public final int h() {
-        return 47;
     }
 }

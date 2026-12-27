@@ -1,42 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ntc extends zq {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ ptc d;
-    public final /* synthetic */ bf4 e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ntc(ptc ptcVar, bf4 bf4Var, byte b) {
-        this.c = b;
-        this.d = ptcVar;
-        this.e = bf4Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ntc extends TLMethod {
+    public TLRPC.TL_codeSettings settings;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // zq
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ptc ptcVar = this.d;
-        bf4 bf4Var = this.e;
-        switch (b) {
-            case 0:
-                mtc mtcVar = (mtc) bf4Var;
-                jtc jtcVar = ptcVar.j3;
-                if (jtcVar == null) {
-                    return mtcVar.J;
-                }
-                yrc G = jtcVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? mtcVar.J : i2;
-            default:
-                mtc mtcVar2 = (mtc) bf4Var;
-                jtc jtcVar2 = ptcVar.j3;
-                if (jtcVar2 == null) {
-                    return mtcVar2.J;
-                }
-                yrc G2 = jtcVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? mtcVar2.J : i3;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.requestSimBind";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1882636409);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

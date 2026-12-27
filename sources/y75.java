@@ -2,29 +2,46 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class y75 extends xrc {
+public final class y75 extends kce {
     public static final /* synthetic */ int b = 0;
 
     static {
-        xrc.h(new y75());
+        kce.h(new y75());
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        qka qkaVar = (qka) view;
-        TLRPC.Chat chat = (TLRPC.Chat) yrcVar.H;
-        qkaVar.h(chat.participants_count, chat);
-        qkaVar.setDivider(z);
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        jla jlaVar = (jla) view;
+        kr2 kr2Var = lceVar.l;
+        CharSequence charSequence = lceVar.m;
+        CharSequence charSequence2 = lceVar.n;
+        jlaVar.x.setVisibility(8);
+        jlaVar.L = null;
+        jlaVar.M = null;
+        vg0 vg0Var = jlaVar.c;
+        vg0Var.setRoundRadius(an.M(20.0f));
+        vg0Var.setImageDrawable(kr2Var);
+        xh0 xh0Var = jlaVar.d;
+        xh0Var.k(charSequence);
+        boolean[] zArr = jlaVar.s;
+        zArr[0] = false;
+        jlaVar.setSubtitle(charSequence2);
+        qsd.W(jlaVar.e, zArr[0] ? ord.h5 : ord.l5, jlaVar.a);
+        wk2 wk2Var = jlaVar.w;
+        if (wk2Var != null) {
+            wk2Var.setAlpha(1.0f);
+        }
+        xh0Var.i(null);
+        jlaVar.setDivider(z);
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        qka qkaVar = new qka(context, false, false, z6cVar, false);
-        qkaVar.setCellBackgroundVisible(false);
-        return qkaVar;
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        jla jlaVar = new jla(context, false, false, krdVar, false);
+        jlaVar.setCellBackgroundVisible(false);
+        return jlaVar;
     }
 }

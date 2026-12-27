@@ -1,34 +1,88 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s9b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ndb b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class s9b implements wk3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public /* synthetic */ s9b(ndb ndbVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = ndbVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+    public s9b(char c) {
+        this.a = c;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                cn.g3(new z9b(this.b, tL_error, this.c, tLObject, this.d));
+    @Override // wk3
+    public final void a(fod fodVar, fod fodVar2, int i) {
+        wk3 wk3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                wk3Var = (wk3) linkedList.getFirst();
                 break;
-            default:
-                cn.g3(new z9b(this.b, tLObject, this.c, this.d, tL_error));
-                break;
+            } else {
+                wk3Var = (wk3) it.next();
+                if (wk3Var.c() <= i) {
+                    break;
+                }
+            }
         }
+        wk3Var.a(fodVar, fodVar2, i);
+    }
+
+    @Override // wk3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // wk3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // wk3
+    public final int d(vk3 vk3Var, vk3 vk3Var2) {
+        wk3 wk3Var;
+        int i = vk3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                wk3Var = (wk3) linkedList.getFirst();
+                break;
+            }
+            wk3Var = (wk3) it.next();
+            if (wk3Var.c() <= i) {
+                break;
+            }
+        }
+        return wk3Var.d(vk3Var, vk3Var2);
+    }
+
+    @Override // wk3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(wk3 wk3Var) {
+        int c = wk3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((wk3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(wk3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(wk3Var);
+        this.b = c;
     }
 }

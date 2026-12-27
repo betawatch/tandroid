@@ -1,9 +1,76 @@
 // default package
 
-import android.widget.LinearLayout;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class f25 extends LinearLayout {
-    public static final float a = 1.0f;
+public final class f25 implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k25 b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public f25(k25 k25Var, int i) {
+        this.b = k25Var;
+        this.a = i;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        k25 k25Var = this.b;
+        ValueAnimator valueAnimator = k25Var.g0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            k25Var.g0.cancel();
+            k25Var.g0 = null;
+        }
+        AnimatorSet animatorSet = k25Var.h0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            k25Var.h0.cancel();
+            k25Var.h0 = null;
+        }
+        an.r(k25Var.i0);
+        k25Var.a = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        this.b.g();
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        a25 a25Var = this.b.b;
+        if (this.a == 4) {
+            a25Var.d -= f * 0.5f;
+            a25Var.i -= f2 * 0.05f;
+            return true;
+        }
+        a25Var.d = (f * 0.5f) + a25Var.d;
+        a25Var.i = (f2 * 0.05f) + a25Var.i;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
+        SecureRandom secureRandom = Utilities.b;
+        an.i3(new e25(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
+    }
 }

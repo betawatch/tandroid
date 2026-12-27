@@ -1,24 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class h79 extends v3b {
-    public final /* synthetic */ ProfileActivity T0;
+public final class h79 extends bxa {
+    public final /* synthetic */ i79 T2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h79(ProfileActivity profileActivity, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.T0 = profileActivity;
+    public h79(i79 i79Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.T2 = i79Var;
     }
 
-    @Override // v3b, fg4
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        super.w(i, f, f2, gg4Var);
-        RectF rectF = ProfileActivity.o7;
-        this.T0.p4();
+    @Override // bxa
+    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            an.i3(new g49(this, fv6Var, i, (byte) 16), 250L);
+        }
     }
 }

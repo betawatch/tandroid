@@ -1,21 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ehb implements r28 {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ h01[] b;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-    public ehb(boolean[] zArr, h01[] h01VarArr) {
-        this.a = zArr;
-        this.b = h01VarArr;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ehb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d01[] b;
+    public final /* synthetic */ Context c;
+
+    public /* synthetic */ ehb(Context context, d01[] d01VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = d01VarArr;
     }
 
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        h01 h01Var;
-        if (i == v28.G3 && this.a[0] && (h01Var = this.b[0]) != null) {
-            h01Var.dismiss();
+    @Override // java.lang.Runnable
+    public final void run() {
+        d01 d01Var;
+        e eVar;
+        byte b = this.a;
+        Context context = this.c;
+        d01[] d01VarArr = this.b;
+        switch (b) {
+            case 0:
+                y9b y9bVar = new y9b(context);
+                if (!an.S1() && !an.w1(d01VarArr[0].i1) && (d01Var = d01VarArr[0]) != null && (eVar = d01Var.i1) != null) {
+                    y9bVar.U(eVar);
+                }
+                y9bVar.show();
+                break;
+            case 1:
+                d01VarArr[0].dismiss();
+                g31.u(context, qo6.M0(2131751958, null));
+                break;
+            case 2:
+                d01VarArr[0].dismiss();
+                g31.w(context, qo6.M0(2131751953, null), false);
+                break;
+            default:
+                d01VarArr[0].dismiss();
+                g31.u(context, qo6.M0(2131751950, null));
+                break;
         }
+    }
+
+    public /* synthetic */ ehb(d01[] d01VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = d01VarArr;
+        this.c = context;
     }
 }

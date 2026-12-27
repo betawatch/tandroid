@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class lde implements k68 {
-    public static final lde a = new lde();
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class lde {
+    public kde a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
+
+    public final boolean a() {
+        return !this.c.isEmpty();
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        an.h3(new g8e(this, (byte) 5));
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
+            return;
         }
-        throw null;
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        Runnable runnable = (Runnable) hashMap.get(uuid);
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        runnable.run();
+        an.h3(new g8e(this, (byte) 5));
     }
 }

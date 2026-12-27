@@ -1,103 +1,49 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eq1 implements cxc {
+public final /* synthetic */ class eq1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ rx1 b;
 
-    public /* synthetic */ eq1(Object obj, long j, long j2, byte b) {
+    public /* synthetic */ eq1(rx1 rx1Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = rx1Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0086 A[LOOP:1: B:19:0x0082->B:21:0x0086, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    @Override // cxc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        z6c z6cVar;
-        SpannableStringBuilder spannableStringBuilder;
-        int size;
-        int i;
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        vh7 vh7Var;
+        vh7 vh7Var2;
         byte b = this.a;
-        Object obj2 = this.d;
+        rx1 rx1Var = this.b;
         switch (b) {
             case 0:
-                ((wx1) obj2).ba(this.b, this.c, (Long) obj);
-                break;
+                return rx1Var.X9();
             case 1:
-                mt1 mt1Var = (mt1) obj2;
-                Long l = (Long) obj;
-                wx1 wx1Var = mt1Var.b;
-                if (wx1Var.getParentActivity() != null) {
-                    Activity parentActivity = wx1Var.getParentActivity();
-                    String M0 = uo6.M0(2131745855, null);
-                    int i2 = fh2.p0(wx1Var.e) ? 2131745859 : 2131745860;
-                    long j = this.b;
-                    SpannableStringBuilder W2 = cn.W2(uo6.a0(null, null, i2, im3.s(j)));
-                    String H = l.longValue() > 0 ? uo6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
-                    String M02 = uo6.M0(2131751740, null);
-                    sq1 sq1Var = new sq1(mt1Var, j, this.c, l, (byte) 1);
-                    z6cVar = ((e) wx1Var).resourceProvider;
-                    el.f0(parentActivity, M0, W2, H, M02, sq1Var, z6cVar, true);
-                    break;
+                rx1 rx1Var2 = this.b;
+                byte b2 = rx1Var2.wc;
+                if (b2 == 1 && (vh7Var2 = rx1Var2.M5) != null) {
+                    rx1Var2.l(vh7Var2.i1(), 0, true, 0, true, 0);
+                    return true;
                 }
-                break;
+                if (rx1Var2.C5 == null || b2 != 2 || (vh7Var = rx1Var2.K5) == null) {
+                    return false;
+                }
+                rx1Var2.l(vh7Var.i1(), 0, true, 0, true, 0);
+                return true;
             default:
-                mcb mcbVar = (mcb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                bo boVar = mcbVar.I;
-                if (this.b == this.c) {
-                    mcbVar.h0 = arrayList;
-                    boVar.animate().alpha(mcbVar.s ? 0.0f : mcbVar.h0 != null ? 1.0f : 0.25f).setInterpolator(k93.h).setDuration(420L).start();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if ((arrayList.get(i3) instanceof TL_stars.starGiftAttributeModel) && !(((TL_stars.StarGiftAttribute) arrayList.get(i3)).rarity instanceof TL_stars.TL_starGiftAttributeRarity)) {
-                            arrayList2.add((TL_stars.starGiftAttributeModel) arrayList.get(i3));
-                            if (arrayList2.size() >= 3) {
-                                spannableStringBuilder = new SpannableStringBuilder();
-                                size = arrayList2.size();
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = arrayList2.get(i);
-                                    i++;
-                                    spannableStringBuilder.append((CharSequence) "x");
-                                    spannableStringBuilder.setSpan(new co(((TL_stars.starGiftAttributeModel) obj3).document, boVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                if (spannableStringBuilder.length() > 0) {
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                spannableStringBuilder.append((CharSequence) cn.I2(uo6.M0(2131749617, null), false, cn.M(1.0f), cn.M(1.0f)));
-                                boVar.setText(spannableStringBuilder);
-                                break;
-                            }
-                        }
-                    }
-                    spannableStringBuilder = new SpannableStringBuilder();
-                    size = arrayList2.size();
-                    i = 0;
-                    while (i < size) {
-                    }
-                    if (spannableStringBuilder.length() > 0) {
-                    }
-                    spannableStringBuilder.append((CharSequence) cn.I2(uo6.M0(2131749617, null), false, cn.M(1.0f), cn.M(1.0f)));
-                    boVar.setText(spannableStringBuilder);
+                vh7 vh7Var3 = rx1Var.A5;
+                if (vh7Var3 == null) {
+                    return false;
                 }
-                break;
+                if (!an.g(vh7Var3.T0)) {
+                    return true;
+                }
+                new x51(j41.a(rx1Var.getParentActivity()), rx1Var.Na).k(false).j();
+                return true;
         }
     }
 }

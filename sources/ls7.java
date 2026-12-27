@@ -1,15 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ls7 {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public TL_feed.FeedPosition d;
-    public TL_feed.FeedPosition e;
-    public long f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ls7 implements Runnable {
+    public final /* synthetic */ at7 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.Reaction d;
+    public final /* synthetic */ short e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ nhe n;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ls7(at7 at7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, nhe nheVar) {
+        this.a = at7Var;
+        this.b = str;
+        this.c = j;
+        this.d = reaction;
+        this.e = i;
+        this.f = i2;
+        this.h = z;
+        this.n = nheVar;
+    }
+
+    /*  JADX ERROR: Type inference failed
+        jadx.core.utils.exceptions.JadxOverflowException: Type inference error: updates count limit reached
+        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
+        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
+        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
+        	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
+        */
+    @Override // java.lang.Runnable
+    public final void run() {
+        /*
+            Method dump skipped, instructions count: 665
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ls7.run():void");
+    }
 }

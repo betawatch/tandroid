@@ -1,40 +1,48 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c32 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class c32 implements nhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y42 b;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    public /* synthetic */ c32(y42 y42Var, byte b) {
+    public /* synthetic */ c32(KeyEvent.Callback callback, byte b) {
         this.a = b;
-        this.b = y42Var;
+        this.b = callback;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // nhe
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        y42 y42Var = this.b;
+        KeyEvent.Callback callback = this.b;
         switch (b) {
             case 0:
-                y42Var.P1.invalidate();
+                t42 t42Var = (t42) callback;
+                CharSequence charSequence = (CharSequence) obj;
+                t32 t32Var = t42Var.b2;
+                t32Var.setText(charSequence);
+                t32Var.A(charSequence.length(), charSequence.length());
+                t42Var.H0();
                 break;
             case 1:
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                y42Var.G();
-                y42Var.b.invalidate();
-                break;
-            case 2:
-                y42Var.C3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y42Var.F(y42Var.r3.a);
-                break;
-            case 3:
-                y42Var.w1();
+                t42 t42Var2 = (t42) callback;
+                CharSequence charSequence2 = (CharSequence) obj;
+                q32 q32Var = t42Var2.Q1;
+                q32Var.setText(charSequence2);
+                q32Var.A(charSequence2.length(), charSequence2.length());
+                t42Var2.H0();
                 break;
             default:
-                y42Var.w1();
+                re1 re1Var = (re1) callback;
+                he1 he1Var = re1Var.f;
+                he1Var.setText((CharSequence) obj);
+                he1Var.l();
+                he1Var.m(true);
+                fe1 fe1Var = re1Var.g0;
+                an.r(fe1Var);
+                fe1Var.run();
                 break;
         }
     }

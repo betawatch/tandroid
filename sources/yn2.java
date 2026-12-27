@@ -1,82 +1,167 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class yn2 implements caa {
-    public final caa a;
-    public final boolean b;
-    public boolean c;
-    public final /* synthetic */ zn2 d;
+public final class yn2 extends c26 {
+    public static final Pattern e = yy6.n;
 
-    public yn2(zn2 zn2Var, caa caaVar, boolean z) {
-        this.d = zn2Var;
-        this.a = caaVar;
-        this.b = z;
-    }
-
-    @Override // caa
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.s != Long.MIN_VALUE) {
-            a |= 1;
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
+    @Override // c26
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ew6 b() {
+        boolean z;
+        String str;
+        String str2;
+        int i = this.d + 1;
+        this.d = i;
+        yy6 yy6Var = this.a;
+        t11 t11Var = yy6Var.i;
+        if (t11Var == null) {
+            return e("]");
         }
-        return this.b ? (a & (-3)) | 4 : a;
-    }
-
-    @Override // caa
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override // caa
-    public final boolean j() {
-        return !this.d.a() && this.a.j();
-    }
-
-    @Override // caa
-    public final int o(long j) {
-        if (this.d.a()) {
-            return -3;
+        fod fodVar = (fod) t11Var.e;
+        boolean z2 = t11Var.a;
+        if (!t11Var.c) {
+            yy6Var.i = (t11) t11Var.f;
+            return e("]");
         }
-        return this.a.o(j);
-    }
-
-    @Override // caa
-    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
-        zn2 zn2Var = this.d;
-        if (zn2Var.a()) {
-            return -3;
-        }
-        boolean z = zn2Var.x;
-        caa caaVar = this.a;
-        if (z) {
-            int r = caaVar.r(yi4Var, ze3Var, i);
-            if (r != -5) {
-                return r;
+        yy6Var.g = i;
+        if (yy6Var.d() == '(') {
+            this.d++;
+            d();
+            yy6 yy6Var2 = this.a;
+            int i2 = this.d;
+            yy6Var2.g = i2;
+            int a = i0h.a(i2, yy6Var2.f);
+            if (a == -1) {
+                str = null;
+            } else {
+                char d = yy6Var2.d();
+                String str3 = yy6Var2.f;
+                int i3 = yy6Var2.g;
+                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
+                yy6Var2.g = a;
+                str = qb4.a(substring);
             }
-            zn2.g(yi4Var, zn2Var.r, zn2Var.s);
-            return -5;
+            this.d = this.a.g;
+            if (str != null) {
+                d();
+                String str4 = this.c;
+                int i4 = this.d;
+                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
+                    yy6 yy6Var3 = this.a;
+                    int i5 = this.d;
+                    yy6Var3.g = i5;
+                    int c = i0h.c(i5, yy6Var3.f);
+                    if (c == -1) {
+                        str2 = null;
+                    } else {
+                        String substring2 = yy6Var3.f.substring(yy6Var3.g + 1, c - 1);
+                        yy6Var3.g = c;
+                        str2 = qb4.a(substring2);
+                    }
+                    this.d = this.a.g;
+                    d();
+                } else {
+                    str2 = null;
+                }
+                yy6 yy6Var4 = this.a;
+                yy6Var4.g = this.d;
+                if (yy6Var4.d() == ')') {
+                    this.d++;
+                    z = true;
+                } else {
+                    this.d = i;
+                    z = false;
+                }
+                if (!z) {
+                    int i6 = this.d;
+                    yy6 yy6Var5 = this.a;
+                    yy6Var5.g = i6;
+                    if (i6 < yy6Var5.f.length() && yy6Var5.f.charAt(yy6Var5.g) == '[') {
+                        int i7 = yy6Var5.g + 1;
+                        int b = i0h.b(i7, yy6Var5.f);
+                        int i8 = b - i7;
+                        if (b != -1 && i8 <= 999 && b < yy6Var5.f.length() && yy6Var5.f.charAt(b) == ']') {
+                            yy6Var5.g = b + 1;
+                        }
+                    }
+                    int i9 = this.a.g;
+                    this.d = i9;
+                    int i10 = i9 - i6;
+                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !t11Var.d ? this.c.substring(t11Var.b, i) : null;
+                    if (substring3 != null) {
+                        Pattern pattern = qb4.a;
+                        String replaceAll = qb4.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        yy6 yy6Var6 = this.a;
+                        yy6Var6.getClass();
+                        ij6 ij6Var = (ij6) ((Map) yy6Var6.a.c).get(replaceAll);
+                        if (ij6Var != null) {
+                            str = ij6Var.h;
+                            str2 = ij6Var.i;
+                            z = true;
+                        }
+                    }
+                }
+                if (z) {
+                    this.d = i;
+                    yy6 yy6Var7 = this.a;
+                    yy6Var7.i = (t11) yy6Var7.i.f;
+                    return e("]");
+                }
+                gy5 gy5Var = z2 ? new gy5(str, str2, (byte) 0) : new gy5(str, str2, (byte) 1);
+                ew6 ew6Var = (ew6) fodVar.f;
+                while (ew6Var != null) {
+                    ew6 ew6Var2 = (ew6) ew6Var.f;
+                    gy5Var.b(ew6Var);
+                    ew6Var = ew6Var2;
+                }
+                vk3 vk3Var = (vk3) t11Var.g;
+                yy6 yy6Var8 = this.a;
+                yy6Var8.g = this.d;
+                yy6Var8.e(vk3Var);
+                this.d = this.a.g;
+                ew6 ew6Var3 = (ew6) gy5Var.c;
+                ew6 ew6Var4 = (ew6) gy5Var.d;
+                if (ew6Var3 != ew6Var4) {
+                    kxg.b(ew6Var3, ew6Var4);
+                }
+                fodVar.g();
+                yy6 yy6Var9 = this.a;
+                t11 t11Var2 = (t11) yy6Var9.i.f;
+                yy6Var9.i = t11Var2;
+                if (!z2) {
+                    while (t11Var2 != null) {
+                        if (!t11Var2.a) {
+                            t11Var2.c = false;
+                        }
+                        t11Var2 = (t11) t11Var2.f;
+                    }
+                }
+                return gy5Var;
+            }
+            z = false;
+        } else {
+            z = false;
+            str = null;
         }
-        if (this.c) {
-            ze3Var.setFlags(4);
-            return -4;
+        str2 = null;
+        if (!z) {
         }
-        long v = zn2Var.v();
-        int r2 = caaVar.r(yi4Var, ze3Var, i);
-        if (zn2Var.n != -9223372036854775807L && r2 != -3) {
-            zn2Var.n = -9223372036854775807L;
+        if (z) {
         }
-        if (r2 == -5) {
-            zn2.g(yi4Var, zn2Var.r, zn2Var.s);
-            return -5;
-        }
-        long j = zn2Var.s;
-        if (j == Long.MIN_VALUE || ((r2 != -4 || ze3Var.e < j) && !(r2 == -3 && v == Long.MIN_VALUE && !ze3Var.d))) {
-            return r2;
-        }
-        ze3Var.clear();
-        ze3Var.setFlags(4);
-        this.c = true;
-        return -4;
+    }
+
+    @Override // c26
+    public final char c() {
+        return ']';
     }
 }

@@ -1,160 +1,117 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class la8 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public ys1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class la8 {
+    public static final ig4[] a = new ig4[0];
+    public static final ig4 b;
+    public static final ig4 c;
+    public static final wkf d;
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x00e3, code lost:
-    
-        if (r27.k != r27.l) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Canvas canvas, int i) {
-        float f;
-        Paint paint = this.b;
-        View view = this.c;
-        RectF rectF = this.f;
-        Paint paint2 = this.a;
-        int M = cn.M(110.0f);
-        int M2 = cn.M(xwa.l1 ? 78.0f : 72.0f);
-        float measuredWidth = ((view.getMeasuredWidth() + r2) * this.h) - hd9.x(62.0f, 3, M);
-        int i2 = M / 2;
-        paint2.setColor(d7c.v0(null, d7c.X5, false));
-        int i3 = M2 / 2;
-        float f2 = measuredWidth + i2;
-        canvas.drawRect(0.0f, i - i3, f2, i + i3 + 1, paint2);
-        paint2.setColor(-69120);
-        float f3 = M + measuredWidth;
-        rectF.set(measuredWidth, i - i2, f3, r14 + M);
-        float f4 = this.g;
-        int u = (int) (f4 < 0.5f ? hd9.u(f4, 0.5f, 1.0f, 35.0f) : ((f4 - 0.5f) * 35.0f) / 0.5f);
-        float f5 = u;
-        float f6 = 360 - (u << 1);
-        canvas.drawArc(rectF, f5, f6, true, paint);
-        canvas.drawArc(rectF, f5, f6, true, paint2);
-        int i4 = -16777216;
-        paint2.setColor(-16777216);
-        float f7 = 8.0f;
-        canvas.drawCircle(f2 - cn.M(8.0f), (M / 4) + r14, cn.M(8.0f), paint2);
-        canvas.save();
-        float f8 = 20.0f;
-        canvas.translate(f3 + cn.M(20.0f), i - cn.M(25.0f));
-        int i5 = 0;
-        for (int i6 = 3; i5 < i6; i6 = 3) {
-            Path path = this.j;
-            float f9 = f7;
-            if (path != null) {
-                f = f8;
-            } else {
-                f = f8;
-                path = new Path();
-                this.j = path;
-            }
-            path.reset();
-            boolean z = this.k;
-            this.l = z;
-            Path path2 = this.j;
-            if (z) {
-                path2.moveTo(0.0f, cn.M(50.0f));
-                this.j.lineTo(0.0f, cn.M(24.0f));
-                rectF.set(0.0f, 0.0f, cn.M(42.0f), cn.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(cn.M(42.0f), cn.M(50.0f));
-                this.j.lineTo(cn.M(35.0f), cn.M(43.0f));
-                this.j.lineTo(cn.M(28.0f), cn.M(50.0f));
-                this.j.lineTo(cn.M(21.0f), cn.M(43.0f));
-                this.j.lineTo(cn.M(14.0f), cn.M(50.0f));
-                this.j.lineTo(cn.M(7.0f), cn.M(43.0f));
-            } else {
-                path2.moveTo(0.0f, cn.M(43.0f));
-                this.j.lineTo(0.0f, cn.M(24.0f));
-                rectF.set(0.0f, 0.0f, cn.M(42.0f), cn.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(cn.M(42.0f), cn.M(43.0f));
-                this.j.lineTo(cn.M(35.0f), cn.M(50.0f));
-                this.j.lineTo(cn.M(28.0f), cn.M(43.0f));
-                this.j.lineTo(cn.M(21.0f), cn.M(50.0f));
-                this.j.lineTo(cn.M(14.0f), cn.M(43.0f));
-                this.j.lineTo(cn.M(7.0f), cn.M(50.0f));
-            }
-            this.j.close();
-            canvas.drawPath(this.j, paint);
-            if (i5 == 0) {
-                paint2.setColor(-90112);
-            } else if (i5 == 1) {
-                paint2.setColor(-85326);
-            } else {
-                paint2.setColor(-16720161);
-            }
-            canvas.drawPath(this.j, paint2);
-            paint2.setColor(-1);
-            rectF.set(cn.M(f9), cn.M(14.0f), cn.M(f), cn.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(cn.M(24.0f), cn.M(14.0f), cn.M(36.0f), cn.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            paint2.setColor(i4);
-            rectF.set(cn.M(14.0f), cn.M(18.0f), cn.M(19.0f), cn.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(cn.M(30.0f), cn.M(18.0f), cn.M(35.0f), cn.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            canvas.translate(cn.M(62.0f), 0.0f);
-            i5++;
-            f7 = f9;
-            f8 = f;
-            i4 = -16777216;
+    static {
+        ig4 ig4Var = new ig4("vision.barcode", 1L);
+        ig4 ig4Var2 = new ig4("vision.custom.ica", 1L);
+        ig4 ig4Var3 = new ig4("vision.face", 1L);
+        ig4 ig4Var4 = new ig4("vision.ica", 1L);
+        ig4 ig4Var5 = new ig4("vision.ocr", 1L);
+        ig4 ig4Var6 = new ig4("mlkit.langid", 1L);
+        b = ig4Var6;
+        ig4 ig4Var7 = new ig4("mlkit.nlclassifier", 1L);
+        ig4 ig4Var8 = new ig4("tflite_dynamite", 1L);
+        ig4 ig4Var9 = new ig4("mlkit.barcode.ui", 1L);
+        ig4 ig4Var10 = new ig4("mlkit.smartreply", 1L);
+        c = new ig4("mlkit.segmentation.subject", 1L);
+        jr jrVar = new jr((byte) 19);
+        jrVar.D("barcode", ig4Var);
+        jrVar.D("custom_ica", ig4Var2);
+        jrVar.D("face", ig4Var3);
+        jrVar.D("ica", ig4Var4);
+        jrVar.D("ocr", ig4Var5);
+        jrVar.D("langid", ig4Var6);
+        jrVar.D("nlclassifier", ig4Var7);
+        jrVar.D("tflite_dynamite", ig4Var8);
+        jrVar.D("barcode_ui", ig4Var9);
+        jrVar.D("smart_reply", ig4Var10);
+        xif xifVar = (xif) jrVar.d;
+        if (xifVar != null) {
+            throw xifVar.a();
         }
-        canvas.restore();
-        if (this.h >= 1.0f) {
-            this.d.run();
+        wkf c2 = wkf.c(jrVar.b, (Object[]) jrVar.c, jrVar);
+        xif xifVar2 = (xif) jrVar.d;
+        if (xifVar2 != null) {
+            throw xifVar2.a();
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        if (j > 17) {
-            j = 17;
+        d = c2;
+        jr jrVar2 = new jr((byte) 19);
+        jrVar2.D("com.google.android.gms.vision.barcode", ig4Var);
+        jrVar2.D("com.google.android.gms.vision.custom.ica", ig4Var2);
+        jrVar2.D("com.google.android.gms.vision.face", ig4Var3);
+        jrVar2.D("com.google.android.gms.vision.ica", ig4Var4);
+        jrVar2.D("com.google.android.gms.vision.ocr", ig4Var5);
+        jrVar2.D("com.google.android.gms.mlkit.langid", ig4Var6);
+        jrVar2.D("com.google.android.gms.mlkit.nlclassifier", ig4Var7);
+        jrVar2.D("com.google.android.gms.tflite_dynamite", ig4Var8);
+        jrVar2.D("com.google.android.gms.mlkit_smartreply", ig4Var10);
+        xif xifVar3 = (xif) jrVar2.d;
+        if (xifVar3 != null) {
+            throw xifVar3.a();
         }
-        float f10 = this.g;
-        if (f10 >= 1.0f) {
-            this.g = 0.0f;
-            f10 = 0.0f;
+        wkf.c(jrVar2.b, (Object[]) jrVar2.c, jrVar2);
+        xif xifVar4 = (xif) jrVar2.d;
+        if (xifVar4 != null) {
+            throw xifVar4.a();
         }
-        float f11 = j;
-        float f12 = (f11 / 400.0f) + f10;
-        this.g = f12;
-        if (f12 > 1.0f) {
-            this.g = 1.0f;
+    }
+
+    public static void a(Context context) {
+        fif fifVar = tif.n;
+        Object[] objArr = {"ica"};
+        pch.a(1, objArr);
+        dkf dkfVar = new dkf(1, objArr);
+        xb5.b.getClass();
+        if (rc5.a(context) < 221500000) {
+            Intent intent = new Intent();
+            intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+            intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+            intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", dkfVar));
+            intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
+            context.sendBroadcast(intent);
+            return;
         }
-        float f13 = (f11 / 2000.0f) + this.h;
-        this.h = f13;
-        if (f13 > 1.0f) {
-            this.h = 1.0f;
+        int i = dkfVar.s;
+        ig4[] ig4VarArr = new ig4[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            ig4 ig4Var = (ig4) d.get(dkfVar.get(i2));
+            g4h.h(ig4Var);
+            ig4VarArr[i2] = ig4Var;
         }
-        float f14 = (f11 / 200.0f) + this.i;
-        this.i = f14;
-        if (f14 >= 1.0f) {
-            this.k = !this.k;
-            this.i = 0.0f;
+        b(context, ig4VarArr);
+    }
+
+    public static void b(Context context, ig4[] ig4VarArr) {
+        Task e;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new xgh(ig4VarArr, (byte) 0));
+        g4h.a("APIs must not be empty.", !arrayList.isEmpty());
+        aj4 aj4Var = new aj4(context, aj4.p, wp.g, ub5.c);
+        eq b2 = eq.b(arrayList, true);
+        if (b2.a.isEmpty()) {
+            e = Tasks.forResult(new ou7(0, false));
+        } else {
+            knd b3 = lnd.b();
+            b3.c = new ig4[]{dqf.a};
+            b3.b = true;
+            b3.d = (char) 27304;
+            b3.a = new x5b(aj4Var, b2, (byte) 12);
+            e = aj4Var.e(0, b3.a());
         }
-        view.invalidate();
+        e.addOnFailureListener(new boe((byte) 5));
     }
 }

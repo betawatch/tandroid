@@ -1,52 +1,22 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface wyb extends MenuItem {
-    wyb a(gf7 gf7Var);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class wyb extends or5 {
+    public final ip r;
 
-    gf7 b();
-
-    @Override // android.view.MenuItem
-    int getAlphabeticModifiers();
-
-    @Override // android.view.MenuItem
-    CharSequence getContentDescription();
-
-    @Override // android.view.MenuItem
-    ColorStateList getIconTintList();
-
-    @Override // android.view.MenuItem
-    PorterDuff.Mode getIconTintMode();
-
-    @Override // android.view.MenuItem
-    int getNumericModifiers();
-
-    @Override // android.view.MenuItem
-    CharSequence getTooltipText();
-
-    @Override // android.view.MenuItem
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    wyb setContentDescription(CharSequence charSequence);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override // android.view.MenuItem
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override // android.view.MenuItem
-    wyb setTooltipText(CharSequence charSequence);
+    public wyb(Context context, krd krdVar) {
+        super(context, krdVar);
+        ip ipVar = new ip(context, true, true, true);
+        this.r = ipVar;
+        ipVar.b(0.45f, 240L, d93.h);
+        ipVar.setGravity(qo6.a0 ? 3 : 5);
+        ipVar.setTextSize(an.M(15.0f));
+        ipVar.setTypeface(an.o());
+        qsd.U(ipVar, ord.F6, krdVar);
+        addView(ipVar, tzg.d(-2, 24.0f, (qo6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        qsd.h(ord.b5, krdVar, this);
+    }
 }

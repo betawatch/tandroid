@@ -1,34 +1,23 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class i93 {
-    public static BiometricPrompt.CryptoObject a(Signature signature) {
-        return new BiometricPrompt.CryptoObject(signature);
-    }
+public final class i93 {
+    public final t06 a;
+    public final long b;
+    public final long c;
+    public final long d;
 
-    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
-        return new BiometricPrompt.CryptoObject(cipher);
-    }
-
-    public static BiometricPrompt.CryptoObject c(Mac mac) {
-        return new BiometricPrompt.CryptoObject(mac);
-    }
-
-    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getCipher();
-    }
-
-    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getMac();
-    }
-
-    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getSignature();
+    public i93(long j, long j2, List list) {
+        this.a = t06.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
+        }
+        this.d = j3;
     }
 }

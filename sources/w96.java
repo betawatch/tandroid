@@ -1,9 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.List;
+import java.util.Map;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class w96 extends iqa {
-    public w96(int i) {
-        super(bxb.i(i, "An unknown field for index "));
-    }
+public interface w96 extends v96 {
+    Object call(Object... objArr);
+
+    Object callBy(Map map);
+
+    List getParameters();
+
+    ba6 getReturnType();
+
+    List getTypeParameters();
+
+    ca6 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

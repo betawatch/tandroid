@@ -1,35 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class vqf {
-    public static final fqa a(fqa fqaVar, h5g h5gVar) {
-        fqaVar.getClass();
-        h5gVar.getClass();
-        if (!n46.a(fqaVar.e(), hqa.b)) {
-            return fqaVar.isInline() ? a(fqaVar.i(0), h5gVar) : fqaVar;
-        }
-        f1f.a(fqaVar);
-        return fqaVar;
-    }
+    public static final ig4 a;
+    public static final ig4 b;
+    public static final ig4[] c;
 
-    public static final fqd b(o96 o96Var, fqa fqaVar) {
-        fqaVar.getClass();
-        xlf e = fqaVar.e();
-        if (e instanceof yy8) {
-            return fqd.f;
-        }
-        if (n46.a(e, vwb.c)) {
-            return fqd.d;
-        }
-        if (!n46.a(e, vwb.d)) {
-            return fqd.c;
-        }
-        fqa a = a(fqaVar.i(0), o96Var.b);
-        xlf e2 = a.e();
-        if ((e2 instanceof t29) || n46.a(e2, hqa.c)) {
-            return fqd.e;
-        }
-        throw new u96("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+    static {
+        ig4 ig4Var = new ig4("GET_CREDENTIAL", 1L);
+        a = ig4Var;
+        ig4 ig4Var2 = new ig4("CREDENTIAL_REGISTRY", 1L);
+        ig4 ig4Var3 = new ig4("CLEAR_REGISTRY", 2L);
+        ig4 ig4Var4 = new ig4("CLEAR_CREATION_OPTIONS", 1L);
+        ig4 ig4Var5 = new ig4("CLEAR_CREDENTIAL_STATE", 1L);
+        ig4 ig4Var6 = new ig4("CREATE_CREDENTIAL", 3L);
+        b = ig4Var6;
+        c = new ig4[]{ig4Var, ig4Var2, ig4Var3, ig4Var4, ig4Var5, ig4Var6, new ig4("REGISTER_CREATION_OPTIONS", 1L), new ig4("REGISTER_EXPORT", 1L), new ig4("IMPORT_CREDENTIALS", 1L), new ig4("SIGNAL_CREDENTIAL_STATE", 1L), new ig4("CLEAR_EXPORT", 1L), new ig4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ig4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ig4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

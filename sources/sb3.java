@@ -1,98 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class sb3 {
-    public final SharedPreferences a;
-    public final fr4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+public final class sb3 extends a2 {
+    public final /* synthetic */ byte f;
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public sb3(fr4 fr4Var) {
-        Boolean bool;
-        Boolean bool2;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        Object obj = new Object();
-        this.c = obj;
-        this.d = new TaskCompletionSource();
-        this.e = false;
-        this.f = false;
-        this.h = new TaskCompletionSource();
-        fr4Var.a();
-        Context context = fr4Var.a;
-        this.b = fr4Var;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        this.a = sharedPreferences;
-        if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {
-            this.f = false;
-            bool = Boolean.valueOf(sharedPreferences.getBoolean("firebase_crashlytics_collection_enabled", true));
-        } else {
-            bool = null;
-        }
-        if (bool == null) {
-            try {
-                packageManager = context.getPackageManager();
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.e("FirebaseCrashlytics", "Could not read data collection permission from manifest", e);
-            }
-            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_crashlytics_collection_enabled")) {
-                bool2 = Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_crashlytics_collection_enabled"));
-                if (bool2 != null) {
-                    this.f = false;
-                    bool = null;
-                } else {
-                    this.f = true;
-                    bool = Boolean.valueOf(Boolean.TRUE.equals(bool2));
-                }
-            }
-            bool2 = null;
-            if (bool2 != null) {
-            }
-        }
-        this.g = bool;
-        synchronized (obj) {
-            if (a()) {
-                this.d.trySetResult(null);
-                this.e = true;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sb3(String str, byte b) {
+        super(str);
+        this.f = b;
+    }
+
+    @Override // a2, h11
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(e());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                dyg.f(0, allocate);
+                dyg.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                d(writableByteChannel);
+                break;
+            default:
+                super.getBox(writableByteChannel);
+                break;
         }
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override // a2, h11
+    public final long getSize() {
+        switch (this.f) {
+            case 1:
+                long b = b();
+                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
+            default:
+                return super.getSize();
         }
-        String j = y50.j("Crashlytics automatic data collection ", z ? "ENABLED" : "DISABLED", " by ", this.g == null ? "global Firebase setting" : this.f ? "firebase_crashlytics_collection_enabled manifest flag" : "API", ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
-        }
-        return z;
     }
 }

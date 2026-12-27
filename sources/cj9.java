@@ -1,102 +1,171 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class cj9 extends FrameLayout {
-    public final TextView a;
-    public final RadioButton b;
-    public boolean c;
+public final class cj9 {
+    public final s04 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final gj9 e;
+    public final TextPaint f;
+    public RectF g;
 
-    public cj9(Context context, z6c z6cVar) {
-        super(context);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        f8c.X(textView, d7c.A6, z6cVar);
-        k09.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((uo6.a0 ? 5 : 3) | 16);
-        addView(textView, eff.d(-1, -1.0f, (uo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(cn.M(20.0f));
-        f8c.O(radioButton, d7c.a7, d7c.b7, z6cVar);
-        boolean z = uo6.a0;
-        addView(radioButton, eff.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.b.a(z, z2);
-    }
-
-    public final void b(ArrayList arrayList, boolean z) {
-        super.setEnabled(z);
-        RadioButton radioButton = this.b;
-        TextView textView = this.a;
-        if (arrayList == null) {
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            radioButton.setAlpha(z ? 1.0f : 0.5f);
+    public cj9(s04 s04Var, Layout layout, Spanned spanned, gj9 gj9Var) {
+        int i;
+        int i2;
+        this.a = s04Var;
+        this.e = gj9Var;
+        this.f = layout.getPaint();
+        gj9Var.c = spanned.getSpanStart(gj9Var);
+        boolean z = gj9Var.a;
+        int spanEnd = spanned.getSpanEnd(gj9Var);
+        gj9Var.d = spanEnd;
+        if (spanEnd - 1 >= 0 && spanEnd < spanned.length() && spanned.charAt(gj9Var.d) != '\n' && spanned.charAt(gj9Var.d - 1) == '\n') {
+            gj9Var.d--;
+        }
+        int lineForOffset = layout.getLineForOffset(gj9Var.c);
+        int lineForOffset2 = layout.getLineForOffset(gj9Var.d);
+        gj9Var.f = lineForOffset2 - lineForOffset < 1;
+        gj9Var.h = lineForOffset <= 0;
+        gj9Var.n = lineForOffset2 + 1 >= layout.getLineCount();
+        if (z) {
+            int lineTop = layout.getLineTop(lineForOffset);
+            if (gj9Var.f) {
+                i = 0;
+            } else {
+                i = (gj9Var.h ? 2 : 0) + 3;
+            }
+            this.b = an.M(3 - i) + lineTop;
+            int lineBottom = layout.getLineBottom(lineForOffset2);
+            if (gj9Var.f) {
+                i2 = 0;
+            } else {
+                i2 = (gj9Var.n ? 2 : 0) + 3;
+            }
+            this.c = lineBottom - an.M(2 - i2);
         } else {
-            float[] fArr = {z ? 1.0f : 0.5f};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
-            arrayList.add(ObjectAnimator.ofFloat(radioButton, (Property<RadioButton, Float>) property, z ? 1.0f : 0.5f));
+            this.b = an.M(3 - (gj9Var.f ? 1 : 2)) + layout.getLineTop(lineForOffset);
+            this.c = layout.getLineBottom(lineForOffset2) - an.M(2 - (gj9Var.f ? 1 : 2));
+        }
+        gj9Var.r = false;
+        float f = 0.0f;
+        while (lineForOffset <= lineForOffset2) {
+            f = Math.max(f, layout.getLineRight(lineForOffset));
+            if (layout.getLineLeft(lineForOffset) > 0.0f) {
+                gj9Var.r = true;
+            }
+            lineForOffset++;
+        }
+        this.d = (int) Math.ceil(f);
+        if (z && s04Var != null && gj9Var.N == null) {
+            gj9Var.N = new jk4(s04Var);
         }
     }
 
-    public final void c(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(uo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, d7c.h0);
+    public final void a(Canvas canvas, int i, int i2) {
+        Path path;
+        Path path2;
+        Path path3;
+        int i3;
+        float f;
+        Path path4;
+        Path path5;
+        Path path6;
+        gj9 gj9Var = this.e;
+        int i4 = gj9Var.M;
+        float[] fArr = gj9Var.H;
+        boolean z = gj9Var.a;
+        Paint paint = gj9Var.y;
+        Paint paint2 = gj9Var.J;
+        float[] fArr2 = gj9Var.K;
+        Drawable drawable = gj9Var.x;
+        if (i4 != i2) {
+            gj9Var.M = i2;
+            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+            paint2.setColor(i2);
+            paint.setColor(gr2.p(i2, 30));
         }
+        int M = z ? i : an.M(32.0f) + this.d;
+        int i5 = ((double) M) >= ((double) i) * 0.95d ? i : M;
+        canvas.save();
+        canvas.translate(0.0f, 0.0f);
+        RectF rectF = an.P;
+        int i6 = this.b;
+        float f2 = i6;
+        float f3 = i5;
+        int i7 = i5;
+        int i8 = this.c;
+        float f4 = i8;
+        rectF.set(0.0f, f2, f3, f4);
+        fArr[7] = 0.0f;
+        fArr[6] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M2 = an.M(4.0f);
+        fArr[5] = M2;
+        fArr[4] = M2;
+        fArr[3] = M2;
+        fArr[2] = M2;
+        path = gj9Var.I;
+        path.rewind();
+        path2 = gj9Var.I;
+        Path.Direction direction = Path.Direction.CW;
+        path2.addRoundRect(rectF, fArr, direction);
+        path3 = gj9Var.I;
+        canvas.drawPath(path3, paint);
+        if (!z || this.a == null || gj9Var.N == null) {
+            i3 = i8;
+            f = f2;
+        } else {
+            if (this.g == null) {
+                this.g = new RectF();
+            }
+            int M3 = an.M(3.333f);
+            i3 = i8;
+            f = f2;
+            gj9Var.N.c(canvas, this.g, i7 - M3, i8 - M3, i2, gj9Var.e, b());
+        }
+        rectF.set(-an.M(3.0f), f, 0.0f, f4);
+        float M4 = an.M(4.0f);
+        fArr2[7] = M4;
+        fArr2[6] = M4;
+        fArr2[1] = M4;
+        fArr2[0] = M4;
+        fArr2[5] = 0.0f;
+        fArr2[4] = 0.0f;
+        fArr2[3] = 0.0f;
+        fArr2[2] = 0.0f;
+        path4 = gj9Var.L;
+        path4.rewind();
+        path5 = gj9Var.L;
+        path5.addRoundRect(rectF, fArr2, direction);
+        path6 = gj9Var.L;
+        canvas.drawPath(path6, paint2);
+        if (!gj9Var.r) {
+            int intrinsicHeight = (int) (((i6 + i3) - drawable.getIntrinsicHeight()) / 2.0f);
+            if (intrinsicHeight > an.M(8.0f) + i6) {
+                intrinsicHeight = an.M(4.0f) + i6;
+            }
+            drawable.setBounds((i7 - drawable.getIntrinsicWidth()) - an.M(4.0f), intrinsicHeight, i7 - an.M(4.0f), drawable.getIntrinsicHeight() + intrinsicHeight);
+            drawable.setAlpha(e38.d4);
+            drawable.draw(canvas);
+        }
+        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f) + (this.c ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cn.M(34.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-    }
-
-    public void setRadioIcon(Drawable drawable) {
-        this.b.setIcon(drawable);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public cj9(Context context) {
-        this(context, null);
+    public final boolean b() {
+        return this.e.a && ((float) (this.c - this.b)) > (this.f.getTextSize() * 1.3f) * 3.0f;
     }
 }

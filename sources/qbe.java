@@ -1,57 +1,38 @@
 // default package
 
-import android.location.Location;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qbe implements ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ybe b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qbe extends oqd {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qbe(TaskCompletionSource taskCompletionSource, byte b) {
-        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = taskCompletionSource;
-                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
-                break;
-            default:
-                this.c = taskCompletionSource;
-                break;
-        }
+    public /* synthetic */ qbe(ybe ybeVar, byte b) {
+        this.a = b;
+        this.b = ybeVar;
     }
 
-    @Override // oqd
-    public final boolean e(Parcel parcel, int i) {
-        byte b = this.b;
-        TaskCompletionSource taskCompletionSource = this.c;
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        ybe ybeVar = this.b;
         switch (b) {
             case 0:
-                if (i == 1) {
-                    Status status = (Status) z7e.a(parcel, Status.CREATOR);
-                    Location location = (Location) z7e.a(parcel, Location.CREATOR);
-                    z7e.b(parcel);
-                    fnf.a(status, location, taskCompletionSource);
-                    break;
-                }
+                ybeVar.finishFragment();
+                break;
+            case 1:
+                ybeVar.J0();
+                ybeVar.finishFragment();
+                break;
+            case 2:
+                ybeVar.U = "";
+                ybeVar.M0(false);
+                break;
+            case 3:
+                ybeVar.q0();
                 break;
             default:
-                if (i == 1) {
-                    wq6 wq6Var = (wq6) z7e.a(parcel, wq6.CREATOR);
-                    z7e.b(parcel);
-                    Status status2 = wq6Var.a;
-                    vq6 vq6Var = new vq6();
-                    vq6Var.a = wq6Var;
-                    fnf.a(status2, vq6Var, taskCompletionSource);
-                    break;
-                }
+                ybeVar.w0();
                 break;
         }
-        return true;
     }
 }

@@ -1,14 +1,8 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class jt4 extends ImageView implements kt4 {
-    @Override // kt4
-    public void setInvert(float f) {
-        setColorFilter(new PorterDuffColorFilter(mr2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class jt4 extends t3 implements RandomAccess {
 }

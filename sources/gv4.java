@@ -1,7 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.TLObject;
+
 /* loaded from: classes.dex */
-public interface gv4 {
-    Object e(hv4 hv4Var, v13 v13Var);
+public final class gv4 extends q13 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ hv4 c;
+    public Object d;
+    public dv4 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gv4(hv4 hv4Var, p13 p13Var) {
+        super(p13Var);
+        this.c = hv4Var;
+    }
+
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.f(null, this);
+    }
 }

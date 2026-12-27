@@ -1,126 +1,242 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.ActivityManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Debug;
+import android.util.Log;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Scanner;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class tr2 extends FrameLayout {
-    public final ImageView a;
-    public final jp b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class tr2 {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+    public static final int[] b = {96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, nf1.AUDIO_CONTENT_SAMPLING_RATE, 12000, 11025, 8000, 7350};
+    public static final int[] c = {0, 1, 2, 3, 4, 5, 6, 8, -1, -1, -1, 7, 8, -1, 8, -1};
 
-    public tr2(Context context, ao0 ao0Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        slf.a(this);
-        jp jpVar = new jp(false, true, true);
-        this.b = jpVar;
-        jpVar.u(-9866632);
-        jpVar.w(cn.M(9.0f));
-        jpVar.setCallback(this);
-        jpVar.x(cn.r1("fonts/num.otf"));
-        jpVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        FrameLayout frameLayout = new FrameLayout(context);
-        uwb uwbVar = new uwb();
-        uwbVar.a = ao0Var;
-        uwbVar.a();
-        uwbVar.g.setColor(-14670806);
-        uwbVar.invalidateSelf();
-        uwbVar.f = cn.M(1.0f);
-        frameLayout.setBackground(uwbVar);
-        addView(frameLayout, eff.e(40, 40, 17));
-        ImageView l = pl4.l(context, R.drawable.menu_comments);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        l.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(l, eff.e(20, 20, 17));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(R.drawable.menu_comments_arrow);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, eff.e(20, 20, 17));
-        imageView.setPivotX(cn.M(10.27f));
-        imageView.setPivotY(cn.M(9.58f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
-            return;
+    public static synchronized long a(Context context) {
+        long j;
+        synchronized (tr2.class) {
+            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+            ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
+            j = memoryInfo.totalMem;
         }
-        this.e = z;
-        ImageView imageView = this.a;
-        if (z2) {
-            k09.u(imageView.animate().rotation(z ? 0.0f : 180.0f), k93.h, 420L);
-        } else {
-            imageView.setRotation(z ? 0.0f : 180.0f);
-        }
+        return j;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v28.d4, 31);
-        super.dispatchDraw(canvas);
-        float f = this.h;
-        jp jpVar = this.b;
-        float i = jpVar.i() * f;
-        float max = Math.max(cn.M(12.0f), jpVar.c() + cn.M(6.0f));
-        canvas.save();
-        RectF rectF = cn.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), cn.M(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-cn.M(2.0f), -cn.M(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), cn.M(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - jpVar.c()) / 2.0f) + rectF.left, cn.M(7.0f));
-        jpVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        this.b.t(i <= 0 ? "" : uo6.E(i, ','), true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
+    public static void b(Closeable closeable, String str) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException e) {
+                Log.e("FirebaseCrashlytics", str, e);
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new av1(this, (byte) 18));
-            this.n.addListener(new xi2((Object) this, (byte) 5));
-            y50.p(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
         }
-        invalidate();
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b || super.verifyDrawable(drawable);
+    public static boolean c(Context context, String str, boolean z) {
+        Resources resources;
+        if (context != null && (resources = context.getResources()) != null) {
+            int e = e(context, str, "bool");
+            if (e > 0) {
+                return resources.getBoolean(e);
+            }
+            int e2 = e(context, str, "string");
+            if (e2 > 0) {
+                return Boolean.parseBoolean(context.getString(e2));
+            }
+        }
+        return z;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v5 */
+    /* JADX WARN: Type inference failed for: r0v6 */
+    public static int d() {
+        boolean h = h();
+        ?? r0 = h;
+        if (i()) {
+            r0 = (h ? 1 : 0) | 2;
+        }
+        return (Debug.isDebuggerConnected() || Debug.waitingForDebugger()) ? r0 | 4 : r0;
+    }
+
+    public static int e(Context context, String str, String str2) {
+        String packageName;
+        Resources resources = context.getResources();
+        int i = context.getApplicationContext().getApplicationInfo().icon;
+        if (i > 0) {
+            try {
+                packageName = context.getResources().getResourcePackageName(i);
+                if ("android".equals(packageName)) {
+                    packageName = context.getPackageName();
+                }
+            } catch (Resources.NotFoundException unused) {
+                packageName = context.getPackageName();
+            }
+        } else {
+            packageName = context.getPackageName();
+        }
+        return resources.getIdentifier(str, str2, packageName);
+    }
+
+    public static int f(xg1 xg1Var) {
+        int f = xg1Var.f(4);
+        if (f == 15) {
+            if (xg1Var.b() >= 24) {
+                return xg1Var.f(24);
+            }
+            throw we8.a("AAC header insufficient data", null);
+        }
+        if (f < 13) {
+            return b[f];
+        }
+        throw we8.a("AAC header wrong Sampling Frequency Index", null);
+    }
+
+    public static String g(byte[] bArr) {
+        char[] cArr = new char[bArr.length << 1];
+        for (int i = 0; i < bArr.length; i++) {
+            byte b2 = bArr[i];
+            int i2 = i << 1;
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b2 & 255) >>> 4];
+            cArr[i2 + 1] = cArr2[b2 & 15];
+        }
+        return new String(cArr);
+    }
+
+    public static boolean h() {
+        if (Build.PRODUCT.contains("sdk")) {
+            return true;
+        }
+        String str = Build.HARDWARE;
+        return str.contains("goldfish") || str.contains("ranchu");
+    }
+
+    public static boolean i() {
+        boolean h = h();
+        String str = Build.TAGS;
+        if ((h || str == null || !str.contains("test-keys")) && !xr1.t("/system/app/Superuser.apk")) {
+            return !h && new File("/system/xbin/su").exists();
+        }
+        return true;
+    }
+
+    public static g1 j(xg1 xg1Var, boolean z) {
+        int f = xg1Var.f(5);
+        if (f == 31) {
+            f = xg1Var.f(6) + 32;
+        }
+        int f2 = f(xg1Var);
+        int f3 = xg1Var.f(4);
+        String i = ayb.i(f, "mp4a.40.");
+        if (f == 5 || f == 29) {
+            f2 = f(xg1Var);
+            int f4 = xg1Var.f(5);
+            if (f4 == 31) {
+                f4 = xg1Var.f(6) + 32;
+            }
+            f = f4;
+            if (f == 22) {
+                f3 = xg1Var.f(4);
+            }
+        }
+        if (z) {
+            if (f != 1 && f != 2 && f != 3 && f != 4 && f != 6 && f != 7 && f != 17) {
+                switch (f) {
+                    case 19:
+                    case 20:
+                    case 21:
+                    case 22:
+                    case 23:
+                        break;
+                    default:
+                        throw we8.d("Unsupported audio object type: " + f);
+                }
+            }
+            if (xg1Var.e()) {
+                rmf.g("AacUtil", "Unexpected frameLengthFlag = 1");
+            }
+            if (xg1Var.e()) {
+                xg1Var.n(14);
+            }
+            boolean e = xg1Var.e();
+            if (f3 == 0) {
+                yaf.a();
+                return null;
+            }
+            if (f == 6 || f == 20) {
+                xg1Var.n(3);
+            }
+            if (e) {
+                if (f == 22) {
+                    xg1Var.n(16);
+                }
+                if (f == 17 || f == 19 || f == 20 || f == 23) {
+                    xg1Var.n(3);
+                }
+                xg1Var.n(1);
+            }
+            switch (f) {
+                case 17:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                    int f5 = xg1Var.f(2);
+                    if (f5 == 2 || f5 == 3) {
+                        throw we8.d("Unsupported epConfig: " + f5);
+                    }
+            }
+        }
+        int i2 = c[f3];
+        if (i2 == -1) {
+            throw we8.a(null, null);
+        }
+        g1 g1Var = new g1();
+        g1Var.a = f2;
+        g1Var.b = i2;
+        g1Var.c = i;
+        return g1Var;
+    }
+
+    public static String k(String str) {
+        byte[] bytes = str.getBytes();
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
+            messageDigest.update(bytes);
+            return g(messageDigest.digest());
+        } catch (NoSuchAlgorithmException e) {
+            Log.e("FirebaseCrashlytics", "Could not create hashing algorithm: SHA-1, returning empty string.", e);
+            return "";
+        }
+    }
+
+    public static String l(FileInputStream fileInputStream) {
+        Scanner useDelimiter = new Scanner(fileInputStream).useDelimiter("\\A");
+        try {
+            String next = useDelimiter.hasNext() ? useDelimiter.next() : "";
+            useDelimiter.close();
+            return next;
+        } catch (Throwable th) {
+            if (useDelimiter != null) {
+                try {
+                    useDelimiter.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
     }
 }

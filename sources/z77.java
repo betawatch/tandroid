@@ -1,93 +1,107 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.a;
+import android.util.Log;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z77 {
-    public final Bundle a;
+public final class z77 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e87 b;
 
-    public z77(Bundle bundle) {
-        this.a = bundle;
+    public /* synthetic */ z77(e87 e87Var, byte b) {
+        this.a = b;
+        this.b = e87Var;
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
-    }
-
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
-    }
-
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
-    }
-
-    public final String d() {
-        return this.a.getString("id");
-    }
-
-    public final boolean e() {
-        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        sb.append(string == null ? null : Uri.parse(string));
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        PlaybackStateCompat playbackStateCompat;
+        PendingIntent sessionActivity;
+        byte b = this.a;
+        int i = 0;
+        e87 e87Var = this.b;
+        switch (b) {
+            case 0:
+                Context context = e87Var.s;
+                AccessibilityManager accessibilityManager = e87Var.H0;
+                int id = view.getId();
+                if (id != 16908313 && id != 16908314) {
+                    if (id != R.id.mr_control_playback_ctrl) {
+                        if (id == R.id.mr_close) {
+                            e87Var.dismiss();
+                            break;
+                        }
+                    } else {
+                        ti4 ti4Var = e87Var.m0;
+                        if (ti4Var != null && (playbackStateCompat = e87Var.o0) != null) {
+                            if (playbackStateCompat.a == 3) {
+                                long j = playbackStateCompat.e;
+                                if ((514 & j) != 0) {
+                                    ti4Var.o().a.pause();
+                                    i = R.string.mr_controller_pause;
+                                } else if ((j & 1) != 0) {
+                                    ti4Var.o().a.stop();
+                                    i = R.string.mr_controller_stop;
+                                }
+                            } else if ((playbackStateCompat.e & 516) != 0) {
+                                ti4Var.o().a.play();
+                                i = R.string.mr_controller_play;
+                            }
+                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
+                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
+                                obtain.setPackageName(context.getPackageName());
+                                obtain.setClassName(z77.class.getName());
+                                obtain.getText().add(context.getString(i));
+                                accessibilityManager.sendAccessibilityEvent(obtain);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    if (e87Var.r.g()) {
+                        n97 n97Var = e87Var.h;
+                        int i2 = id == 16908313 ? 2 : 1;
+                        n97Var.getClass();
+                        n97.j(i2);
+                    }
+                    e87Var.dismiss();
+                    break;
+                }
+                break;
+            case 1:
+                e87Var.dismiss();
+                break;
+            case 2:
+                ti4 ti4Var2 = e87Var.m0;
+                if (ti4Var2 != null && (sessionActivity = ((a) ti4Var2.b).a.getSessionActivity()) != null) {
+                    try {
+                        sessionActivity.send();
+                        e87Var.dismiss();
+                        break;
+                    } catch (PendingIntent.CanceledException unused) {
+                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
+                        return;
+                    }
+                }
+                break;
+            default:
+                boolean z = e87Var.y0;
+                e87Var.y0 = !z;
+                if (!z) {
+                    e87Var.Y.setVisibility(0);
+                }
+                e87Var.E0 = e87Var.y0 ? e87Var.F0 : e87Var.G0;
+                e87Var.t(true);
+                break;
+        }
     }
 }

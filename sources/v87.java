@@ -1,22 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class v87 {
-    public abstract void f(int i);
+public final class v87 {
+    public final Object a;
+    public final byte b;
 
-    public void h(int i) {
-        g();
-    }
-
-    public abstract void i(int i);
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void g() {
+    /* JADX WARN: Multi-variable type inference failed */
+    public v87(Object obj, int i) {
+        this.a = obj;
+        this.b = i;
     }
 }

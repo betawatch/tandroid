@@ -1,89 +1,55 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class cm5 extends FrameLayout implements w6c {
-    public yg0 a;
-    public q4b b;
-    public q4b c;
-    public ImageView d;
-    public le0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
+public abstract class cm5 extends to9 implements GroupCallMessagesController.CallMessageListener {
+    public List c;
+    public boolean d;
+    public int e;
+    public TLRPC.InputGroupCall f;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        d7c.G1(imageView.getDrawable(), i2 & 620756991, true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.r) {
-            canvas2 = canvas;
-            canvas2.drawLine(uo6.a0 ? 0.0f : cn.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
+    @Override // to9
+    public final int b() {
+        List list = this.c;
+        if (list != null) {
+            return list.size();
         }
-        super.dispatchDraw(canvas2);
+        return 0;
     }
 
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(58.0f), TLObject.FLAG_30));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        int v0;
-        try {
-            this.h.setColor(d7c.v0(null, d7c.Pg, false));
-            if (this.d != null && this.c != null && (v0 = d7c.v0(null, this.n, false)) != this.s) {
-                this.s = v0;
-                a(this.n, v0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
+    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
+        if (this.c == null) {
+            this.c = new ArrayList();
         }
+        this.c.add(0, groupCallMessage);
+        i(0);
     }
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
+    public final void onPopGroupCallMessage() {
+        List list = this.c;
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        int size = this.c.size() - 1;
+        this.c.remove(size);
+        s(size);
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        am5 am5Var = (am5) pp9Var;
+        List list = this.c;
+        if (list == null || list.size() <= i) {
+            return;
+        }
+        ((bm5) am5Var.a).set((GroupCallMessage) this.c.get(i));
     }
 }

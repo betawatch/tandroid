@@ -1,218 +1,89 @@
 // default package
 
-import android.app.Application;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import com.google.firebase.FirebaseCommonRegistrar;
-import com.google.firebase.components.ComponentDiscoveryService;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import com.google.firebase.provider.FirebaseInitProvider;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fr4 {
-    public static final Object k = new Object();
-    public static final ru l = new ru(0);
-    public final Context a;
-    public final String b;
-    public final ur4 c;
-    public final ov2 d;
-    public final AtomicBoolean e;
-    public final AtomicBoolean f;
-    public final kf6 g;
-    public final od9 h;
-    public final CopyOnWriteArrayList i;
-    public final CopyOnWriteArrayList j;
+public final /* synthetic */ class fr4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gr4 b;
 
-    public fr4(Context context, String str, ur4 ur4Var) {
-        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        this.e = atomicBoolean;
-        this.f = new AtomicBoolean();
-        CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
-        this.i = copyOnWriteArrayList;
-        this.j = new CopyOnWriteArrayList();
-        this.a = context;
-        rjf.f(str);
-        this.b = str;
-        this.c = ur4Var;
-        hd0 hd0Var = FirebaseInitProvider.a;
-        Trace.beginSection("Firebase");
-        Trace.beginSection("ComponentDiscovery");
-        ArrayList m = new la7((Object) context, (Object) new bw6(ComponentDiscoveryService.class), (byte) 16).m();
-        Trace.endSection();
-        Trace.beginSection("Runtime");
-        isc iscVar = isc.a;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        arrayList.addAll(m);
-        arrayList.add(new jv2(new FirebaseCommonRegistrar(), 1 == true ? 1 : 0));
-        arrayList.add(new jv2(new ExecutorsRegistrar(), 1 == true ? 1 : 0));
-        arrayList2.add(wu2.c(context, Context.class, new Class[0]));
-        arrayList2.add(wu2.c(this, fr4.class, new Class[0]));
-        arrayList2.add(wu2.c(ur4Var, ur4.class, new Class[0]));
-        xr5 xr5Var = new xr5();
-        if ((Build.VERSION.SDK_INT >= 24 ? gk0.k(context) : true) && FirebaseInitProvider.b.get()) {
-            arrayList2.add(wu2.c(hd0Var, hd0.class, new Class[0]));
-        }
-        ov2 ov2Var = new ov2(iscVar, arrayList, arrayList2, xr5Var);
-        this.d = ov2Var;
-        Trace.endSection();
-        this.g = new kf6(new nv2(this, context, (byte) 2));
-        this.h = ov2Var.c(ah3.class);
-        cr4 cr4Var = new cr4(this);
-        a();
-        if (atomicBoolean.get()) {
-            kg0.e.a.get();
-        }
-        copyOnWriteArrayList.add(cr4Var);
-        Trace.endSection();
+    public /* synthetic */ fr4(gr4 gr4Var, byte b) {
+        this.a = b;
+        this.b = gr4Var;
     }
 
-    public static fr4 c() {
-        fr4 fr4Var;
-        synchronized (k) {
-            fr4Var = (fr4) l.get("[DEFAULT]");
-            if (fr4Var == null) {
-                throw new IllegalStateException("Default FirebaseApp is not initialized in this process " + hq.j() + ". Make sure to call FirebaseApp.initializeApp(Context) first.");
-            }
-            ((ah3) fr4Var.h.get()).c();
-        }
-        return fr4Var;
-    }
-
-    public static fr4 f(Context context) {
-        synchronized (k) {
-            if (l.containsKey("[DEFAULT]")) {
-                return c();
-            }
-            ur4 a = ur4.a(context);
-            if (a == null) {
-                Log.w("FirebaseApp", "Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.");
-                return null;
-            }
-            return g(context, a);
-        }
-    }
-
-    public static fr4 g(Context context, ur4 ur4Var) {
-        fr4 fr4Var;
-        AtomicReference atomicReference = dr4.a;
-        if (context.getApplicationContext() instanceof Application) {
-            Application application = (Application) context.getApplicationContext();
-            AtomicReference atomicReference2 = dr4.a;
-            if (atomicReference2.get() == null) {
-                dr4 dr4Var = new dr4();
-                while (true) {
-                    if (atomicReference2.compareAndSet(null, dr4Var)) {
-                        kg0.b(application);
-                        kg0.e.a(dr4Var);
-                        break;
-                    }
-                    if (atomicReference2.get() != null) {
-                        break;
+    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        ad0 x;
+        ad0 j;
+        int i;
+        byte b = this.a;
+        gr4 gr4Var = this.b;
+        switch (b) {
+            case 0:
+                gr4Var.c();
+                return;
+            case 1:
+                gr4Var.c();
+                return;
+            default:
+                synchronized (gr4.l) {
+                    yq4 yq4Var = gr4Var.a;
+                    yq4Var.a();
+                    sa7 a = sa7.a(yq4Var.a);
+                    try {
+                        x = gr4Var.c.x();
+                    } finally {
+                        if (a != null) {
+                            a.F();
+                        }
                     }
                 }
-            }
-        }
-        if (context.getApplicationContext() != null) {
-            context = context.getApplicationContext();
-        }
-        synchronized (k) {
-            ru ruVar = l;
-            rjf.j("FirebaseApp name [DEFAULT] already exists!", !ruVar.containsKey("[DEFAULT]"));
-            rjf.i(context, "Application context cannot be null.");
-            fr4Var = new fr4(context, "[DEFAULT]", ur4Var);
-            ruVar.put("[DEFAULT]", fr4Var);
-        }
-        fr4Var.e();
-        return fr4Var;
-    }
-
-    public final void a() {
-        rjf.j("FirebaseApp was deleted", !this.f.get());
-    }
-
-    public final Object b(Class cls) {
-        a();
-        return this.d.a(cls);
-    }
-
-    public final String d() {
-        StringBuilder sb = new StringBuilder();
-        a();
-        sb.append(zfe.b(this.b.getBytes(Charset.defaultCharset())));
-        sb.append("+");
-        a();
-        sb.append(zfe.b(this.c.b.getBytes(Charset.defaultCharset())));
-        return sb.toString();
-    }
-
-    public final void e() {
-        int i = Build.VERSION.SDK_INT;
-        Context context = this.a;
-        boolean k2 = i >= 24 ? gk0.k(context) : true;
-        String str = this.b;
-        if (k2) {
-            StringBuilder sb = new StringBuilder("Device unlocked: initializing all Firebase APIs for app ");
-            a();
-            sb.append(str);
-            Log.i("FirebaseApp", sb.toString());
-            a();
-            this.d.m("[DEFAULT]".equals(str));
-            ((ah3) this.h.get()).c();
-            return;
-        }
-        StringBuilder sb2 = new StringBuilder("Device in Direct Boot Mode: postponing initialization of Firebase APIs for app ");
-        a();
-        sb2.append(str);
-        Log.i("FirebaseApp", sb2.toString());
-        AtomicReference atomicReference = er4.b;
-        if (atomicReference.get() == null) {
-            er4 er4Var = new er4(context);
-            while (!atomicReference.compareAndSet(null, er4Var)) {
-                if (atomicReference.get() != null) {
+                try {
+                    int i2 = x.b;
+                    if (!(i2 == 5)) {
+                        if (!(i2 == 3)) {
+                            if (gr4Var.d.a(x)) {
+                                j = gr4Var.d(x);
+                                gr4Var.g(j);
+                                gr4Var.b(x, j);
+                                if (j.b == 4) {
+                                    gr4Var.m(j.a);
+                                }
+                                i = j.b;
+                                if (i != 5) {
+                                    gr4Var.k(new ir4());
+                                    return;
+                                } else if (i == 2 || i == 1) {
+                                    gr4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
+                                    return;
+                                } else {
+                                    gr4Var.l(j);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                    }
+                    j = gr4Var.j(x);
+                    gr4Var.g(j);
+                    gr4Var.b(x, j);
+                    if (j.b == 4) {
+                    }
+                    i = j.b;
+                    if (i != 5) {
+                    }
+                } catch (ir4 e) {
+                    gr4Var.k(e);
                     return;
                 }
-            }
-            context.registerReceiver(er4Var, new IntentFilter("android.intent.action.USER_UNLOCKED"));
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fr4)) {
-            return false;
-        }
-        fr4 fr4Var = (fr4) obj;
-        fr4Var.a();
-        return this.b.equals(fr4Var.b);
-    }
-
-    public final boolean h() {
-        boolean z;
-        a();
-        tb3 tb3Var = (tb3) this.g.get();
-        synchronized (tb3Var) {
-            z = tb3Var.a;
-        }
-        return z;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        at4 at4Var = new at4(this);
-        at4Var.b(this.b, "name");
-        at4Var.b(this.c, "options");
-        return at4Var.toString();
     }
 }

@@ -1,39 +1,31 @@
 // default package
 
-import android.text.TextPaint;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zrc extends csc {
-    public static boolean h = true;
-    public final int e;
-    public final v5c f;
+public final class zrc extends TLMethod {
+    public TL_account.TL_inputBusinessChatLink link;
+    public String slug;
 
-    public zrc(String str, int i, v5c v5cVar) {
-        super(str, (v5c) null);
-        this.e = i;
-        this.f = v5cVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // csc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(d7c.v0(null, z ? d7c.Sc : d7c.Qc, false));
-            } else {
-                textPaint.setColor(d7c.v0(null, z ? d7c.Rc : d7c.Pc, false));
-            }
-        }
-        v5c v5cVar = this.f;
-        if (v5cVar != null) {
-            v5cVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.editBusinessChatLink";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1942744913);
+        outputSerializedData.writeString(this.slug);
+        this.link.serializeToStream(outputSerializedData);
     }
 }

@@ -1,41 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class m33 extends xrc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class m33 implements Callable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ n33 b;
 
-    static {
-        xrc.h(new m33());
+    public m33(n33 n33Var, long j) {
+        this.b = n33Var;
+        this.a = j;
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        hka hkaVar = (hka) view;
-        hkaVar.w = (TLRPC.TL_help_country) yrcVar.H;
-        hkaVar.f();
-        hkaVar.setDivider(z);
-        hkaVar.c(yrcVar.e, false);
-    }
-
-    @Override // xrc
-    public final boolean c(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.K(yrcVar2);
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        hka hkaVar = new hka(context, z6cVar);
-        hkaVar.setBackground(null);
-        return hkaVar;
-    }
-
-    @Override // xrc
-    public final boolean e(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.L(yrcVar2);
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        de9.i(1, "fatal").putLong("timestamp", this.a);
+        ((zn2) this.b.k.a.a).getClass();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
+        }
+        return null;
     }
 }

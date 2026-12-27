@@ -1,200 +1,27 @@
 // default package
 
-import android.view.KeyEvent;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class x09 {
+    public final String a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class x09 implements w3d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ KeyEvent.Callback c;
-
-    public /* synthetic */ x09(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.b = obj;
+    public x09(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // w3d
-    public final void a(int i) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                a19 a19Var = (a19) callback;
-                ArrayList arrayList = a19Var.m1;
-                if (((w19) arrayList.get(i)).a == 0) {
-                    a19Var.G1.setTitle(uo6.M0(2131751272, null));
-                    a19Var.G1.requestLayout();
-                } else if (((w19) arrayList.get(i)).a == 14) {
-                    a19Var.G1.setTitle(uo6.M0(2131743254, null));
-                    a19Var.G1.requestLayout();
-                } else if (((w19) arrayList.get(i)).a == 40) {
-                    a19Var.G1.setTitle(uo6.M0(2131750760, null));
-                    a19Var.G1.requestLayout();
-                } else if (((w19) arrayList.get(i)).a == 28) {
-                    a19Var.G1.setTitle(uo6.M0(2131743701, null));
-                    a19Var.G1.requestLayout();
-                }
-                d();
-                break;
-            default:
-                nvb nvbVar = (nvb) this.b;
-                dvb dvbVar = (dvb) callback;
-                jm8 currentPeerView = dvbVar.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    ((evb) dvbVar.F0).a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
-                    dvbVar.F();
-                    jvb jvbVar = nvbVar.x0;
-                    if (jvbVar != null) {
-                        if (i >= 3) {
-                            if (i > dvbVar.D0.b() - 4) {
-                                nvbVar.x0.h(true);
-                                break;
-                            }
-                        } else {
-                            jvbVar.h(false);
-                            break;
-                        }
-                    }
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof x09)) {
+            return false;
         }
+        return i46.a(this.a, ((x09) obj).a);
     }
 
-    @Override // w3d
-    public final void b(float f, int i, int i2) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                tz0 tz0Var = (tz0) this.b;
-                tz0Var.b = f;
-                tz0Var.c = i;
-                tz0Var.invalidate();
-                a19 a19Var = (a19) callback;
-                a19Var.z1 = i;
-                a19Var.A1 = i2 > 0 ? i + 1 : i - 1;
-                a19Var.B1 = f;
-                d();
-                break;
-            default:
-                dvb dvbVar = (dvb) callback;
-                dvbVar.M0 = i;
-                dvbVar.N0 = i2 > 0 ? i + 1 : i - 1;
-                dvbVar.O0 = f;
-                long j = yuc.h(dvbVar.C0).n;
-                int i3 = dvbVar.M0;
-                if (i3 >= 0 && (dvbVar.B0 != null ? dvbVar.A0 == j : !(i3 >= dvbVar.E0.size() || ((Long) dvbVar.E0.get(dvbVar.M0)).longValue() != j))) {
-                    ((evb) dvbVar.F0).d(1.0f - dvbVar.O0);
-                    break;
-                } else {
-                    int i4 = dvbVar.N0;
-                    if (i4 >= 0 && (dvbVar.B0 != null ? dvbVar.A0 == j : !(i4 >= dvbVar.E0.size() || ((Long) dvbVar.E0.get(dvbVar.N0)).longValue() != j))) {
-                        ((evb) dvbVar.F0).d(dvbVar.O0);
-                        break;
-                    } else {
-                        ((evb) dvbVar.F0).d(0.0f);
-                        break;
-                    }
-                }
-                break;
-        }
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // w3d
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                dvb dvbVar = (dvb) this.c;
-                ((evb) dvbVar.F0).d.U();
-                Runnable runnable = dvbVar.K0;
-                if (runnable != null && i == 0) {
-                    runnable.run();
-                    dvbVar.K0 = null;
-                }
-                dvbVar.J0 = i;
-                nvb nvbVar = dvbVar.V0;
-                if (nvbVar.r0.J0 == 1) {
-                    cn.r(nvbVar.e1);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public final void d() {
-        float f;
-        byte b;
-        byte b2;
-        a19 a19Var = (a19) this.c;
-        w09 w09Var = a19Var.q1;
-        ArrayList arrayList = a19Var.m1;
-        int i = 0;
-        while (true) {
-            f = 0.0f;
-            if (i >= w09Var.getChildCount()) {
-                break;
-            }
-            z09 z09Var = (z09) w09Var.getChildAt(i);
-            if (!a19Var.u1 || !(z09Var.f instanceof n09)) {
-                int i2 = z09Var.a;
-                oa8 oa8Var = z09Var.e;
-                if (i2 == a19Var.z1) {
-                    f = (-z09Var.getMeasuredWidth()) * a19Var.B1;
-                    oa8Var.setOffset(f);
-                } else if (i2 == a19Var.A1) {
-                    f = ((-z09Var.getMeasuredWidth()) * a19Var.B1) + z09Var.getMeasuredWidth();
-                    oa8Var.setOffset(f);
-                } else {
-                    oa8Var.setOffset(z09Var.getMeasuredWidth());
-                }
-            }
-            if (z09Var.f instanceof n09) {
-                z09Var.setTranslationX(-f);
-                z09Var.b.setTranslationX(f);
-                z09Var.c.setTranslationX(f);
-            }
-            i++;
-        }
-        int i3 = a19Var.z1;
-        boolean z = i3 >= 0 && i3 < arrayList.size() && ((b2 = ((w19) arrayList.get(a19Var.z1)).a) == 0 || b2 == 14 || b2 == 28);
-        int i4 = a19Var.A1;
-        boolean z2 = i4 >= 0 && i4 < arrayList.size() && ((b = ((w19) arrayList.get(a19Var.A1)).a) == 0 || b == 14 || b == 28);
-        if (z) {
-            if (z2) {
-                a19Var.o1 = 1.0f;
-                float f2 = a19Var.B1;
-                f = f2 == 0.0f ? 1.0f : f2;
-                a19Var.n1 = f;
-                a19Var.p1 = true;
-            } else {
-                f = 1.0f - a19Var.B1;
-                a19Var.n1 = f;
-                a19Var.o1 = f;
-                a19Var.p1 = true;
-            }
-        } else if (z2) {
-            f = a19Var.B1;
-            a19Var.n1 = f;
-            a19Var.o1 = f;
-            a19Var.p1 = false;
-        } else {
-            a19Var.n1 = 0.0f;
-            a19Var.o1 = 0.0f;
-            a19Var.p1 = true;
-        }
-        int i5 = (int) ((1.0f - f) * 255.0f);
-        if (i5 != a19Var.D1) {
-            a19Var.D1 = i5;
-            a19Var.r1.invalidate();
-            cn.g3(new uo8(this, (byte) 23));
-        }
-    }
-
-    private final void e(int i) {
+    public final String toString() {
+        return this.a;
     }
 }

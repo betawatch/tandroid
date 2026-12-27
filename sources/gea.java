@@ -1,26 +1,61 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gea extends wq3 {
-    public final /* synthetic */ lp3 o0;
+public final class gea extends EditTextBoldCursor {
+    public final en Q1;
+    public int R1;
+    public final hp S1;
+    public final /* synthetic */ krd T1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gea(lp3 lp3Var, un9 un9Var, Activity activity, int i, int i2) {
-        super(un9Var, activity, i, i2, false, null);
-        this.o0 = lp3Var;
+    public gea(Context context, krd krdVar) {
+        super(context);
+        this.T1 = krdVar;
+        this.Q1 = new en(this);
+        hp hpVar = new hp(false, true, true);
+        this.S1 = hpVar;
+        hpVar.n(0.2f, 160L, d93.h);
+        hpVar.w(an.M(15.33f));
+        hpVar.setCallback(this);
+        hpVar.b = 5;
     }
 
-    @Override // jtc
-    public final void O(boolean z) {
-        ArrayList arrayList;
-        super.O(z);
-        fea feaVar = this.o0.r0;
-        feaVar.e(this.f0 || this.g0 || (arrayList = this.Z) == null || !arrayList.isEmpty(), z);
-        feaVar.d.setText(uo6.M0(2131747736, null));
-        feaVar.e.setVisibility(8);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.Q1.a(ord.u0(this.R1 < 0 ? ord.j7 : ord.J5, this.T1), false);
+        hp hpVar = this.S1;
+        hpVar.u(a);
+        hpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        hpVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(36.0f), TLObject.FLAG_30));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, s04, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        hp hpVar = this.S1;
+        if (hpVar != null) {
+            this.R1 = 12 - charSequence.length();
+            hpVar.a();
+            hpVar.t(this.R1 > 4 ? "" : String.valueOf(this.R1), true, true);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S1 || super.verifyDrawable(drawable);
     }
 }

@@ -1,138 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class f72 extends m42 {
-    public final n94 M;
-    public final un9 N;
-    public final bi6 O;
-    public final HorizontalScrollView P;
-    public final boolean Q;
+public final /* synthetic */ class f72 implements jhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m72 b;
 
-    public f72(y42 y42Var, Context context, z6c z6cVar, boolean z) {
-        super(y42Var, z6cVar, context);
-        this.Q = z;
-        this.n = true;
-        e eVar = y42Var.n1;
-        boolean z2 = !z;
-        n94 n94Var = new n94(eVar, z2, z, false, getContext(), true, null, null, false, z6cVar, false, true);
-        this.M = n94Var;
-        n94Var.A0 = false;
-        n94Var.H(z2, z, false, false);
-        n94Var.q2 = true;
-        e74 e74Var = n94Var.y;
-        if (e74Var != null) {
-            e74Var.setVisibility(8);
+    public /* synthetic */ f72(m72 m72Var, byte b) {
+        this.a = b;
+        this.b = m72Var;
+    }
+
+    @Override // jhe
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        m72 m72Var = this.b;
+        switch (b) {
+            case 0:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                String str = (String) obj2;
+                TLRPC.User user = m72Var.N;
+                if (!m72Var.c0) {
+                    m72Var.a0 = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        m72Var.b0 = true;
+                    }
+                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
+                        m72Var.V = walletuseraddress.address;
+                        m72Var.W = walletuseraddress.public_key;
+                    }
+                    m72Var.P.a(m72Var.V, user);
+                    m72Var.x0();
+                    m72Var.n0();
+                    break;
+                }
+                break;
+            default:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (!m72Var.c0 && wallettransaction != null) {
+                    m72Var.v0 = wallettransaction.fee;
+                    m72Var.y0();
+                    break;
+                }
+                break;
         }
-        n94Var.r2 = true;
-        ImageView imageView = n94Var.H;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        n94Var.U2 = true;
-        addView(n94Var, eff.c(-1.0f, -1));
-        HorizontalScrollView x = n94Var.x(z2 ? 1 : 0);
-        this.P = x;
-        un9 v = n94Var.v(z2 ? 1 : 0);
-        this.N = v;
-        v.l(new x(this, (byte) 22));
-        this.O = (bi6) v.getLayoutManager();
-        a(v);
-        x.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override // m42
-    public final void M(int i, int i2) {
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        y42 y42Var = this.d;
-        layoutParams.topMargin = y42Var.N0();
-        int M = (y42Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - cn.M(52.0f);
-        if (M < 0) {
-            M = 0;
-        }
-        int M2 = cn.M(36.0f) + M;
-        un9 un9Var = this.N;
-        if (un9Var.getPaddingTop() != M2) {
-            un9Var.setPadding(cn.M(6.0f), M2, cn.M(6.0f), cn.M(48.0f));
-        }
-    }
-
-    @Override // m42
-    public final void T(m42 m42Var) {
-        try {
-            this.d.k2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        setHeaderTitle(uo6.M0(this.Q ? 2131745208 : 2131745214, null));
-        this.O.g1(0, 0);
-    }
-
-    @Override // m42
-    public final void V() {
-        this.N.E0(0);
-    }
-
-    @Override // m42
-    public int getCurrentItemTop() {
-        un9 un9Var = this.N;
-        if (un9Var.getChildCount() <= 0) {
-            un9Var.setTopGlowOffset(un9Var.getPaddingTop());
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        View childAt = un9Var.getChildAt(0);
-        en9 en9Var = (en9) un9Var.J(childAt);
-        int top = childAt.getTop() - cn.M(36.0f);
-        int M = cn.M(7.0f);
-        if (top < cn.M(7.0f) || en9Var == null || en9Var.b() != 0) {
-            top = M;
-        }
-        un9Var.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override // m42
-    public int getFirstOffset() {
-        return cn.M(56.0f) + getListTopPadding();
-    }
-
-    @Override // m42
-    public int getListTopPadding() {
-        return this.N.getPaddingTop();
-    }
-
-    @Override // m42
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.M);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.P.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override // m42
-    public final int r() {
-        return 1;
-    }
-
-    public void setDelegate(o84 o84Var) {
-        this.M.setDelegate(o84Var);
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
     }
 }

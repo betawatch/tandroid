@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r5a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f6a b;
-    public final /* synthetic */ Exception c;
+import android.opengl.GLES20;
 
-    public /* synthetic */ r5a(f6a f6aVar, Exception exc, byte b) {
-        this.a = b;
-        this.b = f6aVar;
-        this.c = exc;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public class r5a extends jf0 {
+    public final int d;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        f6a f6aVar = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r5a(String str, byte b) {
+        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
         switch (b) {
-            case 0:
-                f6aVar.l(exc);
-                break;
             case 1:
-                f6aVar.l(exc);
-                break;
-            case 2:
-                f6aVar.l(exc);
+                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
+                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
                 break;
             default:
-                f6aVar.l(exc);
+                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
                 break;
         }
+    }
+
+    public r5a() {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", v5a.M);
+        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
     }
 }

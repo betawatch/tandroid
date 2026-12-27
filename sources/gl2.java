@@ -1,284 +1,501 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
+import android.content.SharedPreferences;
+import android.graphics.Matrix;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.q;
-import org.telegram.ui.LaunchActivity;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.util.SparseLongArray;
+import com.google.android.gms.tasks.OnFailureListener;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class gl2 extends LinearLayout {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class gl2 implements gb3, za5, og2, i7a, ike, nf4, of4, a07, OnFailureListener {
     public final /* synthetic */ byte a;
-    public Object b;
+    public long b;
     public Object c;
-    public View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gl2(Context context, z6c z6cVar, byte b) {
-        super(context);
+    public gl2(byte b) {
         this.a = b;
         switch (b) {
-            case 7:
-                super(context);
-                setOrientation(1);
-                FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.setClipChildren(false);
-                frameLayout.setClipToPadding(false);
-                v0c v0cVar = new v0c(context, 70, 0);
-                frameLayout.addView(v0cVar, eff.c(-1.0f, -1));
-                ded dedVar = new ded(v28.z2, context, false);
-                this.b = dedVar;
-                dedVar.setStarParticlesView(v0cVar);
-                frameLayout.addView(dedVar, eff.d(v28.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                dedVar.setPaused(false);
-                addView(frameLayout, eff.c(180.0f, -1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                yw2.t(textView, 1, 20.0f);
-                int i = d7c.d5;
-                f8c.X(textView, i, z6cVar);
-                textView.setGravity(17);
-                addView(textView, eff.t(-2, -2, 1, 0, 2, 0, 0));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                f8c.X(textView2, i, z6cVar);
-                textView2.setGravity(17);
-                addView(textView2, eff.t(-2, -2, 1, 0, 9, 0, 18));
+            case 2:
+                break;
+            case 3:
+                this.c = new Matrix();
+                break;
+            case 5:
+                this.c = DesugarCollections.synchronizedList(new ArrayList());
+                break;
+            case 11:
+                this.c = new SparseLongArray();
                 break;
             default:
-                setOrientation(1);
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                frameLayout2.setClipChildren(false);
-                frameLayout2.setClipToPadding(false);
-                frameLayout2.addView(new jhb(context, 70, 0), eff.c(-1.0f, -1));
-                yg0 yg0Var = new yg0(context);
-                this.b = yg0Var;
-                yg0Var.setRoundRadius(cn.M(50.0f));
-                frameLayout2.addView(yg0Var, eff.d(100, 100.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                addView(frameLayout2, eff.c(150.0f, -1));
-                TextView textView3 = new TextView(context);
-                this.c = textView3;
-                yw2.t(textView3, 1, 20.0f);
-                int i2 = d7c.d5;
-                f8c.X(textView3, i2, z6cVar);
-                textView3.setGravity(17);
-                addView(textView3, eff.t(-2, -2, 1, 0, 2, 0, 0));
-                tj6 tj6Var = new tj6(context, z6cVar);
-                this.d = tj6Var;
-                f8c.G(tj6Var, d7c.Rc, z6cVar);
-                tj6Var.setTextSize(1, 14.0f);
-                f8c.X(tj6Var, i2, z6cVar);
-                tj6Var.setGravity(17);
-                addView(tj6Var, eff.t(-2, -2, 1, 0, 9, 0, 18));
+                this.b = 0L;
                 break;
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        switch (this.a) {
-            case 1:
-                RectF rectF = (RectF) this.b;
-                Paint paint = (Paint) this.c;
-                q qVar = (q) this.d;
-                paint.setColor(d7c.u0(d7c.c5, qVar.h0));
-                int left = qVar.I[0].getLeft() - cn.M(13.0f);
-                float M = cn.M(91.0f);
-                e7 e7Var = qVar.J;
-                if (e7Var.getVisibility() == 0) {
-                    f = e7Var.getAlpha() * cn.M(25.0f);
-                } else {
-                    f = 0.0f;
+    public final void A() {
+        if (((gl2) this.c) == null) {
+            this.c = new gl2((byte) 0);
+        }
+    }
+
+    @Override // i7a
+    public final void B(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        ((q5a) this.c).r(true, byteBuffer, bufferInfo, -this.b);
+    }
+
+    @Override // gb3
+    public final long C(long j, long j2) {
+        return -9223372036854775807L;
+    }
+
+    @Override // gb3
+    public final long C0(long j, long j2) {
+        zl2 zl2Var = (zl2) this.c;
+        return ghe.f(zl2Var.e, j + this.b, true);
+    }
+
+    @Override // i7a
+    public final void D(MediaFormat mediaFormat) {
+        ((q5a) this.c).o(mediaFormat, true);
+    }
+
+    public final void E(hy7 hy7Var) {
+        this.b++;
+        Thread thread = new Thread(hy7Var);
+        thread.setDaemon(true);
+        thread.setName("NanoHttpd Request Processor (#" + this.b + ")");
+        ((List) this.c).add(hy7Var);
+        thread.start();
+    }
+
+    @Override // of4
+    public final z5e E0(int i, int i2) {
+        return ((of4) this.c).E0(i, i2);
+    }
+
+    public final boolean F(int i) {
+        if (i < 64) {
+            return (this.b & (1 << i)) != 0;
+        }
+        A();
+        return ((gl2) this.c).F(i - 64);
+    }
+
+    @Override // of4
+    public final void F0(aha ahaVar) {
+        ((of4) this.c).F0(new ojb(this, ahaVar, ahaVar));
+    }
+
+    public final void G(int i, boolean z) {
+        if (i >= 64) {
+            A();
+            ((gl2) this.c).G(i - 64, z);
+            return;
+        }
+        long j = this.b;
+        boolean z2 = (Long.MIN_VALUE & j) != 0;
+        long j2 = (1 << i) - 1;
+        this.b = (j & j2) | ((j & (~j2)) << 1);
+        if (z) {
+            K(i);
+        } else {
+            x(i);
+        }
+        if (z2 || ((gl2) this.c) != null) {
+            A();
+            ((gl2) this.c).G(0, z2);
+        }
+    }
+
+    public final boolean H(int i) {
+        if (i >= 64) {
+            A();
+            return ((gl2) this.c).H(i - 64);
+        }
+        long j = 1 << i;
+        long j2 = this.b;
+        boolean z = (j2 & j) != 0;
+        long j3 = j2 & (~j);
+        this.b = j3;
+        long j4 = j - 1;
+        this.b = (j3 & j4) | Long.rotateRight(j3 & (~j4), 1);
+        gl2 gl2Var = (gl2) this.c;
+        if (gl2Var != null) {
+            if (gl2Var.F(0)) {
+                K(63);
+            }
+            ((gl2) this.c).H(0);
+        }
+        return z;
+    }
+
+    @Override // za5
+    public final void I(int i, int i2, float f, float f2, Matrix matrix) {
+        matrix.set((Matrix) this.c);
+    }
+
+    public final void J() {
+        this.b = 0L;
+        gl2 gl2Var = (gl2) this.c;
+        if (gl2Var != null) {
+            gl2Var.J();
+        }
+    }
+
+    public final void K(int i) {
+        if (i < 64) {
+            this.b |= 1 << i;
+        } else {
+            A();
+            ((gl2) this.c).K(i - 64);
+        }
+    }
+
+    public final void L(int i, long j) {
+        SparseLongArray sparseLongArray = (SparseLongArray) this.c;
+        long j2 = sparseLongArray.get(i, -9223372036854775807L);
+        if (j2 == -9223372036854775807L || j > j2) {
+            sparseLongArray.put(i, j);
+            if (j2 == -9223372036854775807L || j2 == this.b) {
+                String str = ghe.a;
+                if (sparseLongArray.size() == 0) {
+                    ye5.p();
+                    return;
                 }
-                rectF.set(left, cn.M(5.0f), left + ((int) (M + f)), cn.M(37.0f));
-                canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), paint);
+                long j3 = Long.MAX_VALUE;
+                for (int i2 = 0; i2 < sparseLongArray.size(); i2++) {
+                    j3 = Math.min(j3, sparseLongArray.valueAt(i2));
+                }
+                this.b = j3;
+            }
+        }
+    }
+
+    @Override // gb3
+    public final dk9 N(long j) {
+        return new dk9(((zl2) this.c).c[(int) j], r6.b[r7], null);
+    }
+
+    @Override // gb3
+    public final long R1() {
+        return 0L;
+    }
+
+    @Override // of4
+    public final void S() {
+        ((of4) this.c).S();
+    }
+
+    @Override // gb3
+    public final long Z1(long j) {
+        return ((zl2) this.c).a;
+    }
+
+    @Override // nf4
+    public final void b(int i, int i2, byte[] bArr) {
+        ((pg3) this.c).e(bArr, i, i2, false);
+    }
+
+    @Override // gb3
+    public final long b2(long j, long j2) {
+        return ((zl2) this.c).a;
+    }
+
+    @Override // ike
+    public final void c(ake akeVar) {
+        ((k5b) this.c).e.execute(new tja((Object) this, (Object) akeVar, (byte) 24));
+    }
+
+    @Override // nf4
+    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
+        return ((pg3) this.c).d(bArr, 0, i2, z);
+    }
+
+    @Override // nf4
+    public final boolean e(byte[] bArr, int i, int i2, boolean z) {
+        return ((pg3) this.c).e(bArr, i, i2, z);
+    }
+
+    @Override // gb3
+    public final long f(long j) {
+        return ((zl2) this.c).e[(int) j] - this.b;
+    }
+
+    @Override // za5
+    public final long g() {
+        return this.b;
+    }
+
+    @Override // nf4
+    public final long getLength() {
+        return ((pg3) this.c).c - this.b;
+    }
+
+    @Override // nf4
+    public final long getPosition() {
+        return ((pg3) this.c).d - this.b;
+    }
+
+    @Override // nf4
+    public final long h() {
+        return ((pg3) this.c).h() - this.b;
+    }
+
+    @Override // ike
+    public final void i(int i, int i2) {
+        ((k5b) this.c).e.execute(new av((Object) this, i, i2, (byte) 14));
+    }
+
+    @Override // ike
+    public final void j(long j, boolean z) {
+        if (j == 0) {
+            ((k5b) this.c).k = true;
+        }
+        this.b = j;
+        ((k5b) this.c).e.execute(new ot2((Object) this, j, z, (byte) 3));
+    }
+
+    @Override // a07
+    public final jw8 k() {
+        return jw8.d;
+    }
+
+    @Override // ike
+    public final void l(float f) {
+        ((k5b) this.c).e.execute(new gv(this, f, (byte) 7));
+    }
+
+    @Override // nf4
+    public final void m(int i) {
+        ((pg3) this.c).a(i, false);
+    }
+
+    @Override // og2
+    public final void n() {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", this.b);
+        a4e a4eVar = new a4e(bundle);
+        a4eVar.d = new ArrayList();
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        a4eVar.e = profileActivity.w5;
+        profileActivity.presentFragment(a4eVar);
+    }
+
+    @Override // a07
+    public final long o() {
+        return this.b;
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        switch (this.a) {
+            case 12:
+                int statusCode = exc instanceof aq ? ((aq) exc).getStatusCode() : 13;
+                long j = this.b;
+                Iterator it = ((fr9) ((nof) this.c).d).c.d.iterator();
+                while (it.hasNext()) {
+                    ((vlf) it.next()).b(j, statusCode, null);
+                }
+                break;
+            case 13:
+                ((t9h) this.c).b.set(this.b);
+                break;
+            case 14:
+                ((t9h) this.c).b.set(this.b);
                 break;
             default:
-                super.onDraw(canvas);
+                ((AtomicLong) ((l8b) this.c).c).set(this.b);
                 break;
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // og2
+    public final void p() {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        boolean z = !profileActivity.getMessagesController().t2(this.b, profileActivity.j1, null);
+        profileActivity.getNotificationsController().G(this.b, profileActivity.j1, z);
+        if (profileActivity.fragmentView != null) {
+            x51.A(profileActivity, z, null).j();
+        }
+        profileActivity.m4();
+        profileActivity.y4(true);
+    }
+
+    @Override // a07
+    public final boolean q() {
+        return false;
+    }
+
+    @Override // ike
+    public final void q0() {
+        ((k5b) this.c).e.execute(new yja(this, (byte) 24));
+    }
+
+    @Override // og2
+    public final void r() {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        long j = this.b;
+        if (j != 0) {
+            Bundle j2 = qz6.j(j, "dialog_id");
+            j2.putLong("topic_id", profileActivity.j1);
+            profileActivity.presentFragment(new nc9(j2, profileActivity.D0));
+        }
+    }
+
+    @Override // wb3
+    public final int read(byte[] bArr, int i, int i2) {
+        return ((pg3) this.c).read(bArr, i, i2);
+    }
+
+    @Override // nf4
+    public final void readFully(byte[] bArr, int i, int i2) {
+        ((pg3) this.c).d(bArr, i, i2, false);
+    }
+
+    @Override // nf4
+    public final void s() {
+        ((pg3) this.c).f = 0;
+    }
+
+    @Override // gb3
+    public final long t(long j, long j2) {
+        return ((zl2) this.c).d[(int) j];
+    }
+
+    @Override // gb3
+    public final boolean t1() {
+        return true;
+    }
+
+    public final String toString() {
         switch (this.a) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(32.0f), TLObject.FLAG_30));
-                break;
-            case 4:
-                TextView textView = (TextView) this.c;
-                TextView textView2 = (TextView) this.b;
-                yi9 yi9Var = (yi9) this.d;
-                int size = View.MeasureSpec.getSize(i2);
-                if (View.MeasureSpec.getMode(i2) != 0) {
-                    int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight()), TLObject.FLAG_31);
-                    textView2.measure(makeMeasureSpec, 0);
-                    textView.measure(makeMeasureSpec, 0);
-                    int z = y50.z(24.0f, (((size - getPaddingTop()) - getPaddingBottom()) - textView2.getMeasuredHeight()) - textView.getMeasuredHeight(), cn.M(130.0f));
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) yi9Var.getLayoutParams();
-                    int i3 = z < cn.M(56.0f) ? 8 : 0;
-                    if (yi9Var.getVisibility() != i3) {
-                        yi9Var.setVisibility(i3);
-                    }
-                    int max = Math.max(0, z);
-                    layoutParams.height = max;
-                    layoutParams.width = max;
+                if (((gl2) this.c) == null) {
+                    return Long.toBinaryString(this.b);
                 }
-                super.onMeasure(i, i2);
-                break;
+                return ((gl2) this.c).toString() + "xx" + Long.toBinaryString(this.b);
             default:
-                super.onMeasure(i, i2);
-                break;
+                return super.toString();
         }
     }
 
-    @Override // android.view.View
-    public final void setOnClickListener(View.OnClickListener onClickListener) {
-        switch (this.a) {
-            case 5:
-                ((ImageView) this.b).setOnClickListener(onClickListener);
-                break;
-            default:
-                super.setOnClickListener(onClickListener);
-                break;
+    @Override // nf4
+    public final void u(int i) {
+        ((pg3) this.c).j(i, false);
+    }
+
+    @Override // og2
+    public final void v() {
+        int i;
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        i = ((e) profileActivity).currentAccount;
+        SharedPreferences sharedPreferences = kq7.w1(i).c4;
+        StringBuilder sb = new StringBuilder("sound_enabled_");
+        long j = this.b;
+        sb.append(c58.p(j, profileActivity.j1, false));
+        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + c58.p(j, profileActivity.j1, false), z2).apply();
+        if (x51.a(profileActivity)) {
+            x51.S(z ? 1 : 0, profileActivity.D0, profileActivity).j();
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gl2(q qVar, Context context) {
-        super(context);
-        this.a = (byte) 1;
-        this.d = qVar;
-        this.b = new RectF();
-        this.c = new Paint(1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gl2(hl2 hl2Var, Context context, int i) {
-        super(context);
-        this.a = (byte) 0;
-        int i2 = d7c.A6;
-        z6c z6cVar = hl2Var.b;
-        d7c.u0(i2, z6cVar);
-        if (i != 0) {
-            ImageView imageView = new ImageView(context);
-            this.b = imageView;
-            f8c.s(imageView, i2, z6cVar, PorterDuff.Mode.MULTIPLY);
-            imageView.setImageResource(i);
-        }
-        kp kpVar = new kp(context, false, true, false);
-        this.c = kpVar;
-        kpVar.setTextSize(cn.M(13.0f));
-        f8c.U(kpVar, i2, z6cVar);
-        kpVar.setIncludeFontPadding(false);
-        kpVar.setTypeface(cn.o());
-        View view = new View(context);
-        this.d = view;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        f8c.x(this, mutate, i2, z6cVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        if (uo6.a0) {
-            addView(view, eff.t(16, 16, 16, 11, 0, 3, 0));
-            addView(kpVar, eff.t(-2, 16, 16, 0, 0, ((ImageView) this.b) != null ? 3 : 11, 0));
-            View view2 = (ImageView) this.b;
-            if (view2 != null) {
-                addView(view2, eff.t(16, 16, 16, 0, 0, 11, 0));
+    @Override // og2
+    public final void w(int i) {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        if (i == 0) {
+            if (profileActivity.getMessagesController().t2(this.b, profileActivity.j1, null)) {
+                p();
             }
-        } else {
-            View view3 = (ImageView) this.b;
-            if (view3 != null) {
-                addView(view3, eff.t(16, 16, 16, 11, 0, 3, 0));
+            if (x51.a(profileActivity)) {
+                x51.z(profileActivity, 4, i, profileActivity.D0).j();
+                return;
             }
-            addView(kpVar, eff.t(-2, 16, 16, ((ImageView) this.b) == null ? 11 : 0, 0, 3, 0));
-            addView(view, eff.t(16, 16, 16, 0, 0, 11, 0));
+            return;
         }
-        int i3 = d7c.c6;
-        Drawable W = d7c.W(d7c.u0(i3, z6cVar), 16, 16);
-        b8c M = f8c.M(i3);
-        setBackground(W);
-        f8c.j(this, W, null, M, z6cVar);
-        setClickable(true);
+        RectF rectF = ProfileActivity.o7;
+        profileActivity.getNotificationsController().H(this.b, i, profileActivity.j1);
+        if (x51.a(profileActivity)) {
+            x51.z(profileActivity, 5, i, profileActivity.D0).j();
+        }
+        profileActivity.m4();
+        profileActivity.y4(true);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gl2(Context context, TextView textView, TextView textView2, yi9 yi9Var) {
-        super(context);
-        this.a = (byte) 4;
-        this.b = textView;
-        this.c = textView2;
-        this.d = yi9Var;
+    public final void x(int i) {
+        if (i < 64) {
+            this.b &= ~(1 << i);
+            return;
+        }
+        gl2 gl2Var = (gl2) this.c;
+        if (gl2Var != null) {
+            gl2Var.x(i - 64);
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gl2(LaunchActivity launchActivity, int i, x7a x7aVar, mo0 mo0Var, String str) {
-        super(launchActivity);
-        this.a = (byte) 5;
-        setOrientation(1);
-        setGravity(1);
-        ImageView imageView = new ImageView(launchActivity);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setPadding(cn.M(17.0f), cn.M(17.0f), cn.M(17.0f), cn.M(17.0f));
-        ho0 c = x7aVar.c(imageView, mo0Var, false);
-        k09.s(c, cn.M(26.0f), 3.0f);
-        this.c = c;
-        imageView.setBackground(c);
-        imageView.setForeground(new InsetDrawable((Drawable) d7c.g0(cn.M(52.0f), 0, mr2.p(-1, 51)), cn.M(3.0f)));
-        imageView.setColorFilter(-1);
-        addView(imageView, eff.t(58, 58, 1, 0, 3, 0, 0));
-        TextView textView = new TextView(launchActivity);
-        this.d = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        addView(textView, eff.t(-2, -2, 1, 0, 6, 0, 0));
-        imageView.setImageResource(i);
-        textView.setText(str);
-        setContentDescription(str);
+    @Override // gb3
+    public final long y(long j, long j2) {
+        return 0L;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gl2(Context context, byte b) {
-        super(context);
+    public final int z(int i) {
+        gl2 gl2Var = (gl2) this.c;
+        if (gl2Var == null) {
+            long j = this.b;
+            return i >= 64 ? Long.bitCount(j) : Long.bitCount(j & ((1 << i) - 1));
+        }
+        if (i < 64) {
+            return Long.bitCount(this.b & ((1 << i) - 1));
+        }
+        return Long.bitCount(this.b) + gl2Var.z(i - 64);
+    }
+
+    @Override // og2
+    public final void dismiss() {
+    }
+
+    @Override // ike
+    public final void i0() {
+    }
+
+    @Override // a07
+    public final void a(jw8 jw8Var) {
+    }
+
+    public /* synthetic */ gl2(Object obj, long j, byte b) {
         this.a = b;
-        switch (b) {
-            case 3:
-                super(context);
-                setOrientation(1);
-                yg0 yg0Var = new yg0(context);
-                this.b = yg0Var;
-                yg0Var.setRoundRadius(cn.M(35.0f));
-                addView(yg0Var, eff.r(70, 70, 1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                textView.setTypeface(cn.o());
-                textView.setTextSize(1, 20.0f);
-                textView.setGravity(17);
-                addView(textView, eff.s(-1, -2, 0, 0.0f, 11.33f, 0.0f, 7.0f));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                textView2.setLineSpacing(cn.M(2.0f), 1.0f);
-                textView2.setGravity(17);
-                addView(textView2, eff.o(-1, -2));
-                break;
-            default:
-                break;
-        }
+        this.c = obj;
+        this.b = j;
+    }
+
+    public gl2(pg3 pg3Var, long j) {
+        this.a = (byte) 9;
+        this.c = pg3Var;
+        i4h.f(pg3Var.d >= j);
+        this.b = j;
+    }
+
+    public gl2(k5b k5bVar) {
+        this.a = (byte) 8;
+        this.c = k5bVar;
+    }
+
+    public /* synthetic */ gl2(long j, Object obj, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = obj;
     }
 }

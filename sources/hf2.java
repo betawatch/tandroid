@@ -1,26 +1,36 @@
 // default package
 
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class hf2 extends ClickableSpan {
-    public final TLRPC.User a;
-    public final /* synthetic */ if2 b;
+public final /* synthetic */ class hf2 implements zs4, rz5 {
+    public final /* synthetic */ wf2 a;
 
-    public hf2(if2 if2Var, TLRPC.User user) {
-        this.b = if2Var;
-        this.a = user;
+    public /* synthetic */ hf2(wf2 wf2Var) {
+        this.a = wf2Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        dg2 dg2Var = this.b.a;
-        wf2 wf2Var = dg2Var.rb;
-        if (wf2Var != null) {
-            wf2Var.U(dg2Var, this.a, 0.0f, 0.0f);
+    @Override // rz5
+    public final void f(Canvas canvas, Bitmap bitmap, BitmapShader bitmapShader, int i, float f, int i2, int i3) {
+        this.a.e3(canvas, bitmap, bitmapShader, i, f, i2, i3);
+    }
+
+    @Override // zs4
+    public final boolean run() {
+        TLRPC.Message message;
+        jp5 jp5Var;
+        wf2 wf2Var = this.a;
+        vh7 vh7Var = wf2Var.W5;
+        if (vh7Var == null || (message = vh7Var.k) == null) {
+            return false;
         }
+        if (vh7Var.D != 29 || ((jp5Var = wf2Var.d6) != null && jp5Var.i)) {
+            return (message.noforwards && !vh7.o3(message)) || wf2Var.W5.e5() || wf2Var.W5.H2();
+        }
+        return true;
     }
 }

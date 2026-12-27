@@ -1,113 +1,156 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtcCertificatePem;
-import org.webrtc.SessionDescription;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dk8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public class dk8 extends View {
+    public final Paint H;
+    public boolean I;
+    public boolean J;
+    public int a;
+    public final krd b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
+    public final en h;
+    public final en n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public RadialGradient y;
 
-    public /* synthetic */ dk8(PeerConnection peerConnection, byte b) {
-        this.a = b;
-        this.b = peerConnection;
+    public dk8(Context context, krd krdVar) {
+        super(context);
+        this.c = 0.0f;
+        d93 d93Var = d93.h;
+        this.h = new en(this, 350L, d93Var);
+        this.n = new en(this, 350L, d93Var);
+        this.H = new Paint(1);
+        this.b = krdVar;
+        this.a = ord.u0(ord.m8, krdVar);
+        b(-1, -1, false);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        PeerConnection.PeerConnectionState lambda$connectionState$43;
-        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
-        SessionDescription lambda$getRemoteDescription$1;
-        Long lambda$getNativePeerConnection$49;
-        List lambda$getSenders$21;
-        PeerConnection.SignalingState lambda$signalingState$41;
-        List lambda$getTransceivers$23;
-        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
-        List lambda$getReceivers$22;
-        SessionDescription lambda$getLocalDescription$0;
-        RtcCertificatePem lambda$getCertificate$2;
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
-                return lambda$connectionState$43;
-            case 1:
-            case 2:
-            case 6:
-            case 7:
-            default:
-                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
-                return lambda$getCertificate$2;
-            case 3:
-                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
-                return lambda$iceConnectionState$42;
-            case 4:
-                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
-                return lambda$getRemoteDescription$1;
-            case 5:
-                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
-                return lambda$getNativePeerConnection$49;
-            case 8:
-                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
-                return lambda$getSenders$21;
-            case 9:
-                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
-                return lambda$signalingState$41;
-            case 10:
-                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
-                return lambda$getTransceivers$23;
-            case 11:
-                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
-                return lambda$iceGatheringState$44;
-            case 12:
-                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
-                return lambda$getReceivers$22;
-            case 13:
-                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
-                return lambda$getLocalDescription$0;
+    public final void b(int i, int i2, boolean z) {
+        bq7 bq7Var;
+        aq7 aq7Var = null;
+        if (i2 >= 0 && i >= 0 && (bq7Var = kq7.w1(i).L3) != null) {
+            aq7Var = bq7Var.d(i2);
+        }
+        c(aq7Var, z);
+    }
+
+    public final void c(aq7 aq7Var, boolean z) {
+        this.d = false;
+        krd krdVar = this.b;
+        if (aq7Var == null) {
+            this.d = true;
+            int u0 = ord.u0(ord.m8, krdVar);
+            this.f = u0;
+            this.e = u0;
+        } else {
+            boolean a = krdVar != null ? krdVar.a() : ord.I.o();
+            this.e = aq7Var.c(a);
+            this.f = aq7Var.d(a);
+        }
+        if (!z) {
+            this.h.a(this.e, true);
+            this.n.a(this.f, true);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int u0;
+        boolean z = this.d;
+        en enVar = this.n;
+        en enVar2 = this.h;
+        if (z && (this.e != (u0 = ord.u0(ord.m8, this.b)) || this.f != u0)) {
+            this.f = u0;
+            this.e = u0;
+            enVar2.a(u0, true);
+            enVar.a(u0, true);
+        }
+        int a = enVar2.a(this.e, false);
+        int a2 = enVar.a(this.f, false);
+        RadialGradient radialGradient = this.y;
+        Paint paint = this.H;
+        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
+            this.w = getWidth();
+            this.x = getHeight();
+            float f = this.w;
+            float f2 = f / 2.0f;
+            float f3 = this.x;
+            float f4 = f3 * 0.4f;
+            Typeface typeface = an.a;
+            float f5 = f - 0.0f;
+            float f6 = f3 - 0.0f;
+            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
+            this.s = a2;
+            this.r = a;
+            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.y = radialGradient2;
+            paint.setShader(radialGradient2);
+            a();
+        }
+        if (this.c >= 1.0f || this.I) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.drawColor(this.a);
+        }
+        paint.setAlpha(this.I ? e38.d4 : (int) (this.c * 255.0f));
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    }
+
+    public int getActionBarButtonColor() {
+        int i = ord.p8;
+        krd krdVar = this.b;
+        return gr2.f(this.c, ord.u0(i, krdVar), this.d ? ord.u0(i, krdVar) : -1);
+    }
+
+    public int getColor() {
+        return gr2.f(this.c, ord.u0(ord.m8, this.b), gr2.f(0.75f, this.h.c, this.n.c));
+    }
+
+    public int getTabsViewBackgroundColor() {
+        int i = ord.m8;
+        krd krdVar = this.b;
+        int u0 = an.B(ord.u0(i, krdVar)) > 0.721f ? ord.u0(ord.p8, krdVar) : ord.a(0.08f, -0.08f, ord.u0(i, krdVar));
+        en enVar = this.h;
+        int i2 = enVar.c;
+        en enVar2 = this.n;
+        return gr2.f(this.c, u0, an.B(gr2.f(0.75f, i2, enVar2.c)) > 0.721f ? ord.u0(ord.p6, krdVar) : ord.a(0.08f, -0.08f, gr2.f(0.75f, enVar.c, enVar2.c)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (!this.J) {
+            i2 = View.MeasureSpec.makeMeasureSpec(an.M(230.0f) + an.m, TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setProgressToGradient(float f) {
+        if (Math.abs(this.c - f) > 0.001f) {
+            this.c = f;
+            a();
+            invalidate();
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 1:
-                peerConnection.lambda$stopRtcEventLog$40();
-                break;
-            case 6:
-                peerConnection.lambda$close$45();
-                break;
-            default:
-                peerConnection.lambda$restartIce$9();
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 14:
-                peerConnection.lambda$dispose$46(j);
-                break;
-            default:
-                peerConnection.lambda$removeStream$18(j);
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$26;
-        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
-        return lambda$removeTrack$26;
+    public void a() {
     }
 }

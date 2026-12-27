@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public class t1 extends LinearLayout {
     public final /* synthetic */ byte a;
@@ -23,23 +23,23 @@ public class t1 extends LinearLayout {
                 break;
             default:
                 setOrientation(1);
-                setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
-                TextView k = hd9.k(context, 1, 14.0f);
-                int i = d7c.A6;
-                f8c.X(k, i, null);
-                k.setTypeface(cn.o());
-                k.setText(uo6.M0(2131754940, null));
+                setPadding(an.M(16.0f), an.M(16.0f), an.M(16.0f), an.M(16.0f));
+                TextView k = de9.k(context, 1, 14.0f);
+                int i = ord.A6;
+                qsd.X(k, i, null);
+                k.setTypeface(an.o());
+                k.setText(qo6.M0(2131754940, null));
                 addView(k);
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 14.0f);
-                f8c.X(textView, i, null);
-                textView.setText(cn.W2(uo6.M0(2131754942, null)));
-                addView(textView, eff.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
+                qsd.X(textView, i, null);
+                textView.setText(an.X2(qo6.M0(2131754942, null)));
+                addView(textView, tzg.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
                 TextView textView2 = new TextView(context);
                 textView2.setTextSize(1, 14.0f);
-                f8c.X(textView2, i, null);
-                textView2.setText(cn.W2(uo6.M0(2131754941, null)));
-                addView(textView2, eff.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
+                qsd.X(textView2, i, null);
+                textView2.setText(an.X2(qo6.M0(2131754941, null)));
+                addView(textView2, tzg.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
                 break;
         }
     }
@@ -59,8 +59,8 @@ public class t1 extends LinearLayout {
         switch (this.a) {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
-                if (getParent() instanceof tfa) {
-                    ((tfa) getParent()).invalidate();
+                if (getParent() instanceof lga) {
+                    ((lga) getParent()).invalidate();
                     break;
                 }
                 break;
@@ -93,13 +93,13 @@ public class t1 extends LinearLayout {
                 super.onMeasure(i, i2);
                 break;
             case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(220.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(an.M(220.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
                 break;
             case 10:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(400.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(an.M(400.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
                 break;
             case 11:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), cn.M(600.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), cn.M(800.0f)), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), an.M(600.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), an.M(800.0f)), TLObject.FLAG_30));
                 break;
             case 12:
                 super.onMeasure(i, i2);

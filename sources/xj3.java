@@ -1,20 +1,11 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xj3 {
-    public final byte a;
-    public final gx4 b;
-    public final List c;
-    public final long d;
+public interface xj3 extends z76 {
+    Object await(p13 p13Var);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xj3(int i, long j, gx4 gx4Var, List list) {
-        this.a = i;
-        this.b = gx4Var;
-        this.c = list;
-        this.d = j;
-    }
+    Object getCompleted();
+
+    Throwable getCompletionExceptionOrNull();
 }

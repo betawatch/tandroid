@@ -1,191 +1,71 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorSpace;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class lt4 {
-    public final Activity a;
-    public final ht4 b;
-    public final ht4 c;
-    public final WindowManager e;
-    public final View f;
-    public final WindowManager.LayoutParams g;
-    public ValueAnimator i;
-    public int j;
-    public int k;
-    public int l;
-    public float m;
-    public int n;
-    public RadialGradient r;
-    public final Paint s;
-    public final ArrayList d = new ArrayList();
-    public float h = 0.0f;
-    public float o = 0.75f;
-    public float p = 1.0f;
-    public final Matrix q = new Matrix();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class lt4 extends tga {
+    public final boolean d;
 
-    public lt4(Activity activity, WindowManager windowManager, View view, WindowManager.LayoutParams layoutParams) {
-        Paint paint = new Paint(1);
-        this.s = paint;
-        this.a = activity;
-        this.e = windowManager;
-        this.f = view;
-        this.g = layoutParams;
-        this.b = new ht4(this, activity, (byte) 0);
-        this.c = new ht4(this, activity, (byte) 1);
-        paint.setAlpha(0);
+    public lt4(boolean z) {
+        this.d = z;
     }
 
-    public static int f(float f) {
-        return f < 0.5f ? mr2.f(Utilities.i(f / 0.5f, 1.0f, 0.0f), -7544833, -1) : mr2.f(Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f), -1, -70004);
+    @Override // tga
+    public final boolean a() {
+        return k() > j();
     }
 
-    public final void a(kt4 kt4Var) {
-        kt4Var.setInvert(this.h);
-        this.d.add(kt4Var);
+    @Override // tga
+    public final boolean b() {
+        return k() < i();
     }
 
-    public final void b(Canvas canvas, boolean z) {
-        if (this.r != null) {
-            g();
-            this.r.setLocalMatrix(this.q);
-            Paint paint = this.s;
-            if (z) {
-                canvas.drawRect(0.0f, 0.0f, this.j, this.k, paint);
-                return;
-            }
-            RectF rectF = cn.P;
-            ht4 ht4Var = this.c;
-            rectF.set(0.0f, 0.0f, ht4Var.getMeasuredWidth(), ht4Var.getMeasuredHeight());
-            canvas.drawRoundRect(rectF, cn.M(12.0f) - 2, cn.M(12.0f) - 2, paint);
+    @Override // tga
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
+        }
+        l(Math.min(i(), Math.max(j(), k() + h)));
+    }
+
+    @Override // tga
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
         }
     }
 
-    public final void c(ttb ttbVar) {
-        h(this.p);
-        e(1.0f, 320L, ttbVar);
+    @Override // tga
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
+        }
+        if (i != s4.j.a()) {
+            return false;
+        }
+        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+        return true;
     }
 
-    public final void d() {
-        h(-1.0f);
-        e(0.0f, 240L, null);
+    public float h() {
+        return 0.05f;
     }
 
-    public final void e(float f, long j, Runnable runnable) {
-        ValueAnimator valueAnimator = this.i;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.i = null;
-        }
-        if (j <= 0) {
-            this.h = f;
-            i();
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.i = ofFloat;
-        ofFloat.addUpdateListener(new lh4((Object) this, (byte) 9));
-        this.i.addListener(new it4(this, f, runnable, (byte) 0));
-        this.i.setDuration(j);
-        this.i.setInterpolator(k93.i);
-        this.i.start();
+    public float i() {
+        return 1.0f;
     }
 
-    public final void g() {
-        RadialGradient radialGradient;
-        int i = this.l;
-        int i2 = this.n;
-        ht4 ht4Var = this.b;
-        if (i == i2 && this.j == ht4Var.getMeasuredWidth() && this.k == ht4Var.getMeasuredHeight() && Math.abs(this.m - this.h) <= 0.005f) {
-            return;
-        }
-        this.l = this.n;
-        this.j = ht4Var.getMeasuredWidth();
-        int measuredHeight = ht4Var.getMeasuredHeight();
-        this.k = measuredHeight;
-        this.m = this.h;
-        if (this.j <= 0 || measuredHeight <= 0) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 29) {
-            float f = this.j * 0.5f;
-            float f2 = this.k * 0.4f;
-            float min = (2.0f - this.h) * (Math.min(r1, r11) / 2.0f) * 1.35f;
-            ColorSpace.Named named = ColorSpace.Named.EXTENDED_SRGB;
-            long[] jArr = {Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 0.0f, ColorSpace.get(named)).pack(), Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 1.0f, ColorSpace.get(named)).pack()};
-            float[] fArr = {cn.V1(0.9f, 0.22f, this.h), 1.0f};
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            radialGradient = yx1.b(f, f2, min, jArr, fArr);
-            this.r = radialGradient;
-        } else {
-            RadialGradient radialGradient2 = new RadialGradient(this.j * 0.5f, this.k * 0.4f, (2.0f - this.h) * (Math.min(r1, r11) / 2.0f) * 1.35f, new int[]{mr2.p(this.n, 0), this.n}, new float[]{cn.V1(0.9f, 0.22f, this.h), 1.0f}, Shader.TileMode.CLAMP);
-            this.r = radialGradient2;
-            radialGradient = radialGradient2;
-        }
-        this.s.setShader(radialGradient);
-        ht4Var.invalidate();
-        this.c.invalidate();
+    public float j() {
+        return 0.0f;
     }
 
-    public final void h(float f) {
-        Window window;
-        WindowManager.LayoutParams layoutParams;
-        View view = this.f;
-        if (view != null && (layoutParams = this.g) != null) {
-            layoutParams.screenBrightness = f;
-            WindowManager windowManager = this.e;
-            if (windowManager != null) {
-                windowManager.updateViewLayout(view, layoutParams);
-                return;
-            }
-            return;
-        }
-        Activity X = cn.X(this.a);
-        if (X == null) {
-            X = LaunchActivity.N1;
-        }
-        if (X == null || X.isFinishing() || (window = X.getWindow()) == null) {
-            return;
-        }
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.screenBrightness = f;
-        window.setAttributes(attributes);
-    }
+    public abstract float k();
 
-    public final void i() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                this.s.setAlpha((int) (this.p * 255.0f * this.h));
-                this.b.invalidate();
-                this.c.invalidate();
-                return;
-            }
-            ((kt4) arrayList.get(i)).setInvert(this.h);
-            ((kt4) arrayList.get(i)).invalidate();
-            i++;
-        }
-    }
+    public abstract void l(float f);
 }

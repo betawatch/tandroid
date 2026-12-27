@@ -1,75 +1,15 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class uvb implements Comparable, Parcelable {
-    public static final Parcelable.Creator<uvb> CREATOR = new ha7((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class uvb extends vu5 {
+    public final /* synthetic */ ewb V0;
 
-    static {
-        String str = swc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public uvb(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        uvb uvbVar = (uvb) obj;
-        int i = this.a - uvbVar.a;
-        return (i == 0 && (i = this.b - uvbVar.b) == 0) ? this.c - uvbVar.c : i;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && uvb.class == obj.getClass()) {
-            uvb uvbVar = (uvb) obj;
-            if (this.a == uvbVar.a && this.b == uvbVar.b && this.c == uvbVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public uvb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uvb(ewb ewbVar, int i, Context context, ewb ewbVar2, ua3 ua3Var) {
+        super(i, context, ewbVar2, ua3Var);
+        this.V0 = ewbVar;
     }
 }

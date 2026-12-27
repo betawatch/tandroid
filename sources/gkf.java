@@ -1,31 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class gkf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final v8g e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+import android.os.IInterface;
 
-    public /* synthetic */ gkf(ujf ujfVar) {
-        this.a = ujfVar.a;
-        this.b = ujfVar.b;
-        this.c = ujfVar.c;
-        this.d = ujfVar.d;
-        this.e = (v8g) ujfVar.k;
-        this.f = ujfVar.e;
-        this.g = ujfVar.f;
-        this.h = ujfVar.g;
-        this.i = ujfVar.h;
-        this.j = ujfVar.i;
-        this.k = ujfVar.j;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface gkf extends IInterface {
 }

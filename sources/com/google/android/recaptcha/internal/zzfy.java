@@ -1,37 +1,37 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-final class zzfy extends bzb implements a15 {
+final class zzfy extends b0c implements w05 {
     int zza;
     final /* synthetic */ zzhk zzb;
     final /* synthetic */ zzgb zzc;
     final /* synthetic */ long zzd;
-    final /* synthetic */ lu2 zze;
+    final /* synthetic */ fu2 zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfy(zzhk zzhkVar, zzgb zzgbVar, long j, lu2 lu2Var, v13 v13Var) {
-        super(1, v13Var);
+    public zzfy(zzhk zzhkVar, zzgb zzgbVar, long j, fu2 fu2Var, p13 p13Var) {
+        super(1, p13Var);
         this.zzb = zzhkVar;
         this.zzc = zzgbVar;
         this.zzd = j;
-        this.zze = lu2Var;
+        this.zze = fu2Var;
     }
 
-    @Override // ki0
-    public final v13 create(v13 v13Var) {
-        return new zzfy(this.zzb, this.zzc, this.zzd, this.zze, v13Var);
+    @Override // hi0
+    public final p13 create(p13 p13Var) {
+        return new zzfy(this.zzb, this.zzc, this.zzd, this.zze, p13Var);
     }
 
-    @Override // a15
+    @Override // w05
     public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
-        return ((zzfy) create((v13) obj)).invokeSuspend(etc.a);
+        return ((zzfy) create((p13) obj)).invokeSuspend(rde.a);
     }
 
-    @Override // ki0
+    @Override // hi0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        blf.b(obj);
+        q5h.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -39,7 +39,7 @@ final class zzfy extends bzb implements a15 {
         zzfx zzfxVar = new zzfx(this.zzc, this.zzd, this.zze, null);
         this.zza = 1;
         Object zze = zzhj.zze(zzhkVar, 41, zzfxVar, this);
-        r23 r23Var = r23.a;
-        return zze == r23Var ? r23Var : zze;
+        l23 l23Var = l23.a;
+        return zze == l23Var ? l23Var : zze;
     }
 }

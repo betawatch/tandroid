@@ -1,28 +1,29 @@
 // default package
 
-import java.io.IOException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class nc3 extends IOException {
-    public final int a;
+public final class nc3 extends q13 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public zp9 d;
+    public ld3 e;
+    public /* synthetic */ Object f;
+    public final /* synthetic */ oc3 h;
+    public int n;
 
-    public nc3(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nc3(oc3 oc3Var, q13 q13Var) {
+        super(q13Var);
+        this.h = oc3Var;
     }
 
-    public nc3(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
-
-    public nc3(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public nc3(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= TLObject.FLAG_31;
+        return this.h.a(null, this);
     }
 }

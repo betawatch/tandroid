@@ -1,87 +1,122 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class ro0 extends un9 {
-    public int i3;
-    public int j3;
-    public boolean k3;
-    public int l3;
-    public boolean m3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ro0 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public int I1() {
-        return cn.M(203.0f);
+    public /* synthetic */ ro0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final void J1() {
-        if (getLayoutParams() == null) {
-            return;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                po0 po0Var = (po0) obj;
+                if (po0Var != null) {
+                    po0Var.d.add((to0) obj2);
+                    break;
+                }
+                break;
+            case 1:
+                eod eodVar = (eod) obj2;
+                eodVar.k = ao.update(eodVar.l, (View) obj, eodVar.k, eodVar.b);
+                break;
+            default:
+                tve tveVar = (tve) obj2;
+                sve sveVar = tveVar.m;
+                if (sveVar != null) {
+                    sveVar.setPaused(!tveVar.n);
+                }
+                tveVar.a.isAttachedToWindow();
+                int i = tveVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        e38.f(i).n(tveVar.x0, 70);
+                    }
+                    tveVar.v0 = -1;
+                    break;
+                }
+                break;
         }
-        if (!xwa.f()) {
-            this.i3 = 0;
-            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = 0;
-        } else {
-            this.i3 = I1();
-            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.i3;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                to0 to0Var = (to0) obj2;
+                po0 po0Var = (po0) obj;
+                if (po0Var != null) {
+                    ArrayList arrayList = po0Var.d;
+                    arrayList.remove(to0Var);
+                    if (po0Var.e.isEmpty() && arrayList.isEmpty()) {
+                        po0Var.n.a();
+                    }
+                }
+                to0Var.n = null;
+                Paint paint = to0Var.h;
+                to0Var.o = null;
+                paint.setShader(null);
+                break;
+            case 1:
+                ao.release((View) obj, ((eod) obj2).k);
+                break;
+            default:
+                tve tveVar = (tve) obj2;
+                jk2 jk2Var = tveVar.a;
+                tveVar.o();
+                tveVar.M = false;
+                tveVar.N = 0L;
+                tveVar.s();
+                z8b z8bVar = tveVar.Z;
+                if (z8bVar != null) {
+                    z8bVar.d();
+                    tveVar.Z = null;
+                }
+                tveVar.a0 = 1.0f;
+                jk2Var.invalidate();
+                if (jk2Var.getParent() instanceof View) {
+                    ((View) jk2Var.getParent()).invalidate();
+                }
+                tveVar.t();
+                eye eyeVar = tveVar.k;
+                WeakHashMap weakHashMap = eyeVar.e;
+                weakHashMap.remove((jk2) obj);
+                if (weakHashMap.isEmpty()) {
+                    eyeVar.a();
+                }
+                jk2Var.isAttachedToWindow();
+                int i = tveVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        e38.f(i).n(tveVar.x0, 70);
+                    }
+                    tveVar.v0 = -1;
+                }
+                sve sveVar = tveVar.m;
+                if (sveVar != null) {
+                    sveVar.setPaused(true);
+                }
+                tveVar.l.stop();
+                tveVar.H = false;
+                break;
         }
-    }
-
-    @Override // un9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        if (this.i3 == 0 || f1()) {
-            super.dispatchDraw(canvas);
-        } else {
-            canvas.clipRect(0, this.i3, getMeasuredWidth(), getMeasuredHeight() + this.l3);
-            super.dispatchDraw(canvas);
-        }
-    }
-
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public boolean drawChild(Canvas canvas, View view, long j) {
-        if (view.getY() + view.getMeasuredHeight() >= this.i3 || this.m3 || f1()) {
-            return super.drawChild(canvas, view, j);
-        }
-        return true;
-    }
-
-    @Override // un9, fv5
-    public final void e(Canvas canvas, RectF rectF) {
-        this.m3 = true;
-        super.e(canvas, rectF);
-        this.m3 = false;
-    }
-
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        J1();
-    }
-
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public void onMeasure(int i, int i2) {
-        this.k3 = true;
-        J1();
-        super.setPadding(getPaddingLeft(), this.j3 + this.i3, getPaddingRight(), getPaddingBottom());
-        this.k3 = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public void requestLayout() {
-        if (this.k3) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.j3 = i2;
-        super.setPadding(i, i2 + this.i3, i3, i4);
     }
 }

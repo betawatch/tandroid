@@ -1,49 +1,30 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class mx8 extends px4 {
+    public final zvd f;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class mx8 extends Drawable {
-    public final k3a a;
-    public int b;
-    public int c = v28.d4;
-
-    public mx8(z6c z6cVar) {
-        int u0 = d7c.u0(d7c.c6, z6cVar);
-        this.b = u0;
-        this.a = d7c.W(u0, 0, 0);
+    public mx8(awd awdVar) {
+        super(awdVar);
+        this.f = new zvd();
     }
 
-    public abstract void a(int i);
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.setBounds(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a(i);
+    @Override // px4, awd
+    public final xvd f(int i, xvd xvdVar, boolean z) {
+        awd awdVar = this.e;
+        xvd f = awdVar.f(i, xvdVar, z);
+        if (!awdVar.m(f.c, this.f, 0L).a()) {
+            f.f = true;
+            return f;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        Object obj = xvdVar.a;
+        Object obj2 = xvdVar.b;
+        int i2 = xvdVar.c;
+        long j = xvdVar.d;
+        long j2 = xvdVar.e;
+        ha haVar = ha.c;
+        f.h(obj, obj2, i2, j, j2, true);
+        return f;
     }
 }

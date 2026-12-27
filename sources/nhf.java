@@ -1,11 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class nhf {
-    public static long a(long j) {
-        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
-        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
-        return j3 ^ (j3 >>> 33);
-    }
+public interface nhf extends IInterface {
 }

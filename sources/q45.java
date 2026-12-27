@@ -1,34 +1,29 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class q45 implements djb {
-    public final gxc a;
-    public final TaskCompletionSource b;
-
-    public q45(gxc gxcVar, TaskCompletionSource taskCompletionSource) {
-        this.a = gxcVar;
-        this.b = taskCompletionSource;
-    }
-
-    @Override // djb
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override // djb
-    public final boolean b(cd0 cd0Var) {
-        if (cd0Var.b == 4 && !this.a.a(cd0Var)) {
-            String str = cd0Var.c;
-            if (str != null) {
-                this.b.setResult(new tc0(cd0Var.e, cd0Var.f, str));
-                return true;
-            }
-            pod.j("Null token");
+public final class q45 extends r45 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q45(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
+                break;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                break;
+            default:
+                break;
         }
-        return false;
+    }
+
+    public q45(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        po6.j("type must not be empty");
+        throw null;
     }
 }

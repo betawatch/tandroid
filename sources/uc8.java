@@ -1,51 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class uc8 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ vc8 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uc8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sd8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uc8(vc8 vc8Var, Context context) {
-        super(context);
-        this.b = vc8Var;
-        this.a = new Path();
+    public /* synthetic */ uc8(sd8 sd8Var, byte b) {
+        this.a = b;
+        this.b = sd8Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        vc8 vc8Var = this.b;
-        if (vc8Var.h != null) {
-            if (vc8Var.f) {
-                if (view == vc8Var.d) {
-                    f = vc8Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sd8 sd8Var = this.b;
+        switch (b) {
+            case 0:
+                vd8 vd8Var = sd8Var.H0;
+                if (vd8Var != null) {
+                    vd8Var.invalidate();
+                    break;
                 }
-            } else if (view == vc8Var.c) {
-                f = 1.0f - vc8Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+                break;
+            case 1:
+                new w19((e) new hx0(sd8Var, (byte) 8), 14, true).show();
+                break;
+            case 2:
+                vd8 vd8Var2 = sd8Var.H0;
+                if (vd8Var2 != null) {
+                    vd8Var2.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                sd8Var.s0(false);
+                break;
+            default:
+                boolean z = rn8.e(sd8Var.l1).k;
+                int i = 0;
+                while (true) {
+                    List list = o31.c;
+                    if (i >= list.size()) {
+                        break;
+                    } else {
+                        o31 o31Var = (o31) list.get(i);
+                        int l = z ? o31Var.l() : o31Var.d();
+                        String m = o31Var.m();
+                        pf5 pf5Var = new pf5(sd8Var, o31Var, l, (byte) 23);
+                        qd8 qd8Var = new qd8(sd8Var, sd8Var.getContext());
+                        qd8Var.setIcon(l);
+                        qd8Var.setText(m);
+                        qd8Var.setSelected(false);
+                        qd8Var.setOnClickListener(new pw6(pf5Var, (byte) 9));
+                        qd8Var.setOnLongClickListener(new yu(sd8Var, (byte) 7));
+                        sd8Var.o1.a(qd8Var, tzg.o(-1, 48));
+                        i++;
+                    }
+                }
         }
-        return super.drawChild(canvas, view, j);
     }
 }

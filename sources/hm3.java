@@ -1,31 +1,34 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class hm3 {
-    public static final SparseArray a = new SparseArray(6);
+public final class hm3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public FrameLayout c;
+    public oo9 d;
+    public tda e;
+    public int f;
+    public final /* synthetic */ im3 h;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = charSequence instanceof SpannableStringBuilder ? (SpannableStringBuilder) charSequence : new SpannableStringBuilder(charSequence);
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hm3(im3 im3Var, Context context) {
+        super(context);
+        this.h = im3Var;
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        hm3 hm3Var;
+        super.setTranslationX(f);
+        im3 im3Var = this.h;
+        hm3[] hm3VarArr = im3Var.f;
+        if (im3Var.n && (hm3Var = hm3VarArr[0]) == this) {
+            im3Var.e.j(Math.abs(hm3Var.getTranslationX()) / hm3VarArr[0].getMeasuredWidth(), hm3VarArr[1].f);
         }
-        SparseArray sparseArray = a;
-        nr2 nr2Var = (nr2) sparseArray.get(i);
-        if (nr2Var == null) {
-            nr2Var = new nr2(i, 0);
-            nr2Var.a(d7c.Rl);
-            sparseArray.put(i, nr2Var);
-        }
-        spannableStringBuilder.setSpan(nr2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
     }
 }

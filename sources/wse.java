@@ -1,22 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public enum wse implements gff {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+import android.content.Context;
 
-    public final byte a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class wse extends rqd {
+    public final /* synthetic */ xse P;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    wse(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wse(xse xseVar, Context context) {
+        super(context);
+        this.P = xseVar;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + wse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // rqd, org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.P.b();
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

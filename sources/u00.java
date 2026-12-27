@@ -1,45 +1,76 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum u00 implements Parcelable {
-    b("none"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF19("indirect"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF29("direct");
+public final class u00 implements Iterable, Cloneable {
+    public static final String[] d = new String[0];
+    public int a = 0;
+    public String[] b;
+    public String[] c;
 
-    public static final Parcelable.Creator<u00> CREATOR = new u0e((byte) 10);
-    public final String a;
-
-    u00(String str) {
-        this.a = str;
+    public u00() {
+        String[] strArr = d;
+        this.b = strArr;
+        this.c = strArr;
     }
 
-    public static u00 a(String str) {
-        for (u00 u00Var : values()) {
-            if (str.equals(u00Var.a)) {
-                return u00Var;
+    public final int c(String str) {
+        if (str == null) {
+            po6.j("Object must not be null");
+            return 0;
+        }
+        for (int i = 0; i < this.a; i++) {
+            if (str.equals(this.b[i])) {
+                return i;
             }
         }
-        throw new t00(jz6.n("Attestation conveyance preference ", str, " not supported"));
+        return -1;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final Object clone() {
+        try {
+            u00 u00Var = (u00) super.clone();
+            u00Var.a = this.a;
+            String[] strArr = this.b;
+            int i = this.a;
+            String[] strArr2 = new String[i];
+            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
+            this.b = strArr2;
+            String[] strArr3 = this.c;
+            int i2 = this.a;
+            String[] strArr4 = new String[i2];
+            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+            this.c = strArr4;
+            return u00Var;
+        } catch (CloneNotSupportedException e) {
+            zwd.j(e);
+            return null;
+        }
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || u00.class != obj.getClass()) {
+            return false;
+        }
+        u00 u00Var = (u00) obj;
+        if (this.a == u00Var.a && Arrays.equals(this.b, u00Var.b)) {
+            return Arrays.equals(this.c, u00Var.c);
+        }
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final int hashCode() {
+        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new v2(this);
     }
 }

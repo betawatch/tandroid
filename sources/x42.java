@@ -1,71 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import java.util.WeakHashMap;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class x42 extends View {
-    public final int a;
-    public final ab3 b;
-    public final fd5 c;
-    public final fd5 d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x42 implements q42, ohe, phe {
+    public final /* synthetic */ d52 a;
 
-    public x42(Context context, int i, ab3 ab3Var) {
-        super(context);
-        this.c = new fd5(2);
-        this.d = new fd5(2);
-        this.e = -1;
-        this.f = -1;
-        this.b = ab3Var;
-        this.a = i;
+    public /* synthetic */ x42(d52 d52Var) {
+        this.a = d52Var;
     }
 
-    private int getStatusBarInset() {
-        WeakHashMap weakHashMap = b3d.a;
-        ipd a = u2d.a(this);
-        return a != null ? cn.J0(a, false).b : cn.m;
+    @Override // phe
+    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
+        this.a.d0(lceVar, view);
+        return Boolean.TRUE;
     }
 
-    public final void a() {
-        int width = getWidth();
-        int statusBarInset = getStatusBarInset();
-        if (width == this.e && statusBarInset == this.f) {
-            return;
+    @Override // q42
+    public final float get() {
+        d52 d52Var = this.a;
+        float bottom = d52Var.O.getBottom();
+        cq3 cq3Var = d52Var.R;
+        if (cq3Var == null) {
+            return bottom;
         }
-        this.e = width;
-        this.f = statusBarInset;
-        int M = cn.M(12.0f) + statusBarInset;
-        fd5 fd5Var = this.c;
-        fd5Var.c(M, 0);
-        fd5Var.setBounds(0, 0, width, cn.M(52.0f) + statusBarInset);
-        fd5 fd5Var2 = this.d;
-        fd5Var2.c(statusBarInset / 3, 0);
-        fd5Var2.setBounds(0, 0, width, statusBarInset);
+        return Math.max(bottom, an.V1(bottom, ((cq3Var.getPaddingBottom() + (cq3Var.getPaddingTop() + cq3Var.getTop())) + cq3Var.getMetadata().g.a) - an.M(14.0f), cq3Var.getMetadata().c.a));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a();
-        int i = this.a;
-        ab3 ab3Var = this.b;
-        int q1 = d7c.q1(0.5f, d7c.u0(i, ab3Var));
-        fd5 fd5Var = this.c;
-        fd5Var.b(q1);
-        fd5Var.draw(canvas);
-        int q12 = d7c.q1(0.95f, d7c.u0(i, ab3Var));
-        fd5 fd5Var2 = this.d;
-        fd5Var2.b(q12);
-        fd5Var2.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
+    @Override // ohe
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.d0((lce) obj, (View) obj2);
     }
 }

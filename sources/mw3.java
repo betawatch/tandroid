@@ -1,39 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class mw3 implements aa6 {
+    public static final mw3 a = new mw3();
+    public static final p39 b = new p39("kotlin.Double", o39.c);
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mw3 extends hj0 {
-    public rw3 d;
-
-    @Override // hj0
-    public final zn9 a() {
-        rw3 rw3Var = new rw3(yuc.w0, this.a);
-        this.d = rw3Var;
-        rw3Var.r = this;
-        return rw3Var;
+    @Override // aa6
+    public final void b(s50 s50Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        wm1 wm1Var = (wm1) ((h61) s50Var.b).c;
+        if (s50Var.a) {
+            s50Var.k(String.valueOf(doubleValue));
+        } else {
+            wm1Var.c(String.valueOf(doubleValue));
+        }
+        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
+            throw new p96("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) ezg.b(-1, wm1Var.toString())));
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        rw3 rw3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = rw3Var.f;
-        tw3 tw3Var = new tw3(context, rw3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            tw3Var.a((sw3) arrayList.get(i4));
-            tw3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
-            ((sw3) arrayList.get(i4)).e = i3;
-            i3 += tw3Var.getMeasuredHeight();
+    @Override // aa6
+    public final Object c(bsh bshVar) {
+        wx6 wx6Var = (wx6) bshVar.d;
+        String k = wx6Var.k();
+        try {
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
+            }
+            wx6.m(wx6Var, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            wx6.m(wx6Var, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
         }
-        rw3Var.n = i3;
+    }
+
+    @Override // aa6
+    public final xqa d() {
+        return b;
     }
 }

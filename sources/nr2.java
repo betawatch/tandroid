@@ -1,189 +1,126 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public class nr2 extends ReplacementSpan {
-    public int H;
-    public int I;
-    public final byte J;
-    public float K;
-    public float L;
-    public float M;
-    public boolean N;
-    public Paint.FontMetricsInt O;
-    public boolean a;
-    public int b;
-    public Drawable c;
-    public boolean d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class nr2 extends FrameLayout {
+    public final ImageView a;
+    public final hp b;
+    public final Paint c;
+    public final Paint d;
     public boolean e;
-    public boolean f;
-    public int h;
-    public int n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public int y;
+    public int f;
+    public float h;
+    public ValueAnimator n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nr2(int i, Drawable drawable) {
-        this.a = true;
-        this.d = true;
-        this.e = true;
-        this.f = false;
-        this.n = 0;
-        this.x = 1.0f;
-        this.K = 1.0f;
-        this.L = 1.0f;
-        this.M = 1.0f;
-        this.c = drawable;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+    public nr2(Context context, xn0 xn0Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.h = 1.0f;
+        m6h.a(this);
+        hp hpVar = new hp(false, true, true);
+        this.b = hpVar;
+        hpVar.u(-9866632);
+        hpVar.w(an.M(9.0f));
+        hpVar.setCallback(this);
+        hpVar.x(an.r1("fonts/num.otf"));
+        hpVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        FrameLayout frameLayout = new FrameLayout(context);
+        lxb lxbVar = new lxb();
+        lxbVar.a = xn0Var;
+        lxbVar.a();
+        lxbVar.g.setColor(-14670806);
+        lxbVar.invalidateSelf();
+        lxbVar.f = an.M(1.0f);
+        frameLayout.setBackground(lxbVar);
+        addView(frameLayout, tzg.e(40, 40, 17));
+        ImageView l = kl4.l(context, R.drawable.menu_comments);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        l.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(l, tzg.e(20, 20, 17));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.menu_comments_arrow);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(imageView, tzg.e(20, 20, 17));
+        imageView.setPivotX(an.M(10.27f));
+        imageView.setPivotY(an.M(9.58f));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (z2 && this.e == z) {
+            return;
         }
-        this.J = i;
+        this.e = z;
+        ImageView imageView = this.a;
+        if (z2) {
+            g19.u(imageView.animate().rotation(z ? 0.0f : 180.0f), d93.h, 420L);
+        } else {
+            imageView.setRotation(z ? 0.0f : 180.0f);
+        }
     }
 
-    public final void a(int i) {
-        this.h = i;
-        this.e = i < 0;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), e38.d4, 31);
+        super.dispatchDraw(canvas);
+        float f = this.h;
+        hp hpVar = this.b;
+        float i = hpVar.i() * f;
+        float max = Math.max(an.M(12.0f), hpVar.c() + an.M(6.0f));
+        canvas.save();
+        RectF rectF = an.P;
+        rectF.set(getWidth() - max, 0.0f, getWidth(), an.M(13.0f));
+        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
+        rectF.inset(-an.M(2.0f), -an.M(2.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
+        rectF.set(getWidth() - max, 0.0f, getWidth(), an.M(13.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
+        canvas.translate(((max - hpVar.c()) / 2.0f) + rectF.left, an.M(7.0f));
+        hpVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final void b(Paint.FontMetricsInt fontMetricsInt) {
-        this.N = true;
-        this.O = fontMetricsInt;
-        if (fontMetricsInt != null) {
-            c(Math.abs(this.O.ascent) + Math.abs(fontMetricsInt.descent));
-            if (this.H == 0) {
-                c(cn.M(20.0f));
+    public void setCount(int i) {
+        this.b.t(i <= 0 ? "" : qo6.E(i, ','), true, true);
+        if (this.f != i) {
+            ValueAnimator valueAnimator = this.n;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.n = null;
             }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new vu1(this, (byte) 18));
+            this.n.addListener(new qi2((Object) this, (byte) 5));
+            w50.p(2.5f, this.n);
+            this.n.setDuration(200L);
+            this.n.start();
+            this.f = i;
         }
+        invalidate();
     }
 
-    public final void c(int i) {
-        this.H = i;
-        this.c.setBounds(0, 0, i, i);
-    }
-
-    public final void d(float f) {
-        this.r = 0.0f;
-        this.s = f;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
-    @Override // android.text.style.ReplacementSpan
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        if (this.a) {
-            if (this.d) {
-                int i6 = this.y;
-                if (i6 == 0) {
-                    if (this.f && (paint instanceof TextPaint)) {
-                        i6 = ((TextPaint) paint).linkColor;
-                    } else if (this.e) {
-                        i6 = paint.getColor();
-                        z = true;
-                        if (this.b != i6) {
-                            this.b = i6;
-                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
-                        }
-                    } else {
-                        i6 = d7c.v0(null, this.h, false);
-                    }
-                }
-                z = false;
-                if (this.b != i6) {
-                }
-            } else {
-                z = false;
-            }
-            canvas.save();
-            Drawable drawable = this.c;
-            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
-            byte b = this.J;
-            if (b != 1) {
-                if (b == 2) {
-                    int h = k09.h(i5, i3, 2, i3);
-                    Drawable drawable2 = this.c;
-                    i7 = h - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
-                } else if (b == 0) {
-                    int i8 = i5 - i3;
-                    int i9 = this.H;
-                    if (i9 == 0) {
-                        i9 = this.c.getIntrinsicHeight();
-                    }
-                    i7 = k09.h(i8, i9, 2, i3) + cn.M(this.n);
-                }
-            }
-            canvas.translate(f + this.r, i7 + this.s);
-            if (this.c != null) {
-                float f2 = this.L;
-                if (f2 != 1.0f || this.M != 1.0f) {
-                    canvas.scale(f2, this.M, 0.0f, r5.getBounds().centerY());
-                }
-                float f3 = this.w;
-                if (f3 != 1.0f) {
-                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
-                }
-                Drawable drawable3 = this.c;
-                if (z) {
-                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
-                } else {
-                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
-                }
-                this.c.draw(canvas);
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (this.N && this.O != null) {
-            if (fontMetricsInt == null) {
-                fontMetricsInt = new Paint.FontMetricsInt();
-            }
-            Paint.FontMetricsInt fontMetricsInt2 = this.O;
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-            return (int) (Math.abs(this.K) * Math.abs(this.L) * this.H);
-        }
-        int i3 = this.I;
-        float f = this.L;
-        if (i3 != 0) {
-            return (int) (Math.abs(f) * this.I);
-        }
-        float abs = Math.abs(this.K) * Math.abs(f);
-        int i4 = this.H;
-        if (i4 == 0) {
-            i4 = this.c.getIntrinsicWidth();
-        }
-        return (int) (abs * i4);
-    }
-
-    public nr2(Drawable drawable) {
-        this(0, drawable);
-    }
-
-    public nr2(int i, int i2) {
-        this(i2, a.b.getDrawable(i).mutate());
-    }
-
-    public nr2(int i) {
-        this(i, 0);
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

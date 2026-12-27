@@ -1,51 +1,77 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gb0 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public ib0 g;
-    public hc0 h;
-    public gc0 i;
-    public lb0 j;
-    public List k;
-    public int l;
-    public byte m;
+public final class gb0 extends z33 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public final hb0 a() {
-        String str;
-        String str2;
-        ib0 ib0Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (ib0Var = this.g) != null) {
-            return new hb0(str, str2, this.c, this.d, this.e, this.f, ib0Var, this.h, this.i, this.j, this.k, this.l);
+    public gb0(String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
+        if (obj instanceof z33) {
+            gb0 gb0Var = (gb0) ((z33) obj);
+            if (this.a.equals(gb0Var.a) && this.b.equals(gb0Var.b)) {
+                String str = gb0Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = gb0Var.d;
+                    String str4 = this.d;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        String str5 = gb0Var.e;
+                        String str6 = this.e;
+                        if (str6 != null ? str6.equals(str5) : str5 == null) {
+                            String str7 = gb0Var.f;
+                            String str8 = this.f;
+                            if (str8 != null ? str8.equals(str7) : str7 == null) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
         }
-        if (this.b == null) {
-            sb.append(" identifier");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        qac.g(yw2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * (-721379959);
+        String str2 = this.d;
+        int hashCode3 = (hashCode2 ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.e;
+        int hashCode4 = (hashCode3 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        String str4 = this.f;
+        return hashCode4 ^ (str4 != null ? str4.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Application{identifier=");
+        sb.append(this.a);
+        sb.append(", version=");
+        sb.append(this.b);
+        sb.append(", displayVersion=");
+        sb.append(this.c);
+        sb.append(", organization=null, installationUuid=");
+        sb.append(this.d);
+        sb.append(", developmentPlatform=");
+        sb.append(this.e);
+        sb.append(", developmentPlatformVersion=");
+        return w50.k(sb, this.f, "}");
     }
 }

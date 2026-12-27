@@ -1,164 +1,72 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import java.util.Iterator;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class s06 extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final class s06 extends t06 {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ t06 e;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public s06(t06 t06Var, int i, int i2) {
+        this.e = t06Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.List
+    public final Object get(int i) {
+        i4h.j(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    public x06 c() {
-        if (isEmpty()) {
-            zv4 zv4Var = x06.b;
-            return zp9.e;
-        }
-        Object[] array = toArray(a);
-        zv4 zv4Var2 = x06.b;
-        return x06.o(array.length, array);
+    @Override // o06
+    public final Object[] h() {
+        return this.e.h();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
+    @Override // t06, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator(0);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean contains(Object obj) {
-        return ((fq9) this).e.b(obj) > 0;
+    @Override // o06
+    public final int k() {
+        return this.e.l() + this.c + this.d;
     }
 
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
+    @Override // o06
+    public final int l() {
+        return this.e.l() + this.c;
     }
 
-    public int g(int i, Object[] objArr) {
-        wtc it = iterator();
-        while (it.hasNext()) {
-            objArr[i] = it.next();
-            i++;
-        }
-        return i;
+    @Override // t06, java.util.List
+    public final ListIterator listIterator() {
+        return listIterator(0);
     }
 
-    public Object[] h() {
-        return null;
+    @Override // o06
+    public final boolean m() {
+        return true;
     }
 
-    public int k() {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 
-    public int l() {
-        throw new UnsupportedOperationException();
+    @Override // t06, java.util.List
+    /* renamed from: y */
+    public final t06 subList(int i, int i2) {
+        i4h.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
     }
 
-    public abstract boolean m();
-
-    /* renamed from: n */
-    public abstract wtc iterator();
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        if (objArr.length < size) {
-            Object[] h = h();
-            if (h != null) {
-                return Arrays.copyOfRange(h, l(), k(), objArr.getClass());
-            }
-            if (objArr.length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (objArr.length > size) {
-            objArr[size] = null;
-        }
-        g(0, objArr);
-        return objArr;
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    @Override // t06, java.util.List
+    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

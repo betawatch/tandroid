@@ -1,123 +1,26 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class krc implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lrc b;
-
-    public /* synthetic */ krc(lrc lrcVar, byte b) {
-        this.a = b;
-        this.b = lrcVar;
+public final class krc extends TLMethod {
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        vi9 vi9Var;
-        byte b = this.a;
-        lrc lrcVar = this.b;
-        switch (b) {
-            case 0:
-                if (lrcVar.L) {
-                    if (lrcVar.K.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        cn.X3(lrcVar.K, true, 0.1f, true, true);
-                    } else if (lrcVar.K.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        cn.X3(lrcVar.K, false, 0.1f, true, true);
-                    }
-                }
-                y3b y3bVar = lrcVar.H;
-                if (y3bVar != null && lrcVar.R != 2) {
-                    y3bVar.a(!TextUtils.isEmpty(editable), true);
-                    break;
-                }
-                break;
-            default:
-                if (!lrcVar.P) {
-                    byte b2 = lrcVar.R;
-                    if (b2 == 0) {
-                        vi9 animatedDrawable = lrcVar.a.getAnimatedDrawable();
-                        if (lrcVar.n.length() <= 0) {
-                            if (animatedDrawable != lrcVar.f0[3] || lrcVar.n.getTransformationMethod() != null) {
-                                vi9[] vi9VarArr = lrcVar.f0;
-                                if (animatedDrawable != vi9VarArr[5]) {
-                                    vi9VarArr[2].L(-1);
-                                    vi9 vi9Var2 = lrcVar.f0[2];
-                                    if (animatedDrawable != vi9Var2) {
-                                        lrcVar.a.setAnimation(vi9Var2);
-                                        lrcVar.f0[2].J(49, false, false);
-                                    }
-                                    lrcVar.a.d();
-                                    break;
-                                }
-                            }
-                            lrcVar.a.setAnimation(lrcVar.f0[4]);
-                            lrcVar.f0[4].P(false, 0.0f);
-                            lrcVar.a.d();
-                            break;
-                        } else {
-                            TransformationMethod transformationMethod = lrcVar.n.getTransformationMethod();
-                            vi9[] vi9VarArr2 = lrcVar.f0;
-                            if (transformationMethod != null) {
-                                if (animatedDrawable != vi9VarArr2[3]) {
-                                    vi9 vi9Var3 = vi9VarArr2[2];
-                                    if (animatedDrawable == vi9Var3) {
-                                        if (vi9Var3.e0 < 49) {
-                                            vi9Var3.L(49);
-                                            break;
-                                        }
-                                    } else {
-                                        lrcVar.a.setAnimation(vi9Var3);
-                                        lrcVar.f0[2].L(49);
-                                        lrcVar.f0[2].P(false, 0.0f);
-                                        lrcVar.a.d();
-                                        break;
-                                    }
-                                }
-                            } else if (animatedDrawable != vi9VarArr2[3] && animatedDrawable != (vi9Var = vi9VarArr2[5])) {
-                                lrcVar.a.setAnimation(vi9Var);
-                                lrcVar.f0[5].P(false, 0.0f);
-                                lrcVar.a.d();
-                                break;
-                            }
-                        }
-                    } else if (b2 == 1) {
-                        try {
-                            lrcVar.f0[6].L((int) ((Math.min(1.0f, lrcVar.n.getLayout().getLineWidth(0) / lrcVar.n.getWidth()) * 142.0f) + 18.0f));
-                            lrcVar.a.d();
-                            break;
-                        } catch (Exception e) {
-                            rk4.g(e, true);
-                        }
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.clearRecentEmojiStatuses";
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(404757166);
     }
 }

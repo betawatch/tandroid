@@ -5,21 +5,21 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public interface IOnDoneCallback extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$IOnDoneCallback".replace('$', '.');
 
-    void onFailure(f61 f61Var);
+    void onFailure(b61 b61Var);
 
-    void onSuccess(f61 f61Var);
+    void onSuccess(b61 b61Var);
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static abstract class Stub extends Binder implements IOnDoneCallback {
         static final int TRANSACTION_onFailure = 3;
         static final int TRANSACTION_onSuccess = 2;
 
-        /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+        /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
         private static class Proxy implements IOnDoneCallback {
             private IBinder mRemote;
 
@@ -37,14 +37,14 @@ public interface IOnDoneCallback extends IInterface {
             }
 
             @Override // androidx.car.app.IOnDoneCallback
-            public void onFailure(f61 f61Var) {
+            public void onFailure(b61 b61Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(IOnDoneCallback.DESCRIPTOR);
-                    if (f61Var != null) {
+                    if (b61Var != null) {
                         obtain.writeInt(1);
-                        f61Var.writeToParcel(obtain, 0);
+                        b61Var.writeToParcel(obtain, 0);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -57,14 +57,14 @@ public interface IOnDoneCallback extends IInterface {
             }
 
             @Override // androidx.car.app.IOnDoneCallback
-            public void onSuccess(f61 f61Var) {
+            public void onSuccess(b61 b61Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(IOnDoneCallback.DESCRIPTOR);
-                    if (f61Var != null) {
+                    if (b61Var != null) {
                         obtain.writeInt(1);
-                        f61Var.writeToParcel(obtain, 0);
+                        b61Var.writeToParcel(obtain, 0);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -100,14 +100,14 @@ public interface IOnDoneCallback extends IInterface {
                 return true;
             }
             if (i == 2) {
-                onSuccess(parcel.readInt() != 0 ? f61.CREATOR.createFromParcel(parcel) : null);
+                onSuccess(parcel.readInt() != 0 ? b61.CREATOR.createFromParcel(parcel) : null);
                 parcel2.writeNoException();
                 return true;
             }
             if (i != 3) {
                 return super.onTransact(i, parcel, parcel2, i2);
             }
-            onFailure(parcel.readInt() != 0 ? f61.CREATOR.createFromParcel(parcel) : null);
+            onFailure(parcel.readInt() != 0 ? b61.CREATOR.createFromParcel(parcel) : null);
             parcel2.writeNoException();
             return true;
         }
@@ -118,7 +118,7 @@ public interface IOnDoneCallback extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class Default implements IOnDoneCallback {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -126,11 +126,11 @@ public interface IOnDoneCallback extends IInterface {
         }
 
         @Override // androidx.car.app.IOnDoneCallback
-        public void onFailure(f61 f61Var) {
+        public void onFailure(b61 b61Var) {
         }
 
         @Override // androidx.car.app.IOnDoneCallback
-        public void onSuccess(f61 f61Var) {
+        public void onSuccess(b61 b61Var) {
         }
     }
 }

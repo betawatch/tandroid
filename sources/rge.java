@@ -1,71 +1,118 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-import java.util.HashMap;
-import java.util.Map;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class rge extends c4 {
-    public static final Parcelable.Creator<rge> CREATOR = new yge(0);
-    public final Uri a;
-    public final HashMap b;
-    public final byte[] c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class rge {
+    public final Activity a;
+    public final int b;
+    public final wz4 c;
+    public final String d;
+    public final TL_fragment.TL_collectibleInfo e;
+    public final krd f;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList i = new ArrayList();
+    public final long j;
+    public final TLRPC.User k;
+    public boolean l;
+    public kge m;
+    public rud n;
+    public x51 o;
+    public boolean p;
 
-    public rge(Uri uri, Bundle bundle, byte[] bArr) {
-        this.a = uri;
-        HashMap hashMap = new HashMap();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        rjf.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (String str : bundle.keySet()) {
-            Parcelable parcelable = bundle.getParcelable(str);
-            rjf.h(parcelable);
-            hashMap.put(str, (DataItemAssetParcelable) parcelable);
+    public rge(Activity activity, int i, wz4 wz4Var, String str, TL_fragment.TL_collectibleInfo tL_collectibleInfo, krd krdVar) {
+        this.a = activity;
+        this.b = i;
+        this.c = wz4Var;
+        this.d = str;
+        this.e = tL_collectibleInfo;
+        this.f = krdVar;
+        TLRPC.Peer peer = tL_collectibleInfo.assigned_to;
+        this.j = peer == null ? 0L : dm3.n(peer);
+        kq7 w1 = kq7.w1(i);
+        ArrayList arrayList = w1.y;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) obj;
+            if (dm3.y(dialog.id)) {
+                b(w1.O0(Long.valueOf(-dialog.id)));
+            }
         }
-        this.b = hashMap;
-        this.c = bArr;
+        long j = this.j;
+        if (j < 0) {
+            TLRPC.Chat O0 = w1.O0(Long.valueOf(-j));
+            if (O0 == null || this.g.contains(O0) || this.h.contains(O0)) {
+                return;
+            }
+            (yg2.V(O0) ? this.g : this.h).add(0, O0);
+            return;
+        }
+        if (j <= 0 || j == mfe.h(i).e()) {
+            return;
+        }
+        TLRPC.User b2 = w1.b2(Long.valueOf(this.j));
+        if (b2 == null || !b2.bot) {
+            this.k = b2;
+        } else {
+            this.i.add(b2);
+        }
     }
 
-    public final String toString() {
-        boolean isLoggable = Log.isLoggable("DataItem", 3);
-        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
-        sb.append(Integer.toHexString(hashCode()));
-        byte[] bArr = this.c;
-        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
-        HashMap hashMap = this.b;
-        sb.append(", numAssets=" + hashMap.size());
-        sb.append(", uri=".concat(String.valueOf(this.a)));
-        if (!isLoggable) {
-            sb.append("]");
-            return sb.toString();
+    public final void a(oge ogeVar) {
+        ArrayList arrayList = ogeVar.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            b(kq7.w1(this.b).O0(Long.valueOf(((TLRPC.Chat) obj).id)));
         }
-        sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
-            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
+        ArrayList arrayList2 = ogeVar.b;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            TLRPC.User user = (TLRPC.User) obj2;
+            ArrayList arrayList3 = this.i;
+            int size3 = arrayList3.size();
+            boolean z = false;
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj3 = arrayList3.get(i3);
+                i3++;
+                z |= ((TLRPC.User) obj3).id == user.id;
+            }
+            if (!z) {
+                arrayList3.add(user);
+            }
         }
-        sb.append("\n  ]");
-        return sb.toString();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 2, this.a, i);
-        Bundle bundle = new Bundle();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        rjf.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+    public final void b(TLRPC.Chat chat) {
+        if (chat == null || !yg2.T(chat) || yg2.r0(chat) || !yg2.t0(chat) || yg2.p0(chat)) {
+            return;
         }
-        nlf.b(parcel, 4, bundle);
-        nlf.c(parcel, 5, this.c);
-        nlf.s(parcel, r);
+        if (chat.creator || chat.admin_rights != null) {
+            ArrayList arrayList = yg2.V(chat) ? this.g : this.h;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (((TLRPC.Chat) obj).id == chat.id) {
+                    return;
+                }
+            }
+            arrayList.add(chat);
+        }
     }
 }

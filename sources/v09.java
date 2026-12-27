@@ -1,21 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.widget.Scroller;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class v09 implements lc3 {
+    public final lc3 a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class v09 extends Scroller {
-    public final /* synthetic */ w09 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v09(w09 w09Var, Context context) {
-        super(context);
-        this.a = w09Var;
+    public v09(lc3 lc3Var) {
+        this.a = lc3Var;
     }
 
-    @Override // android.widget.Scroller
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        super.startScroll(i, i2, i3, i4, i5 * (this.a.B0 ? 3 : 1));
+    @Override // lc3
+    public final Object a(k15 k15Var, q13 q13Var) {
+        return this.a.a(new u09(k15Var, null, (byte) 0), q13Var);
+    }
+
+    @Override // lc3
+    public final cv4 getData() {
+        return this.a.getData();
     }
 }

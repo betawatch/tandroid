@@ -1,25 +1,15 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class sp9 {
-    public final /* synthetic */ tp9 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface sp9 {
+    boolean B(int i);
 
-    public sp9(tp9 tp9Var) {
-        this.a = tp9Var;
-    }
+    void e(boolean z);
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
+    boolean m(int i);
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        tp9 tp9Var = this.a;
-        tp9Var.g = string;
-        tp9Var.h = bundle.getString("transferableTitle");
-    }
+    void v(View view, boolean z);
 }

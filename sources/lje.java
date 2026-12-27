@@ -1,43 +1,29 @@
 // default package
 
-import android.view.View;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class lje {
-    public static qh7 a(View view) {
-        if (view instanceof dg2) {
-            return ((dg2) view).getMessageObject();
-        }
-        if (view instanceof do1) {
-            return ((do1) view).getMessageObject();
-        }
-        return null;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lje implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoCapturerDevice b;
+
+    public /* synthetic */ lje(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
+        this.b = videoCapturerDevice;
     }
 
-    public static qh7 b(View view) {
-        if (view instanceof dg2) {
-            return ((dg2) view).getPrimaryMessageObject();
-        }
-        if (view instanceof do1) {
-            return ((do1) view).getMessageObject();
-        }
-        return null;
-    }
-
-    public static boolean c(View view) {
-        return (view instanceof dg2) || (view instanceof do1);
-    }
-
-    public static boolean d(View view) {
-        return view instanceof dg2 ? ((dg2) view).getCurrentMessagesGroup() == null : view instanceof do1;
-    }
-
-    public static void e(View view, boolean z) {
-        if (view instanceof dg2) {
-            ((dg2) view).setShowTopic(z);
-        } else if (view instanceof do1) {
-            ((do1) view).setShowTopic(z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                break;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                break;
         }
     }
 }

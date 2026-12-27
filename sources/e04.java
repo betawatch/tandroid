@@ -1,124 +1,159 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.text.Editable;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class e04 extends View {
-    public final t3c a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public ho0 f;
+public abstract class e04 extends FrameLayout implements hrd {
+    public boolean H;
+    public boolean a;
+    public final b04 b;
+    public final krd c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final en w;
+    public int x;
+    public final hp y;
 
-    public e04(Context context, String str) {
+    public e04(Context context, b6b b6bVar, String str, boolean z, int i, krd krdVar) {
         super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.p0(cn.M(22.66f));
-        this.a = new t3c(str, 14.0f, cn.o());
-        Drawable e = y50.e(context, R.drawable.arrow_newchat);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
-    }
-
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize y = mk4.y(photo.sizes, cn.M(48.0f), false, null, true);
-        TLRPC.PhotoSize y2 = mk4.y(photo.sizes, cn.M(24.0f), false, y, false);
-        this.c.Y(tz5.i(y, photo), "24_24", tz5.i(y2, photo), "24_24", null, 0L, null, obj, 0);
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
+        this.f = -1;
+        this.r = true;
+        byte b = 0;
+        hp hpVar = new hp(false, true, true);
+        this.y = hpVar;
+        hpVar.n(0.2f, 160L, d93.h);
+        hpVar.w(an.M(15.33f));
+        hpVar.b = 5;
+        this.d = i;
+        b04 b04Var = new b04(this, context, b6bVar, krdVar, z);
+        this.b = b04Var;
+        o04 editText = b04Var.getEditText();
+        editText.setDelegate(new sl2(this, editText, (byte) 24));
+        b04Var.setWillNotDraw(false);
+        this.w = new en(b04Var);
+        hpVar.setCallback(b04Var);
+        editText.setTextSize(1, 17.0f);
+        qsd.D(editText, ord.B6, krdVar);
+        int i2 = ord.A6;
+        qsd.X(editText, i2, krdVar);
+        editText.setBackground(null);
+        if (z) {
+            editText.setMaxLines(5);
+            editText.setSingleLine(false);
+        } else {
+            editText.setMaxLines(1);
+            editText.setSingleLine(true);
         }
-        return false;
+        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), an.M(0.0f), editText.getPaddingBottom());
+        editText.setGravity((qo6.a0 ? 5 : 3) | 48);
+        editText.setInputType((z ? 131072 : 0) | 573441);
+        editText.setRawInputType(573441);
+        editText.setHint(str);
+        qsd.l(editText, 30, i2, krdVar);
+        this.c = krdVar;
+        editText.setCursorSize(an.M(19.0f));
+        editText.setCursorWidth(1.5f);
+        editText.addTextChangedListener(new c04(this, i, editText, z));
+        editText.setOnFocusChangeListener(new d04(this, b));
+        addView(b04Var, tzg.e(-1, -1, 48));
+        c();
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.H();
+    public int a() {
+        return pn.f();
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.J();
+    public final void c() {
+        int i;
+        b04 b04Var = this.b;
+        if (b04Var == null || b04Var.getEditText() == null) {
+            return;
+        }
+        this.x = this.d - getText().length();
+        this.y.t(((!TextUtils.isEmpty(getText()) || this.e) && (!this.h || this.n) && ((i = this.f) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
+    }
+
+    public CharSequence getText() {
+        return this.b.getText();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.c;
-        boolean A = imageReceiver.A();
-        int M = cn.M(19.0f) + ((int) Math.ceil(this.a.c)) + cn.M(A ? 30.33f : 11.33f);
-        int M2 = cn.M(24.0f);
-        int width = (getWidth() - M) / 2;
-        int height = getHeight() / 2;
-        int i = height - (M2 / 2);
-        int i2 = M + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, M2 + i);
-        rect.inset(-cn.M(4.0f), -cn.M(4.0f));
-        ho0 ho0Var = this.f;
-        if (ho0Var != null) {
-            ho0Var.setBounds(rect);
-            this.f.draw(canvas);
-        }
-        if (A) {
-            float M3 = cn.M(0.66f) + width;
-            float f = height;
-            float M4 = f - (cn.M(22.66f) / 2.0f);
-            float M5 = cn.M(23.32f) + width;
-            float M6 = (cn.M(22.66f) / 2.0f) + f;
-            RectF rectF = this.e;
-            rectF.set(M3, M4, M5, M6);
-            imageReceiver.j0(rectF);
-            imageReceiver.g(canvas);
-        }
-        this.a.c(width + r2, height, 1.0f, -1, canvas);
-        int M7 = i2 - cn.M(17.0f);
-        int M8 = height - cn.M(6.0f);
-        int M9 = i2 - cn.M(5.0f);
-        int M10 = cn.M(6.0f) + height;
-        Drawable drawable = this.b;
-        drawable.setBounds(M7, M8, M9, M10);
-        drawable.draw(canvas);
-    }
-
-    public void setBlurredBackgroundDrawable(ho0 ho0Var) {
-        ho0Var.r(cn.M(4.0f));
-        ho0Var.s(cn.M(11.0f));
-        this.f = ho0Var;
-    }
-
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
-        } else {
-            Utilities.e.b(new bk3(this, str, (byte) 24));
+        super.onDraw(canvas);
+        if (this.H) {
+            canvas.drawLine(qo6.a0 ? 0.0f : an.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(22.0f) : 0), getMeasuredHeight() - 1, ord.h0);
         }
     }
 
-    public void setImage(Bitmap bitmap) {
-        this.c.e0(bitmap);
-        invalidate();
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setDivider(boolean z) {
+        this.H = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setEmojiViewCacheType(int i) {
+        this.b.setEmojiViewCacheType(i);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.h = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.e = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.f = i;
+        c();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a = true;
+        b04 b04Var = this.b;
+        b04Var.setText(charSequence);
+        b04Var.setSelection(b04Var.getText().length());
+        this.a = false;
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        b04 b04Var = this.b;
+        if (b04Var != null) {
+            try {
+                if (b04Var.getEditText() != null) {
+                    b04Var.getEditText().setCursorColor(ord.u0(ord.A6, this.c));
+                }
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+        }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(Editable editable) {
     }
 }

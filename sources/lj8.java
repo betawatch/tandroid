@@ -1,62 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lj8 extends un9 {
-    public final /* synthetic */ boolean i3;
-    public final /* synthetic */ vj8 j3;
+public final class lj8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ p c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public lj8(vj8 vj8Var, Context context, z6c z6cVar, int i) {
-        super(context, z6cVar);
-        this.j3 = vj8Var;
-        this.i3 = i;
+    public /* synthetic */ lj8(p pVar, boolean z, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = z;
     }
 
-    @Override // un9
-    public final Integer d1(int i) {
-        vj8 vj8Var = this.j3;
-        if ((i < vj8Var.f0 || i >= vj8Var.g0) && (i < vj8Var.h0 || i >= vj8Var.i0)) {
-            return super.d1(i);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    pVar.w = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    pVar.w = null;
+                    break;
+                }
+                break;
         }
-        return 0;
     }
 
-    @Override // un9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        vj8 vj8Var = this.j3;
-        bk8 bk8Var = vj8Var.I;
-        if (!vj8Var.K || bk8Var == null || vj8Var.J == null) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        pVar.r.setVisibility(4);
+                        break;
+                    } else {
+                        pVar.n.getContentView().setVisibility(4);
+                        break;
+                    }
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        pVar.s.setVisibility(4);
+                        break;
+                    } else {
+                        pVar.Y.setVisibility(4);
+                        break;
+                    }
+                }
+                break;
         }
-        int save = canvas.save();
-        canvas.translate(bk8Var.getLeft() + vj8Var.J.getLeft(), vj8Var.J.getTop());
-        bk8Var.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        vj8 vj8Var = this.j3;
-        vj8Var.h();
-        if (vj8Var.O != null) {
-            if (vj8Var.N == null || !vj8Var.b()) {
-                return;
-            }
-            vj8Var.N.q(false);
-            return;
-        }
-        ck8 ck8Var = vj8Var.t0;
-        qfb qfbVar = this.i3 ? ck8Var.c : ck8Var.b;
-        if (qfbVar == null || !vj8Var.b()) {
-            return;
-        }
-        qfbVar.a();
     }
 }

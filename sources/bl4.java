@@ -1,27 +1,34 @@
 // default package
 
-import java.io.FileInputStream;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class bl4 extends w13 {
-    public Object a;
-    public FileInputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ cl4 d;
-    public int e;
+public final /* synthetic */ class bl4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jl4 b;
+    public final /* synthetic */ abd c;
+    public final /* synthetic */ Object[] d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bl4(cl4 cl4Var, w13 w13Var) {
-        super(w13Var);
-        this.d = cl4Var;
+    public /* synthetic */ bl4(jl4 jl4Var, abd abdVar, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = jl4Var;
+        this.c = abdVar;
+        this.d = objArr;
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return cl4.a(this.d, this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        jl4 jl4Var = this.b;
+        switch (b) {
+            case 0:
+                jl4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (ipa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                jl4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (ipa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+        }
     }
 }

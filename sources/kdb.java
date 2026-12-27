@@ -1,82 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class kdb extends iu2 {
-    public final d81 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class kdb extends FrameLayout {
+    public final /* synthetic */ ldb a;
 
-    public kdb(d81 d81Var, int i) {
-        super(d81Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = d81Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-cn.O(2.91f), cn.O(1.08f));
-        path.lineTo(0.0f, -cn.O(1.08f));
-        path.lineTo(cn.O(2.91f), cn.O(1.08f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kdb(ldb ldbVar, Context context) {
+        super(context);
+        this.a = ldbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(cn.O(1.33f));
-        canvas.save();
-        hd9.m(bs1.e(1.166f, 2.0f, cn.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float V1 = cn.V1(0.5f, 1.0f, f);
-            canvas.scale(V1, V1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, cn.O(3.3260002f) * f);
-            i++;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ldb ldbVar = this.a;
+        bu5 bu5Var = ldbVar.i;
+        if (bu5Var == null || bu5Var.d.getChildCount() < 2 || ldbVar.u == null || ldbVar.n == null) {
+            return;
         }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        d81 d81Var = this.c;
-        if (d81Var != null) {
-            d81Var.invalidate();
+        View childAt = bu5Var.d.getChildAt(1);
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (childAt != null) {
+            if (childAt == ldbVar.n) {
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ldbVar.u.getLayoutParams();
+                ldbVar.u.setTranslationY(((f2 - ldbVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - ldbVar.u.getMeasuredHeight());
+                ldbVar.u.q(0.0f, ((r3.getMeasuredWidth() / 2.0f) + ((f - ldbVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - an.M(12.0f));
+                return;
+            } else {
+                f += childAt.getLeft() - childAt.getScrollX();
+                f2 += childAt.getTop() - childAt.getScrollY();
+                childAt = childAt.getParent() instanceof View ? (View) childAt.getParent() : null;
+            }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(18.0f);
-    }
-
-    @Override // iu2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
     }
 }

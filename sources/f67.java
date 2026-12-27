@@ -2,32 +2,104 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class f67 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+    public static final f67 f = new f67(new e67());
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final float e;
 
     static {
-        String str = swc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+        String str = ghe.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
     }
 
-    public static f67 a(Bundle bundle) {
-        Bundle p = swc.p(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (p == null) {
-            p = Bundle.EMPTY;
+    public f67(e67 e67Var) {
+        long j2 = e67Var.a;
+        long j3 = e67Var.b;
+        long j4 = e67Var.c;
+        float f2 = e67Var.d;
+        float f3 = e67Var.e;
+        this.a = j2;
+        this.b = j3;
+        this.c = j4;
+        this.d = f2;
+        this.e = f3;
+    }
+
+    public final e67 a() {
+        e67 e67Var = new e67();
+        e67Var.a = this.a;
+        e67Var.b = this.b;
+        e67Var.c = this.c;
+        e67Var.d = this.d;
+        e67Var.e = this.e;
+        return e67Var;
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        f67 f67Var = f;
+        long j2 = f67Var.a;
+        long j3 = this.a;
+        if (j3 != j2) {
+            bundle.putLong(g, j3);
         }
-        f67 f67Var = new f67();
-        new Bundle(p);
-        return f67Var;
+        long j4 = f67Var.b;
+        long j5 = this.b;
+        if (j5 != j4) {
+            bundle.putLong(h, j5);
+        }
+        long j6 = f67Var.c;
+        long j7 = this.c;
+        if (j7 != j6) {
+            bundle.putLong(i, j7);
+        }
+        float f2 = f67Var.d;
+        float f3 = this.d;
+        if (f3 != f2) {
+            bundle.putFloat(j, f3);
+        }
+        float f4 = f67Var.e;
+        float f5 = this.e;
+        if (f5 != f4) {
+            bundle.putFloat(k, f5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof f67)) {
+            return false;
+        }
+        f67 f67Var = (f67) obj;
+        return this.a == f67Var.a && this.b == f67Var.b && this.c == f67Var.c && this.d == f67Var.d && this.e == f67Var.e;
+    }
+
+    public final int hashCode() {
+        long j2 = this.a;
+        long j3 = this.b;
+        int i2 = ((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31;
+        long j4 = this.c;
+        int i3 = (i2 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        float f2 = this.d;
+        int floatToIntBits = (i3 + (f2 != 0.0f ? Float.floatToIntBits(f2) : 0)) * 31;
+        float f3 = this.e;
+        return floatToIntBits + (f3 != 0.0f ? Float.floatToIntBits(f3) : 0);
     }
 }

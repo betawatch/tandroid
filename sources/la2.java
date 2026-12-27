@@ -1,132 +1,142 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
+import android.view.ActionMode;
+import android.view.Menu;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class la2 extends View {
-    public final /* synthetic */ byte a;
+public final class la2 extends vy8 {
+    public final /* synthetic */ ma2 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ la2(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public la2(ma2 ma2Var, Context context, int i, ha2 ha2Var, krd krdVar) {
+        super(context, i, ha2Var, krdVar);
+        this.J = ma2Var;
+        ((oa2) ma2Var.e).O.getChildCount();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 14:
-                canvas.drawLine(uo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, d7c.h0);
-                break;
-            case 15:
-                canvas.drawLine(uo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, d7c.h0);
-                break;
-            case 16:
-                canvas.drawLine(uo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, d7c.h0);
-                break;
-            case 17:
-                canvas.drawLine(uo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, d7c.h0);
-                break;
-            case 27:
-                super.onDraw(canvas);
-                canvas.drawLine(0.0f, cn.M(14.0f), 2.0f, getMeasuredHeight() - cn.M(14.0f), d7c.h0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // vy8
+    public final boolean f() {
+        oa2 oa2Var = (oa2) this.J.e;
+        esd esdVar = oa2Var.O;
+        View I = esdVar.I(this);
+        pp9 W = I == null ? null : esdVar.W(I);
+        if (W != null) {
+            int b = W.b();
+            int i = oa2Var.e0;
+            if (i == oa2Var.b0 && b == (oa2Var.I0 + i) - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // vy8
+    public final boolean g(vy8 vy8Var) {
+        int b;
+        oa2 oa2Var = (oa2) this.J.e;
+        esd esdVar = oa2Var.O;
+        View I = esdVar.I(vy8Var);
+        pp9 W = I == null ? null : esdVar.W(I);
+        if (W == null || (b = W.b()) == -1) {
+            return false;
+        }
+        return oa2Var.d0[b - oa2Var.I0];
+    }
+
+    @Override // vy8
+    public final void h(e10 e10Var, ActionMode actionMode) {
+        oa2 oa2Var = (oa2) this.J.e;
+        if (oa2Var.M && e10Var.isFocused() && e10Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                rx1.M6(menu, ((rx1) oa2Var.d.n1).h, false, true, true, true);
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(6.0f), TLObject.FLAG_30));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (cn.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(300.0f), TLObject.FLAG_30));
-                break;
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(60.0f), TLObject.FLAG_30));
-                break;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(4.0f), TLObject.FLAG_30));
-                break;
-            case 7:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(81.0f), TLObject.FLAG_30));
-                break;
-            case 8:
-                Point point = cn.q;
-                int i3 = point.x;
-                int i4 = point.y;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i4 * (i3 < i4 ? 0.56f : 0.3f)), TLObject.FLAG_30));
-                break;
-            case 9:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(ul5.t5 ? 0.0f : 8.0f), TLObject.FLAG_30));
-                break;
-            case 10:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(5.0f), TLObject.FLAG_30));
-                break;
-            case 11:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30));
-                break;
-            case 12:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 13:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(8.0f), TLObject.FLAG_30));
-                break;
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 27:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 18:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(12.0f), TLObject.FLAG_30));
-                break;
-            case 19:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(36.0f));
-                break;
-            case 20:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(68.0f), TLObject.FLAG_30));
-                break;
-            case 21:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(7.33f), TLObject.FLAG_30));
-                break;
-            case 22:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30));
-                break;
-            case 23:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 24:
-                super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth() / 2);
-                setPivotY(getMeasuredHeight());
-                break;
-            case 25:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), TLObject.FLAG_30));
-                break;
-            case 26:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(32.0f), TLObject.FLAG_30));
-                break;
-            case 28:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(4.0f), TLObject.FLAG_30));
-                break;
+    @Override // vy8
+    public final void i(vy8 vy8Var, boolean z) {
+        int b;
+        oa2 oa2Var = (oa2) this.J.e;
+        if (z && oa2Var.r0 && !oa2Var.q0) {
+            Arrays.fill(oa2Var.d0, false);
+            for (int i = oa2Var.I0; i < oa2Var.I0 + oa2Var.e0; i++) {
+                pp9 N = oa2Var.O.N(i);
+                if (N != null) {
+                    View view = N.a;
+                    if (view instanceof vy8) {
+                        ((vy8) view).r.a(false, true);
+                    }
+                }
+            }
         }
+        super.i(vy8Var, z);
+        esd esdVar = oa2Var.O;
+        View I = esdVar.I(vy8Var);
+        pp9 W = I == null ? null : esdVar.W(I);
+        if (W != null && (b = W.b()) != -1) {
+            oa2Var.d0[b - oa2Var.I0] = z;
+        }
+        oa2Var.i0();
+    }
+
+    @Override // vy8
+    public final void j(boolean z) {
+        oa2 oa2Var = (oa2) this.J.e;
+        d93 d93Var = oa2.H1;
+        oa2Var.q0(this, z);
+    }
+
+    @Override // vy8
+    public final void k(vy8 vy8Var) {
+        oa2 oa2Var = (oa2) this.J.e;
+        d93 d93Var = oa2.H1;
+        oa2Var.r0(vy8Var);
+    }
+
+    @Override // vy8
+    public final void l(e10 e10Var) {
+        ((oa2) this.J.e).d.A0(e10Var, true);
+    }
+
+    @Override // vy8
+    public final boolean m(ArrayList arrayList) {
+        oa2 oa2Var = (oa2) this.J.e;
+        if (!arrayList.isEmpty()) {
+            oa2Var.O.getClass();
+            int U = RecyclerView.U(this) - oa2Var.I0;
+            if (U >= 0) {
+                e10 e10Var = this.d;
+                e10Var.getText().replace(e10Var.getSelectionStart(), e10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = U + 1;
+                while (!arrayList.isEmpty() && i < oa2Var.b0) {
+                    for (int length = oa2Var.c0.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = oa2Var.c0;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    oa2Var.c0[i] = (CharSequence) arrayList.remove(0);
+                    oa2Var.e0++;
+                    i++;
+                }
+                oa2Var.C0();
+                oa2Var.z0 = (oa2Var.I0 + i) - 1;
+                oa2Var.O.setItemAnimator(oa2Var.P);
+                oa2Var.N.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // vy8
+    public final boolean p() {
+        return ((oa2) this.J.e).r0;
     }
 }

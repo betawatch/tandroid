@@ -1,67 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class vt1 extends ff2 {
-    public Runnable W;
-    public final /* synthetic */ wx1 X;
+public final class vt1 extends zn1 {
+    public final /* synthetic */ rx1 B0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vt1(wx1 wx1Var, wx1 wx1Var2, tt1 tt1Var, z6c z6cVar) {
-        super(wx1Var2, tt1Var, z6cVar);
-        this.X = wx1Var;
+    public vt1(rx1 rx1Var, krd krdVar, Context context) {
+        super(krdVar, context, false);
+        this.B0 = rx1Var;
     }
 
-    @Override // rh3
-    public final void F() {
-        wx1 wx1Var = this.X;
-        if (wx1Var.pa == -1) {
-            wx1Var.pa = wx1Var.getNotificationCenter().p(wx1.de, wx1Var.pa, false);
+    @Override // zn1, android.view.View
+    public final void onDraw(Canvas canvas) {
+        a aVar;
+        rx1 rx1Var = this.B0;
+        if (rx1Var.a9 == null) {
+            float y = ((rx1Var.E0.getY() + rx1Var.Y9) - getY()) - an.M(4.0f);
+            aVar = ((e) rx1Var).actionBar;
+            if (aVar.getVisibility() == 0 || rx1Var.Ma != null) {
+                y -= a.getCurrentActionBarHeight() / 2.0f;
+            }
+            if (y <= 0.0f) {
+                super.onDraw(canvas);
+            } else if (y < getMeasuredHeight()) {
+                canvas.save();
+                canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
+                super.onDraw(canvas);
+                canvas.restore();
+            }
         }
     }
 
-    @Override // ff2, rh3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            cn.r(runnable);
-            this.W = null;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
         }
-        ut1 ut1Var = new ut1(this, (byte) 0);
-        this.W = ut1Var;
-        cn.g3(ut1Var);
+        rx1 rx1Var = this.B0;
+        aVar = ((e) rx1Var).actionBar;
+        if (aVar.D() || rx1Var.m8()) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // ff2
-    public final void W() {
-        wx1 wx1Var = this.X;
-        wx1Var.pa = wx1Var.getNotificationCenter().p(wx1.de, wx1Var.pa, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            cn.r(runnable);
-            this.W = null;
+    @Override // zn1, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
         }
-        if (e41.a) {
-            rk4.b("chatItemAnimator disable notifications");
+        rx1 rx1Var = this.B0;
+        aVar = ((e) rx1Var).actionBar;
+        if (aVar.D() || rx1Var.m8()) {
+            return false;
         }
-        o1 o1Var = wx1Var.e0.getAdjustPanLayoutHelper().h;
-        cn.r(o1Var);
-        o1Var.run();
-        e02 e02Var = wx1Var.e0.P4;
-        cn.r(e02Var);
-        e02Var.run();
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // ff2, rh3, eo9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            cn.r(runnable);
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        setVisibility(f > 0.0f ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
         }
-        ut1 ut1Var = new ut1(this, (byte) 1);
-        this.W = ut1Var;
-        cn.g3(ut1Var);
+        super.setTranslationY(f);
     }
 }

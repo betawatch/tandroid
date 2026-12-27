@@ -1,40 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class a8g {
-    public static final pr6 a = new pr6("MediaSessionUtils", null);
+public final class a8g implements t68 {
+    public static final a8g a = new a8g();
 
-    public static ArrayList a(mke mkeVar) {
-        try {
-            Parcel T = mkeVar.T(mkeVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(h28.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", mke.class.getSimpleName()};
-            pr6 pr6Var = a;
-            Log.e(pr6Var.a, pr6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    static {
+        ayb.w(ayb.o(ijf.class, new hif(1)));
     }
 
-    public static int[] b(mke mkeVar) {
-        try {
-            Parcel T = mkeVar.T(mkeVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", mke.class.getSimpleName()};
-            pr6 pr6Var = a;
-            Log.e(pr6Var.a, pr6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

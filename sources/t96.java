@@ -1,72 +1,57 @@
 // default package
 
-import java.util.Date;
-import java.util.HashMap;
+import java.util.Iterator;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class t96 implements ma4 {
-    public static final r96 f;
-    public static final r96 h;
-    public final HashMap a;
-    public final HashMap b;
-    public final q96 c;
-    public boolean d;
-    public static final q96 e = new q96((byte) 0);
-    public static final s96 n = new s96();
-
-    /* JADX WARN: Type inference failed for: r0v1, types: [r96] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [r96] */
+public abstract class t96 {
     static {
-        final byte b = 0;
-        f = new lxc() { // from class: r96
-            @Override // la4
-            public final void a(Object obj, Object obj2) {
-                switch (b) {
-                    case 0:
-                        ((mxc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((mxc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        h = new lxc() { // from class: r96
-            @Override // la4
-            public final void a(Object obj, Object obj2) {
-                switch (b2) {
-                    case 0:
-                        ((mxc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((mxc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
+        Pattern.compile("\\\\.");
+        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
     }
 
-    public t96() {
-        HashMap hashMap = new HashMap();
-        this.a = hashMap;
-        HashMap hashMap2 = new HashMap();
-        this.b = hashMap2;
-        this.c = e;
-        this.d = false;
-        hashMap2.put(String.class, f);
-        hashMap.remove(String.class);
-        hashMap2.put(Boolean.class, h);
-        hashMap.remove(Boolean.class);
-        hashMap2.put(Date.class, n);
-        hashMap.remove(Date.class);
-    }
-
-    @Override // ma4
-    public final ma4 c(Class cls, k68 k68Var) {
-        this.a.put(cls, k68Var);
-        this.b.remove(cls);
-        return this;
+    public static boolean a(Object obj, Object obj2) {
+        int i;
+        if (obj == null) {
+            return obj2 == null;
+        }
+        if (obj2 != null) {
+            try {
+                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
+                    JSONObject jSONObject = (JSONObject) obj;
+                    JSONObject jSONObject2 = (JSONObject) obj2;
+                    if (jSONObject.length() == jSONObject2.length()) {
+                        Iterator<String> keys = jSONObject.keys();
+                        while (keys.hasNext()) {
+                            String next = keys.next();
+                            if (jSONObject2.has(next)) {
+                                g4h.h(next);
+                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
+                                }
+                            }
+                        }
+                        return true;
+                    }
+                } else {
+                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
+                        return obj.equals(obj2);
+                    }
+                    JSONArray jSONArray = (JSONArray) obj;
+                    JSONArray jSONArray2 = (JSONArray) obj2;
+                    if (jSONArray.length() == jSONArray2.length()) {
+                        for (0; i < jSONArray.length(); i + 1) {
+                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
+                        }
+                        return true;
+                    }
+                }
+            } catch (JSONException unused) {
+            }
+        }
+        return false;
     }
 }

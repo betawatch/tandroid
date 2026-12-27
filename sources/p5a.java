@@ -1,47 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p5a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f6a b;
-    public final /* synthetic */ b6a c;
+public final class p5a {
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-    public /* synthetic */ p5a(f6a f6aVar, b6a b6aVar, Exception exc) {
-        this.a = (byte) 2;
-        this.b = f6aVar;
-        this.c = b6aVar;
+    public p5a(long j) {
+        this.d = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                f6a f6aVar = this.b;
-                b6a b6aVar = this.c;
-                ((j3c) f6aVar.e).c(b6aVar.a);
-                return;
-            case 1:
-                f6a f6aVar2 = this.b;
-                b6a b6aVar2 = this.c;
-                ((j3c) f6aVar2.e).c(b6aVar2.a);
-                return;
-            default:
-                f6a f6aVar3 = this.b;
-                b6a b6aVar3 = this.c;
-                c6a c6aVar = f6aVar3.e;
-                long j = b6aVar3.a;
-                j3c j3cVar = (j3c) c6aVar;
-                synchronized (j3cVar) {
-                    j3cVar.c(j);
-                }
-                return;
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
         }
-    }
-
-    public /* synthetic */ p5a(f6a f6aVar, b6a b6aVar, int i, byte b) {
-        this.a = b;
-        this.b = f6aVar;
-        this.c = b6aVar;
+        return Math.max(1L, this.d) + j;
     }
 }

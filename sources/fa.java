@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class fa {
     public static final String h;
@@ -20,14 +20,14 @@ public final class fa {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final d67[] c;
+    public final l67[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final ga[] g;
 
     static {
-        String str = swc.a;
+        String str = ghe.a;
         h = "0";
         i = "1";
         j = "2";
@@ -42,16 +42,16 @@ public final class fa {
         s = "b";
     }
 
-    public fa(int i2, int[] iArr, d67[] d67VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
+    public fa(int i2, int[] iArr, l67[] l67VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
         Uri uri;
         int i3 = 0;
-        tjf.f(iArr.length == d67VarArr.length);
-        tjf.f(iArr.length == gaVarArr.length);
+        i4h.f(iArr.length == l67VarArr.length);
+        i4h.f(iArr.length == gaVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = d67VarArr;
+        this.c = l67VarArr;
         this.e = jArr;
-        this.b = new Uri[d67VarArr.length];
+        this.b = new Uri[l67VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 >= uriArr.length) {
@@ -59,13 +59,13 @@ public final class fa {
                 this.g = gaVarArr;
                 return;
             }
-            d67 d67Var = d67VarArr[i3];
-            if (d67Var == null) {
+            l67 l67Var = l67VarArr[i3];
+            if (l67Var == null) {
                 uri = null;
             } else {
-                y57 y57Var = d67Var.b;
-                y57Var.getClass();
-                uri = y57Var.a;
+                g67 g67Var = l67Var.b;
+                g67Var.getClass();
+                uri = g67Var.a;
             }
             uriArr[i3] = uri;
             i3++;

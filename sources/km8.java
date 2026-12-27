@@ -1,25 +1,33 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class km8 extends c4 {
-    public static final Parcelable.Creator<km8> CREATOR = new ha7((byte) 7);
-    public final PendingIntent a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class km8 extends nsb {
+    public final /* synthetic */ ewb L;
+    public final /* synthetic */ fn8 M;
 
-    public km8(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public km8(fn8 fn8Var, Context context, mm8 mm8Var, ua3 ua3Var, ewb ewbVar) {
+        super(context, mm8Var, ua3Var);
+        this.M = fn8Var;
+        this.L = ewbVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 1, this.a, i);
-        nlf.s(parcel, r);
+    @Override // nsb
+    public final void b(boolean z) {
+        bn8 bn8Var = this.M.u1;
+        if (bn8Var != null) {
+            ewb ewbVar = ((vvb) bn8Var).d;
+            ewbVar.l1 = z;
+            ewbVar.U();
+        }
+    }
+
+    @Override // nsb
+    public final Bitmap getPlayingBitmap() {
+        return this.M.getPlayingBitmap();
     }
 }

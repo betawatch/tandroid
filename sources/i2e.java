@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class i2e extends z4e {
-    public static final i2e a = new i2e();
+public final /* synthetic */ class i2e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u2e b;
+    public final /* synthetic */ long c;
 
-    public final boolean equals(Object obj) {
-        return obj == this;
+    public /* synthetic */ i2e(u2e u2eVar, long j, byte b) {
+        this.a = b;
+        this.b = u2eVar;
+        this.c = j;
     }
 
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        u2e u2eVar = this.b;
+        switch (b) {
+            case 0:
+                u2eVar.c.put(j, 0);
+                u2eVar.getNotificationCenter().k(e38.z5, Long.valueOf(j), Boolean.FALSE);
+                break;
+            default:
+                u2eVar.o(0, j, false);
+                break;
+        }
     }
 }

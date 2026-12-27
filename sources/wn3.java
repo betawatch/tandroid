@@ -1,107 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn3 implements fv5 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ FrameLayout c;
+public final /* synthetic */ class wn3 implements RequestDelegate {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ a38 c;
     public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
+    public final /* synthetic */ Object g;
 
-    public /* synthetic */ wn3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = frameLayout;
-        this.d = obj;
+    public /* synthetic */ wn3(zp3 zp3Var, df dfVar, TLRPC.User user, TLRPC.Chat chat, long j, q3d q3dVar) {
+        this.c = zp3Var;
+        this.d = dfVar;
+        this.e = user;
+        this.f = chat;
+        this.b = j;
+        this.g = q3dVar;
     }
 
-    @Override // fv5
-    public final void a(txb txbVar, RectF rectF) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        txbVar.b = true;
-    }
-
-    @Override // fv5
-    public final void e(Canvas canvas, RectF rectF) {
-        Canvas canvas2;
-        RectF rectF2;
-        byte b = this.a;
-        Object obj = this.d;
-        FrameLayout frameLayout = this.c;
-        e eVar = this.b;
+        Object obj = this.g;
+        TLObject tLObject2 = this.f;
+        Object obj2 = this.d;
+        Object obj3 = this.e;
+        a38 a38Var = this.c;
         switch (b) {
             case 0:
-                eq3 eq3Var = (eq3) eVar;
-                xp3 xp3Var = (xp3) frameLayout;
-                PointF pointF = (PointF) obj;
-                lp3 lp3Var = eq3Var.G0;
-                int i = 0;
-                int alpha = lp3Var != null ? (int) (lp3Var.getAlpha() * 255.0f) : 0;
-                dq3[] dq3VarArr = eq3Var.i0;
-                int length = dq3VarArr.length;
-                while (i < length) {
-                    dq3 dq3Var = dq3VarArr[i];
-                    if (dq3Var != null && dq3Var.getVisibility() == 0 && dq3Var.getAlpha() > 0.0f) {
-                        float A3 = eq3Var.A3();
-                        if (dq3Var.J != null && A3 > 0.0f) {
-                            if (!r4d.b(dq3Var.a, xp3Var, pointF)) {
-                                break;
-                            } else {
-                                canvas.save();
-                                canvas.clipRect(rectF);
-                                canvas.translate(pointF.x, pointF.y);
-                                dq3Var.a.dispatchDraw(canvas);
-                                canvas.restore();
-                            }
-                        } else {
-                            aq3 aq3Var = dq3Var.a;
-                            canvas2 = canvas;
-                            rectF2 = rectF;
-                            un0.b(aq3Var, canvas2, rectF2, aq3Var, xp3Var, 255 - alpha);
-                            i++;
-                            canvas = canvas2;
-                            rectF = rectF2;
-                        }
+                an.h3(new in3((zp3) a38Var, (df) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (q3d) obj));
+                break;
+            case 1:
+                kq7 kq7Var = (kq7) a38Var;
+                Runnable runnable = (Runnable) obj2;
+                e eVar = (e) obj3;
+                s4d s4dVar = (s4d) tLObject2;
+                wp7 wp7Var = (wp7) obj;
+                if (tL_error != null) {
+                    an.h3(new dm7(kq7Var, tL_error, eVar, s4dVar, (byte) 3));
+                    if (wp7Var != null) {
+                        an.h3(new ao7(wp7Var, tL_error, (byte) 0));
+                        break;
                     }
-                    canvas2 = canvas;
-                    rectF2 = rectF;
-                    i++;
-                    canvas = canvas2;
-                    rectF = rectF2;
-                }
-                Canvas canvas3 = canvas;
-                RectF rectF3 = rectF;
-                lp3 lp3Var2 = eq3Var.G0;
-                if (lp3Var2 != null && lp3Var2.getVisibility() == 0 && eq3Var.G0.getAlpha() > 0.0f) {
-                    lp3 lp3Var3 = eq3Var.G0;
-                    un0.b(lp3Var3, canvas3, rectF3, lp3Var3, xp3Var, alpha);
+                } else {
+                    an.i3(new zn7(kq7Var, this.b, runnable, (byte) 0), 1000L);
                     break;
                 }
                 break;
             default:
-                mkb mkbVar = (mkb) eVar;
-                gf gfVar = (gf) obj;
-                njb njbVar = mkbVar.W;
-                if (njbVar != null) {
-                    un0.a(njbVar, canvas, rectF, njbVar, frameLayout);
-                }
-                vj1 vj1Var = mkbVar.m0;
-                if (vj1Var != null) {
-                    un9 un9Var = vj1Var.J;
-                    un0.a(un9Var, canvas, rectF, un9Var, frameLayout);
-                }
-                nm1 nm1Var = mkbVar.n0;
-                if (nm1Var != null && nm1Var.getParent() == mkbVar.l0 && mkbVar.n0.getVisibility() == 0) {
-                    mkbVar.n0.d(canvas, rectF, gfVar);
-                    break;
-                }
+                geb gebVar = (geb) a38Var;
+                gebVar.getClass();
+                an.h3(new in3(gebVar, (f31) obj3, (df) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
                 break;
         }
+    }
+
+    public /* synthetic */ wn3(kq7 kq7Var, long j, Runnable runnable, e eVar, s4d s4dVar, wp7 wp7Var) {
+        this.c = kq7Var;
+        this.b = j;
+        this.d = runnable;
+        this.e = eVar;
+        this.f = s4dVar;
+        this.g = wp7Var;
+    }
+
+    public /* synthetic */ wn3(geb gebVar, f31 f31Var, df dfVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
+        this.c = gebVar;
+        this.e = f31Var;
+        this.d = dfVar;
+        this.f = tL_starGiftUnique;
+        this.b = j;
+        this.g = charSequence;
     }
 }

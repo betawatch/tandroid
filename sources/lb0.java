@@ -1,69 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class lb0 extends g43 {
-    public final int a;
+public final class lb0 extends o43 {
+    public final long a;
     public final String b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int g;
-    public final String h;
-    public final String i;
+    public final nb0 c;
+    public final xb0 d;
+    public final yb0 e;
+    public final cc0 f;
 
-    public lb0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
-        this.a = i;
+    public lb0(long j, String str, nb0 nb0Var, xb0 xb0Var, yb0 yb0Var, cc0 cc0Var) {
+        this.a = j;
         this.b = str;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.g = i3;
-        this.h = str2;
-        this.i = str3;
+        this.c = nb0Var;
+        this.d = xb0Var;
+        this.e = yb0Var;
+        this.f = cc0Var;
+    }
+
+    public final kb0 a() {
+        kb0 kb0Var = new kb0();
+        kb0Var.b = this.a;
+        kb0Var.c = this.b;
+        kb0Var.d = this.c;
+        kb0Var.e = this.d;
+        kb0Var.f = this.e;
+        kb0Var.g = this.f;
+        kb0Var.a = (byte) 1;
+        return kb0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof g43) {
-            lb0 lb0Var = (lb0) ((g43) obj);
-            if (this.a == lb0Var.a && this.b.equals(lb0Var.b) && this.c == lb0Var.c && this.d == lb0Var.d && this.e == lb0Var.e && this.f == lb0Var.f && this.g == lb0Var.g && this.h.equals(lb0Var.h) && this.i.equals(lb0Var.i)) {
-                return true;
-            }
+        if (!(obj instanceof o43)) {
+            return false;
         }
-        return false;
+        lb0 lb0Var = (lb0) ((o43) obj);
+        if (this.a != lb0Var.a || !this.b.equals(lb0Var.b) || !this.c.equals(lb0Var.c) || !this.d.equals(lb0Var.d)) {
+            return false;
+        }
+        yb0 yb0Var = lb0Var.e;
+        yb0 yb0Var2 = this.e;
+        if (yb0Var2 == null) {
+            if (yb0Var != null) {
+                return false;
+            }
+        } else if (!yb0Var2.equals(yb0Var)) {
+            return false;
+        }
+        cc0 cc0Var = lb0Var.f;
+        cc0 cc0Var2 = this.f;
+        return cc0Var2 == null ? cc0Var == null : cc0Var2.equals(cc0Var);
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003;
-        long j = this.d;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.e;
-        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.f ? 1231 : 1237)) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+        long j = this.a;
+        int hashCode = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
+        yb0 yb0Var = this.e;
+        int hashCode2 = (hashCode ^ (yb0Var == null ? 0 : yb0Var.hashCode())) * 1000003;
+        cc0 cc0Var = this.f;
+        return hashCode2 ^ (cc0Var != null ? cc0Var.hashCode() : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", cores=");
-        sb.append(this.c);
-        sb.append(", ram=");
-        sb.append(this.d);
-        sb.append(", diskSpace=");
-        sb.append(this.e);
-        sb.append(", simulator=");
-        sb.append(this.f);
-        sb.append(", state=");
-        sb.append(this.g);
-        sb.append(", manufacturer=");
-        sb.append(this.h);
-        sb.append(", modelClass=");
-        return y50.k(sb, this.i, "}");
+        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
     }
 }

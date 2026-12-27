@@ -1,45 +1,36 @@
 // default package
 
-import java.util.HashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class nv6 extends dqd {
-    public final HashMap l;
-    public final HashMap m;
+public final class nv6 extends c4 {
+    public static final Parcelable.Creator<nv6> CREATOR = new ltg((byte) 3);
+    public int a;
+    public String b;
+    public double c;
+    public String d;
+    public long e;
+    public int f;
 
-    public nv6(nj0 nj0Var) {
-        super(new xy6(nj0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
-    }
-
-    @Override // nj0
-    public final u67 c(qc7 qc7Var, z63 z63Var, long j) {
-        return this.k.c(qc7Var, z63Var, j);
-    }
-
-    @Override // dqd, nj0
-    public final lbc h() {
-        return new mv6(((xy6) this.k).o, (byte) 0);
-    }
-
-    @Override // dqd, nj0
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // nj0
-    public final void o(u67 u67Var) {
-        this.k.o(u67Var);
-        qc7 qc7Var = (qc7) this.m.remove(u67Var);
-        if (qc7Var != null) {
-            this.l.remove(qc7Var);
-        }
-    }
-
-    @Override // dqd
-    public final qc7 z(qc7 qc7Var) {
-        return qc7Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        int i2 = this.a;
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        g6h.l(parcel, 3, this.b);
+        double d = this.c;
+        g6h.q(parcel, 4, 8);
+        parcel.writeDouble(d);
+        g6h.l(parcel, 5, this.d);
+        long j = this.e;
+        g6h.q(parcel, 6, 8);
+        parcel.writeLong(j);
+        int i3 = this.f;
+        g6h.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        g6h.s(parcel, r);
     }
 }

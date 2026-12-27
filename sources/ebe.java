@@ -1,132 +1,54 @@
 // default package
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class ebe extends v9e implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient ebe w;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ebe extends kv2 {
+    public final gva d;
+    public final Matrix e;
+    public final Matrix f;
 
-    public ebe(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
+    public ebe() {
+        super((byte) 3);
+        this.d = new gva(Shader.TileMode.CLAMP);
+        this.e = new Matrix();
+        this.f = new Matrix();
     }
 
-    public static jde E(Comparator comparator) {
-        if (lce.b == comparator) {
-            return jde.y;
-        }
-        l7e l7eVar = f9e.n;
-        return new jde(xce.w, comparator);
-    }
-
-    @Override // java.util.NavigableSet
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final ebe descendingSet() {
-        ebe ebeVar = this.w;
-        if (ebeVar == null) {
-            jde jdeVar = (jde) this;
-            Comparator reverseOrder = Collections.reverseOrder(jdeVar.s);
-            ebeVar = jdeVar.isEmpty() ? E(reverseOrder) : new jde(jdeVar.x.y(), reverseOrder);
-            this.w = ebeVar;
-            ebeVar.w = this;
-        }
-        return ebeVar;
-    }
-
-    @Override // java.util.NavigableSet
-    /* renamed from: D, reason: merged with bridge method [inline-methods] */
-    public final jde subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) > 0) {
-            qe8.d();
-            return null;
-        }
-        jde jdeVar = (jde) this;
-        jde H = jdeVar.H(jdeVar.G(obj, z), jdeVar.x.size());
-        return H.H(0, H.F(obj2, z2));
-    }
-
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return this.s;
-    }
-
-    @Override // java.util.SortedSet
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        jde jdeVar = (jde) this;
-        return jdeVar.H(0, jdeVar.F(obj, false));
-    }
-
-    @Override // java.util.SortedSet
-    public abstract Object last();
-
-    @Override // java.util.NavigableSet
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final /* bridge */ /* synthetic */ java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        jde jdeVar = (jde) this;
-        return jdeVar.H(jdeVar.G(obj, true), jdeVar.x.size());
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        jde jdeVar = (jde) this;
-        return jdeVar.H(0, jdeVar.F(obj, z));
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        jde jdeVar = (jde) this;
-        return jdeVar.H(jdeVar.G(obj, z), jdeVar.x.size());
+    @Override // y2f
+    public final void j0(Canvas canvas, m2f m2fVar) {
+        Bitmap bitmap = m2fVar.h;
+        Paint paint = (Paint) this.a;
+        paint.setAlpha(m2fVar.a);
+        canvas.save();
+        Matrix matrix = m2fVar.c;
+        canvas.concat(matrix);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        canvas.restore();
+        Bitmap d = m2fVar.d();
+        gva gvaVar = this.d;
+        gvaVar.c(d);
+        Matrix matrix2 = m2fVar.d;
+        Matrix matrix3 = this.f;
+        matrix2.invert(matrix3);
+        Matrix matrix4 = this.e;
+        matrix4.set(matrix);
+        matrix4.postConcat(matrix3);
+        BitmapShader bitmapShader = gvaVar.d;
+        bitmapShader.setLocalMatrix(matrix4);
+        Paint paint2 = (Paint) this.c;
+        paint2.setShader(bitmapShader);
+        Bitmap bitmap2 = m2fVar.k;
+        paint2.setAlpha(m2fVar.a);
+        canvas.save();
+        canvas.concat(matrix2);
+        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
+        canvas.restore();
     }
 }

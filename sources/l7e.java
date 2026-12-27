@@ -1,80 +1,40 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class l7e extends wtc implements ListIterator {
-    public final int b;
-    public int c;
-    public final f9e d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class l7e extends oo9 {
+    public final /* synthetic */ a8e i3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l7e(f9e f9eVar, int i) {
-        super((byte) 10);
-        int size = f9eVar.size();
-        if (i < 0 || i > size) {
-            fv3.g(nsf.c(i, size, "index"));
-            throw null;
+    public l7e(a8e a8eVar, Context context) {
+        super(context, null);
+        this.i3 = a8eVar;
+    }
+
+    @Override // oo9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            a8e a8eVar = this.i3;
+            if (y < a8eVar.C0(true) - getTop()) {
+                a8eVar.dismiss();
+                return true;
+            }
         }
-        this.b = size;
-        this.c = i;
-        this.d = f9eVar;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            bf5.n();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            bf5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
     }
 }

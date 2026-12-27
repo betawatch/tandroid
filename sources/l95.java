@@ -1,19 +1,11 @@
 // default package
 
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public interface l95 {
-    s95 B(int i, int i2, int i3);
+    void C();
 
-    EGLSurface D(EGLContext eGLContext, EGLDisplay eGLDisplay);
+    void M(o95 o95Var);
 
-    void N(EGLDisplay eGLDisplay);
-
-    EGLContext n(EGLDisplay eGLDisplay, int i, int[] iArr);
-
-    EGLSurface s(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
+    void N0();
 }

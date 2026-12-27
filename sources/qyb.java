@@ -1,42 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.List;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class qyb implements oyb {
-    public static final f70 d = new f70(7);
-    public final Object a = new Object();
-    public volatile oyb b;
-    public Object c;
+public abstract class qyb extends ve3 implements jyb {
+    public jyb a;
+    public long b;
 
-    public qyb(oyb oybVar) {
-        this.b = oybVar;
+    @Override // jyb
+    public final List C(long j) {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.C(j - this.b);
     }
 
-    @Override // oyb
-    public final Object get() {
-        oyb oybVar = this.b;
-        f70 f70Var = d;
-        if (oybVar != f70Var) {
-            synchronized (this.a) {
-                if (this.b != f70Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = f70Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
+    @Override // jyb
+    public final int Q() {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.Q();
     }
 
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    @Override // ve3, q31
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
+
+    @Override // jyb
+    public final int d(long j) {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.d(j - this.b);
+    }
+
+    @Override // jyb
+    public final long u(int i) {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.u(i) + this.b;
     }
 }

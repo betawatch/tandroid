@@ -8,9 +8,8 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tlgen.TLMethod_aicompose_setChatStyle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public abstract class sd {
     public static final LongSparseArray a = new LongSparseArray();
@@ -20,7 +19,7 @@ public abstract class sd {
         if (inputAiComposeTone == null) {
             return null;
         }
-        ArrayList arrayList = cq7.w1(i).U1().b;
+        ArrayList arrayList = kq7.w1(i).U1().b;
         int size = arrayList.size();
         int i2 = 0;
         while (i2 < size) {
@@ -45,34 +44,34 @@ public abstract class sd {
         if (j == 0) {
             return null;
         }
-        if (!im3.B(j)) {
-            i57 e0 = i57.e0(i);
+        if (!dm3.B(j)) {
+            q57 e0 = q57.e0(i);
             e0.l();
-            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) e0.u1.f(j);
-            if (inputaicomposestyle != null) {
+            q3c q3cVar = (q3c) e0.u1.f(j);
+            if (q3cVar != null) {
                 rd rdVar2 = new rd();
-                rdVar2.c = TextUtils.isEmpty(inputaicomposestyle.to_lang) ? null : inputaicomposestyle.to_lang;
-                TL_aicompose.InputAiComposeTone d = d(inputaicomposestyle.tone);
+                rdVar2.c = TextUtils.isEmpty(q3cVar.to_lang) ? null : q3cVar.to_lang;
+                TL_aicompose.InputAiComposeTone d = d(q3cVar.tone);
                 rdVar2.d = d;
-                rdVar2.b = inputaicomposestyle.emojify;
+                rdVar2.b = q3cVar.emojify;
                 rdVar2.f = rdVar2.c == null ? 1 : 0;
                 TL_aicompose.AiComposeTone a2 = a(i, d);
                 String str = (a2 == null || TextUtils.isEmpty(a2.title)) ? null : a2.title;
                 String str2 = rdVar2.c;
                 if (str2 != null) {
-                    String B0 = onc.B0(onc.G0(str2, null, null));
+                    String B0 = a8e.B0(a8e.G0(str2, null, null));
                     if (str != null) {
-                        B0 = jz6.n(str, " ", B0);
+                        B0 = qz6.n(str, " ", B0);
                     }
                     rdVar2.e = B0;
                 } else {
                     if (str == null) {
-                        str = uo6.M0(2131754960, null);
+                        str = qo6.M0(2131754960, null);
                     }
                     rdVar2.e = str;
                 }
                 if (rdVar2.b) {
-                    rdVar2.e = y50.k(new StringBuilder(), rdVar2.e, " + Emoji");
+                    rdVar2.e = w50.k(new StringBuilder(), rdVar2.e, " + Emoji");
                 }
                 return rdVar2;
             }
@@ -110,7 +109,7 @@ public abstract class sd {
         if (rdVar == null) {
             return null;
         }
-        if (rdVar.a || im3.B(j)) {
+        if (rdVar.a || dm3.B(j)) {
             return rdVar;
         }
         return null;
@@ -128,10 +127,10 @@ public abstract class sd {
     }
 
     public static void e(int i, long j, rd rdVar) {
-        TL_aicompose.inputAiComposeStyle inputaicomposestyle;
+        q3c q3cVar;
         if (j != 0) {
             byte b2 = 0;
-            boolean z = rdVar != null && (rdVar.a || im3.B(j));
+            boolean z = rdVar != null && (rdVar.a || dm3.B(j));
             rd rdVar2 = z ? rdVar : null;
             LongSparseArray longSparseArray = a;
             LongSparseArray longSparseArray2 = b;
@@ -166,33 +165,33 @@ public abstract class sd {
                     serializedData.cleanup();
                 }
             }
-            if (im3.B(j)) {
+            if (dm3.B(j)) {
                 return;
             }
-            i57 e0 = i57.e0(i);
+            q57 e0 = q57.e0(i);
             if (rdVar == null || z) {
-                inputaicomposestyle = null;
+                q3cVar = null;
             } else {
-                inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
-                inputaicomposestyle.tone = d(rdVar.d);
-                inputaicomposestyle.to_lang = TextUtils.isEmpty(rdVar.c) ? null : rdVar.c;
-                inputaicomposestyle.emojify = rdVar.b;
+                q3cVar = new q3c();
+                q3cVar.tone = d(rdVar.d);
+                q3cVar.to_lang = TextUtils.isEmpty(rdVar.c) ? null : rdVar.c;
+                q3cVar.emojify = rdVar.b;
             }
-            if (im3.B(j)) {
+            if (dm3.B(j)) {
                 return;
             }
             TLRPC.InputPeer n1 = e0.getMessagesController().n1(j);
             e0.l();
-            TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) e0.u1.f(j);
-            TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = i57.B0(inputaicomposestyle) ? null : inputaicomposestyle;
-            if (i57.k(inputaicomposestyle2, inputaicomposestyle3)) {
+            q3c q3cVar2 = (q3c) e0.u1.f(j);
+            q3c q3cVar3 = q57.B0(q3cVar) ? null : q3cVar;
+            if (q57.k(q3cVar2, q3cVar3)) {
                 return;
             }
-            e0.H1(j, inputaicomposestyle3);
-            TLMethod_aicompose_setChatStyle tLMethod_aicompose_setChatStyle = new TLMethod_aicompose_setChatStyle();
-            tLMethod_aicompose_setChatStyle.peer = n1;
-            tLMethod_aicompose_setChatStyle.style = inputaicomposestyle3;
-            e0.getConnectionsManager().sendRequestTyped(tLMethod_aicompose_setChatStyle, new oc(b2), new js3(e0, j, inputaicomposestyle3, inputaicomposestyle2));
+            e0.H1(j, q3cVar3);
+            dwc dwcVar = new dwc();
+            dwcVar.peer = n1;
+            dwcVar.style = q3cVar3;
+            e0.getConnectionsManager().sendRequestTyped(dwcVar, new oc(b2), new fs3(e0, j, q3cVar3, q3cVar2));
         }
     }
 }

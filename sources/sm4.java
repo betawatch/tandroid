@@ -1,76 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sm4 extends FrameLayout implements w6c {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+public final /* synthetic */ class sm4 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public sm4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(d7c.v0(null, d7c.xi, false));
+    public /* synthetic */ sm4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - cn.Y1(this.d, 0, cn.M(4.0f)), getMeasuredHeight());
-        a(cn.M(8.0f), cn.Y1(this.d, 0, cn.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + cn.Y1(this.d, 0, cn.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(cn.Y1(this.d, 0, cn.M(8.0f)), cn.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        try {
-            this.a.setColor(d7c.v0(null, d7c.xi, false));
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                an.x1(editTextBoldCursor);
+                break;
+            case 1:
+                an.x1(editTextBoldCursor);
+                break;
+            case 2:
+                an.x1(editTextBoldCursor);
+                break;
+            default:
+                an.x1(editTextBoldCursor);
+                break;
         }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

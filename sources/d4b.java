@@ -1,28 +1,15 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
 public final class d4b {
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
-    public final Drawable b;
-    public final Drawable c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+    public final long a;
+    public final TL_account.inputSimBindDiagnosticEvent b;
 
-    public d4b(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
-        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
-        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
-        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
+    public d4b(long j, TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
+        this.a = j;
+        this.b = inputsimbinddiagnosticevent;
     }
 }

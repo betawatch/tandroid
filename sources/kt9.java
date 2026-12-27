@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kt9 extends rn {
-    @Override // rn, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
+public final class kt9 {
+    public final boolean a;
+    public final CharSequence b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public kt9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
     }
 
-    @Override // rn, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
+    public static kt9 a(CharSequence charSequence) {
+        return new kt9(0, charSequence);
     }
 }

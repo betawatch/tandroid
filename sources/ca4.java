@@ -2,77 +2,56 @@
 
 import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ca4 extends ptc {
-    public final /* synthetic */ byte q3;
+public final class ca4 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public y94 f;
+    public kr0 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ca4(Context context, int i, int i2, boolean z, vwc vwcVar, axc axcVar, bxc bxcVar, z6c z6cVar, int i3, int i4) {
-        super(context, i, i2, z, vwcVar, axcVar, bxcVar, z6cVar, i3, i4);
-        this.q3 = (byte) 4;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new sk2(this, (byte) 15));
+        this.simpleActionBar.setTitle(qo6.M0(2131743430, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        y94 y94Var = new y94(this, new hc2(this, (byte) 27), new ux3((Object) this, (byte) 9), null);
+        this.f = y94Var;
+        y94Var.z1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, tzg.e(-1, -1, e38.D1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    @Override // un9
-    public final boolean C1(View view) {
-        switch (this.q3) {
-            case 4:
-                if (view instanceof amc) {
-                    amc amcVar = (amc) view;
-                    if (amcVar.N > 0.0f || amcVar.Q.d()) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.C1(view);
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final oo9 getListViewForSimpleGlass() {
+        return this.f;
     }
 
-    @Override // un9
-    public final Integer d1(int i) {
-        switch (this.q3) {
-            case 0:
-                yrc G = this.j3.G(i);
-                if (G != null && G.d == 2) {
-                    break;
-                } else {
-                    break;
-                }
-                break;
-        }
-        return super.d1(i);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.q3) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().O0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ca4(Context context, int i, int i2, boolean z, vwc vwcVar, axc axcVar, bxc bxcVar, z6c z6cVar, byte b) {
-        super(context, i, i2, z, vwcVar, axcVar, bxcVar, z6cVar);
-        this.q3 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ca4(e eVar, vwc vwcVar, axc axcVar, bxc bxcVar) {
-        super(eVar, vwcVar, axcVar, bxcVar);
-        this.q3 = (byte) 0;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

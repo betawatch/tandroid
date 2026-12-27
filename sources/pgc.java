@@ -1,44 +1,23 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pgc extends tn9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public ogc e;
-    public int f;
-    public final /* synthetic */ qgc h;
+public enum pgc implements TLEnum {
+    a(1438248251),
+    b(253279603),
+    c(887385256);
 
-    public pgc(qgc qgcVar) {
-        this.h = qgcVar;
+    private final int constructor;
+
+    pgc(int i) {
+        this.constructor = i;
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return true;
-    }
-
-    @Override // zn9
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        ip5 ip5Var = (ip5) vo9Var.a;
-        ip5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
-        ip5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        return new en9(new ip5(viewGroup.getContext(), 1, 0, false));
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

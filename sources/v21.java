@@ -1,26 +1,43 @@
 // default package
 
-import j$.util.function.BiFunction$-CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class v21 implements BiFunction {
+public final /* synthetic */ class v21 implements VideoSink {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public final /* synthetic */ BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$-CC.$default$andThen(this, function);
+    public /* synthetic */ v21(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.util.function.BiFunction
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+                w21 w21Var = (w21) obj;
+                VideoSink incomingVideoSink = w21Var.v.a.getIncomingVideoSink(w21Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    break;
+                }
+                break;
+            case 1:
+                Iterator it = ((m9a) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                break;
             default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                break;
         }
     }
 }

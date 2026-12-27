@@ -1,51 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class k26 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ww8 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ t31 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ zq9 e;
-    public final /* synthetic */ l26 f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class k26 extends InputConnectionWrapper {
+    public final /* synthetic */ m26 a;
 
-    public k26(l26 l26Var, ww8 ww8Var, float f, t31 t31Var, boolean z, zq9 zq9Var) {
-        this.f = l26Var;
-        this.a = ww8Var;
-        this.b = f;
-        this.c = t31Var;
-        this.d = z;
-        this.e = zq9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k26(InputConnection inputConnection, m26 m26Var) {
+        super(inputConnection, false);
+        this.a = m26Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        er9 er9Var;
-        l26 l26Var = this.f;
-        l26Var.x = null;
-        fh8 fh8Var = new fh8(new ww8[]{this.a});
-        fr9 fr9Var = l26Var.a;
-        int currentColor = fr9Var.getCurrentColor();
-        float f = this.b * 1.0f;
-        fh8Var.c = currentColor;
-        fh8Var.d = f;
-        t31 t31Var = this.c;
-        fh8Var.e = t31Var;
-        t31Var.getClass();
-        int currentColor2 = t31Var instanceof p31 ? -1 : fr9Var.getCurrentColor();
-        hd8 painting = fr9Var.getPainting();
-        boolean z = this.d;
-        painting.c(fh8Var, currentColor2, z, null);
-        if (z && (er9Var = fr9Var.a) != null) {
-            er9Var.j0();
+    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
+        hk3 hk3Var = null;
+        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
+            hk3Var = new hk3((Object) new n26(inputContentInfo), (byte) 16);
         }
-        zq9 zq9Var = this.e;
-        if (zq9Var != null) {
-            zq9Var.run();
+        if (this.a.b(hk3Var, i, bundle)) {
+            return true;
         }
+        return super.commitContent(inputContentInfo, i, bundle);
     }
 }

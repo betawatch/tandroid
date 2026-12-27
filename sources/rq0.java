@@ -1,57 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rq0 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yq0 b;
+public final /* synthetic */ class rq0 implements qhe {
+    public final /* synthetic */ vq0 a;
+    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
 
-    public /* synthetic */ rq0(yq0 yq0Var, byte b) {
-        this.a = b;
-        this.b = yq0Var;
+    public /* synthetic */ rq0(vq0 vq0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.a = vq0Var;
+        this.b = tL_prepaidStarsGiveaway;
+        this.c = j;
+        this.d = j2;
+        this.e = prepaidGiveaway;
     }
 
-    @Override // cxc
+    @Override // qhe
     public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        yq0 yq0Var = this.b;
-        switch (b) {
-            case 0:
-                yq0Var.dismiss();
-                cn.h3(new pq0(yq0Var, (byte) 2), 220L);
-                break;
-            case 1:
-                yq0Var.k2.b(false);
-                wp0.j(yq0Var.getContext(), (TLRPC.TL_error) obj);
-                break;
-            case 2:
-                yq0Var.h2 = yq0Var.S1.indexOf(Integer.valueOf(((TLRPC.TL_premiumGiftCodeOption) obj).users));
-                yq0Var.b1(true, true);
-                yq0Var.a1(true);
-                break;
-            case 3:
-                yq0Var.dismiss();
-                cn.h3(new pq0(yq0Var, b2), 220L);
-                break;
-            case 4:
-                yq0Var.k2.b(false);
-                wp0.j(yq0Var.getContext(), (TLRPC.TL_error) obj);
-                break;
-            case 5:
-                ArrayList arrayList = yq0Var.Z1;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                yq0Var.b1(true, true);
-                break;
-            default:
-                yq0Var.k2.b(false);
-                wp0.j(yq0Var.getContext(), (TLRPC.TL_error) obj);
-                break;
+        vq0 vq0Var = this.a;
+        vq0Var.dismiss();
+        if (this.b == null) {
+            an.i3(new y20(vq0Var, this.e, (byte) 16), 220L);
+            return;
+        }
+        e T = LaunchActivity.T();
+        if (T != null) {
+            rx1 ra = rx1.ra(this.c);
+            ra.whenFullyVisible(new sq0(ra, this.d, (byte) 0));
+            T.presentFragment(ra);
         }
     }
 }

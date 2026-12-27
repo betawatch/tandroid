@@ -1,71 +1,7 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.io.Serializable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ey2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Serializable e;
-    public final /* synthetic */ Object f;
-
-    public /* synthetic */ ey2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = serializable;
-        this.f = obj;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) obj2, (String) obj);
-                break;
-            default:
-                Bitmap[] bitmapArr = (Bitmap[]) obj2;
-                cxc cxcVar = (cxc) obj;
-                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                Path path = new Path();
-                RectF rectF = new RectF();
-                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
-                float f = i;
-                path.addRoundRect(rectF, f, f, Path.Direction.CW);
-                canvas.clipPath(path);
-                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
-                    if (bitmapArr[i4] != null) {
-                        canvas.save();
-                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
-                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
-                        canvas.scale(max, max);
-                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
-                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
-                        canvas.restore();
-                        cn.A2(bitmapArr[i4]);
-                    }
-                }
-                Utilities.stackBlurBitmap(createBitmap, 1);
-                cn.g3(new vk8(cxcVar, createBitmap, (byte) 22));
-                break;
-        }
-    }
+public interface ey2 {
+    void e(yk0 yk0Var);
 }

@@ -1,34 +1,20 @@
 // default package
 
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.View;
-import android.widget.ImageButton;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class l87 extends j87 {
-    public final int A;
-    public final /* synthetic */ p87 B;
-    public final TextView z;
+public final class l87 {
+    public final Object a;
+    public final byte b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public l87(p87 p87Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
-        this.B = p87Var;
-        r87 r87Var = p87Var.x;
-        this.z = (TextView) view.findViewById(R.id.mr_group_volume_route_name);
-        Resources resources = r87Var.H.getResources();
-        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-        TypedValue typedValue = new TypedValue();
-        resources.getValue(R.dimen.mr_dynamic_volume_group_list_item_height, typedValue, true);
-        this.A = (int) typedValue.getDimension(displayMetrics);
+    public l87(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof l97) {
+            this.b = (byte) 2;
+        } else {
+            lf8.d();
+            throw null;
+        }
     }
 }

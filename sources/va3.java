@@ -1,27 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class va3 {
-    public final eh9 a;
-    public final boolean b;
+public final class va3 extends ji8 {
+    public final /* synthetic */ byte c;
+    public final float d;
 
-    public va3(eh9 eh9Var, boolean z) {
-        this.a = eh9Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof va3) {
-            va3 va3Var = (va3) obj;
-            if (va3Var.a.equals(this.a) && va3Var.b == this.b) {
-                return true;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public va3(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
+        switch (b) {
+            case 1:
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
+                break;
+            default:
+                this.d = Math.max(f, 0.0f);
+                break;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    @Override // ji8
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
+        }
     }
 }

@@ -1,20 +1,17 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class e9c extends AnimatorListenerAdapter {
-    public final /* synthetic */ y9c a;
-
-    public e9c(y9c y9cVar) {
-        this.a = y9cVar;
+public final class e9c extends z8c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starGiftAttributeRarityUncommon";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        y9c y9cVar = this.a;
-        y9cVar.O0[y9cVar.b1 != null ? (char) 0 : (char) 2].setVisibility(4);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-607231095);
     }
 }

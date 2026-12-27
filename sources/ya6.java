@@ -1,27 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ya6 implements my2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fs8 b;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ ya6(fs8 fs8Var, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ya6 implements fz3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ ya6(FrameLayout frameLayout, boolean z, byte b) {
         this.a = b;
-        this.b = fs8Var;
+        this.b = frameLayout;
+        this.c = z;
     }
 
-    @Override // my2
-    public final void accept(Object obj) {
+    @Override // fz3
+    public final void a(z8b z8bVar, boolean z, float f, float f2) {
         byte b = this.a;
-        fs8 fs8Var = this.b;
-        Integer num = (Integer) obj;
+        boolean z2 = this.c;
+        FrameLayout frameLayout = this.b;
         switch (b) {
             case 0:
-                fs8Var.h0(num);
+                rb6 rb6Var = (rb6) frameLayout;
+                lc8 lc8Var = rb6Var.Z0;
+                if (z8bVar == rb6Var.k1) {
+                    rb6Var.k1 = null;
+                    if (!z2) {
+                        lc8Var.setVisibility(8);
+                    }
+                    lc8Var.setMaskProvider(null);
+                    break;
+                }
+                break;
+            case 1:
+                rb6 rb6Var2 = (rb6) frameLayout;
+                db6 db6Var = rb6Var2.l1;
+                if (z8bVar == rb6Var2.r1) {
+                    rb6Var2.r1 = null;
+                    if (!z2) {
+                        db6Var.setVisibility(8);
+                        rn8.e(rb6Var2.u1).g();
+                        db6Var.getAdapter().f();
+                        break;
+                    }
+                }
                 break;
             default:
-                fs8Var.g0(num);
+                df7 df7Var = (df7) frameLayout;
+                if (!z) {
+                    df7Var.P = null;
+                    df7Var.setVisibility(z2 ? 8 : 0);
+                    if (df7Var.S && z2) {
+                        df7Var.S = false;
+                        df7Var.b.setLayoutManager(df7Var.getNeededLayoutManager());
+                        df7Var.N = true;
+                        df7Var.o(true);
+                        break;
+                    }
+                }
                 break;
         }
     }

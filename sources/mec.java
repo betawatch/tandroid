@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum mec extends hgc {
-    public mec() {
-        super("ScriptDataDoubleEscaped", 28);
+public final class mec extends x9c {
+    public long channel_id;
+    public int read_max_id;
+    public TLRPC.Peer saved_peer_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateReadMonoForumInbox";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char i = mn1Var.i();
-        if (i == 0) {
-            rdcVar.m(this);
-            mn1Var.a();
-            rdcVar.f((char) 65533);
-        } else if (i == '-') {
-            rdcVar.f(i);
-            rdcVar.a(hgc.W);
-        } else if (i == '<') {
-            rdcVar.f(i);
-            rdcVar.a(hgc.Y);
-        } else if (i != 65535) {
-            rdcVar.h(mn1Var.g('-', '<', 0));
-        } else {
-            rdcVar.l(this);
-            rdcVar.c = hgc.a;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.saved_peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.read_max_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2008081266);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.saved_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.read_max_id);
     }
 }

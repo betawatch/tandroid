@@ -1,84 +1,93 @@
 // default package
 
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class e40 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f40 b;
+public final class e40 extends tj9 {
+    public final /* synthetic */ y40 H;
+    public float r;
+    public float s;
+    public boolean w;
+    public final o1 x;
+    public final /* synthetic */ float y;
 
-    public /* synthetic */ e40(f40 f40Var, byte b) {
-        this.a = b;
-        this.b = f40Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e40(y40 y40Var, Activity activity, float f) {
+        super(activity);
+        this.H = y40Var;
+        this.y = f;
+        this.x = new o1(this, (byte) 4);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f40 f40Var = this.b;
-        switch (b) {
-            case 0:
-                int i = f40Var.w + 1;
-                f40Var.w = i;
-                if (i != 1) {
-                    if (i == 2) {
-                        cn.h3(this, 2000L);
-                        break;
-                    }
-                } else {
-                    a50 a50Var = f40Var.L;
-                    a50Var.z2 = -1;
-                    a50Var.A2 = MediaController.x().y0.b0;
-                    f40Var.x = System.currentTimeMillis();
-                    cn.h3(this, 2000L);
-                    cn.g3(f40Var.I);
-                    break;
-                }
-                break;
-            default:
-                a50 a50Var2 = f40Var.L;
-                a1d a1dVar = MediaController.x().m0;
-                long U = a1dVar == null ? 0L : a1dVar.U();
-                if (U != 0 && U != -9223372036854775807L) {
-                    float f = a50Var2.A2;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    long j = currentTimeMillis - f40Var.x;
-                    f40Var.x = currentTimeMillis;
-                    long j2 = currentTimeMillis - f40Var.y;
-                    int i2 = f40Var.w;
-                    float f2 = ((long) ((f * r2) - (j * (i2 == 1 ? 3L : i2 == 2 ? 6L : 12L)))) / U;
-                    if (f2 < 0.0f) {
-                        f2 = 0.0f;
-                    }
-                    a50Var2.A2 = f2;
-                    qh7 qh7Var = MediaController.x().y0;
-                    if (qh7Var != null && qh7Var.U3()) {
-                        a50Var2.S0(qh7Var, false);
-                    }
-                    if (a50Var2.z2 == -1 && f40Var.w > 0) {
-                        if (j2 > 200 || a50Var2.A2 == 0.0f) {
-                            f40Var.y = currentTimeMillis;
-                            if (a50Var2.A2 == 0.0f) {
-                                MediaController.x().f0(MediaController.x().y0, 0.0f);
-                                a1d a1dVar2 = MediaController.x().m0;
-                                if (a1dVar2 != null) {
-                                    a1dVar2.f0();
-                                }
-                            } else {
-                                MediaController.x().f0(MediaController.x().y0, f2);
-                            }
-                        }
-                        if (f40Var.w > 0 && a50Var2.A2 > 0.0f) {
-                            cn.h3(f40Var.I, 16L);
-                            break;
-                        }
-                    }
-                } else {
-                    f40Var.x = System.currentTimeMillis();
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
+    
+        if (r5 != 3) goto L19;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        y40 y40Var = this.H;
+        e40 e40Var = y40Var.D1;
+        if (y40Var.L1.x || y40Var.z2 == -1) {
+            return false;
         }
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        int action = motionEvent.getAction();
+        o1 o1Var = this.x;
+        if (action == 0) {
+            this.w = false;
+            this.r = rawX;
+            this.s = rawY;
+            an.i3(o1Var, 300L);
+            if (getBackground() != null) {
+                getBackground().setHotspot(this.r, this.s);
+            }
+            setPressed(true);
+            return true;
+        }
+        if (action != 1) {
+            if (action == 2) {
+                float f = rawX - this.r;
+                float f2 = rawY - this.s;
+                float f3 = (f2 * f2) + (f * f);
+                float f4 = this.y;
+                if (f3 > f4 * f4 && !this.w) {
+                    an.r(o1Var);
+                    setPressed(false);
+                }
+            }
+            return true;
+        }
+        if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
+            MediaController.x().S(false);
+            e40Var.setProgress(0.0f);
+            e40Var.d();
+        }
+        an.r(o1Var);
+        if (y40Var.B2 > 0) {
+            MediaController.x().k0(true, 1.0f);
+            if (MediaController.x().G()) {
+                y40Var.D2 = 0L;
+                y40Var.G2.run();
+            }
+        }
+        y40Var.z2 = 0;
+        setPressed(false);
+        y40Var.B2 = 0;
+        y40Var.A2 = -1.0f;
+        return true;
     }
 }

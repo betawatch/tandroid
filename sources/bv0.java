@@ -1,85 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bv0 implements ao1 {
-    @Override // ao1
-    public final boolean X0(do1 do1Var, float f, float f2) {
-        return false;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bv0 extends zp3 {
+    public final /* synthetic */ o M4;
+    public final /* synthetic */ dv0 N4;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bv0(dv0 dv0Var, Bundle bundle, o oVar) {
+        super(bundle);
+        this.N4 = dv0Var;
+        this.M4 = oVar;
     }
 
-    @Override // ao1
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // ao1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // ao1
-    public final boolean f() {
+    @Override // zp3
+    public final boolean l3() {
         return true;
     }
 
-    @Override // ao1
-    public final e x() {
-        return null;
-    }
-
-    @Override // ao1
-    public final void A0(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // ao1
-    public final void l(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void p0(long j) {
-    }
-
-    @Override // ao1
-    public final void r(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void t0(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void y0(do1 do1Var) {
-    }
-
-    @Override // ao1
-    public final void L(do1 do1Var, int i) {
-    }
-
-    @Override // ao1
-    public final void n(do1 do1Var, String str) {
-    }
-
-    @Override // ao1
-    public final void C0(yd2 yd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // ao1
-    public final void M0(do1 do1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // ao1
-    public final void p(do1 do1Var, int i, int i2) {
-    }
-
-    @Override // ao1
-    public final void K(do1 do1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // zp3, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        dv0 dv0Var = this.N4;
+        if (dv0Var.W1) {
+            return;
+        }
+        dv0Var.W1 = true;
+        this.M4.a("USER_DECLINED", null);
     }
 }

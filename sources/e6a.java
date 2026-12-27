@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
 public final class e6a {
     public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+    public final int b;
+    public final int c;
+    public final byte d;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public e6a(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public e6a(int i, int i2, int i3, int i4) {
         this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-    }
-
-    public final boolean a() {
-        return this.a == 3 && !this.f;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

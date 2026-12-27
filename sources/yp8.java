@@ -1,88 +1,65 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import java.util.AbstractList;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yp8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
-    public final /* synthetic */ dt8 c;
+public final class yp8 implements to8 {
+    public final /* synthetic */ ma2 a;
 
-    public /* synthetic */ yp8(PhotoViewer photoViewer, dt8 dt8Var, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = dt8Var;
+    public yp8(ma2 ma2Var) {
+        this.a = ma2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        rya ryaVar;
-        AbstractList abstractList;
-        AbstractList abstractList2;
-        byte b = this.a;
-        dt8 dt8Var = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.l0.setImageBitmap(null);
-                if (dt8Var != null && !cn.S1() && (ryaVar = dt8Var.m) != null) {
-                    ryaVar.setImageBitmap(null);
-                }
-                try {
-                    if (photoViewer.k0.getParent() != null) {
-                        ((WindowManager) photoViewer.H.getSystemService("window")).removeView(photoViewer.k0);
-                        photoViewer.b1();
-                        break;
-                    }
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.r4 = null;
-                photoViewer.i0.setLayerType(0, null);
-                photoViewer.p4 = (byte) 0;
-                photoViewer.I0();
-                photoViewer.d1(dt8Var);
-                MediaController.x().D0();
-                if (photoViewer.F7 && !photoViewer.G7 && (abstractList = photoViewer.j7) != null && !(abstractList instanceof h35)) {
-                    for (Object obj : abstractList) {
-                        if (obj instanceof l17) {
-                            ((l17) obj).g();
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.r4 = null;
-                ys8 ys8Var = photoViewer.i0;
-                if (ys8Var != null) {
-                    ys8Var.setLayerType(0, null);
-                    photoViewer.p4 = (byte) 0;
-                    photoViewer.d1(dt8Var);
-                    photoViewer.i0.setScaleX(1.0f);
-                    photoViewer.i0.setScaleY(1.0f);
-                    MediaController.x().D0();
-                    if (photoViewer.F7 && !photoViewer.G7 && (abstractList2 = photoViewer.j7) != null && !(abstractList2 instanceof h35)) {
-                        for (Object obj2 : abstractList2) {
-                            if (obj2 instanceof l17) {
-                                ((l17) obj2).g();
-                            }
-                        }
-                        break;
-                    }
-                }
-                break;
+    public final void a() {
+        rx1 rx1Var;
+        TLRPC.Chat chat;
+        bq8 bq8Var = (bq8) this.a.e;
+        if (!bq8Var.M || (rx1Var = bq8Var.Y) == null || (chat = rx1Var.e) == null || yg2.N(chat) || !chat.slowmode_enabled || bq8Var.a0 == 2) {
+            return;
         }
+        dl.r0(bq8Var, qo6.M0(2131744837, null), qo6.M0(2131744830, null), null);
+        if (bq8Var.a0 == 1) {
+            bq8Var.a0 = (byte) 2;
+        }
+    }
+
+    @Override // to8
+    public final void c(uo8 uo8Var) {
+        boolean z;
+        int intValue = ((Integer) uo8Var.getTag()).intValue();
+        bq8 bq8Var = (bq8) this.a.e;
+        j17 j17Var = bq8Var.N;
+        int i = -1;
+        if (j17Var != null) {
+            t17 t17Var = (t17) j17Var.e.get(intValue);
+            boolean containsKey = bq8Var.b.containsKey(Integer.valueOf(t17Var.C));
+            z = !containsKey;
+            if (!containsKey && bq8Var.L > 0 && bq8Var.b.size() >= bq8Var.L) {
+                a();
+                return;
+            }
+            if (bq8Var.e && !containsKey) {
+                i = bq8Var.c.size();
+            }
+            uo8Var.e(i, z, true);
+            bq8Var.j0(intValue, t17Var);
+        } else {
+            an.x1(bq8Var.getParentActivity().getCurrentFocus());
+            x17 x17Var = (x17) bq8Var.f.get(intValue);
+            boolean containsKey2 = bq8Var.b.containsKey(x17Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && bq8Var.L > 0 && bq8Var.b.size() >= bq8Var.L) {
+                a();
+                return;
+            }
+            if (bq8Var.e && !containsKey2) {
+                i = bq8Var.c.size();
+            }
+            uo8Var.e(i, z, true);
+            bq8Var.j0(intValue, x17Var);
+        }
+        bq8Var.v0(z ? 1 : 2);
+        bq8Var.w0.u();
     }
 }

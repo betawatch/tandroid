@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class fde implements k68 {
-    public static final fde a = new fde();
+import android.view.View;
 
-    static {
-        bxb.w(bxb.p(uzd.class, new nyd(1)));
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fde implements qhe {
+    public final /* synthetic */ byte a;
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // qhe
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                View view = (View) obj;
+                if (view instanceof l4e) {
+                    ((l4e) view).a(true);
+                    break;
+                }
+                break;
         }
-        throw null;
     }
 }

@@ -1,39 +1,22 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.concurrent.ScheduledFuture;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tv3 extends nba {
-    public static final /* synthetic */ long f = ez.a.objectFieldOffset(tv3.class.getDeclaredField("_decision$volatile"));
-    private volatile /* synthetic */ int _decision$volatile;
+public final class tv3 implements uv3 {
+    public final ScheduledFuture a;
 
-    @Override // nba, s86
-    public final void f(Object obj) {
-        g(obj);
+    public tv3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
     }
 
-    @Override // nba, s86
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    nrc.c(fdf.a(this.e), s0f.a(obj));
-                    return;
-                } else {
-                    qac.g("Already resumed");
-                    return;
-                }
-            }
-            tv3 tv3Var = this;
-            if (unsafe.compareAndSwapInt(tv3Var, j, 0, 2)) {
-                return;
-            } else {
-                this = tv3Var;
-            }
-        }
+    @Override // uv3
+    public final void dispose() {
+        this.a.cancel(false);
+    }
+
+    public final String toString() {
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

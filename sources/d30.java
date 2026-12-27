@@ -1,31 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class d30 {
-    public static final d30 d = new c30().a();
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-
-    public d30(c30 c30Var) {
-        this.a = c30Var.a;
-        this.b = c30Var.b;
-        this.c = c30Var.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || d30.class != obj.getClass()) {
-            return false;
-        }
-        d30 d30Var = (d30) obj;
-        return this.a == d30Var.a && this.b == d30Var.b && this.c == d30Var.c;
-    }
-
-    public final int hashCode() {
-        return ((this.a ? 1 : 0) << 2) + ((this.b ? 1 : 0) << 1) + (this.c ? 1 : 0);
-    }
+public final class d30 extends Exception {
 }

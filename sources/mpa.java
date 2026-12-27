@@ -1,31 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mpa implements t41 {
-    public final /* synthetic */ u51 a;
-    public final /* synthetic */ opa b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public mpa(opa opaVar, u51 u51Var) {
-        this.b = opaVar;
-        this.a = u51Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class mpa implements RequestDelegate {
+    public final /* synthetic */ rbd a;
+    public final /* synthetic */ npa b;
+
+    public mpa(npa npaVar, rbd rbdVar) {
+        this.b = npaVar;
+        this.a = rbdVar;
     }
 
-    @Override // t41
-    public final void a() {
-        this.b.H.add(this.a);
-    }
-
-    @Override // t41
-    public final void b() {
-        this.b.H.remove(this.a);
-    }
-
-    @Override // t41
-    public final void c() {
-    }
-
-    @Override // t41
-    public final void d(u51 u51Var) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        an.h3(new zc9(this, tL_error, this.a, (byte) 26));
     }
 }

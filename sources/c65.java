@@ -1,20 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class c65 {
-    public long a;
-    public String b;
-    public TL_stars.StarGift d;
-    public TLRPC.Document e;
-    public TL_stars.starGiftAttributeBackdrop f;
-    public String g;
-    public Integer h;
-    public int j;
-    public boolean k;
-    public int c = -1;
-    public double i = -1.0d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class c65 extends View {
+    public final Paint a;
+    public final RectF b;
+    public TL_stars.starGiftAttributeBackdrop c;
+
+    public c65(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new RectF();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
+        }
+        Paint paint = this.a;
+        if (paint.getShader() == null && getWidth() > 0) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.c;
+            paint.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, 0.7f * getWidth(), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
+        }
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), paint);
+    }
 }

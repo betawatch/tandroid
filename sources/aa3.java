@@ -1,90 +1,55 @@
 // default package
 
-import android.content.Context;
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class aa3 extends xia {
-    public final /* synthetic */ bl9 i2;
-    public final /* synthetic */ e j2;
-    public final /* synthetic */ ea3 k2;
+public final /* synthetic */ class aa3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ da3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aa3(ea3 ea3Var, e eVar, Context context, int i, boolean z, z6c z6cVar, bl9 bl9Var, e eVar2) {
-        super(eVar, context, false, null, i, z, z6cVar, 16);
-        this.k2 = ea3Var;
-        this.i2 = bl9Var;
-        this.j2 = eVar2;
+    public /* synthetic */ aa3(da3 da3Var, byte b) {
+        this.a = b;
+        this.b = da3Var;
     }
 
-    @Override // xia
-    public final void k() {
-        this.k2.a.invalidate();
-    }
-
-    @Override // xia
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        xfa xfaVar = this.k2.c;
-        bl9 bl9Var = this.i2;
-        e eVar = this.j2;
-        if (eVar != null && !bl9Var.E0 && bl9Var.getWindowType() != 13 && !yuc.h(eVar.getCurrentAccount()).p()) {
-            try {
-                xfaVar.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-            new b61(xfaVar, null).r(document, cn.W2(uo6.M0(2131743310, null)), uo6.M0(2131746599, null), new dd2(this, (byte) 27)).j();
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        View view;
+        byte b = this.a;
+        da3 da3Var = this.b;
+        switch (b) {
+            case 0:
+                if (da3Var.b == null && (view = da3Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        da3Var.b = (EditText) findFocus;
+                    }
+                }
+                EditText editText = da3Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || da3Var.e) {
+                        try {
+                            da3Var.performHapticFeedback(3, 2);
+                            da3Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        da3Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        da3Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (da3Var.f) {
+                            da3Var.postDelayed(da3Var.h, 50L);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                da3Var.n = false;
+                da3Var.f = true;
+                da3Var.h.run();
+                break;
         }
-        if (l == null && document == null) {
-            return;
-        }
-        if (document != null) {
-            rn.g(yuc.w0).e(document);
-        }
-        long longValue = l == null ? document.id : l.longValue();
-        pl9 pl9Var = new pl9();
-        pl9Var.g = longValue;
-        pl9Var.h = longValue;
-        bl9Var.i(view, pl9Var, false);
-        cn.x1(xfaVar);
-    }
-
-    @Override // xia
-    public final void o() {
-        ea3 ea3Var = this.k2;
-        if (ea3Var.w) {
-            return;
-        }
-        ea3Var.w = true;
-        if (!ea3Var.d) {
-            ea3Var.b.updateViewLayout(ea3Var.c, ea3Var.b(true));
-        }
-        e eVar = this.j2;
-        if (eVar instanceof wx1) {
-            ((wx1) eVar).ma();
-        }
-        bl9 bl9Var = this.i2;
-        if (bl9Var.getDelegate() != null) {
-            bl9Var.getDelegate().A();
-        }
-    }
-
-    @Override // xia
-    public final void p(gia giaVar, pl9 pl9Var) {
-        this.i2.i(giaVar, pl9Var, false);
-        cn.x1(this.k2.c);
-    }
-
-    @Override // xia
-    public final boolean s() {
-        bl9 bl9Var = this.i2;
-        if (bl9Var.getDelegate() != null) {
-            return bl9Var.getDelegate().A();
-        }
-        return false;
     }
 }

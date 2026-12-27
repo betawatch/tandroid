@@ -1,247 +1,195 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.os.DeadObjectException;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Message;
-import android.os.RemoteException;
-import android.provider.Settings;
-import android.util.Log;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import android.app.Notification;
+import android.content.res.ColorStateList;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
+import java.util.ArrayList;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z38 implements Handler.Callback, ServiceConnection {
-    public final Context a;
-    public final Handler b;
-    public final HashMap c = new HashMap();
-    public HashSet d = new HashSet();
+public final class z38 extends a48 {
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final sn8 g;
+    public String h;
+    public Boolean i;
 
-    public z38(Context context) {
-        this.a = context;
-        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper(), this);
+    public z38() {
+        sn8 sn8Var = new sn8();
+        sn8Var.a = "";
+        sn8Var.b = null;
+        sn8Var.c = null;
+        sn8Var.d = null;
+        sn8Var.e = false;
+        sn8Var.f = false;
+        this.g = sn8Var;
     }
 
-    public final void a(y38 y38Var) {
+    @Override // a48
+    public final void a(Bundle bundle) {
+        super.a(bundle);
+        sn8 sn8Var = this.g;
+        bundle.putCharSequence("android.selfDisplayName", sn8Var.a);
+        bundle.putBundle("android.messagingStyleUser", sn8Var.b());
+        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
+        if (this.h != null && this.i.booleanValue()) {
+            bundle.putCharSequence("android.conversationTitle", this.h);
+        }
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            bundle.putParcelableArray("android.messages", y38.a(arrayList));
+        }
+        ArrayList arrayList2 = this.f;
+        if (!arrayList2.isEmpty()) {
+            bundle.putParcelableArray("android.messages.historic", y38.a(arrayList2));
+        }
+        Boolean bool = this.i;
+        if (bool != null) {
+            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:67:0x0125  */
+    @Override // a48
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(k61 k61Var) {
+        boolean booleanValue;
+        y38 y38Var;
         boolean z;
-        ArrayDeque arrayDeque = y38Var.d;
-        ComponentName componentName = y38Var.a;
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
-        }
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        if (y38Var.b) {
-            z = true;
-        } else {
-            Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
-            Context context = this.a;
-            boolean bindService = context.bindService(component, this, 33);
-            y38Var.b = bindService;
-            if (bindService) {
-                y38Var.e = 0;
-            } else {
-                Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
-                context.unbindService(this);
+        int size;
+        Notification.Builder builder = (Notification.Builder) k61Var.c;
+        r38 r38Var = this.a;
+        int i = 0;
+        if (r38Var == null || r38Var.a.getApplicationInfo().targetSdkVersion >= 28 || this.i != null) {
+            Boolean bool = this.i;
+            if (bool != null) {
+                booleanValue = bool.booleanValue();
             }
-            z = y38Var.b;
+            booleanValue = false;
+        } else {
+            if (this.h != null) {
+                booleanValue = true;
+            }
+            booleanValue = false;
         }
-        if (!z || y38Var.c == null) {
-            b(y38Var);
+        this.i = Boolean.valueOf(booleanValue);
+        int i2 = Build.VERSION.SDK_INT;
+        ArrayList arrayList = this.e;
+        if (i2 >= 24) {
+            sn8 sn8Var = this.g;
+            Notification.MessagingStyle a = i2 >= 28 ? v38.a(fq.G(sn8Var)) : t38.b(sn8Var.a);
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                t38.a(a, ((y38) obj).b());
+            }
+            if (Build.VERSION.SDK_INT >= 26) {
+                ArrayList arrayList2 = this.f;
+                int size3 = arrayList2.size();
+                while (i < size3) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    u38.a(a, ((y38) obj2).b());
+                }
+            }
+            if (this.i.booleanValue() || Build.VERSION.SDK_INT >= 28) {
+                t38.c(a, this.h);
+            }
+            if (Build.VERSION.SDK_INT >= 28) {
+                v38.b(a, this.i.booleanValue());
+            }
+            a.setBuilder(builder);
             return;
         }
+        int size4 = arrayList.size() - 1;
         while (true) {
-            w38 w38Var = (w38) arrayDeque.peek();
-            if (w38Var == null) {
-                break;
-            }
-            try {
-                if (Log.isLoggable("NotifManCompat", 3)) {
-                    Log.d("NotifManCompat", "Sending task " + w38Var);
+            if (size4 >= 0) {
+                y38Var = (y38) arrayList.get(size4);
+                if (!TextUtils.isEmpty(y38Var.c.a)) {
+                    break;
+                } else {
+                    size4--;
                 }
-                w38Var.a(y38Var.c);
-                arrayDeque.remove();
-            } catch (DeadObjectException unused) {
-                if (Log.isLoggable("NotifManCompat", 3)) {
-                    Log.d("NotifManCompat", "Remote service has died: " + componentName);
-                }
-            } catch (RemoteException e) {
-                Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+            } else {
+                y38Var = !arrayList.isEmpty() ? (y38) w50.g(1, arrayList) : null;
             }
         }
-        if (arrayDeque.isEmpty()) {
-            return;
+        if (this.h != null && this.i.booleanValue()) {
+            builder.setContentTitle(this.h);
+        } else if (y38Var != null) {
+            builder.setContentTitle("");
+            builder.setContentTitle(y38Var.c.a);
         }
-        b(y38Var);
+        if (y38Var != null) {
+            builder.setContentText(this.h != null ? d(y38Var) : y38Var.a);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (this.h == null) {
+            for (int size5 = arrayList.size() - 1; size5 >= 0; size5--) {
+                if (((y38) arrayList.get(size5)).c.a != null) {
+                }
+            }
+            z = false;
+            for (size = arrayList.size() - 1; size >= 0; size--) {
+                y38 y38Var2 = (y38) arrayList.get(size);
+                CharSequence d = z ? d(y38Var2) : y38Var2.a;
+                if (size != arrayList.size() - 1) {
+                    spannableStringBuilder.insert(0, (CharSequence) "\n");
+                }
+                spannableStringBuilder.insert(0, d);
+            }
+            new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
+        }
+        z = true;
+        while (size >= 0) {
+        }
+        new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
     }
 
-    public final void b(y38 y38Var) {
-        ComponentName componentName = y38Var.a;
-        ArrayDeque arrayDeque = y38Var.d;
-        Handler handler = this.b;
-        if (handler.hasMessages(3, componentName)) {
-            return;
-        }
-        int i = y38Var.e;
-        int i2 = i + 1;
-        y38Var.e = i2;
-        if (i2 <= 6) {
-            int i3 = (1 << i) * 1000;
-            if (Log.isLoggable("NotifManCompat", 3)) {
-                Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
-            }
-            handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
-            return;
-        }
-        Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + y38Var.e + " retries");
-        arrayDeque.clear();
+    @Override // a48
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$MessagingStyle";
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        HashSet hashSet;
-        int i = message.what;
-        gx5 gx5Var = null;
-        if (i == 0) {
-            w38 w38Var = (w38) message.obj;
-            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
-            synchronized (a48.c) {
-                if (string != null) {
-                    if (!string.equals(a48.d)) {
-                        String[] split = string.split(":", -1);
-                        HashSet hashSet2 = new HashSet(split.length);
-                        for (String str : split) {
-                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
-                            if (unflattenFromString != null) {
-                                hashSet2.add(unflattenFromString.getPackageName());
-                            }
-                        }
-                        a48.e = hashSet2;
-                        a48.d = string;
-                    }
-                }
-                hashSet = a48.e;
+    public final SpannableStringBuilder d(y38 y38Var) {
+        String str = lk0.b;
+        lk0 lk0Var = TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1 ? lk0.e : lk0.d;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence charSequence = y38Var.c.a;
+        int i = -16777216;
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = this.g.a;
+            int i2 = this.a.w;
+            if (i2 != 0) {
+                i = i2;
             }
-            if (!hashSet.equals(this.d)) {
-                this.d = hashSet;
-                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
-                HashSet hashSet3 = new HashSet();
-                for (ResolveInfo resolveInfo : queryIntentServices) {
-                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
-                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
-                        ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
-                        if (resolveInfo.serviceInfo.permission != null) {
-                            Log.w("NotifManCompat", "Permission present on component " + componentName + ", not adding listener record.");
-                        } else {
-                            hashSet3.add(componentName);
-                        }
-                    }
-                }
-                Iterator it = hashSet3.iterator();
-                while (it.hasNext()) {
-                    ComponentName componentName2 = (ComponentName) it.next();
-                    if (!this.c.containsKey(componentName2)) {
-                        if (Log.isLoggable("NotifManCompat", 3)) {
-                            Log.d("NotifManCompat", "Adding listener record for " + componentName2);
-                        }
-                        this.c.put(componentName2, new y38(componentName2));
-                    }
-                }
-                Iterator it2 = this.c.entrySet().iterator();
-                while (it2.hasNext()) {
-                    Map.Entry entry = (Map.Entry) it2.next();
-                    if (!hashSet3.contains(entry.getKey())) {
-                        if (Log.isLoggable("NotifManCompat", 3)) {
-                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
-                        }
-                        y38 y38Var = (y38) entry.getValue();
-                        if (y38Var.b) {
-                            this.a.unbindService(this);
-                            y38Var.b = false;
-                        }
-                        y38Var.c = null;
-                        it2.remove();
-                    }
-                }
-            }
-            for (y38 y38Var2 : this.c.values()) {
-                y38Var2.d.add(w38Var);
-                a(y38Var2);
-            }
-        } else if (i == 1) {
-            x38 x38Var = (x38) message.obj;
-            ComponentName componentName3 = x38Var.a;
-            IBinder iBinder = x38Var.b;
-            y38 y38Var3 = (y38) this.c.get(componentName3);
-            if (y38Var3 != null) {
-                int i2 = fx5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface(gx5.g);
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof gx5)) {
-                        ex5 ex5Var = new ex5();
-                        ex5Var.a = iBinder;
-                        gx5Var = ex5Var;
-                    } else {
-                        gx5Var = (gx5) queryLocalInterface;
-                    }
-                }
-                y38Var3.c = gx5Var;
-                y38Var3.e = 0;
-                a(y38Var3);
-                return true;
-            }
-        } else if (i == 2) {
-            y38 y38Var4 = (y38) this.c.get((ComponentName) message.obj);
-            if (y38Var4 != null) {
-                if (y38Var4.b) {
-                    this.a.unbindService(this);
-                    y38Var4.b = false;
-                }
-                y38Var4.c = null;
-                return true;
-            }
+        }
+        SpannableStringBuilder c = lk0Var.c(charSequence);
+        spannableStringBuilder.append((CharSequence) c);
+        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
+        CharSequence charSequence2 = y38Var.a;
+        if (charSequence2 == null) {
+            charSequence2 = "";
+        }
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) lk0Var.c(charSequence2));
+        return spannableStringBuilder;
+    }
+
+    public z38(sn8 sn8Var) {
+        if (!TextUtils.isEmpty(sn8Var.a)) {
+            this.g = sn8Var;
         } else {
-            if (i != 3) {
-                return false;
-            }
-            y38 y38Var5 = (y38) this.c.get((ComponentName) message.obj);
-            if (y38Var5 != null) {
-                a(y38Var5);
-                return true;
-            }
+            po6.j("User's name must not be empty.");
+            throw null;
         }
-        return true;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Connected to service " + componentName);
-        }
-        this.b.obtainMessage(1, new x38(componentName, iBinder)).sendToTarget();
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Disconnected from service " + componentName);
-        }
-        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

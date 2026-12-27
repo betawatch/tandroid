@@ -1,46 +1,36 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dyc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public final class dyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    private int flags;
+    public boolean for_everyone;
+    public int max_id;
 
-    public dyc(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.deleteHistory";
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        eyc eycVar = new eyc();
-        eycVar.b = (VectorDrawable) this.a.newDrawable();
-        return eycVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        eyc eycVar = new eyc();
-        eycVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return eycVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        eyc eycVar = new eyc();
-        eycVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return eycVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1683319225);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_everyone);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

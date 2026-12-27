@@ -1,13 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ajc {
-    public final byte a;
-    public byte b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ajc(int i) {
-        this.a = i;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class ajc extends TLObject {
+    public int count;
+    public ArrayList<t6c> blocked = new ArrayList<>();
+    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 }

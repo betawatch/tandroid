@@ -1,56 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class b6c extends TextView {
-    public boolean a;
-    public final io b;
-    public final rm2 c;
+public final class b6c extends TLObject {
+    public String country;
+    public int nearest_dc;
+    public int this_dc;
 
-    public b6c(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new io(320L, this, k93.h);
-        this.c = new rm2(-1);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "nearestDc";
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.b.e(this.a);
-        if (e < 1.0f) {
-            if (e <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
-            }
-            canvas2.translate(0.0f, cn.M(6.0f) * e);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (e > 0.0f) {
-            int width = getWidth() / 2;
-            int height = getHeight() / 2;
-            int M = width - ((int) ((1.0f - e) * cn.M(6.0f)));
-            rm2 rm2Var = this.c;
-            rm2Var.setAlpha((int) (e * 255.0f));
-            rm2Var.setBounds(M - (rm2Var.getIntrinsicWidth() / 2), height - (rm2Var.getIntrinsicWidth() / 2), (rm2Var.getIntrinsicWidth() / 2) + M, (rm2Var.getIntrinsicHeight() / 2) + height);
-            rm2Var.draw(canvas2);
-            invalidate();
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.country = inputSerializedData.readString(z);
+        this.this_dc = inputSerializedData.readInt32(z);
+        this.nearest_dc = inputSerializedData.readInt32(z);
     }
 
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1910892683);
+        outputSerializedData.writeString(this.country);
+        outputSerializedData.writeInt32(this.this_dc);
+        outputSerializedData.writeInt32(this.nearest_dc);
     }
 }

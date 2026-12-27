@@ -1,62 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sya extends nt4 {
-    public final /* synthetic */ hya b0;
-    public final /* synthetic */ a1b c0;
+public final /* synthetic */ class sya implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sya(a1b a1bVar, Context context, z6c z6cVar, hya hyaVar) {
-        super(context, z6cVar);
-        this.c0 = a1bVar;
-        this.b0 = hyaVar;
+    public /* synthetic */ sya(df[] dfVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = dfVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // nt4
-    public final int getColumnsCount() {
-        return this.c0.f1[a1b.m0(this.b0.y) ? 1 : 0];
-    }
-
-    @Override // nt4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.b0.y;
-        if (i == 0 || i == 5) {
-            return 2;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.c0.z0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (a1b.m0(i)) {
-                    return 27;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        df[] dfVarArr = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                df dfVar = dfVarArr[0];
+                if (dfVar != null) {
+                    final byte b3 = 1;
+                    dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: wxa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    dfVarArr[0].show();
+                    break;
                 }
-                return 1;
-            }
+                break;
+            default:
+                df dfVar2 = dfVarArr[0];
+                if (dfVar2 != null) {
+                    dfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: wxa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    dfVarArr[0].show();
+                    break;
+                }
+                break;
         }
-        return 6;
-    }
-
-    @Override // nt4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        a1b a1bVar = this.c0;
-        Paint paint = a1bVar.K0;
-        paint.setColor(a1bVar.d0(d7c.X5));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
     }
 }

@@ -1,48 +1,45 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gj7 extends w24 {
-    public final int[] R;
-    public final /* synthetic */ qj7 S;
+public final /* synthetic */ class gj7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vj7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gj7(qj7 qj7Var, fj7 fj7Var, int i) {
-        super(i, fj7Var);
-        this.S = qj7Var;
-        this.R = new int[2];
+    public /* synthetic */ gj7(vj7 vj7Var, byte b) {
+        this.a = b;
+        this.b = vj7Var;
     }
 
-    @Override // w24
-    public final void g(v24 v24Var) {
-        qj7 qj7Var = this.S;
-        mj7 mj7Var = qj7Var.N;
-        if (v24Var != null) {
-            if (qj7Var.o0 != null) {
-                v24Var.c = true;
-                float f = (w24.f() * cn.p) / 1.3f;
-                float f2 = f / 3.0f;
-                v24Var.d = f2;
-                v24Var.e = f2;
-                v24Var.a = Utilities.i(qj7Var.o0.right - (0.75f * f), cn.q.x - f, 0.0f);
-                v24Var.b = qj7Var.o0.bottom - (f / 2.0f);
-                return;
-            }
-            dg2 dg2Var = qj7Var.T;
-            if (dg2Var == null || !dg2Var.isAttachedToWindow() || qj7Var.T.getMessageObject() == null || qj7Var.T.getMessageObject().i1() != qj7Var.U) {
-                return;
-            }
-            qj7Var.T.getLocationOnScreen(this.R);
-            v24Var.c = true;
-            float f3 = (w24.f() * cn.p) / 1.3f;
-            float f4 = f3 / 3.0f;
-            v24Var.d = f4;
-            v24Var.e = f4;
-            float f5 = f3 / 2.0f;
-            v24Var.a = Utilities.i(((mj7Var.getScaleX() * qj7Var.T.getTimeX()) + r9[0]) - f5, cn.q.x - f3, 0.0f);
-            v24Var.b = ((mj7Var.getScaleY() * qj7Var.T.getTimeY()) + r9[1]) - f5;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        vj7 vj7Var = this.b;
+        switch (b) {
+            case 0:
+                vj7Var.l();
+                break;
+            case 1:
+                vj7Var.getClass();
+                q8b.f(false);
+                q8b q8bVar = vj7Var.l0;
+                if (q8bVar != null) {
+                    q8bVar.b(vj7Var.I);
+                }
+                an.h3(new gj7(vj7Var, b2));
+                break;
+            case 2:
+                q8b.f(false);
+                q8b q8bVar2 = vj7Var.l0;
+                if (q8bVar2 != null) {
+                    q8bVar2.b(vj7Var.I);
+                }
+                an.h3(new gj7(vj7Var, (byte) 3));
+                break;
+            default:
+                vj7Var.k();
+                break;
         }
     }
 }

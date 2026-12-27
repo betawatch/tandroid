@@ -7,10 +7,10 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class MediaDescriptionCompat implements Parcelable {
-    public static final Parcelable.Creator<MediaDescriptionCompat> CREATOR = new e61((byte) 27);
+    public static final Parcelable.Creator<MediaDescriptionCompat> CREATOR = new a61((byte) 27);
     public final String a;
     public final CharSequence b;
     public final CharSequence c;
@@ -42,22 +42,22 @@ public final class MediaDescriptionCompat implements Parcelable {
             return null;
         }
         MediaDescription mediaDescription = (MediaDescription) obj;
-        String g = j57.g(mediaDescription);
-        CharSequence i = j57.i(mediaDescription);
-        CharSequence h = j57.h(mediaDescription);
-        CharSequence c = j57.c(mediaDescription);
-        Bitmap e = j57.e(mediaDescription);
-        Uri f = j57.f(mediaDescription);
-        Bundle d = j57.d(mediaDescription);
+        String g = r57.g(mediaDescription);
+        CharSequence i = r57.i(mediaDescription);
+        CharSequence h = r57.h(mediaDescription);
+        CharSequence c = r57.c(mediaDescription);
+        Bitmap e = r57.e(mediaDescription);
+        Uri f = r57.f(mediaDescription);
+        Bundle d = r57.d(mediaDescription);
         if (d != null) {
-            d = ma7.F0(d);
+            d = ta7.G0(d);
         }
         Uri uri = d != null ? (Uri) d.getParcelable("android.support.v4.media.description.MEDIA_URI") : null;
         if (uri != null) {
             if (d.containsKey("android.support.v4.media.description.NULL_BUNDLE_FLAG") && d.size() == 2) {
                 bundle = null;
                 if (uri == null) {
-                    uri = k57.a(mediaDescription);
+                    uri = s57.a(mediaDescription);
                 }
                 MediaDescriptionCompat mediaDescriptionCompat = new MediaDescriptionCompat(g, i, h, c, e, f, bundle, uri);
                 mediaDescriptionCompat.r = mediaDescription;
@@ -79,16 +79,16 @@ public final class MediaDescriptionCompat implements Parcelable {
         if (mediaDescription != null) {
             return mediaDescription;
         }
-        MediaDescription.Builder b = j57.b();
-        j57.n(b, this.a);
-        j57.p(b, this.b);
-        j57.o(b, this.c);
-        j57.j(b, this.d);
-        j57.l(b, this.e);
-        j57.m(b, this.f);
-        j57.k(b, this.h);
-        k57.b(b, this.n);
-        MediaDescription a = j57.a(b);
+        MediaDescription.Builder b = r57.b();
+        r57.n(b, this.a);
+        r57.p(b, this.b);
+        r57.o(b, this.c);
+        r57.j(b, this.d);
+        r57.l(b, this.e);
+        r57.m(b, this.f);
+        r57.k(b, this.h);
+        s57.b(b, this.n);
+        MediaDescription a = r57.a(b);
         this.r = a;
         return a;
     }

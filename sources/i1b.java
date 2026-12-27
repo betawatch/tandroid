@@ -1,103 +1,128 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class i1b {
-    public final zc3 a;
-    public final j1b b;
-    public final Context c;
-    public final String d;
-    public final wzb e;
-    public final LinkedHashSet f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class i1b extends n0b {
+    public TextPaint n3;
+    public StaticLayout o3;
+    public float p3;
+    public float q3;
+    public wfe r3;
+    public xh5 s3;
+    public bi5 t3;
 
-    public i1b(Context context, String str, Set set, zc3 zc3Var, j1b j1bVar) {
-        set.getClass();
-        a09 a09Var = new a09((byte) 1, context, str);
-        this.a = zc3Var;
-        this.b = j1bVar;
-        this.c = context;
-        this.d = str;
-        this.e = new wzb(a09Var);
-        this.f = set == l1b.a ? null : new LinkedHashSet(set);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
-    
-        if (r4.isEmpty() == false) goto L35;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(Object obj, w13 w13Var) {
-        h1b h1bVar;
-        Object obj2;
-        int i;
-        if (w13Var instanceof h1b) {
-            h1bVar = (h1b) w13Var;
-            int i2 = h1bVar.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                h1bVar.d = i2 - TLObject.FLAG_31;
-                obj2 = h1bVar.b;
-                i = h1bVar.d;
-                boolean z = true;
-                if (i != 0) {
-                    blf.b(obj2);
-                    h1bVar.a = this;
-                    h1bVar.d = 1;
-                    obj2 = this.a.invoke(obj, h1bVar);
-                    r23 r23Var = r23.a;
-                    if (obj2 == r23Var) {
-                        return r23Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        qac.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    this = h1bVar.a;
-                    blf.b(obj2);
-                }
-                if (((Boolean) obj2).booleanValue()) {
-                    return Boolean.FALSE;
-                }
-                LinkedHashSet linkedHashSet = this.f;
-                wzb wzbVar = this.e;
-                if (linkedHashSet != null) {
-                    SharedPreferences sharedPreferences = (SharedPreferences) wzbVar.getValue();
-                    if (!linkedHashSet.isEmpty()) {
-                        Iterator it = linkedHashSet.iterator();
-                        while (it.hasNext()) {
-                            if (sharedPreferences.contains((String) it.next())) {
-                                break;
-                            }
-                        }
-                    }
-                    z = false;
-                    return Boolean.valueOf(z);
-                }
-                Map<String, ?> all = ((SharedPreferences) wzbVar.getValue()).getAll();
-                all.getClass();
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void J1(View view) {
+        if (view instanceof uh5) {
+            xh5 xh5Var = this.s3;
+            if (xh5Var == null || !xh5Var.g()) {
+                ((uh5) view).a(1.0f, 1.0f);
+            } else if (view.getWidth() > 0) {
+                ((uh5) view).a(this.s3.c.B / view.getWidth(), 1.0f);
             }
         }
-        h1bVar = new h1b(this, w13Var);
-        obj2 = h1bVar.b;
-        i = h1bVar.d;
-        boolean z2 = true;
-        if (i != 0) {
+    }
+
+    public final void K1() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            J1(getChildAt(i));
         }
-        if (((Boolean) obj2).booleanValue()) {
+    }
+
+    @Override // oo9
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        xh5 xh5Var = this.s3;
+        if (xh5Var == null || !xh5Var.g()) {
+            super.Q0(canvas, rectF, j);
+            return;
         }
+        int itemDecorationCount = getItemDecorationCount();
+        for (int i = 0; i < itemDecorationCount; i++) {
+            Object b0 = b0(i);
+            if (b0 instanceof av5) {
+                ((av5) b0).e(canvas, rectF);
+            }
+        }
+        this.t3.a(canvas, rectF, j);
+    }
+
+    @Override // oo9, av5
+    public final void a(tyb tybVar, RectF rectF) {
+        xh5 xh5Var = this.s3;
+        if (xh5Var == null || !xh5Var.g()) {
+            super.a(tybVar, rectF);
+        } else {
+            tybVar.b = true;
+        }
+    }
+
+    @Override // oo9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            int R = s1b.R(childAt);
+            float f = 1.0f;
+            if (R != 0 && messageAlphaEnter != null && messageAlphaEnter.get(R, null) != null) {
+                f = messageAlphaEnter.get(R, Float.valueOf(1.0f)).floatValue();
+            }
+            if (childAt instanceof v1b) {
+                v1b v1bVar = (v1b) childAt;
+                I1(v1bVar);
+                if (v1bVar.w != f) {
+                    v1bVar.w = f;
+                    v1bVar.invalidate();
+                }
+            } else if (childAt instanceof rxa) {
+                ((rxa) childAt).setEnterAnimationAlpha(f);
+            } else if (childAt instanceof nxa) {
+                ((nxa) childAt).setEnterAnimationAlpha(f);
+            }
+        }
+        super.dispatchDraw(canvas);
+        bi5 bi5Var = this.t3;
+        if (bi5Var != null) {
+            bi5Var.a(canvas, null, getDrawingTime());
+        }
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        bi5 bi5Var = this.t3;
+        if (bi5Var == null || bi5Var.d || !bi5Var.b.g() || !(view.getLayoutParams() instanceof bp9)) {
+            return super.drawChild(canvas, view, j);
+        }
+        return false;
+    }
+
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView
+    public final void k0(View view) {
+        super.k0(view);
+        J1(view);
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        xh5 xh5Var = this.s3;
+        if (xh5Var != null) {
+            xh5Var.i();
+        }
+        K1();
+    }
+
+    public void I1(v1b v1bVar) {
     }
 }

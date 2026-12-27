@@ -1,96 +1,48 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class b6e extends xxd {
-    public final /* synthetic */ i6e c;
+public final class b6e {
+    public static final String c;
+    public static final String d;
+    public final v5e a;
+    public final t06 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b6e(i6e i6eVar) {
-        super((byte) 1);
-        this.c = i6eVar;
+    static {
+        String str = ghe.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override // xxd
-    public final void T(xt xtVar, String str, String str2, boolean z) {
-        i6e i6eVar = this.c;
-        i6eVar.u = xtVar;
-        i6eVar.v = str;
-        m0g m0gVar = new m0g(new Status(0, null, null, null), xtVar, str, str2, z);
-        synchronized (i6eVar.s) {
-            TaskCompletionSource taskCompletionSource = i6eVar.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(m0gVar);
+    public b6e(v5e v5eVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= v5eVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = v5eVar;
+        this.b = t06.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && b6e.class == obj.getClass()) {
+            b6e b6eVar = (b6e) obj;
+            if (this.a.equals(b6eVar.a) && this.b.equals(b6eVar.b)) {
+                return true;
             }
-            i6eVar.p = null;
         }
+        return false;
     }
 
-    @Override // xxd
-    public final void V(int i) {
-        this.c.i(i);
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
     }
 
-    @Override // xxd
-    public final void W(int i) {
-        i6e i6eVar = this.c;
-        i6e.g(i6eVar, i);
-        if (i6eVar.E != null) {
-            i6e.k(i6eVar).post(new l5e(this, i, (byte) 2));
-        }
-    }
-
-    @Override // xxd
-    public final void X(int i) {
-        i6e.g(this.c, i);
-    }
-
-    @Override // xxd
-    public final void Y(pwd pwdVar) {
-        i6e.k(this.c).post(new dde(this, pwdVar, (byte) 18));
-    }
-
-    @Override // xxd
-    public final void Z(int i) {
-        i6e.g(this.c, i);
-    }
-
-    @Override // xxd
-    public final void b0(int i) {
-        i6e.k(this.c).post(new l5e(this, i, (byte) 1));
-    }
-
-    @Override // xxd
-    public final void c0(bxd bxdVar) {
-        i6e.k(this.c).post(new d25((Object) this, (Object) bxdVar, (byte) 20));
-    }
-
-    @Override // xxd
-    public final void d0(int i) {
-        i6e.k(this.c).post(new l5e(this, i, (byte) 0));
-    }
-
-    @Override // xxd
-    public final void e0(long j) {
-        i6e.f(this.c, j, 0);
-    }
-
-    @Override // xxd
-    public final void f0(int i, long j) {
-        i6e.f(this.c, j, i);
-    }
-
-    @Override // xxd
-    public final void h0(int i) {
-        i6e.k(this.c).post(new l5e(this, i, (byte) 3));
-    }
-
-    @Override // xxd
-    public final void i0(String str, String str2) {
-        i6e.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        i6e.k(this.c).post(new v12(this, str, str2, false, (byte) 5));
+    public b6e(v5e v5eVar, int i) {
+        this(v5eVar, t06.u(Integer.valueOf(i)));
     }
 }

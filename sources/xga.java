@@ -1,21 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class xga {
-    public final ij9 a;
-    public final long b;
-    public final long c;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-    public xga(ij9 ij9Var, long j, long j2) {
-        this.a = ij9Var;
-        this.b = j;
-        this.c = j2;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xga {
+    public final ay9 a;
+    public final ArrayList b = new ArrayList(50);
+    public final ArrayList c = new ArrayList(50);
+    public final Paint d;
+    public RectF e;
+    public long f;
 
-    public abstract xga a();
-
-    public ij9 b(ns9 ns9Var) {
-        return this.a;
+    public xga(ay9 ay9Var) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = ay9Var;
+        paint.setStrokeWidth(an.M(1.33f));
     }
 }

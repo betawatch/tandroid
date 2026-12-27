@@ -1,46 +1,41 @@
 // default package
 
-import java.math.RoundingMode;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class pw3 {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class pw3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    public pw3(Context context, krd krdVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(an.M(6.0f), 0, an.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        sw2.t(textView, 1, 15.0f);
+        qsd.X(textView, ord.A6, krdVar);
+        addView(textView, tzg.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        qsd.X(textView2, ord.s6, krdVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, tzg.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, krdVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, tzg.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    }
+
+    public final void a(ow3 ow3Var) {
+        this.a.setText(ow3Var.a);
+        this.b.setText(ow3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(ow3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(ow3Var.c)));
     }
 }

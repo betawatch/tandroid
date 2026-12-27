@@ -1,24 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class qvb extends sq6 {
-    public final /* synthetic */ rvb V;
+public final class qvb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ svb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qvb(rvb rvbVar, Context context, float f) {
-        super(context, f);
-        this.V = rvbVar;
+    public /* synthetic */ qvb(svb svbVar, byte b) {
+        this.a = b;
+        this.b = svbVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        View view = this.V.c;
-        if (view != null) {
-            view.invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        svb svbVar = this.b;
+        switch (b) {
+            case 0:
+                ewb ewbVar = svbVar.m0;
+                ewbVar.b0 = 0.0f;
+                ewbVar.V();
+                break;
+            default:
+                ewb ewbVar2 = svbVar.m0;
+                ewbVar2.a0 = 0.0f;
+                ewbVar2.d0 = 0.0f;
+                ewbVar2.V();
+                break;
         }
     }
 }

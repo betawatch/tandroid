@@ -1,62 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vsc extends nba {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public vsc(v13 v13Var, i23 i23Var) {
-        super(v13Var, i23Var.get(r0) == null ? i23Var.plus(r0) : i23Var);
-        wsc wscVar = wsc.a;
-        this.f = new ThreadLocal();
-        if (v13Var.getContext().get(xr5.a) instanceof l23) {
-            return;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vsc extends TLMethod {
+    public long hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1041683259) {
+            tLObject = i != -67704655 ? null : new qhc();
+        } else {
+            phc phcVar = new phc();
+            phcVar.ringtones = new ArrayList<>();
+            tLObject = phcVar;
         }
-        Object c = y4e.c(i23Var, null);
-        y4e.a(i23Var, c);
-        T(i23Var, c);
+        return (ohc) TLObject.TLdeserialize("account.SavedRingtones", tLObject, inputSerializedData, i, z);
     }
 
-    public final boolean S() {
-        boolean z = this.threadLocalIsSet && this.f.get() == null;
-        this.f.remove();
-        return !z;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getSavedRingtones";
     }
 
-    public final void T(i23 i23Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new ld8(i23Var, obj));
-    }
-
-    @Override // nba, s86
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            ld8 ld8Var = (ld8) this.f.get();
-            if (ld8Var != null) {
-                y4e.a((i23) ld8Var.a, ld8Var.b);
-            }
-            this.f.remove();
-        }
-        Object a = s0f.a(obj);
-        v13 v13Var = this.e;
-        i23 context = v13Var.getContext();
-        Object c = y4e.c(context, null);
-        vsc c2 = c != y4e.a ? w1f.c(v13Var, context, c) : null;
-        try {
-            this.e.resumeWith(a);
-            if (c2 == null || c2.S()) {
-                y4e.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                y4e.a(context, c);
-            }
-            throw th;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-510647672);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

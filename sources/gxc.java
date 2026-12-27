@@ -1,25 +1,35 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class gxc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static gxc c;
-    public final zt7 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class gxc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public String lang_code;
+    public TLRPC.InputMedia media;
+    public TLRPC.InputMedia new_media;
 
-    public gxc(zt7 zt7Var) {
-        this.a = zt7Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return q1c.a(inputSerializedData, i, z);
     }
 
-    public final boolean a(cd0 cd0Var) {
-        if (TextUtils.isEmpty(cd0Var.c)) {
-            return true;
-        }
-        long j = cd0Var.f + cd0Var.e;
-        this.a.getClass();
-        return j < (System.currentTimeMillis() / 1000) + 3600;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.editPreviewMedia";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2061148049);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
+        this.media.serializeToStream(outputSerializedData);
+        this.new_media.serializeToStream(outputSerializedData);
     }
 }

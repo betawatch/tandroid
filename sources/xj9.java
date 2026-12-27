@@ -1,38 +1,102 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xj9 extends yg0 {
-    public final /* synthetic */ boolean K;
-    public final /* synthetic */ yj9 L;
+public class xj9 extends FrameLayout {
+    public final TextView a;
+    public final RadioButton b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public xj9(yj9 yj9Var, Context context, int i) {
+    public xj9(Context context, krd krdVar) {
         super(context);
-        this.L = yj9Var;
-        this.K = i;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        qsd.X(textView, ord.A6, krdVar);
+        g19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((qo6.a0 ? 5 : 3) | 16);
+        addView(textView, tzg.d(-1, -1.0f, (qo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(an.M(20.0f));
+        qsd.O(radioButton, ord.a7, ord.b7, krdVar);
+        boolean z = qo6.a0;
+        addView(radioButton, tzg.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
     }
 
-    @Override // yg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        yj9 yj9Var = this.L;
-        xb2 xb2Var = yj9Var.I;
-        wi7 wi7Var = yj9.L;
-        if (!this.K) {
-            super.onDraw(canvas);
+    public final void a(boolean z, boolean z2) {
+        this.b.a(z, z2);
+    }
+
+    public final void b(ArrayList arrayList, boolean z) {
+        super.setEnabled(z);
+        RadioButton radioButton = this.b;
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
         } else {
-            xb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            lpb.h(yj9Var.H, canvas, getImageReceiver(), xb2Var);
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(radioButton, (Property<RadioButton, Float>) property, z ? 1.0f : 0.5f));
+        }
+    }
+
+    public final void c(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(qo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, ord.h0);
         }
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.L.I.a(this, motionEvent);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(50.0f) + (this.c ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - an.M(34.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(an.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(22.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setRadioIcon(Drawable drawable) {
+        this.b.setIcon(drawable);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public xj9(Context context) {
+        this(context, null);
     }
 }

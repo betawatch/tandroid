@@ -1,37 +1,35 @@
 // default package
 
-import android.app.Dialog;
-import android.view.ViewTreeObserver;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class m02 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Dialog b;
-    public final /* synthetic */ ChatActivityEnterView c;
+public final class m02 extends vj7 {
+    public final /* synthetic */ byte H0;
+    public final /* synthetic */ Object I0;
 
-    public /* synthetic */ m02(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m02(Object obj, Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.H0 = b;
+        this.I0 = obj;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+    @Override // vj7
+    public final void m(long j) {
+        byte b = this.H0;
+        Object obj = this.I0;
         switch (b) {
             case 0:
-                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.t0.postDelayed(new xq1(dialog, (byte) 15), 100L);
+                ((ChatActivityEnterView) obj).setEffectId(j);
                 break;
             default:
-                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.t0.postDelayed(new xq1(dialog, (byte) 15), 100L);
+                t42 t42Var = (t42) obj;
+                v32 v32Var = t42Var.U1;
+                t42Var.Z1 = j;
+                v32Var.setEffect(j);
                 break;
         }
-        return true;
     }
 }

@@ -1,96 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class bva {
-    public fr9 a;
-    public zq9 b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public Paint f;
-    public Paint g;
-    public sua h;
-    public float i;
-    public float j;
-    public ava k;
-    public xua l;
-    public ArrayList m;
-    public ArrayList n;
-    public Matrix o;
-    public float[] p;
-
-    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7 = f5 - f3;
-        float f8 = f6 - f4;
-        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
-        float f9 = ((f7 * max) + f3) - f;
-        float f10 = ((max * f8) + f4) - f2;
-        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class bva extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        return an.X(LaunchActivity.N1);
     }
 
-    public final void b(Canvas canvas, d5b d5bVar, ava avaVar) {
-        float width = (avaVar.d / d5bVar.a) * canvas.getWidth();
-        float height = (avaVar.e / d5bVar.b) * canvas.getHeight();
-        float M = cn.M(5.0f);
-        boolean z = avaVar.a;
-        canvas.drawCircle(width, height, M, z ? this.d : this.f);
-        canvas.drawCircle((avaVar.d / d5bVar.a) * canvas.getWidth(), (avaVar.e / d5bVar.b) * canvas.getHeight(), cn.M(5.0f), z ? this.e : this.g);
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        return this.currentAccount;
     }
 
-    public final void c(float f, float f2, boolean z) {
-        float[] fArr = this.p;
-        fArr[0] = f;
-        fArr[1] = f2;
-        d(z);
-    }
-
-    public final void d(boolean z) {
-        float[] fArr = this.p;
-        sua suaVar = this.h;
-        if (suaVar != null) {
-            float f = suaVar.h;
-            if (f != 0.0f) {
-                float f2 = fArr[0] - suaVar.b;
-                fArr[0] = f2;
-                fArr[1] = fArr[1] - suaVar.c;
-                double d = f * (z ? -1 : 1);
-                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
-                float d2 = (float) k09.d(d, fArr[1], Math.sin(d) * fArr[0]);
-                sua suaVar2 = this.h;
-                fArr[0] = cos + suaVar2.b;
-                fArr[1] = d2 + suaVar2.c;
-            }
-        }
-    }
-
-    public final void e() {
-        sua suaVar;
-        fr9 fr9Var = this.a;
-        if (fr9Var == null || fr9Var.getPainting() == null || (suaVar = this.h) == null) {
-            return;
-        }
-        suaVar.f = fr9Var.getCurrentWeight();
-        hd8 painting = fr9Var.getPainting();
-        sua suaVar2 = this.h;
-        int currentColor = fr9Var.getCurrentColor();
-        if (suaVar2 == null) {
-            painting.getClass();
-        } else if (painting.r != null) {
-            painting.f.f(new tf5((Object) painting, (Object) suaVar2, currentColor, (byte) 24));
-        }
-        this.m.clear();
-        this.n.clear();
-        this.h = null;
-        er9 er9Var = fr9Var.a;
-        if (er9Var != null) {
-            er9Var.E();
-        }
-        fr9Var.e.z = true;
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        Activity X = an.X(a.b);
+        return X == null ? LaunchActivity.N1 : X;
     }
 }

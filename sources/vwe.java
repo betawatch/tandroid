@@ -1,33 +1,53 @@
 // default package
 
-import java.util.AbstractMap;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vwe extends bve {
-    public final /* synthetic */ bxe r;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class vwe implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ es5 a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ uwe c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ jhe e;
+    public final /* synthetic */ lz7[] f;
+    public final /* synthetic */ String[] h;
+    public final /* synthetic */ boolean[] n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vwe(bxe bxeVar) {
-        super((byte) 5);
-        this.r = bxeVar;
+    public vwe(es5 es5Var, TL_wallet.walletTransaction[] wallettransactionArr, uwe uweVar, int i, jhe jheVar, lz7[] lz7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = es5Var;
+        this.b = wallettransactionArr;
+        this.c = uweVar;
+        this.d = i;
+        this.e = jheVar;
+        this.f = lz7VarArr;
+        this.h = strArr;
+        this.n = zArr;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        bxe bxeVar = this.r;
-        ptf.a(i, bxeVar.x);
-        Object[] objArr = bxeVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        uwe uweVar = this.c;
+        if (uweVar != null) {
+            int i = this.d;
+            e38.f(i).b(uweVar, e38.i4);
+            e38.f(i).b(uweVar, e38.j4);
+        }
+        jhe jheVar = this.e;
+        if (jheVar != null) {
+            this.f[0].m(new yle(jheVar, this.h, this.n, (byte) 13));
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.x;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        uwe uweVar = this.c;
+        if (uweVar != null) {
+            int i = this.d;
+            e38.f(i).n(uweVar, e38.i4);
+            e38.f(i).n(uweVar, e38.j4);
+        }
     }
 }

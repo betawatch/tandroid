@@ -1,51 +1,53 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class u18 {
-    public static final u18[] g = new u18[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public s18 f;
-    public final x05 b = new x05(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
+public final class u18 extends lh3 {
+    public final /* synthetic */ w18 F;
 
-    public u18(int i) {
-        this.a = i;
+    public u18(w18 w18Var) {
+        this.F = w18Var;
     }
 
-    public static u18 b(int i) {
-        u18[] u18VarArr = g;
-        if (u18VarArr[i] == null) {
-            u18VarArr[i] = new u18(i);
+    @Override // lh3
+    public final long K(long j, long j2, long j3) {
+        return (j > 0 ? 150L : 0L) + ((j2 > 0 || j3 > 0) ? 150L : 0L);
+    }
+
+    @Override // lh3
+    public final long L() {
+        return 150L;
+    }
+
+    @Override // lh3
+    public final void M() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
         }
-        return u18VarArr[i];
     }
 
-    public final File a() {
-        return new File(a.h(), bxb.j(new StringBuilder("news_translations_"), this.a, ".dat"));
+    @Override // lh3
+    public final void O() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
-            }
-        } else {
-            if (runnable != null) {
-                this.e.add(runnable);
-            }
-            if (this.d) {
-                return;
-            }
-            this.d = true;
-            Utilities.e.b(new s18(this, (byte) 1));
+    @Override // lh3
+    public final void P(pp9 pp9Var) {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override // lh3
+    public final void Q() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
         }
     }
 }

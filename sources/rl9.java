@@ -1,46 +1,36 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rl9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+public final class rl9 extends ImageReceiver {
+    public final /* synthetic */ byte Q1;
 
-    public /* synthetic */ rl9(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rl9(View view, byte b) {
+        super(view);
+        this.Q1 = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.Q1) {
             case 0:
-                eVar.presentFragment(mkb.l0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
+                if (drawable instanceof qj9) {
+                    ((qj9) drawable).J(0, false, true);
                 }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                break;
+                return super.g0(drawable, str, i, z, i2);
+            default:
+                boolean g0 = super.g0(drawable, str, i, z, i2);
+                if (g0 && (drawable instanceof qj9)) {
+                    qj9 qj9Var = (qj9) drawable;
+                    qj9Var.J(0, false, true);
+                    qj9Var.stop();
+                }
+                return g0;
         }
-    }
-
-    public /* synthetic */ rl9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
     }
 }

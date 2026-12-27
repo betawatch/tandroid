@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class kje implements k68 {
-    public static final kje a = new kje();
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kje implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ VideoCapturerDevice b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+
+    public /* synthetic */ kje(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onStateChanged$6(i, j);
+                break;
+            default:
+                videoCapturerDevice.lambda$onStateChanged$7(j, i);
+                break;
         }
-        throw null;
+    }
+
+    public /* synthetic */ kje(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
     }
 }

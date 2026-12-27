@@ -1,28 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class q76 extends wtc {
-    public final Object b;
-    public boolean c;
+import java.util.regex.Pattern;
 
-    public q76(Object obj) {
-        super((byte) 0);
-        this.b = obj;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class q76 extends c26 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            bf5.n();
+    @Override // c26
+    public final ew6 b() {
+        String a = a(e);
+        if (a == null) {
             return null;
         }
-        this.c = true;
-        return this.b;
+        r76 r76Var = new r76();
+        r76Var.g = sw2.n(2, 2, a);
+        return r76Var;
+    }
+
+    @Override // c26
+    public final char c() {
+        return '$';
     }
 }

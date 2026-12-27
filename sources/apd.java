@@ -1,46 +1,20 @@
 // default package
 
-import android.view.WindowInsets;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class apd extends zod {
-    public x26 n;
+public final class apd extends c4 {
+    public static final Parcelable.Creator<apd> CREATOR = new ltg((byte) 16);
+    public String a;
+    public String b;
 
-    public apd(ipd ipdVar, WindowInsets windowInsets) {
-        super(ipdVar, windowInsets);
-        this.n = null;
-    }
-
-    @Override // fpd
-    public ipd b() {
-        return ipd.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override // fpd
-    public ipd c() {
-        return ipd.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // fpd
-    public final x26 i() {
-        x26 x26Var = this.n;
-        if (x26Var != null) {
-            return x26Var;
-        }
-        WindowInsets windowInsets = this.c;
-        x26 b = x26.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
-    }
-
-    @Override // fpd
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // fpd
-    public void s(x26 x26Var) {
-        this.n = x26Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.s(parcel, r);
     }
 }

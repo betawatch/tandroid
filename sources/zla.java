@@ -1,29 +1,28 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zla extends rga {
-    public final /* synthetic */ AtomicReferenceArray g;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class zla extends tk9 {
+    public final /* synthetic */ ama P;
 
-    public zla(long j, zla zlaVar, int i) {
-        super(j, zlaVar, i);
-        this.g = new AtomicReferenceArray(yla.f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zla(int i, ua3 ua3Var, ama amaVar, Context context) {
+        super(1, i, ua3Var, context, false, true);
+        this.P = amaVar;
     }
 
-    @Override // rga
-    public final int g() {
-        return yla.f;
-    }
-
-    @Override // rga
-    public final void h(int i, i23 i23Var) {
-        this.g.set(i, yla.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    @Override // tk9
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
+        }
+        ewb createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, vpb.a(this.P.d.r));
     }
 }

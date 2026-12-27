@@ -1,82 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vpa implements u9a {
-    public final u9a a;
-    public final int b;
-    public long c;
-    public final /* synthetic */ wpa d;
-
-    public vpa(wpa wpaVar, u9a u9aVar, int i) {
-        this.d = wpaVar;
-        this.a = u9aVar;
-        this.b = i;
-    }
-
-    @Override // u9a
-    public final Surface a() {
-        return this.a.a();
-    }
-
-    @Override // u9a
-    public final ze3 b() {
-        return this.a.b();
-    }
-
-    @Override // u9a
-    public final int d() {
-        return this.a.d();
-    }
-
-    @Override // u9a
-    public final int e(Bitmap bitmap, hy2 hy2Var) {
-        return this.a.e(bitmap, hy2Var.a());
-    }
-
-    @Override // u9a
-    public final void f() {
-        wpa wpaVar = this.d;
-        AtomicInteger atomicInteger = wpaVar.k;
-        atomicInteger.decrementAndGet();
-        if (wpaVar.j()) {
-            this.a.f();
-        } else if (atomicInteger.get() == 0) {
-            wpaVar.f.f(new kia(this, (byte) 13));
-        }
-    }
-
-    @Override // u9a
-    public final boolean g() {
-        u9a u9aVar = this.a;
-        ze3 b = u9aVar.b();
-        b.getClass();
-        if (b.isEndOfStream()) {
-            wpa wpaVar = this.d;
-            wpaVar.k.decrementAndGet();
-            if (!wpaVar.j()) {
-                if (this.b == 1 && wpaVar.p) {
-                    tjf.q(u9aVar.g());
-                } else {
-                    b.clear();
-                    b.e = 0L;
-                }
-                if (wpaVar.k.get() == 0) {
-                    wpaVar.f.f(new kia(this, (byte) 13));
-                }
-                return true;
-            }
-        }
-        tjf.q(u9aVar.g());
-        return true;
-    }
-
-    @Override // u9a
-    public final boolean h(long j) {
-        return this.a.h(j);
-    }
+public final class vpa {
+    public long A;
+    public int B;
+    public Uri a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public TLRPC.Photo g;
+    public int h;
+    public ArrayList i;
+    public ArrayList j;
+    public sje k;
+    public x17 l;
+    public TLRPC.BotInlineResult m;
+    public HashMap n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public TLRPC.VideoSize v;
+    public long w;
+    public boolean x;
+    public t17 y;
+    public long z;
 }

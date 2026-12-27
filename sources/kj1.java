@@ -1,23 +1,20 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class kj1 extends wx1 {
-    public final /* synthetic */ h01 ie;
+public final class kj1 extends or5 {
+    public final pj6 r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kj1(Bundle bundle, h01 h01Var) {
-        super(bundle);
-        this.ie = h01Var;
-    }
-
-    @Override // wx1, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        h01 h01Var = this.ie;
-        h01Var.U(null);
-        h01Var.show();
+    public kj1(Context context, krd krdVar) {
+        super(context, krdVar);
+        pj6 pj6Var = new pj6(context, krdVar);
+        this.r = pj6Var;
+        pj6Var.setTextSize(1, 14.0f);
+        qsd.X(pj6Var, ord.t6, krdVar);
+        qsd.G(pj6Var, ord.F6, krdVar);
+        pj6Var.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        addView(pj6Var, tzg.d(-2, -2.0f, (qo6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

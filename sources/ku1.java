@@ -1,55 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ku1 extends jy1 {
-    public final /* synthetic */ wx1 d;
+public final class ku1 extends j97 {
+    public final /* synthetic */ rx1 l;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ku1(wx1 wx1Var, Context context) {
-        super(context);
-        this.d = wx1Var;
+    public ku1(rx1 rx1Var, pt1 pt1Var, st1 st1Var) {
+        super(pt1Var, st1Var);
+        this.l = rx1Var;
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        wx1 wx1Var = this.d;
-        ju1 ju1Var = wx1Var.e0;
-        if (ju1Var != null) {
-            ju1Var.invalidate();
-        }
-        if (getVisibility() != 8) {
-            wx1Var.M7(true);
-            FrameLayout frameLayout = wx1Var.V;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
-            }
-            wx1Var.T7();
-            wx1Var.V7();
-            View view = wx1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
+    @Override // j97
+    public final void e(int i) {
+        if (this.l.zb) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
             }
         }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i != 8 || (frameLayout = this.d.V) == null) {
-            return;
-        }
-        frameLayout.setTranslationY(0.0f);
+        this.b = i;
     }
 }

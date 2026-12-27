@@ -1,42 +1,29 @@
 // default package
 
-import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class eed implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ vwc c;
-    public final /* synthetic */ TLMethod_wallet_sendTransfer d;
-    public final /* synthetic */ String e;
+public final class eed extends TLMethod {
+    public long gift_id;
 
-    public /* synthetic */ eed(WalletEngine2 walletEngine2, vwc vwcVar, TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = vwcVar;
-        this.d = tLMethod_wallet_sendTransfer;
-        this.e = str;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.starGiftUpgradePreview.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = this.d;
-        vwc vwcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(vwcVar, tLMethod_wallet_sendTransfer, str);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(vwcVar, tLMethod_wallet_sendTransfer, str);
-                break;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(vwcVar, tLMethod_wallet_sendTransfer, str);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarGiftUpgradePreview";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1667580751);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

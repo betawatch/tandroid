@@ -1,36 +1,148 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o30 implements vwc {
+public final /* synthetic */ class o30 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a50 b;
 
-    public /* synthetic */ o30(a50 a50Var, byte b) {
+    public /* synthetic */ o30(byte b) {
         this.a = b;
-        this.b = a50Var;
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        a50 a50Var = this.b;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                a50Var.Q1 = !((Boolean) obj2).booleanValue();
+                if (!MediaController.x().E0) {
+                    if (!MediaController.x().G()) {
+                        MediaController.x().P(MediaController.x().y0, true);
+                        break;
+                    } else {
+                        MediaController.x().Q(MediaController.x().y0);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    R.presentFragment(new PremiumPreviewFragment(0, "contact"));
+                    break;
+                }
+                break;
+            case 3:
+                b85.c1(false, null);
+                break;
+            case 4:
+                ArrayList arrayList = ExternalActionActivity.y;
+                break;
+            case 5:
+            case 6:
+                break;
+            case 7:
+                float[] fArr = FragmentContextView.Z0;
                 MediaController x = MediaController.x();
-                x7 x7Var = a50Var.P1;
-                float floatValue = ((Float) obj).floatValue();
-                x7Var.getClass();
-                x.k0(true, (floatValue * 2.8f) + 0.2f);
+                rle rleVar = x.I0;
+                if (rleVar != null) {
+                    rleVar.r0(false);
+                }
+                x.l0();
+                x.h();
+                vh7 vh7Var = x.y0;
+                if (vh7Var != null) {
+                    e38 f = e38.f(vh7Var.K1);
+                    vh7 vh7Var2 = x.y0;
+                    f.k(e38.i2, Integer.valueOf(vh7Var2 != null ? vh7Var2.i1() : 0));
+                    break;
+                }
+                break;
+            case 8:
+                PhotoViewer.s0().b(1.0f, 0.0f, 0.0f, false);
+                break;
+            case 9:
+                String str = LaunchActivity.I1;
+                break;
+            case 10:
+                view.setVisibility(8);
+                break;
+            case 11:
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(new pxe());
+                    break;
+                }
+                break;
+            case 12:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(new pxe());
+                    break;
+                }
+                break;
+            case 13:
+                PhotoViewer.s0().b(1.0f, 0.0f, 0.0f, false);
+                break;
+            case 14:
+                RectF rectF = ProfileActivity.o7;
+                try {
+                    view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
+                    break;
+                } catch (ActivityNotFoundException e) {
+                    mk4.g(e, true);
+                    return;
+                }
+            case 15:
+            case 16:
+                break;
+            case 17:
+                ((al2) view).c(!r5.b(), true);
                 break;
             default:
-                a50Var.a2.setBackground(new BitmapDrawable((Bitmap) obj));
-                break;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance == null) {
+                    sre.b();
+                    break;
+                } else {
+                    sharedInstance.hangUp();
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ o30(Object obj, byte b) {
+        this.a = b;
+    }
+
+    private final void a(View view) {
+    }
+
+    private final void b(View view) {
+    }
+
+    private final void c(View view) {
+    }
+
+    private final void d(View view) {
+    }
+
+    private final void e(View view) {
     }
 }

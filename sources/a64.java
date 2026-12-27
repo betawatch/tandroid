@@ -1,37 +1,53 @@
 // default package
 
-import android.text.InputFilter;
-import android.widget.TextView;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class a64 extends n7f {
-    public final z54 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class a64 implements jx5 {
+    public nrd a;
+    public TLRPC.TL_theme b;
+    public TLRPC.TL_chatThemeUniqueGift c;
+    public int d;
+    public int e = -1;
+    public SparseIntArray f;
+    public String g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
 
-    public a64(TextView textView) {
-        this.a = new z54(textView);
-    }
-
-    @Override // n7f
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        return !(i44.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
-    }
-
-    @Override // n7f
-    public final void b(boolean z) {
-        if (i44.j != null) {
-            this.a.b(z);
+    public final long a() {
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme != null) {
+            return tL_theme.id;
         }
+        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+        if (tL_chatThemeUniqueGift != null) {
+            return tL_chatThemeUniqueGift.gift.gift_id;
+        }
+        return 0L;
     }
 
-    @Override // n7f
-    public final void c(boolean z) {
-        boolean z2 = i44.j != null;
-        z54 z54Var = this.a;
-        if (z2) {
-            z54Var.c(z);
-        } else {
-            z54Var.c = z;
+    public final TLRPC.ThemeSettings b(int i) {
+        ArrayList<TLRPC.ThemeSettings> arrayList;
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme == null) {
+            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+            if (tL_chatThemeUniqueGift != null) {
+                arrayList = tL_chatThemeUniqueGift.theme_settings;
+            }
+            return null;
         }
+        arrayList = tL_theme.settings;
+        if (arrayList != null && i >= 0 && arrayList.size() > i) {
+            return arrayList.get(i);
+        }
+        return null;
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class coe implements k68 {
-    public static final coe a = new coe();
+public final class coe {
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    static {
-        bxb.w(bxb.p(uzd.class, new nyd(1)));
-    }
-
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        Iterator it = linkedHashMap.values().iterator();
+        while (it.hasNext()) {
+            ((xne) it.next()).a();
         }
-        throw null;
+        linkedHashMap.clear();
     }
 }

@@ -1,46 +1,31 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h4d implements jn9, kn9 {
-    public final /* synthetic */ n4d a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class h4d extends TLMethod {
+    public TLRPC.InputPeer participant;
+    public TLRPC.InputPeer peer;
 
-    public /* synthetic */ h4d(n4d n4dVar) {
-        this.a = n4dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // jn9
-    public final boolean G(View view) {
-        return false;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteParticipantReactions";
     }
 
-    @Override // kn9
-    public final boolean d(int i, View view) {
-        wwc wwcVar = this.a.b;
-        if (wwcVar == null) {
-            return false;
-        }
-        return ((Boolean) wwcVar.i(Integer.valueOf(((l4d) view).a.a), view)).booleanValue();
-    }
-
-    @Override // jn9
-    public final void f(float f, float f2, int i, View view) {
-        n4d n4dVar = this.a;
-        m4d m4dVar = n4dVar.H;
-        if (m4dVar == null || m4dVar.b()) {
-            l4d l4dVar = (l4d) view;
-            if (i != n4dVar.J || n4dVar.H == null) {
-                wwc wwcVar = n4dVar.p0;
-                if (wwcVar == null || !((Boolean) wwcVar.i(Integer.valueOf(l4dVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    n4dVar.f(l4dVar.a.a, i);
-                }
-            }
-        }
-    }
-
-    @Override // jn9
-    public final void x(View view, float f, float f2) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1598550792);
+        this.peer.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

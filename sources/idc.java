@@ -1,24 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class idc extends g76 {
-    public final StringBuilder e;
-    public final StringBuilder f;
-    public final StringBuilder g;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-    public idc() {
-        super(1, (byte) 2);
-        this.e = new StringBuilder();
-        this.f = new StringBuilder();
-        this.g = new StringBuilder();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class idc extends x9c {
+    public TLRPC.Peer peer;
+    public TLRPC.Reaction reaction;
+    public int story_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateNewStoryReaction";
     }
 
-    @Override // g76
-    public final g76 s() {
-        g76.t(this.e);
-        g76.t(this.f);
-        g76.t(this.g);
-        return this;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.story_id = inputSerializedData.readInt32(z);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(405070859);
+        outputSerializedData.writeInt32(this.story_id);
+        this.peer.serializeToStream(outputSerializedData);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

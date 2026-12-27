@@ -1,87 +1,25 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class dr6 {
-    public static final /* synthetic */ long a = ez.a.objectFieldOffset(dr6.class.getDeclaredField("_cur$volatile"));
-    private volatile /* synthetic */ Object _cur$volatile = new fr6(8, false);
+public enum dr6 implements e68 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    b(3);
 
-    public final boolean a(Runnable runnable) {
-        dr6 dr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            fr6 fr6Var = (fr6) unsafe.getObjectVolatile(this, j);
-            int a2 = fr6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 == 1) {
-                fr6 c = fr6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = ez.a;
-                    dr6Var = this;
-                    if (!unsafe2.compareAndSwapObject(dr6Var, a, fr6Var, c) && unsafe2.getObjectVolatile(dr6Var, j) == fr6Var) {
-                        this = dr6Var;
-                    }
-                }
-            } else {
-                if (a2 == 2) {
-                    return false;
-                }
-                dr6Var = this;
-            }
-            this = dr6Var;
-        }
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    dr6(int i) {
+        this.a = i;
     }
 
-    public final void b() {
-        dr6 dr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            fr6 fr6Var = (fr6) unsafe.getObjectVolatile(this, j);
-            if (fr6Var.b()) {
-                return;
-            }
-            fr6 c = fr6Var.c();
-            while (true) {
-                dr6Var = this;
-                if (!ez.a.compareAndSwapObject(dr6Var, a, fr6Var, c) && ez.a.getObjectVolatile(dr6Var, j) == fr6Var) {
-                    this = dr6Var;
-                }
-            }
-            this = dr6Var;
-        }
-    }
-
-    public final int c() {
-        fr6 fr6Var = (fr6) ez.a.getObjectVolatile(this, a);
-        fr6Var.getClass();
-        long longVolatile = ez.a.getLongVolatile(fr6Var, fr6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
-    }
-
-    public final Object d() {
-        dr6 dr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            fr6 fr6Var = (fr6) unsafe.getObjectVolatile(this, j);
-            Object d = fr6Var.d();
-            if (d != fr6.e) {
-                return d;
-            }
-            fr6 c = fr6Var.c();
-            while (true) {
-                dr6Var = this;
-                if (!ez.a.compareAndSwapObject(dr6Var, a, fr6Var, c) && ez.a.getObjectVolatile(dr6Var, j) == fr6Var) {
-                    this = dr6Var;
-                }
-            }
-            this = dr6Var;
-        }
+    @Override // e68
+    public final int a() {
+        return this.a;
     }
 }

@@ -1,87 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class by8 extends mx8 {
-    public final jp d;
-    public final aj9 e;
-    public final ep0 f;
-    public float h;
+public final class by8 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ImageReceiver b;
 
-    public by8(View view, z6c z6cVar) {
-        super(z6cVar);
-        aj9 aj9Var = new aj9(view);
-        this.e = aj9Var;
-        aj9Var.d(null, true, false);
-        aj9Var.t = 650.0f;
-        aj9Var.e(false, 0.69f);
-        aj9Var.p.setStrokeWidth(cn.M(1.5f));
-        this.f = new ep0(260L, view, k93.h);
-        jp jpVar = new jp(true, false, false);
-        this.d = jpVar;
-        jpVar.x(cn.o());
-        jpVar.w(cn.M(13.0f));
-        jpVar.b = 17;
-        int u0 = d7c.u0(d7c.c6, z6cVar);
-        if (this.b != u0) {
-            d7c.G1(this.a, u0, false);
-            this.b = u0;
+    public /* synthetic */ by8(ImageReceiver imageReceiver, byte b) {
+        this.a = b;
+        this.b = imageReceiver;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.H();
+                break;
+            default:
+                imageReceiver.H();
+                break;
         }
     }
 
-    @Override // mx8
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        this.d.C = i;
-    }
-
-    public final float b() {
-        return this.f.e;
-    }
-
-    public final void c(int i) {
-        this.d.u(i);
-        this.e.o = i;
-    }
-
-    public final void d(float f) {
-        if (this.h != f) {
-            this.h = f;
-            Rect bounds = getBounds();
-            int i = (int) this.h;
-            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.J();
+                break;
+            default:
+                imageReceiver.J();
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f = this.f.e;
-        if (f < 1.0f) {
-            wx3.b(canvas, this.d, 1.0f - f);
-        }
-        if (f > 0.0f) {
-            float exactCenterX = getBounds().exactCenterX();
-            float exactCenterY = getBounds().exactCenterY();
-            canvas.save();
-            canvas.scale(f, f, exactCenterX, exactCenterY);
-            this.e.a(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // mx8, android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        Rect bounds = getBounds();
-        int i = (int) this.h;
-        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
-        int M = cn.M(11.0f);
-        int centerX = rect.centerX();
-        int centerY = rect.centerY();
-        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
     }
 }

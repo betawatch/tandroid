@@ -1,166 +1,46 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseBooleanArray;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewTreeObserver;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class cza implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ kya a;
-    public final /* synthetic */ SparseBooleanArray b;
-    public final /* synthetic */ nt4 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ a1b e;
+public final class cza extends zo9 {
+    public final /* synthetic */ yya a;
+    public final /* synthetic */ s1b b;
 
-    public cza(a1b a1bVar, kya kyaVar, SparseBooleanArray sparseBooleanArray, nt4 nt4Var, int i) {
-        this.e = a1bVar;
-        this.a = kyaVar;
-        this.b = sparseBooleanArray;
-        this.c = nt4Var;
-        this.d = i;
+    public cza(s1b s1bVar, yya yyaVar) {
+        this.b = s1bVar;
+        this.a = yyaVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        a1b a1bVar = this.e;
-        a1bVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final kya kyaVar = this.a;
-        zn9 adapter = kyaVar.getAdapter();
-        final byte b = 2;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        if (adapter == a1bVar.n || adapter == a1bVar.s || adapter == a1bVar.x || adapter == a1bVar.w) {
-            SparseBooleanArray sparseBooleanArray = this.b;
-            if (sparseBooleanArray != null) {
-                int childCount = kyaVar.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    int R = a1b.R(kyaVar.getChildAt(i));
-                    if (R != 0 && sparseBooleanArray.get(R, false)) {
-                        a1bVar.F1.put(R, Float.valueOf(0.0f));
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ofFloat.addUpdateListener(new da4((Object) this, R, (Object) kyaVar, (byte) 4));
-                        ofFloat.addListener(new fp(this, R, (byte) 11));
-                        ofFloat.setStartDelay((int) ((Math.min(kyaVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / kyaVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(250L);
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: bza
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b4 = b3;
-                                kya kyaVar2 = kyaVar;
-                                switch (b4) {
-                                    case 0:
-                                        if (kyaVar2.h1()) {
-                                            kyaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    case 1:
-                                        if (kyaVar2.h1()) {
-                                            kyaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        if (kyaVar2.h1()) {
-                                            kyaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        });
-                        ofFloat.start();
-                    }
-                    kyaVar.invalidate();
-                }
+    @Override // zo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+        yya yyaVar = this.a;
+        if (yyaVar.h.getAdapter() == this.b.H) {
+            int U = RecyclerView.U(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            zya zyaVar = yyaVar.s;
+            zyaVar.z1();
+            if (U <= zyaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = an.M(2.0f);
             }
-            return true;
+            rect.right = yyaVar.s.C1(U) ? 0 : an.M(2.0f);
+            return;
         }
-        int childCount2 = kyaVar.getChildCount();
-        AnimatorSet animatorSet = new AnimatorSet();
-        for (int i2 = 0; i2 < childCount2; i2++) {
-            View childAt = kyaVar.getChildAt(i2);
-            nt4 nt4Var = this.c;
-            if (childAt != nt4Var && RecyclerView.U(childAt) >= this.d - 1) {
-                childAt.setAlpha(0.0f);
-                int min = (int) ((Math.min(kyaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / kyaVar.getMeasuredHeight()) * 100.0f);
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                ofFloat2.setStartDelay(min);
-                ofFloat2.setDuration(200L);
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: bza
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b4 = b2;
-                        kya kyaVar2 = kyaVar;
-                        switch (b4) {
-                            case 0:
-                                if (kyaVar2.h1()) {
-                                    kyaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (kyaVar2.h1()) {
-                                    kyaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (kyaVar2.h1()) {
-                                    kyaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                animatorSet.playTogether(ofFloat2);
-            }
-            if (nt4Var != null && nt4Var.getParent() == null) {
-                kyaVar.addView(nt4Var);
-                go9 layoutManager = kyaVar.getLayoutManager();
-                if (layoutManager != null) {
-                    layoutManager.L(nt4Var);
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(nt4Var, (Property<nt4, Float>) View.ALPHA, nt4Var.getAlpha(), 0.0f);
-                    ofFloat3.addListener(new k49(this, layoutManager));
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: bza
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b4 = b;
-                            kya kyaVar2 = kyaVar;
-                            switch (b4) {
-                                case 0:
-                                    if (kyaVar2.h1()) {
-                                        kyaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                case 1:
-                                    if (kyaVar2.h1()) {
-                                        kyaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    if (kyaVar2.h1()) {
-                                        kyaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                            }
-                        }
-                    });
-                    ofFloat3.start();
-                }
-            }
+        if (view instanceof v1b) {
+            yyaVar.f((v1b) view);
+            int i = s1b.r0(yyaVar) ? yyaVar.N.b : 0;
+            rect.set(0, 0, i, i);
+        } else {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
         }
-        animatorSet.start();
-        return true;
     }
 }

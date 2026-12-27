@@ -1,42 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.util.Log;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class acf extends jte {
-    private static final acf zzb;
-    private int zzd;
-    private int zzf;
-    private kaf zzi;
-    private boolean zzj;
-    private boolean zzk;
-    private String zze = "";
-    private due zzg = ote.e;
-    private hue zzh = u1f.e;
-
+public final class acf {
     static {
-        acf acfVar = new acf();
-        zzb = acfVar;
-        jte.k(acf.class, acfVar);
-    }
-
-    @Override // jte
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
         }
-        if (i2 == 2) {
-            return new a2f(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", fie.f, "zzg", fie.e, "zzh", ogf.class, "zzi", "zzj", "zzk"});
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
         }
-        if (i2 == 3) {
-            return new acf();
-        }
-        if (i2 == 4) {
-            return new lge(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
     }
 }

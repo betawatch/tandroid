@@ -1,30 +1,33 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class l1c {
-    public static final l1c a;
-    public static final l1c b;
-    public static final l1c c;
-    public static final /* synthetic */ l1c[] d;
+public final class l1c extends TLObject {
+    public TLRPC.TL_attachMenuBot bot;
+    public ArrayList<TLRPC.User> users;
 
-    static {
-        l1c l1cVar = new l1c("LEFT", 0);
-        a = l1cVar;
-        l1c l1cVar2 = new l1c("CENTER", 1);
-        b = l1cVar2;
-        l1c l1cVar3 = new l1c("RIGHT", 2);
-        c = l1cVar3;
-        d = new l1c[]{l1cVar, l1cVar2, l1cVar3};
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "attachMenuBotsBot";
     }
 
-    public static l1c valueOf(String str) {
-        return (l1c) Enum.valueOf(l1c.class, str);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bot = TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
-    public static l1c[] values() {
-        return (l1c[]) d.clone();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1816172929);
+        this.bot.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

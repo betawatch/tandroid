@@ -1,35 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class a09 extends ac6 implements y05 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a09 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d09 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a09(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public /* synthetic */ a09(d09 d09Var, byte b) {
+        this.a = b;
+        this.b = d09Var;
     }
 
-    @Override // y05
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d09 d09Var = this.b;
         switch (b) {
             case 0:
-                return x4f.a(context, ((String) ((lf6) obj).a).concat(".preferences_pb"));
+                d09Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d09Var.c(true);
+                break;
             default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
+                d09Var.getClass();
+                d09Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d09Var.c(true);
+                break;
         }
     }
 }

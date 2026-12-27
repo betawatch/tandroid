@@ -1,30 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zxe extends bve {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zxe(int i, int i2, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class zxe extends ip {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ cye w;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zxe(cye cyeVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = cyeVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ptf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final /* synthetic */ void e(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    public final /* synthetic */ void f(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    @Override // ip, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        byte b2 = 1;
+        cye cyeVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = cyeVar.a();
+                float min = (((c > 0.0f ? Math.min(1.0f, cyeVar.c0 / c) : 1.0f) - a) * cyeVar.b0) + a;
+                cyeVar.b = min;
+                int save = canvas.save();
+                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
+                float f = (1.0f - cyeVar.b0) * cyeVar.k0.f(false, cyeVar.i0);
+                hp drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                cyeVar.c(f, new xxe(drawable, b2), new lse(this, canvas, (byte) 15));
+                canvas.restoreToCount(save);
+                break;
+            default:
+                float f2 = (1.0f - cyeVar.b0) * cyeVar.k0.f(false, cyeVar.i0);
+                hp drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                cyeVar.c(f2, new xxe(drawable2, b2), new lse(this, canvas, (byte) 16));
+                break;
+        }
     }
 }

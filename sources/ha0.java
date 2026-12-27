@@ -1,57 +1,26 @@
 // default package
 
-import android.app.Activity;
-import android.app.FragmentTransaction;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ha0 {
-    public static final long a = SystemClock.elapsedRealtime();
-    public static final /* synthetic */ int b = 0;
+public final class ha0 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    public static void a(Task task, Activity activity) {
-        m8e m8eVar = new m8e();
-        int incrementAndGet = m8e.f.incrementAndGet();
-        m8eVar.a = incrementAndGet;
-        m8e.e.put(incrementAndGet, m8eVar);
-        m8e.d.postDelayed(m8eVar, 600000L);
-        task.addOnCompleteListener(m8eVar);
-        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = m8eVar.a;
-        Bundle bundle = new Bundle();
-        bundle.putInt("resolveCallId", i);
-        bundle.putInt("requestCode", 991);
-        bundle.putLong("initializationElapsedRealtime", a);
-        pee peeVar = new pee();
-        peeVar.setArguments(bundle);
-        int i2 = m8eVar.a;
-        StringBuilder sb = new StringBuilder(58);
-        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
-        sb.append(i2);
-        beginTransaction.add(peeVar, sb.toString()).commit();
-    }
-
-    public static void b(Activity activity, int i, int i2, Intent intent) {
-        PendingIntent createPendingResult = activity.createPendingResult(i, intent, TLObject.FLAG_30);
-        if (createPendingResult == null) {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
-            }
-        } else {
-            try {
-                createPendingResult.send(i2);
-            } catch (PendingIntent.CanceledException e) {
-                if (Log.isLoggable("AutoResolveHelper", 6)) {
-                    Log.e("AutoResolveHelper", "Exception sending pending result", e);
-                }
-            }
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
         }
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return wk6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+        }
+        float f = this.g;
+        return (wk6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

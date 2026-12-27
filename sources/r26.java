@@ -1,49 +1,14 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class r26 implements s26 {
-    public final InputContentInfo a;
+public final class r26 {
+    public final kv2 a;
+    public hi3 b;
+    public h61 c;
+    public boolean d;
 
-    public r26(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
-
-    @Override // s26
-    public final Uri b() {
-        return this.a.getContentUri();
-    }
-
-    @Override // s26
-    public final void c() {
-        this.a.requestPermission();
-    }
-
-    @Override // s26
-    public final Uri d() {
-        return this.a.getLinkUri();
-    }
-
-    @Override // s26
-    public final Object e() {
-        return this.a;
-    }
-
-    @Override // s26
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    @Override // s26
-    public final void h() {
-        this.a.releasePermission();
-    }
-
-    public r26(Object obj) {
-        this.a = (InputContentInfo) obj;
+    public r26(kv2 kv2Var) {
+        this.a = kv2Var;
     }
 }

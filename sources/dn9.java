@@ -1,44 +1,45 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class dn9 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+public final class dn9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final d99 e;
+    public final qhe f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
-            }
+    public dn9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, d99 d99Var, qhe qheVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = d99Var;
+        this.f = qheVar;
+    }
+
+    public final void a() {
+        if (this.h || this.i) {
+            return;
         }
-        return false;
+        byte b = 1;
+        this.i = true;
+        o7d o7dVar = new o7d();
+        String str = this.g;
+        o7dVar.limit = str != null ? 10 : 15;
+        o7dVar.peer = this.b;
+        o7dVar.id = this.c;
+        o7dVar.option = this.d;
+        o7dVar.offset = str;
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(o7dVar, new oc((byte) 0), new ym9(this, b));
     }
 }

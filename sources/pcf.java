@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pcf implements k68 {
-    public static final pcf a = new pcf();
-
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
-    }
-
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class pcf extends tbf {
+    @Override // tbf
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
         }
-        throw null;
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) ybf.a(parcel);
+        ybf.b(parcel);
+        b(bundle);
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
 }

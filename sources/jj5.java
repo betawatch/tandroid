@@ -1,30 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class jj5 extends TextView {
-    public final RectF a;
-    public final /* synthetic */ ul5 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jj5(ul5 ul5Var, Context context) {
-        super(context);
-        this.b = ul5Var;
-        this.a = new RectF();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), this.b.Y2);
-        super.onDraw(canvas);
+public final class jj5 extends zo9 {
+    @Override // zo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+        RecyclerView.U(view);
+        if (pl5.t5) {
+            rect.set(0, an.M(4.0f), 0, an.M(4.0f));
+        } else {
+            rect.set(an.M(4.0f), 0, an.M(4.0f), 0);
+        }
     }
 }

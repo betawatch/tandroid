@@ -1,27 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class mj extends yg0 {
-    final Path K;
+public final class mj extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ al2[] b;
 
-    public mj(Context context) {
-        super(context);
-        this.K = new Path();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mj(Activity activity, al2[] al2VarArr, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = al2VarArr;
     }
 
-    @Override // yg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        this.K.rewind();
-        this.K.addCircle(cn.M(54.0f), cn.M(53.0f), cn.M(14.0f), Path.Direction.CW);
-        canvas.clipPath(this.K, Region.Op.DIFFERENCE);
-        super.onDraw(canvas);
-        canvas.restore();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        al2[] al2VarArr = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (al2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), an.M(7.0f) + al2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    break;
+                }
+                break;
+            default:
+                super.onMeasure(i, i2);
+                if (al2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), an.M(7.0f) + al2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 final class zzqf extends zzqg {
     final /* synthetic */ zzqm zza;
@@ -24,7 +24,7 @@ final class zzqf extends zzqg {
             this.zzb = i + 1;
             return this.zza.zzb(i);
         }
-        bf5.n();
+        ye5.p();
         return (byte) 0;
     }
 }

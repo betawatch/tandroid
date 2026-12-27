@@ -1,54 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class m41 extends FrameLayout {
-    public final /* synthetic */ n41 a;
+public interface m41 {
+    boolean a();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m41(n41 n41Var, Context context) {
-        super(context);
-        this.a = n41Var;
-    }
+    void b(float f);
 
-    @Override // android.view.ViewGroup
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
-    }
+    void c(q51 q51Var);
 
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
+    boolean d();
 
-    @Override // android.view.ViewGroup, android.view.ViewManager
-    public final void removeView(View view) {
-        n41 n41Var = this.a;
-        super.removeView(view);
-        try {
-            n41Var.dismiss();
-        } catch (Exception unused) {
-        }
-        u51.h(n41Var.a);
-    }
+    int e(int i);
 
-    public void setTouchable(boolean z) {
-        n41 n41Var = this.a;
-        WindowManager.LayoutParams layoutParams = n41Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (z) {
-            layoutParams.flags = i & (-17);
-        } else {
-            layoutParams.flags = i | 16;
-        }
-        n41Var.getWindow().setAttributes(layoutParams);
-    }
+    boolean f(int i);
+
+    void g(q51 q51Var);
+
+    int h(int i);
 }

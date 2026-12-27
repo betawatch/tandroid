@@ -1,47 +1,86 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class abd extends ao6 {
-    public final Paint M;
-    public final /* synthetic */ cbd N;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class abd extends TLMethod {
+    public boolean allow_paid_floodskip;
+    public long allow_paid_stars;
+    public boolean background;
+    public boolean clear_draft;
+    public long effect;
+    public int flags;
+    public boolean invert_media;
+    public ArrayList<TLRPC.TL_inputSingleMedia> multi_media = new ArrayList<>();
+    public boolean noforwards;
+    public TLRPC.InputPeer peer;
+    public q4c quick_reply_shortcut;
+    public TLRPC.InputReplyTo reply_to;
+    public int schedule_date;
+    public TLRPC.InputPeer send_as;
+    public boolean silent;
+    public boolean update_stickersets_order;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public abd(cbd cbdVar, z6c z6cVar) {
-        super(z6cVar);
-        this.N = cbdVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // ao6
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        cbd cbdVar = this.N;
-        RectF rectF = cbdVar.f;
-        if (cbdVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            cbdVar.o0.c((cbdVar.getWidth() - cbdVar.o0.j()) / 2.0f, (rectF.bottom - cn.M(7.0f)) - cbdVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.sendMultiMedia";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(469278068);
+        int flag = TLObject.setFlag(this.flags, 32, this.silent);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 64, this.background);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_14, this.noforwards);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, TLObject.FLAG_19, this.allow_paid_floodskip);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 1, this.reply_to != null);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, TLObject.FLAG_13, this.send_as != null);
+        this.flags = flag9;
+        int flag10 = TLObject.setFlag(flag9, 131072, this.quick_reply_shortcut != null);
+        this.flags = flag10;
+        outputSerializedData.writeInt32(flag10);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reply_to.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+        Vector.serialize(outputSerializedData, this.multi_media);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt32(this.schedule_date);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.send_as.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.quick_reply_shortcut.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            outputSerializedData.writeInt64(this.effect);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            outputSerializedData.writeInt64(this.allow_paid_stars);
+        }
     }
 }

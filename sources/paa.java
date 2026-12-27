@@ -1,69 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class paa {
+    public final xx7 a;
+    public final int b;
+    public final mt7 c;
+    public boolean d;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class paa {
-    public long a;
-    public boolean b;
-    public int c;
-    public qh7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
-
-    public static paa a(int i, TLRPC.Message message) {
-        paa paaVar = new paa();
-        paaVar.a = qh7.X1(yuc.h(i).e(), message);
-        paaVar.b = false;
-        paaVar.c = message.id;
-        paaVar.d = new qh7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return paaVar;
+    public paa(cx4 cx4Var, xx7 xx7Var) {
+        this.a = xx7Var;
+        this.c = cx4Var.m;
+        this.b = x9h.b(cx4Var.t);
     }
 
-    public static paa b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        paa paaVar = new paa();
-        paaVar.a = im3.n(saveddialog.peer);
-        paaVar.b = saveddialog.pinned;
-        paaVar.c = saveddialog.top_message;
-        paaVar.f = saveddialog.unread_count;
-        paaVar.g = saveddialog.read_inbox_max_id;
-        paaVar.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                message = null;
-                break;
-            }
-            message = (TLRPC.Message) arrayList.get(i2);
-            if (paaVar.c == message.id) {
-                break;
-            }
-            i2++;
+    public static String i(cx4 cx4Var, t06 t06Var) {
+        String str = cx4Var.t;
+        lq2 lq2Var = cx4Var.L;
+        str.getClass();
+        boolean m = vt7.m(str);
+        e16 e16Var = new e16(4);
+        e16Var.f(str);
+        if (m) {
+            e16Var.c("video/hevc");
+            e16Var.c("video/avc");
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            paaVar.d = new qh7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        e16Var.g(t06Var);
+        t06 c = e16Var.h().c();
+        for (int i = 0; i < c.size(); i++) {
+            String str2 = (String) c.get(i);
+            if (t06Var.contains(str2)) {
+                if (m && lq2.h(lq2Var)) {
+                    if (!ka4.f(str2, lq2Var).isEmpty()) {
+                        return str2;
+                    }
+                } else if (!ka4.e(str2).isEmpty()) {
+                    return str2;
+                }
+            }
         }
-        return paaVar;
+        return null;
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        qh7 qh7Var = this.d;
-        return (qh7Var == null || (message = qh7Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
+    public abstract lh5 j(l14 l14Var, cx4 cx4Var, int i);
+
+    public abstract te3 k();
+
+    public abstract cx4 l();
+
+    public abstract boolean m();
+
+    public boolean n() {
+        return false;
     }
 
-    public final boolean d() {
-        TLRPC.Message message;
-        qh7 qh7Var = this.d;
-        return (qh7Var == null || (message = qh7Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionHistoryClear)) ? false : true;
+    public abstract void p();
+
+    public void o() {
     }
 }

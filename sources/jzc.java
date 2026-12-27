@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jzc extends Exception {
-    public jzc(Throwable th, long j) {
-        super(j == -9223372036854775807L ? " @UNSET" : jz6.m(j, " @"), th);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jzc extends TLMethod {
+    public TLRPC.InputChannel broadcast;
+    public TLRPC.InputChannel group;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static jzc a(Exception exc, long j) {
-        return exc instanceof jzc ? (jzc) exc : new jzc(exc, j);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.setDiscussionGroup";
     }
 
-    public jzc(String str) {
-        super(str.concat(" @UNSET"));
-    }
-
-    public jzc(Throwable th) {
-        this(th, -9223372036854775807L);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1079520178);
+        this.broadcast.serializeToStream(outputSerializedData);
+        this.group.serializeToStream(outputSerializedData);
     }
 }

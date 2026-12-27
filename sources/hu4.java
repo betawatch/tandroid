@@ -1,63 +1,29 @@
 // default package
 
-import android.widget.ImageView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hu4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qu4 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class hu4 implements fz3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ f83 b;
 
-    public /* synthetic */ hu4(qu4 qu4Var, byte b) {
-        this.a = b;
-        this.b = qu4Var;
+    public hu4(f83 f83Var, ArrayList arrayList) {
+        this.b = f83Var;
+        this.a = arrayList;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = 0;
-        byte b2 = 1;
-        qu4 qu4Var = this.b;
-        switch (b) {
-            case 0:
-                ImageView imageView = qu4Var.o;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    qu4Var.o.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 1:
-                ImageView imageView2 = qu4Var.o;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    qu4Var.o.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 2:
-                if (qu4Var.b() && qu4Var.c()) {
-                    float f = qu4Var.T[0];
-                    if (qu4Var.b.z(f >= ((float) qu4Var.B) * 0.5f, f, qu4Var.K) && !qu4Var.y) {
-                        qu4Var.y = true;
-                        qu4Var.q(true);
-                        if (!qu4Var.A) {
-                            qu4Var.A = true;
-                            cn.h3(qu4Var.W, 1500L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                cn.g3(new hu4(qu4Var, objArr == true ? 1 : 0));
-                break;
-            default:
-                qu4Var.getClass();
-                cn.g3(new hu4(qu4Var, b2));
-                break;
+    @Override // fz3
+    public final void a(z8b z8bVar, boolean z, float f, float f2) {
+        ArrayList arrayList = z8bVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(z8bVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

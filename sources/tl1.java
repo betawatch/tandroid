@@ -1,84 +1,84 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.KeyEvent;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tl1 implements Runnable {
+public final /* synthetic */ class tl1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nm1 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ tl1(nm1 nm1Var, int i, byte b) {
-        this.a = b;
-        this.b = nm1Var;
-        this.c = i;
+    public /* synthetic */ tl1(f34 f34Var, boolean z, v6d v6dVar, String str) {
+        this.a = (byte) 4;
+        this.c = f34Var;
+        this.b = z;
+        this.d = v6dVar;
+        this.e = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long f;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        int i = this.c;
-        nm1 nm1Var = this.b;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                k31.u(nm1Var.getContext(), uo6.M0(i, null));
+                an.h3(new roa((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
                 break;
             case 1:
-                tl1 tl1Var = nm1Var.i1;
-                ad adVar = nm1Var.R0;
-                u51.e();
-                if (nm1Var.G0.amount < cq7.w1(i).r4.F2.f()) {
-                    nm1Var.P0 = true;
-                    f = nm1Var.G0.amount;
-                    nm1Var.Q0 = f;
-                } else {
-                    nm1Var.P0 = false;
-                    f = cq7.w1(i).r4.F2.f();
-                    nm1Var.Q0 = f;
-                }
-                nm1Var.O0 = true;
-                adVar.setText(Long.toString(f));
-                adVar.setSelection(adVar.getText().length());
-                nm1Var.O0 = false;
-                cn.r(tl1Var);
-                tl1Var.run();
+                an.h3(new io7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
+                break;
+            case 2:
+                an.h3(new roa((od2) obj3, (wzc) obj, tLObject, (cgc) obj2, this.b, tL_error));
+                break;
+            case 3:
+                an.h3(new roa((b63) obj3, tLObject, (z71) obj, this.b, (HashSet) obj2, tL_error));
+                break;
+            case 4:
+                an.h3(new io7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
+                break;
+            case 5:
+                an.h3(new io7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
+                break;
+            case 6:
+                an.h3(new io7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
                 break;
             default:
-                tl1 tl1Var2 = nm1Var.i1;
-                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-                cm1 cm1Var = nm1Var.J0;
-                cm1Var.setEnabled(nm1Var.Q0 > 0 || nm1Var.E0 > currentTime);
-                if (currentTime >= nm1Var.E0) {
-                    cm1Var.g(null, true);
-                    cm1Var.i(eib.h1(false, nm1Var.P0 ? uo6.M0(2131748002, null) : uo6.H(' ', "MonetizationStarsWithdraw", (int) nm1Var.Q0), nm1Var.K0), true, true);
-                    break;
-                } else {
-                    cm1Var.i(uo6.M0(2131748001, null), true, true);
-                    if (nm1Var.h1 == null) {
-                        nm1Var.h1 = new SpannableStringBuilder("l");
-                        nr2 nr2Var = new nr2(R.drawable.mini_switch_lock, 0);
-                        nr2Var.n = 1;
-                        nm1Var.h1.setSpan(nr2Var, 0, 1, 33);
-                    }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) nm1Var.h1).append((CharSequence) vv0.F0(nm1Var.E0 - currentTime));
-                    cm1Var.g(spannableStringBuilder, true);
-                    u51 u51Var = nm1Var.S0;
-                    if (u51Var != null) {
-                        y41 y41Var = u51Var.e;
-                        if ((y41Var instanceof b51) && y41Var.isAttachedToWindow()) {
-                            hd9.q(null, null, 2131752895, new Object[]{vv0.F0(nm1Var.E0 - currentTime)}, ((b51) nm1Var.S0.e).b);
-                        }
-                    }
-                    cn.r(tl1Var2);
-                    cn.h3(tl1Var2, 1000L);
-                    break;
-                }
+                an.h3(new roa((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 14));
                 break;
         }
+    }
+
+    public /* synthetic */ tl1(geb gebVar, pg5 pg5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = gebVar;
+        this.e = pg5Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+    }
+
+    public /* synthetic */ tl1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
+    }
+
+    public /* synthetic */ tl1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

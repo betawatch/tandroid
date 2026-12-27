@@ -1,29 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class rgf {
-    public static int a(Context context) {
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
-        TypedValue typedValue = new TypedValue();
-        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
-        int i = typedValue.type;
-        if (i == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else {
-            if (i != 6) {
-                return -2;
-            }
-            int i2 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i2, i2);
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ aj0 c;
+    public final int d;
+    public final Bundle e;
+    public final /* synthetic */ aj0 f;
+
+    public rgf(aj0 aj0Var, int i, Bundle bundle) {
+        this.f = aj0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = aj0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
+    }
+
+    public abstract boolean a();
+
+    public abstract void b(nx2 nx2Var);
+
+    public final void c() {
+        d();
+        aj0 aj0Var = this.c;
+        synchronized (aj0Var.q) {
+            aj0Var.q.remove(this);
         }
-        return (int) fraction;
+    }
+
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

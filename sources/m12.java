@@ -1,69 +1,30 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class m12 implements Runnable {
-    public final /* synthetic */ qh7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
-    public final /* synthetic */ qh7 d;
-    public final /* synthetic */ TLRPC.User e;
-    public final /* synthetic */ ChatActivityEnterView f;
+public final class m12 extends z9e {
+    public final /* synthetic */ n12 o1;
 
-    public m12(ChatActivityEnterView chatActivityEnterView, qh7 qh7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, qh7 qh7Var2, TLRPC.User user) {
-        this.f = chatActivityEnterView;
-        this.a = qh7Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = qh7Var2;
-        this.e = user;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m12(n12 n12Var, Context context, e eVar, nae naeVar, krd krdVar) {
+        super(context, eVar, naeVar, krdVar);
+        this.o1 = n12Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        wx1 wx1Var = chatActivityEnterView.H3;
-        if (chatActivityEnterView.e2.J() > cn.M(20.0f) || chatActivityEnterView.Z0()) {
-            chatActivityEnterView.Q0(false);
-            cn.x1(chatActivityEnterView);
-            cn.h3(this, 150L);
-            return;
+    @Override // z9e, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        ChatActivityEnterView chatActivityEnterView = this.o1.a;
+        if (chatActivityEnterView.S3 == this) {
+            chatActivityEnterView.S3 = null;
         }
-        if (wx1Var != null) {
-            int i = chatActivityEnterView.U;
-            long j = this.a.k.dialog_id;
-            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-            String text = keyboardButtonProto.getText();
-            String url = keyboardButtonProto.getUrl();
-            boolean c = i0c.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-            qh7 qh7Var = this.d;
-            amd b = amd.b(i, j, this.b, text, url, c ? 1 : 0, qh7Var != null ? qh7Var.k.id : 0, wx1Var == null ? 0L : wx1Var.q7(), null, false, null, null, 0, false, false);
-            LaunchActivity launchActivity = LaunchActivity.N1;
-            if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().l(b) != null) {
-                cs0 cs0Var = chatActivityEnterView.p0;
-                if (cs0Var != null) {
-                    cs0Var.setOpened(false);
-                    return;
-                }
-                return;
-            }
-            TLRPC.User user = this.e;
-            String I1 = user == null ? null : cq7.w1(chatActivityEnterView.U).I1(user.restriction_reason);
-            if (!TextUtils.isEmpty(I1)) {
-                cq7.w1(chatActivityEnterView.U);
-                cq7.l5(I1, wx1Var);
-            } else {
-                rz0 rz0Var = new rz0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
-                rz0Var.p0 = chatActivityEnterView.G3;
-                rz0Var.x(wx1Var, b);
-                rz0Var.show();
-            }
+        t12 t12Var = chatActivityEnterView.R3;
+        if (t12Var != null) {
+            t12Var.k(false);
         }
     }
 }

@@ -1,29 +1,45 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ar0 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr0 b;
+public final class ar0 extends View {
+    public final /* synthetic */ byte a = 0;
+    public final lm2 b;
 
-    public /* synthetic */ ar0(jr0 jr0Var, byte b) {
-        this.a = b;
-        this.b = jr0Var;
+    public ar0(Activity activity) {
+        super(activity);
+        this.b = new lm2(an.M(30.0f), an.M(3.0f), ord.v0(null, ord.g5, false));
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        jr0 jr0Var = this.b;
+        lm2 lm2Var = this.b;
         switch (b) {
             case 0:
-                jr0Var.Y = (yj1) obj;
+                lm2Var.setBounds(0, 0, getWidth(), getHeight());
+                lm2Var.b(ord.v0(null, ord.g5, false));
+                lm2Var.setAlpha(e38.d4);
+                lm2Var.draw(canvas);
+                invalidate();
+                super.onDraw(canvas);
                 break;
             default:
-                cn.g3(new a30(jr0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 17));
+                int M = an.M(1.0f);
+                lm2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                lm2Var.draw(canvas);
+                invalidate();
                 break;
         }
+    }
+
+    public ar0(Context context) {
+        super(context);
+        this.b = new lm2(an.M(36.0f), an.M(2.0f), -13522392);
     }
 }

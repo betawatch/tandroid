@@ -1,31 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum lfc extends hgc {
-    public lfc() {
-        super("Doctype", 50);
+public final class lfc extends x9c {
+    public TLRPC.TL_theme theme;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateTheme";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        mfc mfcVar = hgc.s0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            rdcVar.c = mfcVar;
-            return;
-        }
-        if (d != '>') {
-            if (d != 65535) {
-                rdcVar.m(this);
-                rdcVar.c = mfcVar;
-                return;
-            }
-            rdcVar.l(this);
-        }
-        rdcVar.m(this);
-        rdcVar.m.s();
-        rdcVar.j();
-        rdcVar.c = hgc.a;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.theme = TLRPC.Theme.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2112423005);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

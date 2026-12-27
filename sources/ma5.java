@@ -1,164 +1,70 @@
 // default package
 
-import android.graphics.BlendMode;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ma5 extends fbf {
-    public final RenderNode a = new RenderNode("glass-fade-content");
-    public final RenderNode b = new RenderNode("glass-fade-overlay");
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
-    public LinearGradient f;
-    public int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ oa5 j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class ma5 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public ma5(oa5 oa5Var) {
-        BlendMode blendMode;
-        this.j = oa5Var;
-        Paint paint = new Paint();
-        this.c = paint;
-        this.d = new Paint(1);
-        this.e = new Matrix();
-        this.g = -1;
-        this.h = -1;
-        blendMode = BlendMode.DST_IN;
-        paint.setBlendMode(blendMode);
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
     }
 
-    @Override // fbf
-    public final void a(Rect rect, RectF rectF) {
-        float f;
-        float f2;
-        int i;
-        int i2;
-        float f3;
-        int i3;
-        int i4;
-        float f4;
-        float f5;
-        oa5 oa5Var = this.j;
-        ja5 ja5Var = oa5Var.h;
-        int i5 = (ja5Var == null || !ja5Var.i() || ja5Var.e() <= 0) ? 0 : 1;
-        if (i5 != 0) {
-            int e = ja5Var.e();
-            float f6 = i5 * e;
-            f = oa5.k(rectF.left, ja5Var.g(), e) - f6;
-            f2 = oa5.k(rectF.top, ja5Var.a(), e) - f6;
-            i = e;
-        } else {
-            f = rectF.left;
-            f2 = rectF.top;
-            i = 1;
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        if (f7 <= 0.01f) {
+            return;
         }
-        float f7 = f - rectF.left;
-        float f8 = f2 - rectF.top;
-        float f9 = i;
-        int ceil = ((int) Math.ceil((rectF.right - f) / f9)) + i5;
-        int ceil2 = ((int) Math.ceil((rectF.bottom - f2) / f9)) + i5;
-        int ceil3 = (int) Math.ceil(rect.width() / f9);
-        int ceil4 = (int) Math.ceil(rect.height() / f9);
-        boolean z = oa5Var.w;
-        Paint paint = this.c;
-        if (!z && this.g == rect.width() && this.h == rect.height() && this.i == i) {
-            f3 = f2;
-            i2 = i5;
-            f4 = f;
-            i4 = ceil;
-            i3 = ceil2;
-            f5 = 0.0f;
-        } else {
-            int i6 = oa5Var.y;
-            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
-            pa5 pa5Var = oa5Var.H;
-            pa5Var.getClass();
-            i2 = i5;
-            f3 = f2;
-            i3 = ceil2;
-            i4 = ceil;
-            f4 = f;
-            f5 = 0.0f;
-            LinearGradient l = oa5Var.l(pa5Var, height, 0.0f, -1, i);
-            this.f = l;
-            paint.setShader(l);
-            pa5 pa5Var2 = oa5Var.I;
-            pa5Var2.getClass();
-            LinearGradient l2 = oa5Var.l(pa5Var2, height, 0.0f, oa5Var.L, i);
-            this.b.setPosition(0, 0, ceil3, ceil4);
-            this.b.setPivotX(0.0f);
-            this.b.setPivotY(0.0f);
-            this.b.setScaleX(f9);
-            this.b.setScaleY(f9);
-            Paint paint2 = this.d;
-            paint2.setShader(l2);
-            this.b.beginRecording().drawRect(0.0f, 0.0f, ceil3, ceil4, paint2);
-            this.b.endRecording();
-            paint2.setShader(null);
-            this.g = rect.width();
-            this.h = rect.height();
-            this.i = i;
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f9 = round / 48.0f;
+            int e2 = z ? rt3.e(gr2.f(f9, -14717953, -7447553)) : gr2.f(f9, e, f);
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
         }
-        Matrix matrix = this.e;
-        matrix.setTranslate((-f7) / f9, (-f8) / f9);
-        this.f.setLocalMatrix(matrix);
-        this.a.setPosition(0, 0, i4, i3);
-        this.a.setPivotX(f5);
-        this.a.setPivotY(f5);
-        this.a.setScaleX(f9);
-        this.a.setScaleY(f9);
-        this.a.setTranslationX(f7);
-        this.a.setTranslationY(f8);
-        RecordingCanvas beginRecording = this.a.beginRecording();
-        float f10 = i4;
-        float f11 = i3;
-        beginRecording.saveLayer(0.0f, 0.0f, f10, f11, null);
-        beginRecording.drawColor((oa5Var.L & 16777215) | (-16777216));
-        if (i2 != 0) {
-            oa5Var.h.d(f4, f3, i, beginRecording, rectF);
-        } else {
-            beginRecording.save();
-            beginRecording.translate(-rectF.left, -rectF.top);
-            oa5Var.f.h(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
-            beginRecording.restore();
-        }
-        beginRecording.drawRect(0.0f, 0.0f, f10, f11, paint);
-        beginRecording.restore();
-        this.a.endRecording();
-        oa5Var.w = false;
-    }
-
-    @Override // fbf
-    public final void b() {
-        this.a.discardDisplayList();
-        this.b.discardDisplayList();
-        this.g = -1;
-    }
-
-    @Override // fbf
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
-        canvas.drawRenderNode(this.b);
-    }
-
-    @Override // fbf
-    public final boolean d() {
-        return this.a.hasDisplayList() && this.b.hasDisplayList();
-    }
-
-    @Override // fbf
-    public final void e(float f) {
-        this.a.setAlpha(f);
-        this.b.setAlpha(f);
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f10 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f10);
+        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

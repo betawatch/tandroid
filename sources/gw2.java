@@ -1,67 +1,43 @@
 // default package
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class gw2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gw2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_error e;
 
-    public static ew2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str == null || (c = c(str)) == null) {
-            return null;
-        }
-        if (num == null) {
-            num = (Integer) c.first;
-        }
-        fw2 fw2Var = new fw2(num.intValue(), 0);
-        if (num2 == null) {
-            num2 = (Integer) c.second;
-        }
-        fw2 fw2Var2 = new fw2(num2.intValue(), 1);
-        ew2 ew2Var = new ew2();
-        ew2Var.c = fw2Var;
-        ew2Var.d = fw2Var2;
-        return ew2Var;
+    public /* synthetic */ gw2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                break;
+            case 1:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                break;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                break;
         }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
-
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    r3 = i >= 0 ? i : -1;
-                    split = str.split("\u200d");
-                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
-                        return null;
-                    }
-                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
-                        return null;
-                    }
-                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
-                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
-                    }
-                    return null;
-                }
-            }
-            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
-        }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length == 2 ? null : null;
     }
 }

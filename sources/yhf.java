@@ -1,30 +1,33 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class yhf {
-    public final ohf a;
-    public final Integer b;
+public final class yhf extends ut2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wt2 h;
 
-    public /* synthetic */ yhf(f5b f5bVar) {
-        this.a = (ohf) f5bVar.b;
-        this.b = (Integer) f5bVar.c;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yhf(wt2 wt2Var, byte b) {
+        super(wt2Var, (byte) 0);
+        this.f = b;
+        this.h = wt2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // ut2
+    public final Object b(int i) {
+        byte b = this.f;
+        wt2 wt2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wt2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new mjf(wt2Var, i);
+            default:
+                Object[] objArr2 = wt2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (!(obj instanceof yhf)) {
-            return false;
-        }
-        yhf yhfVar = (yhf) obj;
-        return lif.a(this.a, yhfVar.a) && lif.a(this.b, yhfVar.b) && lif.a(null, null) && lif.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

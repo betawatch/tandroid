@@ -1,138 +1,195 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ry6 extends TextView {
-    public final Matrix a;
-    public LinearGradient b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public long h;
-    public final q46 n;
-    public boolean r;
-    public int s;
+public final class ry6 extends wxf {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    public ry6(Context context) {
-        super(context);
-        this.a = new Matrix();
-        this.n = new q46(this, (byte) 27);
+    public ry6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
     }
 
-    public final void a() {
-        float min = Math.min(cn.M(10.0f) / this.c, 0.49f);
-        int currentTextColor = getCurrentTextColor();
-        int i = 1048575 & currentTextColor;
-        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
-        if (this.d) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
-        }
-        this.b.setLocalMatrix(this.a);
-        invalidate();
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        int measuredWidth = getMeasuredWidth();
-        int M = cn.M(40.0f);
-        float f = this.f;
-        float f2 = measuredWidth;
-        float a = f < f2 ? igf.a(f / cn.M(10.0f), 0.0f, 1.0f) : 0.0f;
-        Matrix matrix = this.a;
-        matrix.reset();
-        float M2 = cn.M(10.0f);
-        float f3 = this.c;
-        matrix.postScale(pl4.z(1.0f, a, M2 / f3, 1.0f), 1.0f, f3, 0.0f);
-        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
-        matrix.postTranslate(this.f, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        canvas.save();
-        canvas.translate(-this.f, 0.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-        if (measuredWidth > 0) {
-            float f4 = this.f;
-            if (f4 > 0.0f && f4 + getWidth() > f2 && this.d && this.e) {
-                float f5 = -this.f;
-                float f6 = M;
-                matrix.postTranslate(f5 - ((f5 + f2) + f6), 0.0f);
-                this.b.setLocalMatrix(matrix);
-                canvas.save();
-                canvas.translate((-this.f) + f2 + f6, 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
-            }
-        }
-        boolean z2 = ((double) this.f) < 1.0E-4d;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.h;
-        long min = (j == 0 || z2) ? 16L : Math.min(uptimeMillis - j, 120L);
-        this.h = uptimeMillis;
-        boolean z3 = this.d;
-        q46 q46Var = this.n;
-        if ((z3 && this.e) || !z2) {
-            float B = y50.B(min, 1000.0f, cn.M(60.0f), this.f);
-            this.f = B;
-            if (B > measuredWidth + M) {
-                cn.r(q46Var);
-                this.r = false;
-                this.e = false;
-                this.f = 0.0f;
-            }
-            invalidate();
-        }
-        if (!this.d || this.e || (z = this.r) || z) {
+    @Override // wxf
+    public final void a(gn0 gn0Var) {
+        int i = this.a;
+        if (i >= 64) {
             return;
         }
-        this.r = true;
-        cn.h3(q46Var, 1500L);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(0, i2);
-        this.c = View.MeasureSpec.getSize(i);
-        this.d = getMeasuredWidth() > this.c - this.s;
-        a();
-    }
-
-    public void setCustomPaddingRight(int i) {
-        this.s = i;
-        boolean z = getMeasuredWidth() > this.c - this.s;
-        this.d = z;
-        if (z) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
+        this.a = i + 1;
+        try {
+            v(gn0Var);
+        } finally {
+            this.a--;
         }
-        invalidate();
     }
 
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        cn.r(this.n);
-        this.r = false;
-        this.e = false;
-        this.f = 0.0f;
+    @Override // wxf
+    public final void b(b41 b41Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(b41Var);
+        } finally {
+            this.a--;
+        }
     }
 
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        a();
+    @Override // wxf
+    public final void c(go2 go2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = uy6.l(go2Var.h);
+        w(textfixed);
+    }
+
+    @Override // wxf
+    public final void d(z93 z93Var) {
+        if (z93Var instanceof owb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(z93Var);
+            w(textstrike);
+        } else if (z93Var instanceof r76) {
+            w(uy6.h(((r76) z93Var).g));
+        } else {
+            v(z93Var);
+        }
+    }
+
+    @Override // wxf
+    public final void e(k94 k94Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(k94Var);
+        w(textitalic);
+    }
+
+    @Override // wxf
+    public final void i(gy5 gy5Var) {
+        w(y(gy5Var));
+    }
+
+    @Override // wxf
+    public final void k(ck6 ck6Var) {
+        if (!(ck6Var instanceof o76)) {
+            v(ck6Var);
+            return;
+        }
+        if (!this.c.texts.isEmpty()) {
+            w(uy6.l("\n"));
+        }
+        w(uy6.h(((o76) ck6Var).g));
+        w(uy6.l("\n"));
+    }
+
+    @Override // wxf
+    public final void l(jk6 jk6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(jk6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // wxf
+    public final void m(pa8 pa8Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(pa8Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // wxf
+    public final void n(pe8 pe8Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(uy6.l("\n\n"));
+        }
+        v(pe8Var);
+    }
+
+    @Override // wxf
+    public final void o(fod fodVar) {
+        w(uy6.l(fodVar.g));
+    }
+
+    @Override // wxf
+    public final void q(go2 go2Var) {
+        w(uy6.l(go2Var.h));
+    }
+
+    @Override // wxf
+    public final void r(k94 k94Var) {
+        w(uy6.l("\n"));
+    }
+
+    @Override // wxf
+    public final void s(gy5 gy5Var) {
+        String str = gy5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(gy5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+            return;
+        }
+        if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(gy5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+            return;
+        }
+        TL_iv.RichText texturl = new TL_iv.textUrl();
+        texturl.text = y(gy5Var);
+        texturl.url = trim;
+        w(texturl);
+    }
+
+    @Override // wxf
+    public final void t(k94 k94Var) {
+        w(uy6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
+    }
+
+    @Override // wxf
+    public final void u(k94 k94Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(k94Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(ew6 ew6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(ew6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

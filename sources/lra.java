@@ -1,38 +1,23 @@
 // default package
 
-import java.io.FileInputStream;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class lra implements jqa {
-    public final vra a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class lra implements View.OnClickListener {
+    public final /* synthetic */ tra a;
 
-    public lra(vra vraVar) {
-        vraVar.getClass();
-        this.a = vraVar;
+    public lra(tra traVar) {
+        this.a = traVar;
     }
 
-    @Override // jqa
-    public final Object c() {
-        return new kra(this.a.a(null), null, null);
-    }
-
-    @Override // jqa
-    public final void e(Object obj, lsc lscVar) {
-        byte[] bytes = o96.d.b(kra.Companion.serializer(), (kra) obj).getBytes(on1.a);
-        bytes.getClass();
-        lscVar.a.write(bytes);
-    }
-
-    @Override // jqa
-    public final Object l(FileInputStream fileInputStream) {
-        try {
-            o96 o96Var = o96.d;
-            String str = new String(eie.b(fileInputStream), on1.a);
-            h5g h5gVar = o96Var.b;
-            return (kra) o96Var.a(kra.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new v23("Cannot parse session data", e);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        tj9 tj9Var = this.a.m1;
+        if (tj9Var.b() || tj9Var.getAnimatedDrawable() == null) {
+            return;
         }
+        tj9Var.getAnimatedDrawable().I(40);
+        tj9Var.d();
     }
 }

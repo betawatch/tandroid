@@ -1,50 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum qb4 implements Parcelable {
-    b(9),
-    c(11),
-    d(18),
-    e(19),
-    f(20),
-    h(23),
-    n(27),
-    r(28),
-    s(29),
-    w(30),
-    x(35),
-    y(36);
+public abstract class qb4 {
+    public static final Pattern a = Pattern.compile("[\\\\&]");
+    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern c;
+    public static final sr5 d;
 
-    public static final Parcelable.Creator<qb4> CREATOR = new a7g(7);
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    qb4(int i) {
-        this.a = i;
+    static {
+        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
+        c = Pattern.compile("[ \t\r\n]+");
+        d = new sr5();
     }
 
-    public static qb4 a(int i) {
-        for (qb4 qb4Var : values()) {
-            if (i == qb4Var.a) {
-                return qb4Var;
-            }
+    public static String a(String str) {
+        if (!a.matcher(str).find()) {
+            return str;
         }
-        Locale locale = Locale.US;
-        throw new pb4(pl4.p(i, "Error code ", " is not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + 16);
+        int i = 0;
+        do {
+            sb.append((CharSequence) str, i, matcher.start());
+            String group = matcher.group();
+            d.getClass();
+            if (group.charAt(0) == '\\') {
+                sb.append((CharSequence) group, 1, group.length());
+            } else {
+                sb.append(fu5.a(group));
+            }
+            i = matcher.end();
+        } while (matcher.find());
+        if (i != str.length()) {
+            sb.append((CharSequence) str, i, str.length());
+        }
+        return sb.toString();
     }
 }

@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class r5f implements k68 {
-    public static final r5f a = new r5f();
+import org.telegram.tgnet.RequestTimeDelegate;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r5f implements RequestTimeDelegate {
+    public final /* synthetic */ t5f a;
+    public final /* synthetic */ s5f b;
+
+    public /* synthetic */ r5f(t5f t5fVar, s5f s5fVar) {
+        this.a = t5fVar;
+        this.b = s5fVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        an.h3(new nya(this.a, this.b, j, (byte) 20));
     }
 }

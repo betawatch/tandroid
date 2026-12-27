@@ -1,74 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lq3 extends m4c {
-    public long H;
-    public int I;
-    public int J;
-    public final /* synthetic */ pq3 K;
-    public boolean x;
-    public float y;
+public final /* synthetic */ class lq3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lq3(pq3 pq3Var, Context context) {
-        super(context);
-        this.K = pq3Var;
+    public /* synthetic */ lq3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
-    @Override // m4c
-    public final void a() {
-        pq3 pq3Var = this.K;
-        Drawable drawable = pq3Var.S;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = pq3Var.S;
-            int i = this.I;
-            drawable2.setBounds(i, this.J, bounds.width() + i, bounds.height() + this.J);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                an.h3(new mq3((rq3) obj2, this.b, (sad) obj, this.d, tLObject, (byte) 0));
+                break;
+            case 1:
+                an.h3(new mq3((tq3) obj2, this.b, (sad) obj, this.d, tLObject, (byte) 1));
+                break;
+            case 2:
+                an.h3(new mq3((wpa) obj2, tLObject, (ipa) obj, this.d, this.b));
+                break;
+            case 3:
+                an.h3(new mq3((jgb) obj2, (int[]) obj, tLObject, this.b, this.d));
+                break;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                break;
         }
     }
 
-    @Override // m4c
-    public final void b() {
-        pq3 pq3Var = this.K;
-        Drawable drawable = pq3Var.S;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * cn.M(3.0f));
-            int i = bounds.left;
-            this.I = i;
-            int i2 = bounds.top;
-            this.J = i2;
-            pq3Var.S.setBounds(i + M, cn.M(1.0f) + i2, bounds.width() + this.I + M, bounds.height() + cn.M(1.0f) + this.J);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.H;
-            if (j > 17) {
-                j = 17;
-            }
-            this.H = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (z) {
-                float f2 = f - (j / 664.0f);
-                this.y = f2;
-                if (f2 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            } else {
-                float f3 = (j / 664.0f) + f;
-                this.y = f3;
-                if (f3 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            }
-            getTextView().invalidate();
-        }
+    public /* synthetic */ lq3(wpa wpaVar, ipa ipaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = wpaVar;
+        this.c = ipaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public /* synthetic */ lq3(jgb jgbVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = jgbVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public /* synthetic */ lq3(wde wdeVar, int i, sad sadVar, boolean z, byte b) {
+        this.a = b;
+        this.e = wdeVar;
+        this.b = i;
+        this.c = sadVar;
+        this.d = z;
     }
 }

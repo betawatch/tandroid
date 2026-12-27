@@ -1,43 +1,68 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ltb implements ValueAnimator.AnimatorUpdateListener {
+public final class ltb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uub b;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ fla c;
 
-    public /* synthetic */ ltb(uub uubVar, byte b) {
+    public /* synthetic */ ltb(fla flaVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = uubVar;
+        this.c = flaVar;
+        this.b = arrayList;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        uub uubVar = this.b;
+        fla flaVar = this.c;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                uubVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                uubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                uubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                uubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                uubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                for (int i = 0; i < arrayList.size(); i++) {
+                    flaVar.removeView((View) arrayList.get(i));
+                }
+                flaVar.getClass();
+                mtb mtbVar = (mtb) flaVar.n;
+                flaVar.h.clear();
+                flaVar.b = null;
+                flaVar.c = false;
+                mtbVar.b.setAllowDrawCursor(true);
+                btb btbVar = mtbVar.h;
+                if (btbVar != null) {
+                    btbVar.run();
+                }
+                if (mtbVar.P) {
+                    mtbVar.fullScroll(e38.N1);
+                    mtbVar.P = false;
+                    break;
+                }
                 break;
             default:
-                uubVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uubVar.m();
-                uubVar.r.invalidate();
-                uubVar.n.invalidate();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    flaVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = flaVar.h;
+                mtb mtbVar2 = (mtb) flaVar.n;
+                arrayList2.clear();
+                flaVar.b = null;
+                flaVar.c = false;
+                mtbVar2.b.setAllowDrawCursor(true);
+                btb btbVar2 = mtbVar2.h;
+                if (btbVar2 != null) {
+                    btbVar2.run();
+                }
+                if (mtbVar2.P) {
+                    mtbVar2.fullScroll(e38.N1);
+                    mtbVar2.P = false;
+                    break;
+                }
                 break;
         }
     }

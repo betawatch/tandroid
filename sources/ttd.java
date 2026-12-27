@@ -1,55 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ttd extends jud {
+    public final /* synthetic */ rx1 p2;
+    public final /* synthetic */ boolean q2;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ttd extends ksd implements bc5, cc5 {
-    public static final k46 l = ytd.a;
-    public final Context c;
-    public final rp9 d;
-    public final k46 e;
-    public final Set f;
-    public final yl4 i;
-    public t2b j;
-    public htd k;
-
-    public ttd(Context context, rp9 rp9Var, yl4 yl4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = rp9Var;
-        this.i = yl4Var;
-        this.f = (Set) yl4Var.b;
-        this.e = l;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ttd(Object obj, rx1 rx1Var, boolean z) {
+        super(obj, null, true);
+        this.p2 = rx1Var;
+        this.q2 = z;
     }
 
-    @Override // ksd
-    public final void U(nud nudVar) {
-        this.d.post(new d25((Object) this, (Object) nudVar, false, (byte) 16));
-    }
-
-    @Override // bc5
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override // cc5
-    public final void onConnectionFailed(tx2 tx2Var) {
-        this.k.b(tx2Var);
-    }
-
-    @Override // bc5
-    public final void onConnectionSuspended(int i) {
-        htd htdVar = this.k;
-        ftd ftdVar = (ftd) htdVar.f.s.get(htdVar.b);
-        if (ftdVar != null) {
-            if (ftdVar.k) {
-                ftdVar.k(new tx2(17, null, null));
-            } else {
-                ftdVar.onConnectionSuspended(i);
-            }
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        px1 px1Var = this.p2.Na;
+        px1Var.s(px1Var.f, px1Var.g, false, Boolean.valueOf(this.q2), false);
     }
 }

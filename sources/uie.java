@@ -1,145 +1,155 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class uie extends hie implements List, RandomAccess {
-    public static final mie b = new mie(aje.e, 0);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class uie {
+    public vie a;
+    public long b;
+    public int c;
+    public int[] d;
+    public int[] e;
+    public ArrayList f;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // hie
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (ftf.a(get(i), list.get(i))) {
+    public final ArrayList a() {
+        ArrayList arrayList = new ArrayList();
+        if (this.e != null) {
+            float[] fArr = null;
+            int i = 0;
+            int i2 = 0;
+            int i3 = 0;
+            int i4 = 0;
+            while (true) {
+                int[] iArr = this.e;
+                if (i >= iArr.length) {
+                    break;
+                }
+                int i5 = i + 1;
+                int i6 = iArr[i];
+                int i7 = i6 & 7;
+                int i8 = i6 >>> 3;
+                if (i7 == 1) {
+                    for (int i9 = 0; i9 < i8; i9++) {
+                        int i10 = i5 + 1;
+                        int[] iArr2 = this.e;
+                        if (i10 < iArr2.length) {
+                            int i11 = iArr2[i5];
+                            i3 += (i11 >>> 1) ^ (-(i11 & 1));
+                            i5 += 2;
+                            int i12 = iArr2[i10];
+                            i4 += (i12 >>> 1) ^ (-(i12 & 1));
+                            if (this.c == 1) {
+                                arrayList.add(new float[]{i3, i4});
+                            } else {
+                                if (fArr != null && i2 > 0) {
+                                    if (fArr.length != i2) {
+                                        float[] fArr2 = new float[i2];
+                                        System.arraycopy(fArr, 0, fArr2, 0, i2);
+                                        fArr = fArr2;
+                                    }
+                                    arrayList.add(fArr);
+                                }
+                                fArr = new float[16];
+                                fArr[0] = i3;
+                                fArr[1] = i4;
+                                i2 = 2;
+                            }
                         }
                     }
-                    return true;
-                }
-                mie listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !ftf.a(listIterator.next(), it.next())) {
-                            break;
+                } else if (i7 != 2) {
+                    if (i7 != 7) {
+                        break;
+                    }
+                    if (fArr != null && i2 >= 2) {
+                        int i13 = i2 + 2;
+                        if (i13 > fArr.length) {
+                            float[] fArr3 = new float[fArr.length + 2];
+                            System.arraycopy(fArr, 0, fArr3, 0, i2);
+                            fArr = fArr3;
                         }
-                    } else if (!it.hasNext()) {
-                        return true;
+                        fArr[i2] = fArr[0];
+                        fArr[i2 + 1] = fArr[1];
+                        i2 = i13;
+                    }
+                } else {
+                    for (int i14 = 0; i14 < i8; i14++) {
+                        int i15 = i5 + 1;
+                        int[] iArr3 = this.e;
+                        if (i15 < iArr3.length) {
+                            int i16 = iArr3[i5];
+                            i3 += (i16 >>> 1) ^ (-(i16 & 1));
+                            i5 += 2;
+                            int i17 = iArr3[i15];
+                            i4 += (i17 >>> 1) ^ (-(i17 & 1));
+                            if (fArr != null) {
+                                int i18 = i2 + 2;
+                                if (i18 > fArr.length) {
+                                    float[] fArr4 = new float[fArr.length << 1];
+                                    System.arraycopy(fArr, 0, fArr4, 0, i2);
+                                    fArr = fArr4;
+                                }
+                                fArr[i2] = i3;
+                                fArr[i2 + 1] = i4;
+                                i2 = i18;
+                            }
+                        }
                     }
                 }
+                i = i5;
+            }
+            if (fArr != null && i2 > 0) {
+                if (fArr.length != i2) {
+                    float[] fArr5 = new float[i2];
+                    System.arraycopy(fArr, 0, fArr5, 0, i2);
+                    fArr = fArr5;
+                }
+                arrayList.add(fArr);
             }
         }
-        return false;
+        return arrayList;
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    public final synchronized ArrayList b() {
+        ArrayList arrayList;
+        arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = a();
+            this.f = arrayList;
         }
-        return i;
+        return arrayList;
     }
 
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+    public final Object c(String str) {
+        vie vieVar = this.a;
+        ArrayList arrayList = vieVar.c;
+        int i = 0;
+        if (vieVar.f == null) {
+            vieVar.f = new HashMap(arrayList.size() << 1);
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                vieVar.f.put((String) arrayList.get(i2), Integer.valueOf(i2));
             }
         }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+        Integer num = (Integer) vieVar.f.get(str);
+        int intValue = num == null ? -1 : num.intValue();
+        if (intValue < 0 || this.d == null) {
+            return null;
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+        while (true) {
+            int i3 = i + 1;
+            int[] iArr = this.d;
+            if (i3 >= iArr.length) {
+                return null;
             }
+            if (iArr[i] == intValue) {
+                int i4 = iArr[i3];
+                if (i4 < 0 || i4 >= this.a.d.size()) {
+                    return null;
+                }
+                return this.a.d.get(i4);
+            }
+            i += 2;
         }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: m */
-    public uie subList(int i, int i2) {
-        gtf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? aje.e : new nie(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final mie listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? b : new mie(this, i);
-        }
-        fv3.g(gtf.c(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

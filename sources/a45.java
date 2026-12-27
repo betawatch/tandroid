@@ -1,94 +1,58 @@
 // default package
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class a45 extends z20 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+public abstract class a45 implements Cloneable {
+    public final c45 a;
+    public c45 b;
 
-    public a45(String str) {
-        this.b = new AudioDecoder(str);
-    }
-
-    @Override // z20
-    public final short a() {
-        if (!this.j) {
-            hr4.g("Audio input has no remaining value.");
-            return (short) 0;
+    public a45(c45 c45Var) {
+        this.a = c45Var;
+        if (c45Var.g()) {
+            po6.j("Default instance must be immutable.");
+            throw null;
         }
-        int i = this.f;
-        if (i < this.e) {
-            this.f = i + 1;
-            return (short) 0;
+        this.b = c45Var.i();
+    }
+
+    public final c45 a() {
+        c45 b = b();
+        b.getClass();
+        if (c45.f(b, true)) {
+            return b;
         }
-        f();
-        ShortBuffer shortBuffer = this.i;
-        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
-        f();
-        ShortBuffer shortBuffer2 = this.i;
-        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-            return s;
+        throw new qde();
+    }
+
+    public final c45 b() {
+        boolean g = this.b.g();
+        c45 c45Var = this.b;
+        if (!g) {
+            return c45Var;
         }
-        this.j = false;
-        return s;
+        c45Var.getClass();
+        ce9 ce9Var = ce9.c;
+        ce9Var.getClass();
+        ce9Var.a(c45Var.getClass()).c(c45Var);
+        c45Var.h();
+        return this.b;
     }
 
-    @Override // z20
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override // z20
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override // z20
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override // z20
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
-            AudioDecoder audioDecoder = this.b;
-            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-            if (decode.index < 0) {
-                this.i = null;
-                return;
-            }
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
+    public final void c() {
+        if (this.b.g()) {
+            return;
         }
+        c45 i = this.a.i();
+        c45 c45Var = this.b;
+        ce9 ce9Var = ce9.c;
+        ce9Var.getClass();
+        ce9Var.a(i.getClass()).b(i, c45Var);
+        this.b = i;
     }
 
-    public a45(String str, int i) {
-        this.b = new AudioDecoder(str, i);
+    public final Object clone() {
+        a45 a45Var = (a45) this.a.c(5);
+        a45Var.b = b();
+        return a45Var;
     }
 }

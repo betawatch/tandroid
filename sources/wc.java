@@ -26,16 +26,15 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_agent;
-import org.telegram.tlgen.TLMethod_agent_setEffort;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class wc extends View {
     public static final int[] r0 = {-9648385, -13660938, -8758017};
     public static final int[] s0 = {-6650113, -11127568, -9815041};
-    public static final k93 t0 = new k93(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final k93 u0 = new k93(0.4d, 0.0d, 0.2d, 1.0d);
-    public static final k93 v0 = new k93(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final d93 t0 = new d93(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final d93 u0 = new d93(0.4d, 0.0d, 0.2d, 1.0d);
+    public static final d93 v0 = new d93(0.42d, 0.0d, 0.58d, 1.0d);
     public boolean H;
     public boolean I;
     public float J;
@@ -52,7 +51,7 @@ public final class wc extends View {
     public float U;
     public float V;
     public float W;
-    public final z6c a;
+    public final krd a;
     public float a0;
     public final byte b;
     public float b0;
@@ -83,9 +82,9 @@ public final class wc extends View {
     public ValueAnimator x;
     public ValueAnimator y;
 
-    public wc(Context context, z6c z6cVar) {
+    public wc(Context context, krd krdVar) {
         super(context);
-        this.c = cn.M(14.0f);
+        this.c = an.M(14.0f);
         this.N = new float[64];
         this.O = new float[64];
         this.P = new float[64];
@@ -103,7 +102,7 @@ public final class wc extends View {
         this.j0 = new PathMeasure();
         this.k0 = new float[2];
         this.b = (byte) 4;
-        this.a = z6cVar;
+        this.a = krdVar;
         this.M = ViewConfiguration.get(context).getScaledTouchSlop();
         paint.setDither(true);
         if (Build.VERSION.SDK_INT >= 29) {
@@ -116,7 +115,7 @@ public final class wc extends View {
             this.N[i] = random.nextFloat();
             this.O[i] = (random.nextFloat() * 2.0f) - 1.0f;
             this.P[i] = random.nextFloat() + 0.5f;
-            this.Q[i] = k09.f(random, 0.8f, 0.6f);
+            this.Q[i] = g19.f(random, 0.8f, 0.6f);
             this.R[i] = random.nextFloat() * 3.1415927f * 2.0f;
             random.nextFloat();
         }
@@ -128,7 +127,7 @@ public final class wc extends View {
     }
 
     public static int g(float f, int i, int i2) {
-        return mr2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
+        return gr2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
     }
 
     private void setPos(float f) {
@@ -191,8 +190,8 @@ public final class wc extends View {
     }
 
     public final float e(float f) {
-        float M = cn.M(40.0f);
-        float M2 = cn.M(3.0f);
+        float M = an.M(40.0f);
+        float M2 = an.M(3.0f);
         return (((((getWidth() - (this.c << 1)) - (M2 * 2.0f)) - M) * f) / (this.b - 1)) + (M / 2.0f) + M2;
     }
 
@@ -240,9 +239,9 @@ public final class wc extends View {
                 settingsVar.effort = str;
                 qcVar.i();
             }
-            TLMethod_agent_setEffort tLMethod_agent_setEffort = new TLMethod_agent_setEffort();
-            tLMethod_agent_setEffort.effort = str;
-            ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_setEffort, new oc((byte) 0), new pc(qcVar, (byte) 4));
+            vvc vvcVar = new vvc();
+            vvcVar.effort = str;
+            ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(vvcVar, new oc((byte) 0), new pc(qcVar, (byte) 5));
         }
     }
 
@@ -354,12 +353,12 @@ public final class wc extends View {
         canvas4.save();
         float f44 = i25;
         canvas4.translate(f44, f44);
-        float O = cn.O(1.0f);
-        float M = cn.M(40.0f);
-        z6c z6cVar = this.a;
-        boolean a = z6cVar != null ? z6cVar.a() : d7c.I.o();
-        int u02 = d7c.u0(d7c.y8, z6cVar);
-        int u03 = d7c.u0(d7c.xi, z6cVar);
+        float O = an.O(1.0f);
+        float M = an.M(40.0f);
+        krd krdVar = this.a;
+        boolean a = krdVar != null ? krdVar.a() : ord.I.o();
+        int u02 = ord.u0(ord.y8, krdVar);
+        int u03 = ord.u0(ord.xi, krdVar);
         float f45 = this.e;
         byte b3 = this.b;
         float f46 = 2.0f;
@@ -382,7 +381,7 @@ public final class wc extends View {
             i3 = g3;
             i2 = g2;
             i = g;
-            paint3.setShadowLayer(12.0f * O, 0.0f, 0.0f, Color.argb((int) ((a ? 0.55f : 0.42f) * 255.0f * f48), v28.G1, 92, v28.d4));
+            paint3.setShadowLayer(12.0f * O, 0.0f, 0.0f, Color.argb((int) ((a ? 0.55f : 0.42f) * 255.0f * f48), e38.G1, 92, e38.d4));
             rectF.set(0.0f, 0.0f, f42, height);
             canvas4.drawRoundRect(rectF, f43, f43, paint3);
         } else {
@@ -395,7 +394,7 @@ public final class wc extends View {
         Paint paint4 = this.d0;
         paint4.setShader(null);
         paint4.setStyle(Paint.Style.FILL);
-        paint4.setColor(a ? d7c.q1(0.1f, g(0.45f, u02, u03)) : d7c.q1(0.07f, u02));
+        paint4.setColor(a ? ord.q1(0.1f, g(0.45f, u02, u03)) : ord.q1(0.07f, u02));
         rectF.set(0.0f, 0.0f, f42, height);
         canvas4.drawRoundRect(rectF, f43, f43, paint4);
         float e = e(f45);
@@ -406,7 +405,7 @@ public final class wc extends View {
         this.W = min2;
         float f51 = this.f;
         float f52 = O * 8.0f;
-        float i29 = yw2.i(f52, f51, M, min2);
+        float i29 = sw2.i(f52, f51, M, min2);
         float f53 = O * 2.0f;
         float i30 = (Utilities.i(f51, 1.0f, 0.0f) * f53) + (22.0f * O);
         float f54 = (height - i30) / 2.0f;
@@ -442,7 +441,7 @@ public final class wc extends View {
                         paint4.setShader(null);
                         float f57 = f;
                         f8 = f2;
-                        this.U = ((((3.0f - (f8 * 2.0f)) * bxb.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f57, 1.5d))) + f4) * f49) + this.U;
+                        this.U = ((((3.0f - (f8 * 2.0f)) * ayb.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f57, 1.5d))) + f4) * f49) + this.U;
                         this.h0.rewind();
                         this.h0.addRoundRect(rectF, f43, f43, Path.Direction.CW);
                         canvas4.save();
@@ -481,7 +480,7 @@ public final class wc extends View {
                                 float[] fArr3 = this.R;
                                 f34 = f10;
                                 float f66 = f46;
-                                float y = y50.y((float) Math.sin(f65 + fArr3[i11]), f66, f5, f64);
+                                float y = w50.y((float) Math.sin(f65 + fArr3[i11]), f66, f5, f64);
                                 float f67 = f3 / f66;
                                 float f68 = f7 - f67;
                                 i24 = i11;
@@ -495,27 +494,27 @@ public final class wc extends View {
                                         float f71 = fArr2[i24] >= 0.0f ? 1.0f : -1.0f;
                                         f39 = f58;
                                         f37 = f56;
-                                        float V1 = cn.V1(f69 * 0.75f, f5 * 9.0f, min3);
+                                        float V1 = an.V1(f69 * 0.75f, f5 * 9.0f, min3);
                                         f35 = f5;
                                         double d = (f71 * min3 * 3.1415927f * 1.7f) + 3.1415927f;
-                                        float y2 = y50.y((float) Math.cos(d), V1, 1.15f, f7);
+                                        float y2 = w50.y((float) Math.cos(d), V1, 1.15f, f7);
                                         f36 = height;
-                                        float y3 = y50.y((float) Math.sin(d), V1, 0.42f, f43);
+                                        float y3 = w50.y((float) Math.sin(d), V1, 0.42f, f43);
                                         float f72 = f33 * min3 * min3;
                                         f38 = f7;
-                                        float B = bxb.B(min3, 2.0f, 3.0f, f72);
-                                        f63 = pl4.z(y2, f63, B, f63);
-                                        y = pl4.z(y3, y, B, y);
-                                        i33 = bxb.B(f72, min3, 1.0f, i33);
-                                        A = bxb.A(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * bxb.A((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
+                                        float B = ayb.B(min3, 2.0f, 3.0f, f72);
+                                        f63 = kl4.z(y2, f63, B, f63);
+                                        y = kl4.z(y3, y, B, y);
+                                        i33 = ayb.B(f72, min3, 1.0f, i33);
+                                        A = ayb.A(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * ayb.A((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
                                         if (A > 0.01f) {
                                             canvas3 = canvas;
                                             f40 = f35;
                                         } else {
-                                            paint4.setColor(d7c.q1(Math.min(1.0f, A), -1));
+                                            paint4.setColor(ord.q1(Math.min(1.0f, A), -1));
                                             f40 = f35;
                                             canvas3 = canvas;
-                                            canvas3.drawCircle(f63, y, bxb.A(this.P[i24], 0.3f, 0.35f, f40), paint4);
+                                            canvas3.drawCircle(f63, y, ayb.A(this.P[i24], 0.3f, 0.35f, f40), paint4);
                                         }
                                     }
                                 }
@@ -524,7 +523,7 @@ public final class wc extends View {
                                 f37 = f56;
                                 f38 = f7;
                                 f39 = f58;
-                                A = bxb.A(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * bxb.A((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
+                                A = ayb.A(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * ayb.A((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
                                 if (A > 0.01f) {
                                 }
                             }
@@ -550,13 +549,13 @@ public final class wc extends View {
                             this.V = f76;
                             float f77 = (f76 % 2.6f) / 1.3f;
                             if (f77 < 1.0f) {
-                                float g4 = bs1.g(f74, 80.0f, f6, v0.getInterpolation(f77), f74 * (-40.0f));
+                                float g4 = xr1.g(f74, 80.0f, f6, v0.getInterpolation(f77), f74 * (-40.0f));
                                 float f78 = g4 / f42;
                                 i12 = i9;
                                 int i34 = i8;
                                 i14 = i7;
                                 i13 = i34;
-                                int q13 = d7c.q1(0.95f * f13 * ((float) Math.sin(f77 * 3.141592653589793d)), g(0.55f, b(i12, i34, f78, i14), -1));
+                                int q13 = ord.q1(0.95f * f13 * ((float) Math.sin(f77 * 3.141592653589793d)), g(0.55f, b(i12, i34, f78, i14), -1));
                                 float f79 = 1.4f * f74;
                                 paint4.setStyle(Paint.Style.STROKE);
                                 paint4.setStrokeWidth(f79);
@@ -582,15 +581,15 @@ public final class wc extends View {
                                             float f83 = e3 / f42;
                                             i22 = i13;
                                             float[] fArr4 = new float[3];
-                                            mr2.j(b(i12, i22, f83, i14) | (-16777216), fArr4);
+                                            gr2.j(b(i12, i22, f83, i14) | (-16777216), fArr4);
                                             fArr4[1] = Math.min(1.0f, (fArr4[1] * 1.25f) + 0.15f);
                                             fArr4[2] = 0.82f;
-                                            q12 = mr2.a(fArr4);
+                                            q12 = gr2.a(fArr4);
                                             i23 = i10;
                                         } else {
                                             i22 = i13;
                                             i23 = i10;
-                                            q12 = d7c.q1(a ? 0.35f : 0.25f, i23);
+                                            q12 = ord.q1(a ? 0.35f : 0.25f, i23);
                                         }
                                         paint4.setColor(q12);
                                         canvas5.drawCircle(e3, f43, 2.5f * f74, paint4);
@@ -621,7 +620,7 @@ public final class wc extends View {
                                     pathMeasure2.setPath(path, false);
                                     float length = pathMeasure2.getLength();
                                     if (length > 0.0f) {
-                                        this.b0 = ((((cn.V1(61.0f, 100.0f, f48) * f49) * f74) / length) + this.b0) % 1.0f;
+                                        this.b0 = ((((an.V1(61.0f, 100.0f, f48) * f49) * f74) / length) + this.b0) % 1.0f;
                                         this.c0 = this.c0 + f49;
                                         float f88 = 0.5f;
                                         float sin = (((float) Math.sin(((r1 * 2.0f) * 3.141592653589793d) / 2.4000000953674316d)) * 0.03f) + 0.5f;
@@ -653,12 +652,12 @@ public final class wc extends View {
                                             float i38 = Utilities.i((f93 - f95) / (((4.0f * f74) + f90) - f95), 1.0f, 0.0f);
                                             float f96 = 1.0f - (((3.0f - (i38 * 2.0f)) * (i38 * i38)) * 0.6f);
                                             float[] fArr6 = new float[3];
-                                            mr2.j(b(i12, i35, f93 / f42, i14), fArr6);
+                                            gr2.j(b(i12, i35, f93 / f42, i14), fArr6);
                                             fArr6[1] = 1.0f;
                                             int i39 = 2;
                                             fArr6[2] = 0.6f;
                                             fArr6[0] = (fArr6[0] + 6.0f) % 360.0f;
-                                            int a2 = mr2.a(fArr6);
+                                            int a2 = gr2.a(fArr6);
                                             float f97 = f89 / 2.0f;
                                             float f98 = f93 - f97;
                                             float f99 = f93 + f97;
@@ -667,13 +666,13 @@ public final class wc extends View {
                                             while (i40 < i39) {
                                                 if (i40 == 0) {
                                                     f18 = f74;
-                                                    q1 = d7c.q1(f96 * f92, a2);
+                                                    q1 = ord.q1(f96 * f92, a2);
                                                     i16 = i12;
                                                 } else {
                                                     f18 = f74;
                                                     float f100 = f11;
                                                     i16 = i12;
-                                                    q1 = d7c.q1(f96 * 0.55f, g(f100, a2, -1));
+                                                    q1 = ord.q1(f96 * 0.55f, g(f100, a2, -1));
                                                 }
                                                 RadialGradient radialGradient3 = new RadialGradient(f93, f94, f97, new int[]{q1, q1, q1 & 16777215}, new float[]{0.0f, 0.34f, 1.0f}, Shader.TileMode.CLAMP);
                                                 vc vcVar2 = this.l0;
@@ -700,7 +699,7 @@ public final class wc extends View {
                                                     int i46 = length2 - 1;
                                                     float f103 = f92;
                                                     float f104 = f98;
-                                                    fArr8[length2] = jz6.A(fArr7[i46], f75, 1.0E-4f, f103);
+                                                    fArr8[length2] = qz6.A(fArr7[i46], f75, 1.0E-4f, f103);
                                                     iArr5[length2] = 16777215;
                                                     int i47 = length2 + 1;
                                                     fArr8[i47] = Math.max(f103, (1.0f - (fArr7[i46] / f75)) - 1.0E-4f);
@@ -934,7 +933,7 @@ public final class wc extends View {
                 paint4.setShader(null);
                 float f572 = f;
                 f8 = f2;
-                this.U = ((((3.0f - (f8 * 2.0f)) * bxb.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f572, 1.5d))) + f4) * f49) + this.U;
+                this.U = ((((3.0f - (f8 * 2.0f)) * ayb.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f572, 1.5d))) + f4) * f49) + this.U;
                 this.h0.rewind();
                 this.h0.addRoundRect(rectF, f43, f43, Path.Direction.CW);
                 canvas4.save();
@@ -1024,7 +1023,7 @@ public final class wc extends View {
         paint4.setShader(null);
         float f5722 = f;
         f8 = f2;
-        this.U = ((((3.0f - (f8 * 2.0f)) * bxb.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f5722, 1.5d))) + f4) * f49) + this.U;
+        this.U = ((((3.0f - (f8 * 2.0f)) * ayb.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f5722, 1.5d))) + f4) * f49) + this.U;
         this.h0.rewind();
         this.h0.addRoundRect(rectF, f43, f43, Path.Direction.CW);
         canvas4.save();
@@ -1091,7 +1090,7 @@ public final class wc extends View {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(28.0f) + (this.c << 1), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(28.0f) + (this.c << 1), TLObject.FLAG_30));
     }
 
     @Override // android.view.View
@@ -1132,8 +1131,8 @@ public final class wc extends View {
             }
             if (motionEvent.getActionMasked() == 1) {
                 float f2 = this.J;
-                float M = cn.M(40.0f);
-                float M2 = cn.M(3.0f);
+                float M = an.M(40.0f);
+                float M2 = an.M(3.0f);
                 float max = ((f2 - M2) - (M / 2.0f)) / Math.max(1.0f, ((getWidth() - (i << 1)) - (M2 * 2.0f)) - M);
                 float f3 = b - 1;
                 h(Math.round(Utilities.i(max * f3, f3, 0.0f)));
@@ -1149,7 +1148,7 @@ public final class wc extends View {
             this.J = x2;
             float f4 = this.e;
             this.K = f4;
-            boolean z2 = Math.abs(x2 - e(f4)) < ((float) cn.M(40.0f));
+            boolean z2 = Math.abs(x2 - e(f4)) < ((float) an.M(40.0f));
             this.I = z2;
             this.H = z2;
             this.L = Math.round(this.K);

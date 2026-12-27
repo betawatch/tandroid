@@ -1,54 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class rqc extends qv2 {
-    public final oua d;
-    public final Matrix e;
-    public final Matrix f;
+public final class rqc extends TLObject {
+    public byte[] data;
 
-    public rqc() {
-        super((byte) 3);
-        this.d = new oua(Shader.TileMode.CLAMP);
-        this.e = new Matrix();
-        this.f = new Matrix();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.encryptedSecretPhrasePart";
     }
 
-    @Override // iid
-    public final void t0(Canvas canvas, vhd vhdVar) {
-        Bitmap bitmap = vhdVar.h;
-        Paint paint = (Paint) this.a;
-        paint.setAlpha(vhdVar.a);
-        canvas.save();
-        Matrix matrix = vhdVar.c;
-        canvas.concat(matrix);
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-        canvas.restore();
-        Bitmap d = vhdVar.d();
-        oua ouaVar = this.d;
-        ouaVar.c(d);
-        Matrix matrix2 = vhdVar.d;
-        Matrix matrix3 = this.f;
-        matrix2.invert(matrix3);
-        Matrix matrix4 = this.e;
-        matrix4.set(matrix);
-        matrix4.postConcat(matrix3);
-        BitmapShader bitmapShader = ouaVar.d;
-        bitmapShader.setLocalMatrix(matrix4);
-        Paint paint2 = (Paint) this.c;
-        paint2.setShader(bitmapShader);
-        Bitmap bitmap2 = vhdVar.k;
-        paint2.setAlpha(vhdVar.a);
-        canvas.save();
-        canvas.concat(matrix2);
-        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
-        canvas.restore();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.data = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(417867063);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

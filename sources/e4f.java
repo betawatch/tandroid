@@ -1,19 +1,44 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e4f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tv b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class e4f {
-    public static final byte[] a;
+    public /* synthetic */ e4f(tv tvVar, byte b) {
+        this.a = b;
+        this.b = tvVar;
+    }
 
-    static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tv tvVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = tvVar.d0;
+                ad adVar = tvVar.f0;
+                if (!z) {
+                    adVar.clearFocus();
+                    an.x1(adVar);
+                    break;
+                } else {
+                    adVar.requestFocus();
+                    an.J3(adVar);
+                    break;
+                }
+            default:
+                tvVar.E0 = true;
+                if (tvVar.getParent() != null) {
+                    tvVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    tvVar.performHapticFeedback(0, 1);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+        }
     }
 }

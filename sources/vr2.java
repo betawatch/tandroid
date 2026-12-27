@@ -1,25 +1,55 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.util.Collections;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class vr2 {
-    public static final Map a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vr2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    public final /* synthetic */ krd e;
 
-    static {
-        Map map;
-        try {
-            Field declaredField = ku5.class.getDeclaredField("a");
-            declaredField.setAccessible(true);
-            map = (Map) declaredField.get(null);
-        } catch (Throwable th) {
-            Map map2 = Collections.EMPTY_MAP;
-            th.printStackTrace();
-            map = map2;
-        }
-        a = map;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vr2(Context context, krd krdVar) {
+        super(context);
+        this.e = krdVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        paint2.setColor(-1);
+        paint.setColor(ord.u0(ord.X5, krdVar));
+        paint3.setColor(ord.u0(ord.fk, krdVar));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = ord.X5;
+        krd krdVar = this.e;
+        int u0 = ord.u0(i, krdVar);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        int u02 = ord.u0(ord.fk, krdVar);
+        Paint paint2 = this.c;
+        paint2.setColor(u02);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+        rectF.inset(an.M(1.33f), an.M(1.33f));
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
+        rectF.inset(an.O(4.67f), an.O(9.066f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
     }
 }

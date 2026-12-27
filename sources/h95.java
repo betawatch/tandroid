@@ -1,46 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h95 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i95 b;
-    public final /* synthetic */ qh7 c;
-    public final /* synthetic */ TLRPC.TL_messageMediaGiveawayResults d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface h95 {
+    EGLSurface F(EGLContext eGLContext, EGLDisplay eGLDisplay);
 
-    public /* synthetic */ h95(i95 i95Var, qh7 qh7Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
-        this.a = b;
-        this.b = i95Var;
-        this.c = qh7Var;
-        this.d = tL_messageMediaGiveawayResults;
-    }
+    void H(EGLDisplay eGLDisplay);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
-        qh7 qh7Var = this.c;
-        i95 i95Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new h95(i95Var, qh7Var, tL_messageMediaGiveawayResults, (byte) 1));
-                break;
-            default:
-                dg2 dg2Var = i95Var.c;
-                if (qh7.E0(qh7Var.k) != (-tL_messageMediaGiveawayResults.channel_id)) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
-                    bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
-                    LaunchActivity.R().presentFragment(new wx1(bundle));
-                    break;
-                } else {
-                    dg2Var.getDelegate().F(dg2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
-                    break;
-                }
-        }
-    }
+    EGLContext b(EGLDisplay eGLDisplay, int i, int[] iArr);
+
+    EGLSurface j(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
+
+    o95 u(int i, int i2, int i3);
 }

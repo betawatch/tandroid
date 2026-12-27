@@ -1,38 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class pe4 extends jtc {
-    public final /* synthetic */ byte T;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pe4 extends c4 {
+    public static final Parcelable.Creator<pe4> CREATOR = new a61((byte) 17);
+    public final Bundle a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pe4(un9 un9Var, Context context, int i, int i2, boolean z, vwc vwcVar, z6c z6cVar, byte b) {
-        super(un9Var, context, i, i2, z, vwcVar, z6cVar);
-        this.T = b;
+    public pe4(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    @Override // jtc, tn9
-    public final boolean D(vo9 vo9Var) {
-        switch (this.T) {
-            case 0:
-                return false;
-            default:
-                return super.D(vo9Var);
-        }
-    }
-
-    @Override // jtc
-    public final int I(int i) {
-        switch (this.T) {
-            case 1:
-                if (i == d7c.c5) {
-                    return -15921907;
-                }
-                return d7c.u0(i, this.x);
-            default:
-                return super.I(i);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = g6h.r(parcel, 20293);
+        g6h.b(parcel, 1, this.a);
+        g6h.s(parcel, r);
     }
 }

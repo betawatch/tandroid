@@ -1,35 +1,34 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class ev5 {
-    public String J;
-    public int K;
-    public o8 L;
-    public h01 M;
-    public uj6 b;
-    public ay d;
-    public int e;
-    public View f;
-    public boolean h;
-    public TLRPC.Chat n;
-    public boolean r;
-    public View s;
-    public ao6 w;
-    public VideoPlayerHolderBase x;
-    public wx y;
-    public int a = 0;
-    public final qj6 c = new qj6();
-    public final jv6 H = new jv6();
-    public ArrayList I = new ArrayList();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class ev5 extends w20 {
+    public static String b(int i, int i2, byte[] bArr) {
+        try {
+            String str = new String(bArr, i, i2, "ISO-8859-1");
+            int indexOf = str.indexOf(0);
+            return indexOf < 0 ? str : str.substring(0, indexOf);
+        } catch (Exception unused) {
+            return "";
+        }
+    }
 
-    public abstract void a(dz dzVar, t4c t4cVar);
-
-    public abstract boolean b(dz dzVar, TL_iv.PageBlock pageBlock);
+    public static boolean c(InputStream inputStream) {
+        boolean z;
+        inputStream.mark(3);
+        try {
+            if (inputStream.read() == 84 && inputStream.read() == 65) {
+                if (inputStream.read() == 71) {
+                    z = true;
+                    return z;
+                }
+            }
+            z = false;
+            return z;
+        } finally {
+            inputStream.reset();
+        }
+    }
 }

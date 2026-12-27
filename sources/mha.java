@@ -1,27 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mha extends tia {
-    public final /* synthetic */ View U;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique V;
-    public final /* synthetic */ nha W;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class mha extends kha {
+    public final sh8 j;
+    public final sh8 k;
+    public final long l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mha(nha nhaVar, Context context, nia niaVar, View view, gia giaVar, z6c z6cVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(nhaVar.e, context, niaVar, view, giaVar, z6cVar);
-        this.W = nhaVar;
-        this.U = view2;
-        this.V = tL_starGiftUnique;
+    public mha(dk9 dk9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, sh8 sh8Var, sh8 sh8Var2, long j7, long j8) {
+        super(dk9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
+        this.j = sh8Var;
+        this.k = sh8Var2;
+        this.l = j4;
     }
 
-    @Override // tia, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.W.e.b1 = null;
+    @Override // pha
+    public final pha a() {
+        return new mha(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    }
+
+    @Override // pha
+    public final dk9 b(gt9 gt9Var) {
+        sh8 sh8Var = this.j;
+        if (sh8Var == null) {
+            return this.a;
+        }
+        cx4 cx4Var = gt9Var.a;
+        return new dk9(0L, -1L, sh8Var.t(cx4Var.k, 0L, 0L, cx4Var.a));
+    }
+
+    @Override // kha
+    public final long e(long j) {
+        if (this.f != null) {
+            return r0.size();
+        }
+        long j2 = this.l;
+        if (j2 != -1) {
+            return (j2 - this.d) + 1;
+        }
+        if (j == -9223372036854775807L) {
+            return -1L;
+        }
+        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
+        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        int i = mk0.a;
+        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+    }
+
+    @Override // kha
+    public final dk9 i(et9 et9Var, long j) {
+        ArrayList arrayList = this.f;
+        long j2 = j - this.d;
+        long j3 = arrayList != null ? ((nha) arrayList.get((int) j2)).a : j2 * this.e;
+        cx4 cx4Var = et9Var.a;
+        return new dk9(0L, -1L, this.k.t(cx4Var.k, j, j3, cx4Var.a));
     }
 }

@@ -1,37 +1,29 @@
 // default package
 
-import android.text.TextPaint;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class fsc extends csc {
-    public final int e;
-    public final v5c f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class fsc extends TLMethod {
+    public long hash;
 
-    public fsc(String str, int i, v5c v5cVar) {
-        super(str, (v5c) null);
-        this.e = i;
-        this.f = v5cVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.EmojiList.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // csc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(d7c.v0(null, d7c.D6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(d7c.v0(null, d7c.Sc, false));
-        } else {
-            textPaint.setColor(d7c.v0(null, d7c.Rc, false));
-        }
-        v5c v5cVar = this.f;
-        if (v5cVar != null) {
-            v5cVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getChannelRestrictedStatusEmojis";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(900325589);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

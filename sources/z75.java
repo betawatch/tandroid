@@ -1,30 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class z75 extends xrc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        xrc.h(new z75());
-    }
-
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        qka qkaVar = (qka) view;
-        qkaVar.setUser((TLRPC.User) yrcVar.H);
-        qkaVar.c(yrcVar.e, false);
-        qkaVar.setDivider(z);
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        qka qkaVar = new qka(context, false, true, z6cVar, false);
-        qkaVar.setCellBackgroundVisible(false);
-        return qkaVar;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class z75 {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public qhe e;
 }

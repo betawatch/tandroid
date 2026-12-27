@@ -1,85 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class on5 extends TextView {
-    public final Paint[] a;
-    public final /* synthetic */ rk5 b;
+public final class on5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pm5 b;
+    public final /* synthetic */ qn5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public on5(rk5 rk5Var, Context context) {
-        super(context);
-        this.b = rk5Var;
-        this.a = new Paint[rk5Var.n1.length];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i >= paintArr.length) {
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            i++;
-        }
+    public /* synthetic */ on5(qn5 qn5Var, pm5 pm5Var, byte b) {
+        this.a = b;
+        this.c = qn5Var;
+        this.b = pm5Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        rk5 rk5Var = this.b;
-        int i2 = rk5Var.p1;
-        Paint[] paintArr = this.a;
-        paintArr[i2].setAlpha(v28.d4);
-        canvas.drawRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), paintArr[rk5Var.p1]);
-        float f = rk5Var.o1;
-        if (f > 0.0f && (i = rk5Var.p1 + 1) < paintArr.length) {
-            paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), paintArr[rk5Var.p1 + 1]);
-        }
-        super.onDraw(canvas);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0029  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        super.onSizeChanged(i, i2, i3, i4);
-        int i7 = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i7 >= paintArr.length) {
-                return;
-            }
-            int i8 = -9015575;
-            if (i7 == 0) {
-                i5 = -9015575;
-                i8 = -11033346;
-            } else if (i7 == 1) {
-                i8 = -8919716;
-                i5 = -11089922;
-            } else {
-                i5 = -1026983;
-                i6 = -1792170;
-                paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-                i7++;
-            }
-            i6 = 0;
-            paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-            i7++;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qn5 qn5Var = this.c;
+        pm5 pm5Var = this.b;
+        switch (b) {
+            case 0:
+                qn5Var.R0 = null;
+                pm5Var.I = false;
+                pm5 pm5Var2 = qn5Var.I;
+                if (pm5Var2 != null) {
+                    if (pm5Var2.getParent() != null) {
+                        qn5Var.removeView(qn5Var.I);
+                        qn5Var.I.e();
+                    }
+                    qn5Var.I = null;
+                    break;
+                }
+                break;
+            case 1:
+                qn5Var.y.e();
+                qn5Var.r = null;
+                pm5Var.r = false;
+                if (!qn5Var.b) {
+                    qn5Var.d();
+                    qn5Var.H = null;
+                    qn5Var.d = 0L;
+                }
+                qn5Var.c = qn5Var.b ? 1.0f : 0.0f;
+                qn5Var.j();
+                qn5Var.g(false);
+                if (!qn5Var.b) {
+                    qn5Var.o0.setVisibility(8);
+                    qn5Var.p0.setVisibility(8);
+                    qn5Var.i0.setVisibility(8);
+                    qn5Var.j0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (pm5Var.getParent() != null) {
+                    qn5Var.removeView(pm5Var);
+                    pm5Var.e();
+                    break;
+                }
+                break;
+            default:
+                if (pm5Var.getParent() != null) {
+                    qn5Var.removeView(pm5Var);
+                    pm5Var.e();
+                    break;
+                }
+                break;
         }
     }
 }

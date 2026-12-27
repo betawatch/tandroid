@@ -1,15 +1,18 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class gy6 implements g15 {
+    public final /* synthetic */ zo4 a;
+    public final /* synthetic */ Object b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class gy6 {
-    public final TL_iv.PageBlock a;
-    public final int b;
+    public gy6(zo4 zo4Var, Object obj) {
+        this.a = zo4Var;
+        this.b = obj;
+    }
 
-    public gy6(int i, TL_iv.PageBlock pageBlock) {
-        this.a = pageBlock;
-        this.b = i;
+    @Override // g15
+    public final Object apply(Object obj) {
+        return ((g15) this.a.b).apply(obj);
     }
 }

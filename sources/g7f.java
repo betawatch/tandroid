@@ -1,19 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class g7f implements k68 {
-    public static final g7f a = new g7f();
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class g7f {
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
+
+    public g7f(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
+    }
+
+    public static g7f b(byte[] bArr) {
+        if (bArr.length < 24 || (bArr.length & 3) != 0) {
+            throw a();
         }
-        throw null;
+        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
+            throw a();
+        }
+        int i = order.getInt(8);
+        int i2 = order.getInt(12);
+        long j = order.getInt(16) << 2;
+        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
+            throw a();
+        }
+        int i3 = (int) j;
+        int i4 = order.getInt(i3);
+        int i5 = i3 + 4;
+        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
+            throw a();
+        }
+        int[] iArr = new int[i4];
+        int i6 = i5;
+        int[] iArr2 = new int[i4];
+        for (int i7 = 0; i7 < i4; i7++) {
+            int i8 = i6 + 4;
+            if (i8 > bArr.length) {
+                throw a();
+            }
+            int i9 = order.getInt(i6);
+            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
+                throw a();
+            }
+            iArr[i7] = i8;
+            iArr2[i7] = i9;
+            i6 += ((i9 + 3) & (-4)) + 4;
+        }
+        if (i6 <= bArr.length) {
+            return new g7f(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
+        }
+        throw a();
     }
 }

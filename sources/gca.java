@@ -1,125 +1,108 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
 import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class gca extends HorizontalScrollView {
-    public boolean a;
-    public LinearLayout b;
-    public ValueAnimator c;
-    public boolean d;
-    public int e;
-    public ValueAnimator f;
+public final class gca extends Drawable {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public gca(Context context) {
-        super(context);
-        this.e = -1;
+    public gca(View view, View view2, gra graVar, int i) {
+        this.a = (byte) 1;
+        this.d = view;
+        this.e = view2;
+        this.f = graVar;
+        this.b = i;
+        this.c = new RectF();
     }
 
-    public final void a(int i) {
-        if (this.e != i) {
-            this.e = i;
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            if (getScrollX() == i) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new j69(this, (byte) 25));
-            this.f.setInterpolator(k93.h);
-            this.f.setDuration(250L);
-            this.f.addListener(new k49((Object) this, (byte) 13));
-            this.f.start();
-        }
-    }
-
-    public final void b(int i, int i2) {
-        int measuredWidth;
-        if (getChildCount() > 0) {
-            int M = cn.M(50.0f);
-            if (i < getScrollX() + M) {
-                measuredWidth = i - M;
-            } else {
-                if (i2 <= (getMeasuredWidth() - M) + getScrollX()) {
-                    return;
-                } else {
-                    measuredWidth = (i2 - getMeasuredWidth()) + M;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                fj6 fj6Var = (fj6) obj4;
+                if (this.b > 0) {
+                    RectF rectF = an.P;
+                    rectF.set(getBounds());
+                    float f = rectF.left;
+                    CornerPathEffect cornerPathEffect = fj6.w;
+                    rectF.left = f - (an.M(5.0f) / 2.0f);
+                    canvas.save();
+                    canvas.saveLayerAlpha(rectF, this.b, 31);
+                    int[] iArr = (int[]) obj3;
+                    canvas.translate(iArr[0], iArr[1]);
+                    canvas.drawPath(fj6Var, (Paint) obj2);
+                    canvas.clipPath(fj6Var);
+                    ((StaticLayout) obj).draw(canvas);
+                    canvas.restore();
+                    break;
                 }
-            }
-            a(igf.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
+                break;
+            default:
+                Rect bounds = getBounds();
+                RectF rectF2 = (RectF) obj4;
+                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                gra graVar = (gra) obj;
+                ord.H1((View) obj3, (View) obj2, graVar);
+                float f2 = this.b;
+                canvas.drawRoundRect(rectF2, f2, f2, graVar.b(1.0f, 1));
+                break;
         }
     }
 
-    public final void c() {
-        rn rnVar;
-        in inVar;
-        vi9 vi9Var;
-        ValueAnimator valueAnimator;
-        int childCount = this.b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = this.b.getChildAt(i);
-            if (childAt instanceof v54) {
-                v54 v54Var = (v54) childAt;
-                boolean z = childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth();
-                boolean z2 = this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning());
-                if (!v54Var.H && z && (vi9Var = v54Var.e) != null && !vi9Var.m0 && !z2) {
-                    v54Var.e.P(true, 0.0f);
-                    v54Var.e.start();
-                }
-                if (v54Var.H != z) {
-                    v54Var.H = z;
-                    if (z) {
-                        v54Var.invalidate();
-                        f19 f19Var = v54Var.f;
-                        if (f19Var != null) {
-                            f19Var.invalidate();
-                        }
-                        f19 f19Var2 = v54Var.f;
-                        if (f19Var2 != null && (rnVar = v54Var.x) != null && (inVar = rnVar.k) != null) {
-                            f19Var2.setImageReceiver(inVar);
-                        }
-                        yg0 yg0Var = v54Var.d;
-                        if (yg0Var != null) {
-                            yg0Var.invalidate();
-                        }
-                    } else {
-                        v54Var.b();
-                    }
-                    v54Var.c();
-                }
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                break;
         }
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
     }
 
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
-            requestDisallowInterceptTouchEvent(false);
-        }
-        c();
+    public gca(fj6 fj6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
+        this.a = (byte) 0;
+        this.c = fj6Var;
+        this.d = iArr;
+        this.e = paint;
+        this.f = staticLayout;
+        this.b = e38.d4;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
-            motionEvent.getAction();
-        }
-        return super.onTouchEvent(motionEvent);
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

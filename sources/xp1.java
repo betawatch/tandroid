@@ -1,110 +1,45 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xp1 implements Runnable {
+public final /* synthetic */ class xp1 implements ts7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
-    public final /* synthetic */ ef[] c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ rx1 b;
 
-    public /* synthetic */ xp1(wx1 wx1Var, ef[] efVarArr, int i, byte b) {
+    public /* synthetic */ xp1(rx1 rx1Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
-        this.c = efVarArr;
-        this.d = i;
+        this.b = rx1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ts7
+    public final void a(int i) {
         byte b = this.a;
-        final int i = this.d;
-        ef[] efVarArr = this.c;
-        final wx1 wx1Var = this.b;
-        final byte b2 = 0;
+        rx1 rx1Var = this.b;
         switch (b) {
             case 0:
-                ef efVar = efVarArr[0];
-                if (efVar != null) {
-                    final byte b3 = 1;
-                    efVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: gq1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b3;
-                            int i2 = i;
-                            wx1 wx1Var2 = wx1Var;
-                            switch (b4) {
-                                case 0:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    wx1Var.showDialog(efVarArr[0]);
+                if (rx1Var.getParentActivity() != null && rx1Var.fragmentView != null && i > 0) {
+                    x51.b0(rx1Var).m(w51.r, i, 0, 0, rx1Var.Na).j();
                     break;
                 }
                 break;
             case 1:
-                ef efVar2 = efVarArr[0];
-                if (efVar2 != null) {
-                    efVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: gq1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b2;
-                            int i2 = i;
-                            wx1 wx1Var2 = wx1Var;
-                            switch (b4) {
-                                case 0:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    wx1Var.showDialog(efVarArr[0]);
+                rx1 rx1Var2 = this.b;
+                if (i != 0) {
+                    rx1Var2.l(i, 0, false, 0, true, 0);
+                    break;
+                } else {
+                    rx1Var2.J6 = false;
+                    rx1Var2.ha();
                     break;
                 }
-                break;
             default:
-                ef efVar3 = efVarArr[0];
-                if (efVar3 != null) {
-                    final byte b4 = 2;
-                    efVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: gq1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b42 = b4;
-                            int i2 = i;
-                            wx1 wx1Var2 = wx1Var;
-                            switch (b42) {
-                                case 0:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    wx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    wx1Var.showDialog(efVarArr[0]);
+                if (i != 0) {
+                    rx1Var.finishFragment();
+                    break;
+                } else {
+                    rx1Var.Sd(true);
                     break;
                 }
-                break;
         }
     }
 }

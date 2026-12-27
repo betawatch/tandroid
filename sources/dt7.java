@@ -1,34 +1,24 @@
 // default package
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dt7 {
-    public final at4 a;
-    public final z63 b;
-    public final HashMap c;
+public enum dt7 implements zd9 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    c(3);
 
-    public dt7(Context context, z63 z63Var) {
-        at4 at4Var = new at4(context);
-        this.c = new HashMap();
-        this.a = at4Var;
-        this.b = z63Var;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    dt7(int i) {
+        this.a = i;
     }
 
-    public final synchronized bpc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (bpc) this.c.get(str);
-        }
-        CctBackendFactory b0 = this.a.b0(str);
-        if (b0 == null) {
-            return null;
-        }
-        z63 z63Var = this.b;
-        bpc create = b0.create(new ic0((Context) z63Var.b, (do2) z63Var.c, (do2) z63Var.d, str));
-        this.c.put(str, create);
-        return create;
+    @Override // zd9
+    public final int a() {
+        return this.a;
     }
 }

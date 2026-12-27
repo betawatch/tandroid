@@ -1,20 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dic {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+public final class dic extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int date_connected;
+    public String key_last4;
+    public String provider;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "agent.providerKey";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.provider = inputSerializedData.readString(z);
+        this.key_last4 = inputSerializedData.readString(z);
+        this.date_connected = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2018344464);
+        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeString(this.key_last4);
+        outputSerializedData.writeInt32(this.date_connected);
+    }
 }

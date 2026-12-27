@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jef implements k68 {
-    public static final jef a = new jef();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class jef extends lnd {
+    public final /* synthetic */ knd d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jef(knd kndVar, ig4[] ig4VarArr, boolean z, int i) {
+        super(ig4VarArr, z, i);
+        this.d = kndVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // lnd
+    public final void c(sb5 sb5Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(sb5Var, taskCompletionSource);
     }
 }

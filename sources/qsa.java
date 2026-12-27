@@ -1,13 +1,23 @@
 // default package
 
-import org.telegram.ui.SessionsActivity;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface qsa {
+    void C(jra jraVar, String str);
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class qsa {
-    public final /* synthetic */ SessionsActivity a;
+    void D(jra jraVar, String str);
 
-    public qsa(SessionsActivity sessionsActivity) {
-        this.a = sessionsActivity;
-    }
+    void d(jra jraVar, int i);
+
+    void m(jra jraVar);
+
+    void n(jra jraVar, int i);
+
+    void o(jra jraVar);
+
+    void r(jra jraVar, boolean z);
+
+    void t(jra jraVar, int i);
+
+    void y(jra jraVar, int i);
 }

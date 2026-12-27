@@ -1,40 +1,30 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o33 implements FilenameFilter {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o33 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ yf1 b;
+    public final /* synthetic */ ff1 c;
 
-    public /* synthetic */ o33(byte b) {
+    public /* synthetic */ o33(yf1 yf1Var, ff1 ff1Var, byte b) {
         this.a = b;
+        this.b = yf1Var;
+        this.c = ff1Var;
     }
 
-    @Override // java.io.FilenameFilter
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ff1 ff1Var = this.c;
+        yf1 yf1Var = this.b;
+        switch (b) {
             case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
+                yf1Var.a(ff1Var);
+                break;
             default:
-                return str.startsWith("event") && !str.endsWith("_");
+                yf1Var.a(ff1Var);
+                break;
         }
     }
 }

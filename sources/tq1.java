@@ -1,269 +1,246 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.app.Dialog;
 import android.os.Bundle;
-import android.provider.MediaStore;
-import java.util.ArrayList;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_photos_uploadProfilePhoto;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.n;
+import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tq1 implements cl, ok3, arc, we, h06, arb, i75, vzb {
+public final /* synthetic */ class tq1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ tq1(Object obj, long j, e eVar, Object obj2, byte b) {
+    public /* synthetic */ tq1(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = eVar;
-        this.e = obj2;
+        this.b = obj;
     }
 
-    @Override // cl
-    public final void B(int i, int i2, boolean z) {
+    /* JADX WARN: Removed duplicated region for block: B:59:0x00c4  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0126  */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x0129  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        int i3;
+        boolean z;
+        xi4 xi4Var;
+        vh7 vh7Var;
+        mi4 mi4Var;
+        mi4 mi4Var2;
+        rx1 rx1Var;
+        me meVar;
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
+        boolean z2 = true;
+        byte b2 = 0;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((wx1) obj3).Z8((ArrayList) obj2, this.b, (qba) obj, z, i);
+                ((vo7) obj).a(Boolean.FALSE);
                 break;
-            default:
-                d18 d18Var = (d18) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                qba qbaVar = (qba) obj;
-                if (z) {
-                    epa B = epa.B(d18Var.a.getCurrentAccount());
-                    long j = this.b;
-                    B.p0(arrayList, j, false, false, true, i, 0, null, -1, 0L, 0L, null);
-                    cn.h3(new b18(d18Var, j, (byte) 2), 400L);
-                    qbaVar.dismiss();
+            case 1:
+                ((a) obj).invalidate();
+                break;
+            case 2:
+                ((c8) obj).performClick();
+                break;
+            case 3:
+                AtomicReference atomicReference = (AtomicReference) obj;
+                if (atomicReference.get() != null) {
+                    ((Runnable) atomicReference.getAndSet(null)).run();
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // h06
-    public final boolean C() {
-        return false;
-    }
-
-    @Override // i75
-    public final void a(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        ndb ndbVar = (ndb) this.c;
-        j75 j75Var = (j75) this.d;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
-        if (j75Var.F1) {
-            return;
-        }
-        ndbVar.a1(tL_starGiftUnique, this.b, tL_textWithEntities, z, j75Var);
-    }
-
-    @Override // ok3
-    public final ScheduledFuture b(bw6 bw6Var) {
-        byte b = this.a;
-        Object obj = this.e;
-        long j = this.b;
-        Object obj2 = this.d;
-        nk3 nk3Var = (nk3) this.c;
-        switch (b) {
-            case 1:
-                return nk3Var.b.schedule(new lk3(nk3Var, (Runnable) obj2, bw6Var, (byte) 1), j, (TimeUnit) obj);
-            default:
-                return nk3Var.b.schedule(new mk3(nk3Var, (Callable) obj2, bw6Var, (byte) 0), j, (TimeUnit) obj);
-        }
-    }
-
-    @Override // h06
-    public final void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        wx1 wx1Var = (wx1) this.c;
-        TLRPC.FileLocation[] fileLocationArr = (TLRPC.FileLocation[]) this.d;
-        TLRPC.FileLocation[] fileLocationArr2 = (TLRPC.FileLocation[]) this.e;
-        if (inputFile == null && inputFile2 == null && videoSize == null) {
-            fileLocationArr[0] = photoSize2.location;
-            fileLocationArr2[0] = photoSize.location;
-            return;
-        }
-        TLMethod_photos_uploadProfilePhoto tLMethod_photos_uploadProfilePhoto = new TLMethod_photos_uploadProfilePhoto();
-        if (inputFile != null) {
-            tLMethod_photos_uploadProfilePhoto.file = inputFile;
-            tLMethod_photos_uploadProfilePhoto.flags |= 1;
-        }
-        if (inputFile2 != null) {
-            tLMethod_photos_uploadProfilePhoto.video = inputFile2;
-            int i = tLMethod_photos_uploadProfilePhoto.flags;
-            tLMethod_photos_uploadProfilePhoto.video_start_ts = d;
-            tLMethod_photos_uploadProfilePhoto.flags = i | 6;
-        }
-        if (videoSize != null) {
-            tLMethod_photos_uploadProfilePhoto.video_emoji_markup = videoSize;
-            tLMethod_photos_uploadProfilePhoto.flags |= 16;
-        }
-        wx1Var.getConnectionsManager().sendRequest(tLMethod_photos_uploadProfilePhoto, new ow2(wx1Var, fileLocationArr, str, fileLocationArr2, this.b));
-    }
-
-    @Override // h06
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // h06
-    public final dt8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // h06
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // arc
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        e eVar = (e) this.c;
-        TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
-        mv0 mv0Var = (mv0) this.e;
-        int currentAccount = eVar.getCurrentAccount();
-        boolean[] zArr = qd5.a;
-        if (zArr[currentAccount]) {
-            return;
-        }
-        zArr[currentAccount] = true;
-        qd5.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, mv0Var, null);
-    }
-
-    @Override // arb
-    public final Bitmap i(BitmapFactory.Options options) {
-        s29 s29Var = (s29) this.c;
-        crb crbVar = (crb) this.d;
-        long j = this.b;
-        String str = (String) this.e;
-        if (!crbVar.K) {
-            return BitmapFactory.decodeFile(str, options);
-        }
-        String str2 = crbVar.N;
-        if (str2 != null) {
-            return BitmapFactory.decodeFile(str2, options);
-        }
-        try {
-            return MediaStore.Video.Thumbnails.getThumbnail(s29Var.getContext().getContentResolver(), j, 1, options);
-        } catch (Throwable unused) {
-            s29Var.invalidate();
-            return null;
-        }
-    }
-
-    @Override // vzb
-    public final Object n() {
-        vc0 vc0Var = (vc0) this.c;
-        Iterable iterable = (Iterable) this.d;
-        nd0 nd0Var = (nd0) this.e;
-        d9a d9aVar = (d9a) vc0Var.c;
-        d9aVar.getClass();
-        if (iterable.iterator().hasNext()) {
-            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(d9a.j(iterable));
-            SQLiteDatabase a = d9aVar.a();
-            a.beginTransaction();
-            try {
-                a.compileStatement(concat).execute();
-                Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE num_attempts >= 16 GROUP BY transport_name", null);
-                while (rawQuery.moveToNext()) {
-                    try {
-                        d9aVar.f(rawQuery.getInt(0), jr6.f, rawQuery.getString(1));
-                    } catch (Throwable th) {
-                        rawQuery.close();
-                        throw th;
+            case 4:
+                ((o) obj).a(Boolean.FALSE, null);
+                break;
+            case 5:
+                ys1 ys1Var = (ys1) obj;
+                i = ((e) ((rx1) ys1Var.d)).currentAccount;
+                e38.f(i).j(ys1Var.b);
+                break;
+            case 6:
+                zs1 zs1Var = (zs1) obj;
+                i2 = ((e) zs1Var.d).currentAccount;
+                e38.f(i2).j(zs1Var.a);
+                break;
+            case 7:
+                ((pt1) obj).J3.M4();
+                break;
+            case 8:
+                ((st1) obj).T.H0.J(false);
+                break;
+            case 9:
+                Bundle bundle = new Bundle();
+                zv1 zv1Var = ((sv1) obj).c.a;
+                i3 = ((e) zv1Var.U).currentAccount;
+                bundle.putLong("user_id", mfe.h(i3).n);
+                zv1Var.U.presentFragment(new ProfileActivity(bundle, null));
+                break;
+            case 10:
+                ((bw1) obj).b.M7(true);
+                break;
+            case 11:
+                ((xs1) obj).c(false);
+                break;
+            case 12:
+                rx1 rx1Var2 = ((cx1) obj).h;
+                rx1Var2.getNotificationCenter().j(rx1Var2.ra);
+                break;
+            case 13:
+                rx1 rx1Var3 = ((ix1) obj).b;
+                rx1Var3.o0.getSearchField().requestFocus();
+                an.J3(rx1Var3.o0.getSearchField());
+                if (rx1Var3.Ya > 0) {
+                    bq1 bq1Var = new bq1(rx1Var3, b2);
+                    rx1Var3.Za = bq1Var;
+                    an.i3(bq1Var, 200L);
+                    break;
+                }
+                break;
+            case 14:
+                float f = ChatActivityEnterView.s9;
+                ((yy1) obj).a(Boolean.FALSE, 0, 0);
+                break;
+            case 15:
+                ((Dialog) obj).dismiss();
+                break;
+            case 16:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ((s02) obj).c;
+                float f2 = ChatActivityEnterView.s9;
+                chatActivityEnterView.k2(true);
+                break;
+            case 17:
+                ChatActivityEnterView chatActivityEnterView2 = ((t02) obj).f;
+                float f3 = ChatActivityEnterView.s9;
+                chatActivityEnterView2.l2();
+                break;
+            case 18:
+                an.F2((mue) obj);
+                break;
+            case 19:
+                ((t12) obj).C0();
+                break;
+            case 20:
+                ((n) obj).invalidate();
+                break;
+            case 21:
+                ((h22) obj).s = null;
+                break;
+            case 22:
+                r22 r22Var = (r22) obj;
+                r22Var.L = false;
+                boolean e = ni4.e(r22Var.r);
+                if (e && (((meVar = (rx1Var = r22Var.r).d4) == null || meVar.getVisibility() != 0 || rx1Var.d4.getAlpha() < 0.5f) && ni4.d(r22Var.I))) {
+                    rx1 rx1Var4 = r22Var.r;
+                    if (!rx1Var4.Lb || !rx1Var4.Mb) {
+                        z = true;
+                        MediaController x = MediaController.x();
+                        xi4Var = r22Var.h;
+                        if (xi4Var.b == null) {
+                            r22Var.s = null;
+                        }
+                        vh7Var = r22Var.s;
+                        if (vh7Var != null ? !PhotoViewer.D0() || !PhotoViewer.s0().W0() : !x.H(vh7Var) || x.G()) {
+                        }
+                        xi4Var.c(e, e, z2, ni4.l(r22Var.r));
+                        r22Var.e();
+                        mi4Var = r22Var.J;
+                        if (mi4Var != null) {
+                            mi4Var.a.b(z);
+                            r22Var.J.a.c();
+                        }
+                        if (!r22Var.x || r22Var.e.size() > 0 || r22Var.h.b != null || ((mi4Var2 = r22Var.J) != null && !mi4Var2.a.c.isEmpty())) {
+                            r22Var.h(!z ? 100L : 400L);
+                            break;
+                        }
                     }
                 }
-                rawQuery.close();
-                a.compileStatement("DELETE FROM events WHERE num_attempts >= 16").execute();
-                a.setTransactionSuccessful();
-            } finally {
-                a.endTransaction();
-            }
-        }
-        d9aVar.d(new j32(((do2) vc0Var.g).u() + this.b, nd0Var));
-        return null;
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        long j = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 4:
-                dh2 dh2Var = (dh2) obj3;
-                Runnable runnable = (Runnable) obj;
-                hl2 hl2Var = ((hl2[]) obj2)[0];
-                if (hl2Var != null && hl2Var.b()) {
-                    z = true;
+                z = false;
+                MediaController x2 = MediaController.x();
+                xi4Var = r22Var.h;
+                if (xi4Var.b == null) {
                 }
-                ul5.m1(dh2Var, z, j, runnable);
+                vh7Var = r22Var.s;
+                z2 = vh7Var != null ? false : false;
+                xi4Var.c(e, e, z2, ni4.l(r22Var.r));
+                r22Var.e();
+                mi4Var = r22Var.J;
+                if (mi4Var != null) {
+                }
+                if (!r22Var.x) {
+                }
+                r22Var.h(!z ? 100L : 400L);
                 break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                ProfileActivity profileActivity = ((n79) obj3).b;
-                profileActivity.Q1 = true;
-                Bundle m = yw2.m("scrollToTopOnResume", true);
-                long j2 = -j;
-                m.putLong("chat_id", j2);
-                if (profileActivity.getMessagesController().C(m, (eq3) obj2, null, null)) {
-                    wx1 wx1Var = new wx1(m);
-                    profileActivity.getNotificationCenter().n(profileActivity, 4);
-                    profileActivity.getNotificationCenter().k(4, new Object[0]);
-                    profileActivity.getMessagesController().k(j2, user, null, wx1Var, true, null, null);
-                    profileActivity.presentFragment(wx1Var, true);
+            case 23:
+                ((c42) obj).e0.H2.f();
+                break;
+            case 24:
+                m52 m52Var = (m52) obj;
+                m52Var.U = m52Var.r;
+                break;
+            case 25:
+                z62 z62Var = (z62) ((tl) obj).b;
+                try {
+                    File file = z62Var.g0;
+                    if (file == null) {
+                        z62Var.h0();
+                    } else {
+                        z62Var.g0(file);
+                    }
+                    z62Var.o0();
+                    break;
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                    return;
+                }
+            case 26:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((t82) obj).b;
+                boolean z3 = ChatAttachAlertPhotoLayout.T1;
+                chatAttachAlertPhotoLayout.O0(-1, true);
+                break;
+            case 27:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = ((r82) obj).c;
+                b92 b92Var = chatAttachAlertPhotoLayout2.h0;
+                if (b92Var != null && !chatAttachAlertPhotoLayout2.d.Q) {
+                    b92Var.setSystemUiVisibility(1028);
                     break;
                 }
                 break;
+            case 28:
+                o92 o92Var = (o92) obj;
+                t42 t42Var = o92Var.d;
+                if (o92Var.i0) {
+                    h42 h42Var = t42Var.K1;
+                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout3 = t42Var.s1;
+                    if (h42Var == o92Var && chatAttachAlertPhotoLayout3 != null) {
+                        c8 c8Var = chatAttachAlertPhotoLayout3.A1;
+                        c8Var.setIcon(R.drawable.ic_ab_back);
+                        c8Var.setText(qo6.M0(2131753710, null));
+                        c8Var.setRightIcon(0);
+                        break;
+                    }
+                }
+                break;
+            default:
+                oa2 oa2Var = (oa2) obj;
+                oa2Var.B1 = -1;
+                oa2Var.z1 = null;
+                break;
         }
-    }
-
-    public /* synthetic */ tq1(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ tq1(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
-    }
-
-    @Override // h06
-    public final void a0() {
-    }
-
-    @Override // h06
-    public final void M(float f) {
-    }
-
-    @Override // h06
-    public final void U(boolean z, boolean z2) {
     }
 }

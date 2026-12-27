@@ -1,46 +1,61 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ws1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xs1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ bl9 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ pl9 n;
+public final class ws1 extends f31 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ wf2 f;
+    public final /* synthetic */ rx1 g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ ws1(xs1 xs1Var, int i, boolean z, bl9 bl9Var, float f, float f2, pl9 pl9Var, byte b) {
-        this.a = b;
-        this.b = xs1Var;
-        this.c = i;
-        this.d = z;
-        this.e = bl9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = pl9Var;
+    public /* synthetic */ ws1(rx1 rx1Var, int i, Object obj, wf2 wf2Var, byte b) {
+        this.d = b;
+        this.g = rx1Var;
+        this.e = i;
+        this.h = obj;
+        this.f = wf2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        switch (this.a) {
+    @Override // f31
+    public final void c(boolean z) {
+        switch (this.d) {
             case 0:
-                cn.h3(new ws1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                break;
-            default:
-                wx1 wx1Var = this.b.s;
-                di0 S6 = wx1Var.S6(this.c, true);
-                if (this.d) {
-                    i = ((e) wx1Var).currentAccount;
-                    ll9.d(wx1Var, this.e, S6, null, this.f, this.h, this.n, i, 1);
-                    ll9.f();
+                if (!z) {
+                    an.i3(new bf((Object) this, this.e, (byte) 15), 240L);
                     break;
                 }
+                break;
+            default:
+                if (!z) {
+                    an.i3(new bf((Object) this, this.e, (byte) 18), 240L);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // f31
+    public final void d() {
+        byte b = this.d;
+        wf2 wf2Var = this.f;
+        Object obj = this.h;
+        int i = this.e;
+        rx1 rx1Var = this.g;
+        switch (b) {
+            case 0:
+                rx1Var.Gc = i;
+                rx1Var.Hc = 1;
+                rx1Var.Ic = (CharacterStyle) obj;
+                wf2Var.invalidate();
+                break;
+            default:
+                rx1Var.Gc = i;
+                rx1Var.Hc = 3;
+                rx1Var.Jc = (String) obj;
+                wf2Var.invalidate();
                 break;
         }
     }

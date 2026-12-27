@@ -1,197 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class lcc extends e implements r28 {
-    public ptc a;
-    public LinearLayout b;
-    public fe5 c;
-    public boolean d;
-    public String e;
-    public String f;
-    public boolean h;
-    public String n;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class lcc extends x9c {
+    public long chat_instance;
+    public String chat_type;
+    public byte[] data;
+    private int flags;
+    public TLRPC.TL_inputBotInlineMessageID inline_message_id;
+    public long query_id;
+    public qgc query_type;
+    public long user_id;
+    public TL_wallet.card wallet_card;
+    public long widget_id;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(uo6.M0(2131743563, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new y39(this, (byte) 20));
-        c4b a = this.simpleActionBar.F().a(1, R.drawable.outline_header_search);
-        a.N();
-        a.H0 = new j40(this, (byte) 23);
-        a.setSearchFieldHint(uo6.M0(2131745398, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        ptc ptcVar = new ptc(this, new aib(this, (byte) 8), new p0c((Object) this, (byte) 6), null);
-        this.a = ptcVar;
-        ptcVar.z1();
-        this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, eff.c(-1.0f, -1));
-        this.a.setOnScrollListener(new wbb(this, (byte) 7));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        this.b.setMinimumHeight(cn.M(500.0f));
-        yg0 yg0Var = new yg0(context);
-        yg0Var.getImageReceiver().C1 = false;
-        i57.e0(this.currentAccount).g2(yg0Var, "RestrictedEmoji", "🌖", "130_130");
-        this.b.addView(yg0Var, eff.t(v28.N1, v28.N1, 49, 0, 42, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setText(uo6.M0(2131743564, null));
-        f8c.X(textView, d7c.s6, this.resourceProvider);
-        textView.setTextSize(1, 15.0f);
-        this.b.addView(textView, eff.t(-2, -2, 49, 0, 0, 0, 0));
-        this.fragmentView = frameLayout;
-        return frameLayout;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateInlineBotWidgetQuery";
     }
 
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ptc ptcVar;
-        jtc jtcVar;
-        if (i != v28.x3 || (ptcVar = this.a) == null || (jtcVar = ptcVar.j3) == null) {
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.query_type = qgc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.inline_message_id = TLRPC.TL_inputBotInlineMessageID.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chat_instance = inputSerializedData.readInt64(z);
+        this.chat_type = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.widget_id = inputSerializedData.readInt64(z);
         }
-        jtcVar.O(true);
-    }
-
-    public final void g0(ArrayList arrayList, jtc jtcVar) {
-        boolean z = this.d && !TextUtils.isEmpty(this.e);
-        mcc b = mcc.b(this.currentAccount);
-        ArrayList arrayList2 = b.d;
-        if (!z) {
-            jtcVar.V();
-            String M0 = uo6.M0(2131743567, null);
-            yrc yrcVar = new yrc(9);
-            yrcVar.d = -1;
-            yrcVar.m = M0;
-            yrcVar.N(this.h);
-            arrayList.add(yrcVar);
-            jtcVar.U();
-            arrayList.add(yrc.E(uo6.a0(null, null, 2131743566, b.d(this.n, true))));
-        }
-        jtcVar.V();
-        if (!z) {
-            arrayList.add(yrc.v(uo6.M0(2131743565, null)));
-        }
-        boolean z2 = true;
-        int i = 0;
-        while (true) {
-            b.g();
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            b.g();
-            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
-            CharSequence e = mcc.e(tL_timezone, false);
-            if (z) {
-                String replace = cn.M3(tL_timezone.name).toLowerCase().replace("/", " ");
-                String lowerCase = cn.M3(this.e).toLowerCase();
-                if (hd9.s(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
-                    e = cn.y1(e, this.e, this.resourceProvider);
-                } else {
-                    i++;
-                }
-            }
-            String f = mcc.f(tL_timezone);
-            yrc yrcVar2 = new yrc(10);
-            yrcVar2.d = i;
-            yrcVar2.m = e;
-            yrcVar2.o = f;
-            yrcVar2.N(TextUtils.equals(tL_timezone.id, this.n));
-            yrcVar2.g = !this.h || z;
-            arrayList.add(yrcVar2);
-            z2 = false;
-            i++;
-        }
-        jtcVar.U();
-        if (z2) {
-            arrayList.add(yrc.m(this.b));
-        } else {
-            arrayList.add(yrc.E(null));
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card = TL_wallet.card.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final un9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void h0(yrc yrcVar, View view) {
-        if (yrcVar.d == -1) {
-            boolean z = this.h;
-            this.h = !z;
-            if (!z) {
-                String str = this.f;
-                this.n = str;
-                fe5 fe5Var = this.c;
-                if (fe5Var != null) {
-                    fe5Var.a(str);
-                }
-            }
-            ((a4c) view).setChecked(this.h);
-            this.a.j3.O(true);
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1510965752);
+        int flag = TLObject.setFlag(this.flags, 2, this.wallet_card != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.user_id);
+        this.inline_message_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.chat_instance);
+        outputSerializedData.writeString(this.chat_type);
+        outputSerializedData.writeByteArray(this.data);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.widget_id);
         }
-        if (view.isEnabled()) {
-            mcc b = mcc.b(this.currentAccount);
-            ArrayList arrayList = b.d;
-            int i = yrcVar.d;
-            if (i >= 0) {
-                b.g();
-                if (i < arrayList.size()) {
-                    b.g();
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(yrcVar.d);
-                    this.h = false;
-                    String str2 = tL_timezone.id;
-                    this.n = str2;
-                    fe5 fe5Var2 = this.c;
-                    if (fe5Var2 != null) {
-                        fe5Var2.a(str2);
-                    }
-                    if (this.d) {
-                        this.simpleActionBar.z(true);
-                    }
-                    this.a.j3.O(true);
-                }
-            }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        String c = mcc.b(this.currentAccount).c();
-        this.f = c;
-        this.h = TextUtils.equals(c, this.n);
-        getNotificationCenter().b(this, v28.x3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, v28.x3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

@@ -1,40 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class pqc {
-    public static pqc d;
-    public long a;
-    public long b;
-    public boolean c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-    public final void a(double d2, double d3, long j) {
-        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
-        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
-        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
-        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
-        double d5 = d2 * 0.01745329238474369d;
-        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
-        if (sin3 >= 1.0d) {
-            this.c = true;
-            this.a = -1L;
-            this.b = -1L;
-        } else {
-            if (sin3 <= -1.0d) {
-                this.c = false;
-                this.a = -1L;
-                this.b = -1L;
-                return;
-            }
-            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
-            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
-            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
-            this.b = round;
-            if (round >= j || this.a <= j) {
-                this.c = true;
-            } else {
-                this.c = false;
-            }
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class pqc extends nqc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "users.usersSlice";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(828000628);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,36 +1,16 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class jf9 {
-    public static final jf9[] f = new jf9[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class jf9 {
+    public static final LinkedHashMap a;
 
-    public jf9(int i) {
-        this.a = i;
-        String string = cq7.w1(i).d4.getString("qrBackdrops", null);
-        if (TextUtils.isEmpty(string)) {
-            return;
-        }
-        try {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-            }
-            serializedData.cleanup();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    static {
+        ge8[] ge8VarArr = {new ge8(mb4.r, new h1((byte) 26)), new ge8(mb4.f, new h1((byte) 0)), new ge8(mb4.y, new h1((byte) 16)), new ge8(mb4.s, new h1((byte) 1)), new ge8(mb4.w, new h1((byte) 3)), new ge8(mb4.c, new h1((byte) 10)), new ge8(mb4.n, new h1((byte) 4)), new ge8(mb4.e, new h1((byte) 12)), new ge8(mb4.x, new h1((byte) 14)), new ge8(mb4.b, new h1((byte) 17)), new ge8(mb4.d, new h1((byte) 22)), new ge8(mb4.h, new h1((byte) 24))};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(ny6.b(12));
+        ny6.d(linkedHashMap, ge8VarArr);
+        a = linkedHashMap;
     }
 }

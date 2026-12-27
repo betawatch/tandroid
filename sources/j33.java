@@ -1,36 +1,51 @@
 // default package
 
-import j$.util.function.BiConsumer$-CC;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.File;
+import java.util.Collections;
 import java.util.List;
-import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j33 implements BiConsumer {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j11 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class j33 {
+    public final mb3 a;
+    public final ta7 b;
 
-    public /* synthetic */ j33(j11 j11Var, byte b) {
-        this.a = b;
-        this.b = j11Var;
+    public j33(mb3 mb3Var, tl4 tl4Var) {
+        this.a = mb3Var;
+        this.b = new ta7(tl4Var);
     }
 
-    @Override // java.util.function.BiConsumer
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        j11 j11Var = this.b;
-        switch (b) {
-            case 0:
-                ((n33) j11Var).V1.addAll((List) obj2);
-                break;
-            default:
-                ((fka) j11Var).e2.addAll((List) obj2);
-                break;
+    public final String a(String str) {
+        String substring;
+        ta7 ta7Var = this.b;
+        synchronized (ta7Var) {
+            if (Objects.equals((String) ta7Var.c, str)) {
+                return (String) ta7Var.d;
+            }
+            tl4 tl4Var = (tl4) ta7Var.b;
+            i33 i33Var = ta7.n;
+            File file = new File((File) tl4Var.d, str);
+            file.mkdirs();
+            List e = tl4.e(file.listFiles(i33Var));
+            if (e.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
+            } else {
+                substring = ((File) Collections.min(e, ta7.r)).getName().substring(4);
+            }
+            return substring;
         }
     }
 
-    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$-CC.$default$andThen(this, biConsumer);
+    public final void b(String str) {
+        ta7 ta7Var = this.b;
+        synchronized (ta7Var) {
+            if (!Objects.equals((String) ta7Var.c, str)) {
+                ta7.h0((tl4) ta7Var.b, str, (String) ta7Var.d);
+                ta7Var.c = str;
+            }
+        }
     }
 }

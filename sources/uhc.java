@@ -1,31 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uhc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gic b;
-    public final /* synthetic */ long c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    public /* synthetic */ uhc(gic gicVar, long j, byte b) {
-        this.a = b;
-        this.b = gicVar;
-        this.c = j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class uhc extends thc {
+    public long hash;
+    public ArrayList<TLRPC.TL_theme> themes;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.themes";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        gic gicVar = this.b;
-        switch (b) {
-            case 0:
-                gicVar.c.put(j, 0);
-                gicVar.getNotificationCenter().k(v28.z5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                gicVar.o(0, j, false);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.themes = Vector.deserialize(inputSerializedData, new b1c((byte) 17), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1707242387);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.themes);
     }
 }

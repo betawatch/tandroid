@@ -1,33 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class vj2 implements yh2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ ok2 b;
+public final class vj2 extends lh3 {
+    public final pp F = new pp((int[]) null);
+    public final /* synthetic */ hk2 G;
 
-    public vj2(ok2 ok2Var, TLObject tLObject) {
-        this.b = ok2Var;
-        this.a = tLObject;
+    public vj2(hk2 hk2Var) {
+        this.G = hk2Var;
     }
 
-    @Override // yh2
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
+    @Override // lh3
+    public final void N() {
+        this.F.e();
     }
 
-    @Override // yh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    @Override // lh3
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override // lh3
+    public final void P(pp9 pp9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override // lh3, yo9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
         }
+        super.m();
     }
 }

@@ -1,111 +1,89 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ru7 extends Drawable {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public final io f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public class ru7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public ru7() {
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.f = new io(new r17(this, (byte) 15), 320L, k93.h, 0);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint2.setPathEffect(new CornerPathEffect(cn.O(2.0f)));
-        paint2.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        path.moveTo(-cn.O(3.75f), -cn.O(5.4166f));
-        path.lineTo(cn.O(3.75f), 0.0f);
-        path.lineTo(-cn.O(3.75f), cn.O(5.4166f));
-        path.close();
+    public ru7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float O = cn.O(1.66f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(O);
-        float O2 = cn.O(3.32f);
-        Paint paint2 = this.d;
-        paint2.setStrokeWidth(O2);
-        float e = this.f.e(this.e);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float O3 = cn.O(10.66f);
-        RectF rectF = cn.P;
-        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
-        canvas.drawRoundRect(rectF, cn.O(8.33f), cn.O(8.33f), paint);
-        if (e > 0.0f) {
-            canvas.saveLayerAlpha(rectF, v28.d4, 31);
-        } else {
-            canvas.save();
-        }
-        canvas.save();
-        canvas.translate(cn.O(1.0f) + centerX, centerY - cn.O(0.5f));
-        canvas.drawPath(this.a, this.c);
-        canvas.restore();
-        if (e <= 0.0f) {
-            canvas2 = canvas;
-        } else if (this.e) {
-            canvas2 = canvas;
-            canvas2.drawLine(centerX - cn.O(8.33f), centerY - cn.O(8.33f), bs1.e(16.66f, e, centerX - cn.O(8.33f)), bs1.e(16.66f, e, centerY - cn.O(8.33f)), paint2);
-            canvas2.drawLine(centerX - cn.O(8.33f), centerY - cn.O(8.33f), bs1.e(16.66f, e, centerX - cn.O(8.33f)), bs1.e(16.66f, e, centerY - cn.O(8.33f)), paint);
-        } else {
-            canvas2 = canvas;
-            canvas2.drawLine(cn.O(8.33f) + centerX, cn.O(8.33f) + centerY, (cn.O(8.33f) + centerX) - (cn.O(16.66f) * e), (cn.O(8.33f) + centerY) - (cn.O(16.66f) * e), paint2);
-            canvas2.drawLine(cn.O(8.33f) + centerX, cn.O(8.33f) + centerY, (cn.O(8.33f) + centerX) - (cn.O(16.66f) * e), (cn.O(8.33f) + centerY) - (cn.O(16.66f) * e), paint);
-        }
-        canvas2.restore();
+    public final xk6 a(Callable callable) {
+        return (xk6) super.submit(callable);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
+    @Override // java.lang.AutoCloseable
+    public /* synthetic */ void close() {
+        a3.f(this);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.c.setAlpha(i);
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new sae(Executors.callable(runnable, obj));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return (xk6) super.submit(runnable);
+    }
+
+    public final String toString() {
+        return super.toString() + "[" + this.a + "]";
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return (xk6) super.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return (xk6) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new sae(callable);
     }
 }

@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class aa0 implements k68 {
+public final class aa0 implements t68 {
     public static final aa0 a = new aa0();
-    public static final hj4 b = new hj4("logSource", y50.o(y50.n(fd9.class, new yz(1))));
-    public static final hj4 c = new hj4("logEventDropped", y50.o(y50.n(fd9.class, new yz(2))));
+    public static final cj4 b = new cj4("messagingClientEvent", w50.o(w50.n(be9.class, new wz(1))));
 
-    @Override // la4
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        mr6 mr6Var = (mr6) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, mr6Var.a);
-        l68Var.a(c, mr6Var.b);
+        ((u68) obj2).a(b, ((gt7) obj).a);
     }
 }

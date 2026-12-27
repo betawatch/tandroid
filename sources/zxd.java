@@ -1,46 +1,159 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zxd extends vb5 {
-    public final Context F;
+public abstract class zxd extends b76 {
+    public String e;
+    public String f;
+    public String g;
+    public final StringBuilder h;
+    public String i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public u00 m;
 
-    public zxd(yl4 yl4Var, bc5 bc5Var, cc5 cc5Var, Context context, Looper looper) {
-        super(45, yl4Var, bc5Var, cc5Var, context, looper);
-        this.F = context;
+    public zxd(int i) {
+        super(i, (byte) 2);
+        this.h = new StringBuilder();
+        this.j = false;
+        this.k = false;
+        this.l = false;
     }
 
-    @Override // dj0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void A() {
+        if (this.m == null) {
+            this.m = new u00();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof m3f ? (m3f) queryLocalInterface : new m3f(iBinder);
+        String str = this.g;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            String trim = str.trim();
+            this.g = trim;
+            if (trim.length() > 0) {
+                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
+                u00 u00Var = this.m;
+                String str2 = this.g;
+                int c = u00Var.c(str2);
+                if (c != -1) {
+                    u00Var.c[c] = sb2;
+                } else {
+                    int i = u00Var.a;
+                    int i2 = i + 1;
+                    if (i2 < i) {
+                        po6.j("Must be true");
+                        return;
+                    }
+                    String[] strArr = u00Var.b;
+                    int length = strArr.length;
+                    if (length < i2) {
+                        int i3 = length >= 4 ? i << 1 : 4;
+                        if (i2 <= i3) {
+                            i2 = i3;
+                        }
+                        String[] strArr2 = new String[i2];
+                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
+                        u00Var.b = strArr2;
+                        String[] strArr3 = u00Var.c;
+                        String[] strArr4 = new String[i2];
+                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+                        u00Var.c = strArr4;
+                    }
+                    String[] strArr5 = u00Var.b;
+                    int i4 = u00Var.a;
+                    strArr5[i4] = str2;
+                    u00Var.c[i4] = sb2;
+                    u00Var.a = i4 + 1;
+                }
+            }
+        }
+        this.g = null;
+        this.j = false;
+        this.k = false;
+        b76.t(sb);
+        this.i = null;
     }
 
-    @Override // dj0
-    public final int i() {
-        return 12200000;
+    @Override // b76
+    /* renamed from: B, reason: merged with bridge method [inline-methods] */
+    public zxd s() {
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        b76.t(this.h);
+        this.i = null;
+        this.j = false;
+        this.k = false;
+        this.l = false;
+        this.m = null;
+        return this;
     }
 
-    @Override // dj0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    public final void u(char c) {
+        String valueOf = String.valueOf(c);
+        String str = this.g;
+        if (str != null) {
+            valueOf = str.concat(valueOf);
+        }
+        this.g = valueOf;
     }
 
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
+    public final void v(char c) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        sb.append(c);
     }
 
-    @Override // dj0
-    public final boolean x() {
-        return true;
+    public final void w(String str) {
+        this.k = true;
+        String str2 = this.i;
+        StringBuilder sb = this.h;
+        if (str2 != null) {
+            sb.append(str2);
+            this.i = null;
+        }
+        if (sb.length() == 0) {
+            this.i = str;
+        } else {
+            sb.append(str);
+        }
+    }
+
+    public final void x(int[] iArr) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        for (int i : iArr) {
+            sb.appendCodePoint(i);
+        }
+    }
+
+    public final void y(String str) {
+        String str2 = this.e;
+        if (str2 != null) {
+            str = str2.concat(str);
+        }
+        this.e = str;
+        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
+    }
+
+    public final String z() {
+        String str = this.e;
+        if (str != null && str.length() != 0) {
+            return this.e;
+        }
+        po6.j("Must be false");
+        return null;
     }
 }

@@ -1,68 +1,60 @@
 // default package
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class m77 implements Animation.AnimationListener {
+public final class m77 extends MediaRouter2$RouteCallback {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w77 b;
+    public final /* synthetic */ o77 b;
 
-    public /* synthetic */ m77(w77 w77Var, byte b) {
+    public /* synthetic */ m77(o77 o77Var, byte b) {
         this.a = b;
-        this.b = w77Var;
+        this.b = o77Var;
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
+    public final void onRoutesAdded(List list) {
         switch (this.a) {
             case 0:
-                this.b.j(true);
-                break;
-        }
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
+                this.b.q();
                 break;
             default:
-                w77 w77Var = this.b;
-                OverlayListView overlayListView = w77Var.Y;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    fa8 fa8Var = (fa8) obj;
-                    if (!fa8Var.j) {
-                        fa8Var.i = overlayListView.getDrawingTime();
-                        fa8Var.j = true;
-                    }
-                }
-                w77Var.Y.postDelayed(w77Var.I0, w77Var.B0);
+                super.onRoutesAdded(list);
                 break;
         }
     }
 
-    private final void a(Animation animation) {
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesChanged(list);
+                break;
+        }
     }
 
-    private final void b(Animation animation) {
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesRemoved(list);
+                break;
+        }
     }
 
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesUpdated(list);
+                break;
+        }
     }
 }

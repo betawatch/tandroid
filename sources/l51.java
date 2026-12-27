@@ -1,29 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.LinearLayout;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class l51 extends p41 {
-    public float a;
-    public k51 b;
-    public yg0 c;
-    public kp d;
-    public boolean e;
+public final class l51 extends l41 {
+    public final vg0 a;
+    public final pj6 b;
+    public final pj6 c;
 
-    @Override // y41
+    public l51(Context context, krd krdVar) {
+        super(context, krdVar);
+        int i = ord.qj;
+        getThemedColor(i);
+        setBackground(getThemedColor(ord.oj));
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        addView(vg0Var, tzg.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
+        getThemedColor(i);
+        int i2 = ord.pj;
+        getThemedColor(i2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tzg.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        pj6 pj6Var = new pj6(context, null);
+        this.b = pj6Var;
+        pj6Var.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        qsd.X(pj6Var, i, krdVar);
+        pj6Var.setTextSize(1, 14.0f);
+        pj6Var.setTypeface(an.o());
+        linearLayout.addView(pj6Var);
+        pj6 pj6Var2 = new pj6(context, null);
+        this.c = pj6Var2;
+        pj6Var2.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        qsd.X(pj6Var2, i, krdVar);
+        qsd.G(pj6Var2, i2, krdVar);
+        pj6Var2.setTypeface(Typeface.SANS_SERIF);
+        pj6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(pj6Var2);
+    }
+
+    @Override // u41
     public CharSequence getAccessibilityText() {
-        return this.d.getText();
-    }
-
-    public void setProgress(float f) {
-        if (this.e != (f < 1.0f)) {
-            this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(k93.h).start();
-        }
-        this.a = f;
-        this.b.invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 }

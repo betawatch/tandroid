@@ -1,40 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z76 extends bzb implements o15 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ b09 b;
-    public final /* synthetic */ Long c;
+public interface z76 extends a23 {
+    el2 attachChild(hl2 hl2Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z76(b09 b09Var, Long l, v13 v13Var) {
-        super(2, v13Var);
-        this.b = b09Var;
-        this.c = l;
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override // ki0
-    public final v13 create(Object obj, v13 v13Var) {
-        z76 z76Var = new z76(this.b, this.c, v13Var);
-        z76Var.a = obj;
-        return z76Var;
-    }
+    CancellationException getCancellationException();
 
-    @Override // o15
-    public final Object invoke(Object obj, Object obj2) {
-        z76 z76Var = (z76) create((cx7) obj, (v13) obj2);
-        etc etcVar = etc.a;
-        z76Var.invokeSuspend(etcVar);
-        return etcVar;
-    }
+    lqa getChildren();
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        blf.b(obj);
-        cx7 cx7Var = (cx7) this.a;
-        cx7Var.getClass();
-        cx7Var.d(this.b, this.c);
-        return etc.a;
-    }
+    uv3 invokeOnCompletion(w05 w05Var);
+
+    uv3 invokeOnCompletion(boolean z, boolean z2, w05 w05Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(p13 p13Var);
+
+    boolean start();
 }

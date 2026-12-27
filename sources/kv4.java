@@ -2,24 +2,17 @@
 
 import org.telegram.tgnet.TLObject;
 
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kv4 extends w13 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ lv4 c;
-    public Object d;
-    public hv4 e;
+public final class kv4 extends q13 {
+    public zp9 a;
+    public /* synthetic */ Object b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kv4(lv4 lv4Var, v13 v13Var) {
-        super(v13Var);
-        this.c = lv4Var;
-    }
-
-    @Override // ki0
+    @Override // hi0
     public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.e(null, this);
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return uug.a(null, null, this);
     }
 }

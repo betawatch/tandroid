@@ -1,22 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kb1 {
-    public qh7 a;
-    public ArrayList b;
-    public int c;
-    public boolean f;
-    public int h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float d = 1.0f;
-    public float e = 1.0f;
-    public boolean g = true;
+public final /* synthetic */ class kb1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gc1 b;
+
+    public /* synthetic */ kb1(gc1 gc1Var, byte b) {
+        this.a = b;
+        this.b = gc1Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gc1 gc1Var = this.b;
+        switch (b) {
+            case 0:
+                gc1Var.t0(false);
+                break;
+            default:
+                gc1Var.k0();
+                break;
+        }
+    }
 }

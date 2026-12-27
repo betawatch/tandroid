@@ -1,13 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface qj1 {
-    void a(w5e w5eVar);
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-    void b(w5e w5eVar);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class qj1 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    void c(w5e w5eVar);
+    public qj1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
+    }
 
-    void d(w5e w5eVar);
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || qj1.class != obj.getClass()) {
+            return false;
+        }
+        qj1 qj1Var = (qj1) obj;
+        TL_stories.Boost boost = qj1Var.d;
+        boolean z2 = qj1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = qj1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == qj1Var.g;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public qj1(int i, String str) {
+        super(i, false);
+        this.c = str;
+    }
 }

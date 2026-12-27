@@ -1,49 +1,19 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_bots_toggleUserEmojiStatusPermission;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kz0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mz0 b;
-
-    public /* synthetic */ kz0(mz0 mz0Var, byte b) {
-        this.a = b;
-        this.b = mz0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mz0 mz0Var = this.b;
-        switch (b) {
-            case 0:
-                TLMethod_bots_toggleUserEmojiStatusPermission tLMethod_bots_toggleUserEmojiStatusPermission = new TLMethod_bots_toggleUserEmojiStatusPermission();
-                rz0 rz0Var = mz0Var.d;
-                tLMethod_bots_toggleUserEmojiStatusPermission.bot = cq7.w1(rz0Var.L).s1(rz0Var.M);
-                tLMethod_bots_toggleUserEmojiStatusPermission.enabled = false;
-                ConnectionsManager.getInstance(rz0Var.L).sendRequest(tLMethod_bots_toggleUserEmojiStatusPermission, new lz0(mz0Var, (byte) 1));
-                break;
-            case 1:
-                rz0 rz0Var2 = mz0Var.d;
-                rt0.d(rz0Var2.getContext(), rz0Var2.L, rz0Var2.M).k(false, null);
-                break;
-            default:
-                rz0 rz0Var3 = mz0Var.d;
-                e T = LaunchActivity.T();
-                if (T != null && T.getParentLayout() != null) {
-                    dx5 parentLayout = T.getParentLayout();
-                    T.presentFragment(ProfileActivity.m3(rz0Var3.M));
-                    cn.j3(parentLayout, "botPermissionLocation");
-                    rz0Var3.m(true);
-                    break;
-                }
-                break;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class kz0 extends a {
+    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (an.S1() && !an.E && !an.R1()) {
+            Point point = an.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
+        super.onMeasure(i, i2);
     }
 }

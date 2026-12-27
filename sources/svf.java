@@ -1,6 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class svf extends x5g {
+public final class svf extends qdh {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 2));
+            }
+            try {
+                c = unsafe.objectFieldOffset(zvf.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(zvf.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(zvf.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(tvf.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(tvf.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                zwd.j(e2);
+            }
+        } catch (PrivilegedActionException e3) {
+            zwd.h("Could not initialize intrinsics", e3.getCause());
+        }
+    }
+
+    @Override // qdh
+    public final lvf a(p0g p0gVar) {
+        lvf lvfVar;
+        lvf lvfVar2 = lvf.d;
+        do {
+            lvfVar = p0gVar.b;
+            if (lvfVar2 == lvfVar) {
+                break;
+            }
+        } while (!e(p0gVar, lvfVar, lvfVar2));
+        return lvfVar;
+    }
+
+    @Override // qdh
+    public final tvf b(p0g p0gVar) {
+        tvf tvfVar;
+        tvf tvfVar2 = tvf.c;
+        do {
+            tvfVar = p0gVar.c;
+            if (tvfVar2 == tvfVar) {
+                break;
+            }
+        } while (!g(p0gVar, tvfVar, tvfVar2));
+        return tvfVar;
+    }
+
+    @Override // qdh
+    public final void c(tvf tvfVar, tvf tvfVar2) {
+        a.putObject(tvfVar, f, tvfVar2);
+    }
+
+    @Override // qdh
+    public final void d(tvf tvfVar, Thread thread) {
+        a.putObject(tvfVar, e, thread);
+    }
+
+    @Override // qdh
+    public final boolean e(p0g p0gVar, lvf lvfVar, lvf lvfVar2) {
+        return sdh.a(a, p0gVar, b, lvfVar, lvfVar2);
+    }
+
+    @Override // qdh
+    public final boolean f(zvf zvfVar, Object obj, Object obj2) {
+        return sdh.a(a, zvfVar, d, obj, obj2);
+    }
+
+    @Override // qdh
+    public final boolean g(zvf zvfVar, tvf tvfVar, tvf tvfVar2) {
+        return sdh.a(a, zvfVar, c, tvfVar, tvfVar2);
+    }
 }

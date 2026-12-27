@@ -1,70 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class iw4 extends FrameLayout {
-    public final kp a;
-    public final kp b;
+public final class iw4 extends Drawable {
+    public final Drawable a;
+    private final Path b;
+    public boolean c = true;
+    public final Paint d;
+    public final Paint e;
 
-    public iw4(Context context) {
-        super(context);
-        kp kpVar = new kp(context, true, true, false);
-        this.a = kpVar;
-        kpVar.setTextSize(cn.M(15.0f));
-        kpVar.setTypeface(cn.o());
-        int i = d7c.F6;
-        f8c.U(kpVar, i, null);
-        kpVar.setGravity(uo6.a0 ? 5 : 3);
-        addView(kpVar, eff.d(-1, 20.0f, (uo6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        kp kpVar2 = new kp(context, true, true, true);
-        this.b = kpVar2;
-        kpVar2.b(0.45f, 250L, k93.h);
-        kpVar2.setTextSize(cn.M(15.0f));
-        f8c.U(kpVar2, i, null);
-        kpVar2.setGravity(uo6.a0 ? 3 : 5);
-        addView(kpVar2, eff.d(-2, 20.0f, (uo6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = b3d.a;
-        new p2d(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
-    }
-
-    public final void a(String str, Runnable runnable) {
-        boolean z = !uo6.a0;
-        kp kpVar = this.b;
-        kpVar.c(str, z, true);
-        kpVar.setOnClickListener(new or3(runnable, (byte) 3));
-    }
-
-    public final void b(String str, boolean z) {
-        boolean z2;
-        kp kpVar = this.a;
-        if (z) {
-            kpVar.a();
-            if (!uo6.a0) {
-                z2 = true;
-                kpVar.c(str, z2, true);
-            }
+    public iw4(Context context, int i, int i2) {
+        this.a = context.getResources().getDrawable(i);
+        if (i2 < 0) {
+            this.b = null;
+            this.d = null;
+            this.e = null;
+            return;
         }
-        z2 = false;
-        kpVar.c(str, z2, true);
+        this.b = new Path();
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setPathEffect(new CornerPathEffect(an.M(1.0f)));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        paint2.setStyle(Paint.Style.FILL);
+        int[] iArr = ord.l8;
+        paint2.setColor(ord.v0(null, iArr[i2 % iArr.length], false));
+        paint2.setPathEffect(new CornerPathEffect(an.M(1.0f)));
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(this.a.getText());
+    public final int a(float f) {
+        return an.Y1(f, getBounds().left, getBounds().right);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public final int b(float f) {
+        return an.Y1(f, getBounds().top, getBounds().bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Path path = this.b;
+        Drawable drawable = this.a;
+        if (path == null) {
+            drawable.setBounds(getBounds());
+            drawable.draw(canvas);
+            return;
+        }
+        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, e38.d4);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        boolean z = this.c;
+        Paint paint = this.d;
+        if (z) {
+            this.b.rewind();
+            this.b.moveTo(a(0.4871f), b(0.6025f));
+            this.b.lineTo(a(0.8974f), b(0.6025f));
+            this.b.lineTo(a(1.0f), b(0.7564f));
+            this.b.lineTo(a(0.8974f), b(0.9102f));
+            this.b.lineTo(a(0.4871f), b(0.9102f));
+            this.b.close();
+            this.c = false;
+            paint.setStrokeWidth(an.M(3.0f));
+        }
+        canvas.drawPath(this.b, paint);
+        canvas.drawPath(this.b, this.e);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.c = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

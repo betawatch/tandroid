@@ -1,53 +1,19 @@
 // default package
 
-import java.util.Iterator;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ln1 implements Iterable {
-    public final char a;
-    public final char b;
+public abstract class ln1 {
+    public static final Charset a;
 
     static {
-        new ln1((char) 1, (char) 0);
-    }
-
-    public ln1(char c, char c2) {
-        this.a = c;
-        this.b = (char) ckf.a(c, c2, 1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ln1)) {
-            return false;
-        }
-        char c = this.a;
-        char c2 = this.b;
-        if (n46.b(c, c2) > 0) {
-            ln1 ln1Var = (ln1) obj;
-            if (n46.b(ln1Var.a, ln1Var.b) > 0) {
-                return true;
-            }
-        }
-        ln1 ln1Var2 = (ln1) obj;
-        return c == ln1Var2.a && c2 == ln1Var2.b;
-    }
-
-    public final int hashCode() {
-        char c = this.a;
-        char c2 = this.b;
-        if (n46.b(c, c2) > 0) {
-            return -1;
-        }
-        return (c * 31) + c2;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new kn1(this.a, this.b);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+        Charset charset = StandardCharsets.US_ASCII;
+        Charset charset2 = StandardCharsets.ISO_8859_1;
+        a = StandardCharsets.UTF_8;
+        Charset charset3 = StandardCharsets.UTF_16BE;
+        Charset charset4 = StandardCharsets.UTF_16LE;
+        Charset charset5 = StandardCharsets.UTF_16;
     }
 }

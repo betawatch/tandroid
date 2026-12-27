@@ -1,66 +1,50 @@
 // default package
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
-import java.util.HashSet;
+import android.widget.FrameLayout;
+import java.util.Date;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class be3 extends View implements w6c {
-    Path a;
-    public Paint b;
-    public boolean c;
+public final class be3 extends FrameLayout {
+    public final i5b a;
+    public long b;
 
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+    public be3(Context context, krd krdVar) {
+        super(context);
+        i5b i5bVar = new i5b(context);
+        i5bVar.setTextSize(16);
+        qsd.W(i5bVar, ord.d5, krdVar);
+        i5bVar.setGravity(qo6.a0 ? 5 : 3);
+        addView(i5bVar);
+        i5b i5bVar2 = new i5b(context);
+        this.a = i5bVar2;
+        i5bVar2.setTextSize(16);
+        qsd.W(i5bVar2, ord.F6, krdVar);
+        i5bVar2.setGravity(qo6.a0 ? 3 : 5);
+        addView(i5bVar2);
+        i5bVar.l(qo6.a0("BoostingDateAndTime", null, 2131753494, new Object[0]), false);
+        boolean z = qo6.a0;
+        i5bVar.setLayoutParams(tzg.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
+        boolean z2 = qo6.a0;
+        i5bVar2.setLayoutParams(tzg.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
+        qsd.h(ord.b5, krdVar, this);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.drawPath(this.a, this.b);
+    public long getSelectedTime() {
+        return this.b;
     }
 
-    @Override // android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(13.0f), TLObject.FLAG_30));
-        setTop(this.c);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
     }
 
-    public void setTop(boolean z) {
-        this.a.rewind();
-        this.c = z;
-        if (z) {
-            float M = cn.M(14.0f);
-            RectF rectF = cn.P;
-            rectF.set(0.0f, cn.M(4.0f), getMeasuredWidth(), cn.M(4.0f) + (getMeasuredHeight() << 1));
-            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
-        }
-        float M2 = cn.M(8.0f);
-        RectF rectF2 = cn.P;
-        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - cn.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - cn.M(4.0f));
-        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        try {
-            this.b.setColor(d7c.v0(null, d7c.X5, false));
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+    public void setDate(long j) {
+        this.b = j;
+        Date date = new Date(j);
+        this.a.l(qo6.a0("formatDateAtTime", null, 2131742129, qo6.D0().p0().format(date), qo6.D0().o0().format(date)), false);
     }
 }

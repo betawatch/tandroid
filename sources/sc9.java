@@ -1,83 +1,112 @@
 // default package
 
-import java.io.IOException;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class sc9 implements caa {
-    public final int a;
-    public final boolean b;
-    public final /* synthetic */ uc9 c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class sc9 extends xoe {
+    public boolean a;
+    public final /* synthetic */ xya b;
 
-    public sc9(uc9 uc9Var, int i, boolean z) {
-        this.c = uc9Var;
-        this.a = i;
-        this.b = z;
+    public sc9(xya xyaVar) {
+        this.b = xyaVar;
     }
 
-    @Override // caa
-    public final int a() {
-        return this.b ? 4 : 0;
-    }
-
-    @Override // caa
-    public final void g() {
-        int i = this.a;
-        uc9 uc9Var = this.c;
-        uc9Var.P[i].C();
-        ma7 ma7Var = uc9Var.y;
-        int g = uc9Var.d.g(uc9Var.Z);
-        IOException iOException = (IOException) ma7Var.d;
-        if (iOException != null) {
-            throw iOException;
+    @Override // xoe
+    public final void a(ArrayList arrayList) {
+        xya xyaVar = this.b;
+        epe epeVar = xyaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
+            }
         }
-        sn6 sn6Var = (sn6) ma7Var.c;
-        if (sn6Var != null) {
-            if (g == Integer.MIN_VALUE) {
-                g = sn6Var.a;
-            }
-            IOException iOException2 = sn6Var.e;
-            if (iOException2 != null && sn6Var.f > g) {
-                throw iOException2;
-            }
+        int f = f(epeVar.getCurrentPosition());
+        xyaVar.c.e(arrayList2);
+        if (f >= 0) {
+            int i2 = i(f);
+            epeVar.g(0.0f, i2, i2);
         }
     }
 
-    @Override // caa
-    public final boolean j() {
-        uc9 uc9Var = this.c;
-        return !uc9Var.D() && uc9Var.P[this.a].A(uc9Var.m0);
+    @Override // xoe
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        return (this.a && i == e() - 1) ? false : true;
     }
 
-    @Override // caa
-    public final int o(long j) {
-        uc9 uc9Var = this.c;
-        if (uc9Var.D()) {
+    @Override // xoe
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
+    }
+
+    @Override // xoe
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override // xoe
+    public final int f(int i) {
+        if (i == 0) {
             return 0;
         }
-        int i = this.a;
-        uc9Var.y(i);
-        aaa aaaVar = uc9Var.P[i];
-        int x = aaaVar.x(j, uc9Var.m0);
-        aaaVar.L(x);
-        if (x == 0) {
-            uc9Var.z(i);
+        if (this.a && i == e() - 1) {
+            return -1;
         }
-        return x;
+        return ((gpb) this.b.c.h.get(i - 1)).a;
     }
 
-    @Override // caa
-    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
-        uc9 uc9Var = this.c;
-        if (uc9Var.D()) {
-            return -3;
+    @Override // xoe
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return qo6.M0(2131744239, null);
         }
-        int i2 = this.a;
-        uc9Var.y(i2);
-        int F = uc9Var.P[i2].F(yi4Var, ze3Var, i, uc9Var.m0);
-        if (F == -3) {
-            uc9Var.z(i2);
+        if (!this.a || i != e() - 1) {
+            return ((gpb) this.b.c.h.get(i - 1)).b;
         }
-        return F;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+        spannableStringBuilder.append((CharSequence) qo6.M0(2131744260, null));
+        hr2 hr2Var = new hr2(R.drawable.poll_add_plus, 0);
+        hr2Var.K = 0.8f;
+        spannableStringBuilder.setSpan(hr2Var, 0, 1, 33);
+        return spannableStringBuilder;
+    }
+
+    @Override // xoe
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override // xoe
+    public final void b(View view, int i, int i2) {
     }
 }

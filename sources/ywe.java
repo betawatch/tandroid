@@ -1,21 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ywe implements k68 {
-    public static final ywe a = new ywe();
-    public static final hj4 b = new hj4("imageFormat", y50.o(u9e.i(tbe.class, new lae(1))));
-    public static final hj4 c = new hj4("originalImageSize", y50.o(u9e.i(tbe.class, new lae(2))));
-    public static final hj4 d = new hj4("compressedImageSize", y50.o(u9e.i(tbe.class, new lae(3))));
-    public static final hj4 e = new hj4("isOdmlImage", y50.o(u9e.i(tbe.class, new lae(4))));
+import org.telegram.tgnet.tl.TL_wallet;
 
-    @Override // la4
-    public final void a(Object obj, Object obj2) {
-        yhf yhfVar = (yhf) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, yhfVar.a);
-        l68Var.a(c, yhfVar.b);
-        l68Var.a(d, null);
-        l68Var.a(e, null);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ywe {
+    public final /* synthetic */ TL_wallet.nftItem a;
+    public final /* synthetic */ pxe b;
+
+    public ywe(pxe pxeVar, TL_wallet.nftItem nftitem) {
+        this.b = pxeVar;
+        this.a = nftitem;
     }
 }

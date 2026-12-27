@@ -1,36 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ca2 extends ws8 {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ta2 c;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    public ca2(ta2 ta2Var, int i) {
-        this.c = ta2Var;
-        this.b = i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ca2 implements p62 {
+    public final /* synthetic */ qhe a;
+    public final /* synthetic */ z61 b;
+    public final /* synthetic */ e c;
+
+    public ca2(z61 z61Var, qhe qheVar, e eVar) {
+        this.a = qheVar;
+        this.b = z61Var;
+        this.c = eVar;
     }
 
-    @Override // ws8, ct8
-    public final void C() {
-        if (this.a) {
-            this.c.r0(this.b);
+    @Override // p62
+    public final void D() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 
-    @Override // ws8, ct8
-    public final void I() {
-        this.c.w0(this.b, null);
+    @Override // p62
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new yx8((String) arrayList.get(0)));
+        }
+        this.b.V(true);
     }
 
-    @Override // ws8, ct8
-    public final void W() {
-        this.a = true;
+    @Override // p62
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new zx8((vpa) arrayList.get(0)));
+        }
+        this.b.V(true);
     }
 
-    @Override // ws8, ct8
-    public final boolean y() {
-        return false;
+    @Override // p62
+    public final void Y() {
     }
 }

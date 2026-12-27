@@ -1,57 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class u76 extends x1 {
-    public final t76 a = new t76();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
+public final class u76 extends b0c implements k15 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ x09 b;
+    public final /* synthetic */ Long c;
 
-    public u76(int i) {
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u76(x09 x09Var, Long l, p13 p13Var) {
+        super(2, p13Var);
+        this.b = x09Var;
+        this.c = l;
     }
 
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
+    @Override // hi0
+    public final p13 create(Object obj, p13 p13Var) {
+        u76 u76Var = new u76(this.b, this.c, p13Var);
+        u76Var.a = obj;
+        return u76Var;
     }
 
-    @Override // x1
-    public final void d() {
-        this.a.g = this.b.toString();
+    @Override // k15
+    public final Object invoke(Object obj, Object obj2) {
+        u76 u76Var = (u76) create((mx7) obj, (p13) obj2);
+        rde rdeVar = rde.a;
+        u76Var.invokeSuspend(rdeVar);
+        return rdeVar;
     }
 
-    @Override // x1
-    public final hn0 e() {
-        return this.a;
-    }
-
-    @Override // x1
-    public final fp2 h(gw3 gw3Var) {
-        int i;
-        int i2 = gw3Var.e;
-        String str = gw3Var.a;
-        int length = str.length();
-        if (gw3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 >= length) {
-                    i = length - i2;
-                    break;
-                }
-                if ('$' != str.charAt(i3)) {
-                    i = i3 - i2;
-                    break;
-                }
-                i3++;
-            }
-            int i4 = this.c;
-            if (i == i4 && uif.b(' ', str, i2 + i4, length) == length) {
-                return new fp2(-1, -1, true);
-            }
-        }
-        return fp2.a(gw3Var.b);
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        q5h.b(obj);
+        mx7 mx7Var = (mx7) this.a;
+        mx7Var.getClass();
+        mx7Var.d(this.b, this.c);
+        return rde.a;
     }
 }

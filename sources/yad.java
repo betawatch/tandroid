@@ -1,33 +1,43 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yad implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cbd b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yad extends TLMethod {
+    public NativeByteBuffer data;
+    public l4c peer;
+    public long random_id;
 
-    public /* synthetic */ yad(cbd cbdVar, byte b) {
-        this.a = b;
-        this.b = cbdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return jnc.a(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cbd cbdVar = this.b;
-        switch (b) {
-            case 0:
-                qk2 qk2Var = cbdVar.a;
-                if (qk2Var.getParent() instanceof View) {
-                    ((View) qk2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                cbdVar.v();
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.data) == null) {
+            return;
         }
+        nativeByteBuffer.reuse();
+        this.data = null;
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.sendEncryptedService";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(852769188);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeByteBuffer(this.data);
     }
 }

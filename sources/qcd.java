@@ -1,60 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qcd extends FrameLayout implements w6c {
-    public final z6c a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+public final class qcd extends TLMethod {
+    public String slug;
 
-    public qcd(Context context, z6c z6cVar) {
-        super(context);
-        this.a = z6cVar;
-        setPadding(cn.M(36.0f), cn.M(8.0f), cn.M(36.0f), cn.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, eff.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, eff.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        yw2.t(textView, 1, 14.0f);
-        TextView l = hd9.l(linearLayout, textView, eff.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, eff.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.applyGiftCode";
     }
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.t6));
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        int i = d7c.A6;
-        z6c z6cVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(d7c.u0(i, z6cVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(d7c.u0(i, z6cVar));
-        this.d.setTextColor(d7c.u0(d7c.t6, z6cVar));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-152934316);
+        outputSerializedData.writeString(this.slug);
     }
 }

@@ -1,43 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class t4d extends w4d {
-    public boolean a = false;
-    public int b = 0;
-    public final /* synthetic */ u4d c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class t4d extends TLMethod {
+    public TLRPC.TL_chatBannedRights banned_rights;
+    public TLRPC.InputPeer peer;
 
-    public t4d(u4d u4dVar) {
-        this.c = u4dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // w4d, v4d
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        w4d w4dVar = (w4d) this.c.e;
-        if (w4dVar != null) {
-            w4dVar.b();
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.editChatDefaultBannedRights";
     }
 
-    @Override // v4d
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        u4d u4dVar = this.c;
-        if (i == ((ArrayList) u4dVar.c).size()) {
-            w4d w4dVar = (w4d) u4dVar.e;
-            if (w4dVar != null) {
-                w4dVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            u4dVar.b = false;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1517917375);
+        this.peer.serializeToStream(outputSerializedData);
+        this.banned_rights.serializeToStream(outputSerializedData);
     }
 }

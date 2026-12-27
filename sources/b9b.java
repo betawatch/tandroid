@@ -1,101 +1,96 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class b9b implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ da8 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+public final class b9b extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    public b9b(int i, EditTextBoldCursor editTextBoldCursor, da8 da8Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = da8Var;
-        this.e = iArr;
-        this.f = textView;
+    public b9b() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        Layout layout2 = layout;
+        if (layout2 == null || (text = layout2.getText()) == null || !(text instanceof Spanned)) {
             return;
         }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > cq7.w1(this.b).r4.c3.f() / 1.0E9d) {
-                    this.a = true;
-                    d = cq7.w1(this.b).r4.c3.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    da8 da8Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    cn.E3(i, da8Var, null);
-                } else if (d > 0.0d && d < cq7.w1(this.b).r4.b3.f() / 1.0E9d) {
-                    this.a = true;
-                    d = cq7.w1(this.b).r4.b3.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    da8 da8Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    cn.E3(i2, da8Var2, null);
+        Spanned spanned = (Spanned) text;
+        b9b[] b9bVarArr = (b9b[]) spanned.getSpans(0, spanned.length(), b9b.class);
+        if (b9bVarArr == null || b9bVarArr.length == 0) {
+            return;
+        }
+        int i = 0;
+        while (i < b9bVarArr.length) {
+            b9b b9bVar = b9bVarArr[i];
+            int spanStart = spanned.getSpanStart(b9bVar);
+            int spanEnd = spanned.getSpanEnd(b9bVar);
+            int lineForOffset = layout2.getLineForOffset(spanStart);
+            int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+            int i2 = lineForOffset;
+            while (i2 <= lineForOffset2) {
+                float lineBottom = layout2.getLineBottom(i2) - an.M(1.0f);
+                float primaryHorizontal = layout2.getPrimaryHorizontal(i2 == lineForOffset ? spanStart : layout2.getLineStart(i2));
+                float primaryHorizontal2 = layout2.getPrimaryHorizontal(i2 == lineForOffset2 ? spanEnd : layout2.getLineEnd(i2) - 1);
+                b9bVar.getClass();
+                float M = an.M(1.33f);
+                float M2 = an.M(10.0f);
+                float M3 = an.M(2.0f);
+                Paint paint = b9bVar.a;
+                Spanned spanned2 = spanned;
+                b9b[] b9bVarArr2 = b9bVarArr;
+                int i3 = i;
+                paint.setColor(ord.v0(null, ord.xi, false));
+                paint.setStrokeWidth(M);
+                b9bVar.b.rewind();
+                b9bVar.b.moveTo(primaryHorizontal, lineBottom);
+                float f = primaryHorizontal;
+                while (f < primaryHorizontal2) {
+                    b9bVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                    f += M2;
+                    b9bVar.b.quadTo(qz6.c(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                    spanStart = spanStart;
+                    spanEnd = spanEnd;
                 }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
+                int i4 = spanStart;
+                int i5 = spanEnd;
+                if (f > primaryHorizontal2) {
+                    canvas.save();
+                    float f2 = M / 2.0f;
+                    canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                    canvas.drawPath(b9bVar.b, paint);
+                    canvas.restore();
+                } else {
+                    canvas.drawPath(b9bVar.b, paint);
                 }
+                i2++;
+                layout2 = layout;
+                spanned = spanned2;
+                b9bVarArr = b9bVarArr2;
+                i = i3;
+                spanStart = i4;
+                spanEnd = i5;
             }
-        } catch (Exception unused2) {
-            d = 0.0d;
+            i++;
+            layout2 = layout;
         }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        yk0.h();
-        sb.append(yk0.f("USD", 2, (long) (d * cq7.w1(this.b).r4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

@@ -1,23 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class gj3 {
-    public final int a;
-    public final hlc b;
-    public final int c;
-    public final gx4 d;
+public final class gj3 {
+    public final p95 a;
+    public final vvd b;
+    public final ihh c;
 
-    public gj3(int i, hlc hlcVar, int i2) {
-        this.a = i;
-        this.b = hlcVar;
-        this.c = i2;
-        this.d = hlcVar.d[i2];
-    }
-
-    public abstract int a();
-
-    public boolean b(gj3 gj3Var) {
-        return false;
+    public gj3(p95 p95Var, vvd vvdVar, ihh ihhVar) {
+        this.a = p95Var;
+        this.b = vvdVar;
+        this.c = ihhVar;
     }
 }

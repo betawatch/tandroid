@@ -1,19 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class sce implements k68 {
-    public static final sce a = new sce();
+import android.text.TextPaint;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class sce extends pce {
+    public final int e;
+    public final gqd f;
+
+    public sce(String str, int i, gqd gqdVar) {
+        super(str, (gqd) null);
+        this.e = i;
+        this.f = gqdVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // pce, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(ord.v0(null, ord.D6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(ord.v0(null, ord.Sc, false));
+        } else {
+            textPaint.setColor(ord.v0(null, ord.Rc, false));
         }
-        throw null;
+        gqd gqdVar = this.f;
+        if (gqdVar != null) {
+            gqdVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

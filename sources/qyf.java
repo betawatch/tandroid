@@ -1,53 +1,19 @@
 // default package
 
-import android.os.Parcel;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class qyf extends pqd {
-    public final hx5 Z(m68 m68Var, String str, int i) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final hx5 a0(m68 m68Var, String str, int i) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final hx5 b0(m68 m68Var, String str, boolean z, long j) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final hx5 c0(m68 m68Var, String str, int i, m68 m68Var2) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        u7e.b(R, m68Var2);
-        Parcel P = P(R, 8);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+public abstract class qyf {
+    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
+        if (inputConnection == null || editorInfo.hintText != null) {
+            return;
+        }
+        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
+        }
     }
 }

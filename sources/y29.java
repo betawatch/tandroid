@@ -1,21 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class y29 {
-    public final at4 a;
-    public final long b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-    public y29(a39 a39Var, at4 at4Var) {
-        long length;
-        this.a = at4Var;
-        long length2 = ((a39Var.b.length() + a39Var.a.length()) << 1) + 128;
-        lf6 lf6Var = (lf6) at4Var.b;
-        if (lf6Var == null) {
-            length = 1024;
-        } else {
-            length = (((int[]) lf6Var.c) == null ? 0L : ((int[]) lf6Var.c).length << 2) + (((int[]) lf6Var.b).length << 2) + 64;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class y29 extends FrameLayout implements hrd {
+    public static final /* synthetic */ int f = 0;
+    public final vg0 a;
+    public final x29 b;
+    public final Paint c;
+    public boolean d;
+    public final je0 e;
+
+    public y29(Context context, float f2) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = true;
+        this.e = new je0((krd) null);
+        vg0 vg0Var = new vg0(getContext());
+        this.a = vg0Var;
+        vg0Var.setRoundRadius(an.M(f2));
+        x29 x29Var = new x29(context);
+        TextPaint textPaint = new TextPaint(1);
+        x29Var.a = textPaint;
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        int i = ord.U6;
+        textPaint.setColor(ord.v0(null, i, false));
+        de9.o(textPaint, an.M(11.5f));
+        this.b = x29Var;
+        x29Var.setAlpha(0.0f);
+        addView(vg0Var, tzg.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(x29Var, tzg.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
+        paint.setColor(ord.v0(null, i, false));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - an.M(2.0f), this.c);
         }
-        this.b = length2 + length;
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        try {
+            this.c.setColor(ord.v0(null, ord.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

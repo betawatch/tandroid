@@ -1,12 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h9a extends a25 implements q15 {
-    public static final h9a a = new h9a(3, hv4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
-
-    @Override // q15
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        return ((hv4) obj).c(obj2, (v13) obj3);
+public final class h9a extends d07 {
+    @Override // d07, j07
+    public final xe3 M(g07 g07Var, cx4 cx4Var, cx4 cx4Var2, boolean z) {
+        xe3 M = super.M(g07Var, cx4Var, cx4Var2, z);
+        return M.d == 1 ? new xe3(g07Var.a, cx4Var, cx4Var2, 3, 0) : M;
     }
 }

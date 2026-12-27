@@ -1,71 +1,66 @@
 // default package
 
-import android.content.SharedPreferences;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ix2 extends vw2 {
-    public final Set d;
-    public final int e;
-    public volatile Set f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ix2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ab7 b;
+    public final /* synthetic */ z97 c;
 
-    public ix2(String str, Set set, int i) {
-        super(str);
-        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-        this.d = unmodifiableSet;
-        this.e = i;
-        this.f = unmodifiableSet;
+    public /* synthetic */ ix2(ab7 ab7Var, z97 z97Var, byte b) {
+        this.a = b;
+        this.b = ab7Var;
+        this.c = z97Var;
     }
 
-    @Override // vw2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        String str;
-        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z97 z97Var = this.c;
+        ab7 ab7Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ab7Var.i()) {
+                    if (ab7Var.x) {
+                        if (!ab7.j(z97Var)) {
+                            if (ab7Var.h(z97Var)) {
+                                ab7Var.x = false;
+                            }
+                        }
+                    }
+                    ab7Var.e.getClass();
+                    break;
+                }
+                break;
+            case 1:
+                ab7Var.g.S(z97Var, TLObject.FLAG_31, 1, uc7.X(new gc7((byte) 12)));
+                break;
+            case 2:
+                ab7Var.g.S(z97Var, TLObject.FLAG_31, 9, uc7.X(new gc7((byte) 17)));
+                break;
+            case 3:
+                ab7Var.g.S(z97Var, TLObject.FLAG_31, 7, uc7.X(new gc7((byte) 14)));
+                break;
+            case 4:
+                ab7Var.g.S(z97Var, TLObject.FLAG_31, 12, uc7.X(new gc7((byte) 16)));
+                break;
+            case 5:
+                ab7Var.g.S(z97Var, TLObject.FLAG_31, 11, uc7.X(new gc7((byte) 13)));
+                break;
+            case 6:
+                ab7Var.g.S(z97Var, TLObject.FLAG_31, 3, uc7.X(new gc7((byte) 18)));
+                break;
+            case 7:
+                ab7Var.g.S(z97Var, TLObject.FLAG_31, 1, uc7.X(new gc7((byte) 12)));
+                break;
+            case 8:
+                ab7Var.g.Q(z97Var, TLObject.FLAG_31);
+                break;
+            default:
+                ab7Var.g.Q(z97Var, TLObject.FLAG_31);
+                break;
         }
-        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
-        HashSet hashSet = new HashSet();
-        int size = tL_jsonArray.value.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
-            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
-                hashSet.add(str);
-            }
-        }
-        if (hashSet.equals(this.f)) {
-            return false;
-        }
-        this.f = DesugarCollections.unmodifiableSet(hashSet);
-        editor.putStringSet(e(), new HashSet(hashSet));
-        return true;
-    }
-
-    @Override // vw2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2 || this.f.equals(this.d)) {
-            return false;
-        }
-        this.f = this.d;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // vw2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
-            this.f = stringSet == null ? this.d : DesugarCollections.unmodifiableSet(new HashSet(stringSet));
-        } catch (ClassCastException e) {
-            rk4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

@@ -1,21 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class apf implements k68 {
-    public static final apf a = new apf();
-    public static final hj4 b = new hj4("width", y50.o(u9e.h(o9e.class, new j7e(1))));
-    public static final hj4 c = new hj4("height", y50.o(u9e.h(o9e.class, new j7e(2))));
-    public static final hj4 d = new hj4("startX", y50.o(u9e.h(o9e.class, new j7e(3))));
-    public static final hj4 e = new hj4("startY", y50.o(u9e.h(o9e.class, new j7e(4))));
+import java.util.Iterator;
+import java.util.Set;
 
-    @Override // la4
-    public final void a(Object obj, Object obj2) {
-        o3g o3gVar = (o3g) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, o3gVar.a);
-        l68Var.a(c, o3gVar.b);
-        l68Var.a(d, o3gVar.c);
-        l68Var.a(e, o3gVar.d);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class apf extends ykf implements Set {
+    public transient lof f;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

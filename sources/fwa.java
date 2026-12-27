@@ -1,60 +1,116 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fwa extends xr3 {
-    public final /* synthetic */ gwa n;
+public final class fwa extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bxa b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fwa(gwa gwaVar, Context context, int i, z6c z6cVar) {
-        super(i, z6cVar, context, true, true);
-        this.n = gwaVar;
+    public /* synthetic */ fwa(bxa bxaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = bxaVar;
     }
 
-    @Override // xr3, zn9
-    public final void t(vo9 vo9Var, int i) {
-        TLRPC.Chat chat;
-        ms5 ms5Var = (ms5) vo9Var.a;
-        jwa jwaVar = this.n.O;
-        TLRPC.User user = null;
-        if (jwaVar.b2 || jwaVar.c2) {
-            int i2 = d7c.Wg;
-            int i3 = d7c.Og;
-            f8c.X(ms5Var.b, i2, null);
-            ms5Var.L = i3;
-            ms5Var.w.b(d7c.v5, i3, d7c.w5);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                bxa bxaVar = this.b;
+                eo0 eo0Var = bxaVar.Q2;
+                eo0Var.setBounds(0, (int) bxaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                eo0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, bxaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) i57.e0(jwaVar.a).m1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = cq7.w1(jwaVar.a).b2(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = cq7.w1(jwaVar.a).O0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = cq7.w1(jwaVar.a).O0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                bxa bxaVar = this.b;
+                fwa fwaVar = bxaVar.l1;
+                float f = bxaVar.p2;
+                if (f != 0.0f && f != fwaVar.getTop() + bxaVar.p2) {
+                    ValueAnimator valueAnimator = bxaVar.q2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    float top = bxaVar.p2 - (fwaVar.getTop() + bxaVar.o2);
+                    bxaVar.o2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    bxaVar.q2 = ofFloat;
+                    ofFloat.addUpdateListener(new fga(this, (byte) 9));
+                    bxaVar.q2.setInterpolator(d93.f);
+                    bxaVar.q2.setDuration(200L);
+                    bxaVar.q2.start();
+                    bxaVar.p2 = 0.0f;
                 }
-            }
+                bxaVar.M1[1].setTranslationY((-(fwaVar.getMeasuredHeight() - an.M(48.0f))) + bxaVar.o2 + bxaVar.n2 + ((1.0f - getAlpha()) * (fwaVar.getMeasuredHeight() - an.M(48.0f))));
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        boolean z = j == ms5Var.getDialogId();
-        ms5Var.setTag(Long.valueOf(j));
-        ms5Var.a(j, true, user != null ? lvc.k(user, true) : chat != null ? chat.title : "");
-        boolean z2 = jwaVar.O1.h(j) >= 0;
-        if (ms5Var.x) {
-            ms5Var.w.a(z2, z);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(qo6.G(this.b.O1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.M1[1].setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
     }
 }

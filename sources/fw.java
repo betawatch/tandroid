@@ -1,55 +1,17 @@
 // default package
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fw extends fo9 {
-    public final /* synthetic */ lw a;
+public final class fw extends xq {
+    public final /* synthetic */ jw c;
 
-    public fw(lw lwVar) {
-        this.a = lwVar;
+    public fw(jw jwVar) {
+        this.c = jwVar;
     }
 
-    @Override // fo9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, so9 so9Var) {
-        kw kwVar = this.a.w;
-        int i = 0;
-        rect.bottom = 0;
-        ih7 ih7Var = view instanceof bx ? (ih7) kwVar.b.get(((bx) view).R) : view instanceof wx ? (ih7) kwVar.b.get(((wx) view).P) : null;
-        if (ih7Var == null || ih7Var.m == null) {
-            return;
-        }
-        Point point = cn.q;
-        float max = Math.max(point.x, point.y) * 0.5f;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            if (i2 >= ih7Var.m.length) {
-                break;
-            }
-            i3 += (int) Math.ceil(r2[i2] * max);
-            i2++;
-        }
-        int N = (cn.N(11.0f) * (ih7Var.d - ih7Var.c)) + i3;
-        int size = kwVar.a.size();
-        while (true) {
-            if (i < size) {
-                ih7 ih7Var2 = (ih7) kwVar.a.get(i);
-                byte b = ih7Var2.c;
-                byte b2 = ih7Var.c;
-                if (b == b2 && ((ih7Var2.a != ih7Var.a || ih7Var2.b != ih7Var.b || b != b2 || ih7Var2.d != ih7Var.d) && b == b2)) {
-                    N = hd9.f(4.0f, (int) Math.ceil(max * ih7Var2.f), N);
-                    break;
-                }
-                i++;
-            } else {
-                break;
-            }
-        }
-        rect.bottom = -N;
+    @Override // xq
+    public final int i(int i) {
+        jw jwVar = this.c;
+        return ((nh7) jwVar.w.b.get(jwVar.s.items.get((r0.size() - i) - 1))).i;
     }
 }

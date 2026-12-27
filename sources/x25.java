@@ -1,33 +1,48 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Bitmap;
+import android.util.LruCache;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class x25 extends lo9 {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class x25 extends LruCache {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g35 b;
 
-    public /* synthetic */ x25(g35 g35Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ x25(int i, byte b) {
+        super(i);
         this.a = b;
-        this.b = g35Var;
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        g35 g35Var = this.b;
-        switch (b) {
+    @Override // android.util.LruCache
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
             case 0:
-                g35Var.invalidate();
-                break;
-            default:
-                t7 t7Var = g35Var.K;
-                if (g35Var.n.M1 && t7Var != null && t7Var.getSearchField() != null) {
-                    cn.x1(t7Var.getSearchContainer());
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                if (!bitmap.isRecycled() && !y25.i0.containsKey(str)) {
+                    bitmap.recycle();
                     break;
                 }
                 break;
+            default:
+                super.entryRemoved(z, obj, obj2, obj3);
+                break;
+        }
+    }
+
+    @Override // android.util.LruCache
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                return ((sa5) obj2).d;
+            case 2:
+                return ((Bitmap) obj2).getByteCount() / 1024;
+            case 3:
+                lv8 lv8Var = (lv8) obj2;
+                return Math.max(1, qv8.a(lv8Var.q) + qv8.a(lv8Var.o) + qv8.a(lv8Var.n) + qv8.a(lv8Var.m) + qv8.a(lv8Var.l) + qv8.a(lv8Var.k) + qv8.a(lv8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
     }
 }

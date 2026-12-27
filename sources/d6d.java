@@ -1,43 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class d6d extends LinearLayout {
-    public final /* synthetic */ h6d a;
+public final class d6d extends TLMethod {
+    public int from_version;
+    public String lang_code;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d6d(h6d h6dVar, Activity activity) {
-        super(activity);
-        this.a = h6dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (y2c) TLObject.TLdeserialize("emojiKeywordsDifference", 1556570557 != i ? null : new y2c(), inputSerializedData, i, z);
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.I.getText();
-        if (sharedState == null || TextUtils.isEmpty(text)) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(text);
-        sb.append(", ");
-        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
-            sb.append(uo6.M0(2131742745, null));
-        } else {
-            sb.append(uo6.M0(2131742742, null));
-        }
-        long callDuration = sharedState.getCallDuration();
-        if (callDuration > 0) {
-            sb.append(", ");
-            sb.append(uo6.z((int) (callDuration / 1000)));
-        }
-        accessibilityNodeInfo.setText(sb);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getEmojiKeywordsDifference";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(352892591);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.from_version);
     }
 }

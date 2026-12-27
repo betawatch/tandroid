@@ -1,27 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class bnd implements nh5 {
-    public final /* synthetic */ dnd a;
-    public final /* synthetic */ mnd b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ byte[] d;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-    public bnd(dnd dndVar, mnd mndVar, long j, byte[] bArr) {
-        this.a = dndVar;
-        this.b = mndVar;
-        this.c = j;
-        this.d = bArr;
-    }
-
-    @Override // nh5
-    public final void a() {
-        this.b.b(5, null, this.c);
-    }
-
-    @Override // nh5
-    public final void b() {
-        this.b.b(3, null, this.c);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bnd extends ViewOutlineProvider {
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), an.M(16.0f));
     }
 }

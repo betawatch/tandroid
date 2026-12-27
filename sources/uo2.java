@@ -1,63 +1,190 @@
 // default package
 
+import android.text.Spannable;
 import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.style.CharacterStyle;
-import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public class uo2 extends SpannableString {
-    public static final /* synthetic */ int b = 0;
-    public volatile boolean a;
+public abstract class uo2 {
+    public static int c;
+    public static final x39 a = new x39(new uz1(18), new uz1(19));
+    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
+    public static final Object d = new Object();
+    public static final ArrayList e = new ArrayList();
 
-    public uo2(CharSequence charSequence) {
-        super(charSequence);
-        this.a = false;
-    }
-
-    public final int a(CharacterStyle characterStyle) {
-        return super.getSpanEnd(characterStyle);
-    }
-
-    public final int b(CharacterStyle characterStyle) {
-        return super.getSpanStart(characterStyle);
-    }
-
-    public final Object[] c(int i, int i2, Class cls) {
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanEnd(Object obj) {
-        if (this.a) {
-            return super.getSpanEnd(obj);
+    public static void a(Spannable spannable, int i, int i2, gf6 gf6Var) {
+        Object[] spans;
+        Object[] spans2;
+        if (i != i2) {
+            boolean z = spannable instanceof oo2;
+            if (z) {
+                int i3 = oo2.b;
+                spans = ((oo2) spannable).c(i, i2, no2.class);
+            } else {
+                spans = spannable.getSpans(i, i2, no2.class);
+            }
+            for (no2 no2Var : (no2[]) spans) {
+                d(spannable, i, i2, no2Var);
+                spannable.removeSpan(no2Var);
+            }
+            if (z) {
+                int i4 = oo2.b;
+                spans2 = ((oo2) spannable).c(i, i2, so2.class);
+            } else {
+                spans2 = spannable.getSpans(i, i2, so2.class);
+            }
+            for (so2 so2Var : (so2[]) spans2) {
+                d(spannable, i, i2, so2Var);
+                spannable.removeSpan(so2Var);
+            }
+            if (gf6Var != null) {
+                int[] b2 = gf6Var.b();
+                for (int i5 = 0; i5 < b2.length; i5 += 3) {
+                    int i6 = b2[i5] + i;
+                    int i7 = b2[i5 + 1] + i;
+                    int i8 = b2[i5 + 2];
+                    if (i6 >= i && i7 <= i2 && i6 < i7) {
+                        int i9 = i8 & e38.d4;
+                        if (i9 != 0) {
+                            spannable.setSpan(new no2(i9), i6, i7, 33);
+                        }
+                        if ((i8 & 768) != 0) {
+                            spannable.setSpan(new so2(i8), i6, i7, 33);
+                        }
+                    }
+                }
+            }
         }
-        return -1;
     }
 
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanFlags(Object obj) {
-        if (this.a) {
-            return super.getSpanFlags(obj);
+    public static SpannableString b(CharSequence charSequence, String str) {
+        if (charSequence == null) {
+            charSequence = "";
         }
-        return 0;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanStart(Object obj) {
-        if (this.a) {
-            return super.getSpanStart(obj);
+        String b2 = x39.b(str);
+        if (b2.isEmpty() || charSequence.length() == 0) {
+            return new SpannableString(charSequence);
         }
-        return -1;
+        String charSequence2 = charSequence.toString();
+        mo2 mo2Var = new mo2(b2, charSequence2);
+        boolean z = !(charSequence instanceof Spanned) && charSequence2.length() <= 65536;
+        LinkedHashMap linkedHashMap = b;
+        synchronized (linkedHashMap) {
+            if (z) {
+                SpannableString spannableString = (SpannableString) linkedHashMap.get(mo2Var);
+                if (spannableString != null) {
+                    return spannableString;
+                }
+            }
+            oo2 oo2Var = new oo2(charSequence);
+            if (z) {
+                linkedHashMap.put(mo2Var, oo2Var);
+                c += charSequence2.length();
+                while (true) {
+                    LinkedHashMap linkedHashMap2 = b;
+                    if (linkedHashMap2.size() <= 8 && c <= 65536) {
+                        break;
+                    }
+                    Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
+                    c -= ((mo2) entry.getKey()).b.length();
+                    linkedHashMap2.remove(entry.getKey());
+                }
+            }
+            c(oo2Var, 0, oo2Var.length(), b2);
+            return oo2Var;
+        }
     }
 
-    @Override // android.text.SpannableString, android.text.Spanned
-    public Object[] getSpans(int i, int i2, Class cls) {
-        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
+    public static void c(Spannable spannable, final int i, final int i2, String str) {
+        to2 to2Var;
+        w39 w39Var;
+        if (spannable == null) {
+            return;
+        }
+        if (i < 0 || i2 < i || i2 > spannable.length()) {
+            throw new IndexOutOfBoundsException();
+        }
+        final qo2 qo2Var = new qo2(spannable.subSequence(i, i2).toString());
+        final long j = (i << 32) | (i2 & 4294967295L);
+        synchronized (d) {
+            ArrayList arrayList = e;
+            Iterator it = arrayList.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    to2Var = new to2(spannable);
+                    arrayList.add(to2Var);
+                    break;
+                }
+                to2Var = (to2) it.next();
+                Spannable spannable2 = (Spannable) to2Var.a.get();
+                if (spannable2 == null) {
+                    it.remove();
+                } else if (spannable2 == spannable) {
+                    break;
+                }
+            }
+            qo2 qo2Var2 = (qo2) to2Var.b.put(Long.valueOf(j), qo2Var);
+            if (qo2Var2 != null && (w39Var = qo2Var2.b) != null) {
+                w39Var.a = null;
+            }
+        }
+        final to2 to2Var2 = to2Var;
+        w39 e2 = a.e(qo2Var.a, str, new u39() { // from class: ko2
+            @Override // u39
+            public final void i(us4 us4Var) {
+                boolean z;
+                to2 to2Var3 = to2.this;
+                long j2 = j;
+                qo2 qo2Var3 = qo2Var;
+                int i3 = i;
+                int i4 = i2;
+                synchronized (uo2.d) {
+                    Spannable spannable3 = (Spannable) to2Var3.a.get();
+                    if (spannable3 == null || to2Var3.b.get(Long.valueOf(j2)) != qo2Var3) {
+                        return;
+                    }
+                    if (!(spannable3 instanceof oo2) || ((oo2) spannable3).a) {
+                        z = false;
+                    } else {
+                        uo2.a(spannable3, i3, i4, (gf6) us4Var.b);
+                        z = true;
+                    }
+                    an.h3(new x27(to2Var3, j2, qo2Var3, i3, i4, z, us4Var));
+                }
+            }
+        });
+        synchronized (d) {
+            if (to2Var2.b.get(Long.valueOf(j)) == qo2Var) {
+                qo2Var.b = e2;
+            } else {
+                e2.a = null;
+            }
+        }
     }
 
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int nextSpanTransition(int i, int i2, Class cls) {
-        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
+    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
+        int spanStart;
+        int spanEnd;
+        if (spannable instanceof oo2) {
+            oo2 oo2Var = (oo2) spannable;
+            int i3 = oo2.b;
+            spanStart = oo2Var.b(characterStyle);
+            spanEnd = oo2Var.a(characterStyle);
+        } else {
+            spanStart = spannable.getSpanStart(characterStyle);
+            spanEnd = spannable.getSpanEnd(characterStyle);
+        }
+        if (spanStart >= 0 && spanStart < i) {
+            spannable.setSpan(characterStyle instanceof no2 ? new no2(((no2) characterStyle).a) : new so2(((so2) characterStyle).b), spanStart, Math.min(i, spanEnd), 33);
+        }
+        if (spanEnd > i2) {
+            spannable.setSpan(characterStyle instanceof no2 ? new no2(((no2) characterStyle).a) : new so2(((so2) characterStyle).b), Math.max(i2, spanStart), spanEnd, 33);
+        }
     }
 }

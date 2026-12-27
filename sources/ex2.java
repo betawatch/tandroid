@@ -1,27 +1,50 @@
 // default package
 
-import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ex2 extends sw2 {
-    public Object d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ex2 extends mw2 {
+    public int d;
+    public et e;
+    public TimeUnit f;
 
-    public final fx2 u(gx2 gx2Var) {
-        fx2 fx2Var = new fx2(s(), (Set) this.d, this.a);
-        q(gx2Var, fx2Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [dx2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [ex2, mw2] */
+    public final fx2 u(ax2 ax2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
+        }
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        et etVar = this.e;
+        if (etVar == null) {
+            final long j2 = this.d;
+            etVar = new LongSupplier(j2) { // from class: dx2
+                public final /* synthetic */ int a;
+
+                {
+                    this.a = (int) j2;
+                }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
+        }
+        fx2 fx2Var = new fx2(s, etVar, this.f, this.a);
+        q(ax2Var, fx2Var);
         return fx2Var;
     }
 
-    public final hx2 v(gx2 gx2Var) {
-        hx2 hx2Var = new hx2(this.a, s(), (String) this.d);
-        q(gx2Var, hx2Var);
-        return hx2Var;
-    }
-
-    public final ix2 w(gx2 gx2Var) {
-        ix2 ix2Var = new ix2(s(), (Set) this.d, this.a);
-        q(gx2Var, ix2Var);
-        return ix2Var;
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

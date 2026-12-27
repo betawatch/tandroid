@@ -1,53 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class pm6 extends TextView {
+public final class pm6 {
     public int a;
-    public final z63 b;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
 
-    public pm6(Context context) {
-        super(context);
-        this.a = -1;
-        this.b = new z63((byte) 13);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.a;
-        if (i < 0) {
-            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
-            this.a = i;
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            om6 om6Var = (om6) obj;
+            if (om6Var.g > 0) {
+                i = Math.min(i, om6Var.d);
+                i2 = Math.max(i2, gs5.b(this.a, (int) om6Var.g, 0) + om6Var.d);
+            }
         }
-        if (i <= cn.M(100.0f)) {
-            super.onDraw(canvas);
-            return;
+        Typeface typeface = an.a;
+        return (currentTime - i2) / (i - i2);
+    }
+
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            om6 om6Var = (om6) obj;
+            long j = om6Var.g;
+            if (j > 0 && currentTime - om6Var.d <= gs5.b(this.a, (int) j, 0)) {
+                i += (int) om6Var.g;
+            }
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v28.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        RectF rectF = cn.P;
-        rectF.set(getWidth() - cn.M(15.0f), 0.0f, getWidth(), getHeight());
-        this.b.l(canvas, rectF, 2, 1.0f);
-        canvas.restore();
-        canvas.restore();
+        this.d = Math.max(this.d, i);
+        return i;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), TLObject.FLAG_31), i2);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.a = -1;
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            om6 om6Var = (om6) obj;
+            if (om6Var.g > 0) {
+                currentTime = Math.min(currentTime, om6Var.d);
+            }
+        }
+        this.c = currentTime;
     }
 }

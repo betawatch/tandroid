@@ -1,34 +1,100 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class gtd {
-    public final iq a;
-    public final ng4 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class gtd extends FrameLayout {
+    public LinearGradient a;
+    public int b;
+    public final Paint c;
+    public final Paint d;
+    public final gra e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ jud h;
 
-    public /* synthetic */ gtd(iq iqVar, ng4 ng4Var) {
-        this.a = iqVar;
-        this.b = ng4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gtd(jud judVar, Context context, boolean z) {
+        super(context);
+        this.h = judVar;
+        this.f = z;
+        Paint paint = new Paint(3);
+        this.c = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        Paint paint2 = new Paint(3);
+        this.d = paint2;
+        ColorMatrix colorMatrix = new ColorMatrix();
+        an.i(colorMatrix, 0.4f);
+        an.p2(colorMatrix, 0.65f);
+        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        this.e = new gra(judVar.a);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gtd)) {
-            return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.f) {
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), e38.d4, 31);
+            jud judVar = this.h;
+            ztd ztdVar = judVar.C0;
+            gra graVar = this.e;
+            ord.H1(this, ztdVar, graVar);
+            ztd ztdVar2 = judVar.C0;
+            float f = 1.0f;
+            if (ztdVar2 != null && (ztdVar2.getBackground() instanceof zu7) && judVar.q1 < 0.0f) {
+                f = 0.33f;
+            }
+            Paint paint = this.d;
+            graVar.a(paint, f);
+            canvas2.drawRect(rectF, paint);
+            if (judVar.R1) {
+                float f2 = judVar.s1;
+                if (f2 > 0.0f) {
+                    canvas2.drawColor(gr2.p(-16777216, (int) (f2 * 255.0f * judVar.t1)));
+                }
+            }
+            canvas2.save();
+            LinearGradient linearGradient = this.a;
+            Paint paint2 = this.c;
+            if (linearGradient == null || this.b != getHeight()) {
+                int height = getHeight();
+                this.b = height;
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.a = linearGradient2;
+                paint2.setShader(linearGradient2);
+            }
+            canvas2.drawRect(rectF, paint2);
+            canvas2.restore();
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        gtd gtdVar = (gtd) obj;
-        return lif.a(this.a, gtdVar.a) && lif.a(this.b, gtdVar.b);
+        super.dispatchDraw(canvas2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        at4 at4Var = new at4(this);
-        at4Var.b(this.a, "key");
-        at4Var.b(this.b, "feature");
-        return at4Var.toString();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getMeasuredWidth() > an.M(420.0f)) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(an.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
+            }
+        }
     }
 }

@@ -1,98 +1,66 @@
 // default package
 
-import java.io.IOException;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class oef implements Cloneable {
-    public final sef a;
-    public sef b;
-    public boolean c = false;
+public final class oef extends xef {
+    public final cj0 b;
 
-    public oef(sef sefVar) {
-        this.a = sefVar;
-        this.b = (sef) sefVar.d(4);
+    public oef(int i, cj0 cj0Var) {
+        super(i);
+        this.b = cj0Var;
     }
 
-    public static void b(sef sefVar, sef sefVar2) {
-        jnf jnfVar = jnf.c;
-        jnfVar.getClass();
-        jnfVar.a(sefVar.getClass()).e(sefVar, sefVar2);
-    }
-
-    public final void a(sef sefVar) {
-        if (this.c) {
-            d();
-            this.c = false;
-        }
-        b(this.b, sefVar);
-    }
-
-    public final void c(byte[] bArr, int i, wbf wbfVar) {
-        if (this.c) {
-            d();
-            this.c = false;
-        }
+    @Override // xef
+    public final void a(Status status) {
         try {
-            jnf jnfVar = jnf.c;
-            sef sefVar = this.b;
-            jnfVar.getClass();
-            bof a = jnfVar.a(sefVar.getClass());
-            sef sefVar2 = this.b;
-            d2e d2eVar = new d2e();
-            wbfVar.getClass();
-            a.c(sefVar2, bArr, 0, i, d2eVar);
-        } catch (kgf e) {
-            throw e;
-        } catch (IOException e2) {
-            qac.h("Reading from byte array should not throw IOException.", e2);
-        } catch (IndexOutOfBoundsException unused) {
-            throw kgf.a();
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
     }
 
-    public final /* synthetic */ Object clone() {
-        oef oefVar = (oef) this.a.d(5);
-        oefVar.a(e());
-        return oefVar;
-    }
-
-    public final void d() {
-        sef sefVar = (sef) this.b.d(4);
-        b(sefVar, this.b);
-        this.b = sefVar;
-    }
-
-    public final sef e() {
-        boolean z = this.c;
-        sef sefVar = this.b;
-        if (z) {
-            return sefVar;
+    @Override // xef
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, qz6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        jnf jnfVar = jnf.c;
-        jnfVar.getClass();
-        jnfVar.a(sefVar.getClass()).b(sefVar);
-        this.c = true;
-        return this.b;
     }
 
-    public final sef f() {
-        sef e = e();
-        boolean z = true;
-        byte byteValue = ((Byte) e.d(1)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue == 0) {
-                z = false;
-            } else {
-                jnf jnfVar = jnf.c;
-                jnfVar.getClass();
-                z = jnfVar.a(e.getClass()).a(e);
-                e.d(2);
+    @Override // xef
+    public final void c(l8b l8bVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) l8bVar.b;
+        cj0 cj0Var = this.b;
+        map.put(cj0Var, valueOf);
+        cj0Var.b(new off(l8bVar, cj0Var));
+    }
+
+    @Override // xef
+    public final void d(udf udfVar) {
+        try {
+            cj0 cj0Var = this.b;
+            try {
+                try {
+                    cj0Var.n(udfVar.b);
+                } catch (DeadObjectException e) {
+                    cj0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                cj0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
             }
+        } catch (RuntimeException e3) {
+            b(e3);
         }
-        if (z) {
-            return e;
-        }
-        throw new qu2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

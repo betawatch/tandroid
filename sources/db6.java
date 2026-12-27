@@ -1,65 +1,35 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class db6 implements jz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ boolean c;
+public final class db6 extends tb8 {
+    private Path r3;
+    public final /* synthetic */ bt8 s3;
 
-    public /* synthetic */ db6(FrameLayout frameLayout, boolean z, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public db6(bt8 bt8Var, Context context) {
+        super(context);
+        this.s3 = bt8Var;
+        this.r3 = new Path();
     }
 
-    @Override // jz3
-    public final void a(h8b h8bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        boolean z2 = this.c;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                wb6 wb6Var = (wb6) frameLayout;
-                qb8 qb8Var = wb6Var.Z0;
-                if (h8bVar == wb6Var.k1) {
-                    wb6Var.k1 = null;
-                    if (!z2) {
-                        qb8Var.setVisibility(8);
-                    }
-                    qb8Var.setMaskProvider(null);
-                    break;
-                }
-                break;
-            case 1:
-                wb6 wb6Var2 = (wb6) frameLayout;
-                ib6 ib6Var = wb6Var2.l1;
-                if (h8bVar == wb6Var2.r1) {
-                    wb6Var2.r1 = null;
-                    if (!z2) {
-                        ib6Var.setVisibility(8);
-                        vm8.e(wb6Var2.u1).g();
-                        ib6Var.getAdapter().f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                xe7 xe7Var = (xe7) frameLayout;
-                if (!z) {
-                    xe7Var.P = null;
-                    xe7Var.setVisibility(z2 ? 8 : 0);
-                    if (xe7Var.S && z2) {
-                        xe7Var.S = false;
-                        xe7Var.b.setLayoutManager(xe7Var.getNeededLayoutManager());
-                        xe7Var.N = true;
-                        xe7Var.o(true);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.s3.getBarView();
+        RectF rectF = an.P;
+        rectF.set(an.Y1(r0.s1, barView.getLeft() - getLeft(), 0), an.Y1(r0.s1, barView.getTop() - getTop(), 0), an.Y1(r0.s1, barView.getRight() - getLeft(), getWidth()), an.Y1(r0.s1, barView.getBottom() - getTop(), getHeight()));
+        this.r3.rewind();
+        this.r3.addRoundRect(rectF, an.M(32.0f), an.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.r3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

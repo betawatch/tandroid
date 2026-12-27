@@ -1,21 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ukf {
-    public final isf a;
-    public final jkf b;
-    public final yjf c;
-    public final fof d;
-    public final unf e;
-    public final vge f;
+import android.text.TextUtils;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
 
-    public /* synthetic */ ukf(fr frVar) {
-        this.a = (isf) frVar.a;
-        this.b = (jkf) frVar.b;
-        this.c = (yjf) frVar.c;
-        this.d = (fof) frVar.d;
-        this.e = (unf) frVar.e;
-        this.f = (vge) frVar.f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class ukf {
+    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+
+    public static boolean a() {
+        File file = new File("/proc/bus/input/devices");
+        ArrayList arrayList = null;
+        if (file.canRead()) {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    if (readLine.startsWith("N: Name=\"")) {
+                        String substring = readLine.substring(9, readLine.length() - 1);
+                        if (!TextUtils.isEmpty(substring)) {
+                            arrayList2.add(substring);
+                        }
+                    }
+                }
+                bufferedReader.close();
+                arrayList = arrayList2;
+            } catch (IOException e) {
+                mk4.g(e, true);
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    if (str.toLowerCase().contains(a[i2])) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

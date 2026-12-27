@@ -1,17 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class o3g {
-    public final Integer a;
-    public final Integer b;
-    public final Integer c;
-    public final Integer d;
+import java.io.IOException;
 
-    public /* synthetic */ o3g(qqa qqaVar) {
-        this.a = (Integer) qqaVar.b;
-        this.b = (Integer) qqaVar.c;
-        this.c = (Integer) qqaVar.d;
-        this.d = (Integer) qqaVar.e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class o3g {
+    protected int zza;
+
+    public final byte[] a() {
+        try {
+            ydg ydgVar = (ydg) this;
+            int e = ydgVar.e();
+            byte[] bArr = new byte[e];
+            y7g y7gVar = new y7g(e, bArr);
+            vmg a = dmg.c.a(ydgVar.getClass());
+            g9a g9aVar = y7gVar.a;
+            if (g9aVar == null) {
+                g9aVar = new g9a(y7gVar);
+            }
+            a.b(ydgVar, g9aVar);
+            if (e - y7gVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            zwd.h(qz6.n("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
+
+    public abstract int b(vmg vmgVar);
 }

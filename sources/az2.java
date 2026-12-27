@@ -1,33 +1,43 @@
 // default package
 
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class az2 implements js7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ContactsActivity b;
+public final class az2 extends fp9 {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ ContactsActivity c;
 
-    public /* synthetic */ az2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public az2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
-    @Override // js7
-    public final void a(int i) {
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                contactsActivity.b0 = i != 0;
-                if (i != 0) {
-                    contactsActivity.i0(false);
-                    break;
-                }
-                break;
-            default:
-                contactsActivity.p0(i);
-                break;
+    @Override // fp9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i != 1) {
+            this.b = false;
+            return;
         }
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.H && contactsActivity.y) {
+            an.x1(contactsActivity.getParentActivity().getCurrentFocus());
+        }
+        this.b = true;
+    }
+
+    @Override // fp9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s == null || contactsActivity.H) {
+            return;
+        }
+        boolean z = i2 > 0;
+        if (i2 != 0 && this.a && (z || this.b)) {
+            contactsActivity.w = !z;
+            contactsActivity.m0();
+        }
+        this.a = true;
     }
 }

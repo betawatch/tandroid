@@ -1,44 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import org.telegram.ui.UserInfoActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class bvc extends t04 {
-    public final /* synthetic */ byte I;
-    public final /* synthetic */ UserInfoActivity J;
+public final class bvc extends TLMethod {
+    public TLRPC.EmojiStatus emoji_status;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bvc(UserInfoActivity userInfoActivity, Context context, String str, int i, z6c z6cVar) {
-        super(context, str, true, false, i, z6cVar);
-        this.I = (byte) 2;
-        this.J = userInfoActivity;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // t04
-    public final void b(Editable editable) {
-        byte b = this.I;
-        UserInfoActivity userInfoActivity = this.J;
-        switch (b) {
-            case 0:
-                userInfoActivity.m0(true);
-                break;
-            case 1:
-                userInfoActivity.m0(true);
-                break;
-            default:
-                userInfoActivity.m0(true);
-                userInfoActivity.q0();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.updateEmojiStatus";
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bvc(UserInfoActivity userInfoActivity, Context context, String str, z6c z6cVar, byte b) {
-        super(context, str, false, false, -1, z6cVar);
-        this.I = b;
-        this.J = userInfoActivity;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-70001045);
+        this.emoji_status.serializeToStream(outputSerializedData);
     }
 }

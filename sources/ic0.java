@@ -1,64 +1,62 @@
 // default package
 
-import android.content.Context;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ic0 extends y63 {
-    public final Context a;
-    public final do2 b;
-    public final do2 c;
-    public final String d;
+public final class ic0 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new xvd();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public ic0(Context context, do2 do2Var, do2 do2Var2, String str) {
-        if (context == null) {
-            pod.j("Null applicationContext");
-            throw null;
-        }
-        this.a = context;
-        if (do2Var == null) {
-            pod.j("Null wallClock");
-            throw null;
-        }
-        this.b = do2Var;
-        if (do2Var2 == null) {
-            pod.j("Null monotonicClock");
-            throw null;
-        }
-        this.c = do2Var2;
-        if (str != null) {
-            this.d = str;
+    public ic0(td4 td4Var, nd4 nd4Var, y0c y0cVar, int i, int i2, int i3, int i4) {
+        this.a = td4Var;
+        this.c = nd4Var;
+        this.d = y0cVar;
+        this.f = y0cVar.a(td4Var.t, new gv3(this, (byte) 2));
+        this.g = new nxb(this, i);
+        this.h = new oxb(this, i2);
+        this.i = new pxb(this, i3);
+        this.j = new qxb(this, i4);
+        r50 r50Var = new r50(this, (byte) 3);
+        this.b = r50Var;
+        td4Var.m.a(r50Var);
+    }
+
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
         } else {
-            pod.j("Null backendName");
-            throw null;
+            dld.b("Property \"autoMetadata\" has not been set");
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final jc0 b() {
+        String str = ((String) this.a) == null ? " transportName" : "";
+        if (((ea4) this.e) == null) {
+            str = str.concat(" encodedPayload");
         }
-        if (obj instanceof y63) {
-            ic0 ic0Var = (ic0) ((y63) obj);
-            if (this.a.equals(ic0Var.a) && this.b.equals(ic0Var.b) && this.c.equals(ic0Var.c) && this.d.equals(ic0Var.d)) {
-                return true;
-            }
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
-        sb.append(this.a);
-        sb.append(", wallClock=");
-        sb.append(this.b);
-        sb.append(", monotonicClock=");
-        sb.append(this.c);
-        sb.append(", backendName=");
-        return y50.k(sb, this.d, "}");
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
+        }
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
+        }
+        if (str.isEmpty()) {
+            return new jc0((String) this.a, (Integer) this.c, (ea4) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        dld.b("Missing required properties:".concat(str));
+        return null;
     }
 }

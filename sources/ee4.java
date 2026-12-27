@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ee4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final k2b d;
+public final class ee4 extends RuntimeException {
+    public final byte a;
 
-    public ee4(int i, int i2, int i3, k2b k2bVar) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public ee4(int i) {
+        super(i != 1 ? i != 2 ? i != 3 ? "Undefined timeout." : "Detaching surface timed out." : "Setting foreground mode timed out." : "Player release timed out.");
         this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = k2bVar;
     }
 }

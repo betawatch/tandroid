@@ -1,21 +1,13 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class fo9 {
-    public void d(Rect rect, View view, RecyclerView recyclerView, so9 so9Var) {
-        ((ho9) view.getLayoutParams()).a();
-        rect.set(0, 0, 0, 0);
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface fo9 {
+    boolean d(float f, float f2, int i, View view);
 
-    public void f(Canvas canvas, RecyclerView recyclerView) {
-    }
+    void g();
 
-    public void g(Canvas canvas, RecyclerView recyclerView) {
-    }
+    void j(float f);
 }

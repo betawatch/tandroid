@@ -1,165 +1,253 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class tle implements k68 {
-    public static final tle a = new tle();
-    public static final hj4 b = new hj4("systemInfo", y50.o(bxb.p(uzd.class, new nyd(1))));
-    public static final hj4 c = new hj4("eventName", y50.o(bxb.p(uzd.class, new nyd(2))));
-    public static final hj4 d = new hj4("isThickClient", y50.o(bxb.p(uzd.class, new nyd(37))));
-    public static final hj4 e = new hj4("clientType", y50.o(bxb.p(uzd.class, new nyd(61))));
-    public static final hj4 f = new hj4("modelDownloadLogEvent", y50.o(bxb.p(uzd.class, new nyd(3))));
-    public static final hj4 g = new hj4("customModelLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(20))));
-    public static final hj4 h = new hj4("customModelInferenceLogEvent", y50.o(bxb.p(uzd.class, new nyd(4))));
-    public static final hj4 i = new hj4("customModelCreateLogEvent", y50.o(bxb.p(uzd.class, new nyd(29))));
-    public static final hj4 j = new hj4("onDeviceFaceDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(5))));
-    public static final hj4 k = new hj4("onDeviceFaceLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(59))));
-    public static final hj4 l = new hj4("onDeviceTextDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(6))));
-    public static final hj4 m = new hj4("onDeviceTextDetectionLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(79))));
-    public static final hj4 n = new hj4("onDeviceBarcodeDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(7))));
-    public static final hj4 o = new hj4("onDeviceBarcodeLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(58))));
-    public static final hj4 p = new hj4("onDeviceImageLabelCreateLogEvent", y50.o(bxb.p(uzd.class, new nyd(48))));
-    public static final hj4 q = new hj4("onDeviceImageLabelLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(49))));
-    public static final hj4 r = new hj4("onDeviceImageLabelDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(18))));
-    public static final hj4 s = new hj4("onDeviceObjectCreateLogEvent", y50.o(bxb.p(uzd.class, new nyd(26))));
-    public static final hj4 t = new hj4("onDeviceObjectLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(27))));
-    public static final hj4 u = new hj4("onDeviceObjectInferenceLogEvent", y50.o(bxb.p(uzd.class, new nyd(28))));
-    public static final hj4 v = new hj4("onDevicePoseDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(44))));
-    public static final hj4 w = new hj4("onDeviceSegmentationLogEvent", y50.o(bxb.p(uzd.class, new nyd(45))));
-    public static final hj4 x = new hj4("onDeviceSmartReplyLogEvent", y50.o(bxb.p(uzd.class, new nyd(19))));
-    public static final hj4 y = new hj4("onDeviceLanguageIdentificationLogEvent", y50.o(bxb.p(uzd.class, new nyd(21))));
-    public static final hj4 z = new hj4("onDeviceTranslationLogEvent", y50.o(bxb.p(uzd.class, new nyd(22))));
-    public static final hj4 A = new hj4("cloudFaceDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(8))));
-    public static final hj4 B = new hj4("cloudCropHintDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(9))));
-    public static final hj4 C = new hj4("cloudDocumentTextDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(10))));
-    public static final hj4 D = new hj4("cloudImagePropertiesDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(11))));
-    public static final hj4 E = new hj4("cloudImageLabelDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(12))));
-    public static final hj4 F = new hj4("cloudLandmarkDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(13))));
-    public static final hj4 G = new hj4("cloudLogoDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(14))));
-    public static final hj4 H = new hj4("cloudSafeSearchDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(15))));
-    public static final hj4 I = new hj4("cloudTextDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(16))));
-    public static final hj4 J = new hj4("cloudWebSearchDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(17))));
-    public static final hj4 K = new hj4("automlImageLabelingCreateLogEvent", y50.o(bxb.p(uzd.class, new nyd(23))));
-    public static final hj4 L = new hj4("automlImageLabelingLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(24))));
-    public static final hj4 M = new hj4("automlImageLabelingInferenceLogEvent", y50.o(bxb.p(uzd.class, new nyd(25))));
-    public static final hj4 N = new hj4("isModelDownloadedLogEvent", y50.o(bxb.p(uzd.class, new nyd(39))));
-    public static final hj4 O = new hj4("deleteModelLogEvent", y50.o(bxb.p(uzd.class, new nyd(40))));
-    public static final hj4 P = new hj4("aggregatedAutomlImageLabelingInferenceLogEvent", y50.o(bxb.p(uzd.class, new nyd(30))));
-    public static final hj4 Q = new hj4("aggregatedCustomModelInferenceLogEvent", y50.o(bxb.p(uzd.class, new nyd(31))));
-    public static final hj4 R = new hj4("aggregatedOnDeviceFaceDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(32))));
-    public static final hj4 S = new hj4("aggregatedOnDeviceBarcodeDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(33))));
-    public static final hj4 T = new hj4("aggregatedOnDeviceImageLabelDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(34))));
-    public static final hj4 U = new hj4("aggregatedOnDeviceObjectInferenceLogEvent", y50.o(bxb.p(uzd.class, new nyd(35))));
-    public static final hj4 V = new hj4("aggregatedOnDeviceTextDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(36))));
-    public static final hj4 W = new hj4("aggregatedOnDevicePoseDetectionLogEvent", y50.o(bxb.p(uzd.class, new nyd(46))));
-    public static final hj4 X = new hj4("aggregatedOnDeviceSegmentationLogEvent", y50.o(bxb.p(uzd.class, new nyd(47))));
-    public static final hj4 Y = new hj4("pipelineAccelerationInferenceEvents", y50.o(bxb.p(uzd.class, new nyd(69))));
-    public static final hj4 Z = new hj4("remoteConfigLogEvent", y50.o(bxb.p(uzd.class, new nyd(42))));
-    public static final hj4 a0 = new hj4("inputImageConstructionLogEvent", y50.o(bxb.p(uzd.class, new nyd(50))));
-    public static final hj4 b0 = new hj4("leakedHandleEvent", y50.o(bxb.p(uzd.class, new nyd(51))));
-    public static final hj4 c0 = new hj4("cameraSourceLogEvent", y50.o(bxb.p(uzd.class, new nyd(52))));
-    public static final hj4 d0 = new hj4("imageLabelOptionalModuleLogEvent", y50.o(bxb.p(uzd.class, new nyd(53))));
-    public static final hj4 e0 = new hj4("languageIdentificationOptionalModuleLogEvent", y50.o(bxb.p(uzd.class, new nyd(54))));
-    public static final hj4 f0 = new hj4("faceDetectionOptionalModuleLogEvent", y50.o(bxb.p(uzd.class, new nyd(60))));
-    public static final hj4 g0 = new hj4("nlClassifierOptionalModuleLogEvent", y50.o(bxb.p(uzd.class, new nyd(55))));
-    public static final hj4 h0 = new hj4("nlClassifierClientLibraryLogEvent", y50.o(bxb.p(uzd.class, new nyd(56))));
-    public static final hj4 i0 = new hj4("accelerationAllowlistLogEvent", y50.o(bxb.p(uzd.class, new nyd(57))));
-    public static final hj4 j0 = new hj4("toxicityDetectionCreateEvent", y50.o(bxb.p(uzd.class, new nyd(62))));
-    public static final hj4 k0 = new hj4("toxicityDetectionLoadEvent", y50.o(bxb.p(uzd.class, new nyd(63))));
-    public static final hj4 l0 = new hj4("toxicityDetectionInferenceEvent", y50.o(bxb.p(uzd.class, new nyd(64))));
-    public static final hj4 m0 = new hj4("barcodeDetectionOptionalModuleLogEvent", y50.o(bxb.p(uzd.class, new nyd(65))));
-    public static final hj4 n0 = new hj4("customImageLabelOptionalModuleLogEvent", y50.o(bxb.p(uzd.class, new nyd(66))));
-    public static final hj4 o0 = new hj4("codeScannerScanApiEvent", y50.o(bxb.p(uzd.class, new nyd(67))));
-    public static final hj4 p0 = new hj4("codeScannerOptionalModuleEvent", y50.o(bxb.p(uzd.class, new nyd(68))));
-    public static final hj4 q0 = new hj4("onDeviceExplicitContentCreateLogEvent", y50.o(bxb.p(uzd.class, new nyd(70))));
-    public static final hj4 r0 = new hj4("onDeviceExplicitContentLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(71))));
-    public static final hj4 s0 = new hj4("onDeviceExplicitContentInferenceLogEvent", y50.o(bxb.p(uzd.class, new nyd(72))));
-    public static final hj4 t0 = new hj4("aggregatedOnDeviceExplicitContentLogEvent", y50.o(bxb.p(uzd.class, new nyd(73))));
-    public static final hj4 u0 = new hj4("onDeviceSelfieFaceCreateLogEvent", y50.o(bxb.p(uzd.class, new nyd(74))));
-    public static final hj4 v0 = new hj4("onDeviceSelfieFaceLoadLogEvent", y50.o(bxb.p(uzd.class, new nyd(75))));
-    public static final hj4 w0 = new hj4("onDeviceSelfieFaceLogEvent", y50.o(bxb.p(uzd.class, new nyd(76))));
-    public static final hj4 x0 = new hj4("aggregatedOnDeviceSelfieFaceLogEvent", y50.o(bxb.p(uzd.class, new nyd(77))));
-    public static final hj4 y0 = new hj4("smartReplyOptionalModuleLogEvent", y50.o(bxb.p(uzd.class, new nyd(78))));
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.PhotoViewer;
 
-    @Override // la4
-    public final void a(Object obj, Object obj2) {
-        m9f m9fVar = (m9f) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, m9fVar.a);
-        l68Var.a(c, m9fVar.b);
-        l68Var.a(d, null);
-        l68Var.a(e, m9fVar.c);
-        l68Var.a(f, null);
-        l68Var.a(g, null);
-        l68Var.a(h, null);
-        l68Var.a(i, null);
-        l68Var.a(j, null);
-        l68Var.a(k, null);
-        l68Var.a(l, null);
-        l68Var.a(m, null);
-        l68Var.a(n, null);
-        l68Var.a(o, null);
-        l68Var.a(p, null);
-        l68Var.a(q, null);
-        l68Var.a(r, null);
-        l68Var.a(s, null);
-        l68Var.a(t, null);
-        l68Var.a(u, null);
-        l68Var.a(v, null);
-        l68Var.a(w, null);
-        l68Var.a(x, null);
-        l68Var.a(y, m9fVar.d);
-        l68Var.a(z, null);
-        l68Var.a(A, null);
-        l68Var.a(B, null);
-        l68Var.a(C, null);
-        l68Var.a(D, null);
-        l68Var.a(E, null);
-        l68Var.a(F, null);
-        l68Var.a(G, null);
-        l68Var.a(H, null);
-        l68Var.a(I, null);
-        l68Var.a(J, null);
-        l68Var.a(K, null);
-        l68Var.a(L, null);
-        l68Var.a(M, null);
-        l68Var.a(N, null);
-        l68Var.a(O, null);
-        l68Var.a(P, null);
-        l68Var.a(Q, null);
-        l68Var.a(R, null);
-        l68Var.a(S, null);
-        l68Var.a(T, null);
-        l68Var.a(U, null);
-        l68Var.a(V, null);
-        l68Var.a(W, null);
-        l68Var.a(X, null);
-        l68Var.a(Y, null);
-        l68Var.a(Z, null);
-        l68Var.a(a0, null);
-        l68Var.a(b0, null);
-        l68Var.a(c0, null);
-        l68Var.a(d0, null);
-        l68Var.a(e0, null);
-        l68Var.a(f0, null);
-        l68Var.a(g0, null);
-        l68Var.a(h0, null);
-        l68Var.a(i0, null);
-        l68Var.a(j0, null);
-        l68Var.a(k0, null);
-        l68Var.a(l0, null);
-        l68Var.a(m0, null);
-        l68Var.a(n0, null);
-        l68Var.a(o0, null);
-        l68Var.a(p0, null);
-        l68Var.a(q0, null);
-        l68Var.a(r0, null);
-        l68Var.a(s0, null);
-        l68Var.a(t0, null);
-        l68Var.a(u0, null);
-        l68Var.a(v0, null);
-        l68Var.a(w0, null);
-        l68Var.a(x0, null);
-        l68Var.a(y0, null);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class tle {
+    public static final LinkedHashSet l = new LinkedHashSet();
+    public final mr8 a;
+    public jrb b;
+    public String c;
+    public boolean d;
+    public ff1 e;
+    public de8 f;
+    public ArrayList g;
+    public grb h;
+    public boolean i;
+    public float j;
+    public final d3b k = new d3b(this, (byte) 13);
+
+    public tle(mr8 mr8Var) {
+        this.a = mr8Var;
+    }
+
+    public static String a(int i, vh7 vh7Var) {
+        if (vh7Var == null || vh7Var.k == null) {
+            return null;
+        }
+        return i + "|" + vh7.E0(vh7Var.k) + "|" + vh7Var.i1();
+    }
+
+    public static String b(vh7 vh7Var, long j) {
+        if (!d(vh7Var, j)) {
+            return null;
+        }
+        String str = vh7Var.k.videoSpeechLanguage;
+        String str2 = j + "|" + kq7.g1().getInt("videoCaptionsEpoch", 0) + "|";
+        if (str == null || !str.startsWith(str2)) {
+            return null;
+        }
+        return str.substring(str2.length());
+    }
+
+    public static boolean c() {
+        SharedPreferences g1 = kq7.g1();
+        return !g1.getBoolean("asr_video_captions_explicit", false) || g1.getBoolean("asr_video_captions", false);
+    }
+
+    public static boolean d(vh7 vh7Var, long j) {
+        return (vh7Var == null || vh7Var.k == null || j == 0 || vh7Var.i1() <= 0 || vh7Var.r1) ? false : true;
+    }
+
+    public static void e(int i, vh7 vh7Var, long j, String str) {
+        if (d(vh7Var, j)) {
+            String str2 = j + "|" + kq7.g1().getInt("videoCaptionsEpoch", 0) + "|" + str;
+            if (str2.equals(vh7Var.k.videoSpeechLanguage)) {
+                return;
+            }
+            vh7Var.k.videoSpeechLanguage = str2;
+            at7.b0(i).d2(vh7.E0(vh7Var.k), vh7Var.k);
+        }
+    }
+
+    public static void g(boolean z) {
+        kq7.g1().edit().putBoolean("asr_video_captions", z).putBoolean("asr_video_captions_explicit", true).apply();
+        if (z) {
+            return;
+        }
+        l.clear();
+        nb2.d();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:43:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x00b0  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x00c9  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void f(int i, hrb hrbVar, vh7 vh7Var) {
+        boolean z;
+        sle sleVar;
+        boolean contains;
+        hrb hrbVar2 = (hrbVar == null || DictationAsr.U(i)) ? hrbVar : null;
+        String k = hrbVar2 == null ? null : hrbVar2.k();
+        if (TextUtils.equals(k, this.c)) {
+            return;
+        }
+        i();
+        jrb jrbVar = this.b;
+        if (jrbVar != null) {
+            jrbVar.e();
+            this.b = null;
+        }
+        this.c = k;
+        if (hrbVar2 != null) {
+            jrb[] jrbVarArr = new jrb[1];
+            long j = (vh7Var == null || vh7Var.I0() == null) ? 0L : vh7Var.I0().id;
+            if (!kq7.g1().getBoolean("asr_video_captions", false)) {
+                if (c()) {
+                    String a = a(i, vh7Var);
+                    if (a == null) {
+                        contains = false;
+                    } else {
+                        LinkedHashSet linkedHashSet = l;
+                        synchronized (linkedHashSet) {
+                            contains = linkedHashSet.contains(a);
+                        }
+                    }
+                    if (contains) {
+                    }
+                }
+                z = false;
+                jrb jrbVar2 = new jrb(hrbVar2, new ryb((Object) this.a, (byte) 24), b(vh7Var, j), new kb2(i, vh7Var, j, (byte) 1), new jbe((Object) this, (Object) jrbVarArr, z, (byte) 3));
+                this.b = jrbVar2;
+                jrbVarArr[0] = jrbVar2;
+                jrbVar2.d = 1;
+                if (vh7Var != null) {
+                    jrbVar2.g = DictationAsr.y(i, vh7.E0(vh7Var.k), vh7Var);
+                }
+                sleVar = d(vh7Var, j) ? new sle(at7.b0(i), vh7.E0(vh7Var.k), vh7Var.i1(), j) : null;
+                if (sleVar != null) {
+                    this.b.s(sleVar);
+                }
+            }
+            z = true;
+            jrb jrbVar22 = new jrb(hrbVar2, new ryb((Object) this.a, (byte) 24), b(vh7Var, j), new kb2(i, vh7Var, j, (byte) 1), new jbe((Object) this, (Object) jrbVarArr, z, (byte) 3));
+            this.b = jrbVar22;
+            jrbVarArr[0] = jrbVar22;
+            jrbVar22.d = 1;
+            if (vh7Var != null) {
+            }
+            if (d(vh7Var, j)) {
+            }
+            if (sleVar != null) {
+            }
+        }
+        this.a.a();
+    }
+
+    public final void h() {
+        jrb jrbVar;
+        PhotoViewer photoViewer = this.a.a;
+        if (this.d || (jrbVar = this.b) == null || jrbVar.f == null) {
+            return;
+        }
+        this.d = true;
+        de8 de8Var = this.f;
+        if (de8Var == null) {
+            de8 de8Var2 = new de8(photoViewer.i0.getContext(), (byte) 1);
+            this.f = de8Var2;
+            de8Var2.setEnabled(false);
+            this.f.setFocusable(false);
+            this.f.setClickable(false);
+            this.f.setBackgroundColor(0);
+            this.f.setTextSize(1, 16.0f);
+            this.f.setTypeface(an.o());
+            this.f.setGravity(17);
+            this.f.setTextAlignment(4);
+            this.f.setHorizontallyScrolling(false);
+            this.f.setMaxLines(3);
+            this.f.setBreakStrategy(2);
+            this.f.setHyphenationFrequency(0);
+            this.f.setPadding(an.M(7.0f), an.M(7.0f), an.M(7.0f), an.M(7.0f));
+            this.f.setFrameColor(2130706432);
+            this.f.setTextColor(-1);
+            this.f.setTallFrame(true);
+            this.f.setAlpha(0.0f);
+            this.f.setImportantForAccessibility(2);
+            ut8 ut8Var = photoViewer.i0;
+            de8 de8Var3 = this.f;
+            eu8 eu8Var = photoViewer.l3;
+            ut8Var.addView(de8Var3, eu8Var != null ? ut8Var.indexOfChild(eu8Var) : -1, tzg.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
+        } else if (de8Var.getParent() == null) {
+            ut8 ut8Var2 = photoViewer.i0;
+            de8 de8Var4 = this.f;
+            eu8 eu8Var2 = photoViewer.l3;
+            ut8Var2.addView(de8Var4, eu8Var2 != null ? ut8Var2.indexOfChild(eu8Var2) : -1, tzg.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
+        }
+        jrb jrbVar2 = this.b;
+        this.j = 0.0f;
+        k();
+        Context context = this.f.getContext();
+        ut8 ut8Var3 = photoViewer.i0;
+        krd krdVar = photoViewer.z2;
+        t63 t63Var = jrbVar2.f;
+        ff1 ff1Var = new ff1(context, ut8Var3, krdVar, t63Var == null ? "" : nt3.t(t63Var.o()), new mge(this, jrbVar2, (byte) 15));
+        this.e = ff1Var;
+        jrbVar2.t(0L, 0L, new sh8((Object) this, (Object) ff1Var, (Object) jrbVar2, (byte) 21));
+        de8 de8Var5 = this.f;
+        d3b d3bVar = this.k;
+        de8Var5.removeCallbacks(d3bVar);
+        this.f.postOnAnimation(d3bVar);
+    }
+
+    public final void i() {
+        jrb jrbVar = this.b;
+        if (jrbVar != null) {
+            jrbVar.u();
+        }
+        ff1 ff1Var = this.e;
+        if (ff1Var != null) {
+            ff1Var.e();
+            this.e = null;
+        }
+        this.d = false;
+        this.g = null;
+        this.h = null;
+        de8 de8Var = this.f;
+        if (de8Var != null) {
+            de8Var.removeCallbacks(this.k);
+            this.f.animate().cancel();
+            this.f.setAlpha(0.0f);
+            this.i = false;
+        }
+    }
+
+    public final void j() {
+        jrb jrbVar = this.b;
+        if (jrbVar == null || jrbVar.f == null) {
+            return;
+        }
+        if (this.d) {
+            g(false);
+            i();
+        } else {
+            g(true);
+            h();
+        }
+        this.a.a();
+    }
+
+    public final void k() {
+        PhotoViewer photoViewer = this.a.a;
+        float min = (Math.min((photoViewer.i0.getWidth() > 0 ? photoViewer.i0.getWidth() : an.q.x) - an.M(32.0f), an.M(460.0f)) - this.f.getPaddingLeft()) - this.f.getPaddingRight();
+        if (min == this.j || min <= 0.0f) {
+            return;
+        }
+        this.j = min;
+        this.f.setMaxWidth(this.f.getPaddingRight() + this.f.getPaddingLeft() + ((int) Math.ceil(min)));
+        TextPaint textPaint = new TextPaint(this.f.getPaint());
+        jrb jrbVar = this.b;
+        if (jrbVar != null) {
+            jrbVar.r(new cf1(textPaint, (byte) 2), min * 0.96f, 2);
+        }
     }
 }

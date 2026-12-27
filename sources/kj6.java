@@ -1,65 +1,79 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kj6 extends TLObject {
-    public static final /* synthetic */ int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.WebPage d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+public abstract class kj6 extends i5b {
+    public final mj6 R0;
+    public final Paint S0;
+    public qj6 T0;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.e = (readInt32 & 8) != 0;
-        this.f = (readInt32 & 16) != 0;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public kj6(Context context) {
+        super(context);
+        this.R0 = new mj6(this);
+        this.S0 = new Paint(1);
+    }
+
+    private int getLinkColor() {
+        return gr2.p(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    }
+
+    @Override // i5b, android.view.View
+    public void onDraw(Canvas canvas) {
+        if (isClickable()) {
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
+            int linkColor = getLinkColor();
+            Paint paint = this.S0;
+            paint.setColor(linkColor);
+            canvas.drawRoundRect(rectF, an.M(4.0f), an.M(4.0f), paint);
         }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
+        super.onDraw(canvas);
+        if (isClickable() && this.R0.g(canvas)) {
+            invalidate();
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625858389);
-        TLRPC.WebPage webPage = this.d;
-        int i = this.a;
-        this.a = webPage != null ? i | 1 : i & (-2);
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i2 = this.a;
-        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.e ? i3 | 8 : i3 & (-9);
-        this.a = i4;
-        int i5 = this.f ? i4 | 16 : i4 & (-17);
-        this.a = i5;
-        outputSerializedData.writeInt32(i5);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
+    @Override // i5b, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isClickable()) {
+            return super.onTouchEvent(motionEvent);
         }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
+        mj6 mj6Var = this.R0;
+        if (mj6Var != null) {
+            if (motionEvent.getAction() == 0) {
+                qj6 qj6Var = new qj6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
+                qj6Var.d(getLinkColor());
+                this.T0 = qj6Var;
+                mj6Var.a(qj6Var, null);
+                fj6 b = this.T0.b();
+                b.e(null, 0, 0.0f, 0.0f);
+                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
+                an.i3(new hc6(this, qj6Var, (byte) 16), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                mj6Var.e(true);
+                if (this.T0 != null) {
+                    performClick();
+                }
+                this.T0 = null;
+                return true;
+            }
+            if (motionEvent.getAction() == 3) {
+                mj6Var.e(true);
+                this.T0 = null;
+                return true;
+            }
         }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
-        }
+        return this.T0 != null || super.onTouchEvent(motionEvent);
     }
 }

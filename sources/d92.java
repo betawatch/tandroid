@@ -1,32 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.lang.ref.WeakReference;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class d92 extends ci6 {
-    public final /* synthetic */ u52 r;
+public final class d92 implements r35 {
+    public final WeakReference a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d92(u52 u52Var, Context context) {
-        super(context);
-        this.r = u52Var;
+    public d92(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
     }
 
-    @Override // ci6
-    public final int k(int i, View view) {
-        int topScrollOffset;
-        int k = super.k(i, view);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
-        int paddingTop = chatAttachAlertPhotoLayout.T.getPaddingTop();
-        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-        return k - (paddingTop - topScrollOffset);
-    }
-
-    @Override // ci6
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // r35
+    public final void a(o35 o35Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            s35.a().c(this);
+            return;
+        }
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        if (chatAttachAlertPhotoLayout.V != null) {
+            if (o35Var == chatAttachAlertPhotoLayout.r1 && chatAttachAlertPhotoLayout.s1 == null) {
+                return;
+            }
+            chatAttachAlertPhotoLayout.s1 = o35Var;
+            an.r(chatAttachAlertPhotoLayout.t1);
+            chatAttachAlertPhotoLayout.i0();
+        }
     }
 }

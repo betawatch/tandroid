@@ -1,53 +1,33 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class csc extends URLSpan {
-    public final boolean a;
-    public final v5c b;
-    public TLObject c;
-    public String d;
+public final class csc extends TLMethod {
+    public long bot_id;
+    public String public_key;
+    public String scope;
 
-    public csc(String str, v5c v5cVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = v5cVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.authorizationForm.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public void onClick(View view) {
-        String url = getURL();
-        if (!url.startsWith("@")) {
-            k31.u(view.getContext(), url);
-        } else {
-            k31.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getAuthorizationForm";
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        v5c v5cVar = this.b;
-        if (v5cVar != null) {
-            v5cVar.a(textPaint);
-        }
-        textPaint.setUnderlineText(i == color && !this.a);
-    }
-
-    public csc(String str, int i) {
-        this(str, (v5c) null);
-        this.a = true;
-    }
-
-    public csc(String str) {
-        this(str, (v5c) null);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1456907910);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.scope);
+        outputSerializedData.writeString(this.public_key);
     }
 }

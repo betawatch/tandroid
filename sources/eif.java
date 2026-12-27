@@ -1,35 +1,21 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class eif {
-    public static final oif a = new oif();
-    public static final cjf b = new cjf();
+public final class eif {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    public abstract void a(sef sefVar, sef sefVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) nrf.l(obj, j);
-        if (list instanceof jif) {
-            unmodifiableList = ((jif) list).zze();
-        } else {
-            if (oif.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof dnf) && (list instanceof pgf)) {
-                pgf pgfVar = (pgf) list;
-                if (pgfVar.zza()) {
-                    pgfVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        nrf.d(j, obj, unmodifiableList);
+    public eif(o20 o20Var) {
+        this.e = o20Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

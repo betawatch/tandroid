@@ -1,35 +1,9 @@
 // default package
 
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class gu2 {
-    public static final eu2 a = new eu2();
-    public static final fu2 b = new fu2(-1);
-    public static final fu2 c = new fu2(1);
-
-    public gu2 a(int i, int i2) {
-        return eu2.g(Integer.compare(i, i2));
-    }
-
-    public gu2 b(long j, long j2) {
-        return eu2.g(Long.compare(j, j2));
-    }
-
-    public gu2 c(Object obj, Object obj2, Comparator comparator) {
-        return eu2.g(comparator.compare(obj, obj2));
-    }
-
-    public gu2 d(boolean z, boolean z2) {
-        return eu2.g(Boolean.compare(z, z2));
-    }
-
-    public gu2 e(boolean z, boolean z2) {
-        return eu2.g(Boolean.compare(z2, z));
-    }
-
-    public int f() {
-        return 0;
+public final class gu2 extends n86 implements fu2 {
+    public final boolean P(Throwable th) {
+        return B(new ju2(th, false));
     }
 }

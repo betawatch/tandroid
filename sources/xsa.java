@@ -1,24 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xsa extends w13 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ ysa b;
-    public int c;
+public final class xsa {
+    public final String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xsa(ysa ysaVar, w13 w13Var) {
-        super(w13Var);
-        this.b = ysaVar;
+    public xsa(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof xsa) && i46.a(this.a, ((xsa) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

@@ -1,24 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ia0 implements k68 {
-    public static final ia0 a = new ia0();
-    public static final hj4 b = hj4.c("rolloutId");
-    public static final hj4 c = hj4.c("parameterKey");
-    public static final hj4 d = hj4.c("parameterValue");
-    public static final hj4 e = hj4.c("variantId");
-    public static final hj4 f = hj4.c("templateVersion");
+import android.os.Build;
 
-    @Override // la4
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ia0 implements t68 {
+    public static final ia0 a = new ia0();
+    public static final cj4 b = cj4.c("packageName");
+    public static final cj4 c = cj4.c("versionName");
+    public static final cj4 d = cj4.c("appBuildVersion");
+    public static final cj4 e = cj4.c("deviceManufacturer");
+    public static final cj4 f = cj4.c("currentProcessDetails");
+    public static final cj4 g = cj4.c("appProcessDetails");
+
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        l3a l3aVar = (l3a) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, ((ed0) l3aVar).b);
-        ed0 ed0Var = (ed0) l3aVar;
-        l68Var.a(c, ed0Var.c);
-        l68Var.a(d, ed0Var.d);
-        l68Var.a(e, ed0Var.e);
-        l68Var.g(f, ed0Var.f);
+        rl rlVar = (rl) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, rlVar.a);
+        u68Var.a(c, rlVar.b);
+        u68Var.a(d, rlVar.c);
+        u68Var.a(e, Build.MANUFACTURER);
+        u68Var.a(f, rlVar.d);
+        u68Var.a(g, rlVar.e);
     }
 }

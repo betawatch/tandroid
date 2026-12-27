@@ -1,40 +1,53 @@
 // default package
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class f2b implements Callable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class f2b extends b0c implements m15 {
+    public boolean a;
+    public /* synthetic */ dv4 b;
+    public /* synthetic */ Throwable c;
+    public final /* synthetic */ k2b d;
 
-    public /* synthetic */ f2b(wt7 wt7Var, t26 t26Var) {
-        this.b = wt7Var;
-        this.c = t26Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f2b(k2b k2bVar, p13 p13Var) {
+        super(3, p13Var);
+        this.d = k2bVar;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return (h2b) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
-            default:
-                int i = nqf.a;
-                ntf.N1();
-                int i2 = jtf.a;
-                ntf.N1();
-                int i3 = nqf.a;
-                return ((wt7) obj2).b.u((t26) obj);
+    @Override // m15
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        f2b f2bVar = new f2b(this.d, (p13) obj3);
+        f2bVar.b = (dv4) obj;
+        f2bVar.c = (Throwable) obj2;
+        return f2bVar.invokeSuspend(rde.a);
+    }
+
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        boolean z = this.a;
+        if (!z) {
+            q5h.b(obj);
+            dv4 dv4Var = this.b;
+            Throwable th = this.c;
+            gsa a = this.d.b.a(null);
+            csa csaVar = new csa(a, null, null);
+            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
+            this.b = null;
+            this.a = true;
+            Object c = dv4Var.c(csaVar, this);
+            l23 l23Var = l23.a;
+            if (c == l23Var) {
+                return l23Var;
+            }
+        } else {
+            if (!z) {
+                dld.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            q5h.b(obj);
         }
-    }
-
-    public f2b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
+        return rde.a;
     }
 }

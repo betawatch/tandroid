@@ -1,24 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class r4b extends ndc {
-    public final short c;
-    public final short d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r4b implements xj6, o7 {
+    public final /* synthetic */ t4b a;
 
-    public r4b(ndc ndcVar, int i, int i2) {
-        super(ndcVar);
-        this.c = (short) i;
-        this.d = (short) i2;
+    public /* synthetic */ r4b(t4b t4bVar) {
+        this.a = t4bVar;
     }
 
-    @Override // ndc
-    public final void a(lm0 lm0Var, byte[] bArr) {
-        lm0Var.b(this.c, this.d);
+    @Override // xj6
+    public final void A() {
+        t4b t4bVar = this.a;
+        t4bVar.d();
+        t4bVar.a.invalidate();
     }
 
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    @Override // xj6
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // xj6
+    public final boolean i(float f) {
+        return false;
+    }
+
+    @Override // o7
+    public final void l(int i) {
+        d6 d6Var = this.a.a.n0;
+        if (d6Var != null) {
+            d6Var.b(i);
+        }
+    }
+
+    @Override // xj6
+    public final void a() {
+    }
+
+    @Override // xj6
+    public final void k() {
+    }
+
+    @Override // xj6
+    public final void g(boolean z) {
     }
 }

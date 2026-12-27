@@ -1,81 +1,38 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mc2 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tc2 b;
+public final class mc2 extends ao {
+    public final Bitmap a;
 
-    public /* synthetic */ mc2(tc2 tc2Var, byte b) {
-        this.a = b;
-        this.b = tc2Var;
+    public mc2(nc2 nc2Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(an.M(24.0f), an.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = nc2Var.getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
+        mutate.setBounds(0, 0, an.M(24.0f), an.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        a4c a4cVar;
-        byte b = this.a;
-        tc2 tc2Var = this.b;
-        switch (b) {
-            case 0:
-                tc2Var.a0 = (TL_stories.TL_premium_boostsStatus) obj;
-                if (!tc2Var.L.keySet().equals(tc2Var.N.keySet())) {
-                    tc2Var.l0(false);
-                    break;
-                }
-                break;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                lc2 lc2Var = tc2Var.e0;
-                if (!tc2Var.n0()) {
-                    int editTextSelectionEnd = tc2Var.h.getEditTextSelectionEnd();
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tc2Var.h.getText());
-                    for (co coVar : (co[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), co.class)) {
-                        if (spannableStringBuilder.getSpanEnd(coVar) == editTextSelectionEnd) {
-                            tc2Var.L.remove(Long.valueOf(coVar.documentId));
-                            tc2Var.M.remove(Long.valueOf(coVar.documentId));
-                            tc2Var.b.z(Long.valueOf(coVar.documentId));
-                            if (coVar.documentId == -1 && (a4cVar = tc2Var.r) != null) {
-                                a4cVar.setChecked(false);
-                                tc2Var.h.setMaxLength(tc2Var.R);
-                            }
-                            if (bool.booleanValue()) {
-                                tc2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
-                                cn.r(lc2Var);
-                                cn.h3(lc2Var, 350L);
-                                break;
-                            } else {
-                                coVar.setRemoved(new gs7((Object) tc2Var, (Object) coVar, editTextSelectionEnd, (byte) 17));
-                                tc2Var.j0(coVar);
-                                tc2Var.l0(false);
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (!tc2Var.isFinishing()) {
-                    tc2Var.s.setLoading(false);
-                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
-                        tc2Var.finishFragment();
-                        break;
-                    } else {
-                        cn.h3(new a12(tc2Var, tL_error, (byte) 23), tc2Var.a0 == null ? 200L : 0L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                tc2Var.Y = ((Integer) obj).intValue();
-                break;
-        }
+    @Override // ao, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - an.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + an.M(12.0f), an.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
+    }
+
+    @Override // ao, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

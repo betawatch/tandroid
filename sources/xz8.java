@@ -1,54 +1,45 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class xz8 implements rz8 {
-    public static final tz8 a;
-    public static final /* synthetic */ xz8[] b;
+import android.view.View;
+import android.widget.RelativeLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PopupNotificationActivity;
 
-    static {
-        tz8 tz8Var = new tz8();
-        a = tz8Var;
-        b = new xz8[]{tz8Var, new xz8() { // from class: uz8
-            @Override // rz8
-            public final boolean apply(Object obj) {
-                return false;
-            }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xz8 extends RelativeLayout {
+    public final /* synthetic */ PopupNotificationActivity a;
 
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.alwaysFalse()";
-            }
-        }, new xz8() { // from class: vz8
-            @Override // rz8
-            public final boolean apply(Object obj) {
-                return obj == null;
-            }
-
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.isNull()";
-            }
-        }, new xz8() { // from class: wz8
-            @Override // rz8
-            public final boolean apply(Object obj) {
-                return obj != null;
-            }
-
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.notNull()";
-            }
-        }};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xz8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
+        super(popupNotificationActivity2);
+        this.a = popupNotificationActivity;
     }
 
-    public static xz8 valueOf(String str) {
-        return (xz8) Enum.valueOf(xz8.class, str);
+    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTag() instanceof String) {
+                int left = childAt.getLeft();
+                PopupNotificationActivity popupNotificationActivity = this.a;
+                childAt.layout(left, an.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
+            }
+        }
     }
 
-    public static xz8[] values() {
-        return (xz8[]) b.clone();
+    @Override // android.widget.RelativeLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
+        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getTag() instanceof String) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - an.M(3.0f), TLObject.FLAG_30));
+            }
+        }
     }
 }

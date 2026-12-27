@@ -1,15 +1,9 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class dvb extends av5 {
-    public final /* synthetic */ nvb V0;
+public interface dvb {
+    hvb b(long j);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dvb(nvb nvbVar, int i, Context context, nvb nvbVar2, ab3 ab3Var) {
-        super(i, context, nvbVar2, ab3Var);
-        this.V0 = nvbVar;
-    }
+    void i(long j, l6a l6aVar);
 }

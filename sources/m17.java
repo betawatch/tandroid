@@ -1,23 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class m17 {
-    public final String a;
-    public final lq4 b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public m17(String str, long j, long j2, long j3, lq4 lq4Var) {
-        this.b = lq4Var;
-        this.a = str;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class m17 {
+    public l17 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public vh7 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public v17 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public sje s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
+
+    public abstract String a();
+
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
+        }
+        sje sjeVar = this.s;
+        if (sjeVar != null && (sjeVar.u || sjeVar.a > 0 || sjeVar.b > 0)) {
+            return true;
+        }
+        l17 l17Var = this.A;
+        return ((l17Var == null || l17Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
+    }
+
+    public final boolean c() {
+        Boolean bool = this.z;
+        return bool == null ? pxa.d1 : bool.booleanValue();
+    }
+
+    public boolean d() {
+        return (this instanceof t17) && ((t17) this).d();
+    }
+
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

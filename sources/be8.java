@@ -1,43 +1,31 @@
 // default package
 
-import java.io.IOException;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public class be8 extends IOException {
-    public final boolean a;
-    public final byte b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class be8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ce8 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public be8(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
+    public /* synthetic */ be8(ce8 ce8Var, byte b) {
+        this.a = b;
+        this.b = ce8Var;
     }
 
-    public static be8 a(String str, Exception exc) {
-        return new be8(str, exc, true, 1);
-    }
-
-    public static be8 b(String str, Exception exc) {
-        return new be8(str, exc, true, 4);
-    }
-
-    public static be8 c(String str) {
-        return new be8(str, null, true, 8);
-    }
-
-    public static be8 d(String str) {
-        return new be8(str, null, false, 1);
-    }
-
-    @Override // java.lang.Throwable
-    public String getMessage() {
-        String message = super.getMessage();
-        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return bxb.j(sb, this.b, "}");
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ce8 ce8Var = this.b;
+        switch (b) {
+            case 0:
+                ce8Var.K = null;
+                ce8Var.f.f(new s28(this, (byte) 9));
+                break;
+            default:
+                ce8Var.f.f(new s28(this, (byte) 10));
+                break;
+        }
     }
 }

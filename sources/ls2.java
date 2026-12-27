@@ -1,38 +1,104 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import java.io.Serializable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ls2 implements axc, bxc, a78, hs7 {
-    public final /* synthetic */ os2 a;
+public final class ls2 extends FrameLayout implements hrd {
+    public final krd a;
+    public final vg0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public /* synthetic */ ls2(os2 os2Var) {
-        this.a = os2Var;
+    public ls2(Context context, krd krdVar) {
+        super(context);
+        this.a = krdVar;
+        vg0 vg0Var = new vg0(context);
+        this.b = vg0Var;
+        vg0Var.setRoundRadius(an.M(9.0f));
+        addView(vg0Var, tzg.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(an.o());
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, tzg.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, tzg.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, tzg.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_inputarrow);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, tzg.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // bxc
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.k0(yrcVar, view));
+    public final void a(int i, TLRPC.Chat chat) {
+        if (chat == null) {
+            return;
+        }
+        TLRPC.ChatFull P0 = kq7.w1(i).P0(chat.id);
+        setTitle(dm3.t(chat));
+        setSubtitle(qo6.G(P0 != null ? P0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new je0(chat));
     }
 
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((yrc) obj);
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.t6));
+        hashSet.add(Integer.valueOf(ord.A6));
     }
 
-    @Override // hs7
-    public final void p(boolean z) {
-        os2 os2Var = this.a;
-        os2Var.finishFragment();
-        os2Var.getNotificationCenter().k(v28.L2, Long.valueOf(-os2Var.c), null, os2Var.M, Boolean.valueOf(z));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable drawable = ord.P0;
+        vg0 vg0Var = this.b;
+        sx3.a(canvas, drawable, (vg0Var.getWidth() / 2.0f) + vg0Var.getLeft(), (vg0Var.getHeight() / 2.0f) + vg0Var.getTop(), vg0Var.getHeight());
+        super.dispatchDraw(canvas);
     }
 
-    @Override // a78
-    public final ipd z1(View view, ipd ipdVar) {
-        x26 f = ipdVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return ipd.b;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(60.0f), TLObject.FLAG_30));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        int i = ord.t6;
+        krd krdVar = this.a;
+        this.e.setColorFilter(ord.u0(i, krdVar));
+        this.c.setTextColor(ord.u0(ord.A6, krdVar));
+        this.d.setTextColor(ord.u0(i, krdVar));
     }
 }

@@ -1,11 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class a2c {
-    public int a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public a2c(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class a2c extends TLObject {
+    public static a2c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (a2c) TLObject.TLdeserialize("ChannelLocation", i != -1078612597 ? i != 547062491 ? null : new b2c() : new c2c(), inputSerializedData, i, z);
     }
 }

@@ -1,51 +1,16 @@
 // default package
 
-import java.util.UUID;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tb4 implements dy3 {
-    public final cy3 a;
+public final class tb4 {
+    public final ke9 a;
 
-    public tb4(cy3 cy3Var) {
-        this.a = cy3Var;
+    public tb4(ke9 ke9Var) {
+        ke9Var.getClass();
+        this.a = ke9Var;
     }
 
-    @Override // dy3
-    public final UUID a() {
-        return p81.b;
-    }
-
-    @Override // dy3
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // dy3
-    public final int e() {
-        return 1;
-    }
-
-    @Override // dy3
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override // dy3
-    public final cy3 g() {
-        return this.a;
-    }
-
-    @Override // dy3
-    public final t05 h() {
-        return null;
-    }
-
-    @Override // dy3
-    public final void c(gy3 gy3Var) {
-    }
-
-    @Override // dy3
-    public final void d(gy3 gy3Var) {
+    public final void a(isa isaVar) {
+        ((q9e) ((p9e) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new la4("json"), new bv3(this, (byte) 15)).a(hc0.a(isaVar), new zwd((byte) 8));
     }
 }

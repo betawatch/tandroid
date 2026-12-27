@@ -1,81 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class go8 extends FrameLayout {
-    public final TextView a;
-    public final LinearLayout b;
-    public View.OnClickListener c;
-    public int d;
-    public final int[] e;
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public Switch d;
+    public boolean e;
 
-    public go8(Context context) {
-        super(context);
-        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setGravity(5);
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, eff.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        for (int i = 0; i < this.e.length; i++) {
-            RadioButton radioButton = new RadioButton(context);
-            radioButton.setSize(cn.M(20.0f));
-            radioButton.setTag(Integer.valueOf(i));
-            this.b.addView(radioButton, eff.l(1.0f / this.e.length, 0, -1));
-            radioButton.setOnClickListener(new tw6(this, (byte) 18));
-        }
-        addView(this.b, eff.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
-    }
-
-    public final void a(int i, String str) {
-        this.d = i;
-        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        LinearLayout linearLayout = this.b;
-        int childCount = linearLayout.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (childAt instanceof RadioButton) {
-                RadioButton radioButton = (RadioButton) childAt;
-                int intValue = ((Integer) radioButton.getTag()).intValue();
-                int[] iArr = this.e;
-                radioButton.a(this.d == iArr[intValue], z);
-                int i2 = intValue == 0 ? -1 : iArr[intValue];
-                radioButton.b(i2, i2);
-            }
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        Switch r0 = this.d;
+        if (r0 != null) {
+            r0.invalidate();
         }
     }
 
-    public int getCurrentColor() {
-        return this.d;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(qo6.a0 ? 0.0f : an.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(70.0f) : 0), getMeasuredHeight() - 1, ord.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = an.M(13.0f) + this.a.getMeasuredHeight();
+        TextView textView = this.b;
+        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30));
+        TextView textView = this.a;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        TextView textView2 = this.b;
+        measureChildWithMargins(textView2, i, 0, i2, 0);
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        Switch r7 = this.d;
+        if (r7 != null) {
+            measureChildWithMargins(r7, i, 0, i2, 0);
+        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), qz6.d(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), an.M(64.0f)) + (this.e ? 1 : 0));
     }
 
-    @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.c = onClickListener;
+    public void setChecked(boolean z) {
+        Switch r1 = this.d;
+        if (r1 != null) {
+            r1.c(z, true);
+        }
     }
 }

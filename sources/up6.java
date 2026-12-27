@@ -1,36 +1,50 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class up6 extends a1b {
-    public final /* synthetic */ bq6 n2;
+public final class up6 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final /* synthetic */ xp6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public up6(bq6 bq6Var, Context context, s0b s0bVar, bq6 bq6Var2, tp6 tp6Var, z6c z6cVar) {
-        super(context, 0L, s0bVar, 0, null, null, null, 8, 0, bq6Var2, tp6Var, 0, z6cVar, null);
-        this.n2 = bq6Var;
+    public up6(xp6 xp6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = xp6Var;
+        this.a = surfaceTextureListener;
     }
 
-    @Override // a1b
-    public final boolean I() {
-        return true;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+        }
     }
 
-    @Override // a1b
-    public final int O0() {
-        return 32;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
     }
 
-    @Override // a1b
-    public final int f1() {
-        return 3;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
     }
 
-    @Override // a1b
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.n2.W0;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        ea5 ea5Var;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        ea5Var = ((e) this.b).glassEngine;
+        ea5Var.g();
     }
 }

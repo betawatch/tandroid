@@ -1,45 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class cc0 extends s43 {
-    public final dc0 a;
-    public final String b;
-    public final String c;
-    public final long d;
+import java.util.List;
 
-    public cc0(dc0 dc0Var, String str, String str2, long j) {
-        this.a = dc0Var;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class cc0 extends n43 {
+    public final List a;
+
+    public cc0(List list) {
+        this.a = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof s43)) {
+        if (!(obj instanceof n43)) {
             return false;
         }
-        cc0 cc0Var = (cc0) ((s43) obj);
-        return this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b) && this.c.equals(cc0Var.c) && this.d == cc0Var.d;
+        return this.a.equals(((cc0) ((n43) obj)).a);
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        long j = this.d;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
-        sb.append(this.a);
-        sb.append(", parameterKey=");
-        sb.append(this.b);
-        sb.append(", parameterValue=");
-        sb.append(this.c);
-        sb.append(", templateVersion=");
-        return jz6.q(sb, this.d, "}");
+        return "RolloutsState{rolloutAssignments=" + this.a + "}";
     }
 }

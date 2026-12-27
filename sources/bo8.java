@@ -1,89 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class bo8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public i06 c;
-    public ao8 d;
-    public boolean e;
-    public boolean f;
+public final class bo8 extends NestedScrollView {
+    public View c0;
+    public final /* synthetic */ io8 d0;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.L(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.M(-1, false);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(uo6.M0(2131751621, null));
-        this.actionBar.setActionBarMenuOnItemClick(new y46(this, (byte) 19));
-        this.actionBar.z().g(1, R.drawable.ic_ab_done, cn.M(56.0f), uo6.M0(2131751277, null));
-        ao8 ao8Var = new ao8(this, context);
-        this.d = ao8Var;
-        this.fragmentView = ao8Var;
-        ao8Var.K = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bo8(io8 io8Var, Activity activity) {
+        super(activity);
+        this.d0 = io8Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!bs1.t(string)) {
-                return false;
-            }
-            if (cn.S1()) {
-                max = cn.M(520.0f);
-            } else {
-                Point point = cn.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap H = sz5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
-            }
+    @Override // androidx.core.widget.NestedScrollView
+    public final int c(Rect rect) {
+        if (this.c0 == null || this.d0.m1.getTop() != getPaddingTop()) {
+            return 0;
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+        int c = super.c(rect);
+        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
+        return currentActionBarHeight > 0 ? g19.C(10.0f, currentActionBarHeight, c) : c;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.b = null;
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
+        this.c0 = view2;
+        super.requestChildFocus(view, view2);
     }
 }

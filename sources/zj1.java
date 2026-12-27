@@ -1,35 +1,30 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tlgen.TLMethod_premium_getBoostsStatus;
-import org.telegram.tlgen.TLMethod_premium_getMyBoosts;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zj1 {
-    public final cq7 a;
-    public final ConnectionsManager b;
+public final /* synthetic */ class zj1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uk1 b;
 
-    public zj1(int i) {
-        this.a = cq7.w1(i);
-        this.b = ConnectionsManager.getInstance(i);
+    public /* synthetic */ zj1(uk1 uk1Var, byte b) {
+        this.a = b;
+        this.b = uk1Var;
     }
 
-    public final void a(long j, cxc cxcVar) {
-        TLMethod_premium_getBoostsStatus tLMethod_premium_getBoostsStatus = new TLMethod_premium_getBoostsStatus();
-        tLMethod_premium_getBoostsStatus.peer = this.a.n1(j);
-        this.b.sendRequest(tLMethod_premium_getBoostsStatus, new wj1(cxcVar, (byte) 0));
-    }
-
-    public final void b(long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, cxc cxcVar) {
-        yj1 yj1Var = new yj1();
-        cq7 cq7Var = this.a;
-        cq7Var.C1(j);
-        yj1Var.j = j;
-        yj1Var.k = cq7Var.O0(Long.valueOf(-j));
-        se seVar = new se(yj1Var, tL_premium_boostsStatus, cxcVar, (byte) 7);
-        x0 x0Var = new x0(yj1Var, cxcVar, (byte) 15);
-        ConnectionsManager.getInstance(yuc.w0).sendRequest(new TLMethod_premium_getMyBoosts(), new dq0((cxc) x0Var, cq7.w1(yuc.w0), (cxc) seVar, (byte) 1));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uk1 uk1Var = this.b;
+        switch (b) {
+            case 0:
+                uk1Var.getClass();
+                sw2.v(null, 2131752184, x51.b0(uk1Var), R.raw.done, 36);
+                break;
+            default:
+                uk1Var.g1();
+                break;
+        }
     }
 }

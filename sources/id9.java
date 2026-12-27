@@ -1,107 +1,94 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.Button;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class id9 extends t3 implements RandomAccess {
-    public static final id9 d = new id9(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class id9 extends Button {
+    public final RectF a;
+    public final Paint b;
+    public boolean c;
+    public float d;
+    public long e;
+    public int f;
 
-    public id9(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
+    public id9(Context context) {
+        super(context);
+        setAllCaps(false);
+        setTextSize(1, 14.0f);
+        setTypeface(an.o());
+        setOutlineProvider(null);
+        vah.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
+        int M = an.M(60.0f);
+        setMinWidth(M);
+        setMinimumWidth(M);
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(2.0f));
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            to6.h(this.c, bxb.l(i, "Index:", ", Size:"));
-            return;
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
+            }
+            this.e = System.currentTimeMillis();
+            invalidate();
         }
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[hd9.g(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-            this.b = objArr2;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c || this.d != 0.0f) {
+            int measuredWidth = getMeasuredWidth() - an.M(11.0f);
+            float f = measuredWidth;
+            float M = an.M(3.0f);
+            float M2 = an.M(8.0f) + measuredWidth;
+            float M3 = an.M(11.0f);
+            RectF rectF = this.a;
+            rectF.set(f, M, M2, M3);
+            int min = Math.min(e38.d4, (int) (this.d * 255.0f));
+            Paint paint = this.b;
+            paint.setAlpha(min);
+            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
+                long j = currentTimeMillis - this.e;
+                int i = (int) (this.f + ((360 * j) / 2000.0f));
+                this.f = i - ((i / 360) * 360);
+                boolean z = this.c;
+                float f2 = this.d;
+                if (z) {
+                    if (f2 < 1.0f) {
+                        float f3 = (j / 200.0f) + f2;
+                        this.d = f3;
+                        if (f3 > 1.0f) {
+                            this.d = 1.0f;
+                        }
+                    }
+                } else if (f2 > 0.0f) {
+                    float f4 = f2 - (j / 200.0f);
+                    this.d = f4;
+                    if (f4 < 0.0f) {
+                        this.d = 0.0f;
+                    }
+                }
+            }
+            this.e = currentTimeMillis;
+            postInvalidateOnAnimation();
         }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
     }
 
-    public final void g(int i) {
-        if (i < 0 || i >= this.c) {
-            to6.h(this.c, bxb.l(i, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        g(i);
-        return this.b[i];
-    }
-
-    public final id9 h(int i) {
-        if (i >= this.c) {
-            return new id9(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        qe8.d();
-        return null;
-    }
-
-    @Override // t3, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+    public void setProgressColor(int i) {
+        this.b.setColor(i);
     }
 }

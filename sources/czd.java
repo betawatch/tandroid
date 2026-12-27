@@ -1,53 +1,38 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class czd extends myd {
-    public static final czd w = new czd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public czd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+public enum czd extends u0e {
+    public czd() {
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        oxf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // vqd
-    public final Object[] r() {
-        return this.r;
-    }
-
-    @Override // vqd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // vqd
-    public final int t() {
-        return this.s;
-    }
-
-    @Override // myd, vqd
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        zyd zydVar = u0e.V;
+        if (d == 0) {
+            eydVar.m(this);
+            eydVar.f((char) 65533);
+            eydVar.c = zydVar;
+            return;
+        }
+        if (d == '-') {
+            eydVar.f(d);
+            return;
+        }
+        if (d == '<') {
+            eydVar.f(d);
+            eydVar.c = u0e.Y;
+        } else if (d == '>') {
+            eydVar.f(d);
+            eydVar.c = u0e.f;
+        } else if (d != 65535) {
+            eydVar.f(d);
+            eydVar.c = zydVar;
+        } else {
+            eydVar.l(this);
+            eydVar.c = u0e.a;
+        }
     }
 }

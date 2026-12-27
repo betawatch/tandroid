@@ -1,105 +1,81 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class al5 implements al9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final /* synthetic */ ul5 c;
+public final class al5 implements d06 {
+    public float a;
+    public TLRPC.FileLocation b;
+    public TLRPC.FileLocation c;
+    public oz5 d;
+    public final long e;
+    public final /* synthetic */ pl5 f;
 
-    public al5(ul5 ul5Var) {
-        this.c = ul5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public al5(pl5 pl5Var, long j) {
+        this.f = pl5Var;
+        this.e = j;
     }
 
-    @Override // al9
+    @Override // d06
     public final boolean A() {
         return false;
     }
 
-    @Override // al9
-    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        Paint paint = this.b;
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
-        }
-        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
-            return;
-        }
-        ul5 ul5Var = this.c;
-        if (ul5Var.F4 != null) {
-            canvas.save();
-            if (f > 0.0f) {
-                this.a.rewind();
-                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                this.a.close();
-                canvas.clipPath(this.a);
-            } else {
-                canvas.clipRect(rectF);
+    @Override // d06
+    public final void L(float f) {
+        this.f.k1.O(this.d, f);
+        a(f);
+    }
+
+    public final void a(float f) {
+        this.a = f;
+        yk5 yk5Var = this.f.I1;
+        if (yk5Var != null) {
+            for (int i = 0; i < yk5Var.getChildCount(); i++) {
+                View childAt = yk5Var.getChildAt(i);
+                if (childAt instanceof do5) {
+                    do5 do5Var = (do5) childAt;
+                    if (do5Var.c()) {
+                        zn5 zn5Var = do5Var.y;
+                        zn5Var.setProgress(f);
+                        if (f < 1.0f) {
+                            an.Y3(zn5Var, true, 1.0f, true, true);
+                        } else {
+                            an.Y3(zn5Var, false, 1.0f, true, true);
+                        }
+                    }
+                }
             }
-            canvas.translate(-ul5Var.C1.getX(), -ul5Var.C1.getY());
-            float f4 = ul5Var.G4;
-            canvas.scale(f4, f4);
-            canvas.drawRenderNode(ul5Var.F4);
-            canvas.restore();
         }
     }
 
-    @Override // al9
-    public final boolean Q() {
+    @Override // d06
+    public final void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        an.h3(new al1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
+    }
+
+    @Override // d06
+    public final boolean g() {
         return true;
     }
 
-    @Override // al9
-    public final void y(View view, pl9 pl9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = pl9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = pl9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        ul5 ul5Var = this.c;
-        ul5Var.p1(tL_textWithEntities);
-        zj5 zj5Var = ul5Var.z1;
-        if (zj5Var.o()) {
-            zj5Var.k();
-        } else {
-            zj5Var.l();
-        }
-        ea3 reactionsWindow = ul5Var.C1.getReactionsWindow();
-        if (reactionsWindow == null || reactionsWindow.r) {
-            return;
-        }
-        ul5Var.C1.getReactionsWindow().e();
-        ul5Var.C1.k();
+    @Override // d06
+    public final zt8 getCloseIntoObject() {
+        return null;
     }
 
-    @Override // al9
-    public final boolean z() {
-        return false;
+    @Override // d06
+    public final String getInitialSearchString() {
+        return null;
     }
 
-    @Override // al9
-    public final void M() {
+    @Override // d06
+    public final void a0() {
+    }
+
+    @Override // d06
+    public final void U(boolean z, boolean z2) {
     }
 }

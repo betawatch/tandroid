@@ -1,55 +1,22 @@
 // default package
 
-import android.media.AudioDeviceInfo;
-import android.media.AudioRouting;
-import android.media.AudioTrack;
 import android.os.Handler;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z60 {
-    public final AudioTrack a;
-    public final bw6 b;
-    public final Handler c;
-    public x60 d;
+public final /* synthetic */ class z60 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Handler b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, x60] */
-    public z60(AudioTrack audioTrack, bw6 bw6Var) {
-        this.a = audioTrack;
-        this.b = bw6Var;
-        Handler r = swc.r(null);
-        this.c = r;
-        ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: x60
-            @Override // android.media.AudioRouting.OnRoutingChangedListener
-            public final void onRoutingChanged(final AudioRouting audioRouting) {
-                final z60 z60Var = z60.this;
-                if (z60Var.d == null) {
-                    return;
-                }
-                lg0.a().execute(new Runnable() { // from class: y60
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        z60.this.a(audioRouting);
-                    }
-                });
-            }
-        };
-        this.d = r0;
-        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, r);
+    public /* synthetic */ z60(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 
-    public final /* synthetic */ void a(AudioRouting audioRouting) {
-        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
-        if (routedDevice != null) {
-            this.c.post(new a30(this, routedDevice, (byte) 5));
-        }
-    }
-
-    public final void b() {
-        x60 x60Var = this.d;
-        x60Var.getClass();
-        this.a.removeOnRoutingChangedListener(x60Var);
-        this.d = null;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
     }
 }

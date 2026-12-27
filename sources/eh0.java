@@ -1,16 +1,30 @@
 // default package
 
-import android.os.Handler;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class eh0 {
-    public final Handler a;
-    public final lf3 b;
-    public boolean c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class eh0 extends nh6 {
+    public final krd q;
+    public final Paint r;
+    public int s;
 
-    public eh0(Handler handler, lf3 lf3Var) {
-        this.a = handler;
-        this.b = lf3Var;
+    public eh0(nn1 nn1Var, krd krdVar) {
+        super(nn1Var, false, null);
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = 0;
+        this.q = krdVar;
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
+    }
+
+    @Override // nh6
+    public final void a() {
+        super.a();
+        this.s = gr2.f(0.3f, ord.u0(ord.X5, this.q), this.m);
     }
 }

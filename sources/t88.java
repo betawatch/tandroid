@@ -1,43 +1,37 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t88 implements cxc {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.TL_textWithEntities d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ z6c f;
-    public final /* synthetic */ cxc g;
-    public final /* synthetic */ b61 h;
-    public final /* synthetic */ Runnable i;
-    public final /* synthetic */ Runnable j;
-    public final /* synthetic */ s69 k;
-    public final /* synthetic */ cab l;
+public final /* synthetic */ class t88 implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ krd d;
+    public final /* synthetic */ s88 e;
 
-    public /* synthetic */ t88(Context context, int i, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, z6c z6cVar, cxc cxcVar, b61 b61Var, Runnable runnable, Runnable runnable2, s69 s69Var, cab cabVar) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = tL_textWithEntities;
-        this.e = z;
-        this.f = z6cVar;
-        this.g = cxcVar;
-        this.h = b61Var;
-        this.i = runnable;
-        this.j = runnable2;
-        this.k = s69Var;
-        this.l = cabVar;
+    public /* synthetic */ t88(Context context, int i, krd krdVar, s88 s88Var, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = krdVar;
+        this.e = s88Var;
     }
 
-    @Override // cxc
+    @Override // qhe
     public final void a(Object obj) {
-        cab cabVar = this.l;
-        b98.d(this.a, this.b, (TL_stars.TL_starGiftUnique) obj, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, cabVar);
+        byte b = this.a;
+        s88 s88Var = this.e;
+        switch (b) {
+            case 0:
+                x51 j = s88Var.j();
+                u98.v(this.b, this.c, this.d, j, (String) obj, null);
+                break;
+            default:
+                x51 j2 = s88Var.j();
+                u98.v(this.b, this.c, this.d, j2, (String) obj, null);
+                break;
+        }
     }
 }

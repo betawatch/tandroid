@@ -1,43 +1,52 @@
 // default package
 
-import java.io.Serializable;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wzb implements jf6, Serializable {
-    public y05 a;
-    public volatile Object b;
-    public final Object c;
+public interface wzb extends MenuItem {
+    wzb a(mf7 mf7Var);
 
-    public wzb(y05 y05Var) {
-        y05Var.getClass();
-        this.a = y05Var;
-        this.b = jxe.c;
-        this.c = this;
-    }
+    mf7 b();
 
-    @Override // jf6
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        jxe jxeVar = jxe.c;
-        if (obj2 != jxeVar) {
-            return obj2;
-        }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == jxeVar) {
-                y05 y05Var = this.a;
-                y05Var.getClass();
-                obj = y05Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
-    }
+    @Override // android.view.MenuItem
+    int getAlphabeticModifiers();
 
-    public final String toString() {
-        return this.b != jxe.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
-    }
+    @Override // android.view.MenuItem
+    CharSequence getContentDescription();
+
+    @Override // android.view.MenuItem
+    ColorStateList getIconTintList();
+
+    @Override // android.view.MenuItem
+    PorterDuff.Mode getIconTintMode();
+
+    @Override // android.view.MenuItem
+    int getNumericModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getTooltipText();
+
+    @Override // android.view.MenuItem
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    wzb setContentDescription(CharSequence charSequence);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override // android.view.MenuItem
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override // android.view.MenuItem
+    wzb setTooltipText(CharSequence charSequence);
 }

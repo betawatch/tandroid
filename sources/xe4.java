@@ -1,19 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class xe4 {
-    public final long a;
-    public final gx4 b;
-    public final gx4 c;
-    public final String d;
-    public final String e;
-
-    public xe4(long j, gx4 gx4Var, gx4 gx4Var2, String str, String str2) {
-        this.a = j;
-        this.b = gx4Var;
-        this.c = gx4Var2;
-        this.d = str;
-        this.e = str2;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface xe4 {
 }

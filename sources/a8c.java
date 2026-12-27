@@ -1,15 +1,12 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class a8c {
-    public final z7c[] a = new z7c[6];
-    public ArrayList b;
-    public ArrayList c;
-    public Drawable d;
-    public z7c e;
-    public z7c f;
+public abstract class a8c extends TLObject {
+    public static a8c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (a8c) TLObject.TLdeserialize("SecurePlainData", i != 569137759 ? i != 2103482845 ? null : new c8c() : new b8c(), inputSerializedData, i, z);
+    }
 }

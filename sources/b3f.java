@@ -1,59 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class b3f {
-    public static b63 a(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        try {
-            int hashCode = str.hashCode();
-            if (hashCode != -1678407252) {
-                if (hashCode != -543568185) {
-                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
-                            string.getClass();
-                            return new s63(string, bundle);
-                        } catch (Exception unused) {
-                            throw new s05();
-                        }
-                    }
-                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                    return new c63("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                }
-                throw new s05();
-            }
-            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                try {
-                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
-                    string2.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
-                    c63 c63Var = new c63("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
-                    if (string2.length() != 0) {
-                        try {
-                            new JSONObject(string2);
-                            return c63Var;
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
-                } catch (Exception unused3) {
-                    throw new s05();
-                }
-            }
-            throw new s05();
-        } catch (s05 unused4) {
-            c63 c63Var2 = new c63(str, bundle);
-            if (str.length() > 0) {
-                return c63Var2;
-            }
-            to6.k("type should not be empty");
-            return null;
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b3f implements ve, iud {
+    public final /* synthetic */ WallpapersListActivity a;
+
+    public /* synthetic */ b3f(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
+    }
+
+    @Override // iud
+    public final void a(TLRPC.WallPaper wallPaper) {
+        this.a.removeSelfFromStack();
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        this.a.K0();
     }
 }

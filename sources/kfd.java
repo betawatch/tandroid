@@ -1,76 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kfd implements vwc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pfd b;
-    public final /* synthetic */ j31 c;
-    public final /* synthetic */ c d;
+public final class kfd extends TLMethod {
+    private int flags;
+    public boolean keep_on_profile;
+    public t4c stargift;
+    public byte[] tmp_password;
 
-    public /* synthetic */ kfd(pfd pfdVar, j31 j31Var, c cVar, byte b) {
-        this.a = b;
-        this.b = pfdVar;
-        this.c = j31Var;
-        this.d = cVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        c cVar = this.d;
-        j31 j31Var = this.c;
-        pfd pfdVar = this.b;
-        switch (b) {
-            case 0:
-                ue5 ue5Var = (ue5) obj;
-                String str = (String) obj2;
-                j31Var.c(false);
-                if (ue5Var != null) {
-                    wfd wfdVar = new wfd();
-                    wfdVar.h = true;
-                    ArrayList arrayList = wfdVar.a;
-                    arrayList.clear();
-                    if (!ue5Var.e()) {
-                        arrayList.addAll(ue5Var.i());
-                    }
-                    wfdVar.h0();
-                    wfdVar.f = new l9d(pfdVar, cVar, (byte) 21);
-                    pfdVar.presentFragment(wfdVar);
-                    break;
-                } else {
-                    b61.b0(pfdVar).f0(str != null ? str : "NULL_ERROR", false);
-                    break;
-                }
-            default:
-                re5 re5Var = (re5) obj;
-                String str2 = (String) obj2;
-                j31Var.c(false);
-                if (re5Var != null) {
-                    if (!pfdVar.f) {
-                        pfdVar.e.add(re5Var);
-                        wfd wfdVar2 = new wfd();
-                        ue5 ue5Var2 = re5Var.b;
-                        ArrayList arrayList2 = wfdVar2.a;
-                        arrayList2.clear();
-                        if (!ue5Var2.e()) {
-                            arrayList2.addAll(ue5Var2.i());
-                        }
-                        wfdVar2.h0();
-                        wfdVar2.f = new l1d(pfdVar, cVar, re5Var, (byte) 19);
-                        pfdVar.presentFragment(wfdVar2);
-                        break;
-                    } else {
-                        re5Var.close();
-                        break;
-                    }
-                } else {
-                    b61.b0(pfdVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
-                    break;
-                }
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.withdrawStarGift";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-333434706);
+        int flag = TLObject.setFlag(this.flags, 1, this.keep_on_profile);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

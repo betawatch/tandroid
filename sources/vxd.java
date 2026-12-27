@@ -1,51 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vxd extends dyd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ dyd w;
+public final class vxd extends b76 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vxd(dyd dydVar, int i, int i2) {
-        super((byte) 2);
-        this.w = dydVar;
-        this.r = i;
-        this.s = i2;
+    public vxd() {
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        wxf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // vqd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // vqd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // vqd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // dyd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final dyd subList(int i, int i2) {
-        wxf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // b76
+    public final b76 s() {
+        b76.t(this.e);
+        b76.t(this.f);
+        b76.t(this.g);
+        return this;
     }
 }

@@ -1,40 +1,46 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rr6 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bv6 b;
+public final /* synthetic */ class rr6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ xu6 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ rr6(bv6 bv6Var, byte b) {
-        this.a = b;
-        this.b = bv6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ rr6(xu6 xu6Var, int i, boolean z, boolean z2) {
+        this.b = xu6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        bv6 bv6Var = this.b;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        xu6 xu6Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bv6Var.c.setAlpha(floatValue);
-                bv6Var.c.setTranslationY((1.0f - floatValue) * cn.M(230.0f));
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bv6Var.c.setAlpha(floatValue2);
-                bv6Var.c.setTranslationY((1.0f - floatValue2) * cn.M(230.0f));
+                xu6Var.c2(z3, z2, z);
                 break;
             default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                bv6Var.Z.setScaleX(f);
-                bv6Var.Z.setScaleY(f);
-                bv6Var.Z.setAlpha(floatValue3);
+                boolean z4 = xu6Var.N;
+                xu6Var.N = z3;
+                xu6Var.c2(z2, z, true);
+                xu6Var.N = z4;
                 break;
         }
+    }
+
+    public /* synthetic */ rr6(xu6 xu6Var, boolean z, boolean z2, boolean z3) {
+        this.b = xu6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

@@ -2,53 +2,57 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class an1 {
-    public final /* synthetic */ byte a;
-    public char[] b;
-    public int c;
+public class an1 extends fn1 {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
 
-    public final void a(int i, int i2) {
-        int i3 = i2 + i;
-        char[] cArr = this.b;
-        if (cArr.length <= i3) {
-            int i4 = i << 1;
-            if (i3 < i4) {
-                i3 = i4;
-            }
-            this.b = Arrays.copyOf(cArr, i3);
+    public an1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
+    }
+
+    @Override // fn1
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return Arrays.binarySearch((char[]) obj, c) >= 0;
+            default:
+                return !((fn1) obj).b(c);
         }
     }
 
-    public final void b() {
-        zm1 zm1Var = zm1.c;
-        char[] cArr = this.b;
-        zm1Var.getClass();
-        cArr.getClass();
-        synchronized (zm1Var) {
-            int i = zm1Var.b;
-            if (cArr.length + i < su.a) {
-                zm1Var.b = i + cArr.length;
-                zm1Var.a.addLast(cArr);
-            }
+    @Override // fn1
+    public final fn1 c() {
+        switch (this.a) {
+            case 1:
+                return (fn1) this.b;
+            default:
+                return super.c();
         }
-    }
-
-    public final void c(String str) {
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return;
-        }
-        a(this.c, length);
-        str.getChars(0, str.length(), this.b, this.c);
-        this.c += length;
     }
 
     public final String toString() {
-        switch (this.a) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(fn1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((fn1) obj) + ".negate()";
         }
-        return new String(this.b, 0, this.c);
+    }
+
+    public an1(fn1 fn1Var) {
+        this.b = fn1Var;
     }
 }

@@ -1,190 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
 public final class a0a {
-    public static ColorMatrixColorFilter f;
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public Bitmap c;
-    public final RadialProgress2 d;
-    public ld7 e;
+    public String a;
+    public boolean b;
+    public String c;
+    public HashMap d;
+    public final ArrayList e = new ArrayList();
 
-    public a0a(xz9 xz9Var, z6c z6cVar) {
-        this.a = new ImageReceiver(xz9Var);
-        this.b = new ImageReceiver(xz9Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(xz9Var, z6cVar);
-        this.d = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        radialProgress2.setIcon(3, false, false);
+    public final String a(String str) {
+        HashMap hashMap = this.d;
+        if (hashMap == null) {
+            return null;
+        }
+        return (String) hashMap.get(str);
     }
 
-    public final void a() {
-        String sb;
-        TLRPC.Photo photo;
-        TLRPC.Document document;
-        TLRPC.PhotoSize photoSize;
-        int abs;
-        ld7 ld7Var = this.e;
-        TLRPC.PhotoSize photoSize2 = null;
-        ImageReceiver imageReceiver = this.a;
-        if (ld7Var == null) {
-            imageReceiver.f0(null);
-            return;
-        }
-        int i = cn.q.x;
-        String o = pl4.o(i, i, "_");
-        StringBuilder sb2 = new StringBuilder();
-        ld7 ld7Var2 = this.e;
-        if (ld7Var2 == null) {
-            sb = "null";
-        } else {
-            String str = ld7Var2.b ? "v" : ld7Var2.c ? "a" : "p";
-            if (ld7Var2.e != null) {
-                StringBuilder l = y50.l(str, ":local:");
-                l.append(this.e.e);
-                sb = l.toString();
-            } else {
-                long j = 0;
-                if (ld7Var2.b()) {
-                    ld7 ld7Var3 = this.e;
-                    TLRPC.Document document2 = ld7Var3.h;
-                    if (document2 != null) {
-                        j = document2.id;
-                    } else {
-                        TLRPC.Photo photo2 = ld7Var3.g;
-                        if (photo2 != null) {
-                            j = photo2.id;
-                        }
-                    }
-                }
-                StringBuilder l2 = y50.l(str, ":");
-                l2.append((int) this.e.a);
-                l2.append(":");
-                l2.append(j);
-                sb = l2.toString();
-            }
-        }
-        sb2.append(sb);
-        sb2.append("@");
-        sb2.append(o);
-        if (sb2.toString().equals(null)) {
-            return;
-        }
-        this.e.getClass();
-        ld7 ld7Var4 = this.e;
-        boolean z = ld7Var4.b;
-        String str2 = ld7Var4.e;
-        if (!z) {
-            if (str2 != null) {
-                imageReceiver.n0(ld7Var4.l, ld7Var4.m, true);
-                imageReceiver.c0(tz5.g(this.e.e), o, null, null, null, 0);
-                return;
-            } else {
-                if (!ld7Var4.b() || (photo = this.e.g) == null) {
-                    imageReceiver.f0(null);
-                    return;
-                }
-                TLRPC.PhotoSize y = mk4.y(photo.sizes, cn.b1(false), false, null, false);
-                TLRPC.PhotoSize y2 = mk4.y(this.e.g.sizes, 100, false, null, false);
-                imageReceiver.n0(0, 0, false);
-                imageReceiver.Y(tz5.i(y, this.e.g), o, tz5.i(y2, this.e.g), o, null, 0L, null, this.e.g, 0);
-                return;
-            }
-        }
-        if (str2 != null) {
-            imageReceiver.n0(0, 0, false);
-            imageReceiver.X(tz5.o(this.e.e), "g", null, o, null, o, null, 0L, null, null, 0);
-            return;
-        }
-        if (!ld7Var4.b() || (document = this.e.h) == null) {
-            imageReceiver.f0(null);
-            return;
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
-        int b1 = cn.b1(false);
-        if (arrayList == null) {
-            photoSize = null;
-        } else {
-            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            photoSize = null;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
-                if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - b1)) < i2) {
-                    photoSize = photoSize3;
-                    i2 = abs;
-                }
-            }
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
-        if (arrayList2 != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= arrayList2.size()) {
-                    break;
-                }
-                if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
-                    photoSize2 = arrayList2.get(i4);
-                    break;
-                }
-                i4++;
-            }
-        }
-        imageReceiver.n0(0, 0, false);
-        imageReceiver.X(tz5.b(this.e.h), "g", tz5.c(photoSize, this.e.h), o, tz5.c(photoSize2, this.e.h), o, null, 0L, null, this.e.h, 0);
-    }
-
-    public final boolean b() {
-        ImageReceiver imageReceiver;
-        Bitmap m;
-        if (c() && (m = (imageReceiver = this.a).m()) != null && !m.isRecycled()) {
-            ImageReceiver imageReceiver2 = this.b;
-            if ((imageReceiver2.m() == null || imageReceiver.l() == null) && (m != this.c || imageReceiver2.m() == null)) {
-                this.c = m;
-                imageReceiver2.e0(Utilities.D(m, false));
-                ColorMatrixColorFilter colorMatrixColorFilter = f;
-                if (colorMatrixColorFilter == null) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    cn.p2(colorMatrix, 0.9f);
-                    cn.i(colorMatrix, 0.6f);
-                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                    f = colorMatrixColorFilter2;
-                    colorMatrixColorFilter = colorMatrixColorFilter2;
-                }
-                imageReceiver2.r1 = colorMatrixColorFilter;
-            }
-            if (imageReceiver2.m() != null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        ld7 ld7Var = this.e;
-        if (ld7Var != null) {
-            return ld7Var.e != null || ld7Var.b();
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        ld7 ld7Var = this.e;
-        if (ld7Var == null || ld7Var.b || ld7Var.b()) {
-            return false;
-        }
-        int i = this.e.l;
-        return i == 90 || i == 270;
+    public final boolean b(String str) {
+        HashMap hashMap = this.d;
+        return hashMap != null && hashMap.containsKey(str);
     }
 }

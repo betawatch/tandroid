@@ -3,29 +3,29 @@ package com.google.android.play.core.integrity;
 import android.os.Bundle;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-final class ai extends yrd {
+final class ai extends ncf {
     final /* synthetic */ aj a;
-    private final bsd b;
+    private final qcf b;
     private final TaskCompletionSource c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ai(aj ajVar, TaskCompletionSource taskCompletionSource) {
         super("com.google.android.play.core.integrity.protocol.IIntegrityServiceCallback");
         this.a = ajVar;
-        this.b = new bsd("OnRequestIntegrityTokenCallback");
+        this.b = new qcf("OnRequestIntegrityTokenCallback");
         this.c = taskCompletionSource;
     }
 
-    @Override // yrd
+    @Override // ncf
     public final void b(Bundle bundle) {
         k kVar;
         String str;
         this.a.a.d(this.c);
         this.b.b("onRequestIntegrityToken", new Object[0]);
         kVar = this.a.f;
-        cq a = kVar.a(bundle);
+        aq a = kVar.a(bundle);
         if (a != null) {
             this.c.trySetException(a);
             return;

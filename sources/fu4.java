@@ -1,243 +1,38 @@
 // default package
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.util.DisplayMetrics;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.Window;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class fu4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mu4 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class fu4 extends FrameLayout implements r28 {
-    public un9 H;
-    public ArrayList I;
-    public int J;
-    public xfa a;
-    public qr2 b;
-    public h8b c;
-    public h8b d;
-    public SharedPreferences e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public au4 r;
-    public boolean s;
-    public int w;
-    public LinearLayout x;
-    public TextView y;
-
-    public static float a(DisplayMetrics displayMetrics, float f) {
-        return igf.a(f, cn.M(16.0f), displayMetrics.widthPixels - cn.M(72.0f));
+    public /* synthetic */ fu4(mu4 mu4Var, byte b) {
+        this.a = b;
+        this.b = mu4Var;
     }
 
-    public static float b(DisplayMetrics displayMetrics, float f) {
-        return igf.a(f, cn.M(16.0f), displayMetrics.heightPixels - cn.M(72.0f));
-    }
-
-    private List<xt4> getBuiltInDebugItems() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new xt4("Theme"));
-        arrayList.add(new xt4("Draw action bar shadow", new vs3((byte) 6)));
-        arrayList.add(new xt4(uo6.M0(2131751570, null)));
-        arrayList.add(new xt4(uo6.M0(xwa.F0 ? 2131751561 : 2131751553, null), new au4(this, (byte) 0)));
-        arrayList.add(new xt4(d7c.I.o() ? "Switch to day theme" : "Switch to dark theme", new vs3((byte) 7)));
-        arrayList.add(new xt4(uo6.M0(2131751536, null), new au4(this, (byte) 1)));
-        return arrayList;
-    }
-
-    public final void c(final boolean z) {
-        xfa xfaVar = this.a;
-        ArrayList arrayList = this.I;
-        if (this.s == z) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mu4 mu4Var = this.b;
+        switch (b) {
+            case 0:
+                mu4Var.t();
+                if (mu4Var.b.g()) {
+                    an.i3(this, 500L);
+                    break;
+                }
+                break;
+            default:
+                if (!mu4Var.b.A()) {
+                    mu4Var.y = false;
+                    mu4Var.q(false);
+                    mu4Var.A = false;
+                    break;
+                } else {
+                    an.i3(this, 1500L);
+                    break;
+                }
         }
-        this.s = z;
-        if (z) {
-            this.x.setVisibility(0);
-            arrayList.clear();
-            if (getContext() instanceof LaunchActivity) {
-                dx5 O = ((LaunchActivity) getContext()).O();
-                if (O instanceof yt4) {
-                    arrayList.addAll(((yt4) O).I());
-                }
-                ActionBarLayout actionBarLayout = ((LaunchActivity) getContext()).u0;
-                if (actionBarLayout != null) {
-                    arrayList.addAll(actionBarLayout.I());
-                }
-                ActionBarLayout actionBarLayout2 = ((LaunchActivity) getContext()).t0;
-                if (actionBarLayout2 != null) {
-                    arrayList.addAll(actionBarLayout2.I());
-                }
-            }
-            arrayList.addAll(getBuiltInDebugItems());
-            this.H.getAdapter().f();
-        }
-        final Window window = ((Activity) getContext()).getWindow();
-        if (z) {
-            this.w = window.getStatusBarColor();
-        }
-        final float translationX = xfaVar.getTranslationX();
-        final float translationY = xfaVar.getTranslationY();
-        h8b h8bVar = new h8b(new rt4(z ? 0.0f : 1000.0f));
-        i8b k = bs1.k(1000.0f, 900.0f, 1.0f);
-        k.i = z ? 1000.0f : 0.0f;
-        h8bVar.m = k;
-        h8bVar.b(new kz3() { // from class: bu4
-            @Override // kz3
-            public final void a(h8b h8bVar2, float f, float f2) {
-                float f3 = f / 1000.0f;
-                fu4 fu4Var = fu4.this;
-                LinearLayout linearLayout = fu4Var.x;
-                linearLayout.setAlpha(f3);
-                float M = cn.M(8.0f);
-                float f4 = translationX;
-                linearLayout.setTranslationX(cn.V1(f4 - M, 0.0f, f3));
-                float M2 = cn.M(8.0f);
-                float f5 = translationY;
-                linearLayout.setTranslationY(cn.V1(f5 - M2, 0.0f, f3));
-                xfa xfaVar2 = fu4Var.a;
-                linearLayout.setPivotX(xfaVar2.getTranslationX() + cn.M(28.0f));
-                linearLayout.setPivotY(xfaVar2.getTranslationY() + cn.M(28.0f));
-                if (linearLayout.getWidth() != 0) {
-                    linearLayout.setScaleX(cn.V1(xfaVar2.getWidth() / linearLayout.getWidth(), 1.0f, f3));
-                }
-                if (linearLayout.getHeight() != 0) {
-                    linearLayout.setScaleY(cn.V1(xfaVar2.getHeight() / linearLayout.getHeight(), 1.0f, f3));
-                }
-                xfaVar2.setTranslationX(cn.V1(f4, (fu4Var.getWidth() / 2.0f) - cn.M(28.0f), f3));
-                xfaVar2.setTranslationY(cn.V1(f5, (fu4Var.getHeight() / 2.0f) - cn.M(28.0f), f3));
-                xfaVar2.setAlpha(1.0f - f3);
-                window.setStatusBarColor(mr2.f(f3, fu4Var.w, 2046820352));
-                fu4Var.invalidate();
-            }
-        });
-        h8bVar.a(new jz3() { // from class: cu4
-            @Override // jz3
-            public final void a(h8b h8bVar2, boolean z2, float f, float f2) {
-                fu4 fu4Var = fu4.this;
-                xfa xfaVar2 = fu4Var.a;
-                xfaVar2.setTranslationX(translationX);
-                xfaVar2.setTranslationY(translationY);
-                if (z) {
-                    return;
-                }
-                fu4Var.x.setVisibility(8);
-            }
-        });
-        h8bVar.h();
-    }
-
-    public final void d() {
-        k3a g0 = d7c.g0(cn.M(56.0f), d7c.v0(null, d7c.J9, false), d7c.v0(null, d7c.K9, false));
-        Drawable mutate = getResources().getDrawable(R.drawable.floating_shadow).mutate();
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        mutate.setColorFilter(new PorterDuffColorFilter(-16777216, mode));
-        qr2 qr2Var = new qr2(mutate, g0, 0, 0);
-        int M = cn.M(56.0f);
-        int M2 = cn.M(56.0f);
-        qr2Var.e = M;
-        qr2Var.f = M2;
-        this.b = qr2Var;
-        Drawable drawable = getResources().getDrawable(R.drawable.popup_fixed_alert3);
-        f8c.x(this, drawable, d7c.b5, null, mode);
-        this.x.setBackground(drawable);
-        f8c.X(this.y, d7c.d5, null);
-        invalidate();
-    }
-
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.w4) {
-            d();
-            this.H.getAdapter().f();
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        LinearLayout linearLayout = this.x;
-        if (view == linearLayout) {
-            canvas.drawColor(Color.argb((int) (linearLayout.getAlpha() * 122.0f), 0, 0, 0));
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        SharedPreferences sharedPreferences = this.e;
-        float f = sharedPreferences.getFloat("x", -1.0f);
-        float f2 = sharedPreferences.getFloat("y", -1.0f);
-        DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
-        xfa xfaVar = this.a;
-        xfaVar.setTranslationX((f == -1.0f || f >= ((float) displayMetrics.widthPixels) / 2.0f) ? a(displayMetrics, 2.1474836E9f) : a(displayMetrics, -2.1474836E9f));
-        xfaVar.setTranslationY(f2 == -1.0f ? b(displayMetrics, 2.1474836E9f) : b(displayMetrics, f2));
-        h8b h8bVar = new h8b(xfaVar, h8b.o, xfaVar.getTranslationX());
-        i8b i8bVar = new i8b(xfaVar.getTranslationX());
-        i8bVar.b(650.0f);
-        i8bVar.a(0.75f);
-        h8bVar.m = i8bVar;
-        this.c = h8bVar;
-        h8b h8bVar2 = new h8b(xfaVar, h8b.p, xfaVar.getTranslationY());
-        i8b i8bVar2 = new i8b(xfaVar.getTranslationY());
-        i8bVar2.b(650.0f);
-        i8bVar2.a(0.75f);
-        h8bVar2.m = i8bVar2;
-        this.d = h8bVar2;
-        v28.e().b(this, v28.w4);
-    }
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        this.c.d();
-        this.d.d();
-        DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
-        xfa xfaVar = this.a;
-        xfaVar.setTranslationX(a(displayMetrics, xfaVar.getTranslationX() >= ((float) displayMetrics.widthPixels) / 2.0f ? 2.1474836E9f : -2.1474836E9f));
-        xfaVar.setTranslationY(b(displayMetrics, xfaVar.getTranslationY()));
-        this.c.m.i = xfaVar.getTranslationX();
-        this.d.m.i = xfaVar.getTranslationY();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.d();
-        this.d.d();
-        v28.e().n(this, v28.w4);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        xfa xfaVar = this.a;
-        canvas.translate(xfaVar.getTranslationX(), xfaVar.getTranslationY());
-        canvas.scale(xfaVar.getScaleX(), xfaVar.getScaleY(), xfaVar.getPivotX(), xfaVar.getPivotY());
-        this.b.setAlpha((int) (xfaVar.getAlpha() * 255.0f));
-        this.b.setBounds(xfaVar.getLeft(), xfaVar.getTop(), xfaVar.getRight(), xfaVar.getBottom());
-        this.b.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.s;
     }
 }

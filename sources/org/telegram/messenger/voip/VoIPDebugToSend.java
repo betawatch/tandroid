@@ -17,10 +17,8 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_phone_saveCallDebug;
-import org.telegram.tlgen.TLMethod_phone_saveCallLog;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class VoIPDebugToSend {
     private final int currentAccount;
@@ -31,25 +29,25 @@ public class VoIPDebugToSend {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$done$0(TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug, TLRPC.InputFile inputFile) {
+    public void lambda$done$0(pgd pgdVar, TLRPC.InputFile inputFile) {
         if (inputFile == null) {
             return;
         }
-        TLMethod_phone_saveCallLog tLMethod_phone_saveCallLog = new TLMethod_phone_saveCallLog();
-        tLMethod_phone_saveCallLog.peer = tLMethod_phone_saveCallDebug.peer;
-        tLMethod_phone_saveCallLog.file = inputFile;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_phone_saveCallLog, null);
+        qgd qgdVar = new qgd();
+        qgdVar.peer = pgdVar.peer;
+        qgdVar.file = inputFile;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(qgdVar, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$done$1(File file, TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug) {
-        mk4.I(this.currentAccount).i0(new ut9(this, tLMethod_phone_saveCallDebug, (byte) 28), file.getAbsolutePath());
+    public /* synthetic */ void lambda$done$1(File file, pgd pgdVar) {
+        hk4.I(this.currentAccount).i0(new pu9(this, pgdVar, (byte) 28), file.getAbsolutePath());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$done$2(Data data, File file, TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug) {
+    public void lambda$done$2(Data data, File file, pgd pgdVar) {
         File file2 = new File(data.logPath);
-        Typeface typeface = cn.a;
+        Typeface typeface = an.a;
         try {
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
             try {
@@ -61,7 +59,7 @@ public class VoIPDebugToSend {
                         if (read == -1) {
                             gZIPOutputStream.close();
                             bufferedInputStream.close();
-                            cn.g3(new l1d(this, file, tLMethod_phone_saveCallDebug, (byte) 4));
+                            an.h3(new yle(this, file, pgdVar, (byte) 5));
                             return;
                         }
                         gZIPOutputStream.write(bArr, 0, read);
@@ -71,25 +69,25 @@ public class VoIPDebugToSend {
             } finally {
             }
         } catch (FileNotFoundException e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         } catch (IOException e2) {
-            rk4.g(e2, true);
+            mk4.g(e2, true);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$done$3(final Data data, final TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (e41.a) {
-            rk4.b("Sent debug logs, response = " + tLObject);
+    public /* synthetic */ void lambda$done$3(final Data data, final pgd pgdVar, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (a41.a) {
+            mk4.b("Sent debug logs, response = " + tLObject);
         }
         if (!(tLObject instanceof TLRPC.TL_boolFalse) || TextUtils.isEmpty(data.logPath)) {
             return;
         }
-        final File file = new File(y50.k(new StringBuilder(), data.logPath, ".gzip"));
+        final File file = new File(w50.k(new StringBuilder(), data.logPath, ".gzip"));
         Utilities.g.b(new Runnable() { // from class: org.telegram.messenger.voip.d
             @Override // java.lang.Runnable
             public final void run() {
-                VoIPDebugToSend.this.lambda$done$2(data, file, tLMethod_phone_saveCallDebug);
+                VoIPDebugToSend.this.lambda$done$2(data, file, pgdVar);
             }
         });
     }
@@ -99,18 +97,18 @@ public class VoIPDebugToSend {
         if (remove == null || !z) {
             return;
         }
-        final TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug = new TLMethod_phone_saveCallDebug();
-        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-        tLMethod_phone_saveCallDebug.debug = tL_dataJSON;
-        tL_dataJSON.data = remove.state.debugLog;
-        TLRPC.TL_inputPhoneCall tL_inputPhoneCall = new TLRPC.TL_inputPhoneCall();
-        tLMethod_phone_saveCallDebug.peer = tL_inputPhoneCall;
-        tL_inputPhoneCall.access_hash = remove.access_hash;
-        tL_inputPhoneCall.id = remove.callId;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_phone_saveCallDebug, new RequestDelegate() { // from class: org.telegram.messenger.voip.c
+        final pgd pgdVar = new pgd();
+        l2c l2cVar = new l2c();
+        pgdVar.debug = l2cVar;
+        l2cVar.data = remove.state.debugLog;
+        o4c o4cVar = new o4c();
+        pgdVar.peer = o4cVar;
+        o4cVar.access_hash = remove.access_hash;
+        o4cVar.id = remove.callId;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(pgdVar, new RequestDelegate() { // from class: org.telegram.messenger.voip.c
             @Override // org.telegram.tgnet.RequestDelegate
             public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                VoIPDebugToSend.this.lambda$done$3(remove, tLMethod_phone_saveCallDebug, tLObject, tL_error);
+                VoIPDebugToSend.this.lambda$done$3(remove, pgdVar, tLObject, tL_error);
             }
         });
     }
@@ -118,7 +116,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(t6d.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(lre.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -132,7 +130,7 @@ public class VoIPDebugToSend {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     final class Data {
         long access_hash;
         long callId;

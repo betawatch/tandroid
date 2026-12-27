@@ -1,15 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class um3 extends qn {
-    @Override // qn, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(cn.M(-2.0f), cn.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+public final class um3 extends na {
+    public final long c;
+
+    public um3(long j) {
+        super(0, false);
+        this.c = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof um3) && this.c == ((um3) obj).c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

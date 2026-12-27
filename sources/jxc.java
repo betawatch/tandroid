@@ -1,62 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jxc extends c4 {
-    public static final Parcelable.Creator<jxc> CREATOR = new u0e((byte) 22);
-    public final ArrayList a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jxc extends TLMethod {
+    public int limit;
+    public String offset;
 
-    public jxc(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    kxc kxcVar = (kxc) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) kxcVar.c);
-                    jSONArray2.put((int) kxcVar.b);
-                    jSONArray2.put((int) kxcVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
-            }
-            return jSONArray;
-        } catch (JSONException e) {
-            qac.h("Error encoding UvmEntries to JSON object", e);
-            return null;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        lic licVar;
+        if (428978491 != i) {
+            licVar = null;
+        } else {
+            licVar = new lic();
+            licVar.users = new ArrayList<>();
         }
+        return (lic) TLObject.TLdeserialize("bots.popularAppBots", licVar, inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof jxc)) {
-            return false;
-        }
-        ArrayList arrayList = ((jxc) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.getPopularAppBots";
     }
 
-    public final int hashCode() {
-        ArrayList arrayList = this.a;
-        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.p(parcel, 1, this.a);
-        nlf.s(parcel, r);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1034878574);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

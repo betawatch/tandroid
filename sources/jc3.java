@@ -1,11 +1,22 @@
 // default package
 
-import java.io.Closeable;
+import android.net.Uri;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface jc3 extends Closeable {
-    long position();
+public final class jc3 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    void position();
+    public final kc3 a() {
+        i4h.l(this.a, "The uri must be set.");
+        return new kc3(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
+    }
 }

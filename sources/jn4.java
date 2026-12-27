@@ -1,354 +1,574 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.text.SpannableStringBuilder;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.opengl.GLES20;
+import android.text.TextUtils;
 import android.util.Pair;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.File;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.tlgen.TLMethod_messages_toggleDialogFilterTags;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jn4 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ jn4(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public /* synthetic */ jn4(b35 b35Var, TLObject tLObject, kq7 kq7Var) {
+        this.a = (byte) 8;
+        this.c = b35Var;
+        this.d = tLObject;
+        this.b = kq7Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v37, types: [android.graphics.Paint] */
+    /* JADX WARN: Type inference failed for: r2v61, types: [j$.util.concurrent.ConcurrentHashMap] */
+    /* JADX WARN: Type inference failed for: r3v52 */
+    /* JADX WARN: Type inference failed for: r5v9, types: [nv3] */
     @Override // java.lang.Runnable
     public final void run() {
-        n65 n65Var;
-        TL_stars.StarsTransaction starsTransaction;
-        TL_stars.StarsAmount starsAmount;
+        int i;
+        int[] iArr;
+        File file;
+        int i2;
+        e5f e5fVar;
         byte b = this.a;
-        byte b2 = 3;
+        byte b2 = 7;
         byte b3 = 2;
-        SurfaceTexture surfaceTexture = null;
-        byte b4 = 1;
-        Object obj = this.c;
+        Bitmap bitmap = null;
+        r7 = null;
+        r7 = null;
+        r7 = null;
+        int[] iArr2 = null;
+        Bitmap decodeFile = null;
+        Pair pair = null;
+        bitmap = null;
+        int i3 = 0;
+        r8 = false;
+        boolean z = false;
+        r8 = false;
+        r8 = false;
+        boolean z2 = false;
+        Object obj = this.d;
         Object obj2 = this.b;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                eo4 eo4Var = (eo4) obj2;
-                bn4 bn4Var = new bn4(eo4Var.r, ((wn4) obj).m);
-                bn4Var.y = new fn4(eo4Var, b4);
-                bn4Var.x = new fn4(eo4Var, b3);
-                eo4Var.presentFragment(bn4Var);
+                nn4 nn4Var = (nn4) obj3;
+                TLObject tLObject = (TLObject) obj;
+                e eVar = nn4Var.q1;
+                zn4.F0((TLRPC.TL_error) obj2, eVar, new x51(nn4Var.U1, null));
+                if (tLObject instanceof wic) {
+                    kq7.g1().edit().putBoolean("n_0", true).apply();
+                    nn4Var.dismiss();
+                    eVar.getMessagesController().p3(true, null);
+                    eVar.presentFragment(new wm4(nn4Var.S1, ((wic) tLObject).invite));
+                    break;
+                }
                 break;
             case 1:
-                eo4 eo4Var2 = (eo4) obj2;
-                eo4Var2.h = false;
-                eo4Var2.s = false;
-                eo4Var2.r.g = eo4Var2.H;
-                eo4Var2.s0(true);
-                eo4Var2.getNotificationCenter().k(v28.P2, new Object[0]);
-                ((Runnable) obj).run();
+                tn4 tn4Var = (tn4) obj3;
+                sn4 sn4Var = (sn4) obj;
+                if (((TLRPC.TL_error) obj2) != null) {
+                    x51.b0(tn4Var.a).t(qo6.M0(2131743328, null), null).j();
+                    an.r(sn4Var);
+                    break;
+                }
                 break;
             case 2:
-                eo4 eo4Var3 = (eo4) obj2;
-                TLObject tLObject = (TLObject) obj;
-                ArrayList arrayList = eo4Var3.P;
-                eo4Var3.R = false;
-                if (tLObject instanceof TL_chatlists.TL_chatlists_exportedInvites) {
-                    TL_chatlists.TL_chatlists_exportedInvites tL_chatlists_exportedInvites = (TL_chatlists.TL_chatlists_exportedInvites) tLObject;
-                    eo4Var3.getMessagesController().i4(tL_chatlists_exportedInvites.chats, false);
-                    eo4Var3.getMessagesController().p4(tL_chatlists_exportedInvites.users, false);
-                    arrayList.clear();
-                    arrayList.addAll(tL_chatlists_exportedInvites.invites);
-                    eo4Var3.K0();
+                do4 do4Var = (do4) obj3;
+                Bitmap[] bitmapArr = (Bitmap[]) obj2;
+                CountDownLatch countDownLatch = (CountDownLatch) obj;
+                go4 go4Var = do4Var.N;
+                int[] iArr3 = go4Var.U0;
+                GLES20.glBindFramebuffer(36160, iArr3 != null ? iArr3[!go4Var.g1 ? 1 : 0] : 0);
+                GLES20.glFramebufferTexture2D(36160, 36064, 3553, go4Var.g(!do4Var.X ? 1 : 0), 0);
+                GLES20.glClear(0);
+                int i4 = do4Var.Y;
+                if (i4 != 0 && (i = do4Var.Z) != 0) {
+                    ByteBuffer allocateDirect = ByteBuffer.allocateDirect((i4 * i) << 2);
+                    GLES20.glReadPixels(0, 0, do4Var.Y, do4Var.Z, 6408, 5121, allocateDirect);
+                    bitmap = Bitmap.createBitmap(do4Var.Y, do4Var.Z, Bitmap.Config.ARGB_8888);
+                    bitmap.copyPixelsFromBuffer(allocateDirect);
                 }
-                eo4Var3.Q = 0;
+                bitmapArr[0] = bitmap;
+                countDownLatch.countDown();
+                GLES20.glBindFramebuffer(36160, 0);
+                GLES20.glClear(0);
                 break;
             case 3:
-                eo4 eo4Var4 = (eo4) obj2;
-                ef efVar = (ef) obj;
-                ip7 ip7Var = eo4Var4.r;
-                if (efVar != null) {
+                df dfVar = (df) obj2;
+                qp7 qp7Var = (qp7) obj;
+                FiltersSetupActivity filtersSetupActivity = ((xp4) obj3).e;
+                if (dfVar != null) {
                     try {
-                        efVar.dismiss();
+                        dfVar.dismiss();
                     } catch (Exception e) {
-                        rk4.g(e, true);
+                        mk4.g(e, true);
                     }
                 }
-                eo4Var4.getMessagesController().y4(ip7Var);
-                qs7 messagesStorage = eo4Var4.getMessagesStorage();
-                messagesStorage.a.b(new wq7(messagesStorage, ip7Var, (byte) 7));
-                eo4Var4.finishFragment();
+                filtersSetupActivity.getMessagesController().z4(qp7Var);
+                at7 messagesStorage = filtersSetupActivity.getMessagesStorage();
+                messagesStorage.a.b(new vq7(messagesStorage, qp7Var, (byte) 8));
                 break;
             case 4:
-                eo4 eo4Var5 = (eo4) obj2;
-                eo4Var5.getClass();
-                eo4Var5.A0(((TL_chatlists.TL_chatlists_exportedChatlistInvite) obj).invite);
+                hw4 hw4Var = (hw4) obj3;
+                hw4Var.t2 = -1;
+                q51 I = x51.b0((e) obj2).I(R.raw.ic_delete, qo6.a0(null, null, 2131750581, hw4Var.W1), qo6.G(((ArrayList) obj).size(), "FolderLinkDeletedSubtitle", new Object[0]));
+                I.j = 5000;
+                I.j();
+                hw4Var.u2 = true;
+                hw4Var.dismiss();
+                hw4Var.q1.getMessagesController().m2(hw4Var.S1);
                 break;
             case 5:
-                io4 io4Var = (io4) obj2;
-                brb brbVar = (brb) obj;
-                io4Var.a();
-                io4Var.e(brbVar);
-                no4 no4Var = io4Var.N;
-                no4Var.h1 = brbVar;
-                no4Var.j();
+                hw4 hw4Var2 = (hw4) obj3;
+                hw4Var2.t2 = hw4Var2.q1.getConnectionsManager().sendRequest((TLMethod) obj2, new l34(hw4Var2, (Pair) obj, b2));
                 break;
             case 6:
-                ((io4) obj2).N.f1 = (lo4) obj;
+                y25 y25Var = (y25) obj3;
+                String str = (String) obj;
+                float f = y25Var.O;
+                if (obj2 != null) {
+                    int min = (int) Math.min(an.q.x / 3.0f, an.M(330.0f));
+                    if (obj2 instanceof t17) {
+                        t17 t17Var = (t17) obj2;
+                        BitmapFactory.Options options = new BitmapFactory.Options();
+                        options.inJustDecodeBounds = true;
+                        y25Var.c(t17Var, options);
+                        urb.B(options, min);
+                        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                        options.inDither = true;
+                        options.inJustDecodeBounds = false;
+                        Bitmap c = y25Var.c(t17Var, options);
+                        if (c != null && c.getHeight() / c.getWidth() < f) {
+                            if (t17Var.T == 0 && t17Var.U == 0 && !c.isRecycled()) {
+                                iArr2 = irg.b(c, true);
+                                t17Var.T = iArr2[0];
+                                t17Var.U = iArr2[1];
+                            } else {
+                                int i5 = t17Var.T;
+                                if (i5 != 0 && (i2 = t17Var.U) != 0) {
+                                    iArr2 = new int[]{i5, i2};
+                                }
+                            }
+                        }
+                        iArr = iArr2;
+                        decodeFile = c;
+                    } else if (!(obj2 instanceof urb) || (file = ((urb) obj2).O0) == null) {
+                        iArr = null;
+                    } else {
+                        BitmapFactory.Options options2 = new BitmapFactory.Options();
+                        options2.inJustDecodeBounds = true;
+                        BitmapFactory.decodeFile(file.getPath(), options2);
+                        urb.B(options2, min);
+                        options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                        options2.inDither = true;
+                        options2.inJustDecodeBounds = false;
+                        decodeFile = BitmapFactory.decodeFile(file.getPath(), options2);
+                        iArr = null;
+                    }
+                    pair = new Pair(decodeFile, iArr);
+                }
+                an.h3(new jn4(y25Var, str, pair, b2));
                 break;
             case 7:
-                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) obj2;
-                filtersSetupActivity.getClass();
-                if (((TLMethod_messages_toggleDialogFilterTags) obj).enabled && !filtersSetupActivity.y) {
-                    filtersSetupActivity.y = true;
-                    filtersSetupActivity.m0(new yp4(filtersSetupActivity, b2));
-                    break;
+                y25 y25Var2 = (y25) obj3;
+                String str2 = (String) obj2;
+                Pair pair2 = (Pair) obj;
+                Bitmap bitmap2 = (Bitmap) pair2.first;
+                int[] iArr4 = (int[]) pair2.second;
+                if (bitmap2 != null) {
+                    if (str2 != null) {
+                        y25.j0.put(str2, bitmap2);
+                        HashMap hashMap = y25.i0;
+                        Integer num = (Integer) hashMap.get(str2);
+                        if (num != null) {
+                            hashMap.put(str2, Integer.valueOf(num.intValue() + 1));
+                        } else {
+                            hashMap.put(str2, 1);
+                        }
+                    }
+                    if (TextUtils.equals(str2, y25Var2.V)) {
+                        y25Var2.a = bitmap2;
+                        ?? r1 = y25Var2.d;
+                        if (iArr4 == null) {
+                            r1.setShader(null);
+                            y25Var2.e = null;
+                        } else {
+                            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, iArr4, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                            y25Var2.e = linearGradient;
+                            r1.setShader(linearGradient);
+                        }
+                        y25Var2.h();
+                        y25Var2.invalidate();
+                        break;
+                    } else {
+                        y25.d(str2);
+                        break;
+                    }
                 }
                 break;
             case 8:
-                FiltersSetupActivity filtersSetupActivity2 = ((eq4) obj2).e;
-                filtersSetupActivity2.getMessagesController().R0.remove((TLRPC.TL_dialogFilterSuggested) obj);
-                filtersSetupActivity2.getNotificationCenter().k(v28.P2, new Object[0]);
+                b35 b35Var = (b35) obj3;
+                TLObject tLObject2 = (TLObject) obj;
+                kq7 kq7Var = (kq7) obj2;
+                b35Var.r = true;
+                b35Var.d = false;
+                if (tLObject2 instanceof ijc) {
+                    ijc ijcVar = (ijc) tLObject2;
+                    kq7Var.q4(ijcVar.users, false);
+                    kq7Var.j4(ijcVar.chats, false);
+                    at7.b0(b35Var.x.a).r1(ijcVar.users, ijcVar.chats, true, true);
+                    b35Var.E();
+                    break;
+                }
                 break;
             case 9:
-                ((qq4) obj2).j.c(jzc.a((InterruptedException) obj, -9223372036854775807L));
+                ((wn1) obj2).m(((j55) obj3).a, ((TLRPC.TL_messageActionGiftCode) obj).slug);
                 break;
             case 10:
-                ((qq4) obj2).j.c(jzc.a((u95) obj, -9223372036854775807L));
+                b85 b85Var = (b85) obj3;
+                TLObject tLObject3 = (TLObject) obj;
+                if (TextUtils.equals(b85Var.j2, (String) obj2)) {
+                    b85Var.k2 = -1;
+                    b85Var.e2.clear();
+                    b85Var.f2.clear();
+                    if (tLObject3 instanceof TLRPC.TL_contacts_found) {
+                        TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject3;
+                        kq7 w1 = kq7.w1(b85Var.a);
+                        w1.q4(tL_contacts_found.users, false);
+                        w1.j4(tL_contacts_found.chats, false);
+                        HashSet hashSet = new HashSet();
+                        b85Var.U0(tL_contacts_found.my_results, hashSet);
+                        b85Var.U0(tL_contacts_found.results, hashSet);
+                    }
+                    b85Var.h2.O(true);
+                    break;
+                }
                 break;
             case 11:
-                ((qq4) obj2).j.c((jzc) obj);
+                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj3;
+                Exception exc = (Exception) obj2;
+                jhe jheVar = (jhe) obj;
+                if (importedWalletProof == null) {
+                    StringBuilder sb = new StringBuilder("failed to prove: ");
+                    String str3 = "PROOF_ERROR";
+                    sb.append((exc == null || exc.getMessage() == null) ? "PROOF_ERROR" : exc.getMessage());
+                    c.p(sb.toString(), exc);
+                    if (exc != null && exc.getMessage() != null) {
+                        str3 = exc.getMessage();
+                    }
+                    jheVar.a(null, str3);
+                    break;
+                } else {
+                    c.V("proof done");
+                    jheVar.a(importedWalletProof, null);
+                    break;
+                }
                 break;
             case 12:
-                e5b e5bVar = (e5b) obj;
-                ((qq4) obj2).j.g(e5bVar.a, e5bVar.b);
+                c cVar = (c) obj3;
+                ke5 ke5Var = (ke5) obj;
+                if (cVar.R.get((String) obj2) == ke5Var) {
+                    ke5Var.e = true;
+                    ArrayList arrayList = ke5Var.f;
+                    cVar.F0(ke5Var);
+                    int size = arrayList.size();
+                    while (i3 < size) {
+                        Object obj4 = arrayList.get(i3);
+                        i3++;
+                        ((qhe) obj4).a(ke5Var);
+                    }
+                    arrayList.clear();
+                    cVar.Z();
+                    break;
+                }
                 break;
             case 13:
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj;
-                try {
-                    taskCompletionSource.setResult(((FirebaseMessaging) obj2).a());
-                    break;
-                } catch (Exception e2) {
-                    taskCompletionSource.setException(e2);
-                    return;
-                }
+                ((sg5) obj3).f = false;
+                ((eq3) obj2).a((String) obj);
+                break;
             case 14:
-                ((lt4) obj2).e(0.0f, 240L, (Runnable) obj);
+                wg5 wg5Var = (wg5) obj3;
+                TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj2;
+                wg5Var.getClass();
+                z92 z92Var = new z92((qhe) obj, b3);
+                if (tonconnectsession != null && tonconnectsession.dapp_client_id != null && tonconnectsession.client_id != null && tonconnectsession.nonce != null) {
+                    if (wg5Var.c.add(Long.valueOf(tonconnectsession.id))) {
+                        vo7 vo7Var = new vo7(wg5Var, tonconnectsession, z92Var, (byte) 23);
+                        if (tonconnectsession.closed) {
+                            vo7Var.a(null);
+                            break;
+                        } else {
+                            wg5Var.b.H0(new jn4((Object) wg5Var, (Object) vo7Var, (Object) tonconnectsession, (byte) 17));
+                            break;
+                        }
+                    } else {
+                        z92Var.a("A TON Connect operation is already in progress");
+                        break;
+                    }
+                } else {
+                    z92Var.a("Missing TON Connect session data");
+                    break;
+                }
                 break;
             case 15:
-                qu4 qu4Var = (qu4) obj2;
-                mu8 mu8Var = (mu8) obj;
-                iu8 iu8Var = qu4Var.b;
-                if (qu4Var.m == mu8Var) {
-                    ImageView imageView = qu4Var.o;
-                    if (imageView != null && imageView.getVisibility() == 0) {
-                        mu8Var.setFirstFrameCallback(new hu4(qu4Var, (byte) 4));
-                    }
-                    if (iu8Var.b0()) {
-                        iu8Var.i();
-                        break;
-                    } else if (!iu8Var.g()) {
-                        iu8Var.c(iu8Var.k());
-                        break;
-                    }
-                }
+                ((vi2) obj3).a((k5c) obj2, (String) obj);
                 break;
             case 16:
-                qu4 qu4Var2 = (qu4) obj2;
-                cxc cxcVar = (cxc) obj;
-                qu4Var2.m();
-                mu8 mu8Var2 = qu4Var2.m;
-                qu4Var2.m = null;
-                if (mu8Var2 != null) {
-                    cn.F2(mu8Var2);
-                    SurfaceTexture surfaceTexture2 = mu8Var2.a;
-                    mu8Var2.a = null;
-                    surfaceTexture = surfaceTexture2;
+                tg5 tg5Var = (tg5) obj2;
+                z71 z71Var = (z71) obj;
+                if (!((zo3) obj3).canScrollVertically(1)) {
+                    tg5Var.p = true;
                 }
-                cxcVar.a(surfaceTexture);
+                if (tg5Var.p && !tg5Var.m && !tg5Var.n) {
+                    z2 = true;
+                }
+                z71Var.setEnabled(z2);
                 break;
             case 17:
-                ((lw4) obj2).t2 = -1;
-                ((Runnable) ((Pair) obj).first).run();
-                break;
+                wg5 wg5Var2 = (wg5) obj3;
+                vo7 vo7Var2 = (vo7) obj2;
+                TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj;
+                c cVar2 = wg5Var2.b;
+                String A = cVar2.A();
+                byte[] G = cVar2.G();
+                byte[] bArr = G != null ? (byte[]) G.clone() : null;
+                if (A != null && bArr != null) {
+                    cVar2.H(true, false, false, new kp1(wg5Var2, vo7Var2, tonconnectsession2, A, bArr, (byte) 6));
+                    break;
+                } else {
+                    vo7Var2.a("Wallet is not ready");
+                    break;
+                }
             case 18:
-                ((uw1) obj2).a((e) obj);
+                wg5 wg5Var3 = (wg5) obj3;
+                sg5 sg5Var = (sg5) obj2;
+                wg5Var3.getClass();
+                eq3 eq3Var = new eq3((lg5) obj, (byte) 15);
+                TL_wallet.tonConnectSession tonconnectsession3 = sg5Var.e;
+                if (!tonconnectsession3.closed && !tonconnectsession3.closing && tonconnectsession3.manifest_error == null && tonconnectsession3.manifest != null) {
+                    if (sg5Var.f) {
+                        eq3Var.a("A TON Connect operation is already in progress");
+                        break;
+                    } else {
+                        sg5Var.f = true;
+                        wg5Var3.b.H0(new xq1(wg5Var3, sg5Var, eq3Var, tonconnectsession3, (byte) 27));
+                        break;
+                    }
+                } else {
+                    eq3Var.a("The dApp manifest is unavailable or the session is closed");
+                    break;
+                }
                 break;
             case 19:
-                a05 a05Var = (a05) obj2;
-                TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    a05Var.dismiss();
-                    tgd tgdVar = new tgd();
-                    tgdVar.v0(nftitem);
-                    T.presentFragment(tgdVar);
+                boolean[] zArr = (boolean[]) obj2;
+                hh5 hh5Var = (hh5) obj;
+                kh5.a.remove((pv) obj3);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    x51.c0(qo6.M0(2131742305, null));
+                    hh5Var.a();
                     break;
                 }
                 break;
             case 20:
-                ((e05) obj2).removeView((LinearLayout) obj);
+                jh5 jh5Var = (jh5) obj3;
+                z71 z71Var2 = (z71) obj2;
+                z71 z71Var3 = (z71) obj;
+                boolean a = jh5Var.a();
+                z71Var2.setEnabled((a || jh5Var.d) ? false : true);
+                if (!a && !jh5Var.d) {
+                    z = true;
+                }
+                z71Var3.setEnabled(z);
                 break;
             case 21:
-                fld fldVar = (fld) obj2;
-                jg9 jg9Var = (jg9) obj;
-                if (fldVar != null && (n65Var = (n65) fldVar.e) != null) {
-                    n65Var.b(false);
-                }
-                jg9Var.run();
-                break;
-            case 22:
-                ((z65) obj2).getOverlay().remove((View) obj);
-                break;
-            case 23:
-                ((o85) obj2).j().g0((TLRPC.TL_error) obj, false);
-                break;
-            case 24:
-                u85 u85Var = (u85) obj2;
-                u85Var.getClass();
-                if (!((TL_stars.SavedStarGift) obj).unsaved) {
-                    u85Var.J.setVisibility(8);
+                oh5 oh5Var = (oh5) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TLObject tLObject4 = (TLObject) obj;
+                if (tL_error != null) {
+                    oh5Var.a.b(false);
+                    x51.e0(tL_error);
                     break;
-                }
-                break;
-            case 25:
-                pd5 pd5Var = (pd5) obj2;
-                TLObject tLObject2 = (TLObject) obj;
-                int i = pd5Var.a;
-                if (qd5.b[i] == pd5Var) {
-                    if (tLObject2 instanceof TL_stars.StarsStatus) {
-                        TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                        cq7.w1(i).p4(starsStatus.users, false);
-                        cq7.w1(i).i4(starsStatus.chats, false);
-                        ArrayList<TL_stars.StarsTransaction> arrayList2 = starsStatus.history;
-                        int size = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TL_stars.StarsTransaction starsTransaction2 = arrayList2.get(i2);
-                                i2++;
-                                starsTransaction = starsTransaction2;
-                                String str = pd5Var.g;
-                                if (str != null) {
-                                    if (str.equals(starsTransaction.id)) {
-                                    }
-                                } else if (starsTransaction != null && starsTransaction.id != null && (starsTransaction.peer instanceof TL_stars.TL_starsTransactionPeerFragment) && (starsAmount = starsTransaction.amount) != null && starsAmount.amount < 0 && starsTransaction.date >= pd5Var.d - 120 && !qd5.e(i).contains(starsTransaction.id)) {
-                                }
-                            } else {
-                                starsTransaction = null;
-                            }
-                        }
-                        if (starsTransaction != null) {
-                            if (pd5Var.g == null) {
-                                String str2 = starsTransaction.id;
-                                pd5Var.g = str2;
-                                HashSet e3 = qd5.e(i);
-                                if (e3.add(str2)) {
-                                    if (e3.size() > 100) {
-                                        Iterator it = e3.iterator();
-                                        while (e3.size() > 100 && it.hasNext()) {
-                                            if (!((String) it.next()).equals(str2)) {
-                                                it.remove();
-                                            }
-                                        }
-                                    }
-                                    cq7.w1(i).d4.edit().putStringSet("gram_earnings_wallet_withdraws", new HashSet(e3)).apply();
-                                }
-                            }
-                            zfb v = zfb.v(i, true);
-                            int[] iArr = {0, 2};
-                            for (int i3 = 0; i3 < 2; i3++) {
-                                ArrayList arrayList3 = v.q[iArr[i3]];
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 >= arrayList3.size()) {
-                                        arrayList3.add(0, starsTransaction);
-                                    } else if (starsTransaction.id.equals(((TL_stars.StarsTransaction) arrayList3.get(i4)).id)) {
-                                        arrayList3.set(i4, starsTransaction);
-                                    } else {
-                                        i4++;
-                                    }
-                                }
-                            }
-                            v28.f(i).k(v28.F3, new Object[0]);
-                            if (!starsTransaction.pending) {
-                                pd5Var.h = true;
-                                zfb.v(i, true).L();
-                                fw0.g(i).j(yuc.h(i).e(), true);
-                                c.F(i).O();
-                                e eVar = (e) pd5Var.f.get();
-                                if (eVar != null && eVar.getParentActivity() != null && LaunchActivity.R() == eVar) {
-                                    long j = pd5Var.c;
-                                    b61 b0 = b61.b0(eVar);
-                                    String a0 = uo6.a0(null, null, 2131749159, c.y(j, false));
-                                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uo6.M0(2131749158, null));
-                                    qd5.f(spannableStringBuilder, "⚙", R.drawable.msg_settings, -1);
-                                    qd5.f(spannableStringBuilder, "💎", R.drawable.mini_gram_16, d7c.p6);
-                                    u51 L = b0.L(R.raw.contact_check, a0, spannableStringBuilder, uo6.M0(2131747382, null), new ti0(eVar, b2));
-                                    L.j = 5000;
-                                    L.j();
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    cn.h3(new nd5(pd5Var, b4), 4000L);
-                    break;
-                }
-                break;
-            case 26:
-                c cVar = (c) obj2;
-                c.V("enable backup: ready! getting secret phrase...");
-                cVar.H(false, true, false, new cj2((Object) cVar, obj, (byte) 18));
-                break;
-            case 27:
-                cq7.w1(((c) obj2).a).e4((TLRPC.Updates) obj, false);
-                break;
-            case 28:
-                c cVar2 = (c) obj2;
-                lfd lfdVar = (lfd) obj;
-                c.V("emulate disable backup: ready");
-                if (cVar2.C() <= 0) {
-                    lfdVar.a(500000L, null);
+                } else if (tLObject4 instanceof TLRPC.TL_boolFalse) {
+                    oh5Var.a.b(false);
+                    ayb.v(null, 2131743328, x51.b0(oh5Var), null);
                     break;
                 } else {
-                    WalletEngine2 walletEngine2 = cVar2.b;
-                    if (walletEngine2 == null) {
-                        c.o("emulate disable backup: no engine!");
-                        lfdVar.a(null, "NULL_ENGINE");
-                        break;
-                    } else {
-                        walletEngine2.emulateRotateKey(new m35(cVar2, lfdVar));
+                    oh5Var.finishFragment();
+                    break;
+                }
+            case 22:
+                qn5 qn5Var = (qn5) obj3;
+                pm5 pm5Var = (pm5) obj2;
+                pm5 pm5Var2 = (pm5) obj;
+                ValueAnimator valueAnimator = qn5Var.R0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                byte b4 = 3;
+                pm5Var.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f).setListener(new on5(qn5Var, pm5Var, b4)).setDuration(100L).start();
+                if (pm5Var2 != null) {
+                    pm5Var2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).setListener(new nm5(pm5Var2, b4)).start();
+                    break;
+                }
+                break;
+            case 23:
+                to5 to5Var = (to5) obj3;
+                ArrayList arrayList2 = (ArrayList) obj2;
+                ArrayList arrayList3 = (ArrayList) obj;
+                vo5 vo5Var = to5Var.M;
+                oda odaVar = to5Var.f;
+                if (to5Var.n) {
+                    to5Var.h = null;
+                    to5Var.d = arrayList2;
+                    to5Var.e = arrayList3;
+                    odaVar.f(arrayList2, null);
+                    vo5Var.C0(to5Var.L);
+                    to5Var.f();
+                    if (to5Var.n && !odaVar.e() && to5Var.b() == 0) {
+                        vo5Var.s.e(false, true);
                         break;
                     }
                 }
+                break;
+            case 24:
+                yo0 yo0Var = (yo0) obj3;
+                ArrayList arrayList4 = (ArrayList) obj2;
+                String str4 = (String) obj;
+                ArrayList arrayList5 = new ArrayList();
+                for (int i6 = 0; i6 < arrayList4.size(); i6++) {
+                    h31 h31Var = (h31) arrayList4.get(i6);
+                    if (yo0.n(h31Var.c, str4) || ((e5fVar = h31Var.d) != null && (yo0.n(e5fVar.c, str4) || yo0.n(h31Var.d.d, str4)))) {
+                        arrayList5.add(h31Var);
+                    }
+                }
+                an.h3(new xe5(yo0Var, arrayList5, (byte) 12));
+                break;
+            case 25:
+                ((iy5) obj3).a.a((Bitmap) obj2, (cx4) obj);
+                break;
+            case 26:
+                String str5 = (String) obj2;
+                rj4 rj4Var = (rj4) obj;
+                nz5 nz5Var = ((xy5) obj3).b;
+                HashMap hashMap2 = nz5Var.h;
+                ?? r2 = nz5Var.i;
+                bz5 bz5Var = (bz5) hashMap2.remove(str5);
+                if (bz5Var != null) {
+                    ArrayList arrayList6 = bz5Var.v;
+                    nz5Var.g.remove(str5);
+                    ArrayList arrayList7 = new ArrayList();
+                    for (int i7 = 0; i7 < arrayList6.size(); i7++) {
+                        String str6 = (String) bz5Var.x.get(i7);
+                        String str7 = (String) bz5Var.y.get(i7);
+                        int intValue = ((Integer) bz5Var.z.get(i7)).intValue();
+                        ImageReceiver imageReceiver = (ImageReceiver) arrayList6.get(i7);
+                        int intValue2 = ((Integer) bz5Var.w.get(i7)).intValue();
+                        bz5 bz5Var2 = (bz5) r2.get(str6);
+                        if (bz5Var2 == null) {
+                            bz5Var2 = new bz5(nz5Var);
+                            bz5Var2.a = bz5Var.a;
+                            bz5Var2.h = bz5Var.h;
+                            bz5Var2.o = bz5Var.o;
+                            bz5Var2.p = rj4Var.e();
+                            bz5Var2.j = bz5Var.j;
+                            bz5Var2.c = bz5Var.c;
+                            bz5Var2.d = str6;
+                            bz5Var2.i = bz5Var.i;
+                            bz5Var2.m = intValue;
+                            bz5Var2.g = bz5Var.g;
+                            bz5Var2.r = bz5Var.r;
+                            bz5Var2.u = new cz5(nz5Var, bz5Var2);
+                            bz5Var2.f = str7;
+                            bz5Var2.l = bz5Var.l;
+                            bz5Var2.n = bz5Var.n;
+                            r2.put(str6, bz5Var2);
+                            nz5Var.j.add(nz5.j(str6));
+                            arrayList7.add(bz5Var2.u);
+                        }
+                        bz5Var2.a(imageReceiver, str6, str7, intValue, intValue2);
+                    }
+                    for (int i8 = 0; i8 < arrayList7.size(); i8++) {
+                        cz5 cz5Var = (cz5) arrayList7.get(i8);
+                        bz5 bz5Var3 = cz5Var.c;
+                        if (bz5Var3.m == 1) {
+                            nz5Var.q.b(cz5Var);
+                        } else {
+                            i13 i13Var = nz5Var.p;
+                            boolean z3 = bz5Var3.a;
+                            if (!z3) {
+                                i13Var.getClass();
+                                cz5Var = new nv3(z3 ? 1 : 0, cz5Var);
+                            }
+                            ((mv3) i13Var.b).execute(cz5Var);
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 27:
+                ((cz5) obj3).c.c((Drawable) obj2, (String) obj);
+                break;
+            case 28:
+                o46 o46Var = (o46) obj3;
+                TLRPC.TL_langPackString tL_langPackString = (TLRPC.TL_langPackString) obj2;
+                String str8 = (String) obj;
+                if (!o46Var.Q) {
+                    o46Var.f.setText(tL_langPackString.value);
+                    kq7.g1().edit().putString("language_showed2", str8.toLowerCase()).apply();
+                    break;
+                }
+                break;
             default:
-                boolean[] zArr = (boolean[]) obj2;
-                ud5 ud5Var = (ud5) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    ud5Var.run();
+                v46 v46Var = (v46) obj3;
+                ArrayList arrayList8 = (ArrayList) obj2;
+                ArrayList arrayList9 = (ArrayList) obj;
+                if (v46Var.h) {
+                    v46Var.d = arrayList8;
+                    v46Var.e = arrayList9;
+                    v46Var.f();
+                    v46Var.n.r.e(false, true);
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ jn4(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+    }
+
+    public /* synthetic */ jn4(c cVar, WalletEngine2.ImportedWalletProof importedWalletProof, Exception exc, jhe jheVar) {
+        this.a = (byte) 11;
+        this.c = importedWalletProof;
+        this.b = exc;
+        this.d = jheVar;
     }
 }

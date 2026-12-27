@@ -1,14 +1,20 @@
 // default package
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface vw5 extends IInterface {
-    void C(rw5 rw5Var);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vw5 {
+    public e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
+    public boolean e;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    void F(rw5 rw5Var);
-
-    PlaybackStateCompat h();
+    public vw5(e eVar) {
+        this.a = eVar;
+    }
 }

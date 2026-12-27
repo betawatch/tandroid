@@ -1,102 +1,67 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import sun.misc.Unsafe;
 
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class i2g extends c4 {
-    public static final Parcelable.Creator<i2g> CREATOR = new grf(22);
-    public final String a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final boolean f;
-    public final String h;
-    public final boolean n;
-    public final int r;
-
-    public i2g(String str, int i, int i2, String str2, mye myeVar) {
-        rjf.h(str);
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.h = str2;
-        this.d = null;
-        this.e = null;
-        this.f = true;
-        this.n = false;
-        this.r = myeVar.a;
+public abstract class i2g {
+    public static yj3 a(k23 k23Var, k15 k15Var) {
+        yj3 yj3Var = new yj3(lmg.b(k23Var, p94.a), true);
+        yj3Var.R(n23.a, yj3Var, k15Var);
+        return yj3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static w9b b(k23 k23Var, k15 k15Var) {
+        w9b w9bVar = new w9b(lmg.b(k23Var, p94.a), true);
+        w9bVar.R(n23.a, w9bVar, k15Var);
+        return w9bVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static final Object c(c23 c23Var, k15 k15Var, p13 p13Var) {
+        Unsafe unsafe;
+        long j;
+        c23 context = p13Var.getContext();
+        c23 plus = !((Boolean) c23Var.fold(Boolean.FALSE, new ir2((byte) 2))).booleanValue() ? context.plus(c23Var) : lmg.a(context, c23Var, false);
+        xyg.a(plus);
+        if (plus == context) {
+            fca fcaVar = new fca(p13Var, plus);
+            return iah.a(fcaVar, fcaVar, k15Var);
         }
-        if (obj instanceof i2g) {
-            i2g i2gVar = (i2g) obj;
-            if (lif.a(this.a, i2gVar.a) && this.b == i2gVar.b && this.c == i2gVar.c && lif.a(this.h, i2gVar.h) && lif.a(this.d, i2gVar.d) && lif.a(this.e, i2gVar.e) && this.f == i2gVar.f && this.n == i2gVar.n && this.r == i2gVar.r) {
-                return true;
+        sr5 sr5Var = sr5.a;
+        if (i46.a(plus.get(sr5Var), context.get(sr5Var))) {
+            ide ideVar = new ide(p13Var, plus);
+            c23 c23Var2 = ideVar.d;
+            Object c = opf.c(c23Var2, null);
+            try {
+                return iah.a(ideVar, ideVar, k15Var);
+            } finally {
+                opf.a(c23Var2, c);
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c), this.h, this.d, this.e, Boolean.valueOf(this.f), Boolean.valueOf(this.n), Integer.valueOf(this.r)});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PlayLoggerContext[package=");
-        sb.append(this.a);
-        sb.append(",packageVersionCode=");
-        sb.append(this.b);
-        sb.append(",logSource=");
-        sb.append(this.c);
-        sb.append(",logSourceName=");
-        sb.append(this.h);
-        sb.append(",uploadAccount=");
-        sb.append(this.d);
-        sb.append(",loggingId=");
-        sb.append(this.e);
-        sb.append(",logAndroidId=");
-        sb.append(this.f);
-        sb.append(",isAnonymous=");
-        sb.append(this.n);
-        sb.append(",qosTier=");
-        return bxb.j(sb, this.r, "]");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        nlf.l(parcel, 5, this.d);
-        nlf.l(parcel, 6, this.e);
-        nlf.q(parcel, 7, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        nlf.l(parcel, 8, this.h);
-        nlf.q(parcel, 9, 4);
-        parcel.writeInt(this.n ? 1 : 0);
-        nlf.q(parcel, 10, 4);
-        parcel.writeInt(this.r);
-        nlf.s(parcel, r);
-    }
-
-    public i2g(String str, int i, int i2, String str2, String str3, boolean z, String str4, boolean z2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = str2;
-        this.e = str3;
-        this.f = z;
-        this.h = str4;
-        this.n = z2;
-        this.r = i3;
+        pv3 pv3Var = new pv3(p13Var, plus);
+        try {
+            ace.c(uxg.a(((hi0) k15Var).create(pv3Var, pv3Var)), rde.a);
+            do {
+                unsafe = cz.a;
+                j = pv3.f;
+                int intVolatile = unsafe.getIntVolatile(pv3Var, j);
+                if (intVolatile != 0) {
+                    if (intVolatile != 2) {
+                        dld.b("Already suspended");
+                        return null;
+                    }
+                    Object a = mmf.a(pv3Var.v());
+                    if (a instanceof ju2) {
+                        throw ((ju2) a).a;
+                    }
+                    return a;
+                }
+            } while (!unsafe.compareAndSwapInt(pv3Var, j, 0, 1));
+            return l23.a;
+        } catch (Throwable th) {
+            pv3Var.resumeWith(new ov9(th));
+            throw th;
+        }
     }
 }

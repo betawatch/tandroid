@@ -1,147 +1,144 @@
 // default package
 
-import android.widget.SeekBar;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
 import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class h77 extends z87 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ er b;
+public final class h77 extends c4 {
+    public static final Parcelable.Creator<h77> CREATOR = new gsf(14);
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public g77 e;
+    public int f;
+    public ArrayList h;
+    public int n;
+    public long r;
+    public boolean s;
 
-    public /* synthetic */ h77(er erVar, byte b) {
-        this.a = b;
-        this.b = erVar;
-    }
-
-    @Override // z87
-    public final void d(e97 e97Var) {
-        byte b = this.a;
-        er erVar = this.b;
-        switch (b) {
-            case 0:
-                ((k77) erVar).f();
-                break;
-            case 2:
-                ((g87) erVar).e();
-                break;
-            case 3:
-                ((r87) erVar).n();
-                break;
-        }
-    }
-
-    @Override // z87
-    public final void e(e97 e97Var) {
-        ci3 b;
-        t87 t87Var;
-        byte b2 = this.a;
-        er erVar = this.b;
-        switch (b2) {
-            case 0:
-                ((k77) erVar).f();
-                break;
-            case 1:
-                ((w77) erVar).q(true);
-                break;
-            case 2:
-                ((g87) erVar).e();
-                break;
-            default:
-                r87 r87Var = (r87) erVar;
-                if (e97Var == r87Var.r && e97.a() != null) {
-                    d97 d97Var = e97Var.a;
-                    g97.b();
-                    for (e97 e97Var2 : DesugarCollections.unmodifiableList(d97Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(r87Var.r.v).contains(e97Var2) && (b = r87Var.r.b(e97Var2)) != null && (t87Var = (t87) b.a) != null && t87Var.d && !r87Var.w.contains(e97Var2)) {
-                            r87Var.o();
-                            r87Var.l();
-                            break;
-                        }
-                    }
-                }
-                r87Var.n();
-                break;
-        }
-    }
-
-    @Override // z87
-    public final void f(e97 e97Var) {
-        byte b = this.a;
-        er erVar = this.b;
-        switch (b) {
-            case 0:
-                ((k77) erVar).f();
-                break;
-            case 2:
-                ((g87) erVar).e();
-                break;
-            case 3:
-                ((r87) erVar).n();
-                break;
-        }
-    }
-
-    @Override // z87
-    public final void g(e97 e97Var) {
-        byte b = this.a;
-        er erVar = this.b;
-        switch (b) {
-            case 0:
-                ((k77) erVar).dismiss();
-                break;
-            case 2:
-                ((g87) erVar).dismiss();
-                break;
-            case 3:
-                r87 r87Var = (r87) erVar;
-                r87Var.r = e97Var;
-                r87Var.o();
-                r87Var.l();
-                break;
-        }
-    }
-
-    @Override // z87
-    public final void i() {
-        byte b = this.a;
-        er erVar = this.b;
-        switch (b) {
-            case 1:
-                ((w77) erVar).q(false);
-                break;
-            case 3:
-                ((r87) erVar).n();
-                break;
-        }
-    }
-
-    @Override // z87
-    public final void k(e97 e97Var) {
-        j87 j87Var;
-        byte b = this.a;
-        er erVar = this.b;
-        switch (b) {
-            case 1:
-                w77 w77Var = (w77) erVar;
-                SeekBar seekBar = (SeekBar) w77Var.l0.get(e97Var);
-                int i = e97Var.p;
-                short s = w77.J0;
-                if (seekBar != null && w77Var.g0 != e97Var) {
-                    seekBar.setProgress(i);
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            if (!TextUtils.isEmpty(this.a)) {
+                jSONObject.put("id", this.a);
+            }
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("entity", this.b);
+            }
+            switch (this.c) {
+                case 1:
+                    jSONObject.put("queueType", "ALBUM");
                     break;
-                }
-                break;
-            case 3:
-                int i2 = r87.n0;
-                r87 r87Var = (r87) erVar;
-                if (r87Var.Q != e97Var && (j87Var = (j87) r87Var.P.get(e97Var.c)) != null) {
-                    int i3 = j87Var.v.p;
-                    j87Var.u(i3 == 0);
-                    j87Var.x.setProgress(i3);
+                case 2:
+                    jSONObject.put("queueType", "PLAYLIST");
                     break;
+                case 3:
+                    jSONObject.put("queueType", "AUDIOBOOK");
+                    break;
+                case 4:
+                    jSONObject.put("queueType", "RADIO_STATION");
+                    break;
+                case 5:
+                    jSONObject.put("queueType", "PODCAST_SERIES");
+                    break;
+                case 6:
+                    jSONObject.put("queueType", "TV_SERIES");
+                    break;
+                case 7:
+                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
+                    break;
+                case 8:
+                    jSONObject.put("queueType", "LIVE_TV");
+                    break;
+                case 9:
+                    jSONObject.put("queueType", "MOVIE");
+                    break;
+            }
+            if (!TextUtils.isEmpty(this.d)) {
+                jSONObject.put("name", this.d);
+            }
+            g77 g77Var = this.e;
+            if (g77Var != null) {
+                jSONObject.put("containerMetadata", g77Var.b());
+            }
+            String b = f1h.b(Integer.valueOf(this.f));
+            if (b != null) {
+                jSONObject.put("repeatMode", b);
+            }
+            ArrayList arrayList = this.h;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.h;
+                int size = arrayList2.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    jSONArray.put(((i77) obj).d());
                 }
-                break;
+                jSONObject.put("items", jSONArray);
+            }
+            jSONObject.put("startIndex", this.n);
+            long j = this.r;
+            if (j != -1) {
+                Pattern pattern = pg1.a;
+                jSONObject.put("startTime", j / 1000.0d);
+            }
+            jSONObject.put("shuffle", this.s);
+        } catch (JSONException unused) {
         }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof h77)) {
+            return false;
+        }
+        h77 h77Var = (h77) obj;
+        return TextUtils.equals(this.a, h77Var.a) && TextUtils.equals(this.b, h77Var.b) && this.c == h77Var.c && TextUtils.equals(this.d, h77Var.d) && a3h.a(this.e, h77Var.e) && this.f == h77Var.f && a3h.a(this.h, h77Var.h) && this.n == h77Var.n && this.r == h77Var.r && this.s == h77Var.s;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        int i2 = this.c;
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        g6h.l(parcel, 5, this.d);
+        g6h.k(parcel, 6, this.e, i);
+        int i3 = this.f;
+        g6h.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        ArrayList arrayList = this.h;
+        g6h.p(parcel, 8, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        int i4 = this.n;
+        g6h.q(parcel, 9, 4);
+        parcel.writeInt(i4);
+        long j = this.r;
+        g6h.q(parcel, 10, 8);
+        parcel.writeLong(j);
+        boolean z = this.s;
+        g6h.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        g6h.s(parcel, r);
     }
 }

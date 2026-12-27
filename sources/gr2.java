@@ -1,213 +1,242 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.util.LongSparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashMap;
-import java.util.Map;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gr2 extends View {
-    public final Paint a;
-    public final int[] b;
-    public final Paint c;
-    public final LongSparseArray d;
-    public long e;
-    private Path f;
-    public final float[] h;
-    public final HashMap n;
-    public final /* synthetic */ kr2 r;
+public abstract class gr2 {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gr2(kr2 kr2Var, Context context) {
-        super(context);
-        this.r = kr2Var;
-        this.a = new Paint(1);
-        this.b = new int[]{-16735784, -16752387, -11788361, -6804548, -4707235, -180718, -38656, -152832, -211200, -198077, -2495689, -8996289};
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new LongSparseArray();
-        this.e = Long.MIN_VALUE;
-        this.f = new Path();
-        this.h = new float[8];
-        this.n = new HashMap();
-        setPadding(cn.M(14.0f), cn.M(3.0f), cn.M(14.0f), cn.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        for (int i = 0; i < 12; i++) {
-            for (int i2 = 0; i2 < 10; i2++) {
-                if (i2 == 0) {
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(mr2.f(i / 11.0f, -1, -16777216)));
-                } else {
-                    int[] iArr = this.b;
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(i2 < 6 ? mr2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216) : mr2.f(bxb.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1)));
-                }
-            }
-        }
-    }
-
-    public final void a(int i) {
-        for (Map.Entry entry : this.n.entrySet()) {
-            if (((Integer) entry.getValue()).intValue() == i) {
-                long longValue = ((Long) entry.getKey()).longValue();
-                b((int) (longValue >> 16), (int) (longValue - (r5 << 16)));
-                return;
-            }
-        }
-        this.e = Long.MIN_VALUE;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        long j = (i << 16) + i2;
-        this.e = j;
-        LongSparseArray longSparseArray = this.d;
-        if (longSparseArray.get(j) == null) {
-            longSparseArray.put(this.e, Float.valueOf(0.0f));
-        }
-        invalidate();
-    }
-
-    public final void c(MotionEvent motionEvent) {
-        int width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12;
-        int height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10;
-        int x = (int) ((motionEvent.getX() - getPaddingLeft()) / width);
-        int y = (int) (motionEvent.getY() / height);
-        Integer num = (Integer) this.n.get(Long.valueOf((x << 16) + y));
-        if (num != null) {
-            int intValue = num.intValue();
-            int i = kr2.s1;
-            this.r.A0(intValue, 3);
-            b(x, y);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        HashMap hashMap;
-        super.onDraw(canvas);
-        RectF rectF = cn.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.save();
-        kr2 kr2Var = this.r;
-        path = kr2Var.n1;
-        path.rewind();
-        path2 = kr2Var.n1;
-        float f = 10.0f;
-        path2.addRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), Path.Direction.CW);
-        path3 = kr2Var.n1;
-        canvas.clipPath(path3);
-        float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
-        float height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10.0f;
+    public static int a(float[] fArr) {
+        int round;
+        int round2;
         int i = 0;
-        while (true) {
-            hashMap = this.n;
-            if (i >= 12) {
+        float f = fArr[0];
+        float f2 = fArr[1];
+        float f3 = fArr[2];
+        float abs = (1.0f - Math.abs((f3 * 2.0f) - 1.0f)) * f2;
+        float f4 = f3 - (0.5f * abs);
+        float abs2 = (1.0f - Math.abs(((f / 60.0f) % 2.0f) - 1.0f)) * abs;
+        switch (((int) f) / 60) {
+            case 0:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
                 break;
-            }
-            for (int i2 = 0; i2 < 10; i2++) {
-                Integer num = (Integer) hashMap.get(Long.valueOf((i << 16) + i2));
-                if (num != null) {
-                    int intValue = num.intValue();
-                    Paint paint = this.a;
-                    paint.setColor(intValue);
-                    RectF rectF2 = cn.P;
-                    rectF2.set((i * width) + getPaddingLeft(), (i2 * height) + getPaddingTop(), ((i + 1) * width) + getPaddingLeft(), ((i2 + 1) * height) + getPaddingTop());
-                    canvas.drawRect(rectF2, paint);
-                }
-            }
-            i++;
+            case 1:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
+                break;
+            case 2:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            case 3:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 4:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 5:
+            case 6:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            default:
+                round2 = 0;
+                round = 0;
+                break;
         }
-        canvas.restore();
-        int i3 = 0;
-        while (true) {
-            LongSparseArray longSparseArray = this.d;
-            if (i3 >= longSparseArray.size()) {
-                return;
-            }
-            long keyAt = longSparseArray.keyAt(i3);
-            float floatValue = ((Float) longSparseArray.valueAt(i3)).floatValue();
-            float min = this.e == keyAt ? Math.min(1.0f, floatValue + 0.045714285f) : Math.max(0.0f, floatValue - 0.10666667f);
-            float f2 = f;
-            int i4 = (int) (keyAt >> 16);
-            int i5 = (int) (keyAt - (i4 << 16));
-            Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
-            Paint paint2 = this.c;
-            if (num2 != null) {
-                paint2.setColor(cn.B(num2.intValue()) > 0.721f ? -15658735 : -1);
-            }
-            paint2.setStrokeWidth(k93.h.getInterpolation(min) * cn.M(3.0f));
-            this.f.rewind();
-            RectF rectF3 = cn.P;
-            float f3 = width;
-            float f4 = height;
-            HashMap hashMap2 = hashMap;
-            rectF3.set((i4 * width) + getPaddingLeft(), (i5 * height) + getPaddingTop(), ((i4 + 1) * f3) + getPaddingLeft(), ((i5 + 1) * f4) + getPaddingTop());
-            float M = (i4 == 0 && i5 == 0) ? cn.M(f2) : 0.0f;
-            float[] fArr = this.h;
-            fArr[1] = M;
-            fArr[0] = M;
-            float M2 = (i4 == 11 && i5 == 0) ? cn.M(f2) : 0.0f;
-            fArr[3] = M2;
-            fArr[2] = M2;
-            float M3 = (i4 == 11 && i5 == 9) ? cn.M(f2) : 0.0f;
-            fArr[5] = M3;
-            fArr[4] = M3;
-            float M4 = (i4 == 0 && i5 == 9) ? cn.M(f2) : 0.0f;
-            fArr[7] = M4;
-            fArr[6] = M4;
-            this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);
-            canvas.drawPath(this.f, paint2);
-            if (min > 0.0f || this.e == keyAt) {
-                if (min < 1.0f) {
-                    invalidate();
-                }
-                longSparseArray.setValueAt(i3, Float.valueOf(min));
-            } else {
-                longSparseArray.removeAt(i3);
-                i3--;
-                invalidate();
-            }
-            i3++;
-            f = f2;
-            width = f3;
-            height = f4;
-            hashMap = hashMap2;
-        }
+        return Color.rgb(n(i), n(round), n(round2));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x000d, code lost:
-    
-        if (r0 != 3) goto L14;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked == 1) {
-                c(motionEvent);
-            } else if (actionMasked == 2) {
-                c(motionEvent);
-            }
-            getParent().requestDisallowInterceptTouchEvent(false);
-        } else {
-            c(motionEvent);
-            getParent().requestDisallowInterceptTouchEvent(true);
+    public static int b(double d, double d2, double d3) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
         }
-        return true;
+        double d4 = (d + 16.0d) / 116.0d;
+        double d5 = (d2 / 500.0d) + d4;
+        double d6 = d4 - (d3 / 200.0d);
+        double pow = Math.pow(d5, 3.0d);
+        if (pow <= 0.008856d) {
+            pow = ((d5 * 116.0d) - 16.0d) / 903.3d;
+        }
+        double pow2 = d > 7.9996247999999985d ? Math.pow(d4, 3.0d) : d / 903.3d;
+        double pow3 = Math.pow(d6, 3.0d);
+        if (pow3 <= 0.008856d) {
+            pow3 = ((d6 * 116.0d) - 16.0d) / 903.3d;
+        }
+        double d7 = pow * 95.047d;
+        dArr[0] = d7;
+        double d8 = pow2 * 100.0d;
+        dArr[1] = d8;
+        double d9 = pow3 * 108.883d;
+        dArr[2] = d9;
+        return e(d7, d8, d9);
+    }
+
+    public static void c(int i, int i2, int i3, float[] fArr) {
+        float x;
+        float abs;
+        float f = i / 255.0f;
+        float f2 = i2 / 255.0f;
+        float f3 = i3 / 255.0f;
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = Math.min(f, Math.min(f2, f3));
+        float f4 = max - min;
+        float f5 = (max + min) / 2.0f;
+        if (max == min) {
+            x = 0.0f;
+            abs = 0.0f;
+        } else {
+            x = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? xr1.x(f3, f, f4, 2.0f) : xr1.x(f, f2, f4, 4.0f);
+            abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
+        }
+        float f6 = (x * 60.0f) % 360.0f;
+        if (f6 < 0.0f) {
+            f6 += 360.0f;
+        }
+        fArr[0] = f6 < 0.0f ? 0.0f : Math.min(f6, 360.0f);
+        fArr[1] = abs < 0.0f ? 0.0f : Math.min(abs, 1.0f);
+        fArr[2] = f5 >= 0.0f ? Math.min(f5, 1.0f) : 0.0f;
+    }
+
+    public static void d(int i, int i2, int i3, double[] dArr) {
+        if (dArr.length != 3) {
+            po6.j("outXyz must have a length of 3.");
+            return;
+        }
+        double d = i / 255.0d;
+        double pow = d < 0.04045d ? d / 12.92d : Math.pow((d + 0.055d) / 1.055d, 2.4d);
+        double d2 = i2 / 255.0d;
+        double pow2 = d2 < 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
+        double d3 = i3 / 255.0d;
+        double pow3 = d3 < 0.04045d ? d3 / 12.92d : Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
+        dArr[0] = ((0.1805d * pow3) + (0.3576d * pow2) + (0.4124d * pow)) * 100.0d;
+        dArr[1] = ((0.0722d * pow3) + (0.7152d * pow2) + (0.2126d * pow)) * 100.0d;
+        dArr[2] = ((pow3 * 0.9505d) + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
+    }
+
+    public static int e(double d, double d2, double d3) {
+        double d4 = (((-0.4986d) * d3) + (((-1.5372d) * d2) + (3.2406d * d))) / 100.0d;
+        double d5 = ((0.0415d * d3) + ((1.8758d * d2) + ((-0.9689d) * d))) / 100.0d;
+        double d6 = ((1.057d * d3) + (((-0.204d) * d2) + (0.0557d * d))) / 100.0d;
+        return Color.rgb(n((int) Math.round((d4 > 0.0031308d ? (Math.pow(d4, 0.4166666666666667d) * 1.055d) - 0.055d : d4 * 12.92d) * 255.0d)), n((int) Math.round((d5 > 0.0031308d ? (Math.pow(d5, 0.4166666666666667d) * 1.055d) - 0.055d : d5 * 12.92d) * 255.0d)), n((int) Math.round((d6 > 0.0031308d ? (Math.pow(d6, 0.4166666666666667d) * 1.055d) - 0.055d : d6 * 12.92d) * 255.0d)));
+    }
+
+    public static int f(float f, int i, int i2) {
+        float f2 = 1.0f - f;
+        return Color.argb((int) ((Color.alpha(i2) * f) + (Color.alpha(i) * f2)), (int) ((Color.red(i2) * f) + (Color.red(i) * f2)), (int) ((Color.green(i2) * f) + (Color.green(i) * f2)), (int) ((Color.blue(i2) * f) + (Color.blue(i) * f2)));
+    }
+
+    public static double g(int i, int i2) {
+        if (Color.alpha(i2) != 255) {
+            uz1.c(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0.0d;
+        }
+        if (Color.alpha(i) < 255) {
+            i = l(i, i2);
+        }
+        double h = h(i) + 0.05d;
+        double h2 = h(i2) + 0.05d;
+        return Math.max(h, h2) / Math.min(h, h2);
+    }
+
+    public static double h(int i) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
+        }
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        return dArr[1] / 100.0d;
+    }
+
+    public static int i(float f, int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int i3 = e38.d4;
+        if (alpha != 255) {
+            uz1.c(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0;
+        }
+        double d = f;
+        if (g(p(i, e38.d4), i2) < d) {
+            return -1;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 <= 10 && i3 - i4 > 1; i5++) {
+            int i6 = (i4 + i3) / 2;
+            if (g(p(i, i6), i2) < d) {
+                i4 = i6;
+            } else {
+                i3 = i6;
+            }
+        }
+        return i3;
+    }
+
+    public static void j(int i, float[] fArr) {
+        c(Color.red(i), Color.green(i), Color.blue(i), fArr);
+    }
+
+    public static void k(int i, double[] dArr) {
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        double d = dArr[0];
+        double d2 = dArr[1];
+        double d3 = dArr[2];
+        if (dArr.length != 3) {
+            po6.j("outLab must have a length of 3.");
+            return;
+        }
+        double o = o(d / 95.047d);
+        double o2 = o(d2 / 100.0d);
+        double o3 = o(d3 / 108.883d);
+        dArr[0] = Math.max(0.0d, (116.0d * o2) - 16.0d);
+        dArr[1] = (o - o2) * 500.0d;
+        dArr[2] = (o2 - o3) * 200.0d;
+    }
+
+    public static int l(int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int alpha2 = Color.alpha(i);
+        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / e38.d4);
+        return Color.argb(i3, m(Color.red(i), alpha2, Color.red(i2), alpha, i3), m(Color.green(i), alpha2, Color.green(i2), alpha, i3), m(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
+    }
+
+    public static int m(int i, int i2, int i3, int i4, int i5) {
+        if (i5 == 0) {
+            return 0;
+        }
+        return xr1.i(e38.d4, i2, i3 * i4, (i * e38.d4) * i2) / (i5 * e38.d4);
+    }
+
+    public static int n(int i) {
+        if (i < 0) {
+            return 0;
+        }
+        return Math.min(i, e38.d4);
+    }
+
+    public static double o(double d) {
+        return d > 0.008856d ? Math.pow(d, 0.3333333333333333d) : ((d * 903.3d) + 16.0d) / 116.0d;
+    }
+
+    public static int p(int i, int i2) {
+        if (i2 >= 0 && i2 <= 255) {
+            return (i & 16777215) | (i2 << 24);
+        }
+        po6.j("alpha must be between 0 and 255.");
+        return 0;
     }
 }

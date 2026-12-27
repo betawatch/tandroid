@@ -1,30 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class qhf {
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001f, code lost:
-    
-        if (r0.b <= 4294967295L) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(at7 at7Var) {
-        if (!(at7Var instanceof gv7) && !(at7Var instanceof ev7)) {
-            if (at7Var instanceof hv7) {
-                hv7 hv7Var = (hv7) at7Var;
-                if (hv7Var.a <= 4294967295L) {
-                }
-            }
-            if (!(at7Var instanceof kz6)) {
-                return false;
-            }
-            int i = ((kz6) at7Var).d;
-            if (i != 1 && i != 23) {
-                return false;
-            }
+public final class qhf extends dbf {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qhf(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
+    }
+
+    @Override // dbf
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                t8h.a(status, Boolean.valueOf(z), this.c);
+                break;
         }
-        return true;
+    }
+
+    @Override // dbf
+    public final void R(Status status, li8 li8Var) {
+        switch (this.b) {
+            case 0:
+                int i = fa0.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(pyf.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(li8Var);
+                    break;
+                }
+        }
+    }
+
+    @Override // dbf
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                t8h.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

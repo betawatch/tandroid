@@ -1,51 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class skc extends xrc {
-    public static final /* synthetic */ int b = 0;
+public final class skc extends qkc {
+    public int expires;
 
-    static {
-        xrc.h(new skc());
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.termsOfServiceUpdateEmpty";
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        tkc tkcVar = (tkc) view;
-        boolean z2 = false;
-        if (yrcVar.s) {
-            tkcVar.f();
-        } else {
-            Object obj = yrcVar.H;
-            if (obj == null) {
-                if (yrcVar.d == -2) {
-                    tkcVar.c();
-                } else {
-                    tkcVar.d((yrcVar.z & 1) != 0, yrcVar.r, yrcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z3 = yrcVar.J;
-                long j = yrcVar.y;
-                if (z3) {
-                    tkcVar.b(j, (TLRPC.TL_forumTopic) obj, yrcVar.e);
-                } else {
-                    tkcVar.g(j, (TLRPC.TL_forumTopic) obj, yrcVar.e);
-                }
-            }
-        }
-        tkcVar.P = pge.a(yrcVar.z, 8) ? cn.M(10.0f) : 0;
-        if (ptcVar != null && ptcVar.n3 && tkcVar.s) {
-            z2 = true;
-        }
-        tkcVar.setReorder(z2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.expires = inputSerializedData.readInt32(z);
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new tkc(i, z6cVar, context);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-483352705);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

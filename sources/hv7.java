@@ -1,54 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hv7 implements at7 {
-    public final long a;
-    public final long b;
-    public final long c;
+import j$.util.Objects;
 
-    public hv7(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = -1L;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class hv7 implements kt7 {
+    public final float a;
+    public final gv7 b;
+    public final gv7 c;
+
+    public hv7(float f, gv7 gv7Var, gv7 gv7Var2) {
+        this.a = f;
+        this.b = gv7Var;
+        this.c = gv7Var2;
     }
 
-    @Override // at7
-    public final gx4 a() {
+    @Override // kt7
+    public final cx4 a() {
         return null;
     }
 
-    @Override // at7
+    @Override // kt7
     public final byte[] c() {
         return null;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!(obj instanceof hv7)) {
             return false;
         }
         hv7 hv7Var = (hv7) obj;
-        return this.a == hv7Var.a && this.b == hv7Var.b && this.c == hv7Var.c;
+        return Float.compare(this.a, hv7Var.a) == 0 && Objects.equals(this.b, hv7Var.b) && Objects.equals(this.c, hv7Var.c);
     }
 
     public final int hashCode() {
-        return bgf.b(this.c) + ((bgf.b(this.b) + ((bgf.b(this.a) + 527) * 31)) * 31);
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        gv7 gv7Var = this.b;
+        int hashCode = (floatToIntBits + (gv7Var != null ? gv7Var.hashCode() : 0)) * 31;
+        gv7 gv7Var2 = this.c;
+        return hashCode + (gv7Var2 != null ? gv7Var2.hashCode() : 0);
     }
 
     public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
     }
 
-    public hv7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override // at7
-    public final void b(j67 j67Var) {
+    @Override // kt7
+    public final void b(r67 r67Var) {
     }
 }

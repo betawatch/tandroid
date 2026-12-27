@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vtd {
-    public final /* synthetic */ la7 a;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public vtd(la7 la7Var) {
-        this.a = la7Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vtd extends p7 {
+    @Override // p7
+    public final void h() {
+    }
+
+    @Override // p7
+    public final void i() {
+    }
+
+    @Override // p7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
     }
 }

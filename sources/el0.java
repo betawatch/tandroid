@@ -1,29 +1,7 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class el0 extends ey5 {
-    public final byte[] b;
-
-    public el0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || el0.class != obj.getClass()) {
-            return false;
-        }
-        el0 el0Var = (el0) obj;
-        return this.a.equals(el0Var.a) && Arrays.equals(this.b, el0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + yw2.k(527, 31, this.a);
-    }
+public interface el0 {
+    long c(long j);
 }

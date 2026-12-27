@@ -1,61 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class b0e extends c4 {
-    public static final Parcelable.Creator<b0e> CREATOR = new jwd(26);
-    public final String a;
-    public final ArrayList b;
-
-    public b0e(String str, ArrayList arrayList) {
-        this.a = str;
-        this.b = arrayList;
-        rjf.h(str);
-        rjf.h(arrayList);
+public enum b0e extends u0e {
+    public b0e() {
+        super("AfterDoctypeName", 53);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        boolean j = in1Var.j();
+        pyd pydVar = u0e.a;
+        if (j) {
+            eydVar.l(this);
+            eydVar.j();
+            eydVar.c = pydVar;
+            return;
         }
-        if (obj == null || b0e.class != obj.getClass()) {
-            return false;
+        if (in1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            in1Var.a();
+            return;
         }
-        b0e b0eVar = (b0e) obj;
-        String str = b0eVar.a;
-        String str2 = this.a;
-        if (str2 != null) {
-            if (!str2.equals(str)) {
-                return false;
-            }
-        } else if (str != null) {
-            return false;
+        if (in1Var.m('>')) {
+            eydVar.j();
+            eydVar.a(pydVar);
+        } else if (in1Var.l("PUBLIC")) {
+            eydVar.c = u0e.v0;
+        } else if (in1Var.l("SYSTEM")) {
+            eydVar.c = u0e.B0;
+        } else {
+            eydVar.m(this);
+            eydVar.a(u0e.G0);
         }
-        ArrayList arrayList = b0eVar.b;
-        ArrayList arrayList2 = this.b;
-        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
-        ArrayList arrayList = this.b;
-        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return y50.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.p(parcel, 3, this.b);
-        nlf.s(parcel, r);
     }
 }

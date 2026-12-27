@@ -1,93 +1,97 @@
 // default package
 
-import android.content.Context;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.Wallet.c;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class bib extends FrameLayout implements r28 {
-    public final ptc a;
-    public final z6c b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final long f;
-    public final zhb h;
-    public zlc n;
-    public String r;
+public final class bib implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ wa8 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ z71 h;
+    public final /* synthetic */ TextView n;
 
-    public bib(Context context, boolean z, long j, int i, int i2, int i3, z6c z6cVar) {
-        super(context);
-        this.d = i;
-        this.e = z;
-        this.c = i2;
-        this.f = j;
-        this.b = z6cVar;
-        this.h = new zhb(i2, i, j, z);
-        ptc ptcVar = new ptc(context, i2, i3, true, new aib(this, (byte) 0), new cka(this, (byte) 16), null, z6cVar);
-        this.a = ptcVar;
-        addView(ptcVar, eff.c(-1.0f, -1));
-        ptcVar.setOnScrollListener(new wbb(this, (byte) 2));
+    public bib(EditTextBoldCursor editTextBoldCursor, wa8 wa8Var, long j, boolean z, z71 z71Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = wa8Var;
+        this.e = j;
+        this.f = z;
+        this.h = z71Var;
+        this.n = textView;
     }
 
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = v28.F3;
-        ptc ptcVar = this.a;
-        if (i == i3) {
-            ptcVar.j3.O(true);
-            if (ptcVar.canScrollVertically(1)) {
-                for (int i4 = 0; i4 < ptcVar.getChildCount(); i4++) {
-                    if (!(ptcVar.getChildAt(i4) instanceof nt4)) {
-                    }
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long j;
+        if (this.a) {
+            return;
+        }
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > kq7.w1(mfe.w0).r4.I2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = kq7.w1(mfe.w0).r4.I2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    wa8 wa8Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    an.F3(i, wa8Var, null);
                 }
-                return;
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
+                }
             }
-            this.h.run();
+        } catch (Exception unused2) {
+            j = 0;
+        }
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
+        }
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
             return;
         }
-        if (i == v28.J3) {
-            if (((Long) objArr[0]).longValue() == this.f) {
-                ptcVar.j3.O(true);
-            }
-        } else {
-            if (i != v28.i4 || this.n == null || TextUtils.equals(this.r, c.F(this.c).A())) {
-                return;
-            }
-            ptcVar.j3.O(true);
-        }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + vk0.h().e((long) ((j / 1000.0d) * kq7.w1(mfe.w0).r4.J3.i), "USD"));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        long j = this.f;
-        int i = this.c;
-        if (j != 0) {
-            v28.f(i).b(this, v28.J3);
-        } else {
-            v28.f(i).b(this, v28.F3);
-            if (this.e) {
-                v28.f(i).b(this, v28.i4);
-            }
-        }
-        this.a.j3.O(false);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        long j = this.f;
-        int i = this.c;
-        if (j != 0) {
-            v28.f(i).n(this, v28.J3);
-            return;
-        }
-        v28.f(i).n(this, v28.F3);
-        if (this.e) {
-            v28.f(i).n(this, v28.i4);
-        }
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

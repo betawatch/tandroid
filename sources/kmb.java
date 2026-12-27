@@ -1,23 +1,45 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kmb extends CharacterStyle implements UpdateAppearance {
-    public final int a;
-    public final z6c b;
+public final /* synthetic */ class kmb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ umb b;
 
-    public kmb(int i, z6c z6cVar) {
-        this.a = i;
-        this.b = z6cVar;
+    public /* synthetic */ kmb(umb umbVar, byte b) {
+        this.a = b;
+        this.b = umbVar;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(d7c.u0(this.a, this.b));
-        textPaint.setUnderlineText(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        umb umbVar = this.b;
+        switch (b) {
+            case 0:
+                xqd xqdVar = umbVar.W;
+                if (xqdVar != null) {
+                    umbVar.W = null;
+                    umbVar.removeView(xqdVar);
+                    break;
+                }
+                break;
+            default:
+                smb smbVar = umbVar.d0;
+                if (smbVar != null) {
+                    if (smbVar.r != null) {
+                        MediaController.x().c(umbVar.d0.r);
+                        hk4.I(umbVar.a).b(umbVar.d0.b, false);
+                        umbVar.d0.getClass();
+                    }
+                    umbVar.d0.a();
+                    umbVar.d0 = null;
+                }
+                umbVar.h0.a();
+                umbVar.h0 = null;
+                break;
+        }
     }
 }

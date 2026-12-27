@@ -1,20 +1,61 @@
 // default package
 
-import android.media.MediaDescription;
+import android.content.Context;
 import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.RemoteCallbackList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ia7 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
+public class ia7 {
+    public final MediaSession a;
+    public final ha7 b;
+    public final ra7 c;
+    public final Bundle e;
+    public nw8 g;
+    public ArrayList h;
+    public u67 i;
+    public byte j;
+    public int k;
+    public fa7 l;
+    public tb7 m;
+    public final Object d = new Object();
+    public final RemoteCallbackList f = new RemoteCallbackList();
+
+    public ia7(Context context, String str, Bundle bundle) {
+        MediaSession a = a(context, str, bundle);
+        this.a = a;
+        ha7 ha7Var = new ha7(this);
+        this.b = ha7Var;
+        this.c = new ra7(a.getSessionToken(), ha7Var);
+        this.e = bundle;
+        a.setFlags(3);
     }
 
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str);
     }
 
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
+    public final fa7 b() {
+        fa7 fa7Var;
+        synchronized (this.d) {
+            fa7Var = this.l;
+        }
+        return fa7Var;
+    }
+
+    public tb7 c() {
+        tb7 tb7Var;
+        synchronized (this.d) {
+            tb7Var = this.m;
+        }
+        return tb7Var;
+    }
+
+    public void d(tb7 tb7Var) {
+        synchronized (this.d) {
+            this.m = tb7Var;
+        }
     }
 }

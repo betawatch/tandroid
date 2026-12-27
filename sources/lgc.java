@@ -1,73 +1,49 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lgc extends p7 {
-    public boolean a = false;
-    public final /* synthetic */ qgc b;
+public final class lgc extends hgc {
+    public fgc shape;
 
-    public lgc(qgc qgcVar) {
-        this.b = qgcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "videoMessageTrackEventDataShape";
     }
 
-    @Override // p7
-    public final void h() {
-        qgc qgcVar = this.b;
-        byte b = 0;
-        if (qgcVar.a.getVisibility() != 0) {
-            qgcVar.a.setVisibility(0);
-            qgcVar.a.setAlpha(0.0f);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        fgc fgcVar;
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -613324265:
+                fgcVar = fgc.b;
+                break;
+            case -405400550:
+                fgcVar = fgc.d;
+                break;
+            case -350921608:
+                fgcVar = fgc.a;
+                break;
+            case 1065266307:
+                fgcVar = fgc.c;
+                break;
+            default:
+                fgcVar = null;
+                break;
         }
-        qgcVar.r.setVisibility(8);
-        qgcVar.d.f();
-        qgcVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
-        qgcVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new kgc(this, b)).start();
-        this.a = false;
+        if (fgcVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "VideoMessageShape", readInt32, z);
+        }
+        this.shape = fgcVar;
     }
 
-    @Override // p7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        String obj = editTextBoldCursor.getText().toString();
-        pgc pgcVar = this.b.e;
-        if (pgcVar.e != null) {
-            Utilities.g.a(pgcVar.e);
-            pgcVar.e = null;
-        }
-        byte b = 0;
-        byte b2 = 1;
-        if (TextUtils.isEmpty(obj)) {
-            pgcVar.c.clear();
-            pgcVar.d.clear();
-            pgcVar.f();
-            pgcVar.h.r.setVisibility(8);
-        } else {
-            int i = pgcVar.f + 1;
-            pgcVar.f = i;
-            nv3 nv3Var = Utilities.g;
-            ogc ogcVar = new ogc(pgcVar, obj, i, b);
-            pgcVar.e = ogcVar;
-            nv3Var.c(ogcVar, 300L);
-        }
-        if (this.a || TextUtils.isEmpty(obj)) {
-            if (this.a && TextUtils.isEmpty(obj)) {
-                h();
-                return;
-            }
-            return;
-        }
-        if (this.b.s.getVisibility() != 0) {
-            this.b.s.setVisibility(0);
-            this.b.s.setAlpha(0.0f);
-        }
-        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new kgc(this, b2)).start();
-        this.b.e.d.clear();
-        this.b.e.c.clear();
-        this.b.e.f();
-        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
-        this.a = true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(395493234);
+        this.shape.serializeToStream(outputSerializedData);
     }
 }

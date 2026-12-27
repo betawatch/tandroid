@@ -1,58 +1,6 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class en1 extends jn1 {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-
-    public en1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
-    }
-
-    @Override // jn1
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return Arrays.binarySearch((char[]) obj, c) >= 0;
-            default:
-                return !((jn1) obj).b(c);
-        }
-    }
-
-    @Override // jn1
-    public final jn1 c() {
-        switch (this.a) {
-            case 1:
-                return (jn1) this.b;
-            default:
-                return super.c();
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(jn1.d(c));
-                }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((jn1) obj) + ".negate()";
-        }
-    }
-
-    public en1(jn1 jn1Var) {
-        this.b = jn1Var;
-    }
+public final class en1 extends an1 {
 }

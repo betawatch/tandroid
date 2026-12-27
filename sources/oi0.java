@@ -1,123 +1,108 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class oi0 {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+public class oi0 {
+    public static final mi0 d;
+    public final li0 a;
+    public final Character b;
+    public volatile oi0 c;
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public oi0(String str, char[] cArr, byte[] bArr, boolean z) {
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (z36.a[roundingMode2.ordinal()]) {
-                    case 1:
-                        ggf.b((length > 0) & (((length + (-1)) & length) == 0));
-                    case 2:
-                    case 3:
-                        i = 31 - Integer.numberOfLeadingZeros(length);
-                        break;
-                    case 4:
-                    case 5:
-                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
-                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
-                        break;
-                    default:
-                        bf5.i();
-                        break;
-                }
-                this.d = i;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
-                int i2 = 1 << (3 - numberOfTrailingZeros);
-                this.e = i2;
-                this.f = i >> numberOfTrailingZeros;
-                this.c = cArr.length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i2];
-                for (int i3 = 0; i3 < this.f; i3++) {
-                    int i4 = this.d;
-                    RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[adf.b(i3 << 3, i4)] = true;
-                }
-                this.h = z;
+    static {
+        new ni0("base64()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/");
+        new ni0("base64Url()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
+        new oi0("base32()", "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
+        new oi0("base32Hex()", "0123456789ABCDEFGHIJKLMNOPQRSTUV");
+        d = new mi0(new li0("base16()", new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'}));
+    }
+
+    public oi0(li0 li0Var, Character ch) {
+        boolean z;
+        li0Var.getClass();
+        this.a = li0Var;
+        if (ch != null) {
+            char charValue = ch.charValue();
+            byte[] bArr = li0Var.g;
+            if (charValue < bArr.length && bArr[charValue] != -1) {
+                z = false;
+                i4h.h(z, "Padding character %s was already in alphabet", ch);
+                this.b = ch;
             }
-            to6.k(pl4.p(length, "x (", ") must be > 0"));
-            i = 0;
-            this.d = i;
-            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
-            int i22 = 1 << (3 - numberOfTrailingZeros2);
-            this.e = i22;
-            this.f = i >> numberOfTrailingZeros2;
-            this.c = cArr.length - 1;
-            this.g = bArr;
-            boolean[] zArr2 = new boolean[i22];
-            while (i3 < this.f) {
+        }
+        z = true;
+        i4h.h(z, "Padding character %s was already in alphabet", ch);
+        this.b = ch;
+    }
+
+    public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
+        i4h.n(i, i + i2, bArr.length);
+        li0 li0Var = this.a;
+        int i3 = li0Var.f;
+        int i4 = li0Var.d;
+        int i5 = 0;
+        i4h.f(i2 <= i3);
+        long j = 0;
+        for (int i6 = 0; i6 < i2; i6++) {
+            j = (j | (bArr[i + i6] & 255)) << 8;
+        }
+        int i7 = ((i2 + 1) << 3) - i4;
+        while (i5 < (i2 << 3)) {
+            sb.append(li0Var.b[((int) (j >>> (i7 - i5))) & li0Var.c]);
+            i5 += i4;
+        }
+        Character ch = this.b;
+        if (ch != null) {
+            while (i5 < (li0Var.f << 3)) {
+                sb.append(ch.charValue());
+                i5 += i4;
             }
-            this.h = z;
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+        }
+    }
+
+    public void b(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        i4h.n(0, i, bArr.length);
+        while (i2 < i) {
+            li0 li0Var = this.a;
+            a(i2, Math.min(li0Var.f, i - i2), sb, bArr);
+            i2 += li0Var.f;
         }
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof oi0)) {
-            return false;
+        if (obj instanceof oi0) {
+            oi0 oi0Var = (oi0) obj;
+            if (this.a.equals(oi0Var.a) && Objects.equals(this.b, oi0Var.b)) {
+                return true;
+            }
         }
-        oi0 oi0Var = (oi0) obj;
-        return this.h == oi0Var.h && Arrays.equals(this.b, oi0Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
+        return this.a.hashCode() ^ Objects.hashCode(this.b);
     }
 
     public final String toString() {
-        return this.a;
+        StringBuilder sb = new StringBuilder("BaseEncoding.");
+        li0 li0Var = this.a;
+        sb.append(li0Var);
+        if (8 % li0Var.d != 0) {
+            Character ch = this.b;
+            if (ch == null) {
+                sb.append(".omitPadding()");
+            } else {
+                sb.append(".withPadChar('");
+                sb.append(ch);
+                sb.append("')");
+            }
+        }
+        return sb.toString();
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public oi0(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                to6.k(omf.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                to6.k(omf.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    public oi0(String str, String str2) {
+        this(new li0(str, str2.toCharArray()), (Character) '=');
     }
 }

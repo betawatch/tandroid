@@ -1,50 +1,94 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pf implements View.OnClickListener {
+public final /* synthetic */ class pf implements ve, Continuation, wp7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ AlertDialog$Builder d;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ pf(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
+    public /* synthetic */ pf(Runnable runnable, byte b) {
         this.a = b;
-        this.b = user;
-        this.c = eVar;
-        this.d = alertDialog$Builder;
+        this.b = runnable;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // wp7
+    public final boolean b(TLRPC.TL_error tL_error) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.d;
-        e eVar = this.c;
-        TLRPC.User user = this.b;
+        Runnable runnable = this.b;
         switch (b) {
-            case 0:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle, null));
-                }
-                alertDialog$Builder.a.M0.run();
+            case 9:
+                runnable.run();
+                break;
+            case 10:
+                runnable.run();
+                break;
+            case 11:
+                runnable.run();
+                break;
+            case 12:
+                runnable.run();
+                break;
+            case 13:
+                runnable.run();
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle2, null));
-                }
-                alertDialog$Builder.a.M0.run();
+                runnable.run();
                 break;
         }
+        return true;
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            case 3:
+                dfVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 4:
+                runnable.run();
+                break;
+            case 5:
+                runnable.run();
+                break;
+            case 6:
+            default:
+                runnable.run();
+                break;
+            case 7:
+                runnable.run();
+                break;
+            case 8:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        this.b.run();
+        return Tasks.forResult(null);
     }
 }

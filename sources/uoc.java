@@ -1,16 +1,21 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class uoc {
-    public qv0 a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class uoc extends TLObject {
+    public static uoc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        uoc uocVar;
+        if (i != -2097560905) {
+            uocVar = i != 1024677616 ? null : new woc();
+        } else {
+            voc vocVar = new voc();
+            vocVar.messages = new ArrayList<>();
+            uocVar = vocVar;
+        }
+        return (uoc) TLObject.TLdeserialize("payments.StarGiftOnchainSalePayload", uocVar, inputSerializedData, i, z);
+    }
 }

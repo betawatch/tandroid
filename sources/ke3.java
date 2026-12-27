@@ -1,36 +1,30 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_help_dismissSuggestion;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ke3 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ne3 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ke3 implements g95 {
+    public final le3 a;
+    public final lq2 b;
 
-    public /* synthetic */ ke3(ne3 ne3Var, byte b) {
-        this.a = b;
-        this.b = ne3Var;
+    public ke3(le3 le3Var, lq2 lq2Var) {
+        this.a = le3Var;
+        this.b = lq2Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        ne3 ne3Var = this.b;
-        switch (b) {
-            case 0:
-                TLMethod_help_dismissSuggestion tLMethod_help_dismissSuggestion = new TLMethod_help_dismissSuggestion();
-                tLMethod_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tLMethod_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                ne3Var.getConnectionsManager().sendRequest(tLMethod_help_dismissSuggestion, new ke3(ne3Var, b2));
-                break;
-            default:
-                ne3Var.getMessagesController().e3(true);
-                break;
-        }
+    @Override // g95
+    public final boolean d(int i, int i2) {
+        return false;
+    }
+
+    @Override // g95
+    public final n95 f(Context context, boolean z) {
+        return new me3(context, this.a, this.b);
+    }
+
+    @Override // r14
+    public final long g(long j) {
+        return j;
     }
 }

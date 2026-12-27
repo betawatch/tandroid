@@ -1,15 +1,35 @@
 // default package
 
-import java.util.Date;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class d5f {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class d5f extends TLObject {
+    public final ArrayList a = new ArrayList();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            e5f e5fVar = new e5f();
+            e5fVar.readParams(inputSerializedData, z);
+            if (TextUtils.isEmpty(e5fVar.b)) {
+                return;
+            }
+            this.a.add(e5fVar);
+        }
     }
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((e5f) arrayList.get(i)).serializeToStream(outputSerializedData);
+        }
     }
 }

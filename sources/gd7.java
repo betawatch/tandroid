@@ -1,40 +1,32 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gd7 implements NativeLifecycleLock.NativePointerCallable {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gd7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ VideoTrack c;
+    public final /* synthetic */ hd7 b;
+    public final /* synthetic */ Pair c;
 
-    public /* synthetic */ gd7(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
+    public /* synthetic */ gd7(hd7 hd7Var, Pair pair, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = videoTrack;
+        this.b = hd7Var;
+        this.c = pair;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$9;
-        Boolean lambda$addPreservedTrack$5;
-        Boolean lambda$addTrack$3;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        VideoTrack videoTrack = this.c;
-        MediaStream mediaStream = this.b;
+        Pair pair = this.c;
+        hd7 hd7Var = this.b;
         switch (b) {
             case 0:
-                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
-                return lambda$removeTrack$9;
-            case 1:
-                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
-                return lambda$addPreservedTrack$5;
+                hd7Var.b.i.J(((Integer) pair.first).intValue(), (xc7) pair.second);
+                break;
             default:
-                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
-                return lambda$addTrack$3;
+                hd7Var.b.i.z(((Integer) pair.first).intValue(), (xc7) pair.second);
+                break;
         }
     }
 }

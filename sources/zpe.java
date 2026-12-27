@@ -1,40 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zpe extends c4 {
-    public static final Parcelable.Creator<zpe> CREATOR = new yge((byte) 17);
-    public int a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
+public final class zpe implements Runnable {
+    public final /* synthetic */ qqd a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        int i2 = this.a;
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        boolean z = this.d;
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.e;
-        nlf.q(parcel, 6, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        float f = this.f;
-        nlf.q(parcel, 7, 4);
-        parcel.writeFloat(f);
-        nlf.s(parcel, r);
+    public zpe(qqd qqdVar) {
+        this.a = qqdVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        synchronized (this.a.c) {
+            this.a.d = null;
+        }
     }
 }

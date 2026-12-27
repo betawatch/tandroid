@@ -1,42 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x92 implements d82, we, os7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cxc b;
+public final class x92 extends st8 {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ oa2 c;
 
-    public /* synthetic */ x92(cxc cxcVar, byte b) {
-        this.a = b;
-        this.b = cxcVar;
+    public x92(oa2 oa2Var, int i) {
+        this.c = oa2Var;
+        this.b = i;
     }
 
-    @Override // os7
-    public final void a(String str) {
-        this.b.a(str);
-    }
-
-    @Override // d82
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new hx8(messageMedia));
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        cxc cxcVar = this.b;
-        switch (b) {
-            case 1:
-                if (cxcVar != null) {
-                    cxcVar.a(Boolean.FALSE);
-                    break;
-                }
-                break;
-            default:
-                cxcVar.a(efVar.h(i, true, true));
-                break;
+    @Override // st8, yt8
+    public final void C() {
+        if (this.a) {
+            this.c.s0(this.b);
         }
+    }
+
+    @Override // st8, yt8
+    public final void I() {
+        this.c.w0(this.b, null);
+    }
+
+    @Override // st8, yt8
+    public final void W() {
+        this.a = true;
+    }
+
+    @Override // st8, yt8
+    public final boolean y() {
+        return false;
     }
 }

@@ -1,21 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ygf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ ygf(mgf mgfVar) {
-        this.a = mgfVar.a;
-        this.b = mgfVar.b;
-        this.c = mgfVar.c;
-        this.d = mgfVar.d;
-        this.e = mgfVar.e;
-        this.f = mgfVar.f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ygf extends c4 {
+    public static final Parcelable.Creator<ygf> CREATOR = new klf(13);
+    public final String a;
+
+    public ygf(String str) {
+        this.a = str;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.s(parcel, r);
     }
 }

@@ -1,41 +1,39 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class pv3 {
-    public static ArrayList j;
-    public static pv3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final rx m = new rx(6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public o1 i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pv3 extends fca {
+    public static final /* synthetic */ long f = cz.a.objectFieldOffset(pv3.class.getDeclaredField("_decision$volatile"));
+    private volatile /* synthetic */ int _decision$volatile;
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = e41.a;
-            rk4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (arrayList.isEmpty()) {
-                j = new ArrayList(100);
-            } else {
-                j = (ArrayList) pl4.n(1, arrayList);
+    @Override // fca, n86
+    public final void f(Object obj) {
+        g(obj);
+    }
+
+    @Override // fca, n86
+    public final void g(Object obj) {
+        while (true) {
+            Unsafe unsafe = cz.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1) {
+                    ace.c(uxg.a(this.e), hlg.a(obj));
+                    return;
+                } else {
+                    dld.b("Already resumed");
+                    return;
+                }
             }
-            cn.g3(m);
+            pv3 pv3Var = this;
+            if (unsafe.compareAndSwapInt(pv3Var, j, 0, 2)) {
+                return;
+            } else {
+                this = pv3Var;
+            }
         }
-        j.add(runnable);
     }
 }

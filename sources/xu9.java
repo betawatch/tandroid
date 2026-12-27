@@ -1,35 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.concurrent.atomic.AtomicReferenceArray;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class xu9 {
-    public final float a;
-    public final float b;
+public final class xu9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    public xu9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    public xu9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    public static float a(xu9 xu9Var, xu9 xu9Var2) {
-        return hgf.a(xu9Var.a, xu9Var.b, xu9Var2.a, xu9Var2.b);
+    public final int a() {
+        return this.array.length();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof xu9) {
-            xu9 xu9Var = (xu9) obj;
-            if (this.a == xu9Var.a && this.b == xu9Var.b) {
-                return true;
-            }
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+    public final void c(int i, h23 h23Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, h23Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, h23Var);
+        this.array = atomicReferenceArray2;
     }
 }

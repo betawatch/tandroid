@@ -1,35 +1,25 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface ol {
+    void a(p67 p67Var);
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ol {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+    void i(qe3 qe3Var);
 
-    public ol(t98 t98Var) {
-        zt7 zt7Var = new zt7();
-        fo2 fo2Var = new fo2((byte) 29);
-        this.c = zt7Var;
-        this.b = new ArrayList();
-        this.a = fo2Var;
-        t98Var.a(new wh(this));
-    }
+    void j(nl nlVar, int i, long j);
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            f8e.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
-        }
-    }
+    void m(rme rmeVar);
 
-    public /* synthetic */ ol(Object obj) {
-        this.b = obj;
-    }
+    void o(cd4 cd4Var);
+
+    void onRenderedFirstFrame(nl nlVar);
+
+    void onSeekStarted(nl nlVar);
+
+    void t(nl nlVar, p67 p67Var);
+
+    void v(nl nlVar, int i);
+
+    void x(td4 td4Var, sl2 sl2Var);
 }

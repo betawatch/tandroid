@@ -1,84 +1,71 @@
 // default package
 
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class o4f {
-    public static String a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class o4f extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public static String a(LaunchActivity launchActivity) {
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        String str = a;
-        if (str != null) {
-            return str;
-        }
-        PackageManager packageManager2 = launchActivity.getPackageManager();
-        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
-        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
-        String str2 = resolveActivity != null ? resolveActivity.activityInfo.packageName : null;
-        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
-        ArrayList arrayList = new ArrayList();
-        for (ResolveInfo resolveInfo : queryIntentActivities) {
-            Intent intent2 = new Intent();
-            intent2.setAction("android.support.customtabs.action.CustomTabsService");
-            intent2.setPackage(resolveInfo.activityInfo.packageName);
-            if (packageManager2.resolveService(intent2, 0) != null) {
-                arrayList.add(resolveInfo.activityInfo.packageName);
-            }
-        }
-        if (arrayList.isEmpty()) {
-            a = null;
-        } else if (arrayList.size() == 1) {
-            a = (String) arrayList.get(0);
+    static {
+        kce.h(new o4f());
+    }
+
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        p4f p4fVar = (p4f) view;
+        String str = lceVar.o;
+        String str2 = (String) lceVar.m;
+        long j = lceVar.C;
+        ImageView imageView = p4fVar.a;
+        p4fVar.b.setText(str);
+        vz0 vz0Var = p4fVar.c;
+        vz0Var.setText(str2);
+        if (TextUtils.isEmpty(str)) {
+            vz0Var.setTranslationY(-an.M(14.0f));
+            vz0Var.setScaleX(1.3f);
+            vz0Var.setScaleY(1.3f);
         } else {
-            if (!TextUtils.isEmpty(str2)) {
-                try {
-                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
-                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
-                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
-                            IntentFilter intentFilter = resolveInfo2.filter;
-                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
-                                break;
-                            }
-                        }
-                    }
-                } catch (RuntimeException unused) {
-                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
-                }
-                if (arrayList.contains(str2)) {
-                    a = str2;
-                }
-            }
-            if (arrayList.contains("com.android.chrome")) {
-                a = "com.android.chrome";
-            } else if (arrayList.contains("com.chrome.beta")) {
-                a = "com.chrome.beta";
-            } else if (arrayList.contains("com.chrome.dev")) {
-                a = "com.chrome.dev";
-            } else if (arrayList.contains("com.google.android.apps.chrome")) {
-                a = "com.google.android.apps.chrome";
-            }
+            vz0Var.setTranslationY(0.0f);
+            vz0Var.setScaleX(1.0f);
+            vz0Var.setScaleY(1.0f);
         }
-        try {
-            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
-                packageManager.getPackageInfo("com.android.chrome", 1);
-                a = "com.android.chrome";
-            }
-        } catch (Throwable unused2) {
+        p4fVar.e = str2;
+        if (TextUtils.isEmpty(str)) {
+            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
         }
-        return a;
+        String charSequence = str.toString();
+        pn pnVar = p4fVar.d;
+        if (pnVar != null) {
+            pnVar.o(imageView);
+            p4fVar.d = null;
+        }
+        p4fVar.h = null;
+        if (j != 0) {
+            pn m = pn.m(mfe.w0, j, null, 1);
+            p4fVar.d = m;
+            m.b(imageView);
+            imageView.setImageDrawable(p4fVar.d);
+        } else {
+            ShapeDrawable Z = ord.Z(an.M(6.0f), ord.q1(0.1f, ord.v0(null, ord.A6, false)));
+            p4fVar.h = Z;
+            kr2 kr2Var = new kr2(Z, new ms5(charSequence));
+            int M = an.M(28.0f);
+            int M2 = an.M(28.0f);
+            kr2Var.h = M;
+            kr2Var.n = M2;
+            imageView.setImageDrawable(kr2Var);
+        }
+        p4fVar.f = z;
+        p4fVar.invalidate();
+    }
+
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new p4f(context);
     }
 }

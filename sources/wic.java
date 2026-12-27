@@ -1,35 +1,32 @@
 // default package
 
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class wic extends lo9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gjc b;
+public final class wic extends TLObject {
+    public TLRPC.DialogFilter filter;
+    public TL_chatlists.TL_exportedChatlistInvite invite;
 
-    public /* synthetic */ wic(gjc gjcVar, byte b) {
-        this.a = b;
-        this.b = gjcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatlists.exportedChatlistInvite";
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ox3 ox3Var;
-        byte b = this.a;
-        gjc gjcVar = this.b;
-        switch (b) {
-            case 0:
-                gjcVar.H0();
-                break;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (ox3Var = gjcVar.l1) != null) {
-                    ox3Var.f(i, i2);
-                    gjcVar.G0();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.filter = TLRPC.DialogFilter.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.invite = TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(283567014);
+        this.filter.serializeToStream(outputSerializedData);
+        this.invite.serializeToStream(outputSerializedData);
     }
 }

@@ -1,43 +1,167 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qxd extends ryd {
-    public final transient Object[] e;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    public qxd(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public class qxd extends View implements ft4 {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public boolean d;
+    public final go e;
+    public Drawable f;
+    public Bitmap h;
+    public int n;
+    public ValueAnimator r;
+
+    public qxd(Activity activity) {
+        super(activity);
+        this.a = new Path();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(3);
+        this.c = paint2;
+        this.e = new go(this, 0L, 380L, d93.h);
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // ryd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
+    public final void a(kp2 kp2Var, boolean z) {
+        if (this.f == kp2Var) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
+        }
+        if (!z) {
+            setDrawable(kp2Var);
+            return;
+        }
+        this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+        this.r.addUpdateListener(new gm(this, new AtomicBoolean(), kp2Var, (byte) 7));
+        this.r.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.f(true, z ? 1.0f : 0.0f);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.f != null) {
+            float e = this.e.e(this.d);
+            int intrinsicWidth = this.f.getIntrinsicWidth();
+            int intrinsicHeight = this.f.getIntrinsicHeight();
+            Rect rect = an.Q;
+            rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+            if (e <= 0.0f) {
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+            } else if (e < 1.0f) {
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, an.M(16.0f) * e, Path.Direction.CW);
+                canvas.clipPath(this.a, Region.Op.DIFFERENCE);
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+                canvas.restore();
+            }
+            if (e > 0.0f) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), e38.d4, 31);
+                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, an.M(16.0f) * e, this.b);
+                canvas.save();
+                Bitmap bitmap = this.h;
+                if (bitmap != null) {
+                    canvas.drawBitmap(bitmap, (Rect) null, rect, this.c);
                 }
-                return obj2;
+                canvas.restore();
+                canvas.restore();
             }
         }
-        obj2 = null;
-        if (obj2 != null) {
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.h != null || this.n == 0) {
+            return;
+        }
+        this.h = BitmapFactory.decodeResource(getResources(), this.n);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
         }
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    public void setDrawable(Drawable drawable) {
+        this.f = drawable;
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && drawable != null && drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
+            Bitmap createBitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
+            this.h = createBitmap;
+            drawable.setBounds(0, 0, createBitmap.getWidth(), this.h.getHeight());
+            drawable.draw(new Canvas(this.h));
+        }
+        invalidate();
+    }
+
+    @Override // ft4
+    public void setInvert(float f) {
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(gr2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        }
+        this.b.setColor(gr2.f(f, -1, -16777216));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.d = z;
+        invalidate();
+    }
+
+    public void setDrawable(int i) {
+        this.f = getContext().getResources().getDrawable(i).mutate();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && i != 0) {
+            this.h = BitmapFactory.decodeResource(getResources(), i);
+        }
+        invalidate();
     }
 }

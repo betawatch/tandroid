@@ -1,11 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public class qxb extends ze3 {
-    public long r;
+import android.os.SystemClock;
 
-    public qxb() {
-        super(1, 0);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class qxb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ ic0 e;
+
+    public qxb(ic0 ic0Var, int i) {
+        this.e = ic0Var;
+        this.a = i;
+    }
+
+    public final void a() {
+        ic0 ic0Var = this.e;
+        a1c a1cVar = (a1c) ic0Var.f;
+        td4 td4Var = (td4) ic0Var.a;
+        int v0 = td4Var.v0();
+        if (!td4Var.s() || td4Var.h() == 1 || td4Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                a1cVar.i(4);
+            }
+            this.c = false;
+            return;
+        }
+        ((y0c) ic0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.c;
+        int i = this.a;
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((nd4) ic0Var.c).a.w1(new cd4(2, new rxb(4, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        a1cVar.i(4);
+        a1cVar.k(4, i);
     }
 }

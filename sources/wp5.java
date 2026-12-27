@@ -1,52 +1,52 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wp5 implements Runnable {
+public final class wp5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
     public final /* synthetic */ yp5 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
 
-    public /* synthetic */ wp5(yp5 yp5Var, String str, int i, byte b) {
+    public /* synthetic */ wp5(yp5 yp5Var, byte b) {
         this.a = b;
         this.b = yp5Var;
-        this.c = str;
-        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = null;
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yp5 yp5Var = this.b;
+        switch (b) {
             case 0:
-                yp5 yp5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (yp5Var.e != null) {
-                    yp5Var.e = null;
-                    cn.g3(new wp5(yp5Var, str, i, (byte) 1));
+                if (yp5Var.f0 == animator) {
+                    yp5Var.f0 = null;
+                    yp5Var.b();
                     break;
                 }
                 break;
             default:
-                yp5 yp5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                yp5Var2.e = null;
-                if (!fh2.T(yp5Var2.x.O1) && yp5Var2.x.P1 != null) {
-                    arrayList = new ArrayList(yp5Var2.x.P1.participants.participants);
+                if (yp5Var.e0 == animator) {
+                    yp5Var.e0 = null;
+                    break;
                 }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new g27((Object) yp5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
-                } else {
-                    yp5Var2.h = false;
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                xp5 xp5Var = this.b.d0;
+                if (xp5Var != null) {
+                    ((bs8) xp5Var).a.i0.requestLayout();
+                    break;
                 }
-                yp5Var2.d.g(str2, fh2.w(3, yp5Var2.x.O1), false, true, false, fh2.T(yp5Var2.x.O1) ? yp5Var2.x.O1.id : 0L, false, 2, i2);
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

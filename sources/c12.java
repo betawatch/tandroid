@@ -1,65 +1,15 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c12 implements View.OnKeyListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w65 b;
-
-    public /* synthetic */ c12(w65 w65Var, byte b) {
-        this.a = b;
-        this.b = w65Var;
+public final class c12 extends vh7 {
+    @Override // vh7
+    public final boolean C5() {
+        return false;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        w65 w65Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 4) {
-                    if (keyEvent.getAction() == 1 && !w65Var.d()) {
-                        w65Var.c(null);
-                    }
-                    break;
-                }
-                break;
-            case 1:
-                if (i == 4) {
-                    if (keyEvent.getAction() == 1 && !w65Var.d()) {
-                        w65Var.c(null);
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 4) {
-                    if (keyEvent.getAction() == 1 && !w65Var.d()) {
-                        w65Var.c(null);
-                    }
-                    break;
-                }
-                break;
-            case 3:
-                if (i == 4) {
-                    if (keyEvent.getAction() == 1) {
-                        w65Var.c(null);
-                    }
-                    break;
-                }
-                break;
-            default:
-                if (i == 4) {
-                    if (keyEvent.getAction() == 1) {
-                        w65Var.c(null);
-                    }
-                    break;
-                }
-                break;
-        }
+    @Override // vh7
+    public final boolean a4() {
         return true;
     }
 }

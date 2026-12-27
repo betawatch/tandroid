@@ -3,32 +3,32 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class dc extends xrc {
+public final class dc extends kce {
     static {
-        xrc.h(new dc());
+        kce.h(new dc());
     }
 
-    public static yrc i(int i, String str, String str2) {
-        yrc M = yrc.M(dc.class);
+    public static lce i(int i, String str, String str2) {
+        lce M = lce.M(dc.class);
         M.k = i;
         M.m = str;
         M.n = str2;
         return M;
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ((ec) view).a(yrcVar.k, yrcVar.m, yrcVar.n);
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        ((ec) view).a(lceVar.k, lceVar.m, lceVar.n);
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new ec(z6cVar, context, false);
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new ec(krdVar, context, false);
     }
 
-    @Override // xrc
+    @Override // kce
     public final boolean f() {
         return false;
     }

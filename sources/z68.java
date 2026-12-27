@@ -1,323 +1,238 @@
 // default package
 
-import java.security.cert.CertificateParsingException;
-import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLException;
-import javax.net.ssl.SSLSession;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z68 implements HostnameVerifier {
-    public static final z68 a = new z68();
-    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
+public final class z68 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final int k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final int q;
 
-    public static List a(X509Certificate x509Certificate, int i) {
-        Integer num;
-        String str;
-        ArrayList arrayList = new ArrayList();
-        try {
-            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
-            if (subjectAlternativeNames == null) {
-                return Collections.EMPTY_LIST;
-            }
-            for (List<?> list : subjectAlternativeNames) {
-                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
-                    arrayList.add(str);
-                }
-            }
-            return arrayList;
-        } catch (CertificateParsingException unused) {
-            return Collections.EMPTY_LIST;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:134:0x01af, code lost:
-    
-        qac.g("Unexpected end of DN: ".concat(r1));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x01b6, code lost:
-    
-        return r16;
-     */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0202  */
-    /* JADX WARN: Removed duplicated region for block: B:68:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean b(String str, X509Certificate x509Certificate) {
-        boolean z;
-        boolean z2;
-        String str2;
-        char[] cArr;
-        char c;
-        char[] cArr2;
+    /* JADX WARN: Type inference failed for: r8v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r8v5 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    public z68(y68 y68Var) {
         int i;
-        char c2;
-        boolean z3 = false;
-        boolean z4 = true;
-        if (b.matcher(str).matches()) {
-            List a2 = a(x509Certificate, 7);
-            int size = a2.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                if (str.equalsIgnoreCase((String) a2.get(i2))) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        String lowerCase = str.toLowerCase(Locale.US);
-        char c3 = 2;
-        List a3 = a(x509Certificate, 2);
-        int size2 = a3.size();
-        int i3 = 0;
-        Object[] objArr = false;
-        while (i3 < size2) {
-            if (c(lowerCase, (String) a3.get(i3))) {
-                return true;
-            }
-            i3++;
-            objArr = true;
-        }
-        if (objArr == false) {
-            aw3 aw3Var = new aw3(x509Certificate.getSubjectX500Principal());
-            aw3Var.c = 0;
-            aw3Var.d = 0;
-            aw3Var.e = 0;
-            aw3Var.f = 0;
-            String str3 = aw3Var.a;
-            aw3Var.g = str3.toCharArray();
-            String c4 = aw3Var.c();
-            String str4 = null;
-            if (c4 != null) {
-                while (true) {
-                    int i4 = aw3Var.c;
-                    int i5 = aw3Var.b;
-                    if (i4 == i5) {
-                        break;
+        int i2;
+        boolean z;
+        ?? r8;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
+        byte b;
+        byte b2;
+        byte b3;
+        boolean z5;
+        byte b4 = y68Var.a;
+        ByteBuffer byteBuffer = y68Var.b;
+        boolean z6 = true;
+        i4h.f(b4 == 1);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        xg1 xg1Var = new xg1(remaining, bArr);
+        this.g = xg1Var.f(3);
+        xg1Var.m();
+        boolean e2 = xg1Var.e();
+        this.a = e2;
+        if (e2) {
+            i2 = xg1Var.f(5);
+            this.b = false;
+            this.j = false;
+            r8 = 0;
+            i = 0;
+        } else {
+            if (xg1Var.e()) {
+                xg1Var.n(64);
+                if (xg1Var.e()) {
+                    int i3 = 0;
+                    while (!xg1Var.e()) {
+                        i3++;
                     }
-                    char c5 = aw3Var.g[i4];
-                    char c6 = c3;
-                    z = z3;
-                    if (c5 == '\"') {
-                        z2 = z4;
-                        int i6 = i4 + 1;
-                        aw3Var.c = i6;
-                        aw3Var.d = i6;
-                        aw3Var.e = i6;
-                        while (true) {
-                            int i7 = aw3Var.c;
-                            if (i7 == i5) {
-                                qac.g("Unexpected end of DN: ".concat(str3));
-                                return z;
-                            }
-                            char[] cArr3 = aw3Var.g;
-                            char c7 = cArr3[i7];
-                            if (c7 == '\"') {
-                                aw3Var.c = i7 + 1;
-                                while (true) {
-                                    int i8 = aw3Var.c;
-                                    if (i8 >= i5 || aw3Var.g[i8] != ' ') {
-                                        break;
-                                    }
-                                    aw3Var.c = i8 + 1;
-                                }
-                                char[] cArr4 = aw3Var.g;
-                                int i9 = aw3Var.d;
-                                str2 = new String(cArr4, i9, aw3Var.e - i9);
-                            } else {
-                                int i10 = aw3Var.e;
-                                if (c7 == '\\') {
-                                    cArr3[i10] = aw3Var.b();
-                                } else {
-                                    cArr3[i10] = c7;
-                                }
-                                aw3Var.c++;
-                                aw3Var.e++;
-                            }
-                        }
-                    } else if (c5 == '#') {
-                        z2 = z4;
-                        if (i4 + 4 >= i5) {
-                            qac.g("Unexpected end of DN: ".concat(str3));
-                            return z;
-                        }
-                        aw3Var.d = i4;
-                        aw3Var.c = i4 + 1;
-                        while (true) {
-                            int i11 = aw3Var.c;
-                            if (i11 == i5 || (c = (cArr = aw3Var.g)[i11]) == '+' || c == ',' || c == ';') {
-                                break;
-                            }
-                            if (c == ' ') {
-                                aw3Var.e = i11;
-                                aw3Var.c = i11 + 1;
-                                while (true) {
-                                    int i12 = aw3Var.c;
-                                    if (i12 >= i5 || aw3Var.g[i12] != ' ') {
-                                        break;
-                                    }
-                                    aw3Var.c = i12 + 1;
-                                }
-                            } else {
-                                if (c >= 'A' && c <= 'F') {
-                                    cArr[i11] = (char) (c + ' ');
-                                }
-                                aw3Var.c = i11 + 1;
-                            }
-                        }
-                        int i13 = aw3Var.e;
-                        int i14 = aw3Var.d;
-                        int i15 = i13 - i14;
-                        if (i15 < 5 || (i15 & 1) == 0) {
-                            break;
-                        }
-                        int i16 = i15 / 2;
-                        byte[] bArr = new byte[i16];
-                        int i17 = i14 + 1;
-                        for (int i18 = z ? 1 : 0; i18 < i16; i18++) {
-                            bArr[i18] = (byte) aw3Var.a(i17);
-                            i17 += 2;
-                        }
-                        str2 = new String(aw3Var.g, aw3Var.d, i15);
-                    } else if (c5 == '+' || c5 == ',' || c5 == ';') {
-                        z2 = z4;
-                        str2 = "";
+                    if (i3 < 32) {
+                        xg1Var.n(i3);
+                    }
+                }
+                boolean e3 = xg1Var.e();
+                this.b = e3;
+                if (e3) {
+                    xg1Var.n(47);
+                }
+            } else {
+                this.b = false;
+            }
+            this.j = xg1Var.e();
+            int f = xg1Var.f(5);
+            int i4 = 0;
+            int i5 = 0;
+            boolean z7 = false;
+            i = 0;
+            while (i5 <= f) {
+                xg1Var.n(12);
+                if (i5 == 0) {
+                    i4 = xg1Var.f(5);
+                    z = z7;
+                    if (i4 > 7) {
+                        z = xg1Var.e();
+                    }
+                } else {
+                    z = z7;
+                    if (xg1Var.f(5) > 7) {
+                        xg1Var.m();
+                        z = z7;
+                    }
+                }
+                if (this.b) {
+                    xg1Var.m();
+                }
+                if (this.j && xg1Var.e()) {
+                    if (i5 == 0) {
+                        i = xg1Var.f(4);
                     } else {
-                        aw3Var.d = i4;
-                        aw3Var.e = i4;
-                        while (true) {
-                            int i19 = aw3Var.c;
-                            cArr2 = aw3Var.g;
-                            if (i19 >= i5) {
-                                int i20 = aw3Var.d;
-                                str2 = new String(cArr2, i20, aw3Var.e - i20);
-                                z2 = z4;
-                                break;
-                            }
-                            char c8 = cArr2[i19];
-                            if (c8 == ' ') {
-                                z2 = z4;
-                                int i21 = aw3Var.e;
-                                aw3Var.f = i21;
-                                aw3Var.c = i19 + 1;
-                                aw3Var.e = i21 + 1;
-                                cArr2[i21] = ' ';
-                                while (true) {
-                                    i = aw3Var.c;
-                                    if (i >= i5) {
-                                        break;
-                                    }
-                                    char[] cArr5 = aw3Var.g;
-                                    if (cArr5[i] != ' ') {
-                                        break;
-                                    }
-                                    int i22 = aw3Var.e;
-                                    aw3Var.e = i22 + 1;
-                                    cArr5[i22] = ' ';
-                                    aw3Var.c = i + 1;
-                                }
-                                if (i == i5 || (c2 = aw3Var.g[i]) == ',' || c2 == '+' || c2 == ';') {
-                                    break;
-                                }
-                                z4 = z2;
-                            } else {
-                                if (c8 == ';') {
-                                    break;
-                                }
-                                if (c8 == '\\') {
-                                    z2 = z4;
-                                    int i23 = aw3Var.e;
-                                    aw3Var.e = i23 + 1;
-                                    cArr2[i23] = aw3Var.b();
-                                    aw3Var.c++;
-                                } else {
-                                    if (c8 == '+' || c8 == ',') {
-                                        break;
-                                    }
-                                    int i24 = aw3Var.e;
-                                    z2 = z4;
-                                    aw3Var.e = i24 + 1;
-                                    cArr2[i24] = c8;
-                                    aw3Var.c = i19 + 1;
-                                }
-                                z4 = z2;
-                            }
-                        }
-                        z2 = z4;
-                        int i25 = aw3Var.d;
-                        str2 = new String(cArr2, i25, aw3Var.e - i25);
+                        xg1Var.n(4);
                     }
-                    if ("cn".equalsIgnoreCase(c4)) {
-                        str4 = str2;
-                        break;
-                    }
-                    int i26 = aw3Var.c;
-                    if (i26 >= i5) {
-                        break;
-                    }
-                    char c9 = aw3Var.g[i26];
-                    if (c9 != ',' && c9 != ';' && c9 != '+') {
-                        qac.g("Malformed DN: ".concat(str3));
-                        return z;
-                    }
-                    aw3Var.c = i26 + 1;
-                    c4 = aw3Var.c();
-                    if (c4 == null) {
-                        qac.g("Malformed DN: ".concat(str3));
-                        return z;
-                    }
-                    c3 = c6;
-                    z3 = z ? 1 : 0;
-                    z4 = z2;
                 }
-                return str4 == null ? c(lowerCase, str4) : z;
+                i5++;
+                z7 = z;
             }
-            z = z3;
-            if (str4 == null) {
+            i2 = i4;
+            r8 = z7;
+        }
+        int f2 = xg1Var.f(4);
+        int f3 = xg1Var.f(4);
+        xg1Var.n(f2 + 1);
+        xg1Var.n(f3 + 1);
+        if (this.a) {
+            this.c = false;
+            z2 = false;
+        } else {
+            z2 = xg1Var.e();
+            this.c = z2;
+        }
+        if (z2) {
+            xg1Var.n(4);
+            xg1Var.n(3);
+        }
+        xg1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            xg1Var.n(4);
+            boolean e4 = xg1Var.e();
+            if (e4) {
+                xg1Var.n(2);
+            }
+            if (xg1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = xg1Var.e();
+                this.d = e;
+            }
+            if (!e) {
+                this.e = true;
+            } else if (xg1Var.e()) {
+                this.e = true;
+            } else {
+                this.e = xg1Var.e();
+            }
+            if (e4) {
+                this.f = xg1Var.f(3) + 1;
+            } else {
+                this.f = 0;
             }
         }
-        return false;
-    }
-
-    public static boolean c(String str, String str2) {
-        if (str == null || str.length() == 0 || str.startsWith(".") || str.endsWith("..") || str2 == null || str2.length() == 0 || str2.startsWith(".") || str2.endsWith("..")) {
-            return false;
+        this.h = i2;
+        this.i = r8;
+        this.k = i;
+        xg1Var.n(3);
+        boolean e5 = xg1Var.e();
+        this.l = e5;
+        if (this.g == 2 && e5) {
+            z3 = xg1Var.e();
+            this.m = z3;
+        } else {
+            this.m = false;
+            z3 = false;
         }
-        if (!str.endsWith(".")) {
-            str = str.concat(".");
+        if (this.g != 1) {
+            z4 = xg1Var.e();
+            this.n = z4;
+        } else {
+            this.n = false;
+            z4 = false;
         }
-        if (!str2.endsWith(".")) {
-            str2 = str2.concat(".");
+        if (xg1Var.e()) {
+            b2 = (byte) xg1Var.f(8);
+            b3 = (byte) xg1Var.f(8);
+            b = (byte) xg1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
         }
-        String lowerCase = str2.toLowerCase(Locale.US);
-        if (!lowerCase.contains("*")) {
-            return str.equals(lowerCase);
+        if (z4) {
+            xg1Var.m();
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else if (b2 == 1 && b3 == 13 && b == 0) {
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else {
+            xg1Var.m();
+            int i6 = this.g;
+            if (i6 == 0) {
+                this.o = true;
+                this.p = true;
+                z5 = true;
+            } else if (i6 == 1) {
+                this.o = false;
+                this.p = false;
+                z5 = false;
+                z6 = false;
+            } else {
+                if (z3) {
+                    z6 = xg1Var.e();
+                    this.o = z6;
+                    if (z6) {
+                        z5 = xg1Var.e();
+                        this.p = z5;
+                    } else {
+                        this.p = false;
+                    }
+                } else {
+                    this.o = true;
+                    this.p = false;
+                }
+                z5 = false;
+            }
+            if (z6 && z5) {
+                this.q = xg1Var.f(2);
+            } else {
+                this.q = 0;
+            }
         }
-        if (!lowerCase.startsWith("*.") || lowerCase.indexOf(42, 1) != -1 || str.length() < lowerCase.length() || "*.".equals(lowerCase)) {
-            return false;
-        }
-        String substring = lowerCase.substring(1);
-        if (!str.endsWith(substring)) {
-            return false;
-        }
-        int length = str.length() - substring.length();
-        return length <= 0 || str.lastIndexOf(46, length - 1) == -1;
-    }
-
-    @Override // javax.net.ssl.HostnameVerifier
-    public final boolean verify(String str, SSLSession sSLSession) {
-        try {
-            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
-        } catch (SSLException unused) {
-            return false;
-        }
+        xg1Var.m();
     }
 }

@@ -1,82 +1,11 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Editable;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class oz9 extends ReplacementSpan {
-    public final TL_iv.textButton a;
-    public r0a b;
-    public View c;
-    public int d = yuc.w0;
-    public z6c e;
+public final class oz9 {
+    public final /* synthetic */ uz9 a;
 
-    public oz9(TL_iv.textButton textbutton) {
-        this.a = textbutton;
-    }
-
-    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
-        return (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile);
-    }
-
-    public final void a(int i, z6c z6cVar, View view) {
-        View view2;
-        r0a r0aVar = this.b;
-        if (r0aVar != null && (view2 = this.c) != null) {
-            r0aVar.h = null;
-            r0aVar.a.a.h(view2);
-        }
-        this.c = view;
-        this.d = i;
-        this.e = z6cVar;
-        this.b = null;
-        b();
-    }
-
-    public final r0a b() {
-        if (this.b == null) {
-            int i = this.d;
-            int M = cn.M(240.0f);
-            r0a r0aVar = new r0a(new s1a(i, M, this.e), M, this.a, Boolean.FALSE);
-            this.b = r0aVar;
-            View view = this.c;
-            if (view != null) {
-                r0aVar.a(view);
-            }
-        }
-        return this.b;
-    }
-
-    public final void d(Editable editable) {
-        int spanStart = editable.getSpanStart(this);
-        int spanEnd = editable.getSpanEnd(this);
-        if (spanStart < 0 || spanEnd <= spanStart) {
-            return;
-        }
-        for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
-            if (replacementSpan != this) {
-                int spanStart2 = editable.getSpanStart(replacementSpan);
-                int spanEnd2 = editable.getSpanEnd(replacementSpan);
-                if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
-                    editable.removeSpan(replacementSpan);
-                }
-            }
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public oz9(uz9 uz9Var) {
+        this.a = uz9Var;
     }
 }

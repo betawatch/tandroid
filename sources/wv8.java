@@ -1,23 +1,6 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wv8 implements qzc {
-    public static final oyb a = wmf.a(new f70((byte) 6));
-
-    @Override // qzc
-    public final szc a(Context context, rq2 rq2Var, boolean z, nl2 nl2Var) {
-        try {
-            Class cls = (Class) a.get();
-            Object newInstance = cls.getConstructor(null).newInstance(null);
-            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
-            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
-            invoke.getClass();
-            return ((qzc) invoke).a(context, rq2Var, z, nl2Var);
-        } catch (Exception e) {
-            throw new jzc(e);
-        }
-    }
+public abstract class wv8 {
 }

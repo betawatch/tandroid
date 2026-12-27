@@ -1,60 +1,8 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bkc implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-
-    public /* synthetic */ bkc(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.g = obj6;
-    }
-
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        akc akcVar;
-        Void lambda$emulateSendNFT$23;
-        switch (this.a) {
-            case 0:
-                Context context = (Context) this.b;
-                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
-                bt7 bt7Var = (bt7) this.d;
-                fr4 fr4Var = (fr4) this.e;
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
-                or4 or4Var = (or4) this.g;
-                synchronized (akc.class) {
-                    WeakReference weakReference = akc.d;
-                    akcVar = weakReference != null ? (akc) weakReference.get() : null;
-                    if (akcVar == null) {
-                        akc akcVar2 = new akc(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
-                        akcVar2.b();
-                        akc.d = new WeakReference(akcVar2);
-                        akcVar = akcVar2;
-                    }
-                }
-                return new ckc(bt7Var, akcVar, new xg8(fr4Var, firebaseMessaging, or4Var), context, scheduledThreadPoolExecutor);
-            default:
-                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (vwc) this.g);
-                return lambda$emulateSendNFT$23;
-        }
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class bkc extends TLObject {
 }

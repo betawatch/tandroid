@@ -1,55 +1,105 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.view.ActionMode;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sx8 extends ay8 {
-    public final /* synthetic */ vx8 J;
+public final class sx8 extends hy8 implements ag4 {
+    public final bp0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sx8(vx8 vx8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = vx8Var;
-    }
-
-    @Override // ay8
-    public final void j(boolean z) {
-        this.J.d.w0(this, z);
-    }
-
-    @Override // ay8
-    public final void k(ay8 ay8Var) {
-        this.J.d.x0(ay8Var);
-    }
-
-    @Override // ay8
-    public final boolean m(ArrayList arrayList) {
-        xx8 xx8Var = this.J.d;
-        if (arrayList.isEmpty()) {
-            return false;
+    public sx8(Context context, krd krdVar) {
+        super(krdVar);
+        this.d = new bp0(0, this, d93.h, 320L, false);
+        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
+        this.f = w50.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
+        this.h = new TextPaint(ord.J2);
+        int u0 = ord.u0(ord.c6, krdVar);
+        if (this.b != u0) {
+            ord.G1(this.a, u0, false);
+            this.b = u0;
         }
-        g10 g10Var = this.d;
-        g10Var.getText().replace(g10Var.getSelectionStart(), g10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < xx8Var.n) {
-            for (int length = xx8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = xx8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            xx8Var.w[i] = (CharSequence) arrayList.remove(0);
-            xx8Var.H++;
-            i++;
-        }
-        xx8Var.D0();
-        xx8Var.k0 = (xx8Var.r0 + i) - 1;
-        xx8Var.b.f();
-        return true;
+        b();
+        c();
     }
 
-    @Override // ay8
-    public final void h(g10 g10Var, ActionMode actionMode) {
+    @Override // ag4
+    public final void P(int i, float f, float f2, bg4 bg4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override // hy8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
+    }
+
+    public final void b() {
+        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        sx3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(an.M(44.0f) + bounds.left, an.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override // hy8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = an.M(22.33f) + rect.left;
+        an.M(27.0f);
+        sx3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - an.M(56.0f);
+        if (this.n == null || this.r != width) {
+            this.r = width;
+            this.n = new StaticLayout(qo6.M0(2131746748, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+    }
+
+    @Override // ag4
+    public final void e0(float f, int i) {
     }
 }

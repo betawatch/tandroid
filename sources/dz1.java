@@ -1,92 +1,170 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.os.StatFs;
+import java.io.File;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dz1 implements xwc {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dz1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ dz1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ dz1(Object obj, int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // xwc
-    public final void a(Object obj, Object obj2, Object obj3) {
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x009c  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        File B;
+        boolean z;
+        NativeByteBuffer byteBufferValue;
         byte b = this.a;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
+        byte b2 = 1;
+        byte b3 = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
-                boolean[] zArr = (boolean[]) obj6;
-                k9d k9dVar = (k9d) obj5;
-                String str = (String) obj4;
-                Boolean bool = (Boolean) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 float f = ChatActivityEnterView.s9;
-                ky1 ky1Var = chatActivityEnterView.r6;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    chatActivityEnterView.Q0 = System.currentTimeMillis();
-                    k9dVar.run();
-                    long q3 = chatActivityEnterView.q3(str, new br1(chatActivityEnterView, bool, num, num2, (byte) 4));
-                    chatActivityEnterView.q6 = num.intValue() == 0;
-                    cn.r(ky1Var);
-                    cn.h3(ky1Var, q3 + 500);
-                    break;
+                if (b3 == 0) {
+                    chatActivityEnterView.s3 = 0;
                 }
+                chatActivityEnterView.Z0 = null;
+                j12 j12Var = chatActivityEnterView.Y0;
+                if (j12Var != null) {
+                    if (chatActivityEnterView.d9 == null) {
+                        j12Var.setTranslationY(0.0f);
+                    }
+                    chatActivityEnterView.Y0.setVisibility(8);
+                    chatActivityEnterView.f2.removeView(chatActivityEnterView.Y0);
+                    if (chatActivityEnterView.y4) {
+                        chatActivityEnterView.y4 = false;
+                        chatActivityEnterView.Y0 = null;
+                    }
+                }
+                t12 t12Var = chatActivityEnterView.R3;
+                if (t12Var != null) {
+                    t12Var.h(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
                 break;
             case 1:
-                c cVar = (c) obj7;
-                cxc cxcVar = (cxc) obj6;
-                byte[] bArr = (byte[]) obj5;
-                ue5 ue5Var = (ue5) obj4;
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                int i = cVar.a;
-                if (tL_error == null) {
-                    cVar.G0(walletState);
-                    new lf5(i, c.E(), cVar.A()).q(yuc.h(i).e(), bArr, ue5Var, cxcVar);
-                    cVar.f0();
-                    break;
-                } else if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    String str2 = tL_error.text;
-                    if (str2 == null) {
-                        str2 = "NULL_ERROR";
+                pl5 pl5Var = (pl5) obj;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.setAudioOutput(b3);
+                    pl5Var.m5 = Integer.valueOf(b3);
+                }
+                x51 x51Var = new x51(pl5Var.H, new ta3());
+                Resources resources = pl5Var.getContext().getResources();
+                if (b3 == 2) {
+                    i = R.drawable.msg_voice_bluetooth;
+                } else if (b3 == 0) {
+                    i = R.drawable.msg_voice_speaker;
+                } else {
+                    VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                    i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
+                }
+                x51Var.M(resources.getDrawable(i).mutate(), pl5.T0(b3)).k(pl5Var.b1());
+                break;
+            case 2:
+                LaunchActivity launchActivity = (LaunchActivity) obj;
+                String str = LaunchActivity.I1;
+                if (mfe.h(launchActivity.S).o()) {
+                    try {
+                        SharedPreferences g1 = kq7.g1();
+                        if ((((b3 == 2 || b3 == 1) && Math.abs(launchActivity.D1 - System.currentTimeMillis()) > 240000) || Math.abs(g1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (B = hk4.B(4)) != null) {
+                            StatFs statFs = new StatFs(B.getAbsolutePath());
+                            long availableBlocksLong = statFs.getAvailableBlocksLong() * statFs.getBlockSizeLong();
+                            if (b3 > 0) {
+                                launchActivity.D1 = System.currentTimeMillis();
+                            } else if (availableBlocksLong < 52428800) {
+                            }
+                            g1.edit().putLong("last_space_check", System.currentTimeMillis()).commit();
+                            an.h3(new vc6(launchActivity, (byte) 11));
+                            break;
+                        }
+                    } catch (Throwable unused) {
+                        return;
                     }
-                    cxcVar.a(str2);
+                }
+                break;
+            case 3:
+                xp6 xp6Var = (xp6) obj;
+                xp6Var.Y.g1(0, -an.M(b3));
+                xp6Var.V0(false);
+                break;
+            case 4:
+                q57 q57Var = (q57) obj;
+                try {
+                    SQLiteCursor queryFinalized = q57Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b3) + " LIMIT 1", new Object[0]);
+                    if (!queryFinalized.next() || queryFinalized.getColumnCount() <= 0 || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
+                        z = false;
+                    } else {
+                        TL_account.EmojiStatuses TLdeserialize = TL_account.EmojiStatuses.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        if (TLdeserialize instanceof TL_account.TL_emojiStatuses) {
+                            q57Var.H0[b3] = TLdeserialize.hash;
+                            q57Var.I0[b3] = TLdeserialize.statuses;
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        try {
+                            byteBufferValue.reuse();
+                        } catch (Exception e) {
+                            e = e;
+                            mk4.g(e, true);
+                            q57Var.K0[b3] = true;
+                            q57Var.L0[b3] = false;
+                            if (!z) {
+                            }
+                        }
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    z = false;
+                }
+                q57Var.K0[b3] = true;
+                q57Var.L0[b3] = false;
+                if (!z) {
+                    an.h3(new p27(q57Var, b2));
+                    break;
+                } else {
+                    q57Var.O(b3, false);
                     break;
                 }
                 break;
+            case 5:
+                ((qhe) obj).a(Integer.valueOf(b3));
+                break;
             default:
-                tgd tgdVar = (tgd) obj7;
-                c cVar2 = (c) obj6;
-                TLRPC.User user = (TLRPC.User) obj5;
-                String str3 = (String) obj4;
-                String str4 = (String) obj;
-                cxc cxcVar2 = (cxc) obj3;
-                if (!c.b(tgdVar.f, cVar2.A())) {
-                    cxcVar2.a("WALLET_CHANGED");
-                    break;
-                } else {
-                    cVar2.u0(user, str3, 0L, str4, null, tgdVar.e, null, new gfd(tgdVar, cxcVar2, (byte) 2), null);
+                z7b z7bVar = (z7b) obj;
+                za zaVar = z7bVar.a;
+                if (zaVar != null) {
+                    zaVar.k1(new cf3(z7bVar, b3));
                     break;
                 }
+                break;
         }
     }
 }

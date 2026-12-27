@@ -1,47 +1,54 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class jha extends zq {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ xia d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class jha extends ew2 implements l28 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(jha.class, "cleanedAndPointers$volatile");
+    public static final /* synthetic */ long f = cz.a.objectFieldOffset(jha.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile /* synthetic */ int cleanedAndPointers$volatile;
+    public final long d;
 
-    public /* synthetic */ jha(xia xiaVar, byte b) {
-        this.c = b;
-        this.d = xiaVar;
+    public jha(long j, jha jhaVar, int i) {
+        super(jhaVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
-    @Override // zq
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        xia xiaVar = this.d;
-        switch (b) {
-            case 0:
-                return (xiaVar.A0.indexOfKey(i) >= 0 || xiaVar.D0.indexOfKey(i) >= 0 || i == xiaVar.f || i == xiaVar.H || i == xiaVar.n || i == xiaVar.h || i == xiaVar.w || i == xiaVar.a || i == xiaVar.y) ? xiaVar.v0.J : ((i < xiaVar.I || i >= xiaVar.J) && !xiaVar.U) ? 5 : 8;
-            default:
-                hia hiaVar = xiaVar.u0;
-                int d = hiaVar.d(i);
-                if (d == 6) {
-                    return xiaVar.v0.J;
-                }
-                if (d == 5) {
-                    return 8;
-                }
-                xia xiaVar2 = hiaVar.s;
-                if (xiaVar2.d0 == 14) {
-                    ArrayList arrayList = xiaVar2.G1;
-                    if (arrayList != null && i >= (i2 = hiaVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
-                } else {
-                    if (i > hiaVar.c && (i - r0) - 1 < xiaVar2.H1.size()) {
-                        return 8;
-                    }
-                }
-                return 5;
+    @Override // ew2
+    public final boolean d() {
+        return cz.a.getIntVolatile(this, f) == g() && c() != null;
+    }
+
+    public final boolean f() {
+        return e.addAndGet(this, -65536) == g() && c() != null;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, c23 c23Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
+        }
+    }
+
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = cz.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            jha jhaVar = this;
+            if (unsafe.compareAndSwapInt(jhaVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
+            }
+            this = jhaVar;
         }
     }
 }

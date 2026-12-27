@@ -1,15 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v31 {
-    public final long a;
-    public final int b;
-    public final int c;
+public final /* synthetic */ class v31 extends w15 implements k15 {
+    public static final v31 a = new v31(2, w31.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
-    public v31(long j, int i, int i2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
+    @Override // k15
+    public final Object invoke(Object obj, Object obj2) {
+        long longValue = ((Number) obj).longValue();
+        qm1 qm1Var = (qm1) obj2;
+        qm1 qm1Var2 = w31.a;
+        u31 u31Var = qm1Var.g;
+        u31Var.getClass();
+        return new qm1(longValue, qm1Var, u31Var, 0);
     }
 }

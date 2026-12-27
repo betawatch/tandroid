@@ -2,68 +2,99 @@
 
 import android.app.Activity;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class d40 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a50 b;
+public final class d40 extends tj9 {
+    public final c40 H;
+    public final c40 I;
+    public long J;
+    public final /* synthetic */ float K;
+    public final /* synthetic */ y40 L;
+    public float r;
+    public float s;
+    public int w;
+    public long x;
+    public long y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d40(a50 a50Var, Activity activity, byte b) {
+    public d40(y40 y40Var, Activity activity, float f) {
         super(activity);
-        this.a = b;
-        this.b = a50Var;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
-        byte b = this.a;
-        a50 a50Var = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = a50Var.f2;
-                int E = k09.E(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (E * i5) + cn.M((i5 * 48) + 4);
-                    int M2 = cn.M(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
-                }
-                break;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                t7 t7Var = a50Var.N1;
-                if (t7Var != null && (textView = a50Var.S1) != null) {
-                    int left = (textView.getLeft() - cn.M(4.0f)) - t7Var.getMeasuredWidth();
-                    t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
-                    break;
-                }
-                break;
-        }
+        this.L = y40Var;
+        this.K = f;
+        this.w = 0;
+        this.H = new c40(this, (byte) 0);
+        this.I = new c40(this, (byte) 1);
     }
 
     @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
+    
+        if (r6 != 3) goto L19;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                a50 a50Var = this.b;
-                if (a50Var.a2.getTag() != null) {
-                    a50Var.M0(false, true);
-                }
-                return true;
-            case 2:
-                return true;
-            default:
-                return super.onTouchEvent(motionEvent);
+        y40 y40Var = this.L;
+        d40 d40Var = y40Var.C1;
+        if (y40Var.L1.x || y40Var.z2 == 1) {
+            return false;
         }
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        int action = motionEvent.getAction();
+        c40 c40Var = this.H;
+        if (action == 0) {
+            this.r = rawX;
+            this.s = rawY;
+            this.J = System.currentTimeMillis();
+            y40Var.z2 = 0;
+            an.i3(c40Var, 300L);
+            if (getBackground() != null) {
+                getBackground().setHotspot(this.r, this.s);
+            }
+            setPressed(true);
+            return true;
+        }
+        if (action != 1) {
+            if (action == 2) {
+                float f = rawX - this.r;
+                float f2 = rawY - this.s;
+                float f3 = (f2 * f2) + (f * f);
+                float f4 = this.K;
+                if (f3 > f4 * f4 && y40Var.z2 == 0) {
+                    an.r(c40Var);
+                    setPressed(false);
+                }
+            }
+            return true;
+        }
+        an.r(c40Var);
+        c40 c40Var2 = this.I;
+        an.r(c40Var2);
+        if (y40Var.z2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.J < 300) {
+            MediaController.x().T();
+            d40Var.setProgress(0.0f);
+            d40Var.d();
+        }
+        if (this.w > 0) {
+            this.y = 0L;
+            c40Var2.run();
+            MediaController.x().Z();
+        }
+        y40Var.A2 = -1.0f;
+        setPressed(false);
+        y40Var.z2 = 0;
+        this.w = 0;
+        return true;
     }
 }

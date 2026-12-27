@@ -1,47 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class x0e extends c4 {
-    public static final Parcelable.Creator<x0e> CREATOR = new u0e((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class x0e extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y0e b;
 
-    public x0e(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public /* synthetic */ x0e(y0e y0eVar, byte b) {
+        this.a = b;
+        this.b = y0eVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        y0e y0eVar = this.b;
+        switch (b) {
+            case 0:
+                y0eVar.b.s.setVisibility(8);
+                break;
+            default:
+                y0eVar.b.a.setVisibility(8);
+                break;
         }
-        if (!(obj instanceof x0e)) {
-            return false;
-        }
-        x0e x0eVar = (x0e) obj;
-        return this.a == x0eVar.a && this.b == x0eVar.b && this.c == x0eVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        nlf.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        nlf.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        nlf.s(parcel, r);
     }
 }

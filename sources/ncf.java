@@ -1,17 +1,23 @@
 // default package
 
-import java.io.Closeable;
-import java.io.IOException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ncf {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+public abstract class ncf extends tbf {
+    @Override // tbf
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
         }
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) ybf.a(parcel);
+        ybf.b(parcel);
+        b(bundle);
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
 }

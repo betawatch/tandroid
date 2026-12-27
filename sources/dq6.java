@@ -1,65 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class dq6 extends kj0 {
-    public final Context x;
-    public final z6c y;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dq6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lq6 b;
 
-    public dq6(z6c z6cVar, Context context, boolean z, boolean z2) {
-        super(z, z2);
-        this.x = context;
-        this.y = z6cVar;
-        new nt4(context, null).setIsSingleCell(true);
+    public /* synthetic */ dq6(lq6 lq6Var, byte b) {
+        this.a = b;
+        this.b = lq6Var;
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return true;
-    }
-
-    public final TLRPC.TL_messageMediaVenue H(int i) {
-        int i2;
-        ArrayList arrayList = this.f;
-        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
-            return null;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        lq6 lq6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null) {
+                    lq6Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 1:
+                if (tL_error == null) {
+                    lq6Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            default:
+                if (!(tLObject instanceof ukc)) {
+                    lq6Var.getClass();
+                    break;
+                } else {
+                    ukc ukcVar = (ukc) tLObject;
+                    lq6Var.getMessagesController().d4(ukcVar.pts, -1, ukcVar.pts_count);
+                    break;
+                }
         }
-        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
-    }
-
-    @Override // zn9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        int i2 = vo9Var.f;
-        View view = vo9Var.a;
-        if (i2 == 0) {
-            TLRPC.TL_messageMediaVenue H = H(i);
-            ((fq6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
-        } else if (i2 == 1) {
-            ((rh5) view).setText(uo6.M0(2131748391, null));
-        }
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        z6c z6cVar = this.y;
-        Context context = this.x;
-        return new en9(i == 0 ? new fq6(context, z6cVar) : new rh5(context, z6cVar));
     }
 }

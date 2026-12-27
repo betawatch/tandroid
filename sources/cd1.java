@@ -1,32 +1,36 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cd1 implements Runnable {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cd1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraController b;
-    public final /* synthetic */ CameraSession c;
+    public final /* synthetic */ jd1 b;
 
-    public /* synthetic */ cd1(CameraController cameraController, CameraSession cameraSession, byte b) {
+    public /* synthetic */ cd1(jd1 jd1Var, byte b) {
         this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
+        this.b = jd1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
+        jd1 jd1Var = this.b;
         switch (b) {
             case 0:
-                cameraController.lambda$stopPreview$8(cameraSession);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jd1Var.d0 = floatValue;
+                jd1Var.b.setAlpha(1.0f - floatValue);
+                if (jd1Var.b0 == 3) {
+                    jd1Var.c.setAlpha(1.0f - jd1Var.d0);
+                }
+                jd1Var.w.setAlpha(1.0f - jd1Var.d0);
+                jd1Var.y = (jd1Var.d0 * 0.25f) + 0.5f;
+                jd1Var.fragmentView.invalidate();
                 break;
             default:
-                cameraController.lambda$startPreview$7(cameraSession);
+                jd1Var.w.invalidate();
                 break;
         }
     }

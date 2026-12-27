@@ -1,20 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
 public final class hy9 {
-    public final /* synthetic */ az9 a;
+    public final gy9[] a;
+    public final fy9 b;
 
-    public hy9(az9 az9Var) {
-        this.a = az9Var;
-    }
-
-    public final void a() {
-        az9 az9Var = this.a;
-        ox9 ox9Var = az9Var.U3;
-        if (ox9Var != null) {
-            ox9Var.g();
-        }
-        az9Var.s3.onContentChanged();
+    public hy9(gy9[] gy9VarArr, fy9 fy9Var) {
+        this.a = gy9VarArr;
+        this.b = fy9Var;
     }
 }

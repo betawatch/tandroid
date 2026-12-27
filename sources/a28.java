@@ -1,6 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class a28 extends mld {
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class a28 {
+    public final ArrayList a;
+    public final String[] b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public boolean e;
+
+    public a28(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = new String[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++) {
+            HashSet hashSet = this.c;
+            String[] strArr = this.b;
+            String a = e28.a((TLRPC.Message) arrayList.get(i), str);
+            strArr[i] = a;
+            hashSet.add(a);
+        }
+    }
 }

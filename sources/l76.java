@@ -1,110 +1,28 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class l76 extends wtc {
-    public int b;
-    public Object c;
-    public final /* synthetic */ byte d;
-    public final Iterator e;
-    public final /* synthetic */ Object f;
+public final class l76 extends jee {
+    public final Object b;
+    public boolean c;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public l76(zsa zsaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = zsaVar;
-        this.e = zsaVar.c.iterator();
+    public l76(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     @Override // java.util.Iterator
     public final boolean hasNext() {
-        Object next;
-        tjf.q(this.b != 4);
-        int F = k09.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((rz8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                case 1:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((zsa) obj2).d.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (!((b5b) ((zsa) obj2).d).d.equals(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
+        return !this.c;
     }
 
     @Override // java.util.Iterator
     public final Object next() {
-        if (!hasNext()) {
-            bf5.n();
+        if (this.c) {
+            ye5.p();
             return null;
         }
-        this.b = 2;
-        Object obj = this.c;
-        this.c = null;
-        return obj;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public l76(Iterator it, rz8 rz8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = rz8Var;
-    }
-
-    public l76() {
-        super((byte) 0);
-        this.b = 2;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public l76(zsa zsaVar, byte b) {
-        this();
-        this.d = (byte) 2;
-        this.f = zsaVar;
-        this.e = zsaVar.c.iterator();
+        this.c = true;
+        return this.b;
     }
 }

@@ -1,41 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ab0 extends x33 {
-    public final String a;
-    public final String b;
-    public final String c;
+import java.util.List;
 
-    public ab0(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ab0 extends v33 {
+    public final List a;
+    public final String b;
+
+    public ab0(String str, List list) {
+        this.a = list;
+        this.b = str;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof x33) {
-            ab0 ab0Var = (ab0) ((x33) obj);
-            if (this.a.equals(ab0Var.a) && this.b.equals(ab0Var.b) && this.c.equals(ab0Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof v33)) {
+            return false;
         }
-        return false;
+        ab0 ab0Var = (ab0) ((v33) obj);
+        if (!this.a.equals(ab0Var.a)) {
+            return false;
+        }
+        String str = ab0Var.b;
+        String str2 = this.b;
+        return str2 == null ? str == null : str2.equals(str);
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
+        StringBuilder sb = new StringBuilder("FilesPayload{files=");
         sb.append(this.a);
-        sb.append(", libraryName=");
-        sb.append(this.b);
-        sb.append(", buildId=");
-        return y50.k(sb, this.c, "}");
+        sb.append(", orgId=");
+        return w50.k(sb, this.b, "}");
     }
 }

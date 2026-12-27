@@ -1,157 +1,294 @@
 // default package
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class n40 extends tp {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final class n40 extends a {
+    public final /* synthetic */ byte L1;
+    public final /* synthetic */ Object M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(thd thdVar) {
-        super("progress", (byte) 0);
-        this.b = (byte) 5;
-        this.c = thdVar;
+    public /* synthetic */ n40(byte b, Context context, Object obj) {
+        super(context, null);
+        this.L1 = b;
+        this.M1 = obj;
     }
 
-    @Override // tp
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                a aVar = (a) obj;
-                a50 a50Var = (a50) obj2;
-                a50Var.J2 = f;
-                q4b titleTextView = aVar.getTitleTextView();
-                ImageView backButton = aVar.getBackButton();
-                float f2 = 1.0f - f;
-                titleTextView.setTranslationX(cn.M(-52.0f) * f2);
-                backButton.setTranslationX(cn.M(-52.0f) * f2);
-                t7 t7Var = a50Var.d2;
-                if (t7Var != null && t7Var.getSearchContainer() != null) {
-                    t7Var.getSearchContainer().setClipChildren(false);
-                    t7Var.getSearchContainer().setClipToPadding(false);
-                    t7Var.getSearchContainer().setPadding(0, 0, cn.M(cn.S1() ? 74.0f : 66.0f), 0);
-                    t7Var.getSearchContainer().setTranslationX((cn.M(-52.0f) * f2) + cn.M(cn.S1() ? 74.0f : 66.0f));
-                    if (t7Var.getSearchClearButton() != null) {
-                        t7Var.getSearchClearButton().setTranslationX(cn.M(52.0f) * f2);
+    @Override // org.telegram.ui.ActionBar.a
+    public final void C() {
+        switch (this.L1) {
+            case 1:
+                super.C();
+                ((zp3) this.M1).h.a(false, true);
+                break;
+            default:
+                super.C();
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final boolean F() {
+        switch (this.L1) {
+            case 1:
+                ro3 ro3Var = ((zp3) this.M1).K3;
+                return ro3Var != null && ro3Var.c();
+            default:
+                return super.F();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void G(boolean z) {
+        switch (this.L1) {
+            case 1:
+                ro3 ro3Var = ((zp3) this.M1).K3;
+                if (ro3Var != null && ro3Var.c() && getBackButton() != null) {
+                    getBackButton().animate().alpha(z ? 1.0f : 0.0f).start();
+                }
+                super.G(z);
+                break;
+            default:
+                super.G(z);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void I(String str) {
+        switch (this.L1) {
+            case 1:
+                ((zp3) this.M1).c0.b(true);
+                setSearchFieldText("");
+                break;
+            default:
+                super.I(str);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void L(int i, boolean z) {
+        ImageView imageView;
+        switch (this.L1) {
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) this.M1;
+                super.L(i, z);
+                if (!z) {
+                    profileActivity.T5 = i;
+                    profileActivity.t4();
+                    ImageView imageView2 = profileActivity.b1;
+                    if (imageView2 != null) {
+                        imageView2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
                     }
                 }
-                backButton.setScaleX(cn.V1(0.6f, 1.0f, f));
-                backButton.setScaleY(cn.V1(0.6f, 1.0f, f));
-                backButton.setAlpha(cn.V1(0.0f, 1.0f, f));
-                a50Var.b.invalidate();
-                break;
-            case 1:
-                wx1.Yd = f;
-                wx1 wx1Var = (wx1) obj2;
-                ColorMatrix colorMatrix = wx1Var.n7;
-                colorMatrix.setSaturation(f);
-                wx1Var.m7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                break;
-            case 2:
-                r13 r13Var = (r13) obj2;
-                r13Var.l0 = f;
-                r13Var.invalidate();
-                break;
-            case 3:
-                ap4 ap4Var = (ap4) obj2;
-                ap4Var.B0 = f;
-                int i = ap4Var.c0;
-                z6c z6cVar = ap4Var.a;
-                ap4Var.b0.setColor(mr2.f(f, d7c.u0(i, z6cVar), d7c.u0(ap4Var.h0, z6cVar)));
-                ew ewVar = ap4Var.J;
-                ewVar.n1();
-                ewVar.invalidate();
-                ((ap4) obj).invalidate();
-                break;
-            case 4:
-                ((View) obj).setAlpha(f);
-                fo8 fo8Var = ((PhotoViewer) obj2).G1;
-                if (fo8Var != null) {
-                    fo8Var.setVideoThumbFlashAlpha(f);
+                if (profileActivity.M0 && (imageView = this.e) != null) {
+                    imageView.setColorFilter(i, PorterDuff.Mode.SRC_IN);
                     break;
                 }
                 break;
-            case 5:
-                thd thdVar = (thd) obj2;
-                thdVar.H = f;
-                thdVar.invalidate();
-                break;
             default:
-                lqd lqdVar = (lqd) obj2;
-                lqdVar.I = f;
-                kqd kqdVar = lqdVar.P;
-                if (kqdVar != null) {
-                    kqdVar.b(f);
-                }
-                lqdVar.invalidate();
+                super.L(i, z);
                 break;
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        Object obj2 = this.c;
+    @Override // org.telegram.ui.ActionBar.a
+    public final boolean V(View view) {
+        switch (this.L1) {
+            case 1:
+                return super.V(view) || view == ((zp3) this.M1).q0;
+            default:
+                return super.V(view);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void W(View[] viewArr, boolean[] zArr) {
+        switch (this.L1) {
+            case 1:
+                super.W(viewArr, zArr);
+                ((zp3) this.M1).h.a(true, true);
+                break;
+            default:
+                super.W(viewArr, zArr);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L1) {
+            case 1:
+                zp3 zp3Var = (zp3) this.M1;
+                mp3 mp3Var = zp3Var.b0;
+                if (mp3Var == null || mp3Var.getAlpha() <= 0.0f || !zp3Var.b.f) {
+                    break;
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.L1) {
+            case 5:
+                super.onLayout(z, i, i2, i3, i4);
+                ProfileActivity profileActivity = (ProfileActivity) this.M1;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.F4(false);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.L1) {
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) this.M1;
+                af6 af6Var = profileActivity.b0;
+                Rect rect = profileActivity.P2;
+                af6Var.getHitRect(rect);
+                if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        byte b = this.L1;
+        Object obj = this.M1;
         switch (b) {
             case 0:
-                return Float.valueOf(((a50) obj2).J2);
+                super.setAlpha(f);
+                ((y40) obj).b.invalidate();
+                break;
             case 1:
-                return Float.valueOf(wx1.Yd);
-            case 2:
-                return Float.valueOf(((r13) obj2).l0);
-            case 3:
-                return Float.valueOf(((ap4) obj2).B0);
-            case 4:
-                return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                return Float.valueOf(((thd) obj2).H);
             default:
-                return Float.valueOf(((lqd) obj2).I);
+                super.setAlpha(f);
+                break;
+            case 2:
+                super.setAlpha(f);
+                ((PhotoViewer) obj).i0.invalidate();
+                break;
+            case 3:
+                super.setAlpha(f);
+                ((sz8) obj).b.invalidate();
+                break;
+            case 4:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((w19) obj).b.invalidate();
+                    break;
+                }
+                break;
+            case 6:
+                super.setAlpha(f);
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
+                secretMediaViewer.r.setAlpha(f);
+                secretMediaViewer.n.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void setSearchFieldText(String str) {
+        switch (this.L1) {
+            case 1:
+                zp3 zp3Var = (zp3) this.M1;
+                zp3Var.b0.r.setText(str);
+                n7 n7Var = zp3Var.b0.r;
+                n7Var.setSelection(n7Var.length());
+                break;
+            default:
+                super.setSearchFieldText(str);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTag(Object obj) {
+        switch (this.L1) {
+            case 4:
+                super.setTag(obj);
+                w19 w19Var = (w19) this.M1;
+                n40 n40Var = w19Var.G1;
+                if (n40Var != null && n40Var.getTag() != null) {
+                    an.q3(w19Var, gr2.h(ord.u0(ord.b5, w19Var.K0)) > 0.699999988079071d);
+                    break;
+                } else {
+                    e eVar = w19Var.k1;
+                    if (eVar != null) {
+                        an.q3(w19Var, eVar.isLightStatusBar());
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setTag(obj);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.view.View
+    public final void setTranslationY(float f) {
+        View view;
+        switch (this.L1) {
+            case 1:
+                if (f != getTranslationY() && (view = ((zp3) this.M1).fragmentView) != null) {
+                    view.invalidate();
+                }
+                super.setTranslationY(f);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void t(boolean z) {
+        switch (this.L1) {
+            case 1:
+                zp3 zp3Var = (zp3) this.M1;
+                zp3Var.b0.r.getText().clear();
+                if (z && zp3Var.b0.r.isFocused()) {
+                    an.x1(zp3Var.b0.r);
+                }
+                zp3Var.b0.r.clearFocus();
+                zp3Var.c0.b(false);
+                break;
+            default:
+                super.t(z);
+                break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n40(FrameLayout frameLayout, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
-        this.c = frameLayout;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(lqd lqdVar) {
-        super("clipProgress", (byte) 0);
-        this.b = (byte) 6;
-        this.c = lqdVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(PhotoViewer photoViewer) {
-        super("flashViewAlpha", (byte) 0);
-        this.b = (byte) 4;
-        this.c = photoViewer;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(wx1 wx1Var) {
-        super("", (byte) 0);
-        this.b = (byte) 1;
-        this.c = wx1Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(a50 a50Var) {
-        super("actionBarSlide", (byte) 0);
-        this.b = (byte) 0;
-        this.c = a50Var;
+    public /* synthetic */ n40(a38 a38Var, Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.L1 = b;
+        this.M1 = a38Var;
     }
 }

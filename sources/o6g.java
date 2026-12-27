@@ -1,20 +1,19 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class o6g extends pqd {
-    public final w6g Z(m68 m68Var, i6g i6gVar) {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = e8e.a;
-        obtain.writeStrongBinder(m68Var);
-        obtain.writeInt(1);
-        i6gVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        w6g createFromParcel = T.readInt() == 0 ? null : w6g.CREATOR.createFromParcel(T);
-        T.recycle();
-        return createFromParcel;
+public final class o6g implements t68 {
+    public static final o6g a = new o6g();
+
+    static {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
+    }
+
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

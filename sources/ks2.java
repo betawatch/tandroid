@@ -1,85 +1,110 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ks2 implements vwc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ os2 b;
+public final class ks2 extends FrameLayout implements hrd {
+    public final krd a;
+    public final vg0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public /* synthetic */ ks2(os2 os2Var, byte b) {
-        this.a = b;
-        this.b = os2Var;
+    public ks2(Context context, krd krdVar) {
+        super(context);
+        this.a = krdVar;
+        vg0 vg0Var = new vg0(context);
+        this.b = vg0Var;
+        vg0Var.setRoundRadius(an.M(7.3125f));
+        addView(vg0Var, tzg.d(26, 26.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, tzg.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, tzg.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, tzg.d(-1, -2.0f, 19, 58.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_inputarrow);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, tzg.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i = 0;
-        os2 os2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    b61.b0(os2Var).g0(tL_error, false);
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                arrayList2.add(yrc.l(v28.V1, os2Var.s));
-                if (fh2.y(1, os2Var.M)) {
-                    TLRPC.Chat chat = os2Var.M;
-                    yrc c = yrc.c(v28.W1, R.drawable.outline_profile_photo, uo6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751774 : 2131751775, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(yrc.G(2, cn.M(14.0f)));
-                    arrayList2.add(yrc.u(0, uo6.M0(2131751797, null)));
-                    arrayList2.add(yrc.j(7, os2Var.r));
-                    arrayList2.add(yrc.G(1, cn.M(14.0f)));
-                }
-                if (fh2.w(2, os2Var.M)) {
-                    arrayList2.add(yrc.u(3, uo6.M0(2131751795, null)));
-                    yrc z = yrc.z(v28.f2, uo6.M0(2131751766, null), uo6.M0(2131751765, null));
-                    z.N(os2Var.n);
-                    arrayList2.add(z);
-                    yrc z2 = yrc.z(v28.g2, uo6.M0(2131751764, null), uo6.M0(2131751763, null));
-                    z2.N(!os2Var.n);
-                    arrayList2.add(z2);
-                    arrayList2.add(yrc.G(4, cn.M(14.0f)));
-                }
-                if (fh2.N(os2Var.M)) {
-                    String M0 = uo6.M0(2131751888, null);
-                    TLRPC.ChatFull chatFull = os2Var.N;
-                    arrayList2.add(yrc.d(v28.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
-                    String M02 = uo6.M0(2131751818, null);
-                    TLRPC.ChatFull chatFull2 = os2Var.N;
-                    arrayList2.add(yrc.d(v28.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
-                    String M03 = uo6.M0(2131751804, null);
-                    TLRPC.ChatFull chatFull3 = os2Var.N;
-                    arrayList2.add(yrc.d(v28.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
-                }
-                arrayList2.add(yrc.G(5, cn.M(14.0f)));
-                yrc c2 = yrc.c(v28.b2, R.drawable.msg_groups_create, uo6.M0(2131751841, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                TLRPC.ChatFull chatFull4 = os2Var.N;
-                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i < size) {
-                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
-                        i++;
-                        arrayList2.add(yrc.x(os2Var.getMessagesController().f2(im3.n(communityPeer.peer))));
-                    }
-                    break;
-                }
-                break;
+    public final void a(int i, TLRPC.Chat chat) {
+        if (chat == null) {
+            return;
         }
+        TLRPC.ChatFull P0 = kq7.w1(i).P0(chat.id);
+        setTitle(dm3.t(chat));
+        setSubtitle(qo6.G(P0 != null ? P0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new je0(chat));
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.t6));
+        hashSet.add(Integer.valueOf(ord.A6));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable drawable = ord.P0;
+        vg0 vg0Var = this.b;
+        sx3.a(canvas, drawable, (vg0Var.getWidth() / 2.0f) + vg0Var.getLeft(), (vg0Var.getHeight() / 2.0f) + vg0Var.getTop(), vg0Var.getHeight());
+        super.dispatchDraw(canvas);
+        krd krdVar = this.a;
+        Paint c = krdVar != null ? krdVar.c("paintDivider") : null;
+        if (c == null) {
+            c = ord.h0;
+        }
+        canvas.drawLine(an.M(58.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(56.0f), TLObject.FLAG_30));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        int i = ord.t6;
+        krd krdVar = this.a;
+        this.e.setColorFilter(ord.u0(i, krdVar));
+        this.c.setTextColor(ord.u0(ord.A6, krdVar));
+        this.d.setTextColor(ord.u0(i, krdVar));
     }
 }

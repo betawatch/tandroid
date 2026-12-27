@@ -1,89 +1,214 @@
 // default package
 
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import android.util.Pair;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sl7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ cq7 b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kq7 b;
 
-    public /* synthetic */ sl7(cq7 cq7Var, long j, TLObject tLObject) {
-        this.b = cq7Var;
-        this.d = j;
-        this.c = tLObject;
+    public /* synthetic */ sl7(kq7 kq7Var, byte b) {
+        this.a = b;
+        this.b = kq7Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        TLObject tLObject = this.c;
-        cq7 cq7Var = this.b;
+        kq7 kq7Var = this.b;
         switch (b) {
             case 0:
-                cq7Var.p0.l(j);
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerSettings tL_messages_peerSettings = (TLRPC.TL_messages_peerSettings) tLObject;
-                    TLRPC.PeerSettings peerSettings = tL_messages_peerSettings.settings;
-                    cq7Var.p4(tL_messages_peerSettings.users, false);
-                    cq7Var.i4(tL_messages_peerSettings.chats, false);
-                    cq7Var.L4(j, peerSettings);
+                e38.f(kq7Var.currentAccount).k(e38.b3, new Object[0]);
+                break;
+            case 1:
+                qo6.D0().j(kq7Var.currentAccount);
+                break;
+            case 2:
+                kq7Var.h2 = false;
+                break;
+            case 3:
+                f91 f91Var = kq7Var.C4;
+                if (f91Var != null) {
+                    f91Var.a(Boolean.TRUE);
+                    kq7Var.C4 = null;
                     break;
                 }
+                break;
+            case 4:
+                kq7Var.getNotificationCenter().k(e38.P2, new Object[0]);
+                break;
+            case 5:
+                f91 f91Var2 = kq7Var.C4;
+                if (f91Var2 != null) {
+                    f91Var2.a(Boolean.TRUE);
+                    kq7Var.C4 = null;
+                    break;
+                }
+                break;
+            case 6:
+                f91 f91Var3 = kq7Var.C4;
+                if (f91Var3 != null) {
+                    f91Var3.a(Boolean.FALSE);
+                    kq7Var.C4 = null;
+                    break;
+                }
+                break;
+            case 7:
+                kq7Var.u3();
+                break;
+            case 8:
+                kq7 messagesController = kq7Var.getMessagesController();
+                kq7Var.getNotificationCenter().a(messagesController, e38.W1);
+                kq7Var.getNotificationCenter().a(messagesController, e38.X1);
+                kq7Var.getNotificationCenter().a(messagesController, e38.Y1);
+                kq7Var.getNotificationCenter().a(messagesController, e38.a2);
+                kq7Var.getNotificationCenter().a(messagesController, e38.b2);
+                kq7Var.getNotificationCenter().a(messagesController, 21);
+                kq7Var.getNotificationCenter().a(messagesController, 51);
+                break;
+            case 9:
+                sl7 sl7Var = kq7Var.G4;
+                an.r(sl7Var);
+                long currentTime = kq7Var.N3 - kq7Var.getConnectionsManager().getCurrentTime();
+                if (currentTime > 0) {
+                    an.i3(sl7Var, currentTime);
+                    break;
+                }
+                break;
+            case 10:
+                kq7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_19));
+                kq7Var.D5();
+                break;
+            case 11:
+                a.w();
+                ConnectionsManager connectionsManager = kq7Var.getConnectionsManager();
+                connectionsManager.setPushConnectionEnabled(connectionsManager.isPushConnectionEnabled());
+                break;
+            case 12:
+                mfe userConfig = kq7Var.getUserConfig();
+                if ((userConfig.o0 != null || userConfig.n0 != null) && Math.abs(SystemClock.elapsedRealtime() - userConfig.p0) >= 1800000) {
+                    userConfig.t();
+                    break;
+                }
+                break;
+            case 13:
+                if (kq7Var.r4.J0.f) {
+                    ConcurrentHashMap concurrentHashMap = v7f.a;
+                    an.h3(new wbb((byte) 24));
+                    break;
+                }
+                break;
+            case 14:
+                kq7Var.q(null, null, null);
+                break;
+            case 15:
+                kq7Var.e3(true);
+                break;
+            case 16:
+                kq7Var.K(false);
+                break;
+            case 17:
+                SharedPreferences sharedPreferences = kq7Var.c4;
+                sharedPreferences.getBoolean("EnableContactJoined", true);
+                kq7Var.D2 = sharedPreferences.getInt("nextTosCheckTime", 0);
+                break;
+            case 18:
+                kq7Var.getNotificationsController().g(0);
+                break;
+            case 19:
+                kq7Var.getNotificationsController().g(1);
+                break;
+            case 20:
+                kq7Var.getNotificationsController().g(2);
+                break;
+            case 21:
+                kq7Var.getNotificationCenter().k(49, new Object[0]);
+                kq7Var.getNotificationCenter().k(2, 2);
+                kq7Var.getUserConfig().u(true);
+                break;
+            case 22:
+                kq7Var.getNotificationCenter().k(e38.G1, new Object[0]);
+                break;
+            case 23:
+                kq7Var.getNotificationCenter().k(e38.W3, new Object[0]);
+                break;
+            case 24:
+                kq7Var.getNotificationCenter().k(e38.c3, new Object[0]);
+                break;
+            case 25:
+                HashSet hashSet = kq7Var.c5;
+                if (!hashSet.isEmpty()) {
+                    sjd sjdVar = new sjd();
+                    ArrayList arrayList = new ArrayList();
+                    Iterator it = hashSet.iterator();
+                    while (it.hasNext()) {
+                        Long l = (Long) it.next();
+                        l.getClass();
+                        sjdVar.id.add(kq7Var.u1(kq7Var.b2(l)));
+                        arrayList.add(l);
+                    }
+                    hashSet.clear();
+                    if (!sjdVar.id.isEmpty()) {
+                        kq7Var.getConnectionsManager().sendRequest(sjdVar, new pk7(kq7Var, arrayList, null == true ? 1 : 0));
+                        break;
+                    }
+                }
+                break;
+            case 26:
+                kq7Var.S = true;
+                break;
+            case 27:
+                fv6 fv6Var = new fv6();
+                HashSet hashSet2 = kq7Var.n5;
+                Iterator it2 = hashSet2.iterator();
+                while (it2.hasNext()) {
+                    Pair pair = (Pair) it2.next();
+                    Pair pair2 = (Pair) fv6Var.f(((lgb) pair.first).a);
+                    if (pair2 == null) {
+                        long j = ((lgb) pair.first).a;
+                        pair2 = new Pair(new HashSet(), (AtomicBoolean) pair.second);
+                        fv6Var.k(j, pair2);
+                    }
+                    if (!((AtomicBoolean) pair.second).get()) {
+                        ((AtomicBoolean) pair2.second).set(false);
+                    }
+                    ((HashSet) pair2.first).add(Integer.valueOf(((lgb) pair.first).b));
+                }
+                hashSet2.clear();
+                for (int i = 0; i < fv6Var.m(); i++) {
+                    Pair pair3 = (Pair) fv6Var.n(i);
+                    long j2 = fv6Var.j(i);
+                    HashSet hashSet3 = (HashSet) pair3.first;
+                    boolean z = ((AtomicBoolean) pair3.second).get();
+                    x9d x9dVar = new x9d();
+                    x9dVar.id = new ArrayList<>();
+                    x9dVar.peer = kq7Var.n1(j2);
+                    x9dVar.id.addAll(hashSet3);
+                    x9dVar.push = z;
+                    kq7Var.getConnectionsManager().sendRequest(x9dVar, null);
+                }
+                break;
+            case 28:
+                kq7Var.getNotificationCenter().k(2, 4);
                 break;
             default:
-                TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
-                TLRPC.User b2 = cq7Var.b2(Long.valueOf(cq7Var.getUserConfig().e()));
-                if (b2 == null) {
-                    b2 = cq7Var.getUserConfig().f();
-                    cq7Var.o4(b2, false, false);
-                } else {
-                    cq7Var.getUserConfig().v(b2);
-                }
-                if (b2 != null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(b2);
-                    cq7Var.getMessagesStorage().q1(arrayList, null, false, true);
-                    if (tL_photos_photo.photo instanceof TLRPC.TL_photo) {
-                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-                        b2.photo = tL_userProfilePhoto;
-                        tL_userProfilePhoto.has_video = !tL_photos_photo.photo.video_sizes.isEmpty();
-                        TLRPC.UserProfilePhoto userProfilePhoto = b2.photo;
-                        TLRPC.Photo photo = tL_photos_photo.photo;
-                        userProfilePhoto.photo_id = photo.id;
-                        userProfilePhoto.photo_small = mk4.y(photo.sizes, v28.f2, false, null, false).location;
-                        b2.photo.photo_big = mk4.y(tL_photos_photo.photo.sizes, 800, false, null, false).location;
-                        b2.photo.dc_id = tL_photos_photo.photo.dc_id;
-                    } else {
-                        b2.photo = new TLRPC.TL_userProfilePhotoEmpty();
-                    }
-                    TLRPC.UserFull c2 = cq7Var.c2(j);
-                    if (c2 != null) {
-                        c2.profile_photo = tL_photos_photo.photo;
-                        cq7Var.getMessagesStorage().p2(c2, false);
-                    }
-                    cq7Var.getUserConfig().f().photo = b2.photo;
-                    cq7Var.o4(b2, false, false);
-                    cq7Var.getNotificationCenter().k(49, new Object[0]);
-                    v28 notificationCenter = cq7Var.getNotificationCenter();
-                    int i = cq7.A5;
-                    notificationCenter.k(2, Integer.valueOf(cq7.A5));
-                    cq7Var.getNotificationCenter().k(2, 2);
-                    cq7Var.getUserConfig().u(true);
-                    break;
-                }
+                kq7Var.x2 = 0L;
+                kq7Var.B2 = null;
+                kq7Var.r2 = kq7Var.getConnectionsManager().getCurrentTime() + 3600;
+                kq7.g1().edit().putLong("proxy_dialog", kq7Var.x2).remove("proxyDialogAddress").putInt("nextPromoInfoCheckTime", kq7Var.r2).commit();
                 break;
         }
-    }
-
-    public /* synthetic */ sl7(cq7 cq7Var, TLObject tLObject, long j) {
-        this.b = cq7Var;
-        this.c = tLObject;
-        this.d = j;
     }
 }

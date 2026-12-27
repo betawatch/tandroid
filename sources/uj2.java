@@ -1,108 +1,247 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uj2 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class uj2 extends xh6 {
+    public final /* synthetic */ byte I;
+    public final /* synthetic */ Object J;
 
-    public /* synthetic */ uj2(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uj2(ViewGroup viewGroup, byte b) {
+        super(0, false);
+        this.I = b;
+        this.J = viewGroup;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x007a, code lost:
-    
-        if (r6 <= 0) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x010d, code lost:
-    
-        if (r9 <= 0) goto L75;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        TLRPC.UserStatus userStatus;
-        TLRPC.UserStatus userStatus2;
-        TLRPC.UserStatus userStatus3;
-        TLRPC.UserStatus userStatus4;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj3 = this.c;
+    @Override // ap9
+    public final void R(vl2 vl2Var, mp9 mp9Var, v4 v4Var) {
+        byte b = this.I;
+        Object obj = this.J;
         switch (b) {
-            case 0:
-                ok2 ok2Var = (ok2) obj3;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) ((TLObject) obj);
-                TLRPC.ChannelParticipant channelParticipant2 = (TLRPC.ChannelParticipant) ((TLObject) obj2);
-                long F1 = qh7.F1(channelParticipant.peer);
-                long F12 = qh7.F1(channelParticipant2.peer);
-                int i3 = -100;
-                if (F1 > 0) {
-                    TLRPC.User b2 = ok2Var.getMessagesController().b2(Long.valueOf(qh7.F1(channelParticipant.peer)));
-                    i = (b2 == null || (userStatus2 = b2.status) == null) ? 0 : b2.self ? i2 + 50000 : userStatus2.expires;
-                } else {
-                    i = -100;
+            case 2:
+                super.R(vl2Var, mp9Var, v4Var);
+                if (!((gq4) obj).isEnabled()) {
+                    v4Var.p(false);
+                    break;
                 }
-                if (F12 > 0) {
-                    TLRPC.User b22 = ok2Var.getMessagesController().b2(Long.valueOf(qh7.F1(channelParticipant2.peer)));
-                    i3 = (b22 == null || (userStatus = b22.status) == null) ? 0 : b22.self ? i2 + 50000 : userStatus.expires;
-                }
-                if (i <= 0 || i3 <= 0) {
-                    if (i < 0) {
-                        if (i3 < 0) {
-                            if (i <= i3) {
-                                if (i >= i3) {
-                                }
-                            }
-                            break;
-                        }
-                        break;
-                    }
-                    if (i != 0 || i3 == 0) {
-                        if ((i3 >= 0 || i <= 0) && (i3 != 0 || i == 0)) {
-                        }
-                    }
-                } else if (i <= i3) {
-                    if (i >= i3) {
-                    }
+                break;
+            case 9:
+                super.R(vl2Var, mp9Var, v4Var);
+                if (((epe) obj).c0) {
+                    v4Var.p(false);
+                    break;
                 }
                 break;
             default:
-                zp5 zp5Var = (zp5) obj3;
-                TLRPC.User b23 = cq7.w1(zp5Var.a).b2(Long.valueOf(qh7.F1(((TLRPC.ChannelParticipant) ((TLObject) obj)).peer)));
-                TLRPC.User b24 = cq7.w1(zp5Var.a).b2(Long.valueOf(qh7.F1(((TLRPC.ChannelParticipant) ((TLObject) obj2)).peer)));
-                int i4 = (b23 == null || (userStatus4 = b23.status) == null) ? 0 : b23.self ? i2 + 50000 : userStatus4.expires;
-                int i5 = (b24 == null || (userStatus3 = b24.status) == null) ? 0 : b24.self ? i2 + 50000 : userStatus3.expires;
-                if (i4 <= 0 || i5 <= 0) {
-                    if (i4 < 0) {
-                        if (i5 < 0) {
-                            if (i4 <= i5) {
-                                if (i4 >= i5) {
-                                }
-                            }
+                super.R(vl2Var, mp9Var, v4Var);
+                break;
+        }
+    }
+
+    @Override // xh6
+    public final int V0(mp9 mp9Var) {
+        byte b = this.I;
+        Object obj = this.J;
+        switch (b) {
+            case 7:
+                if (!((cee) obj).l3) {
+                    break;
+                } else {
+                    break;
+                }
+            case 8:
+                if (!((a5e) obj).l3) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.V0(mp9Var);
+    }
+
+    @Override // xh6
+    public final void j1(boolean z) {
+        switch (this.I) {
+            case 3:
+                super.j1(z);
+                ((df7) this.J).b.setTranslationY(an.M(6.0f) * (z ? -1 : 1));
+                break;
+            default:
+                super.j1(z);
+                break;
+        }
+    }
+
+    @Override // xh6, ap9
+    public final int l0(int i, vl2 vl2Var, mp9 mp9Var) {
+        byte b = this.I;
+        Object obj = this.J;
+        switch (b) {
+            case 1:
+                if (((so4) obj).N.l()) {
+                    i = 0;
+                }
+                return super.l0(i, vl2Var, mp9Var);
+            case 4:
+                vl9 vl9Var = (vl9) obj;
+                cw cwVar = vl9Var.b;
+                if (i < 0 && vl9Var.F0 != 0.0f) {
+                    float pullingLeftProgress = vl9Var.getPullingLeftProgress();
+                    vl9Var.F0 += i;
+                    if ((pullingLeftProgress > 1.0f) != (vl9Var.getPullingLeftProgress() > 1.0f)) {
+                        try {
+                            cwVar.performHapticFeedback(3);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    float f = vl9Var.F0;
+                    if (f < 0.0f) {
+                        i = (int) f;
+                        vl9Var.F0 = 0.0f;
+                    } else {
+                        i = 0;
+                    }
+                    pga pgaVar = vl9Var.W;
+                    if (pgaVar != null) {
+                        pgaVar.invalidate();
+                    }
+                    cwVar.invalidate();
+                }
+                int l0 = super.l0(i, vl2Var, mp9Var);
+                if (i > 0 && l0 == 0 && cwVar.getScrollState() == 1 && vl9Var.n()) {
+                    ValueAnimator valueAnimator = vl9Var.C0;
+                    if (valueAnimator != null) {
+                        valueAnimator.removeAllListeners();
+                        vl9Var.C0.cancel();
+                    }
+                    float pullingLeftProgress2 = vl9Var.getPullingLeftProgress();
+                    vl9Var.F0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + vl9Var.F0;
+                    if ((pullingLeftProgress2 > 1.0f) != (vl9Var.getPullingLeftProgress() > 1.0f)) {
+                        try {
+                            cwVar.performHapticFeedback(3);
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    pga pgaVar2 = vl9Var.W;
+                    if (pgaVar2 != null) {
+                        pgaVar2.invalidate();
+                    }
+                    cwVar.invalidate();
+                }
+                return l0;
+            default:
+                return super.l0(i, vl2Var, mp9Var);
+        }
+    }
+
+    @Override // xh6, ap9
+    public final int n0(int i, vl2 vl2Var, mp9 mp9Var) {
+        byte b = this.I;
+        Object obj = this.J;
+        switch (b) {
+            case 0:
+                hk2 hk2Var = (hk2) obj;
+                if (hk2Var.U || hk2Var.R != 0 || hk2Var.I.size() != 0) {
+                    break;
+                }
+                break;
+            case 5:
+                k3b k3bVar = (k3b) obj;
+                if (i > 0 && k3bVar.R != null) {
+                    int i2 = 0;
+                    while (i2 < i) {
+                        int min = Math.min(i - i2, Math.max(1, Math.round((k3bVar.getHeight() - k3bVar.b0) * 0.5f)));
+                        float p = k3bVar.p();
+                        if (!Float.isInfinite(p)) {
+                            min = Math.min(min, Math.max(0, Math.round(p - k3bVar.b0)));
+                        }
+                        if (min == 0) {
                             break;
+                        } else {
+                            int n0 = super.n0(min, vl2Var, mp9Var);
+                            i2 += n0;
+                            if (n0 < min) {
+                                break;
+                            }
                         }
-                        break;
                     }
-                    if (i4 != 0 || i5 == 0) {
-                        if ((i5 >= 0 || i4 <= 0) && (i5 != 0 || i4 == 0)) {
-                        }
-                    }
-                } else if (i4 <= i5) {
-                    if (i4 >= i5) {
-                    }
+                    break;
+                } else {
+                    break;
                 }
                 break;
         }
-        return 1;
+        return super.n0(i, vl2Var, mp9Var);
+    }
+
+    @Override // ap9
+    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
+        switch (this.I) {
+            case 1:
+                lo4 lo4Var = new lo4(this, recyclerView.getContext());
+                lo4Var.a = i;
+                v0(lo4Var);
+                break;
+            case 9:
+                zoe zoeVar = new zoe(this, recyclerView.getContext());
+                zoeVar.a = i;
+                v0(zoeVar);
+                break;
+            default:
+                super.u0(recyclerView, mp9Var, i);
+                break;
+        }
+    }
+
+    @Override // xh6, ap9
+    public final boolean x0() {
+        switch (this.I) {
+            case 1:
+                return true;
+            case 2:
+            case 3:
+            case 6:
+                return false;
+            case 4:
+            case 5:
+            default:
+                return super.x0();
+        }
+    }
+
+    @Override // xh6
+    public final void y0(mp9 mp9Var, int[] iArr) {
+        switch (this.I) {
+            case 6:
+                iArr[1] = ((StickersActivity) this.J).a.getHeight();
+                break;
+            default:
+                super.y0(mp9Var, iArr);
+                break;
+        }
+    }
+
+    public /* synthetic */ uj2(byte b, Object obj, boolean z) {
+        this.I = b;
+        this.J = obj;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uj2(Object obj, byte b) {
+        super(1, false);
+        this.I = b;
+        this.J = obj;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uj2(cee ceeVar, int i) {
+        super(i, false);
+        this.I = (byte) 7;
+        this.J = ceeVar;
     }
 }

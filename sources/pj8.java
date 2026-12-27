@@ -1,35 +1,67 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pj8 extends lo9 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ vj8 b;
+public final class pj8 extends FrameLayout {
+    public final Paint a;
+    public float b;
+    public z8b c;
+    public final /* synthetic */ p d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pj8(vj8 vj8Var, int i) {
-        this.b = vj8Var;
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pj8(p pVar, Context context) {
+        super(context);
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        vj8 vj8Var = this.b;
-        vj8Var.h();
-        if (vj8Var.O != null) {
-            if (vj8Var.N == null || !vj8Var.b()) {
-                return;
+    public final void a(boolean z, boolean z2) {
+        z8b z8bVar = this.c;
+        if (z8bVar != null) {
+            z8bVar.d();
+        }
+        float f = z ? 1.0f : 0.0f;
+        if (!z2) {
+            this.b = f;
+            TextView textView = this.d.Y;
+            if (textView != null) {
+                textView.setAlpha((f * 0.2f) + 0.8f);
             }
-            vj8Var.N.q(false);
+            invalidate();
             return;
         }
-        ck8 ck8Var = vj8Var.t0;
-        qfb qfbVar = this.a ? ck8Var.c : ck8Var.b;
-        if (qfbVar == null || !vj8Var.b()) {
+        float f2 = this.b;
+        if (f2 == f) {
             return;
         }
-        qfbVar.a();
+        z8b z8bVar2 = new z8b(new mt4(f2 * 100.0f));
+        a9b a9bVar = new a9b(f * 100.0f);
+        a9bVar.b(z ? 500.0f : 650.0f);
+        a9bVar.a(1.0f);
+        z8bVar2.m = a9bVar;
+        this.c = z8bVar2;
+        z8bVar2.b(new y30(this, (byte) 10));
+        this.c.a(new yy0(this, (byte) 7));
+        this.c.h();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = ord.I6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(ord.Ni);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        canvas.drawCircle(qo6.a0 ? getWidth() - an.M(28.0f) : an.M(28.0f), -an.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

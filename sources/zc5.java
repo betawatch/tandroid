@@ -1,32 +1,10 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zc5 extends c4 {
-    public static final Parcelable.Creator<zc5> CREATOR = new jwd((byte) 16);
-    public final boolean a;
-
-    public zc5(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof zc5) && this.a == ((zc5) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        nlf.s(parcel, r);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class zc5 extends meb {
+    @Override // meb
+    public final int b() {
+        return gr2.p(ord.D0(this.P), e38.d3);
     }
 }

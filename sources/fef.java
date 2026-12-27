@@ -1,26 +1,15 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class fef extends oqd implements ljf {
-    public fef() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
-    }
+public final class fef {
+    public final xef a;
+    public final int b;
+    public final vb5 c;
 
-    @Override // oqd
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
-        }
-        dxe dxeVar = (dxe) z7e.a(parcel, dxe.CREATOR);
-        z7e.b(parcel);
-        t(dxeVar);
-        return true;
+    public fef(xef xefVar, int i, vb5 vb5Var) {
+        this.a = xefVar;
+        this.b = i;
+        this.c = vb5Var;
     }
 }

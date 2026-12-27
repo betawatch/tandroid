@@ -1,62 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class ot extends ImageView {
-    public Drawable a;
-    private Path b;
-    public int c;
-    public int d;
+public final class ot extends oo9 implements a38 {
+    public ArrayList i3;
+    public xh6 j3;
+    public int k3;
 
-    public ot(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = cn.M(5.0f);
-        this.d = cn.M(42.0f);
-    }
-
-    @Override // android.view.View
-    public void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            int i = this.c;
-            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
-            this.a.draw(canvas);
+    public final void I1() {
+        ArrayList arrayList = this.i3;
+        arrayList.clear();
+        arrayList.addAll(Arrays.asList(df6.values()));
+        if (kq7.w1(this.k3).T3()) {
+            int i = 0;
+            while (i < arrayList.size()) {
+                if (((df6) arrayList.get(i)).e) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
+            }
+        }
+        getAdapter().f();
+        e0();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (szg.a((df6) arrayList.get(i2))) {
+                this.j3.g1(i2, an.M(16.0f));
+                return;
+            }
         }
     }
 
-    @Override // android.view.View
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.q5) {
+            I1();
+        }
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        e38.e().b(this, e38.q5);
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        e38.e().n(this, e38.q5);
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        this.b.rewind();
-        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
-    }
-
-    public void setBackgroundOuterPadding(int i) {
-        this.d = i;
-    }
-
-    public void setForeground(int i) {
-        this.a = getContext().getDrawable(i);
-        invalidate();
-    }
-
-    public void setOuterPadding(int i) {
-        this.c = i;
-    }
-
-    public void setPadding(int i) {
-        setPadding(i, i, i, i);
+        e0();
     }
 }

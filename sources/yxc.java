@@ -1,233 +1,31 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class yxc extends zxc {
-    public final Matrix a;
-    public final ArrayList b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yxc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public String username;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yxc(yxc yxcVar, ru ruVar) {
-        wxc wxcVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = yxcVar.c;
-        this.d = yxcVar.d;
-        this.e = yxcVar.e;
-        this.f = yxcVar.f;
-        this.g = yxcVar.g;
-        this.h = yxcVar.h;
-        this.i = yxcVar.i;
-        String str = yxcVar.k;
-        this.k = str;
-        if (str != null) {
-            ruVar.put(str, this);
-        }
-        matrix.set(yxcVar.j);
-        ArrayList arrayList = yxcVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof yxc) {
-                this.b.add(new yxc((yxc) obj, ruVar));
-            } else {
-                if (obj instanceof xxc) {
-                    xxc xxcVar = (xxc) obj;
-                    xxc xxcVar2 = new xxc(xxcVar);
-                    xxcVar2.e = 0.0f;
-                    xxcVar2.g = 1.0f;
-                    xxcVar2.h = 1.0f;
-                    xxcVar2.i = 0.0f;
-                    xxcVar2.j = 1.0f;
-                    xxcVar2.k = 0.0f;
-                    xxcVar2.l = Paint.Cap.BUTT;
-                    xxcVar2.m = Paint.Join.MITER;
-                    xxcVar2.n = 4.0f;
-                    xxcVar2.d = xxcVar.d;
-                    xxcVar2.e = xxcVar.e;
-                    xxcVar2.g = xxcVar.g;
-                    xxcVar2.f = xxcVar.f;
-                    xxcVar2.c = xxcVar.c;
-                    xxcVar2.h = xxcVar.h;
-                    xxcVar2.i = xxcVar.i;
-                    xxcVar2.j = xxcVar.j;
-                    xxcVar2.k = xxcVar.k;
-                    xxcVar2.l = xxcVar.l;
-                    xxcVar2.m = xxcVar.m;
-                    xxcVar2.n = xxcVar.n;
-                    wxcVar = xxcVar2;
-                } else {
-                    if (!(obj instanceof wxc)) {
-                        qac.g("Unknown object in the tree!");
-                        throw null;
-                    }
-                    wxcVar = new wxc((wxc) obj);
-                }
-                this.b.add(wxcVar);
-                Object obj2 = wxcVar.b;
-                if (obj2 != null) {
-                    ruVar.put(obj2, wxcVar);
-                }
-            }
-        }
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // zxc
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (((zxc) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.checkUsername";
     }
 
-    @Override // zxc
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return z;
-            }
-            z |= ((zxc) arrayList.get(i)).b(iArr);
-            i++;
-        }
-    }
-
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
-    }
-
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
-        }
-    }
-
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
-    }
-
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
-
-    public yxc() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(283557164);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.username);
     }
 }

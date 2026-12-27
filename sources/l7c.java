@@ -1,43 +1,36 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l7c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class l7c extends TLObject {
+    public int h;
+    public int w;
+    public int x;
+    public int y;
 
-    public /* synthetic */ l7c(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "rect";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.k1(new m7c(themeActivity, b2));
-                break;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(d7c.x, d7c.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                cn.g3(new epb(themeActivity, str, (byte) 24));
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.x = inputSerializedData.readInt32(z);
+        this.y = inputSerializedData.readInt32(z);
+        this.w = inputSerializedData.readInt32(z);
+        this.h = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(767576119);
+        outputSerializedData.writeInt32(this.x);
+        outputSerializedData.writeInt32(this.y);
+        outputSerializedData.writeInt32(this.w);
+        outputSerializedData.writeInt32(this.h);
     }
 }

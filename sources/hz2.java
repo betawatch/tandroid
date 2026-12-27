@@ -1,51 +1,103 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.ContentValues;
+import android.net.Uri;
+import org.telegram.messenger.GcmPushListenerService;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.SmsReceiver;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class hz2 implements TextWatcher {
-    public final /* synthetic */ EditTextBoldCursor a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hz2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
 
-    public hz2(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public /* synthetic */ hz2(c7f c7fVar, String str) {
+        this.a = (byte) 9;
+        this.b = str;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        try {
-            String obj = editable.toString();
-            if (obj.isEmpty()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Uri parse = Uri.parse(this.b);
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
+                a.b.getContentResolver().update(parse, contentValues, null, null);
                 return;
-            }
-            int intValue = Utilities.z(obj).intValue();
-            EditTextBoldCursor editTextBoldCursor = this.a;
-            if (intValue < 0) {
-                editTextBoldCursor.setText("0");
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            } else if (intValue > 300) {
-                editTextBoldCursor.setText("300");
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            } else {
-                if (obj.equals(String.valueOf(intValue))) {
+            case 1:
+                ni4.h(this.b).e(0L);
+                return;
+            case 2:
+                String str = this.b;
+                try {
+                    mk4.j().a.write(mk4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    mk4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
                     return;
                 }
-                editTextBoldCursor.setText(String.valueOf(intValue));
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
+            case 3:
+                String str2 = this.b;
+                try {
+                    mk4.j().a.write(mk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    mk4.j().a.flush();
+                    return;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    return;
+                }
+            case 4:
+                String str3 = this.b;
+                try {
+                    mk4.j().a.write(mk4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    mk4.j().a.flush();
+                    return;
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                    if (an.H1(e3)) {
+                        LaunchActivity.E(1);
+                        return;
+                    }
+                    return;
+                }
+            case 5:
+                String str4 = this.b;
+                int i = GcmPushListenerService.n;
+                if (a41.a) {
+                    mk4.b("Refreshed FCM token: " + str4);
+                }
+                a.v();
+                PushListenerController.sendRegistrationToServer(2, str4);
+                return;
+            case 6:
+                String str5 = this.b;
+                mf5 mf5Var = zvg.b;
+                if (mf5Var == null || !str5.equals(mf5Var.d)) {
+                    return;
+                }
+                zvg.b.c("STORAGE_CANCELED");
+                zvg.b.e();
+                return;
+            case 7:
+                String str6 = this.b;
+                int i2 = SmsReceiver.a;
+                e38.e().k(e38.p4, str6);
+                return;
+            case 8:
+                an.g(this.b);
+                return;
+            default:
+                throw null;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public /* synthetic */ hz2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

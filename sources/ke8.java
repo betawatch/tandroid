@@ -1,63 +1,97 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.PasscodeActivity;
+import android.graphics.Color;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ke8 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ke8 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
 
-    public /* synthetic */ ke8(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public ke8(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                fe8 fe8Var = passcodeActivity.W;
-                if (passcodeActivity.V) {
-                    passcodeActivity.n.removeCallbacks(fe8Var);
-                    fe8Var.run();
-                    break;
-                }
-                break;
-            default:
-                fe8 fe8Var2 = passcodeActivity.W;
-                if (passcodeActivity.V) {
-                    passcodeActivity.n.removeCallbacks(fe8Var2);
-                    fe8Var2.run();
-                    break;
-                }
-                break;
+    public final void a() {
+        if (this.f) {
+            return;
+        }
+        int i = this.d;
+        int i2 = gr2.i(4.5f, -1, i);
+        int i3 = gr2.i(3.0f, -1, i);
+        if (i2 != -1 && i3 != -1) {
+            this.h = gr2.p(-1, i2);
+            this.g = gr2.p(-1, i3);
+            this.f = true;
+            return;
+        }
+        int i4 = gr2.i(4.5f, -16777216, i);
+        int i5 = gr2.i(3.0f, -16777216, i);
+        if (i4 == -1 || i5 == -1) {
+            this.h = i2 != -1 ? gr2.p(-1, i2) : gr2.p(-16777216, i4);
+            this.g = i3 != -1 ? gr2.p(-1, i3) : gr2.p(-16777216, i5);
+            this.f = true;
+        } else {
+            this.h = gr2.p(-16777216, i4);
+            this.g = gr2.p(-16777216, i5);
+            this.f = true;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
+        }
+        gr2.c(this.a, this.b, this.c, fArr);
+        return this.i;
     }
 
-    private final void a(Editable editable) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ke8.class == obj.getClass()) {
+            ke8 ke8Var = (ke8) obj;
+            if (this.e == ke8Var.e && this.d == ke8Var.d) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    private final void b(Editable editable) {
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
     }
 
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(ke8.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

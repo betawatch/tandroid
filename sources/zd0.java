@@ -1,21 +1,53 @@
 // default package
 
 import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zd0 extends he0 {
-    public final /* synthetic */ yd0 T;
+public final class zd0 extends pja {
+    public boolean i2;
+    public final /* synthetic */ ge0 j2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zd0(ie0 ie0Var, Activity activity, yd0 yd0Var) {
-        super(ie0Var, activity);
-        this.T = yd0Var;
+    public zd0(ge0 ge0Var, ge0 ge0Var2, Activity activity, int i) {
+        super(ge0Var2, activity, false, null, 4, true, null, 16, i);
+        this.j2 = ge0Var;
+        this.i2 = true;
     }
 
-    @Override // he0, android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.T.invalidate();
+    @Override // pja
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        TLRPC.TL_emojiList tL_emojiList;
+        boolean z;
+        int i2;
+        boolean z2 = this.V;
+        ge0 ge0Var = this.j2;
+        if (z2) {
+            i2 = ((e) ge0Var).currentAccount;
+            tL_emojiList = q57.e0(i2).P1;
+        } else {
+            i = ((e) ge0Var).currentAccount;
+            tL_emojiList = q57.e0(i).Q1;
+        }
+        if (tL_emojiList != null) {
+            z = tL_emojiList.document_id.contains(Long.valueOf(document != null ? document.id : l != null ? l.longValue() : 0L));
+        } else {
+            z = false;
+        }
+        ge0Var.w0(z, l != null ? l.longValue() : 0L, document);
+    }
+
+    @Override // pja, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.b.q(null);
+        }
     }
 }

@@ -1,26 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum gve {
-    b(Void.class),
-    c(Integer.class),
-    d(Long.class),
-    e(Float.class),
-    f(Double.class),
-    h(Boolean.class),
-    n(String.class),
-    r(gme.class),
-    s(Integer.class),
-    w(Object.class);
-
-    public final Class a;
-
-    static {
-        gme gmeVar = gme.c;
-    }
-
-    gve(Class cls) {
-        this.a = cls;
-    }
+public interface gve {
+    void a(jha jhaVar, int i);
 }

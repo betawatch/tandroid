@@ -1,285 +1,109 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class y3e extends oqd implements IInterface {
-    public static final pr6 i = new pr6("MediaRouterProxy", null);
-    public final g97 b;
-    public final og1 c;
-    public final HashMap d;
-    public final g5e e;
-    public final boolean f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class y3e extends oa {
+    public final /* synthetic */ a4e d;
 
-    public y3e(Context context, g97 g97Var, og1 og1Var, fj4 fj4Var) {
-        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
-        this.d = new HashMap();
-        this.b = g97Var;
-        this.c = og1Var;
-        int i2 = Build.VERSION.SDK_INT;
-        pr6 pr6Var = i;
-        if (i2 <= 32) {
-            Log.i(pr6Var.a, pr6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
-            return;
-        }
-        pr6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
-        this.e = new g5e(og1Var);
-        Intent intent = new Intent(context, (Class<?>) jd7.class);
-        intent.setPackage(context.getPackageName());
-        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
-        this.f = !isEmpty;
-        if (!isEmpty) {
-            nwf.a(osf.e0);
-        }
-        fj4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new t7b(this, og1Var, (byte) 18));
+    public y3e(a4e a4eVar) {
+        this.d = a4eVar;
     }
 
-    public final void T(ma7 ma7Var) {
-        this.b.getClass();
-        g97.b();
-        sb5 c = g97.c();
-        c.D = ma7Var;
-        z63 z63Var = ma7Var != null ? new z63(c, ma7Var) : null;
-        z63 z63Var2 = c.C;
-        if (z63Var2 != null) {
-            z63Var2.i();
-        }
-        c.C = z63Var;
-        if (z63Var != null) {
-            c.l();
-        }
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        int i = pp9Var.f;
+        return i == 1 || i == 2 || i == 4;
     }
 
-    public final void U(y87 y87Var, int i2) {
-        Set set = (Set) this.d.get(y87Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.a(y87Var, (z87) it.next(), i2);
+    @Override // to9
+    public final int b() {
+        return this.d.d.size();
+    }
+
+    @Override // to9
+    public final int d(int i) {
+        return ((z3e) this.d.d.get(i)).a;
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        String M0;
+        a4e a4eVar = this.d;
+        ArrayList arrayList = a4eVar.d;
+        if (((z3e) arrayList.get(i)).a == 2) {
+            b2e b2eVar = (b2e) pp9Var.a;
+            long j = a4eVar.c;
+            TLRPC.TL_forumTopic tL_forumTopic = ((z3e) arrayList.get(i)).c;
+            vg0 vg0Var = b2eVar.b;
+            jx4.p(vg0Var, tL_forumTopic, false, false, null);
+            if (vg0Var != null && vg0Var.getImageReceiver() != null && (vg0Var.getImageReceiver().s() instanceof ix4)) {
+                ((ix4) vg0Var.getImageReceiver().s()).a(ord.v0(null, ord.W8, false));
             }
-        }
-    }
-
-    public final void V(y87 y87Var) {
-        Set set = (Set) this.d.get(y87Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.h((z87) it.next());
+            b2eVar.c.setText(tL_forumTopic.title);
+            TextView textView = b2eVar.d;
+            kq7 w1 = kq7.w1(mfe.w0);
+            long j2 = tL_forumTopic.id;
+            if (w1.getMessagesController().t2(j, j2, null)) {
+                int i2 = w1.c4.getInt("notifyuntil_" + c58.p(j, j2, false), 0);
+                M0 = i2 >= w1.getConnectionsManager().getCurrentTime() ? qo6.a0("NotificationsMutedForHint", null, 2131747465, qo6.c0(i2)) : qo6.M0(2131747466, null);
+            } else {
+                M0 = qo6.M0(2131747421, null);
             }
+            textView.setText(M0);
+            b2eVar.a = i == arrayList.size() - 1 || ((z3e) arrayList.get(i + 1)).a == 2;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // oqd
-    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
-        wzd wzdVar = null;
-        Bundle bundle = null;
-        HashMap hashMap = this.d;
-        int i3 = 0;
-        g97 g97Var = this.b;
-        switch (i2) {
-            case 1:
-                Bundle bundle2 = (Bundle) r7e.a(parcel, Bundle.CREATOR);
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
-                    wzdVar = queryLocalInterface instanceof wzd ? (wzd) queryLocalInterface : new wzd(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2 = null;
+        if (i == 1) {
+            hod hodVar = new hod(viewGroup.getContext());
+            hodVar.o(R.drawable.msg_contact_add, qo6.M0(2131747488, null), true);
+            hodVar.g(ord.p6, ord.o6);
+            qsd.h(ord.X5, null, hodVar);
+            view = hodVar;
+        } else if (i == 2) {
+            Context context = viewGroup.getContext();
+            b2e b2eVar = new b2e(context);
+            vg0 vg0Var = new vg0(context);
+            b2eVar.b = vg0Var;
+            b2eVar.addView(vg0Var, tzg.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
+            TextView textView = new TextView(context);
+            b2eVar.c = textView;
+            kl4.w(textView, ord.A6, null, 1, 16.0f);
+            textView.setMaxLines(1);
+            b2eVar.addView(textView, tzg.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
+            TextView textView2 = new TextView(context);
+            b2eVar.d = textView2;
+            qsd.X(textView2, ord.s6, null);
+            textView2.setTextSize(1, 14.0f);
+            b2eVar.addView(textView2, tzg.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
+            qsd.h(ord.X5, null, b2eVar);
+            view = b2eVar;
+        } else {
+            if (i != 3) {
+                if (i == 4) {
+                    hod hodVar2 = new hod(viewGroup.getContext());
+                    hodVar2.k(qo6.M0(2131747480, null), false);
+                    hodVar2.g(-1, ord.j7);
+                    qsd.h(ord.X5, null, hodVar2);
+                    view = hodVar2;
                 }
-                r7e.b(parcel);
-                y87 b = y87.b(bundle2);
-                if (b != null) {
-                    if (!hashMap.containsKey(b)) {
-                        hashMap.put(b, new HashSet());
-                    }
-                    ((Set) hashMap.get(b)).add(new a1e(wzdVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 2:
-                Bundle bundle3 = (Bundle) r7e.a(parcel, Bundle.CREATOR);
-                int readInt = parcel.readInt();
-                r7e.b(parcel);
-                y87 b2 = y87.b(bundle3);
-                if (b2 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        U(b2, readInt);
-                    } else {
-                        new rp9(Looper.getMainLooper(), (byte) 3).post(new ks((Object) this, (Object) b2, readInt, (byte) 6));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                Bundle bundle4 = (Bundle) r7e.a(parcel, Bundle.CREATOR);
-                r7e.b(parcel);
-                y87 b3 = y87.b(bundle4);
-                if (b3 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        V(b3);
-                    } else {
-                        new rp9(Looper.getMainLooper(), (byte) 3).post(new dde(this, b3, (byte) 17));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                Bundle bundle5 = (Bundle) r7e.a(parcel, Bundle.CREATOR);
-                int readInt2 = parcel.readInt();
-                r7e.b(parcel);
-                y87 b4 = y87.b(bundle5);
-                if (b4 != null) {
-                    g97Var.getClass();
-                    g97.b();
-                    sb5 c = g97.c();
-                    ArrayList arrayList = c.j;
-                    if (!b4.d()) {
-                        if ((readInt2 & 2) != 0 || !c.p) {
-                            i97 i97Var = c.u;
-                            Object[] objArr = i97Var != null && i97Var.c && c.f();
-                            int size = arrayList.size();
-                            for (int i4 = 0; i4 < size; i4++) {
-                                e97 e97Var = (e97) arrayList.get(i4);
-                                if (((readInt2 & 1) != 0 && e97Var.d()) || ((objArr != false && !e97Var.d() && e97Var.c() != c.r) || !e97Var.h(b4))) {
-                                }
-                            }
-                        }
-                        i3 = 1;
-                    }
-                }
-                parcel2.writeNoException();
-                parcel2.writeInt(i3);
-                return true;
-            case 5:
-                String readString = parcel.readString();
-                r7e.b(parcel);
-                pr6 pr6Var = i;
-                pr6Var.b("select route with routeId = %s", readString);
-                g97Var.getClass();
-                g97.b();
-                ArrayList arrayList2 = g97.c().j;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (true) {
-                    if (i5 < size2) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        e97 e97Var2 = (e97) obj;
-                        if (e97Var2.c.equals(readString)) {
-                            pr6Var.b("media route is found and selected", new Object[0]);
-                            g97.b();
-                            g97.c().i(e97Var2, 3);
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                g97Var.getClass();
-                g97.b();
-                e97 e97Var3 = g97.c().v;
-                if (e97Var3 == null) {
-                    qac.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                g97.b();
-                g97.c().i(e97Var3, 3);
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                g97Var.getClass();
-                g97.b();
-                e97 e97Var4 = g97.c().v;
-                if (e97Var4 == null) {
-                    qac.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                boolean equals = g97.f().c.equals(e97Var4.c);
-                parcel2.writeNoException();
-                int i6 = r7e.a;
-                parcel2.writeInt(equals ? 1 : 0);
-                return true;
-            case 8:
-                String readString2 = parcel.readString();
-                r7e.b(parcel);
-                g97Var.getClass();
-                g97.b();
-                ArrayList arrayList3 = g97.c().j;
-                int size3 = arrayList3.size();
-                int i7 = 0;
-                while (true) {
-                    if (i7 < size3) {
-                        Object obj2 = arrayList3.get(i7);
-                        i7++;
-                        e97 e97Var5 = (e97) obj2;
-                        if (e97Var5.c.equals(readString2)) {
-                            bundle = e97Var5.s;
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                if (bundle == null) {
-                    parcel2.writeInt(0);
-                    return true;
-                }
-                parcel2.writeInt(1);
-                bundle.writeToParcel(parcel2, 1);
-                return true;
-            case 9:
-                g97Var.getClass();
-                String str = g97.f().c;
-                parcel2.writeNoException();
-                parcel2.writeString(str);
-                return true;
-            case 10:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            case 11:
-                Iterator it = hashMap.values().iterator();
-                while (it.hasNext()) {
-                    Iterator it2 = ((Set) it.next()).iterator();
-                    while (it2.hasNext()) {
-                        g97Var.h((z87) it2.next());
-                    }
-                }
-                hashMap.clear();
-                parcel2.writeNoException();
-                return true;
-            case 12:
-                g97Var.getClass();
-                g97.b();
-                e97 e97Var6 = g97.c().w;
-                if (e97Var6 != null && g97.f().c.equals(e97Var6.c)) {
-                    i3 = 1;
-                }
-                parcel2.writeNoException();
-                int i8 = r7e.a;
-                parcel2.writeInt(i3);
-                return true;
-            case 13:
-                int readInt3 = parcel.readInt();
-                r7e.b(parcel);
-                g97Var.getClass();
-                g97.j(readInt3);
-                parcel2.writeNoException();
-                return true;
-            default:
-                return false;
+                return qz6.h(view2, view2, -1, -2);
+            }
+            view = new iva(viewGroup.getContext(), (de9) null);
         }
+        view2 = view;
+        return qz6.h(view2, view2, -1, -2);
     }
 }

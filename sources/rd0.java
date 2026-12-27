@@ -1,149 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class rd0 extends FrameLayout {
-    public final q4b a;
-    public final yg0 b;
-    public final Switch c;
-    public final dl2 d;
-    public final View e;
-    public TLRPC.TL_availableReaction f;
-    public final boolean h;
-    public boolean n;
+public final /* synthetic */ class rd0 implements ve, sq2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ge0 b;
 
-    public rd0(Context context, boolean z, boolean z2) {
-        super(context);
-        this.h = z2;
-        q4b q4bVar = new q4b(context);
-        this.a = q4bVar;
-        v28.i(q4bVar);
-        f8c.W(q4bVar, d7c.A6, null);
-        q4bVar.setTextSize(16);
-        q4bVar.setTypeface(cn.o());
-        q4bVar.setMaxLines(1);
-        q4bVar.setMaxLines(1);
-        q4bVar.setGravity(eff.y() | 16);
-        addView(q4bVar, eff.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
-        yg0 yg0Var = new yg0(context);
-        this.b = yg0Var;
-        yg0Var.setAspectFit(true);
-        yg0Var.setLayerNum(1);
-        addView(yg0Var, eff.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
-        if (z) {
-            dl2 dl2Var = new dl2(26, null, context);
-            this.d = dl2Var;
-            dl2Var.setDrawUnchecked(false);
-            dl2Var.b(-1, -1, d7c.b7);
-            dl2Var.setDrawBackgroundAsArc(-1);
-            addView(dl2Var, eff.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
-        } else {
-            Switch r14 = new Switch(context, null);
-            this.c = r14;
-            r14.d(d7c.G6, d7c.H6, d7c.K6, d7c.L6);
-            addView(r14, eff.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
-        }
-        View view = new View(context);
-        this.e = view;
-        view.setBackground(d7c.L0(false));
-        addView(view, eff.c(-1.0f, -1));
-        setWillNotDraw(false);
+    public /* synthetic */ rd0(ge0 ge0Var, byte b) {
+        this.a = b;
+        this.b = ge0Var;
     }
 
-    public final void a(TLRPC.TL_availableReaction tL_availableReaction, boolean z, int i) {
-        TLRPC.TL_availableReaction tL_availableReaction2 = this.f;
-        boolean z2 = tL_availableReaction2 != null && tL_availableReaction.reaction.equals(tL_availableReaction2.reaction);
-        this.f = tL_availableReaction;
-        String str = tL_availableReaction.title;
-        q4b q4bVar = this.a;
-        q4bVar.l(y50.f(q4bVar, str, false, null, 0), false);
-        this.b.o(tz5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", fw3.f(tL_availableReaction.static_icon, d7c.U6, 1.0f, null), tL_availableReaction);
-        boolean z3 = this.h && tL_availableReaction.premium && !yuc.h(i).p();
-        this.n = z3;
-        if (z3) {
-            Drawable drawable = getContext().getDrawable(R.drawable.other_lockedfolders2);
-            f8c.x(this, drawable, d7c.Di, null, PorterDuff.Mode.MULTIPLY);
-            q4bVar.i(drawable);
-        } else {
-            q4bVar.i(null);
-        }
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, z2);
-        }
-        dl2 dl2Var = this.d;
-        if (dl2Var != null) {
-            dl2Var.a(z, z2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float strokeWidth = d7c.h0.getStrokeWidth();
-        int M = cn.M(81.0f);
-        int i = 0;
-        if (uo6.a0) {
-            i = M;
-            M = 0;
-        }
-        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, d7c.h0);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(true);
-        boolean z = false;
-        dl2 dl2Var = this.d;
-        Switch r3 = this.c;
-        if (r3 != null) {
-            accessibilityNodeInfo.setCheckable(true);
-            if (r3 != null) {
-                z = r3.h;
-            } else if (dl2Var != null) {
-                z = dl2Var.a.q;
+    @Override // sq2
+    public final void c(int i, int i2, boolean z) {
+        ge0 ge0Var = this.b;
+        if (i2 == 0) {
+            be0 be0Var = ge0Var.h0;
+            int i3 = be0Var.c;
+            if (i3 != i && (i3 == 0 || i == 0)) {
+                be0 a = be0Var.a();
+                ge0Var.h0 = a;
+                ge0Var.a.b(a, true);
+                ge0Var.B0();
             }
-            accessibilityNodeInfo.setChecked(z);
-            accessibilityNodeInfo.setClassName("android.widget.Switch");
-        } else {
-            if (r3 != null) {
-                z = r3.h;
-            } else if (dl2Var != null) {
-                z = dl2Var.a.q;
+            ge0Var.h0.c = i;
+        } else if (i2 == 1) {
+            be0 be0Var2 = ge0Var.h0;
+            int i4 = be0Var2.d;
+            if (i4 != i && (i4 == 0 || i == 0)) {
+                be0 a2 = be0Var2.a();
+                ge0Var.h0 = a2;
+                ge0Var.a.b(a2, true);
+                ge0Var.B0();
             }
-            if (z) {
-                accessibilityNodeInfo.setSelected(true);
+            ge0Var.h0.d = i;
+        } else if (i2 == 2) {
+            be0 be0Var3 = ge0Var.h0;
+            int i5 = be0Var3.e;
+            if (i5 != i && (i5 == 0 || i == 0)) {
+                be0 a3 = be0Var3.a();
+                ge0Var.h0 = a3;
+                ge0Var.a.b(a3, true);
+                ge0Var.B0();
             }
+            ge0Var.h0.e = i;
+        } else if (i2 == 3) {
+            be0 be0Var4 = ge0Var.h0;
+            int i6 = be0Var4.f;
+            if (i6 != i && (i6 == 0 || i == 0)) {
+                be0 a4 = be0Var4.a();
+                ge0Var.h0 = a4;
+                ge0Var.a.b(a4, true);
+                ge0Var.B0();
+            }
+            ge0Var.h0.f = i;
         }
-        accessibilityNodeInfo.setContentDescription(this.a.getText());
+        e38.e().k(e38.A4, new Object[0]);
+        ge0Var.a.invalidate();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (d7c.h0.getStrokeWidth() + cn.M(58.0f)), TLObject.FLAG_30));
+    @Override // sq2
+    public final int d(int i) {
+        return 0;
     }
 
-    public void setChecked(boolean z) {
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, false);
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        ge0 ge0Var = this.b;
+        switch (b) {
+            case 0:
+                ge0Var.finishFragment();
+                break;
+            default:
+                ge0Var.finishFragment();
+                break;
         }
-        dl2 dl2Var = this.d;
-        if (dl2Var != null) {
-            dl2Var.a(z, false);
-        }
+    }
+
+    @Override // sq2
+    public final void b() {
+    }
+
+    @Override // sq2
+    public final void a(boolean z) {
     }
 }

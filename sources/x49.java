@@ -1,18 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class x49 extends w13 {
-    public sl4 a;
-    public /* synthetic */ Object b;
-    public int c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class x49 implements RendererCommon.RendererEvents {
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+    }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return bkf.a(null, null, this);
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

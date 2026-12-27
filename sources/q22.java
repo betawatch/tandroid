@@ -1,63 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class q22 extends df0 {
-    public final /* synthetic */ byte e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q22(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (!zu5.c) {
-                    super.invalidate();
-                    break;
-                } else {
-                    zu5.b.add(this);
-                    break;
-                }
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // df0, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.e) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(this.a.n == 0 ? 0 : bs1.i(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (zu5.c) {
-                    zu5.b.add(this);
-                    break;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
-    }
+public final class q22 {
+    public long c;
+    public long d;
+    public int e;
+    public float[] i;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int g = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int h = -1;
+    public final HashMap j = new HashMap();
 }

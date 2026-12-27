@@ -1,88 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.style.ClickableSpan;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class af2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ vo9 c;
-    public final /* synthetic */ ff2 d;
+public final class af2 extends ClickableSpan {
+    public final TLRPC.User a;
+    public final /* synthetic */ bf2 b;
 
-    public af2(ff2 ff2Var, vo9 vo9Var, View view) {
-        this.d = ff2Var;
-        this.c = vo9Var;
-        this.b = view;
+    public af2(bf2 bf2Var, TLRPC.User user) {
+        this.b = bf2Var;
+        this.a = user;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(1.0f);
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        wf2 wf2Var = this.b.a;
+        pf2 pf2Var = wf2Var.rb;
+        if (pf2Var != null) {
+            pf2Var.X(wf2Var, this.a, 0.0f, 0.0f);
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vo9 vo9Var = this.c;
-        ff2 ff2Var = this.d;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationY(0.0f);
-                view.setTranslationY(0.0f);
-                if (ff2Var.y.remove(vo9Var)) {
-                    ff2Var.u(vo9Var);
-                    ff2Var.G();
-                    break;
-                }
-                break;
-            default:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                if (ff2Var.A.remove(vo9Var)) {
-                    ff2Var.d(vo9Var);
-                    ff2Var.G();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
-    }
-
-    public af2(ff2 ff2Var, View view, vo9 vo9Var) {
-        this.d = ff2Var;
-        this.b = view;
-        this.c = vo9Var;
-    }
-
-    private final void a(Animator animator) {
     }
 }

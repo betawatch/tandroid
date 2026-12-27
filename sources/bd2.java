@@ -1,52 +1,37 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bd2 implements Runnable {
+public final class bd2 extends ClickableSpan {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ id2 b;
 
-    public /* synthetic */ bd2(id2 id2Var, byte b) {
-        this.a = b;
-        this.b = id2Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        id2 id2Var = this.b;
-        switch (b) {
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                id2Var.s0();
-                break;
-            case 1:
-                id2Var.b.dismiss();
-                id2Var.finishFragment();
-                break;
-            case 2:
-                id2Var.r0();
-                break;
-            case 3:
-                id2Var.e.setImageDrawable(id2Var.r);
-                id2Var.g0.o(R.drawable.msg_addphoto, uo6.M0(2131752136, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = id2Var.H0;
-                if (user != null) {
-                    user.photo = null;
-                    id2Var.getMessagesController().o4(id2Var.H0, true, false);
-                }
-                id2Var.T0 = true;
-                if (id2Var.W0 == null) {
-                    id2Var.W0 = new vi9(R.raw.camera_outline, cn.M(50.0f), cn.M(50.0f), false, null);
-                }
-                id2Var.g0.e.setTranslationX(-cn.M(8.0f));
-                id2Var.g0.e.setAnimation(id2Var.W0);
-                break;
-            default:
-                id2Var.R.setChecked(id2Var.B0.autotranslation);
+                g31.u(view.getContext(), "https://t.me/BotFather");
                 break;
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
+                break;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

@@ -1,38 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class s87 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ci3 b;
-    public final /* synthetic */ z77 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ u87 e;
+public final class s87 extends pp9 {
+    public l97 A;
+    public final /* synthetic */ x87 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public /* synthetic */ s87(u87 u87Var, ci3 ci3Var, z77 z77Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = u87Var;
-        this.b = ci3Var;
-        this.c = z77Var;
-        this.d = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        z77 z77Var = this.c;
-        u87 u87Var = this.e;
-        ci3 ci3Var = this.b;
-        switch (b) {
-            case 0:
-                ci3Var.N0(u87Var, z77Var, arrayList);
-                break;
-            default:
-                ci3Var.N0(u87Var, z77Var, arrayList);
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s87(x87 x87Var, View view) {
+        super(view);
+        this.B = x87Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
+        z87 z87Var = x87Var.x;
+        this.z = k1h.c(z87Var.H);
+        k1h.i(z87Var.H, progressBar);
     }
 }

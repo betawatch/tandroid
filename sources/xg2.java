@@ -1,33 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xg2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dh2 b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ xg2(dh2 dh2Var, byte b) {
-        this.a = b;
-        this.b = dh2Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xg2 {
+    public TLRPC.GroupCallParticipant a;
+    public boolean b;
+    public float c;
+
+    public xg2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
+        this.a = groupCallParticipant;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dh2 dh2Var = this.b;
-        switch (b) {
-            case 0:
-                v28.f(dh2Var.C.a).k(v28.x2, Long.valueOf(dh2Var.c), Long.valueOf(dh2Var.b.id), Boolean.FALSE);
-                break;
-            case 1:
-                dh2Var.E = false;
-                dh2Var.d();
-                v28.f(dh2Var.C.a).k(v28.D2, new Object[0]);
-                break;
-            case 2:
-            default:
-                dh2Var.e();
-                break;
+    public final void a(int i, int i2, wg2 wg2Var) {
+        float f = i / i2;
+        if (this.c != f) {
+            this.c = f;
+            if (pl5.t5 || wg2Var.f.size() % 2 != 1) {
+                return;
+            }
+            wg2Var.D();
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && xg2.class == obj.getClass()) {
+            xg2 xg2Var = (xg2) obj;
+            if (this.b == xg2Var.b && vh7.F1(this.a.peer) == vh7.F1(xg2Var.a.peer)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

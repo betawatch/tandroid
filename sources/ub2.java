@@ -1,52 +1,24 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ub2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cc2 b;
+public final class ub2 extends o8 {
+    public final /* synthetic */ wb2 p;
 
-    public /* synthetic */ ub2(cc2 cc2Var, byte b) {
-        this.a = b;
-        this.b = cc2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ub2(wb2 wb2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = wb2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cc2 cc2Var = this.b;
-        switch (b) {
-            case 0:
-                AtomicReference atomicReference = cc2Var.n;
-                q4b q4bVar = (q4b) atomicReference.get();
-                if (q4bVar != null) {
-                    cc2Var.removeView(q4bVar);
-                    atomicReference.set(null);
-                    break;
-                }
-                break;
-            case 1:
-                AtomicReference atomicReference2 = cc2Var.w;
-                q4b q4bVar2 = (q4b) atomicReference2.get();
-                if (q4bVar2 != null) {
-                    cc2Var.removeView(q4bVar2);
-                    atomicReference2.set(null);
-                    if (!cc2Var.b) {
-                        cc2Var.setClipChildren(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                cc2Var.n0 = false;
-                cc2Var.l0.c(false);
-                if (cc2Var.a()) {
-                    cc2Var.f();
-                    break;
-                }
-                break;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        rx1 rx1Var = this.p.K;
+        if (rx1Var != null) {
+            rx1Var.F6(false, true, 0.0f);
         }
     }
 }

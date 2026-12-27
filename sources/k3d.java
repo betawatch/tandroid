@@ -1,59 +1,61 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public class k3d implements j3d, kv2, OnSuccessListener, OnFailureListener {
-    public static k3d b;
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class k3d extends TLMethod {
+    public int button_id;
+    public int flags;
+    public String match_code;
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public boolean share_phone_number;
+    public k5c tonconnect_session;
+    public String url;
+    public boolean write_allowed;
 
-    public /* synthetic */ k3d(lg1 lg1Var) {
-        this.a = (byte) 4;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.UrlAuthResult.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public g3d a(Class cls) {
-        return tef.a(cls);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.acceptUrlAuth";
     }
 
-    @Override // j3d
-    public g3d h(Class cls, d73 d73Var) {
-        d73Var.getClass();
-        return a(cls);
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        urf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    @Override // j3d
-    public final g3d t(ym2 ym2Var, d73 d73Var) {
-        d73Var.getClass();
-        Class a = ym2Var.a();
-        a.getClass();
-        return h(a, d73Var);
-    }
-
-    @Override // kv2
-    public final Object w(pq2 pq2Var) {
-        switch (this.a) {
-            case 1:
-                return new zt7();
-            default:
-                return new oq9(pq2Var.H(nq9.class));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(417156754);
+        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.share_phone_number);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.url != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.match_code != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.tonconnect_session != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
         }
-    }
-
-    public /* synthetic */ k3d(byte b2) {
-        this.a = b2;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.match_code);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.tonconnect_session.serializeToStream(outputSerializedData);
+        }
     }
 }

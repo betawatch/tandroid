@@ -7,13 +7,10 @@ import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.json.TLJsonParser;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.tlgen.TLMethod_wallet_disableBackup;
-import org.telegram.tlgen.TLMethod_wallet_exportSecretPhrase;
-import org.telegram.tlgen.TLMethod_wallet_replaceWallet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vb implements dxc {
+public final /* synthetic */ class vb implements rhe {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ vb(byte b) {
@@ -22,13 +19,13 @@ public final /* synthetic */ class vb implements dxc {
 
     /* JADX WARN: Code restructure failed: missing block: B:37:0x0084, code lost:
     
-        if (k31.h(r4) != false) goto L46;
+        if (g31.h(r4) != false) goto L46;
      */
     /* JADX WARN: Code restructure failed: missing block: B:46:0x0099, code lost:
     
-        if (k31.h(r4) != false) goto L46;
+        if (g31.h(r4) != false) goto L46;
      */
-    @Override // dxc
+    @Override // rhe
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -37,28 +34,28 @@ public final /* synthetic */ class vb implements dxc {
             case 0:
                 return String.format(Locale.US, "%.1f%%", Float.valueOf(((Integer) obj).intValue() / 10.0f));
             case 1:
-                return uo6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
+                return qo6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
             case 2:
-                return uo6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
+                return qo6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
             case 3:
-                qh7 qh7Var = (qh7) obj;
-                return Boolean.valueOf((qh7Var == null || qh7Var.V0() == null) ? false : true);
+                vh7 vh7Var = (vh7) obj;
+                return Boolean.valueOf((vh7Var == null || vh7Var.V0() == null) ? false : true);
             case 4:
-                qh7 qh7Var2 = (qh7) obj;
-                return Boolean.valueOf((qh7Var2 == null || qh7Var2.Q0() == null) ? false : true);
+                vh7 vh7Var2 = (vh7) obj;
+                return Boolean.valueOf((vh7Var2 == null || vh7Var2.Q0() == null) ? false : true);
             case 5:
-                TLMethod_wallet_exportSecretPhrase tLMethod_wallet_exportSecretPhrase = new TLMethod_wallet_exportSecretPhrase();
-                tLMethod_wallet_exportSecretPhrase.password = (TLRPC.InputCheckPasswordSRP) obj;
-                return tLMethod_wallet_exportSecretPhrase;
+                yjd yjdVar = new yjd();
+                yjdVar.password = (b4c) obj;
+                return yjdVar;
             case 6:
-                TLMethod_wallet_disableBackup tLMethod_wallet_disableBackup = new TLMethod_wallet_disableBackup();
-                tLMethod_wallet_disableBackup.password = (TLRPC.InputCheckPasswordSRP) obj;
-                return tLMethod_wallet_disableBackup;
+                wjd wjdVar = new wjd();
+                wjdVar.password = (b4c) obj;
+                return wjdVar;
             case 7:
-                TLMethod_wallet_replaceWallet tLMethod_wallet_replaceWallet = new TLMethod_wallet_replaceWallet();
-                tLMethod_wallet_replaceWallet.wallet = new TL_wallet.inputWalletNew();
-                tLMethod_wallet_replaceWallet.password = (TLRPC.InputCheckPasswordSRP) obj;
-                return tLMethod_wallet_replaceWallet;
+                kkd kkdVar = new kkd();
+                kkdVar.wallet = new TL_wallet.inputWalletNew();
+                kkdVar.password = (b4c) obj;
+                return kkdVar;
             case 8:
                 String str = (String) obj;
                 if (!TextUtils.isEmpty(str)) {
@@ -71,7 +68,7 @@ public final /* synthetic */ class vb implements dxc {
                 return Boolean.valueOf(r1);
             case 9:
                 String str2 = (String) obj;
-                k93 k93Var = dg9.D0;
+                d93 d93Var = zg9.D0;
                 if (!TextUtils.isEmpty(str2)) {
                     if (!str2.startsWith("tg:")) {
                         break;
@@ -82,17 +79,17 @@ public final /* synthetic */ class vb implements dxc {
                 return Boolean.valueOf(r1);
             case 10:
                 View view = (View) obj;
-                return Boolean.valueOf(((view instanceof m4c) || (view instanceof qua) || (view instanceof bq4) || (view instanceof rh5) || (view instanceof aq2) || Objects.equals(view.getTag(), -33024)) ? false : true);
+                return Boolean.valueOf(((view instanceof xod) || (view instanceof iva) || (view instanceof up4) || (view instanceof mh5) || (view instanceof up2) || Objects.equals(view.getTag(), -33024)) ? false : true);
             case 11:
                 return TLRPC.TL_textWithEntities.TLJsonDeserialize((TLJsonParser) obj);
             case 12:
                 return TLRPC.MessageEntity.TLJsonDeserialize((TLJsonParser) obj);
             case 13:
-                return Boolean.valueOf(jtc.K(((Integer) obj).intValue()));
+                return Boolean.valueOf(wde.K(((Integer) obj).intValue()));
             case 14:
-                return Boolean.valueOf(ycd.F0(ycd.y1((String) obj)));
+                return Boolean.valueOf(pxe.F0(pxe.y1((String) obj)));
             default:
-                return Boolean.valueOf(tgd.s0((String) obj) != null);
+                return Boolean.valueOf(k1f.t0((String) obj) != null);
         }
     }
 }

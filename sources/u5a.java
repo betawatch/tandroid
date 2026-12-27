@@ -1,68 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.opengl.GLES20;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class u5a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ap8 b;
-    public final /* synthetic */ Exception c;
+public final class u5a extends jf0 {
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public /* synthetic */ u5a(ap8 ap8Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = ap8Var;
-        this.c = exc;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        ap8 ap8Var = this.b;
-        switch (b) {
-            case 0:
-                f6a f6aVar = (f6a) ap8Var.b;
-                f4a f4aVar = f6aVar.o;
-                int i = f6aVar.l0;
-                if (i != 3) {
-                    if (i == 2 && f6aVar.N > 0) {
-                        f4aVar.a("resumed segment failed to start", exc);
-                        f6aVar.i0 = true;
-                        f6aVar.I = false;
-                        f6aVar.F(4);
-                        boolean b0 = f6aVar.l.b0();
-                        f6aVar.J = b0;
-                        if (!b0) {
-                            f6aVar.f();
-                            break;
-                        }
-                    } else if (i != 4 || !f6aVar.i0) {
-                        f6aVar.l(exc);
-                        break;
-                    } else {
-                        f4aVar.a("error while the failed segment stops", exc);
-                        break;
-                    }
-                } else {
-                    f4aVar.a("recording segment failed", exc);
-                    f6aVar.i0 = true;
-                    f6aVar.x();
-                    break;
-                }
-                break;
-            default:
-                f6a f6aVar2 = (f6a) ap8Var.b;
-                f6aVar2.o.a("recording segment interrupted in state=".concat(hd9.B(f6aVar2.l0)), exc);
-                int i2 = f6aVar2.l0;
-                if (i2 != 3) {
-                    if (i2 == 2) {
-                        f6aVar2.I = true;
-                        break;
-                    }
-                } else {
-                    f6aVar2.x();
-                    break;
-                }
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public u5a(boolean z, boolean z2) {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
+        String replace;
+        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
+        if (z2) {
+            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
+        } else {
+            replace = str.replace("sampleOldMip", "texture2D");
+        }
+        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
+        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
+        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
+        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
+        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
+        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
+        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
+        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
+        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
+        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
+        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
+        GLES20.glUseProgram(this.a);
+        GLES20.glUniform1i(glGetUniformLocation, 1);
+        GLES20.glUniform1i(glGetUniformLocation2, 2);
+        GLES20.glUniform1i(glGetUniformLocation3, 3);
+        if (z) {
+            GLES20.glUniform1i(glGetUniformLocation4, 4);
+            GLES20.glUniform1i(glGetUniformLocation5, 5);
+            GLES20.glUniform1i(glGetUniformLocation6, 6);
         }
     }
 }

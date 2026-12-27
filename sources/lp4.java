@@ -1,65 +1,144 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.View;
-import java.util.HashSet;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lp4 extends View implements w6c {
-    public final jp a;
-    public ho0 b;
-    public String c;
+public final class lp4 extends jo9 {
+    public final Context r;
+    public final kp4 s = new kp4(this);
+    public final /* synthetic */ op4 w;
 
-    public lp4(Activity activity) {
-        super(activity);
-        jp jpVar = new jp(true, false, false);
-        this.a = jpVar;
-        jpVar.u(-1);
-        jpVar.b = 17;
-        jpVar.x(cn.o());
-        jpVar.w(cn.M(14.0f));
-        jpVar.setCallback(this);
+    public lp4(op4 op4Var, Context context) {
+        this.w = op4Var;
+        this.r = context;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        jp jpVar = this.a;
-        int O = (int) (cn.O(30.0f) + jpVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        ho0 ho0Var = this.b;
-        if (ho0Var != null) {
-            ho0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    @Override // wn9
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override // wn9
+    public final void G(oo9 oo9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override // jo9
+    public final int M(int i) {
+        op4 op4Var = this.w;
+        ArrayList arrayList = op4Var.n;
+        if (i < arrayList.size()) {
+            return ((ArrayList) op4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
         }
-        jpVar.draw(canvas);
+        return 1;
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
+    @Override // jo9
+    public final Object O(int i, int i2) {
+        return null;
     }
 
-    @Override // w6c
-    public final void updateColors() {
-        ho0 ho0Var = this.b;
-        if (ho0Var != null) {
-            ho0Var.updateColors();
-            invalidate();
+    @Override // jo9
+    public final int P(int i, int i2) {
+        if (i < this.w.n.size()) {
+            return (i == 0 || i2 != 0) ? 1 : 0;
+        }
+        return 2;
+    }
+
+    @Override // jo9
+    public final int R() {
+        op4 op4Var = this.w;
+        ArrayList arrayList = op4Var.n;
+        int i = 0;
+        if (op4Var.f.isEmpty() || (arrayList.isEmpty() && op4Var.Q)) {
+            return 0;
+        }
+        int size = arrayList.size();
+        if (!arrayList.isEmpty() && !op4Var.R) {
+            i = 1;
+        }
+        return size + i;
+    }
+
+    @Override // jo9
+    public final View T(int i, View view) {
+        ArrayList arrayList = this.w.n;
+        if (view == null) {
+            view = new mh5(this.r, null);
+            view.setBackgroundColor(ord.v0(null, ord.Y6, false) & (-218103809));
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < arrayList.size()) {
+            view.setAlpha(1.0f);
+            ((mh5) view).setText(qo6.e0(((vh7) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override // jo9
+    public final boolean V(int i, int i2, pp9 pp9Var) {
+        return true;
+    }
+
+    @Override // jo9
+    public final void W(int i, int i2, pp9 pp9Var) {
+        op4 op4Var = this.w;
+        ArrayList arrayList = op4Var.n;
+        int i3 = pp9Var.f;
+        View view = pp9Var.a;
+        if (i3 != 2) {
+            ArrayList arrayList2 = (ArrayList) op4Var.r.get((String) arrayList.get(i));
+            int i4 = pp9Var.f;
+            boolean z = false;
+            if (i4 == 0) {
+                ((mh5) view).setText(qo6.e0(((vh7) arrayList2.get(0)).k.date, false));
+                return;
+            }
+            if (i4 == 1) {
+                if (i != 0) {
+                    i2--;
+                }
+                uxa uxaVar = (uxa) view;
+                vh7 vh7Var = (vh7) arrayList2.get(i2);
+                boolean z2 = uxaVar.getMessage() != null && uxaVar.getMessage().i1() == vh7Var.i1();
+                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && op4Var.Q)) {
+                    z = true;
+                }
+                uxaVar.H = z;
+                uxaVar.e();
+                uxaVar.f0 = vh7Var;
+                uxaVar.requestLayout();
+                uxaVar.getViewTreeObserver().addOnPreDrawListener(new x62(this, uxaVar, vh7Var, z2, (byte) 4));
+            }
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        mh5 mh5Var;
+        Context context = this.r;
+        if (i == 0) {
+            mh5Var = new mh5(context, null);
+        } else if (i != 1) {
+            it4 it4Var = new it4(context, null);
+            it4Var.setViewType(5);
+            it4Var.setIsSingleCell(true);
+            mh5Var = it4Var;
+        } else {
+            uxa uxaVar = new uxa(1, null, context);
+            uxaVar.setDelegate(this.s);
+            mh5Var = uxaVar;
+        }
+        return qz6.h(mh5Var, mh5Var, -1, -2);
     }
 }

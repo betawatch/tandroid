@@ -1,54 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class x8c extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final RectF b;
-    public final oqa c;
-    public final /* synthetic */ y9c d;
+public final class x8c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public byte[] option;
+    public String text;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x8c(y9c y9cVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = y9cVar;
-                super(context);
-                this.b = new RectF();
-                this.c = new oqa(y9cVar.a);
-                break;
-            default:
-                this.d = y9cVar;
-                this.b = new RectF();
-                this.c = new oqa(y9cVar.a);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "sponsoredMessageReportOption";
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        oqa oqaVar = this.c;
-        y9c y9cVar = this.d;
-        RectF rectF = this.b;
-        switch (b) {
-            case 0:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                d7c.H1(y9cVar.I0, y9cVar.C0, oqaVar);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, oqaVar.b(1.0f, 1));
-                break;
-            default:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                d7c.H1(y9cVar.J0, y9cVar.C0, oqaVar);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, oqaVar.b(1.0f, 1));
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = inputSerializedData.readString(z);
+        this.option = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1124938064);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeByteArray(this.option);
     }
 }

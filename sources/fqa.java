@@ -1,27 +1,46 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface fqa {
-    String a();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class fqa extends LinearLayout {
+    public final y4b a;
+    public final TextView b;
+    public final TextView c;
 
-    boolean c();
-
-    int d(String str);
-
-    xlf e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    fqa i(int i);
-
-    boolean isInline();
+    public fqa(Context context, krd krdVar) {
+        super(context);
+        setLayoutParams(new bp9(-1, -2));
+        setOrientation(0);
+        setGravity(16);
+        int M = an.M(14.0f);
+        int i = M / 2;
+        setPadding(M, i, M, i);
+        y4b y4bVar = new y4b(context);
+        this.a = y4bVar;
+        addView(y4bVar, tzg.c(40.0f, 40));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tzg.m(1.0f, 0, -1, 12, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i2 = ord.y8;
+        qsd.X(textView, i2, krdVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setTag(textView);
+        textView.setMaxLines(1);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        qsd.Y(textView2, qsd.g(i2, e38.m1), krdVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTag(textView2);
+        textView2.setMaxLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(textView2);
+    }
 }

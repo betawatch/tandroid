@@ -1,30 +1,45 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class aua extends xrc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class aua implements ohe, phe, s78 {
+    public final /* synthetic */ jua a;
 
-    static {
-        xrc.h(new aua());
+    public /* synthetic */ aua(jua juaVar) {
+        this.a = juaVar;
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        Object obj = yrcVar.H;
-        if (obj instanceof q89) {
-            q89 q89Var = (q89) obj;
-            ((cua) view).b(yrcVar.m, q89Var.d, q89Var.e, z);
-        } else if (obj instanceof pp7) {
-            ((cua) view).a(yrcVar.m, ((pp7) obj).b, true, z);
+    @Override // s78
+    public final w9f D1(View view, w9f w9fVar) {
+        t26 J0 = an.J0(w9fVar, false);
+        int i = J0.d;
+        jua juaVar = this.a;
+        juaVar.g0 = i;
+        int i2 = J0.b;
+        if (juaVar.T != null) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
+            ViewGroup.LayoutParams layoutParams = juaVar.T.getLayoutParams();
+            if (layoutParams.height != currentActionBarHeight) {
+                layoutParams.height = currentActionBarHeight;
+                juaVar.T.setLayoutParams(layoutParams);
+            }
         }
+        wi0.i(juaVar.c, i2, i, an.M(12.0f), juaVar.h0);
+        return w9f.b;
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new cua(context);
+    @Override // phe
+    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.r0(lceVar, view));
+    }
+
+    @Override // ohe
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.q0((lce) obj);
     }
 }

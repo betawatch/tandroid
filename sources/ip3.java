@@ -1,50 +1,146 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
+import android.widget.TextView;
 import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ip3 implements cl, lz4 {
-    public final /* synthetic */ eq3 a;
+public final class ip3 {
+    public final /* synthetic */ zp3 a;
 
-    public /* synthetic */ ip3(eq3 eq3Var) {
-        this.a = eq3Var;
+    public ip3(zp3 zp3Var) {
+        this.a = zp3Var;
     }
 
-    @Override // cl
-    public final void B(int i, int i2, boolean z) {
-        eq3 eq3Var = this.a;
-        ArrayList arrayList = eq3Var.N2;
-        eq3Var.P2 = i;
-        eq3Var.Q2 = i2;
-        eq3Var.R2 = false;
-        if (eq3Var.H2 == null || arrayList.isEmpty()) {
-            return;
+    public final long a() {
+        zp3 zp3Var = this.a;
+        ro3 ro3Var = zp3Var.K3;
+        if (ro3Var == null || !(ro3Var.getFragment() instanceof u3e)) {
+            return 0L;
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(ps7.a(((Long) eq3Var.N2.get(i3)).longValue(), 0L));
-        }
-        eq3Var.H2.t(eq3Var, arrayList2, eq3Var.G1.getFieldText(), false, z, i, i2, null);
+        return -((u3e) zp3Var.K3.getFragment()).a;
     }
 
-    public final void a(lq4 lq4Var) {
-        eq3 eq3Var = this.a;
-        if (eq3Var.v3) {
-            lp3 lp3Var = eq3Var.G0;
-            if (lp3Var != null) {
-                lp3Var.G0.remove(lq4Var);
-                lp3 lp3Var2 = eq3Var.G0;
-                String obj = eq3Var.n0.getSearchField().getText().toString();
-                View currentView = lp3Var2.getCurrentView();
-                boolean z = TextUtils.isEmpty(lp3Var2.Q0) ? true : !lp3Var2.k0;
-                lp3Var2.Q0 = obj;
-                lp3Var2.P(currentView, lp3Var2.getCurrentPosition(), obj, z);
+    public final void b() {
+        zp3 zp3Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(zp3Var.getParentActivity());
+        dfa dfaVar = zp3Var.G0.h0;
+        boolean z = dfaVar.R;
+        df dfVar = alertDialog$Builder.a;
+        if (z && dfaVar.O()) {
+            dfVar.V = qo6.M0(2131751982, null);
+            dfa dfaVar2 = zp3Var.G0.h0;
+            ArrayList arrayList = dfaVar2.R ? dfaVar2.z0 : dfaVar2.y0;
+            final byte b = 0;
+            dfVar.X = qo6.G(arrayList != null ? arrayList.size() : 0, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(qo6.M0(2131752024, null), new ve(this) { // from class: hp3
+                public final /* synthetic */ ip3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // ve
+                public final void o(df dfVar2, int i) {
+                    byte b2 = b;
+                    ip3 ip3Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            ip3Var.a.G0.h0.E();
+                            break;
+                        default:
+                            zp3 zp3Var2 = ip3Var.a;
+                            boolean O = zp3Var2.G0.h0.O();
+                            gp3 gp3Var = zp3Var2.G0;
+                            if (!O) {
+                                dfa dfaVar3 = gp3Var.h0;
+                                dfaVar3.n0.c();
+                                dfaVar3.N.clear();
+                                dfaVar3.f();
+                                break;
+                            } else {
+                                gp3Var.h0.E();
+                                break;
+                            }
+                    }
+                }
+            });
+        } else {
+            dfVar.V = qo6.M0(2131751979, null);
+            dfVar.X = qo6.M0(2131751984, null);
+            final byte b2 = 1;
+            alertDialog$Builder.j(qo6.M0(2131752022, null), new ve(this) { // from class: hp3
+                public final /* synthetic */ ip3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // ve
+                public final void o(df dfVar2, int i) {
+                    byte b22 = b2;
+                    ip3 ip3Var = this.b;
+                    switch (b22) {
+                        case 0:
+                            ip3Var.a.G0.h0.E();
+                            break;
+                        default:
+                            zp3 zp3Var2 = ip3Var.a;
+                            boolean O = zp3Var2.G0.h0.O();
+                            gp3 gp3Var = zp3Var2.G0;
+                            if (!O) {
+                                dfa dfaVar3 = gp3Var.h0;
+                                dfaVar3.n0.c();
+                                dfaVar3.N.clear();
+                                dfaVar3.f();
+                                break;
+                            } else {
+                                gp3Var.h0.E();
+                                break;
+                            }
+                    }
+                }
+            });
+        }
+        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+        zp3Var.showDialog(dfVar);
+        TextView textView = (TextView) dfVar.d(-1);
+        if (textView != null) {
+            qsd.X(textView, ord.k7, zp3Var.getResourceProvider());
+        }
+    }
+
+    public final void c() {
+        gp3 gp3Var = this.a.G0;
+        if (gp3Var != null) {
+            tn9 tn9Var = gp3Var.j0;
+            int i = gp3Var.X0;
+            tn9Var.b(i > 0 ? i + 1 : 0);
+            gp3Var.X0 = gp3Var.h0.b();
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        zp3 zp3Var = this.a;
+        if (zp3Var.G0.f0.getVisibility() == 0) {
+            z2 = true;
+        }
+        if (zp3Var.o2 && zp3Var.p2) {
+            gp3 gp3Var = zp3Var.G0;
+            if (gp3Var.f0 != null) {
+                if (z || gp3Var.h0.b() != 0) {
+                    zp3Var.G0.f0.e(true, z2);
+                } else {
+                    zp3Var.G0.f0.e(false, z2);
+                }
             }
-            eq3Var.B5(true, null, null, false, true);
-            eq3Var.c0.a.l(eq3Var.b0.r);
+        }
+        if (z && zp3Var.G0.h0.b() == 0) {
+            gp3 gp3Var2 = zp3Var.G0;
+            gp3Var2.j0.a();
+            gp3Var2.e0.invalidate();
+            gp3Var2.X0 = 0;
         }
     }
 }

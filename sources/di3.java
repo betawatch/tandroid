@@ -1,34 +1,33 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class di3 implements jx7 {
-    public static final String b = w05.a;
-    public final p16 a;
+public final class di3 extends jc4 {
+    public static final di3 d;
+    public j23 c;
 
-    public di3(p16 p16Var) {
-        this.a = p16Var;
+    static {
+        int i = nnd.c;
+        int i2 = nnd.d;
+        long j = nnd.e;
+        String str = nnd.a;
+        di3 di3Var = new di3();
+        di3Var.c = new j23(i, j, str, i2);
+        d = di3Var;
     }
 
-    @Override // java.lang.AutoCloseable
+    @Override // java.io.Closeable, java.lang.AutoCloseable
     public final void close() {
-        this.a.close();
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
     }
 
-    @Override // jx7
-    public final void g(at7 at7Var) {
-        this.a.g(at7Var);
+    @Override // f23
+    public final void d(c23 c23Var, Runnable runnable) {
+        this.c.b(runnable, false);
     }
 
-    @Override // jx7
-    public final void h(int i, ByteBuffer byteBuffer, v31 v31Var) {
-        this.a.h(i, byteBuffer, v31Var);
-    }
-
-    @Override // jx7
-    public final int k(gx4 gx4Var) {
-        return this.a.k(gx4Var);
+    @Override // f23
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

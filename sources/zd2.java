@@ -1,60 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zd2 extends TextView {
-    public tdb a;
-    private final Path b;
+public final /* synthetic */ class zd2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ le2 b;
+    public final /* synthetic */ df[] c;
+    public final /* synthetic */ int d;
 
-    public zd2(Context context) {
-        super(context);
-        this.b = new Path();
+    public /* synthetic */ zd2(le2 le2Var, df[] dfVarArr, int i, byte b) {
+        this.a = b;
+        this.b = le2Var;
+        this.c = dfVarArr;
+        this.d = i;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        df[] dfVarArr = this.c;
+        final le2 le2Var = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                df dfVar = dfVarArr[0];
+                if (dfVar != null) {
+                    final byte b3 = 1;
+                    dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ae2
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b3;
+                            int i2 = i;
+                            le2 le2Var2 = le2Var;
+                            switch (b4) {
+                                case 0:
+                                    le2Var2.k0(i2);
+                                    break;
+                                default:
+                                    le2Var2.i0(i2);
+                                    break;
+                            }
+                        }
+                    });
+                    le2Var.showDialog(dfVarArr[0]);
+                    break;
+                }
+                break;
+            default:
+                df dfVar2 = dfVarArr[0];
+                if (dfVar2 != null) {
+                    dfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ae2
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b2;
+                            int i2 = i;
+                            le2 le2Var2 = le2Var;
+                            switch (b4) {
+                                case 0:
+                                    le2Var2.k0(i2);
+                                    break;
+                                default:
+                                    le2Var2.i0(i2);
+                                    break;
+                            }
+                        }
+                    });
+                    le2Var.showDialog(dfVarArr[0]);
+                    break;
+                }
+                break;
         }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        tdb tdbVar = new tdb(10);
-        this.a = tdbVar;
-        tdbVar.N = 100;
-        tdbVar.I = false;
-        tdbVar.L = true;
-        tdbVar.G = false;
-        tdbVar.J = true;
-        tdbVar.H = true;
-        tdbVar.r = (byte) 1;
-        tdbVar.w = 0.98f;
-        tdbVar.v = 0.98f;
-        tdbVar.u = 0.98f;
-        tdbVar.g = false;
-        tdbVar.o = 0.0f;
-        tdbVar.x = (short) 750;
-        tdbVar.y = (short) 750;
-        tdbVar.c();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

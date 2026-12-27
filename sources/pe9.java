@@ -1,66 +1,76 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class pe9 extends c4 {
-    public static final Parcelable.Creator<pe9> CREATOR;
-    public final te9 a;
-    public final v1f b;
-    public final ArrayList c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class pe9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qe9 b;
 
-    static {
-        v9e.y(2, ube.a, ube.b);
-        CREATOR = new jwd((byte) 27);
+    public /* synthetic */ pe9(qe9 qe9Var, byte b) {
+        this.a = b;
+        this.b = qe9Var;
     }
 
-    public pe9(String str, byte[] bArr, ArrayList arrayList) {
-        v1f v1fVar = v1f.c;
-        v1f o = v1f.o(bArr.length, bArr);
-        rjf.h(str);
-        try {
-            this.a = te9.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (se9 e) {
-            throw new IllegalArgumentException(e);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        qe9 qe9Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = qe9Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qe9Var.s = null;
+                    qe9Var.getClass();
+                    break;
+                }
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = qe9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    qe9Var.s = null;
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pe9)) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qe9 qe9Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = qe9Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qe9Var.h = null;
+                }
+                e38.e().k(e38.m1, 512);
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = qe9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    qe9Var.s = null;
+                    if (qe9Var.x) {
+                        qe9Var.setLayerType(0, null);
+                    }
+                }
+                e38.e().k(e38.m1, 512);
+                break;
+            default:
+                AnimatorSet animatorSet3 = qe9Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    qe9Var.s = null;
+                    an.h3(new d99(this, (byte) 8));
+                }
+                e38.e().k(e38.m1, 512);
+                break;
         }
-        pe9 pe9Var = (pe9) obj;
-        ArrayList arrayList = pe9Var.c;
-        if (!this.a.equals(pe9Var.a) || !lif.a(this.b, pe9Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = zfe.b(this.b.p());
-        return y50.k(bxb.m("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        this.a.getClass();
-        nlf.l(parcel, 2, "public-key");
-        nlf.c(parcel, 3, this.b.p());
-        nlf.p(parcel, 4, this.c);
-        nlf.s(parcel, r);
     }
 }

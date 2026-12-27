@@ -1,22 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class auc extends be8 {
-    public final x06 c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public auc(String str, zp9 zp9Var) {
-        super(str, null, false, 1);
-        this.c = x06.q(zp9Var);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class auc extends TLMethod {
+    public TLRPC.TL_wallPaperSettings settings;
+    public boolean unsave;
+    public TLRPC.InputWallPaper wallpaper;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // be8, java.lang.Throwable
-    public final String getMessage() {
-        String message = super.getMessage();
-        x06 x06Var = this.c;
-        if (x06Var.isEmpty()) {
-            return message;
-        }
-        return message + "\nsniff failures: " + x06Var;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.saveWallPaper";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1817860919);
+        this.wallpaper.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

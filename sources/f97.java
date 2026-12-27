@@ -1,32 +1,66 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class f97 {
-    public static void a(MediaRoute2Info.Builder builder, z77 z77Var) {
-        if (z77Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(z77Var.a());
+public final class f97 {
+    public static final f97 c = new f97(new Bundle(), null);
+    public final Bundle a;
+    public List b;
+
+    public f97(Bundle bundle, ArrayList arrayList) {
+        this.a = bundle;
+        this.b = arrayList;
+    }
+
+    public static f97 b(Bundle bundle) {
+        if (bundle != null) {
+            return new f97(bundle, null);
+        }
+        return null;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
+            this.b = stringArrayList;
+            if (stringArrayList == null || stringArrayList.isEmpty()) {
+                this.b = Collections.EMPTY_LIST;
+            }
         }
     }
 
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
+    public final ArrayList c() {
+        a();
+        return new ArrayList(this.b);
     }
 
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
+    public final boolean d() {
+        a();
+        return this.b.isEmpty();
     }
 
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof f97)) {
+            return false;
+        }
+        f97 f97Var = (f97) obj;
+        a();
+        f97Var.a();
+        return this.b.equals(f97Var.b);
     }
 
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
+    public final int hashCode() {
+        a();
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

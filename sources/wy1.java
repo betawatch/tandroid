@@ -1,194 +1,73 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wy1 implements cxc {
+public final /* synthetic */ class wy1 implements InputFilter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ wy1(nl8 nl8Var, boolean z, pl9 pl9Var, View view) {
-        this.a = (byte) 2;
-        this.c = nl8Var;
-        this.b = z;
-        this.d = pl9Var;
-        this.e = view;
-    }
-
-    @Override // cxc
-    public final void a(Object obj) {
-        ll9 ll9Var;
-        TLRPC.Document document;
-        b61 b61Var;
-        int i;
-        int i2;
-        String str;
-        byte b = this.a;
-        Object obj2 = this.e;
-        boolean z = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
-                float f = ChatActivityEnterView.s9;
-                ((ef) obj3).dismiss();
-                b95 b95Var = new b95(chatActivityEnterView.getContext(), chatActivityEnterView.U, ((TLRPC.User) obj2).id, mq0.d(mq0.c(1, (List) obj)), null);
-                b95Var.W0(z);
-                b95Var.show();
-                break;
-            case 1:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                j31 j31Var = (j31) obj3;
-                int[] iArr = (int[]) obj2;
-                Long l = (Long) obj;
-                String str2 = LaunchActivity.I1;
-                if (j31Var != null) {
-                    j31Var.b();
-                }
-                if ((l != null ? cq7.w1(launchActivity.S).f2(l.longValue()) : null) != null) {
-                    b95 b95Var2 = new b95(launchActivity, iArr[0], l.longValue(), null, null);
-                    if (z) {
-                        b95Var2.o2 = true;
-                        b95Var2.S1.O(false);
-                    }
-                    b95Var2.show();
-                    break;
-                } else {
-                    e R = LaunchActivity.R();
-                    if (R != null && (R instanceof wx1)) {
-                        ((wx1) R).bc();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                nl8 nl8Var = (nl8) obj4;
-                pl9 pl9Var = (pl9) obj3;
-                View view = (View) obj2;
-                Long l2 = (Long) obj;
-                jm8 jm8Var = nl8Var.a;
-                if (!z || pl9Var.f == null) {
-                    ll9Var = new ll9(view.getContext(), null, jm8Var.J1, null, view, jm8Var.getMeasuredWidth() / 2.0f, jm8Var.getMeasuredHeight() / 2.0f, pl9Var, jm8Var.g2, 2, true);
-                    pl9Var = pl9Var;
-                } else {
-                    try {
-                        jm8Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ll9Var = new ll9(view.getContext(), null, jm8Var.J1, null, view, jm8Var.getMeasuredWidth() / 2.0f, jm8Var.getMeasuredHeight() / 2.0f, pl9Var, jm8Var.g2, 0, true);
-                }
-                ll9.B = ll9Var;
-                il9 il9Var = ll9Var.i;
-                il9Var.setTag(R.id.parent_tag, 1);
-                jm8Var.addView(il9Var);
-                im8 im8Var = jm8Var.s1;
-                ll9Var.s = true;
-                ll9Var.y = System.currentTimeMillis();
-                String str3 = pl9Var.f;
-                int i3 = jm8Var.g2;
-                if (str3 != null) {
-                    document = i57.e0(i3).W(pl9Var.f);
-                    cpa a = cpa.a(jm8Var.f1, pl9Var.f);
-                    a.H = im8Var.a;
-                    a.S = l2.longValue();
-                    epa.B(jm8Var.g2).q0(a);
-                } else {
-                    TLRPC.Document e = rn.e(i3, pl9Var.g);
-                    String W = qh7.W(e, null, null);
-                    if (W == null) {
-                        if (jm8Var.J1.getReactionsWindow() != null) {
-                            jm8Var.J1.getReactionsWindow().e();
-                        }
-                        jm8Var.c0();
-                        break;
-                    } else {
-                        cpa a2 = cpa.a(jm8Var.f1, W);
-                        a2.w = new ArrayList();
-                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                        tL_messageEntityCustomEmoji.document_id = pl9Var.g;
-                        tL_messageEntityCustomEmoji.offset = 0;
-                        tL_messageEntityCustomEmoji.length = W.length();
-                        a2.w.add(tL_messageEntityCustomEmoji);
-                        a2.H = im8Var.a;
-                        a2.S = l2.longValue();
-                        epa.B(jm8Var.g2).q0(a2);
-                        document = e;
-                    }
-                }
-                if (l2.longValue() <= 0) {
-                    u51 r = new b61(jm8Var.G0, jm8Var.f0).r(document, uo6.M0(2131745953, null), uo6.M0(2131742998, null), new p18(nl8Var, (byte) 25));
-                    r.j = 5000;
-                    r.j();
-                }
-                if (jm8Var.J1.getReactionsWindow() != null) {
-                    jm8Var.J1.getReactionsWindow().e();
-                }
-                jm8Var.c0();
-                break;
-            default:
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
-                ab3 ab3Var = (ab3) obj2;
-                jm8 jm8Var2 = ((em8) obj4).x;
-                ql8 ql8Var = jm8Var2.G0;
-                if (((Boolean) obj).booleanValue()) {
-                    storyItem.pinned = z;
-                    boolean z2 = jm8Var2.g1;
-                    i = R.raw.chats_archived;
-                    int i4 = R.raw.contact_check;
-                    if (z2) {
-                        b61 b61Var2 = new b61(ql8Var, ab3Var);
-                        if (z) {
-                            str = uo6.M0(2131744032, null);
-                        } else {
-                            String M0 = uo6.M0(2131744180, null);
-                            i4 = R.raw.chats_archived;
-                            str = M0;
-                        }
-                        b61Var2.Q(i4, 36, str).j();
-                        break;
-                    } else if (z) {
-                        new b61(ql8Var, ab3Var).I(R.raw.contact_check, uo6.M0(2131744034, null), uo6.M0(2131744033, null)).j();
-                        break;
-                    } else {
-                        b61Var = new b61(ql8Var, ab3Var);
-                        i2 = 2131743904;
-                    }
-                } else {
-                    b61Var = new b61(ql8Var, ab3Var);
-                    i = R.raw.error;
-                    i2 = 2131743328;
-                }
-                yw2.v(null, i2, b61Var, i, 36);
-                break;
-        }
-    }
-
-    public /* synthetic */ wy1(em8 em8Var, TL_stories.StoryItem storyItem, boolean z, ab3 ab3Var) {
-        this.a = (byte) 3;
-        this.c = em8Var;
-        this.d = storyItem;
-        this.b = z;
-        this.e = ab3Var;
-    }
-
-    public /* synthetic */ wy1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+    public /* synthetic */ wy1(byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
+    }
+
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                for (int i5 = i; i5 < i2; i5++) {
+                    char charAt = charSequence.charAt(i5);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
+                        }
+                        return sb;
+                    }
+                }
+                return sb;
+            default:
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (r1f.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i6 = 0; i6 < sb3.length(); i6++) {
+                    char charAt3 = sb3.charAt(i6);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                }
+                if (sb3.startsWith("00")) {
+                    return spanned.subSequence(i3, i4);
+                }
+                return null;
+        }
     }
 }

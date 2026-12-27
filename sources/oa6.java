@@ -1,39 +1,71 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class oa6 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ pa6 c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class oa6 {
+    public final HashMap a = new HashMap();
+    public final short b;
 
-    public oa6(pa6 pa6Var, boolean z, View view) {
-        this.c = pa6Var;
-        this.a = z;
-        this.b = view;
+    /* JADX WARN: Multi-variable type inference failed */
+    public oa6(int i) {
+        this.b = i;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        pa6 pa6Var = this.c;
-        if (z) {
-            pa6Var.b = view.getRootView();
+    public static String b(int i, String str) {
+        if (str != null) {
+            str = str.trim();
+            if (str.length() > i) {
+                return str.substring(0, i);
+            }
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(pa6Var.j);
-        view2.addOnLayoutChangeListener(pa6Var.i);
+        return str;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        pa6 pa6Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(pa6Var.j);
-        view2.removeOnLayoutChangeListener(pa6Var.i);
+    public final synchronized Map a() {
+        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
+    }
+
+    public final synchronized boolean c(String str, String str2) {
+        String b = b(this.b, str);
+        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
+            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
+            return false;
+        }
+        String b2 = b(this.b, str2);
+        String str3 = (String) this.a.get(b);
+        if (str3 == null ? b2 == null : str3.equals(b2)) {
+            return false;
+        }
+        HashMap hashMap = this.a;
+        if (str2 == null) {
+            b2 = "";
+        }
+        hashMap.put(b, b2);
+        return true;
+    }
+
+    public final synchronized void d(Map map) {
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str == null) {
+                throw new IllegalArgumentException("Custom attribute key must not be null.");
+            }
+            String b = b(this.b, str);
+            if (this.a.size() < 64 || this.a.containsKey(b)) {
+                String str2 = (String) entry.getValue();
+                this.a.put(b, str2 == null ? "" : b(this.b, str2));
+            } else {
+                i++;
+            }
+        }
+        if (i > 0) {
+            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+        }
     }
 }

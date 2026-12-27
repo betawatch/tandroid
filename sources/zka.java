@@ -1,42 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zka extends ida {
-    public yka f;
-    public final /* synthetic */ mla h;
+public final class zka extends ReplacementSpan {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zka(mla mlaVar, Context context, ab3 ab3Var) {
-        super(context, 13.0f, ab3Var);
-        this.h = mlaVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zka(int i) {
+        this.a = i;
     }
 
-    @Override // ida
-    public final void a(String str) {
-        yka ykaVar = this.f;
-        if (ykaVar != null) {
-            cn.r(ykaVar);
-        }
-        this.f = new yka((Object) this, (Object) str, (byte) 0);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        yka ykaVar2 = this.f;
-        if (isEmpty) {
-            ykaVar2.run();
-        } else {
-            cn.h3(ykaVar2, 300L);
-        }
-        if (this.f != null) {
-            mla mlaVar = this.h;
-            if (mlaVar.U) {
-                return;
-            }
-            mlaVar.U = true;
-            mlaVar.x.E();
-            mlaVar.y.g1(0, -mlaVar.r.getPaddingTop());
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(this.a);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

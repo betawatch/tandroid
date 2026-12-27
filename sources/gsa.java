@@ -1,38 +1,51 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class gsa {
-    public static final String b;
-    public static final String c;
-    public final hsa a;
+    public static final fsa Companion = new fsa();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    static {
-        e67.a("media3.session");
-        String str = swc.a;
-        b = "0";
-        c = "1";
-    }
-
-    public gsa(int i, String str, nc7 nc7Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new hsa(i, str, nc7Var, bundle, token);
+    public /* synthetic */ gsa(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            e4h.a(i, 15, esa.a.d());
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof gsa) {
-            return this.a.equals(((gsa) obj).a);
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof gsa)) {
+            return false;
+        }
+        gsa gsaVar = (gsa) obj;
+        return i46.a(this.a, gsaVar.a) && i46.a(this.b, gsaVar.b) && this.c == gsaVar.c && this.d == gsaVar.d;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        int k = (sw2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return k + ((int) (j ^ (j >>> 32)));
     }
 
     public final String toString() {
-        return this.a.toString();
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public gsa(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

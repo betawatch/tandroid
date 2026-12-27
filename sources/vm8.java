@@ -1,232 +1,213 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.a;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class vm8 {
-    public static final List m;
-    public static final List n;
-    public static final int o;
-    public static final int p;
-    public static final int q;
-    public static final vm8[] r;
-    public final SharedPreferences a;
-    public final ArrayList b;
-    public final HashMap c;
-    public List d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public float i;
-    public String j;
-    public boolean k;
-    public boolean l;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vm8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an8 b;
 
-    static {
-        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
-        m = asList;
-        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
-        n = asList2;
-        int size = asList.size();
-        o = size;
-        int size2 = asList2.size();
-        p = size2;
-        q = size + size2;
-        r = new vm8[4];
+    public /* synthetic */ vm8(an8 an8Var, byte b) {
+        this.a = b;
+        this.b = an8Var;
     }
 
-    public vm8(int i) {
-        int i2 = q;
-        this.b = new ArrayList(i2);
-        HashMap hashMap = new HashMap(t31.a.size());
-        this.c = hashMap;
-        this.d = new ArrayList(i2);
-        int i3 = 0;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
-        this.a = sharedPreferences;
-        this.f = sharedPreferences.getInt("brush", 0);
-        this.i = sharedPreferences.getFloat("weight", 0.5f);
-        this.j = sharedPreferences.getString("typeface", "roboto");
-        this.g = sharedPreferences.getInt("text_alignment", 0);
-        this.h = sharedPreferences.getInt("text_type", 0);
-        this.k = sharedPreferences.getBoolean("fill_shapes", false);
-        int i4 = 0;
-        while (i4 < o) {
-            i4 = jz6.f((int) sharedPreferences.getLong(bxb.i(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
-        }
-        while (true) {
-            if (i3 >= t31.a.size()) {
-                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
-                return;
-            } else {
-                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(bxb.i(i3, "brush_color_"), ((t31) r7.get(i3)).b())));
-                i3++;
-            }
-        }
-    }
-
-    public static vm8 e(int i) {
-        vm8[] vm8VarArr = r;
-        if (vm8VarArr[i] == null) {
-            vm8VarArr[i] = new vm8(i);
-        }
-        return vm8VarArr[i];
-    }
-
-    public final void a() {
-        this.d.clear();
-        this.d.addAll(m);
-        SharedPreferences.Editor edit = this.a.edit();
-        for (int i = 0; i < t31.a.size(); i++) {
-            edit.remove("brush_color_" + i);
-        }
-        edit.remove("brush_color_-1");
-        this.c.clear();
-        edit.apply();
-        g();
-    }
-
-    public final int b(int i) {
-        int i2 = q;
-        if (i < 0 || i >= i2) {
-            fv3.g(bxb.i(i2, "Color palette index should be in range 0 ... "));
-            return 0;
-        }
-        List list = n;
-        ArrayList arrayList = new ArrayList(list);
-        arrayList.addAll(this.b);
-        if (i < arrayList.size()) {
-            return ((Integer) arrayList.get(i)).intValue();
-        }
-        int i3 = p;
-        return i < i3 ? ((Integer) list.get(i)).intValue() : ((Integer) m.get(i - i3)).intValue();
-    }
-
-    public final int c() {
-        Integer valueOf = Integer.valueOf(this.f);
-        HashMap hashMap = this.c;
-        Integer num = (Integer) hashMap.get(valueOf);
-        if (num == null) {
-            num = Integer.valueOf((int) this.a.getLong("brush_color_" + this.f, this.f == -1 ? -1L : ((t31) t31.a.get(r2)).b()));
-            hashMap.put(Integer.valueOf(this.f), num);
-        }
-        return num.intValue();
-    }
-
-    public final int d() {
-        int c = c();
-        ArrayList arrayList = new ArrayList(n);
-        arrayList.addAll(this.b);
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((Integer) arrayList.get(i)).intValue() == c) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    public final float f(String str, float f) {
-        return this.a.getFloat("weight_" + str, f);
-    }
-
-    public final void g() {
-        if (!this.d.isEmpty() || this.e) {
-            SharedPreferences.Editor edit = this.a.edit();
-            if (!this.d.isEmpty()) {
-                int i = 0;
-                while (i < o) {
-                    edit.putLong(bxb.i(i, "color_"), ((Integer) (i < this.d.size() ? this.d : m).get(i)).intValue());
-                    i++;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        an8 an8Var = this.b;
+        switch (b) {
+            case 0:
+                fn8 fn8Var = an8Var.x;
+                mpb mpbVar = fn8Var.s1.b;
+                if (mpbVar != null) {
+                    mpbVar.a();
+                    fn8Var.b1();
                 }
-                ArrayList arrayList = this.b;
-                arrayList.clear();
-                arrayList.addAll(this.d);
-                this.d.clear();
-            }
-            if (this.e) {
-                if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
-                    edit.putLong("brush_color_" + this.f, r1.intValue());
+                an8 an8Var2 = fn8Var.X0;
+                if (an8Var2 != null) {
+                    an8Var2.a();
+                    break;
                 }
-                this.e = false;
-            }
-            edit.apply();
-        }
-    }
-
-    public final void h(int i, boolean z) {
-        List list;
-        ArrayList arrayList = new ArrayList(n);
-        Collection collection = this.b;
-        arrayList.addAll(collection);
-        int indexOf = arrayList.indexOf(Integer.valueOf(i));
-        HashMap hashMap = this.c;
-        if (indexOf != -1) {
-            if (z) {
-                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
-                this.e = true;
-                return;
-            }
-            return;
-        }
-        if (!this.d.isEmpty()) {
-            collection = this.d;
-        }
-        ArrayList arrayList2 = new ArrayList(collection);
-        this.d.clear();
-        this.d.add(Integer.valueOf(i));
-        int i2 = 0;
-        while (true) {
-            int size = arrayList2.size() - 1;
-            list = this.d;
-            if (i2 >= size) {
                 break;
-            }
-            list.add((Integer) arrayList2.get(i2));
-            i2++;
+            case 1:
+                fn8 fn8Var2 = an8Var.x;
+                fn8Var2.o0();
+                an8 an8Var3 = fn8Var2.X0;
+                if (an8Var3 != null) {
+                    an8Var3.a();
+                    break;
+                }
+                break;
+            case 2:
+                an8Var.x.h3.b();
+                break;
+            case 3:
+                fn8 fn8Var3 = an8Var.x;
+                q57.e0(fn8Var3.g2).S1(fn8Var3.f1);
+                fn8Var3.w1.l0(fn8Var3.f1, true, false);
+                an8 an8Var4 = fn8Var3.X0;
+                if (an8Var4 != null) {
+                    an8Var4.a();
+                    break;
+                }
+                break;
+            case 4:
+                fn8 fn8Var4 = an8Var.x;
+                fn8Var4.U0(fn8Var4.f1);
+                an8 an8Var5 = fn8Var4.X0;
+                if (an8Var5 != null) {
+                    an8Var5.a();
+                    break;
+                }
+                break;
+            case 5:
+                fn8 fn8Var5 = an8Var.x;
+                fn8Var5.U0(fn8Var5.f1);
+                an8 an8Var6 = fn8Var5.X0;
+                if (an8Var6 != null) {
+                    an8Var6.a();
+                    break;
+                }
+                break;
+            case 6:
+                fn8 fn8Var6 = an8Var.x;
+                fn8Var6.G0();
+                an8 an8Var7 = fn8Var6.X0;
+                if (an8Var7 != null) {
+                    an8Var7.a();
+                    break;
+                }
+                break;
+            case 7:
+                fn8 fn8Var7 = an8Var.x;
+                an.g(fn8Var7.s1.b());
+                fn8Var7.C0();
+                an8 an8Var8 = fn8Var7.X0;
+                if (an8Var8 != null) {
+                    an8Var8.a();
+                    break;
+                }
+                break;
+            case 8:
+                fn8 fn8Var8 = an8Var.x;
+                fn8Var8.N0(false);
+                an8 an8Var9 = fn8Var8.X0;
+                if (an8Var9 != null) {
+                    an8Var9.a();
+                    break;
+                }
+                break;
+            case 9:
+                fn8 fn8Var9 = an8Var.x;
+                en8 en8Var = fn8Var9.s1;
+                en8Var.a.translated = false;
+                ypb ypbVar = kq7.w1(fn8Var9.g2).S1().k;
+                TL_stories.StoryItem storyItem = en8Var.a;
+                ypbVar.k(storyItem.dialogId, storyItem);
+                fn8Var9.Z();
+                fn8Var9.W0(false);
+                an8 an8Var10 = fn8Var9.X0;
+                if (an8Var10 != null) {
+                    an8Var10.a();
+                    break;
+                }
+                break;
+            case 10:
+                fn8 fn8Var10 = an8Var.x;
+                en8 en8Var2 = fn8Var10.s1;
+                en8Var2.a.translated = true;
+                fn8Var10.Z();
+                bn8 bn8Var = fn8Var10.u1;
+                if (bn8Var != null) {
+                    ewb ewbVar = ((vvb) bn8Var).d;
+                    ewbVar.c1 = true;
+                    ewbVar.U();
+                }
+                ypb ypbVar2 = kq7.w1(fn8Var10.g2).S1().k;
+                TL_stories.StoryItem storyItem2 = en8Var2.a;
+                ypbVar2.k(storyItem2.dialogId, storyItem2);
+                long currentTimeMillis = System.currentTimeMillis();
+                rm8 rm8Var = new rm8(an8Var, (byte) 0);
+                l9e l9eVar = kq7.w1(fn8Var10.g2).o4;
+                TL_stories.StoryItem storyItem3 = en8Var2.a;
+                hv hvVar = new hv(rm8Var, currentTimeMillis, (byte) 25);
+                HashSet hashSet = l9eVar.P;
+                if (storyItem3 != null) {
+                    j9e j9eVar = new j9e();
+                    String D0 = a8e.D0();
+                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, D0)) {
+                        hvVar.run();
+                    } else if (hashSet.contains(j9eVar)) {
+                        hvVar.run();
+                    } else {
+                        hashSet.add(j9eVar);
+                        ecd ecdVar = new ecd();
+                        ecdVar.flags |= 2;
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        tL_textWithEntities.text = storyItem3.caption;
+                        tL_textWithEntities.entities = storyItem3.entities;
+                        ecdVar.text.add(tL_textWithEntities);
+                        ecdVar.to_lang = l9e.F(D0);
+                        l9eVar.getConnectionsManager().sendRequest(ecdVar, new hq0((Object) l9eVar, (Object) storyItem3, (Object) D0, (Object) j9eVar, (Object) hvVar, (Object) tL_textWithEntities, (byte) 7));
+                    }
+                }
+                fn8Var10.W0(false);
+                fn8Var10.L2 = true;
+                fn8Var10.o0.E(true);
+                an8 an8Var11 = fn8Var10.X0;
+                if (an8Var11 != null) {
+                    an8Var11.a();
+                    break;
+                }
+                break;
+            case 11:
+                fn8 fn8Var11 = an8Var.x;
+                fn8Var11.G0();
+                an8 an8Var12 = fn8Var11.X0;
+                if (an8Var12 != null) {
+                    an8Var12.a();
+                    break;
+                }
+                break;
+            case 12:
+                fn8 fn8Var12 = an8Var.x;
+                an.g(fn8Var12.s1.b());
+                fn8Var12.C0();
+                an8 an8Var13 = fn8Var12.X0;
+                if (an8Var13 != null) {
+                    an8Var13.a();
+                    break;
+                }
+                break;
+            case 13:
+                fn8 fn8Var13 = an8Var.x;
+                fn8Var13.N0(false);
+                an8 an8Var14 = fn8Var13.X0;
+                if (an8Var14 != null) {
+                    an8Var14.a();
+                    break;
+                }
+                break;
+            case 14:
+                ym6 ym6Var = ym6.Q;
+                if (ym6Var != null) {
+                    ym6Var.H();
+                }
+                an8 an8Var15 = an8Var.x.X0;
+                if (an8Var15 != null) {
+                    an8Var15.a();
+                    break;
+                }
+                break;
+            default:
+                an8Var.x.i3.b();
+                break;
         }
-        int size2 = list.size();
-        List list2 = m;
-        int size3 = list2.size();
-        List list3 = this.d;
-        if (size2 < size3) {
-            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
-                this.d.add((Integer) list2.get(size4));
-            }
-        } else if (list3.size() > list2.size()) {
-            this.d = this.d.subList(0, list2.size());
-        }
-        if (z) {
-            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
-            this.e = true;
-        }
-    }
-
-    public final void i(int i, boolean z) {
-        this.f = i;
-        if (z) {
-            this.a.edit().putInt("brush", i).apply();
-        }
-        Integer num = (Integer) this.c.get(Integer.valueOf(i));
-        if (num != null) {
-            h(num.intValue(), false);
-            g();
-        }
-    }
-
-    public final void j(float f) {
-        this.i = f;
-        this.a.edit().putFloat("weight", f).apply();
-    }
-
-    public final void k(String str, float f) {
-        this.a.edit().putFloat("weight_" + str, f).apply();
     }
 }

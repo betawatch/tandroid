@@ -1,32 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class vs7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final ts7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
+import java.util.ArrayList;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vs7(long j, String str, String str2, ts7 ts7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = ts7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class vs7 {
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public h3c d;
+    public h3c e;
+    public long f;
 }

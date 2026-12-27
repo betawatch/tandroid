@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v53 extends t53 {
-    public v53(CharSequence charSequence) {
-        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
+public abstract class v53 {
+    public final Bundle a;
+
+    public v53(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = bundle;
     }
 }

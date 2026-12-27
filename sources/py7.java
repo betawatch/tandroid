@@ -1,25 +1,108 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.View;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class py7 extends View.BaseSavedState {
-    public static final Parcelable.Creator<py7> CREATOR = new ha7((byte) 4);
-    public int a;
+public abstract class py7 {
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public gl2 c;
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" scrollPosition=");
-        return bxb.j(sb, this.a, "}");
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(py7.class.getName());
     }
 
-    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.a);
+    public static String a(String str) {
+        try {
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
+        }
+    }
+
+    public static ny7 b(int i, String str, String str2) {
+        byte[] bArr;
+        iy7 iy7Var = new iy7(str);
+        if (str2 == null) {
+            return new ny7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
+        }
+        String str3 = iy7Var.b;
+        try {
+            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
+                iy7Var = new iy7(str + "; charset=UTF-8");
+            }
+            String str4 = iy7Var.b;
+            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
+        }
+        return new ny7(i, iy7Var.a, new ByteArrayInputStream(bArr), bArr.length);
+    }
+
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else {
+                    if (!(obj instanceof ServerSocket)) {
+                        throw new IllegalArgumentException("Unknown object to close");
+                    }
+                    ((ServerSocket) obj).close();
+                }
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
+            }
+        }
+    }
+
+    public static boolean f(ny7 ny7Var) {
+        String str = ny7Var.b;
+        if (str != null) {
+            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
+        }
+        return false;
+    }
+
+    public abstract ny7 d(ly7 ly7Var);
+
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        q6 q6Var = new q6(this);
+        Thread thread = new Thread(q6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!q6Var.b && ((IOException) q6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
+            }
+        }
+        IOException iOException = (IOException) q6Var.c;
+        if (iOException != null) {
+            throw iOException;
+        }
     }
 }

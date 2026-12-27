@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class h1f implements k68 {
-    public static final h1f a = new h1f();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class h1f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k1f b;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
+    public /* synthetic */ h1f(k1f k1fVar, byte b) {
+        this.a = b;
+        this.b = k1fVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k1f k1fVar = this.b;
+        switch (b) {
+            case 0:
+                k1fVar.h0 = null;
+                break;
+            default:
+                k1fVar.getClass();
+                x51.b0(k1fVar).N(qo6.M0(2131745423, null), qo6.M0(2131751028, null)).j();
+                break;
         }
-        throw null;
     }
 }

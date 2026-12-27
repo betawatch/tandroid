@@ -1,90 +1,56 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import java.util.ArrayList;
-import java.util.Locale;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class so {
-    public static final ro h = new ro("progress", (byte) 0);
-    public final TextPaint c;
-    public ObjectAnimator d;
-    public final dg2 g;
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public float e = 0.0f;
-    public int f = 1;
+public final class so extends kt4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public so(dg2 dg2Var, TextPaint textPaint) {
-        this.c = textPaint;
-        this.g = dg2Var;
+    public /* synthetic */ so(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int a() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        float f = 0.0f;
-        for (int i = 0; i < size; i++) {
-            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
-        }
-        return (int) Math.ceil(f);
-    }
-
-    public final void b(int i, boolean z) {
-        float f;
-        ArrayList arrayList;
-        int i2 = this.f;
-        ArrayList arrayList2 = this.a;
-        if (i2 != i || arrayList2.isEmpty()) {
-            ObjectAnimator objectAnimator = this.d;
-            if (objectAnimator != null) {
-                objectAnimator.cancel();
-                this.d = null;
-            }
-            ArrayList arrayList3 = this.b;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            arrayList2.clear();
-            Locale locale = Locale.US;
-            String valueOf = String.valueOf(this.f);
-            String valueOf2 = String.valueOf(i);
-            boolean z2 = i > this.f;
-            this.f = i;
-            float f2 = 0.0f;
-            this.e = 0.0f;
-            int i3 = 0;
-            while (i3 < valueOf2.length()) {
-                int i4 = i3 + 1;
-                String substring = valueOf2.substring(i3, i4);
-                String substring2 = (arrayList3.isEmpty() || i3 >= valueOf.length()) ? null : valueOf.substring(i3, i4);
-                if (substring2 == null || !substring2.equals(substring)) {
-                    f = f2;
-                    arrayList = arrayList3;
-                    arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(r14.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
-                } else {
-                    arrayList2.add((StaticLayout) arrayList3.get(i3));
-                    arrayList3.set(i3, null);
-                    f = f2;
-                    arrayList = arrayList3;
+    @Override // kt4
+    public final float a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).a2;
+                if (intValue < arrayList.size()) {
+                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
                 }
-                f2 = f;
-                i3 = i4;
-                arrayList3 = arrayList;
-            }
-            float f3 = f2;
-            ArrayList arrayList4 = arrayList3;
-            if (z && !arrayList4.isEmpty()) {
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, z2 ? -1.0f : 1.0f, f3);
-                this.d = ofFloat;
-                ofFloat.setDuration(150L);
-                this.d.addListener(new g0(this, (byte) 9));
-                this.d.start();
-            }
-            this.g.invalidate();
+                return 0.0f;
+            default:
+                return ((mt4) obj2).a;
+        }
+    }
+
+    @Override // kt4
+    public final void b(Object obj, float f) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
+                ArrayList arrayList = animatedPhoneNumberEditText.a2;
+                if (intValue < arrayList.size()) {
+                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
+                    animatedPhoneNumberEditText.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((mt4) obj2).a = f;
+                break;
         }
     }
 }

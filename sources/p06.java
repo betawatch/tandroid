@@ -1,83 +1,31 @@
 // default package
 
-import java.io.OutputStream;
-import java.util.Arrays;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class p06 extends OutputStream {
-    public byte[] a;
-    public int b;
+public final class p06 extends n3 implements Serializable {
+    public final Object b;
+    public final Object c;
 
-    public p06(int i) {
-        this.a = new byte[i];
+    public p06(Object obj, Object obj2) {
+        super((byte) 0, false);
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void a(int i) {
-        byte[] bArr = this.a;
-        if (i - bArr.length > 0) {
-            int length = bArr.length << 1;
-            if (length - i < 0) {
-                length = i;
-            }
-            if (length - 2147483639 > 0) {
-                if (i < 0) {
-                    throw new OutOfMemoryError();
-                }
-                length = i > 2147483639 ? Integer.MAX_VALUE : 2147483639;
-            }
-            this.a = Arrays.copyOf(bArr, length);
-        }
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
     }
 
-    public final synchronized void b() {
-        this.b = 0;
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
     }
 
-    public final void d(int i) {
-        a(this.b + 4);
-        byte[] bArr = this.a;
-        int i2 = this.b;
-        bArr[i2] = (byte) (i >>> 24);
-        bArr[i2 + 1] = (byte) (i >>> 16);
-        bArr[i2 + 2] = (byte) (i >>> 8);
-        bArr[i2 + 3] = (byte) i;
-        this.b = i2 + 4;
-    }
-
-    public final void e(long j) {
-        a(this.b + 8);
-        byte[] bArr = this.a;
-        int i = this.b;
-        bArr[i] = (byte) (j >>> 56);
-        bArr[i + 1] = (byte) (j >>> 48);
-        bArr[i + 2] = (byte) (j >>> 40);
-        bArr[i + 3] = (byte) (j >>> 32);
-        bArr[i + 4] = (byte) (j >>> 24);
-        bArr[i + 5] = (byte) (j >>> 16);
-        bArr[i + 6] = (byte) (j >>> 8);
-        bArr[i + 7] = (byte) j;
-        this.b = i + 8;
-    }
-
-    @Override // java.io.OutputStream
-    public final synchronized void write(byte[] bArr, int i, int i2) {
-        if (i >= 0) {
-            if (i <= bArr.length && i2 >= 0 && (i + i2) - bArr.length <= 0) {
-                a(this.b + i2);
-                System.arraycopy(bArr, i, this.a, this.b, i2);
-                this.b += i2;
-            }
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override // java.io.OutputStream
-    public final synchronized void write(int i) {
-        a(this.b + 1);
-        byte[] bArr = this.a;
-        int i2 = this.b;
-        bArr[i2] = (byte) i;
-        this.b = i2 + 1;
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,126 +1,110 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class f1c extends x1 {
-    public final ArrayList c;
-    public final ArrayList d;
-    public final e1c a = new e1c();
-    public final ArrayList b = new ArrayList();
-    public boolean e = true;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class f1c extends ViewGroup {
+    public final LaunchActivity a;
+    public final Rect b;
+    public View c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public f1c(ArrayList arrayList, ArrayList arrayList2) {
-        this.c = arrayList;
-        this.d = arrayList2;
+    public f1c(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.b = new Rect();
+        this.a = launchActivity;
+        setWillNotDraw(false);
     }
 
-    public static ArrayList i(CharSequence charSequence) {
-        String trim = charSequence.toString().trim();
-        if (trim.startsWith("|")) {
-            trim = trim.substring(1);
+    public final void a(View view, Rect rect) {
+        View view2 = this.c;
+        if (view2 != null && view2 != view) {
+            removeView(view2);
         }
-        ArrayList arrayList = new ArrayList();
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (i < trim.length()) {
-            char charAt = trim.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (i2 >= trim.length() || trim.charAt(i2) != '|') {
-                    sb.append('\\');
-                } else {
-                    sb.append('|');
-                    i = i2;
-                }
-            } else if (charAt != '|') {
-                sb.append(charAt);
-            } else {
-                arrayList.add(sb.toString());
-                sb.setLength(0);
-            }
-            i++;
-        }
-        if (sb.length() > 0) {
-            arrayList.add(sb.toString());
-        }
-        return arrayList;
-    }
-
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        if (this.e) {
-            this.e = false;
+        this.c = view;
+        Rect rect2 = this.b;
+        if (rect != null) {
+            rect2.set(rect);
         } else {
-            this.b.add(charSequence);
+            rect2.setEmpty();
         }
+        if (view != null && view.getParent() != this) {
+            an.F2(view);
+            addView(view);
+        }
+        requestLayout();
+        invalidate();
     }
 
-    @Override // x1
-    public final hn0 e() {
-        return this.a;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null || !this.f) {
+            return;
+        }
+        canvas.drawColor(-16777216);
     }
 
-    @Override // x1
-    public final void g(d26 d26Var) {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        int size = arrayList2.size();
-        p1c p1cVar = new p1c();
-        e1c e1cVar = this.a;
-        e1cVar.b(p1cVar);
-        iw6 g2cVar = new g2c();
-        p1cVar.b(g2cVar);
-        int i = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i >= size) {
-                break;
-            }
-            String str = (String) arrayList2.get(i);
-            n1c n1cVar = new n1c();
-            if (i < arrayList.size()) {
-                n1cVar.h = (l1c) arrayList.get(i);
-            }
-            d26Var.a(str.trim(), n1cVar);
-            n1cVar.g = true;
-            g2cVar.b(n1cVar);
-            i++;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.c == null) {
+            return;
         }
-        ArrayList arrayList3 = this.b;
-        int size2 = arrayList3.size();
-        iw6 iw6Var = null;
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList3.get(i2);
-            i2++;
-            ArrayList i3 = i((CharSequence) obj);
-            iw6 g2cVar2 = new g2c();
-            int i4 = 0;
-            while (i4 < size) {
-                String str2 = i4 < i3.size() ? (String) i3.get(i4) : "";
-                n1c n1cVar2 = new n1c();
-                if (i4 < arrayList.size()) {
-                    n1cVar2.h = (l1c) arrayList.get(i4);
+        if (!this.f) {
+            Rect rect = this.b;
+            if (!rect.isEmpty()) {
+                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
+                return;
+            }
+        }
+        this.c.layout(0, 0, i3 - i, i4 - i2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        if (!an.J1(this.a)) {
+            this.d = size;
+            this.e = size2;
+        } else if (size < this.d || size2 < this.e) {
+            z = true;
+            this.f = z;
+            setMeasuredDimension(size, size2);
+            if (this.c == null) {
+                boolean z2 = this.f;
+                Rect rect = this.b;
+                boolean z3 = z2 || rect.isEmpty();
+                View view = this.c;
+                if (!z3) {
+                    size = rect.width();
                 }
-                d26Var.a(str2.trim(), n1cVar2);
-                g2cVar2.b(n1cVar2);
-                i4++;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+                if (!z3) {
+                    size2 = rect.height();
+                }
+                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                return;
             }
-            if (iw6Var == null) {
-                iw6Var = new g1c();
-                e1cVar.b(iw6Var);
-            }
-            iw6Var.b(g2cVar2);
+            return;
         }
-    }
-
-    @Override // x1
-    public final fp2 h(gw3 gw3Var) {
-        if (gw3Var.a.toString().contains("|")) {
-            return fp2.a(gw3Var.b);
+        z = false;
+        this.f = z;
+        setMeasuredDimension(size, size2);
+        if (this.c == null) {
         }
-        return null;
     }
 }

@@ -1,86 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class di0 extends ViewGroup {
-    public boolean a;
-    public bi0 b;
-    public int c;
-    public o1 d;
+public final class di0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gi0 b;
 
-    public di0(Context context) {
-        super(context);
-        this.a = false;
-        this.b = null;
-        this.c = 0;
-        this.d = null;
-        setWillNotDraw(false);
-        setFocusable(true);
-        setHapticFeedbackEnabled(true);
+    public /* synthetic */ di0(gi0 gi0Var, byte b) {
+        this.a = b;
+        this.b = gi0Var;
     }
 
-    public static float m(Drawable drawable, float f, float f2, float f3) {
-        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
-        return intrinsicWidth;
-    }
-
-    public static void o(int i, int i2, Drawable drawable) {
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
-    }
-
-    public static void p(Drawable drawable, float f, float f2) {
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
-    }
-
-    public int getBoundsLeft() {
-        return 0;
-    }
-
-    public int getBoundsRight() {
-        return getWidth();
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    public final void k() {
-        this.a = false;
-        bi0 bi0Var = this.b;
-        if (bi0Var != null) {
-            removeCallbacks(bi0Var);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gi0 gi0Var = this.b;
+        switch (b) {
+            case 0:
+                gi0Var.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gi0Var.L = true;
+                gi0Var.invalidate();
+                break;
+            case 1:
+                gi0Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gi0Var.L = true;
+                gi0Var.invalidate();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gi0Var.z0 = floatValue;
+                gi0Var.x0.setAlpha(floatValue);
+                gi0Var.invalidate();
+                break;
         }
-        o1 o1Var = this.d;
-        if (o1Var != null) {
-            removeCallbacks(o1Var);
-        }
-    }
-
-    public boolean l() {
-        return true;
-    }
-
-    public final void q() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        o1 o1Var = this.d;
-        if (o1Var == null) {
-            o1Var = new o1(this, (byte) 8);
-            this.d = o1Var;
-        }
-        postDelayed(o1Var, ViewConfiguration.getTapTimeout());
     }
 }

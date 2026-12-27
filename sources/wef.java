@@ -1,116 +1,26 @@
 // default package
 
-import android.app.ActionBar;
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class wef {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+public final class wef extends c4 {
+    public static final Parcelable.Creator<wef> CREATOR = new bdf((byte) 11);
+    public final int a;
+    public final lff b;
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:62:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(na6 na6Var, View view, Window.Callback callback, KeyEvent keyEvent) {
-        DialogInterface.OnKeyListener onKeyListener;
-        Window window;
-        boolean z = false;
-        if (na6Var != null) {
-            if (Build.VERSION.SDK_INT >= 28) {
-                return na6Var.i(keyEvent);
-            }
-            if (callback instanceof Activity) {
-                Activity activity = (Activity) callback;
-                activity.onUserInteraction();
-                Window window2 = activity.getWindow();
-                if (window2.hasFeature(8)) {
-                    ActionBar actionBar = activity.getActionBar();
-                    if (keyEvent.getKeyCode() == 82 && actionBar != null) {
-                        if (!a) {
-                            try {
-                                b = actionBar.getClass().getMethod("onMenuKeyEvent", KeyEvent.class);
-                            } catch (NoSuchMethodException unused) {
-                            }
-                            a = true;
-                        }
-                        Method method = b;
-                        if (method != null) {
-                            try {
-                                Object invoke = method.invoke(actionBar, keyEvent);
-                                if (invoke != null) {
-                                    z = ((Boolean) invoke).booleanValue();
-                                }
-                            } catch (IllegalAccessException | InvocationTargetException unused2) {
-                            }
-                        }
-                        if (z) {
-                            return true;
-                        }
-                    }
-                }
-                if (window2.superDispatchKeyEvent(keyEvent)) {
-                    return true;
-                }
-                View decorView = window2.getDecorView();
-                if (b3d.c(decorView, keyEvent)) {
-                    return true;
-                }
-                return keyEvent.dispatch(activity, decorView != null ? decorView.getKeyDispatcherState() : null, activity);
-            }
-            if (callback instanceof Dialog) {
-                Dialog dialog = (Dialog) callback;
-                if (!c) {
-                    try {
-                        Field declaredField = Dialog.class.getDeclaredField("mOnKeyListener");
-                        d = declaredField;
-                        declaredField.setAccessible(true);
-                    } catch (NoSuchFieldException unused3) {
-                    }
-                    c = true;
-                }
-                Field field = d;
-                if (field != null) {
-                    try {
-                        onKeyListener = (DialogInterface.OnKeyListener) field.get(dialog);
-                    } catch (IllegalAccessException unused4) {
-                    }
-                    if (onKeyListener == null && onKeyListener.onKey(dialog, keyEvent.getKeyCode(), keyEvent)) {
-                        return true;
-                    }
-                    window = dialog.getWindow();
-                    if (!window.superDispatchKeyEvent(keyEvent)) {
-                        return true;
-                    }
-                    View decorView2 = window.getDecorView();
-                    if (b3d.c(decorView2, keyEvent)) {
-                        return true;
-                    }
-                    return keyEvent.dispatch(dialog, decorView2 != null ? decorView2.getKeyDispatcherState() : null, dialog);
-                }
-                onKeyListener = null;
-                if (onKeyListener == null) {
-                }
-                window = dialog.getWindow();
-                if (!window.superDispatchKeyEvent(keyEvent)) {
-                }
-            } else if ((view != null && b3d.c(view, keyEvent)) || na6Var.i(keyEvent)) {
-                return true;
-            }
-        }
-        return false;
+    public wef(int i, lff lffVar) {
+        this.a = i;
+        this.b = lffVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.k(parcel, 2, this.b, i);
+        g6h.s(parcel, r);
     }
 }

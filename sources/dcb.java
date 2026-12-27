@@ -1,112 +1,114 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class dcb extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final io d;
-    private final Path e;
-    public final pib f;
-    public int g;
-    public int h;
+public final /* synthetic */ class dcb implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ geb b;
 
-    public dcb() {
-        Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new io(1.0f, new gab((Object) this, (byte) 3), 0L, 420L, k93.h);
-        this.e = new Path();
-        this.f = new pib(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(cn.O(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(cn.O(0.6666667f));
+    public /* synthetic */ dcb(geb gebVar, byte b) {
+        this.a = b;
+        this.b = gebVar;
     }
 
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final geb gebVar = this.b;
+        switch (b) {
+            case 0:
+                gebVar.getClass();
+                final byte b2 = 0;
+                an.h3(new Runnable() { // from class: xab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        geb gebVar2 = gebVar;
+                        switch (b3) {
+                            case 0:
+                                gebVar2.v3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    q51 Z = gebVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    kq7.w1(gebVar2.a).q4(paymentForm.users, false);
+                                    gebVar2.w3 = paymentForm;
+                                    gebVar2.e2();
+                                    break;
+                                }
+                            default:
+                                mab mabVar = gebVar2.y3;
+                                gebVar2.v3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    q51 Z2 = gebVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    kq7.w1(gebVar2.a).q4(paymentForm2.users, false);
+                                    gebVar2.w3 = paymentForm2;
+                                    an.r(mabVar);
+                                    an.h3(mabVar);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                an.h3(new Runnable() { // from class: xab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        geb gebVar2 = gebVar;
+                        switch (b32) {
+                            case 0:
+                                gebVar2.v3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    q51 Z = gebVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    kq7.w1(gebVar2.a).q4(paymentForm.users, false);
+                                    gebVar2.w3 = paymentForm;
+                                    gebVar2.e2();
+                                    break;
+                                }
+                            default:
+                                mab mabVar = gebVar2.y3;
+                                gebVar2.v3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    q51 Z2 = gebVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    kq7.w1(gebVar2.a).q4(paymentForm2.users, false);
+                                    gebVar2.w3 = paymentForm2;
+                                    an.r(mabVar);
+                                    an.h3(mabVar);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.f(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        cn.P.set(getBounds());
-        float M = cn.M(24.0f);
-        int i = 0;
-        float f = this.d.f(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i >= linearGradientArr.length) {
-                this.e.rewind();
-                Path path = this.e;
-                RectF rectF = cn.P;
-                path.addRoundRect(rectF, M, M, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.e);
-                pib pibVar = this.f;
-                pibVar.g(rectF);
-                pibVar.h = 30.0f;
-                pibVar.d();
-                pibVar.a(canvas, d7c.q1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                cn.Q(canvas, rectF, M);
-                return;
-            }
-            if (linearGradientArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.5d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.c;
-                    matrix.reset();
-                    RectF rectF2 = cn.P;
-                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
-                    linearGradientArr[i].setLocalMatrix(matrix);
-                    LinearGradient linearGradient = linearGradientArr[i];
-                    Paint paint = this.a;
-                    paint.setShader(linearGradient);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF2, M, M, paint);
-                }
-            }
-            i++;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

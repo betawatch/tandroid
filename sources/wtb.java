@@ -1,47 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class wtb extends AnimatorListenerAdapter {
+public final /* synthetic */ class wtb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uub b;
+    public final /* synthetic */ lvb b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ wtb(uub uubVar, byte b) {
+    public /* synthetic */ wtb(lvb lvbVar, boolean z, byte b) {
         this.a = b;
-        this.b = uubVar;
+        this.b = lvbVar;
+        this.c = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        uub uubVar = this.b;
+        boolean z = this.c;
+        lvb lvbVar = this.b;
         switch (b) {
             case 0:
-                uubVar.n2 = null;
-                uubVar.r.setTranslationY(0.0f);
-                uubVar.r.b(0.0f);
+                lvbVar.V = null;
+                lvbVar.e = false;
+                lvbVar.p(z);
                 break;
             case 1:
-                uubVar.n.removeView(uubVar.Q0);
-                uubVar.Q0 = null;
-                uubVar.r2 = null;
-                uubVar.t2 = null;
-                uubVar.g1.P.b(uubVar.j0 != 1);
+                lvbVar.d(z);
                 break;
             default:
-                eub eubVar = uubVar.H2;
-                if (eubVar != null) {
-                    if (eubVar.getParent() != null) {
-                        ((ViewGroup) uubVar.H2.getParent()).removeView(uubVar.H2);
-                    }
-                    uubVar.H2 = null;
+                if (!z) {
+                    lvbVar.N0.b(false, false);
+                    break;
                 }
-                uubVar.J2 = null;
-                super.onAnimationEnd(animator);
                 break;
         }
     }

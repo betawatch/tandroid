@@ -1,31 +1,42 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface z6c {
-    boolean a();
+public final class z6c extends TLObject {
+    public String city;
+    public String country_iso2;
+    public String post_code;
+    public String state;
+    public String street_line1;
+    public String street_line2;
 
-    ColorFilter b();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "postAddress";
+    }
 
-    Paint c(String str);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.street_line1 = inputSerializedData.readString(z);
+        this.street_line2 = inputSerializedData.readString(z);
+        this.city = inputSerializedData.readString(z);
+        this.state = inputSerializedData.readString(z);
+        this.country_iso2 = inputSerializedData.readString(z);
+        this.post_code = inputSerializedData.readString(z);
+    }
 
-    mqa d();
-
-    boolean e();
-
-    int f(int i);
-
-    boolean g();
-
-    Drawable getDrawable(String str);
-
-    int h(int i);
-
-    void i(int i, int i2);
-
-    int j(int i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(512535275);
+        outputSerializedData.writeString(this.street_line1);
+        outputSerializedData.writeString(this.street_line2);
+        outputSerializedData.writeString(this.city);
+        outputSerializedData.writeString(this.state);
+        outputSerializedData.writeString(this.country_iso2);
+        outputSerializedData.writeString(this.post_code);
+    }
 }

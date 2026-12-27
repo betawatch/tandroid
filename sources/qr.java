@@ -1,31 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.RatingBar;
+import android.widget.SeekBar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class qr extends RatingBar {
-    public final zl2 a;
+public class qr extends SeekBar {
+    public final rr a;
 
     public qr(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.ratingBarStyle);
-        lac.a(getContext(), this);
-        zl2 zl2Var = new zl2((Object) this, (byte) 1);
-        this.a = zl2Var;
-        zl2Var.V(attributeSet, R.attr.ratingBarStyle);
+        super(context, attributeSet, R.attr.seekBarStyle);
+        yud.a(getContext(), this);
+        rr rrVar = new rr(this);
+        this.a = rrVar;
+        rrVar.W(attributeSet, R.attr.seekBarStyle);
     }
 
-    @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        rr rrVar = this.a;
+        qr qrVar = rrVar.r;
+        Drawable drawable = rrVar.s;
+        if (drawable != null && drawable.isStateful() && drawable.setState(qrVar.getDrawableState())) {
+            qrVar.invalidateDrawable(drawable);
         }
+    }
+
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.a.s;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
+
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final synchronized void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.i0(canvas);
     }
 }

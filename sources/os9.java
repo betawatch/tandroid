@@ -1,20 +1,10 @@
 // default package
 
-import android.os.Process;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class os9 extends Thread {
-    public final byte a;
-
-    public os9(Runnable runnable) {
-        super(runnable, "fonts-androidx");
-        this.a = (byte) 10;
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Process.setThreadPriority(this.a);
-        super.run();
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class os9 extends d01 {
+    public ns9 k1;
+    public EditTextBoldCursor l1;
 }

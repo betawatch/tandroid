@@ -1,21 +1,113 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import j$.util.DesugarCollections;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class c19 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class c19 extends c45 {
+    private static final c19 DEFAULT_INSTANCE;
+    private static volatile ve8 PARSER = null;
+    public static final int PREFERENCES_FIELD_NUMBER = 1;
+    private ox6 preferences_ = ox6.b;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    static {
+        c19 c19Var = new c19();
+        DEFAULT_INSTANCE = c19Var;
+        c45.j(c19.class, c19Var);
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static a19 n() {
+        return (a19) ((a45) DEFAULT_INSTANCE.c(5));
+    }
+
+    public static c19 o(FileInputStream fileInputStream) {
+        c19 c19Var = DEFAULT_INSTANCE;
+        dp2 dp2Var = new dp2(fileInputStream);
+        bf4 a = bf4.a();
+        c45 i = c19Var.i();
+        try {
+            ce9 ce9Var = ce9.c;
+            ce9Var.getClass();
+            bca a2 = ce9Var.a(i.getClass());
+            uh0 uh0Var = dp2Var.b;
+            if (uh0Var == null) {
+                uh0Var = new uh0(dp2Var);
+            }
+            a2.i(i, uh0Var, a);
+            a2.c(i);
+            if (c45.f(i, true)) {
+                return (c19) i;
+            }
+            throw new r46(new qde().getMessage());
+        } catch (IOException e) {
+            if (e.getCause() instanceof r46) {
+                throw ((r46) e.getCause());
+            }
+            throw new r46(e.getMessage(), e);
+        } catch (qde e2) {
+            throw new r46(e2.getMessage());
+        } catch (RuntimeException e3) {
+            if (e3.getCause() instanceof r46) {
+                throw ((r46) e3.getCause());
+            }
+            throw e3;
+        } catch (r46 e4) {
+            if (e4.a) {
+                throw new r46(e4.getMessage(), e4);
+            }
+            throw e4;
+        }
+    }
+
+    @Override // c45
+    public final Object c(int i) {
+        ve8 ve8Var;
+        switch (g19.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new lk9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u00012", new Object[]{"preferences_", b19.a});
+            case 3:
+                return new c19();
+            case 4:
+                return new a19(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                ve8 ve8Var2 = PARSER;
+                if (ve8Var2 != null) {
+                    return ve8Var2;
+                }
+                synchronized (c19.class) {
+                    ve8Var = PARSER;
+                    if (ve8Var == null) {
+                        ve8Var = new b45();
+                        PARSER = ve8Var;
+                    }
+                }
+                return ve8Var;
+            default:
+                yaf.a();
+                return null;
+        }
+    }
+
+    public final Map l() {
+        return DesugarCollections.unmodifiableMap(this.preferences_);
+    }
+
+    public final ox6 m() {
+        ox6 ox6Var = this.preferences_;
+        if (ox6Var.a) {
+            return ox6Var;
+        }
+        ox6 c = ox6Var.c();
+        this.preferences_ = c;
+        return c;
     }
 }

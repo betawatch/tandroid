@@ -1,37 +1,54 @@
 // default package
 
-import android.os.Handler;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class w49 implements noe {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ y49 c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class w49 implements kg6 {
-    public static final w49 r = new w49();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final mg6 f = new mg6(this);
-    public final uo8 h = new uo8(this, 26);
-    public final ap8 n = new ap8(this, 5);
+    public w49(y49 y49Var) {
+        this.c = y49Var;
+    }
 
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(ag6.ON_RESUME);
-                this.c = false;
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // noe
+    public final void a(int i) {
+        int i2 = this.a;
+        y49 y49Var = this.c;
+        ?? r2 = y49Var.H;
+        if (i2 == 0) {
+            if (i <= r2) {
+                y49Var.n = (byte) 1;
             } else {
-                Handler handler = this.e;
-                handler.getClass();
-                handler.removeCallbacks(this.h);
+                y49Var.n = (byte) 2;
             }
+            y49Var.b();
+            return;
+        }
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
         }
     }
 
-    @Override // kg6
-    public final mg6 m() {
-        return this.f;
+    @Override // noe
+    public final void b(float f, int i, int i2) {
+        y49 y49Var = this.c;
+        y49Var.y = i;
+        y49Var.x = f;
+        y49Var.d();
+    }
+
+    @Override // noe
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            y49 y49Var = this.c;
+            y49Var.n = b;
+            y49Var.b();
+        }
     }
 }

@@ -1,41 +1,19 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class qyd {
-    public final Context a;
-    public final String b;
-    public final gxd c;
-    public final og1 d;
-    public final y3e e;
+public enum qyd extends u0e {
+    public qyd() {
+        super("ScriptDataEscapeStart", 19);
+    }
 
-    public qyd(Context context, og1 og1Var, y3e y3eVar) {
-        String h;
-        boolean isEmpty = DesugarCollections.unmodifiableList(og1Var.b).isEmpty();
-        String str = og1Var.a;
-        if (isEmpty) {
-            h = qie.a(str);
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        if (!in1Var.m('-')) {
+            eydVar.c = u0e.f;
         } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(og1Var.b);
-            if (str == null) {
-                to6.k("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                to6.k("namespaces cannot be null");
-                throw null;
-            }
-            h = f5b.h(new f5b(str, unmodifiableList));
+            eydVar.f('-');
+            eydVar.a(u0e.N);
         }
-        this.c = new gxd(this);
-        this.a = context.getApplicationContext();
-        rjf.f(h);
-        this.b = h;
-        this.d = og1Var;
-        this.e = y3eVar;
     }
 }

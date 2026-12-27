@@ -1,116 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.os.Process;
-import android.util.Log;
-import java.util.LinkedHashSet;
-import java.util.List;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class a86 {
-    public static final /* synthetic */ ea6[] d;
-    public final String a;
-    public final ThreadLocal b;
-    public final zz8 c;
+public final class a86 extends CancellationException {
+    public final transient z76 a;
 
-    static {
-        zc9 zc9Var = new zc9(uc1.NO_RECEIVER, a86.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
-        ip9.a.getClass();
-        d = new ea6[]{zc9Var};
-    }
-
-    public a86(Context context, String str) {
-        zz8 zz8Var;
-        context.getClass();
-        this.a = str;
-        this.b = new ThreadLocal();
-        final byte b = 0;
-        ef9 ef9Var = new ef9(new a15(this) { // from class: x76
-            public final /* synthetic */ a86 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // a15
-            public final Object invoke(Object obj) {
-                byte b2 = b;
-                a86 a86Var = this.b;
-                switch (b2) {
-                    case 0:
-                        v23 v23Var = (v23) obj;
-                        v23Var.getClass();
-                        Log.w(ip9.a(a86.class).b(), "CorruptionException in " + a86Var.a + " DataStore running in process " + Process.myPid(), v23Var);
-                        return new cx7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = a86Var.a;
-                        LinkedHashSet linkedHashSet = k1b.a;
-                        linkedHashSet.getClass();
-                        return iq2.a(new i1b(context2, str2, l1b.a, new zc3(linkedHashSet, null, (byte) 3), new j1b(3, null)));
-                }
-            }
-        }, (byte) 4);
-        final byte b2 = 1;
-        a15 a15Var = new a15(this) { // from class: x76
-            public final /* synthetic */ a86 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // a15
-            public final Object invoke(Object obj) {
-                byte b22 = b2;
-                a86 a86Var = this.b;
-                switch (b22) {
-                    case 0:
-                        v23 v23Var = (v23) obj;
-                        v23Var.getClass();
-                        Log.w(ip9.a(a86.class).b(), "CorruptionException in " + a86Var.a + " DataStore running in process " + Process.myPid(), v23Var);
-                        return new cx7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = a86Var.a;
-                        LinkedHashSet linkedHashSet = k1b.a;
-                        linkedHashSet.getClass();
-                        return iq2.a(new i1b(context2, str2, l1b.a, new zc3(linkedHashSet, null, (byte) 3), new j1b(3, null)));
-                }
-            }
-        };
-        ki3 ki3Var = vv3.a;
-        ih3 ih3Var = ih3.c;
-        nyb nybVar = new nyb();
-        ih3Var.getClass();
-        t13 a = q2f.a(q1f.c(ih3Var, nybVar));
-        lf6 lf6Var = new lf6(str, ef9Var, a15Var, a);
-        d[0].getClass();
-        zz8 zz8Var2 = (zz8) lf6Var.c;
-        if (zz8Var2 == null) {
-            synchronized (lf6Var.b) {
-                if (((zz8) lf6Var.c) == null) {
-                    Context applicationContext = context.getApplicationContext();
-                    applicationContext.getClass();
-                    List list = (List) a15Var.invoke(applicationContext);
-                    a09 a09Var = new a09((byte) 0, applicationContext, lf6Var);
-                    lf6Var.c = new zz8(new zz8(new rd3(new tl4(f6g.d, rl4.c, new sl4(a09Var, (byte) 2)), iq2.a(new ll1(list, null, (byte) 3)), ef9Var, a)));
-                }
-                zz8Var = (zz8) lf6Var.c;
-                zz8Var.getClass();
-            }
-            zz8Var2 = zz8Var;
+    public a86(String str, Throwable th, z76 z76Var) {
+        super(str);
+        this.a = z76Var;
+        if (th != null) {
+            initCause(th);
         }
-        this.c = zz8Var2;
     }
 
-    public final void a(a15 a15Var) {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof a86)) {
+            return false;
+        }
+        a86 a86Var = (a86) obj;
+        return i46.a(a86Var.getMessage(), getMessage()) && i46.a(a86Var.a, this.a) && i46.a(a86Var.getCause(), getCause());
     }
 
-    public final Object b(b09 b09Var, Long l) {
-        b09Var.getClass();
-        return she.a(new y76(this, b09Var, l, null, (byte) 0));
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        return hashCode + (cause != null ? cause.hashCode() : 0);
+    }
+
+    @Override // java.lang.Throwable
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

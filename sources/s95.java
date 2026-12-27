@@ -1,33 +1,52 @@
 // default package
 
-import android.opengl.GLES20;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class s95 {
-    public static final s95 e = new s95(-1, -1, -1, -1);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class s95 implements wa5, fa5 {
     public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public final /* synthetic */ t95 b;
 
-    public s95(int i, int i2, int i3, int i4) {
+    public s95(t95 t95Var, int i) {
+        this.b = t95Var;
         this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
     }
 
-    public final void a() {
-        int i = this.a;
-        if (i != -1) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            i1e.d();
-        }
-        int i2 = this.b;
-        if (i2 != -1) {
-            GLES20.glDeleteFramebuffers(1, new int[]{i2}, 0);
-            i1e.d();
-        }
+    @Override // fa5
+    public final int a() {
+        boolean e = kl4.e(this.a);
+        t95 t95Var = this.b;
+        return e ? t95Var.s : t95Var.q;
+    }
+
+    @Override // fa5
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
+    }
+
+    @Override // fa5
+    public final int f() {
+        boolean e = kl4.e(this.a);
+        t95 t95Var = this.b;
+        return e ? t95Var.n : t95Var.m;
+    }
+
+    @Override // fa5
+    public final int g() {
+        boolean e = kl4.e(this.a);
+        t95 t95Var = this.b;
+        return e ? t95Var.r : t95Var.p;
+    }
+
+    @Override // wa5
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(f, f2, f3, f4, this.a, canvas);
+    }
+
+    @Override // fa5
+    public final boolean i() {
+        return true;
     }
 }

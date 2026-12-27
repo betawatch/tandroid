@@ -1,11 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface jqc {
-    void a(int i, yd8 yd8Var);
+import org.telegram.tgnet.TLObject;
 
-    void b(kcc kccVar, tf4 tf4Var, iqc iqcVar);
-
-    void c();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class jqc extends TLObject {
 }

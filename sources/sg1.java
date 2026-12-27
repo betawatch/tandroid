@@ -1,28 +1,15 @@
 // default package
 
-import android.database.ContentObserver;
-import android.os.Handler;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class sg1 extends ContentObserver {
-    public final /* synthetic */ byte a;
+public final class sg1 {
+    public final int a;
+    public final boolean b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sg1(Handler handler, byte b) {
-        super(handler);
-        this.a = b;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        switch (this.a) {
-            case 0:
-                hq.C(hq.g());
-                break;
-            default:
-                t8g.e.set(true);
-                break;
-        }
+    public sg1(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

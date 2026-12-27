@@ -1,31 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.Path;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class m08 extends s79 implements a76 {
-    private final Path b;
-    public final Matrix c;
-
-    public m08(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = new Matrix();
+public final class m08 extends so4 {
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // a76
-    public final void e(y66 y66Var) {
-        if (getAlpha() <= 0.0f || !(getBackground() instanceof ho0)) {
-            return;
+    @Override // so4, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (an.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < getTabsCount()) {
+            i4 = de9.v(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (oo4) this.h.get(i3)).a(false), i4);
+            i3++;
         }
-        float scaleX = getScaleX();
-        float scaleY = getScaleY();
-        Matrix matrix = this.c;
-        matrix.setScale(scaleX, scaleY);
-        ((ho0) getBackground()).m().transform(matrix, this.b);
-        y66Var.a(this.b);
+        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
+        setExtraTabWidth(round);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

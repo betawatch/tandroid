@@ -1,19 +1,37 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dy7 extends Exception {
+public final class dy7 {
     public final int a;
+    public final ay7 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final float j;
+    public final int k;
+    public final int l;
+    public final int m;
+    public final int n;
 
-    public dy7(String str) {
-        super(str);
-        this.a = 13;
-    }
-
-    public dy7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
+    public dy7(int i, ay7 ay7Var, int i2, int i3, int i4, int i5, int i6, int i7, int i8, float f, int i9, int i10, int i11, int i12) {
+        this.a = i;
+        this.b = ay7Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.j = f;
+        this.k = i9;
+        this.l = i10;
+        this.m = i11;
+        this.n = i12;
+        this.h = i7;
+        this.i = i8;
     }
 }

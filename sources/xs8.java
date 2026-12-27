@@ -1,76 +1,101 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.SurfaceView;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xs8 extends ImageView {
-    public static final /* synthetic */ int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public a1d e;
-    public final k93 f;
-    public ValueAnimator h;
-    public final /* synthetic */ PhotoViewer n;
+public final class xs8 extends gz {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ Object n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xs8(Context context, PhotoViewer photoViewer) {
+    public /* synthetic */ xs8(byte b, Context context, Object obj) {
         super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = k93.i;
-        setAlpha(0.0f);
+        this.h = b;
+        this.n = obj;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        a1d a1dVar = photoViewer.J2;
-        if (a1dVar == null || a1dVar.U() == -9223372036854775807L) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
-            return;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.h) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                super.draw(canvas);
+                break;
+            default:
+                super.draw(canvas);
+                break;
         }
-        long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
-        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
-        if (max2 <= 0.0f) {
-            ValueAnimator valueAnimator2 = this.h;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
-            return;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.h) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) this.n;
+                if (view == photoViewer.H3 && photoViewer.j4) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        boolean c0 = photoViewer.J2.c0();
-        ValueAnimator valueAnimator3 = this.h;
-        if (!c0) {
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
-        }
-        if (valueAnimator3 == null) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new qg6(this, (byte) 21));
-            this.h.setDuration(max);
-            this.h.setInterpolator(this.f);
-            this.h.start();
-            setAlpha(max2);
+    }
+
+    @Override // gz, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                ImageView imageView = photoViewer.A3;
+                if (imageView != null) {
+                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
+                    layoutParams.width = getMeasuredWidth();
+                    layoutParams.height = getMeasuredHeight();
+                }
+                TextureView textureView = photoViewer.F2;
+                if (textureView instanceof oje) {
+                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
+                    photoViewer.I2.setPivotX(photoViewer.F2.getMeasuredWidth() / 2);
+                } else {
+                    if (textureView != null) {
+                        textureView.setPivotX(0.0f);
+                    }
+                    SurfaceView surfaceView = photoViewer.G2;
+                    if (surfaceView != null) {
+                        surfaceView.setPivotX(0.0f);
+                    }
+                    photoViewer.I2.setPivotX(0.0f);
+                }
+                photoViewer.t();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                p5f p5fVar = (p5f) obj;
+                if (p5fVar.f != null) {
+                    ViewGroup.LayoutParams layoutParams2 = p5fVar.d.getLayoutParams();
+                    layoutParams2.width = getMeasuredWidth();
+                    layoutParams2.height = getMeasuredHeight();
+                    ImageView imageView2 = p5fVar.e;
+                    if (imageView2 != null) {
+                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
+                        layoutParams3.width = getMeasuredWidth();
+                        layoutParams3.height = getMeasuredHeight();
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,59 +1,22 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
+import android.graphics.Bitmap;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class maa extends laa {
-    public byte d;
+public interface maa {
+    Surface a();
 
-    public static maa d(String str, SharedPreferences sharedPreferences) {
-        maa maaVar = new maa();
-        maaVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        maaVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        maaVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return maaVar;
-    }
+    te3 b();
 
-    @Override // laa
-    public final void b() {
-        super.b();
-        plf.f(this.d);
-    }
+    int d();
 
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(uo6.M0(2131745482, null));
-            }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(uo6.M0(2131745475, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(cn.j0(this.c, true, false));
-                    sb.append(")");
-                }
-            }
-        } else {
-            sb.append(uo6.M0(2131745483, null));
-        }
-        LongSparseArray l = yuc.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
-            }
-            sb.append(uo6.G(l.size(), "Exception", Integer.valueOf(l.size())));
-        }
-        return sb;
-    }
+    int e(Bitmap bitmap, by2 by2Var);
 
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
-    }
+    void f();
+
+    boolean g();
+
+    boolean h(long j);
 }

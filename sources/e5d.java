@@ -1,88 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class e5d extends FrameLayout {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class e5d extends TLMethod {
+    public boolean allow_paid_floodskip;
+    public long allow_paid_stars;
+    public boolean background;
+    public boolean drop_author;
+    public boolean drop_media_captions;
+    public long effect;
+    public int flags;
+    public boolean from_ephemeral;
+    public TLRPC.InputPeer from_peer;
+    public boolean noforwards;
+    public q4c quick_reply_shortcut;
+    public TLRPC.InputReplyTo reply_to;
+    public int schedule_date;
+    public int schedule_repeat_period;
+    public TLRPC.InputPeer send_as;
+    public boolean silent;
+    public TLRPC.SuggestedPost suggested_post;
+    public TLRPC.InputPeer to_peer;
+    public int top_msg_id;
+    public int video_timestamp;
+    public boolean with_my_score;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<Long> random_id = new ArrayList<>();
 
-    public e5d(Context context) {
-        super(context);
-        this.d = 68;
-        this.e = true;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.forwardMessages";
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt.getVisibility() != 8) {
-                    int i6 = this.c;
-                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
-                }
-            }
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(326126204);
+        int flag = TLObject.setFlag(this.flags, 32, this.silent);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 64, this.background);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 256, this.with_my_score);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2048, this.drop_author);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, TLObject.FLAG_12, this.drop_media_captions);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, TLObject.FLAG_14, this.noforwards);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, TLObject.FLAG_19, this.allow_paid_floodskip);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 33554432, this.from_ephemeral);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, TLObject.FLAG_22, this.reply_to != null);
+        this.flags = flag9;
+        int flag10 = TLObject.setFlag(flag9, TLObject.FLAG_13, this.send_as != null);
+        this.flags = flag10;
+        int flag11 = TLObject.setFlag(flag10, 131072, this.quick_reply_shortcut != null);
+        this.flags = flag11;
+        int flag12 = TLObject.setFlag(flag11, TLObject.FLAG_23, this.suggested_post != null);
+        this.flags = flag12;
+        outputSerializedData.writeInt32(flag12);
+        this.from_peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        Vector.serializeLong(outputSerializedData, this.random_id);
+        this.to_peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
-        int i7 = 0;
-        for (int i8 = 0; i8 < getChildCount(); i8++) {
-            View childAt2 = getChildAt(i8);
-            if (childAt2.getVisibility() != 8) {
-                int i9 = i7 * measuredWidth;
-                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
-                i7++;
-            }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_22)) {
+            this.reply_to.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
-            }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt32(this.schedule_date);
         }
-        this.b = cn.M(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
-                }
-            }
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            outputSerializedData.writeInt32(this.schedule_repeat_period);
         }
-        setMeasuredDimension(size, Math.max(i4, cn.M(80.0f)));
-    }
-
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.send_as.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.quick_reply_shortcut.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            outputSerializedData.writeInt64(this.effect);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_20)) {
+            outputSerializedData.writeInt32(this.video_timestamp);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            outputSerializedData.writeInt64(this.allow_paid_stars);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
+            this.suggested_post.serializeToStream(outputSerializedData);
+        }
     }
 }

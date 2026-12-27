@@ -1,194 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class qh9 extends FrameLayout {
-    public final le0 a;
-    public final ImageReceiver b;
-    public final f8b c;
-    public final dl2 d;
-    public final ImageView e;
-    public final z6c f;
-    public boolean h;
-    public final int[] n;
-    public boolean r;
+public final class qh9 implements SensorEventListener {
+    public final /* synthetic */ vh9 a;
 
-    public qh9(z6c z6cVar, Context context, boolean z) {
-        super(context);
-        this.a = new le0((z6c) null);
-        this.b = new ImageReceiver(this);
-        this.n = new int[1];
-        this.f = z6cVar;
-        setWillNotDraw(false);
-        int i = z ? 42 : 16;
-        f8b f8bVar = new f8b(context);
-        this.c = f8bVar;
-        f8bVar.setLines(2);
-        f8bVar.setEllipsize(TextUtils.TruncateAt.END);
-        f8c.X(f8bVar, d7c.t6, z6cVar);
-        f8bVar.setTextSize(1, 14.0f);
-        boolean z2 = uo6.a0;
-        addView(f8bVar, eff.d(-1, -2.0f, 7, z2 ? i : 64.0f, 7.0f, z2 ? 64.0f : i, 0.0f));
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.e = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setImageResource(R.drawable.list_reorder);
-            f8c.s(imageView, d7c.Di, null, PorterDuff.Mode.MULTIPLY);
-            imageView.setAlpha(0.0f);
-            addView(imageView, eff.e(50, 50, (uo6.a0 ? 3 : 5) | v28.w1));
-        } else {
-            this.e = null;
-        }
-        dl2 dl2Var = new dl2(21, z6cVar, getContext());
-        this.d = dl2Var;
-        dl2Var.b(-1, d7c.X5, d7c.e7);
-        dl2Var.setDrawUnchecked(false);
-        dl2Var.setDrawBackgroundAsArc(3);
-        addView(dl2Var, eff.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+    public qh9(vh9 vh9Var) {
+        this.a = vh9Var;
     }
 
-    public final void a(uh9 uh9Var, String str, boolean z) {
-        TLRPC.WebPage webPage;
-        TLRPC.Photo photo;
-        long j;
-        String str2;
-        tz5 tz5Var;
-        String str3 = str;
-        this.h = uh9Var != null ? uh9Var.g : false;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (str3 != null && str3.length() > 0 && !str3.startsWith("/")) {
-            str3 = "/".concat(str3);
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float[] fArr = sensorEvent.values;
+        float f = fArr[0];
+        vh9 vh9Var = this.a;
+        vh9Var.L6 = f;
+        float f2 = fArr[1];
+        vh9Var.M6 = f2;
+        float f3 = fArr[2];
+        if (vh9Var.P6) {
+            return;
         }
-        spannableStringBuilder.append((CharSequence) "/").append((CharSequence) uh9Var.b);
-        spannableStringBuilder.setSpan(new vrc(cn.o()), 0, spannableStringBuilder.length(), 33);
-        int i = d7c.A6;
-        z6c z6cVar = this.f;
-        spannableStringBuilder.setSpan(new dx4(i, z6cVar), 0, spannableStringBuilder.length(), 33);
-        if (str3 != null) {
-            spannableStringBuilder.setSpan(new dx4(d7c.i6, z6cVar), 0, Math.min(str3.length() <= 0 ? 1 : str3.length(), spannableStringBuilder.length()), 33);
-        }
-        qh7 qh7Var = uh9Var.e;
-        f8b f8bVar = this.c;
-        if (qh7Var != null) {
-            spannableStringBuilder.append((CharSequence) " ");
-            CharSequence charSequence = uh9Var.e.z;
-            if (TextUtils.isEmpty(charSequence)) {
-                charSequence = uh9Var.e.v;
-            }
-            CharSequence m = s24.m(new SpannableStringBuilder(charSequence), f8bVar.getPaint().getFontMetricsInt(), false, null, 0);
-            TLRPC.Message message = uh9Var.e.k;
-            if (message != null) {
-                qh7.O5(m, message.entities, f8bVar.getPaint().getFontMetricsInt(), false);
-            }
-            spannableStringBuilder.append(m);
-        }
-        if (uh9Var.a() > 1) {
-            spannableStringBuilder.append((CharSequence) "  ");
-            int M = cn.q.x - cn.M(80.0f);
-            int a = uh9Var.a() - 1;
-            int i2 = s0.d;
-            SpannableString spannableString = new SpannableString("+");
-            s0 s0Var = new s0(a);
-            int M2 = (int) (s0Var.c.c + cn.M(10.0f));
-            this.n[0] = M2;
-            spannableString.setSpan(s0Var, 0, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(TextUtils.ellipsize(spannableStringBuilder, f8bVar.getPaint(), (M * 1.5f) - r13[0], TextUtils.TruncateAt.END));
-            if (spannableStringBuilder2.length() > 0 && spannableStringBuilder2.charAt(spannableStringBuilder2.length() - 1) == 8230) {
-                spannableStringBuilder2.append((CharSequence) "  ");
-            }
-            spannableStringBuilder2.append((CharSequence) spannableString);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        f8bVar.setText(spannableStringBuilder);
-        int i3 = yuc.w0;
-        TLRPC.MessageMedia q1 = qh7.q1(uh9Var.e);
-        ImageReceiver imageReceiver = this.b;
-        if (q1 != null) {
-            TLRPC.Photo photo2 = q1.photo;
-            if (photo2 != null) {
-                TLRPC.PhotoSize y = mk4.y(photo2.sizes, cn.M(36.0f), true, null, true);
-                tz5 f = tz5.f(y, q1.photo);
-                qh7 qh7Var2 = uh9Var.e;
-                imageReceiver.b0(f, "36_36", qh7Var2.I1, y != null ? y.size : 0L, null, qh7Var2, 0);
-                imageReceiver.p0(cn.M(4.0f));
-            } else if (q1.document != null && (qh7.X4(uh9Var.e.k) || uh9Var.e.E4())) {
-                TLRPC.PhotoSize y2 = mk4.y(q1.document.thumbs, cn.M(36.0f), true, null, true);
-                TLRPC.Document document = q1.document;
-                if (y2 == null) {
-                    tz5 b = tz5.b(document);
-                    j = q1.document.size;
-                    tz5Var = b;
-                    str2 = "g";
-                } else {
-                    tz5 f2 = tz5.f(y2, document);
-                    j = y2.size;
-                    str2 = "36_36";
-                    tz5Var = f2;
-                }
-                long j2 = j;
-                qh7 qh7Var3 = uh9Var.e;
-                imageReceiver.b0(tz5Var, str2, qh7Var3.I1, j2, null, qh7Var3, 0);
-                imageReceiver.p0(cn.M(4.0f));
-            }
-            this.r = z;
-            invalidate();
-        }
-        if (q1 == null || (webPage = q1.webpage) == null || (photo = webPage.photo) == null) {
-            TLRPC.User f3 = yuc.h(i3).f();
-            le0 le0Var = this.a;
-            le0Var.q(f3);
-            imageReceiver.T(yuc.h(i3).f(), le0Var, null);
-            imageReceiver.p0(cn.M(36.0f));
-        } else {
-            TLRPC.PhotoSize y3 = mk4.y(photo.sizes, cn.M(36.0f), true, null, true);
-            imageReceiver.b0(tz5.f(y3, q1.webpage.photo), "36_36", uh9Var.e.I1, y3 != null ? y3.size : 0L, null, q1.webpage, 0);
-            imageReceiver.p0(cn.M(4.0f));
-        }
-        this.r = z;
-        invalidate();
+        vh9Var.N6 = f;
+        vh9Var.O6 = f2;
+        vh9Var.P6 = true;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = uo6.a0 ? getMeasuredWidth() - cn.M(51.0f) : cn.M(15.0f);
-        float M = cn.M(7.0f);
-        float M2 = cn.M(36.0f);
-        float M3 = cn.M(36.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(measuredWidth, M, M2, M3);
-        imageReceiver.g(canvas);
-        super.onDraw(canvas);
-        if (this.r) {
-            Paint V0 = d7c.V0(this.f);
-            if (V0 == null) {
-                V0 = d7c.h0;
-            }
-            canvas.drawRect(cn.M(uo6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - cn.M(uo6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), V0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setReorder(boolean z) {
-        this.e.animate().alpha((!z || this.h) ? 0.0f : 1.0f).start();
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

@@ -1,43 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cy2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vwc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ TLRPC.TL_error d;
+public final class cy2 implements lqa {
+    public final AtomicReference a;
 
-    public /* synthetic */ cy2(vwc vwcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = vwcVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public cy2(uqa uqaVar) {
+        this.a = new AtomicReference(uqaVar);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        vwc vwcVar = this.b;
-        switch (b) {
-            case 0:
-                vwcVar.a(tLObject, tL_error);
-                break;
-            case 1:
-                vwcVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
-                break;
-            case 2:
-                vwcVar.a(tLObject instanceof TL_fragment.TL_collectibleInfo ? (TL_fragment.TL_collectibleInfo) tLObject : null, tL_error);
-                break;
-            default:
-                vwcVar.a(tLObject, tL_error);
-                break;
+    @Override // lqa
+    public final Iterator iterator() {
+        lqa lqaVar = (lqa) this.a.getAndSet(null);
+        if (lqaVar != null) {
+            return lqaVar.iterator();
         }
+        dld.b("This sequence can be consumed only once.");
+        return null;
     }
 }

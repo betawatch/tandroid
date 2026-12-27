@@ -2,7 +2,7 @@ package org.telegram.tgnet;
 
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class TLObject {
     public static final int FLAG_0 = 1;
@@ -46,9 +46,9 @@ public class TLObject {
     public boolean disableFree = false;
     public int networkType;
 
-    public static <T extends TLObject> T TLdeserialize(Class<T> cls, T t, InputSerializedData inputSerializedData, int i, boolean z) {
+    public static <T extends TLObject> T TLdeserialize(String str, T t, InputSerializedData inputSerializedData, int i, boolean z) {
         if (t == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, cls.getName(), i, z);
+            TLParseException.doThrowOrLog(inputSerializedData, str, i, z);
             return null;
         }
         t.readParams(inputSerializedData, z);
@@ -66,11 +66,15 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return pge.a(i, i2);
+        return e1g.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return pge.b(i, i2, z);
+        return e1g.b(i, i2, z);
+    }
+
+    public String getName() {
+        return getClass().getSimpleName();
     }
 
     public int getObjectSize() {
@@ -79,6 +83,10 @@ public class TLObject {
         nativeByteBuffer.rewind();
         serializeToStream(threadLocal.get());
         return nativeByteBuffer.length();
+    }
+
+    public static <T extends TLObject> T TLdeserialize(Class<T> cls, T t, InputSerializedData inputSerializedData, int i, boolean z) {
+        return (T) TLdeserialize(cls.getName(), t, inputSerializedData, i, z);
     }
 
     public void freeResources() {

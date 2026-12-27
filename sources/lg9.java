@@ -1,48 +1,69 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lg9 extends xf9 {
-    public final /* synthetic */ ng9 Q;
+public final class lg9 extends to9 {
+    public final /* synthetic */ fh9 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lg9(ng9 ng9Var, Activity activity, int i, kg9 kg9Var) {
-        super(activity, i, kg9Var);
-        this.Q = ng9Var;
+    public lg9(fh9 fh9Var) {
+        this.c = fh9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float height = getHeight();
-        ng9 ng9Var = this.Q;
-        float min = Math.min(height, ng9Var.w - (getTranslationY() + getTop()));
-        o54 o54Var = ng9Var.y;
-        if (o54Var != null) {
-            o54Var.K = min;
-        }
-        ng9Var.O = min;
-        if (o54Var != null) {
-            o54Var.b0 = ng9Var.s - o54Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
+    @Override // to9
+    public final int b() {
+        return this.c.s;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ng9 ng9Var = this.Q;
-        bh9 bh9Var = ng9Var.d;
-        if (bh9Var == null || (bh9Var.p1 <= 0.5f && bh9Var.o1 <= 0.5f)) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // to9
+    public final int d(int i) {
+        fh9 fh9Var = this.c;
+        pg9 pg9Var = (pg9) fh9Var.n.get(fh9Var.f(i));
+        return (pg9Var.b == null || i != pg9Var.d) ? 1 : 0;
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        fh9 fh9Var = this.c;
+        pg9 pg9Var = (pg9) fh9Var.n.get(fh9Var.f(i));
+        int i2 = pp9Var.f;
+        View view = pp9Var.a;
+        if (i2 != 0) {
+            ((mg9) view).set((TLRPC.Document) pg9Var.c.get((i - pg9Var.d) - (pg9Var.b == null ? 0 : 1)));
+            return;
         }
-        if (motionEvent.getActionMasked() == 1) {
-            bh9 bh9Var2 = ng9Var.d;
-            bh9Var2.p1 = 0.0f;
-            bh9Var2.invalidate();
+        og9 og9Var = (og9) view;
+        String str = pg9Var.b;
+        int i3 = (fh9Var.x || pg9Var.a != 2) ? 0 : 1;
+        TextView textView = og9Var.b;
+        TextView textView2 = og9Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(og9Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = an.M(15.0f) + (i3 != 0 ? an.M(6.0f) + an.M(20.0f) + an.M(12.0f) + ((int) Math.ceil(g19.e(textView, textView.getPaint()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
         }
-        return true;
+    }
+
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View mg9Var;
+        fh9 fh9Var = this.c;
+        if (i == 0) {
+            mg9Var = new og9(fh9Var, viewGroup.getContext());
+            mg9Var.setLayoutParams(new bp9(-1, an.M(44.0f)));
+        } else {
+            mg9Var = new mg9(viewGroup.getContext(), fh9Var.a);
+            mg9Var.setLayoutParams(new bp9(-1, -2));
+        }
+        return new kg9(mg9Var);
     }
 }

@@ -1,36 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f8b b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ e8b(f8b f8bVar, int i, byte b) {
-        this.a = b;
-        this.b = f8bVar;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        int i = this.c;
-        f8b f8bVar = this.b;
-        switch (b) {
-            case 0:
-                f8bVar.post(new e8b(f8bVar, i, b2));
-                break;
-            default:
-                if (i == f8bVar.h) {
-                    f8bVar.f = false;
-                    f8bVar.d = true;
-                    f8bVar.b();
-                    break;
-                }
-                break;
-        }
-    }
+public final class e8b {
+    public int g;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final Paint c = new Paint();
+    public final ArrayList e = new ArrayList();
+    public float f = 1.0f;
+    public final float h = 1000.0f / an.r;
+    public final float[] d = new float[800];
 }

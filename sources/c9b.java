@@ -1,250 +1,713 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
+import android.graphics.PointF;
+import android.text.Layout;
+import android.text.SpannableString;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TableRow;
-import android.widget.TextView;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StrikethroughSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class c9b extends j11 {
-    public static final /* synthetic */ int X1 = 0;
-    public final dh0 R1;
-    public final LinearLayout S1;
-    public final LinearLayout T1;
-    public boolean U1;
-    public boolean V1;
-    public jtc W1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class c9b implements uyb {
+    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
+    public final boolean a;
+    public final xy3 b;
+    public LinkedHashMap d;
+    public float e = -3.4028235E38f;
+    public float f = -3.4028235E38f;
+    public final te8 c = new te8();
 
-    public c9b(Context context, int i, z6c z6cVar, x0 x0Var) {
-        super(1, z6cVar, context, true);
-        this.a = i;
-        this.t1 = 0.2f;
-        this.R0 = true;
-        this.S0 = true;
-        dh0 dh0Var = new dh0(context, i, kl.b, z6cVar);
-        this.R1 = dh0Var;
-        dh0Var.setScaleX(0.6f);
-        dh0Var.setScaleY(0.6f);
-        dh0Var.setAlpha(0.0f);
-        this.c.addView(dh0Var, 0, eff.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
-        slf.a(dh0Var);
-        dh0Var.setOnClickListener(new b10(context, z6cVar, (byte) 2));
-        TLRPC.EmojiGameInfo emojiGameInfo = cq7.w1(i).u5;
-        if (!(emojiGameInfo instanceof TLRPC.TL_emojiGameDiceInfo)) {
+    public c9b(List list) {
+        if (list == null || list.isEmpty()) {
+            this.a = false;
+            this.b = null;
             return;
         }
-        TLRPC.TL_emojiGameDiceInfo tL_emojiGameDiceInfo = (TLRPC.TL_emojiGameDiceInfo) emojiGameInfo;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.S1 = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(cn.M(16.0f), cn.M(20.0f), cn.M(16.0f), cn.M(4.0f));
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.dice6);
-        linearLayout.addView(imageView, eff.t(80, 80, 1, 0, 0, 0, 8));
-        int i2 = d7c.d5;
-        TextView b = eof.b(context, 20.0f, i2, true, null);
-        b.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uo6.M0(2131744691, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) uo6.M0(2131744690, null));
-        spannableStringBuilder.setSpan(new km6(z6cVar), length, spannableStringBuilder.length(), 33);
-        b.setText(spannableStringBuilder);
-        linearLayout.addView(b, eff.k(32.0f, 0.0f, 32.0f, 8.0f, -1, -2));
-        TextView b2 = eof.b(context, 14.0f, i2, false, null);
-        hd9.p(b2, 17, null, 2131744692);
-        linearLayout.addView(b2, eff.k(32.0f, 0.0f, 32.0f, 12.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        TextView b3 = eof.b(context, 14.0f, d7c.F6, true, null);
-        b3.setText(uo6.M0(2131744694, null));
-        linearLayout2.addView(b3, eff.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
-        l2c l2cVar = new l2c(context, z6cVar);
-        linearLayout2.addView(l2cVar, eff.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        TableRow tableRow = new TableRow(context);
-        l2cVar.addView(tableRow);
-        TableRow tableRow2 = new TableRow(context);
-        l2cVar.addView(tableRow2);
-        ov ovVar = new ov((Object) context, (Object) new int[]{R.drawable.dice1, R.drawable.dice2, R.drawable.dice3, R.drawable.dice4, R.drawable.dice5, R.drawable.dice6, R.drawable.dice6}, (Object) z6cVar, (Object) l2cVar, (byte) 23);
-        if (tL_emojiGameDiceInfo.params.size() == 7) {
-            tableRow.addView((View) ovVar.i(1, Float.valueOf(tL_emojiGameDiceInfo.params.get(0).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) ovVar.i(2, Float.valueOf(tL_emojiGameDiceInfo.params.get(1).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) ovVar.i(3, Float.valueOf(tL_emojiGameDiceInfo.params.get(2).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) ovVar.i(4, Float.valueOf(tL_emojiGameDiceInfo.params.get(3).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) ovVar.i(5, Float.valueOf(tL_emojiGameDiceInfo.params.get(4).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) ovVar.i(6, Float.valueOf(tL_emojiGameDiceInfo.params.get(5).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) ovVar.i(7, Float.valueOf(tL_emojiGameDiceInfo.params.get(6).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 2.0f));
-        }
-        TextView b4 = eof.b(context, 14.0f, d7c.s6, false, null);
-        b4.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("🎲");
-        nr2 nr2Var = new nr2(R.drawable.dice6, 0);
-        nr2Var.d = false;
-        nr2Var.L = 0.8f;
-        nr2Var.M = 0.8f;
-        spannableStringBuilder2.setSpan(nr2Var, 0, spannableStringBuilder2.length(), 33);
-        b4.setText(cn.M2(uo6.M0(2131744693, null), spannableStringBuilder2, "🎲"));
-        linearLayout2.addView(b4, eff.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
-        linearLayout.addView(linearLayout2, eff.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout3 = new LinearLayout(context);
-        this.T1 = linearLayout3;
-        linearLayout3.setOrientation(1);
-        linearLayout3.setPadding(cn.M(42.0f), cn.M(0.0f), cn.M(42.0f), cn.M(7.0f));
-        linearLayout3.setClipToPadding(false);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        da8 da8Var = new da8(context, z6cVar);
-        da8Var.setForceForceUseCenter(true);
-        da8Var.setText(uo6.M0(2131744695, null));
-        da8Var.setLeftPadding(cn.M(36.0f));
-        f8c.X(editTextBoldCursor, d7c.A6, z6cVar);
-        editTextBoldCursor.setCursorSize(cn.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setTextSize(1, 18.0f);
-        editTextBoldCursor.setMaxLines(1);
-        int M = cn.M(16.0f);
-        editTextBoldCursor.setPadding(cn.M(6.0f), M, M, M);
-        editTextBoldCursor.setInputType(8194);
-        editTextBoldCursor.setTypeface(Typeface.DEFAULT);
-        editTextBoldCursor.setSelectAllOnFocus(true);
-        f8c.C(editTextBoldCursor, d7c.fg, z6cVar);
-        f8c.l(editTextBoldCursor, 36, d7c.gg, z6cVar);
-        editTextBoldCursor.setGravity(uo6.a0 ? 5 : 3);
-        editTextBoldCursor.setOnFocusChangeListener(new mw0(da8Var, editTextBoldCursor, (byte) 1));
-        LinearLayout linearLayout4 = new LinearLayout(context);
-        linearLayout4.setOrientation(0);
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView2.setImageResource(R.drawable.diamond);
-        linearLayout4.addView(imageView2, eff.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout4.addView(editTextBoldCursor, eff.p(-1, -2, 1.0f, v28.D1));
-        da8Var.e(editTextBoldCursor);
-        da8Var.addView(linearLayout4, eff.e(-1, -2, 48));
-        linearLayout3.addView(da8Var, eff.o(-1, -2));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        f8c.X(textView, d7c.u6, null);
-        da8Var.addView(textView, eff.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        long j = tL_emojiGameDiceInfo.prev_stake;
-        j = j <= 0 ? 1000000000L : j;
-        editTextBoldCursor.setText(eib.S0(j));
-        float f = 1.0f;
-        textView.setAlpha(1.0f);
-        StringBuilder sb = new StringBuilder("≈");
-        yk0.h();
-        sb.append(yk0.f("USD", 2, (long) ((j / 1.0E9d) * cq7.w1(i).r4.k.i * 100.0d), false));
-        textView.setText(sb.toString());
-        int[] iArr = {2};
-        da8Var.c(false, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-        editTextBoldCursor.addTextChangedListener(new b9b(i, editTextBoldCursor, da8Var, iArr, textView));
-        q qVar = new q(context, z6cVar, editTextBoldCursor);
-        long[] jArr = cq7.w1(i).a4;
-        int i3 = 0;
+        this.a = true;
+        String t = ghe.t((byte[]) list.get(0));
+        i4h.f(t.startsWith("Format:"));
+        xy3 a = xy3.a(t);
+        a.getClass();
+        this.b = a;
+        b(new te8((byte[]) list.get(1)), StandardCharsets.UTF_8);
+    }
+
+    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
+        int i;
+        int size = arrayList.size() - 1;
         while (true) {
-            int length2 = jArr.length;
-            Pattern pattern = Utilities.a;
-            int i4 = 3;
-            if (i3 >= (length2 + 2) / 3) {
-                d81 d81Var = new d81(z6cVar, context, true);
-                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder("🎲");
-                nr2 nr2Var2 = new nr2(R.drawable.mini_roll, 0);
-                nr2Var2.s = cn.M(f);
-                spannableStringBuilder3.setSpan(nr2Var2, 0, spannableStringBuilder3.length(), 33);
-                spannableStringBuilder3.append((CharSequence) "  ").append((CharSequence) uo6.M0(2131744696, null));
-                d81Var.i(spannableStringBuilder3, false, true);
-                d81Var.setOnClickListener(new wz4(this, editTextBoldCursor, i, da8Var, iArr, context, z6cVar, x0Var));
-                FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.addView(d81Var, eff.t(-1, 48, 87, 16, 0, 16, 10));
-                ViewGroup viewGroup = this.b;
-                int i5 = this.v0;
-                viewGroup.addView(frameLayout, eff.f(-2.0f, -1, 87, i5, 0, i5, 0));
-                un9 un9Var = this.m1;
-                int i6 = this.v0;
-                un9Var.setPadding(i6, 0, i6, cn.M(68.0f));
-                this.W1.O(false);
+            if (size < 0) {
+                i = 0;
+                break;
+            }
+            if (((Long) arrayList.get(size)).longValue() == j) {
+                return size;
+            }
+            if (((Long) arrayList.get(size)).longValue() < j) {
+                i = size + 1;
+                break;
+            }
+            size--;
+        }
+        arrayList.add(i, Long.valueOf(j));
+        arrayList2.add(i, i == 0 ? new ArrayList() : new ArrayList((Collection) arrayList2.get(i - 1)));
+        return i;
+    }
+
+    public static long c(String str) {
+        Matcher matcher = h.matcher(str.trim());
+        if (!matcher.matches()) {
+            return -9223372036854775807L;
+        }
+        String group = matcher.group(1);
+        String str2 = ghe.a;
+        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x02d5  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(te8 te8Var, Charset charset) {
+        int i;
+        f9b f9bVar;
+        while (true) {
+            String n = te8Var.n(charset);
+            if (n == null) {
                 return;
             }
-            LinearLayout j2 = hd9.j(context, 0);
-            int i7 = 0;
-            float f2 = f;
-            while (true) {
-                int i8 = i3 * 3;
-                if (i7 < Math.min(i4, jArr.length - i8)) {
-                    j2.addView((View) qVar.a(Long.valueOf(jArr[i8 + i7])), eff.q(0, 26, 1.0f, v28.w1, 0, 0, i7 == 2 ? 0 : 6, 0));
-                    i7++;
-                    i4 = 3;
+            int i2 = 0;
+            int i3 = 91;
+            if ("[Script Info]".equalsIgnoreCase(n)) {
+                while (true) {
+                    String n2 = te8Var.n(charset);
+                    if (n2 == null) {
+                        break;
+                    }
+                    if (te8Var.a() != 0) {
+                        if ((te8Var.h(charset) != 0 ? wxg.b(r2 >>> 8) : 1114112) == 91) {
+                            break;
+                        }
+                    }
+                    String[] split = n2.split(":");
+                    if (split.length == 2) {
+                        String c = xzf.c(split[0].trim());
+                        c.getClass();
+                        if (c.equals("playresx")) {
+                            this.e = Float.parseFloat(split[1].trim());
+                        } else if (c.equals("playresy")) {
+                            try {
+                                this.f = Float.parseFloat(split[1].trim());
+                            } catch (NumberFormatException unused) {
+                            }
+                        }
+                    }
                 }
+            } else if ("[V4+ Styles]".equalsIgnoreCase(n)) {
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                while (true) {
+                    d9b d9bVar = null;
+                    while (true) {
+                        String n3 = te8Var.n(charset);
+                        if (n3 != null) {
+                            if (te8Var.a() != 0) {
+                                if ((te8Var.h(charset) != 0 ? wxg.b(r0 >>> 8) : 1114112) == i3) {
+                                }
+                            }
+                            int i4 = -1;
+                            if (n3.startsWith("Format:")) {
+                                String[] split2 = TextUtils.split(n3.substring(7), ",");
+                                int i5 = -1;
+                                int i6 = -1;
+                                int i7 = -1;
+                                int i8 = -1;
+                                int i9 = -1;
+                                int i10 = -1;
+                                int i11 = -1;
+                                int i12 = -1;
+                                int i13 = -1;
+                                int i14 = -1;
+                                for (int i15 = i2; i15 < split2.length; i15++) {
+                                    String c2 = xzf.c(split2[i15].trim());
+                                    c2.getClass();
+                                    switch (c2.hashCode()) {
+                                        case -1178781136:
+                                            if (c2.equals("italic")) {
+                                                i = i2;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case -1026963764:
+                                            if (c2.equals("underline")) {
+                                                i = 1;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case -192095652:
+                                            if (c2.equals("strikeout")) {
+                                                i = 2;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case -70925746:
+                                            if (c2.equals("primarycolour")) {
+                                                i = 3;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case 3029637:
+                                            if (c2.equals("bold")) {
+                                                i = 4;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case 3373707:
+                                            if (c2.equals("name")) {
+                                                i = 5;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case 366554320:
+                                            if (c2.equals("fontsize")) {
+                                                i = 6;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case 767321349:
+                                            if (c2.equals("borderstyle")) {
+                                                i = 7;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case 1767875043:
+                                            if (c2.equals("alignment")) {
+                                                i = 8;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        case 1988365454:
+                                            if (c2.equals("outlinecolour")) {
+                                                i = 9;
+                                                break;
+                                            }
+                                            i = -1;
+                                            break;
+                                        default:
+                                            i = -1;
+                                            break;
+                                    }
+                                    switch (i) {
+                                        case 0:
+                                            i11 = i15;
+                                            break;
+                                        case 1:
+                                            i12 = i15;
+                                            break;
+                                        case 2:
+                                            i13 = i15;
+                                            break;
+                                        case 3:
+                                            i7 = i15;
+                                            break;
+                                        case 4:
+                                            i10 = i15;
+                                            break;
+                                        case 5:
+                                            i5 = i15;
+                                            break;
+                                        case 6:
+                                            i9 = i15;
+                                            break;
+                                        case 7:
+                                            i14 = i15;
+                                            break;
+                                        case 8:
+                                            i6 = i15;
+                                            break;
+                                        case 9:
+                                            i8 = i15;
+                                            break;
+                                    }
+                                }
+                                if (i5 != -1) {
+                                    d9bVar = new d9b(i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, split2.length);
+                                }
+                            } else {
+                                if (n3.startsWith("Style:")) {
+                                    if (d9bVar == null) {
+                                        rmf.g("SsaParser", "Skipping 'Style:' line before 'Format:' line: ".concat(n3));
+                                    } else {
+                                        i4h.f(n3.startsWith("Style:"));
+                                        String[] split3 = TextUtils.split(n3.substring(6), ",");
+                                        int length = split3.length;
+                                        int i16 = d9bVar.k;
+                                        if (length != i16) {
+                                            int length2 = split3.length;
+                                            String str = ghe.a;
+                                            Locale locale = Locale.US;
+                                            StringBuilder p = sw2.p("Skipping malformed 'Style:' line (expected ", i16, " values, found ", length2, "): '");
+                                            p.append(n3);
+                                            p.append("'");
+                                            rmf.g("SsaStyle", p.toString());
+                                        } else {
+                                            try {
+                                                String trim = split3[d9bVar.a].trim();
+                                                int i17 = d9bVar.b;
+                                                int a = i17 != -1 ? f9b.a(split3[i17].trim()) : -1;
+                                                int i18 = d9bVar.c;
+                                                Integer c3 = i18 != -1 ? f9b.c(split3[i18].trim()) : null;
+                                                int i19 = d9bVar.d;
+                                                Integer c4 = i19 != -1 ? f9b.c(split3[i19].trim()) : null;
+                                                int i20 = d9bVar.e;
+                                                float f = -3.4028235E38f;
+                                                if (i20 != -1) {
+                                                    String trim2 = split3[i20].trim();
+                                                    try {
+                                                        f = Float.parseFloat(trim2);
+                                                    } catch (NumberFormatException e) {
+                                                        rmf.h("SsaStyle", "Failed to parse font size: '" + trim2 + "'", e);
+                                                    }
+                                                }
+                                                float f2 = f;
+                                                int i21 = d9bVar.f;
+                                                boolean z = i21 != -1 && f9b.b(split3[i21].trim());
+                                                int i22 = d9bVar.g;
+                                                boolean z2 = i22 != -1 && f9b.b(split3[i22].trim());
+                                                int i23 = d9bVar.h;
+                                                boolean z3 = i23 != -1 && f9b.b(split3[i23].trim());
+                                                int i24 = d9bVar.i;
+                                                boolean z4 = i24 != -1 && f9b.b(split3[i24].trim());
+                                                int i25 = d9bVar.j;
+                                                if (i25 != -1) {
+                                                    String trim3 = split3[i25].trim();
+                                                    try {
+                                                        int parseInt = Integer.parseInt(trim3.trim());
+                                                        if (parseInt == 1 || parseInt == 3) {
+                                                            i4 = parseInt;
+                                                        }
+                                                    } catch (NumberFormatException unused2) {
+                                                    }
+                                                    rmf.g("SsaStyle", "Ignoring unknown BorderStyle: " + trim3);
+                                                }
+                                                f9bVar = new f9b(trim, a, c3, c4, f2, z, z2, z3, z4, i4);
+                                            } catch (RuntimeException e2) {
+                                                rmf.h("SsaStyle", "Skipping malformed 'Style:' line: '" + n3 + "'", e2);
+                                            }
+                                            if (f9bVar != null) {
+                                                linkedHashMap.put(f9bVar.a, f9bVar);
+                                            }
+                                        }
+                                        f9bVar = null;
+                                        if (f9bVar != null) {
+                                        }
+                                    }
+                                }
+                                i2 = 0;
+                                i3 = 91;
+                            }
+                        }
+                    }
+                }
+                this.d = linkedHashMap;
+            } else if ("[V4 Styles]".equalsIgnoreCase(n)) {
+                rmf.f("SsaParser", "[V4 Styles] are not supported");
+            } else if ("[Events]".equalsIgnoreCase(n)) {
+                return;
             }
-            this.T1.addView(j2, eff.k(0.0f, 7.0f, 0.0f, 0.0f, -1, -2));
-            i3++;
-            f = f2;
         }
     }
 
-    @Override // j11
-    public final tn9 C0(un9 un9Var) {
-        jtc jtcVar = new jtc(un9Var, getContext(), this.a, 0, false, new my8(this, (byte) 24), this.K0);
-        this.W1 = jtcVar;
-        return jtcVar;
+    @Override // uyb
+    public final /* synthetic */ jyb p(int i, int i2, byte[] bArr) {
+        return ayb.d(this, bArr, i2);
     }
 
-    @Override // j11
-    public final CharSequence F0() {
-        return uo6.M0(2131744691, null);
-    }
-
-    @Override // h01
-    public final boolean Q(float f, float f2) {
-        dh0 dh0Var = this.R1;
-        if (f < dh0Var.getX() || f > dh0Var.getX() + dh0Var.getWidth() || f2 < dh0Var.getY() || f2 > dh0Var.getY() + dh0Var.getHeight()) {
-            return super.Q(f, f2);
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00c3  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00cb  */
+    @Override // uyb
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void u(byte[] bArr, int i, int i2, tyb tybVar, fy2 fy2Var) {
+        Charset charset;
+        te8 te8Var;
+        xy3 xy3Var;
+        long j;
+        int parseInt;
+        long c;
+        float f;
+        float f2;
+        int i3;
+        float f3;
+        int i4;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        int i5;
+        float f4;
+        float f5;
+        boolean z;
+        int i6;
+        int i7;
+        float f6;
+        int i8;
+        int i9;
+        float f7;
+        int i10;
+        int i11;
+        int i12;
+        c9b c9bVar = this;
+        long j2 = tybVar.a;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        te8 te8Var2 = c9bVar.c;
+        te8Var2.L(i + i2, bArr);
+        te8Var2.N(i);
+        Charset J = te8Var2.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
         }
-        return false;
-    }
-
-    public final void U0() {
-        boolean z = (!this.U1 || this.L || this.d) ? false : true;
-        if (this.V1 != z) {
-            this.V1 = z;
-            dh0 dh0Var = this.R1;
-            if (dh0Var != null) {
-                dh0Var.setEnabled(z);
-                dh0Var.setClickable(z);
-                k09.t(dh0Var.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f), z ? 1.0f : 0.0f, 180L);
+        boolean z2 = c9bVar.a;
+        if (!z2) {
+            c9bVar.b(te8Var2, J);
+        }
+        xy3 xy3Var2 = z2 ? c9bVar.b : null;
+        while (true) {
+            String n = te8Var2.n(J);
+            if (n == null) {
+                long j3 = j2;
+                ArrayList arrayList3 = (j3 == -9223372036854775807L || !tybVar.b) ? null : new ArrayList();
+                for (int i13 = 0; i13 < arrayList.size(); i13++) {
+                    List list = (List) arrayList.get(i13);
+                    if (!list.isEmpty() || i13 == 0) {
+                        if (i13 == arrayList.size() - 1) {
+                            dld.a();
+                            return;
+                        }
+                        long longValue = ((Long) arrayList2.get(i13)).longValue();
+                        long longValue2 = ((Long) arrayList2.get(i13 + 1)).longValue();
+                        i93 i93Var = new i93(longValue, longValue2 - longValue, list);
+                        if (j3 == -9223372036854775807L || longValue2 >= j3) {
+                            fy2Var.accept(i93Var);
+                        } else if (arrayList3 != null) {
+                            arrayList3.add(i93Var);
+                        }
+                    }
+                }
+                if (arrayList3 != null) {
+                    int size = arrayList3.size();
+                    int i14 = 0;
+                    while (i14 < size) {
+                        Object obj = arrayList3.get(i14);
+                        i14++;
+                        fy2Var.accept((i93) obj);
+                    }
+                    return;
+                }
+                return;
+            }
+            if (n.startsWith("Format:")) {
+                xy3Var2 = xy3.a(n);
+            } else {
+                if (n.startsWith("Dialogue:")) {
+                    if (xy3Var2 == null) {
+                        rmf.g("SsaParser", "Skipping dialogue line before complete format: ".concat(n));
+                    } else {
+                        int i15 = xy3Var2.f;
+                        i4h.f(n.startsWith("Dialogue:"));
+                        String substring = n.substring(9);
+                        int i16 = xy3Var2.a;
+                        String[] split = substring.split(",", i15);
+                        if (split.length != i15) {
+                            rmf.g("SsaParser", "Skipping dialogue line with fewer columns than format: ".concat(n));
+                        } else {
+                            if (i16 != -1) {
+                                try {
+                                    parseInt = Integer.parseInt(split[i16].trim());
+                                } catch (RuntimeException unused) {
+                                    rmf.g("SsaParser", "Fail to parse layer: " + split[i16]);
+                                }
+                                c = c(split[xy3Var2.b]);
+                                charset = J;
+                                if (c != -9223372036854775807L) {
+                                    rmf.g("SsaParser", "Skipping invalid timing: ".concat(n));
+                                    j = j2;
+                                    xy3Var = xy3Var2;
+                                    te8Var = te8Var2;
+                                    c9bVar = this;
+                                    J = charset;
+                                    j2 = j;
+                                    xy3Var2 = xy3Var;
+                                    te8Var2 = te8Var;
+                                } else {
+                                    j = j2;
+                                    long c2 = c(split[xy3Var2.c]);
+                                    if (c2 == -9223372036854775807L || c2 <= c) {
+                                        xy3Var = xy3Var2;
+                                        te8Var = te8Var2;
+                                        rmf.g("SsaParser", "Skipping invalid timing: ".concat(n));
+                                    } else {
+                                        LinkedHashMap linkedHashMap = c9bVar.d;
+                                        f9b f9bVar = (linkedHashMap == null || (i12 = xy3Var2.d) == -1) ? null : (f9b) linkedHashMap.get(split[i12].trim());
+                                        String str = split[xy3Var2.e];
+                                        Matcher matcher = e9b.a.matcher(str);
+                                        xy3Var = xy3Var2;
+                                        PointF pointF = null;
+                                        int i17 = -1;
+                                        while (true) {
+                                            te8Var = te8Var2;
+                                            if (matcher.find()) {
+                                                String group = matcher.group(1);
+                                                group.getClass();
+                                                try {
+                                                    PointF a = e9b.a(group);
+                                                    if (a != null) {
+                                                        pointF = a;
+                                                    }
+                                                } catch (RuntimeException unused2) {
+                                                }
+                                                try {
+                                                    Matcher matcher2 = e9b.d.matcher(group);
+                                                    if (matcher2.find()) {
+                                                        String group2 = matcher2.group(1);
+                                                        group2.getClass();
+                                                        i11 = f9b.a(group2);
+                                                    } else {
+                                                        i11 = -1;
+                                                    }
+                                                    if (i11 != -1) {
+                                                        i17 = i11;
+                                                    }
+                                                } catch (RuntimeException unused3) {
+                                                }
+                                                te8Var2 = te8Var;
+                                            } else {
+                                                String replace = e9b.a.matcher(str).replaceAll("").replace("\\N", "\n").replace("\\n", "\n").replace("\\h", " ");
+                                                float f8 = c9bVar.e;
+                                                float f9 = c9bVar.f;
+                                                SpannableString spannableString = new SpannableString(replace);
+                                                if (f9bVar != null) {
+                                                    boolean z3 = f9bVar.g;
+                                                    Integer num = f9bVar.d;
+                                                    Integer num2 = f9bVar.c;
+                                                    if (num2 != null) {
+                                                        z = z3;
+                                                        f = f8;
+                                                        f2 = f9;
+                                                        i6 = 33;
+                                                        i7 = 0;
+                                                        spannableString.setSpan(new ForegroundColorSpan(num2.intValue()), 0, spannableString.length(), 33);
+                                                    } else {
+                                                        z = z3;
+                                                        f = f8;
+                                                        f2 = f9;
+                                                        i6 = 33;
+                                                        i7 = 0;
+                                                    }
+                                                    if (f9bVar.j == 3 && num != null) {
+                                                        spannableString.setSpan(new BackgroundColorSpan(num.intValue()), i7, spannableString.length(), i6);
+                                                    }
+                                                    float f10 = f9bVar.e;
+                                                    if (f10 == -3.4028235E38f || f2 == -3.4028235E38f) {
+                                                        f6 = -3.4028235E38f;
+                                                        i8 = Integer.MIN_VALUE;
+                                                    } else {
+                                                        f6 = f10 / f2;
+                                                        i8 = 1;
+                                                    }
+                                                    if (!f9bVar.f) {
+                                                        i9 = i8;
+                                                        f7 = f6;
+                                                        i10 = 33;
+                                                        i3 = 0;
+                                                        if (z) {
+                                                            spannableString.setSpan(new StyleSpan(2), 0, spannableString.length(), 33);
+                                                        }
+                                                    } else if (z) {
+                                                        i9 = i8;
+                                                        f7 = f6;
+                                                        i10 = 33;
+                                                        i3 = 0;
+                                                        spannableString.setSpan(new StyleSpan(3), 0, spannableString.length(), 33);
+                                                    } else {
+                                                        i9 = i8;
+                                                        f7 = f6;
+                                                        i10 = 33;
+                                                        i3 = 0;
+                                                        spannableString.setSpan(new StyleSpan(1), 0, spannableString.length(), 33);
+                                                    }
+                                                    if (f9bVar.h) {
+                                                        spannableString.setSpan(new UnderlineSpan(), i3, spannableString.length(), i10);
+                                                    }
+                                                    if (f9bVar.i) {
+                                                        spannableString.setSpan(new StrikethroughSpan(), i3, spannableString.length(), i10);
+                                                    }
+                                                    i4 = i9;
+                                                    f3 = f7;
+                                                } else {
+                                                    f = f8;
+                                                    f2 = f9;
+                                                    i3 = 0;
+                                                    f3 = -3.4028235E38f;
+                                                    i4 = Integer.MIN_VALUE;
+                                                }
+                                                if (i17 == -1) {
+                                                    i17 = f9bVar != null ? f9bVar.b : -1;
+                                                }
+                                                switch (i17) {
+                                                    case 0:
+                                                    default:
+                                                        g19.q(i17, "Unknown alignment: ", "SsaParser");
+                                                    case -1:
+                                                        alignment2 = null;
+                                                        break;
+                                                    case 1:
+                                                    case 4:
+                                                    case 7:
+                                                        alignment = Layout.Alignment.ALIGN_NORMAL;
+                                                        alignment2 = alignment;
+                                                        break;
+                                                    case 2:
+                                                    case 5:
+                                                    case 8:
+                                                        alignment = Layout.Alignment.ALIGN_CENTER;
+                                                        alignment2 = alignment;
+                                                        break;
+                                                    case 3:
+                                                    case 6:
+                                                    case 9:
+                                                        alignment = Layout.Alignment.ALIGN_OPPOSITE;
+                                                        alignment2 = alignment;
+                                                        break;
+                                                }
+                                                int i18 = TLObject.FLAG_31;
+                                                switch (i17) {
+                                                    case 0:
+                                                    default:
+                                                        g19.q(i17, "Unknown alignment: ", "SsaParser");
+                                                    case -1:
+                                                        i5 = Integer.MIN_VALUE;
+                                                        break;
+                                                    case 1:
+                                                    case 4:
+                                                    case 7:
+                                                        i5 = i3;
+                                                        break;
+                                                    case 2:
+                                                    case 5:
+                                                    case 8:
+                                                        i5 = 1;
+                                                        break;
+                                                    case 3:
+                                                    case 6:
+                                                    case 9:
+                                                        i5 = 2;
+                                                        break;
+                                                }
+                                                switch (i17) {
+                                                    case -1:
+                                                        break;
+                                                    case 0:
+                                                    default:
+                                                        g19.q(i17, "Unknown alignment: ", "SsaParser");
+                                                        break;
+                                                    case 1:
+                                                    case 2:
+                                                    case 3:
+                                                        i18 = 2;
+                                                        break;
+                                                    case 4:
+                                                    case 5:
+                                                    case 6:
+                                                        i18 = 1;
+                                                        break;
+                                                    case 7:
+                                                    case 8:
+                                                    case 9:
+                                                        i18 = i3;
+                                                        break;
+                                                }
+                                                if (pointF == null || f2 == -3.4028235E38f || f == -3.4028235E38f) {
+                                                    float f11 = 0.95f;
+                                                    float f12 = i5 != 0 ? i5 != 1 ? i5 != 2 ? -3.4028235E38f : 0.95f : 0.5f : 0.05f;
+                                                    if (i18 == 0) {
+                                                        f11 = 0.05f;
+                                                    } else if (i18 == 1) {
+                                                        f11 = 0.5f;
+                                                    } else if (i18 != 2) {
+                                                        f11 = -3.4028235E38f;
+                                                    }
+                                                    f4 = f11;
+                                                    f5 = f12;
+                                                } else {
+                                                    f5 = pointF.x / f;
+                                                    f4 = pointF.y / f2;
+                                                }
+                                                f93 f93Var = new f93(spannableString, alignment2, null, null, f4, i3, i18, f5, i5, i4, f3, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, parseInt);
+                                                int a2 = a(c2, arrayList2, arrayList);
+                                                for (int a3 = a(c, arrayList2, arrayList); a3 < a2; a3++) {
+                                                    ((List) arrayList.get(a3)).add(f93Var);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    c9bVar = this;
+                                    J = charset;
+                                    j2 = j;
+                                    xy3Var2 = xy3Var;
+                                    te8Var2 = te8Var;
+                                }
+                            }
+                            parseInt = 0;
+                            c = c(split[xy3Var2.b]);
+                            charset = J;
+                            if (c != -9223372036854775807L) {
+                            }
+                        }
+                    }
+                }
+                charset = J;
+                j = j2;
+                xy3Var = xy3Var2;
+                te8Var = te8Var2;
+                c9bVar = this;
+                J = charset;
+                j2 = j;
+                xy3Var2 = xy3Var;
+                te8Var2 = te8Var;
             }
         }
     }
 
-    @Override // h01
-    public final void a0(float f) {
-        super.a0(f);
-        U0();
+    @Override // uyb
+    public final int w() {
+        return 1;
     }
 
-    @Override // h01
-    public final void g0() {
-        this.U1 = false;
-        U0();
-    }
-
-    @Override // h01
-    public final void i0() {
-        this.U1 = true;
-        U0();
+    @Override // uyb
+    public final void reset() {
     }
 }

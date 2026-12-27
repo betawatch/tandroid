@@ -1,60 +1,83 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import android.util.Property;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lz1 implements zwc {
+public final class lz1 extends Property {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ long c;
 
-    public /* synthetic */ lz1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lz1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        super(Float.class, "attach_scale");
         this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = j;
-    }
-
-    @Override // zwc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        long j = this.c;
         switch (b) {
-            case 0:
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
-                float f = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.I1((TL_iv.RichMessage) obj);
-                if (!chatActivityEnterView.d() || num.intValue() != 0) {
-                    chatActivityEnterView.L1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
-                    break;
-                } else {
-                    el.I(chatActivityEnterView.G3, j, new j02(chatActivityEnterView), chatActivityEnterView.N4);
-                    break;
-                }
+            case 1:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_alpha");
+                break;
+            case 2:
+                this.b = chatActivityEnterView;
+                super(Float.class, "attach_layout_translation_x");
+                break;
+            case 3:
+                this.b = chatActivityEnterView;
+                super(Float.class, "message_text_translation_x");
+                break;
+            case 4:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_scale");
                 break;
             default:
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                float f2 = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.I0.setText((CharSequence) obj);
-                if (chatActivityEnterView2.R2 == null) {
-                    if (!chatActivityEnterView2.d() || num3.intValue() != 0) {
-                        chatActivityEnterView2.L1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
-                        break;
-                    } else {
-                        el.I(chatActivityEnterView2.G3, j, new g02(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
-                        break;
-                    }
-                } else {
-                    chatActivityEnterView2.x0();
-                    break;
-                }
+                this.b = chatActivityEnterView;
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                return Float.valueOf(chatActivityEnterView.I);
+            case 1:
+                return Float.valueOf(chatActivityEnterView.n);
+            case 2:
+                return Float.valueOf(chatActivityEnterView.y);
+            case 3:
+                return Float.valueOf(chatActivityEnterView.K);
+            default:
+                return Float.valueOf(chatActivityEnterView.h);
+        }
+    }
+
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.I = ((Float) obj2).floatValue();
+                chatActivityEnterView.z2();
+                break;
+            case 1:
+                chatActivityEnterView.n = ((Float) obj2).floatValue();
+                chatActivityEnterView.E2();
+                break;
+            case 2:
+                chatActivityEnterView.y = ((Float) obj2).floatValue();
+                chatActivityEnterView.z2();
+                break;
+            case 3:
+                chatActivityEnterView.K = ((Float) obj2).floatValue();
+                chatActivityEnterView.I2();
+                break;
+            default:
+                chatActivityEnterView.h = ((Float) obj2).floatValue();
+                chatActivityEnterView.E2();
                 break;
         }
     }

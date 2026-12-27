@@ -1,86 +1,35 @@
 // default package
 
-import java.util.List;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w29 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class u29 implements fqa {
-    public final String a;
-    public final t29 b;
-
-    public u29(String str, t29 t29Var) {
-        t29Var.getClass();
-        this.a = str;
-        this.b = t29Var;
+    public /* synthetic */ u29(w29 w29Var, byte b) {
+        this.a = b;
+        this.b = w29Var;
     }
 
-    @Override // fqa
-    public final String a() {
-        return this.a;
-    }
-
-    @Override // fqa
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // fqa
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // fqa
-    public final xlf e() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w29 w29Var = this.b;
+        switch (b) {
+            case 0:
+                String str = "https://t.me/giftcode/" + w29Var.L2;
+                zp3 zp3Var = new zp3(kl4.k(3, "onlySelect", "dialogsType", true));
+                zp3Var.H2 = new il8(w29Var, str, (byte) 14);
+                w29Var.q1.presentFragment(zp3Var);
+                w29Var.dismiss();
+                break;
+            default:
+                j29 j29Var = new j29(w29Var.q1, mfe.w0, null, null, null, w29Var.K0);
+                j29Var.D2 = true;
+                j29Var.E2 = true;
+                j29Var.W1 = true;
+                w29Var.q1.showDialog(j29Var);
+                break;
         }
-        if (!(obj instanceof u29)) {
-            return false;
-        }
-        u29 u29Var = (u29) obj;
-        return this.a.equals(u29Var.a) && n46.a(this.b, u29Var.b);
-    }
-
-    @Override // fqa
-    public final int f() {
-        return 0;
-    }
-
-    @Override // fqa
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // fqa
-    public final List getAnnotations() {
-        return w94.a;
-    }
-
-    @Override // fqa
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    @Override // fqa
-    public final fqa i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // fqa
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

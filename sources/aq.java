@@ -1,33 +1,40 @@
 // default package
 
-import android.window.BackEvent;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class aq {
-    public static final aq a = new aq();
+public class aq extends Exception {
 
-    public final BackEvent a(float f, float f2, float f3, int i) {
-        return new BackEvent(f, f2, f3, i);
+    @Deprecated
+    protected final Status mStatus;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public aq(Status status) {
+        super(r4.toString());
+        int i = status.a;
+        String str = status.b;
+        str = str == null ? "" : str;
+        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 2 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(": ");
+        sb.append(str);
+        this.mStatus = status;
     }
 
-    public final float b(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getProgress();
+    public Status getStatus() {
+        return this.mStatus;
     }
 
-    public final int c(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getSwipeEdge();
+    public int getStatusCode() {
+        return this.mStatus.a;
     }
 
-    public final float d(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchX();
-    }
-
-    public final float e(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchY();
+    @Deprecated
+    public String getStatusMessage() {
+        return this.mStatus.b;
     }
 }

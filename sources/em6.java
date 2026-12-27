@@ -1,59 +1,12 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_phone_getGroupCallStars;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class em6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yk8 b;
-
-    public /* synthetic */ em6(yk8 yk8Var, byte b) {
-        this.a = b;
-        this.b = yk8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yk8 yk8Var = this.b;
-        switch (b) {
-            case 0:
-                yk8Var.a();
-                break;
-            case 1:
-                if (yk8Var.S != null && !yk8Var.b0) {
-                    cn.r(yk8Var.c0);
-                    yk8Var.b0 = true;
-                    TLMethod_phone_getGroupCallStars tLMethod_phone_getGroupCallStars = new TLMethod_phone_getGroupCallStars();
-                    tLMethod_phone_getGroupCallStars.call = yk8Var.S;
-                    ConnectionsManager.getInstance(yk8Var.R).sendRequestTyped(tLMethod_phone_getGroupCallStars, new oc((byte) 0), new cj2(yk8Var, tLMethod_phone_getGroupCallStars, (byte) 28));
-                    break;
-                }
-                break;
-            case 2:
-                cn.r(yk8Var.h0);
-                u51 u51Var = yk8Var.d0;
-                if (u51Var != null) {
-                    u51Var.b();
-                    yk8Var.d0 = null;
-                }
-                long j = yk8Var.V;
-                if (j <= 0) {
-                    yk8Var.i();
-                    break;
-                } else {
-                    yk8Var.V = 0L;
-                    yk8Var.W = true;
-                    yk8Var.n(new TLRPC.TL_textWithEntities(), j);
-                    break;
-                }
-            default:
-                yk8Var.e.O(true);
-                yk8Var.n.O(true);
-                break;
-        }
+public final class em6 extends lh3 {
+    @Override // lh3
+    public final float A(View view) {
+        return 0.5f;
     }
 }

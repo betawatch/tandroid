@@ -1,73 +1,35 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tlgen.TLMethod_messages_composeMessageWithAI;
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ms3 {
-    public static final ls3 c = new ls3(null, 0, null, true);
-    public final int a;
-    public int b = -1;
+public final /* synthetic */ class ms3 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float[] b;
 
-    public ms3(int i) {
-        this.a = i;
-        try {
-            cq7.w1(i).U1().b();
-        } catch (Exception unused) {
-        }
+    public /* synthetic */ ms3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
     }
 
-    public final void a(ls3 ls3Var, String str, ks3 ks3Var) {
-        b();
-        boolean z = ls3Var.d;
-        TL_aicompose.AiComposeTone aiComposeTone = ls3Var.c;
-        if (!z && aiComposeTone == null && ls3Var.e == null) {
-            cn.g3(new hg3(ks3Var, (byte) 20));
-            return;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
+            case 0:
+                ys3[] ys3VarArr = DictationAsr.a;
+                break;
+            case 3:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
+                break;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        TLMethod_messages_composeMessageWithAI tLMethod_messages_composeMessageWithAI = new TLMethod_messages_composeMessageWithAI();
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        tLMethod_messages_composeMessageWithAI.text = tL_textWithEntities;
-        String str2 = ls3Var.e;
-        if (str2 != null) {
-            tLMethod_messages_composeMessageWithAI.translate_to_lang = str2;
-        } else if (ls3Var.d) {
-            tLMethod_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.fromDefault("voice");
-        } else {
-            tLMethod_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
-        }
-        boolean[] zArr = new boolean[1];
-        cn.h3(new v33(this, zArr, ks3Var, (byte) 8), 25000L);
-        this.b = ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod_messages_composeMessageWithAI, new oc((byte) 0), new js3(this, zArr, currentTimeMillis, ks3Var));
-    }
-
-    public final void b() {
-        if (this.b >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.b, true);
-            this.b = -1;
-        }
-    }
-
-    public final ArrayList c() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = cq7.w1(this.a).U1().b;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-            if (aiComposeTone != null && !TextUtils.isEmpty(aiComposeTone.title)) {
-                arrayList.add(new ls3(aiComposeTone.title, aiComposeTone.emoji_id, aiComposeTone, false));
-            }
-        }
-        return arrayList;
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

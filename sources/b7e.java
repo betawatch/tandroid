@@ -1,16 +1,7 @@
 // default package
 
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class b7e {
-    public static final r6e a = new r6e();
-    public static final r6e b;
-
-    static {
-        r6e r6eVar = null;
-        try {
-            r6eVar = (r6e) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = r6eVar;
-    }
+public interface b7e {
+    Object apply(Object obj);
 }

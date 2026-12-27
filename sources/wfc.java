@@ -1,41 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum wfc extends hgc {
-    public wfc() {
-        super("AfterDoctypeSystemKeyword", 60);
+public final class wfc extends x9c {
+    public ArrayList<Long> session_ids;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateWalletTonConnectPendingDisconnect";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            rdcVar.c = hgc.C0;
-            return;
-        }
-        if (d == '\"') {
-            rdcVar.m(this);
-            rdcVar.c = hgc.D0;
-            return;
-        }
-        if (d == '\'') {
-            rdcVar.m(this);
-            rdcVar.c = hgc.E0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.m(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        } else if (d != 65535) {
-            rdcVar.m(this);
-            rdcVar.j();
-        } else {
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.session_ids = Vector.deserializeLong(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-772898407);
+        Vector.serializeLong(outputSerializedData, this.session_ids);
     }
 }

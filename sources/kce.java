@@ -1,10 +1,61 @@
 // default package
 
-import java.util.Collection;
-import java.util.Set;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface kce extends Collection {
-    Set zza();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class kce {
+    public final int a;
+
+    public kce() {
+        int i = lce.K;
+        lce.K = i + 1;
+        this.a = i;
+    }
+
+    public static void h(kce kceVar) {
+        if (lce.M == null) {
+            lce.M = new HashMap();
+        }
+        if (lce.L == null) {
+            lce.L = new LongSparseArray();
+        }
+        Class<?> cls = kceVar.getClass();
+        if (lce.M.containsKey(cls)) {
+            return;
+        }
+        lce.M.put(cls, kceVar);
+        lce.L.put(kceVar.a, kceVar);
+    }
+
+    public boolean c(lce lceVar, lce lceVar2) {
+        return lceVar.K(lceVar2);
+    }
+
+    public View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        o5 o5Var = new o5(i, krdVar, context);
+        o5Var.setLayoutParams(tzg.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(lce lceVar, lce lceVar2) {
+        return lceVar.L(lceVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof d1a);
+    }
+
+    public boolean g() {
+        return this instanceof b52;
+    }
+
+    public void a(oo9 oo9Var, View view, lce lceVar) {
+    }
+
+    public void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+    }
 }

@@ -1,34 +1,42 @@
 // default package
 
-import android.view.WindowInsets;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class epd extends dpd {
-    public static final ipd s;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public class epd extends MetricAffectingSpan {
+    public final TextPaint a;
+    public final String b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = ipd.h(null, windowInsets);
+    public epd(TextPaint textPaint, String str) {
+        this.a = textPaint;
+        this.b = str;
     }
 
-    public epd(ipd ipdVar, WindowInsets windowInsets) {
-        super(ipdVar, windowInsets);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 
-    @Override // dpd, zod, fpd
-    public x26 f(int i) {
-        return x26.c(this.c.getInsets(hpd.a(i)));
-    }
-
-    @Override // dpd, zod, fpd
-    public x26 g(int i) {
-        return x26.c(this.c.getInsetsIgnoringVisibility(hpd.a(i)));
-    }
-
-    @Override // dpd, zod, fpd
-    public boolean p(int i) {
-        return this.c.isVisible(hpd.a(i));
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 }

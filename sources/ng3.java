@@ -1,74 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaCodecInfo;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ng3 implements pg3, Continuation, NativeLifecycleLock.NativePointerCallable, arb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public abstract class ng3 {
+    public static final bk3 a;
 
-    public /* synthetic */ ng3(pq2 pq2Var, String str) {
-        this.a = (byte) 3;
-        this.b = str;
-    }
-
-    @Override // pg3
-    public final int a(MediaCodecInfo mediaCodecInfo) {
-        mu muVar = oa4.a;
-        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
-        encoderCapabilities.getClass();
-        if (encoderCapabilities.isBitrateModeSupported(1)) {
-            return 0;
+    static {
+        String str;
+        bk3 bk3Var;
+        int i = g1c.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.main.delay");
+        } catch (SecurityException unused) {
+            str = null;
         }
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override // arb
-    public final Bitmap i(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 2:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
-                }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(pq2.o(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+        if (str != null ? Boolean.parseBoolean(str) : false) {
+            di3 di3Var = rv3.a;
+            nq5 nq5Var = fw6.a;
+            nq5 nq5Var2 = nq5Var.e;
+            bk3Var = nq5Var;
+            if (nq5Var == null) {
+                bk3Var = mg3.w;
+            }
+        } else {
+            bk3Var = mg3.w;
         }
-    }
-
-    public /* synthetic */ ng3(String str, byte b) {
-        this.a = b;
-        this.b = str;
+        a = bk3Var;
     }
 }

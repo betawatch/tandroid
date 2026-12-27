@@ -1,270 +1,48 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class k5g {
-    public static final Logger e = Logger.getLogger(k5g.class.getName());
-    public static final boolean f = j8g.e;
-    public mkd a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+public final class k5g implements ServiceConnection {
+    public final int a;
+    public final /* synthetic */ aj0 b;
 
-    public k5g(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) < 0) {
-            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
-        }
-        this.b = bArr;
-        this.d = 0;
-        this.c = i;
+    public k5g(aj0 aj0Var, int i) {
+        this.b = aj0Var;
+        this.a = i;
     }
 
-    public static int m(int i) {
-        if (i >= 0) {
-            return o(i);
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        aj0 aj0Var = this.b;
+        if (iBinder == null) {
+            aj0Var.z();
+            return;
         }
-        return 10;
+        synchronized (aj0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            aj0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof khf)) ? new khf(iBinder) : (khf) queryLocalInterface;
+        }
+        aj0 aj0Var2 = this.b;
+        int i = this.a;
+        aig aigVar = new aig(aj0Var2, 0, null);
+        pnf pnfVar = aj0Var2.k;
+        pnfVar.sendMessage(pnfVar.obtainMessage(7, i, -1, aigVar));
     }
 
-    public static int n(String str) {
-        int length;
-        try {
-            length = l8g.c(str);
-        } catch (k8g unused) {
-            length = str.getBytes(h6g.a).length;
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        aj0 aj0Var = this.b;
+        synchronized (aj0Var.m) {
+            aj0Var.n = null;
         }
-        return o(length) + length;
-    }
-
-    public static int o(int i) {
-        if ((i & (-128)) == 0) {
-            return 1;
-        }
-        if ((i & (-16384)) == 0) {
-            return 2;
-        }
-        if (((-2097152) & i) == 0) {
-            return 3;
-        }
-        return (i & (-268435456)) == 0 ? 4 : 5;
-    }
-
-    public static int p(long j) {
-        int i;
-        if (((-128) & j) == 0) {
-            return 1;
-        }
-        if (j < 0) {
-            return 10;
-        }
-        if (((-34359738368L) & j) != 0) {
-            j >>>= 28;
-            i = 6;
-        } else {
-            i = 2;
-        }
-        if (((-2097152) & j) != 0) {
-            j >>>= 14;
-            i += 2;
-        }
-        return (j & (-16384)) != 0 ? i + 1 : i;
-    }
-
-    public final void a(byte b) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            this.d = i + 1;
-            bArr[i] = b;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void b(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
-        }
-    }
-
-    public final void c(int i, a5g a5gVar) {
-        j((i << 3) | 2);
-        j(a5gVar.h());
-        b(a5gVar.h(), a5gVar.b);
-    }
-
-    public final void d(int i, int i2) {
-        j((i << 3) | 5);
-        e(i2);
-    }
-
-    public final void e(int i) {
-        try {
-            byte[] bArr = this.b;
-            int i2 = this.d;
-            int i3 = i2 + 1;
-            this.d = i3;
-            bArr[i2] = (byte) (i & v28.d4);
-            int i4 = i2 + 2;
-            this.d = i4;
-            bArr[i3] = (byte) ((i >> 8) & v28.d4);
-            int i5 = i2 + 3;
-            this.d = i5;
-            bArr[i4] = (byte) ((i >> 16) & v28.d4);
-            this.d = i2 + 4;
-            bArr[i5] = (byte) ((i >> 24) & v28.d4);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void f(int i, long j) {
-        j((i << 3) | 1);
-        g(j);
-    }
-
-    public final void g(long j) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            int i2 = i + 1;
-            this.d = i2;
-            bArr[i] = (byte) (((int) j) & v28.d4);
-            int i3 = i + 2;
-            this.d = i3;
-            bArr[i2] = (byte) (((int) (j >> 8)) & v28.d4);
-            int i4 = i + 3;
-            this.d = i4;
-            bArr[i3] = (byte) (((int) (j >> 16)) & v28.d4);
-            int i5 = i + 4;
-            this.d = i5;
-            bArr[i4] = (byte) (((int) (j >> 24)) & v28.d4);
-            int i6 = i + 5;
-            this.d = i6;
-            bArr[i5] = (byte) (((int) (j >> 32)) & v28.d4);
-            int i7 = i + 6;
-            this.d = i7;
-            bArr[i6] = (byte) (((int) (j >> 40)) & v28.d4);
-            int i8 = i + 7;
-            this.d = i8;
-            bArr[i7] = (byte) (((int) (j >> 48)) & v28.d4);
-            this.d = i + 8;
-            bArr[i8] = (byte) (((int) (j >> 56)) & v28.d4);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void h(int i, String str) {
-        j((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int o = o(str.length() * 3);
-            int o2 = o(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (o2 != o) {
-                j(l8g.c(str));
-                int i4 = this.d;
-                this.d = l8g.b(str, bArr, i4, i3 - i4);
-            } else {
-                int i5 = i2 + o2;
-                this.d = i5;
-                int b = l8g.b(str, bArr, i5, i3 - i5);
-                this.d = i2;
-                j((b - i2) - o2);
-                this.d = b;
-            }
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(e2);
-        } catch (k8g e3) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(h6g.a);
-            try {
-                int length = bytes.length;
-                j(length);
-                b(length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new lp2(e4);
-            }
-        }
-    }
-
-    public final void i(int i, int i2) {
-        j((i << 3) | i2);
-    }
-
-    public final void j(int i) {
-        while (true) {
-            int i2 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) i;
-                    return;
-                } else {
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) ((i & v28.K1) | 128);
-                    i >>>= 7;
-                }
-            } catch (IndexOutOfBoundsException e2) {
-                throw new lp2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-            }
-        }
-    }
-
-    public final void k(int i, long j) {
-        j(i << 3);
-        l(j);
-    }
-
-    public final void l(long j) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i = this.c;
-        if (!z || i - this.d < 10) {
-            while (true) {
-                long j2 = j & (-128);
-                try {
-                    int i2 = this.d;
-                    if (j2 == 0) {
-                        this.d = i2 + 1;
-                        bArr[i2] = (byte) j;
-                        return;
-                    } else {
-                        this.d = i2 + 1;
-                        bArr[i2] = (byte) ((((int) j) & v28.K1) | 128);
-                        j >>>= 7;
-                    }
-                } catch (IndexOutOfBoundsException e2) {
-                    throw new lp2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
-                }
-            }
-        } else {
-            while (true) {
-                long j3 = j & (-128);
-                int i3 = (int) j;
-                int i4 = this.d;
-                if (j3 == 0) {
-                    this.d = i4 + 1;
-                    j8g.c.u(bArr, j8g.f + i4, (byte) i3);
-                    return;
-                } else {
-                    this.d = i4 + 1;
-                    j8g.c.u(bArr, j8g.f + i4, (byte) ((i3 & v28.K1) | 128));
-                    j >>>= 7;
-                }
-            }
-        }
+        aj0 aj0Var2 = this.b;
+        int i = this.a;
+        pnf pnfVar = aj0Var2.k;
+        pnfVar.sendMessage(pnfVar.obtainMessage(6, i, 1));
     }
 }

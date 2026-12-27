@@ -1,26 +1,46 @@
 // default package
 
-import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class iae extends f9e {
-    public final /* synthetic */ oae r;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class iae implements znb {
+    public final /* synthetic */ TLRPC.InputStickerSet a;
+    public final /* synthetic */ nae b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iae(oae oaeVar) {
-        super((byte) 4);
-        this.r = oaeVar;
+    public iae(nae naeVar, TLRPC.InputStickerSet inputStickerSet) {
+        this.b = naeVar;
+        this.a = inputStickerSet;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        wae waeVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(waeVar.c.x.get(i), waeVar.d.get(i));
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.s.d.size();
+    @Override // znb
+    public final void a() {
+        nae naeVar = this.b;
+        to9 adapter = naeVar.n.getAdapter();
+        mae maeVar = naeVar.s;
+        TLRPC.InputStickerSet inputStickerSet = this.a;
+        int i = 0;
+        if (adapter == maeVar) {
+            while (i < maeVar.e.size()) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) maeVar.e.get(i);
+                if (stickerSetCovered.set.id == inputStickerSet.id) {
+                    maeVar.F(stickerSetCovered, null);
+                    return;
+                }
+                i++;
+            }
+            return;
+        }
+        iob iobVar = naeVar.w;
+        ArrayList arrayList = iobVar.I;
+        while (i < arrayList.size()) {
+            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
+            if (stickerSetCovered2.set.id == inputStickerSet.id) {
+                iobVar.F(stickerSetCovered2, null);
+                return;
+            }
+            i++;
+        }
     }
 }

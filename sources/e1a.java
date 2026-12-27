@@ -1,6 +1,260 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class e1a extends k1a {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class e1a extends View implements ppd {
+    public boolean H;
+    public ay9 I;
+    public final int a;
+    public krd b;
+    public vh7 c;
+    public r7c d;
+    public m2a e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public boolean s;
+    public qpd w;
+    public int x;
+    public int y;
+
+    public e1a(int i, krd krdVar, Context context) {
+        super(context);
+        this.x = -1;
+        this.y = -1;
+        this.H = true;
+        this.a = i;
+        this.b = krdVar;
+        e38.i(this);
+    }
+
+    @Override // ppd
+    public final void g(ArrayList arrayList) {
+        if (this.e != null) {
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                arrayList.add(new r2a((aqd) this.e.n.get(i3), i, i2, (byte) 3));
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        m2a m2aVar = this.e;
+        if (m2aVar != null) {
+            m2aVar.b(this);
+            this.e.a0(0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        m2a m2aVar = this.e;
+        if (m2aVar != null) {
+            m2aVar.f(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e != null) {
+            float height = (getHeight() - this.h) - this.r;
+            boolean z = this.e.t() > (getHeight() - this.h) - this.r;
+            canvas.save();
+            if (z) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), e38.d4, 31);
+            }
+            canvas.translate(this.f, this.h);
+            m2a m2aVar = this.e;
+            m2aVar.R(this.f, Math.max(0, (getWidth() - this.e.C) - this.f));
+            m2aVar.w.linkColor = ord.u0(m2aVar.D() ? ord.Sc : ord.Rc, m2aVar.D);
+            m2aVar.h(canvas, null, height > 0.0f, 0.0f, height);
+            if (this.e.B()) {
+                this.e.i(canvas, null);
+            }
+            if (z) {
+                canvas.translate(-this.f, -this.h);
+                canvas.save();
+                RectF rectF = an.P;
+                rectF.set(0.0f, getHeight() - an.M(24.0f), getWidth(), getHeight());
+                this.e.z.l(canvas, rectF, 3, 1.0f);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.restore();
+            qpd qpdVar = this.w;
+            if (qpdVar == null || !qpdVar.w()) {
+                return;
+            }
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                aqd aqdVar = (aqd) this.e.n.get(i3);
+                canvas.save();
+                canvas.translate(aqdVar.getX() + i, aqdVar.getY() + i2);
+                this.w.Y(canvas, this, i3);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        r7c r7cVar;
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (size - this.f) - this.n;
+        if (i3 <= 0 || (r7cVar = this.d) == null) {
+            this.e = null;
+        } else {
+            m2a m2aVar = this.e;
+            if (m2aVar == null || m2aVar.K(r7cVar, i3)) {
+                m2a m2aVar2 = this.e;
+                if (m2aVar2 != null) {
+                    m2aVar2.f(this);
+                }
+                m2a m2aVar3 = new m2a(this.c, i3, (m2a) null);
+                this.e = m2aVar3;
+                m2aVar3.O = this.s;
+                m2aVar3.D = this.b;
+                m2aVar3.v = true;
+                m2aVar3.c(null, null);
+                if (isAttachedToWindow()) {
+                    this.e.b(this);
+                    this.e.a0(0);
+                }
+            }
+        }
+        m2a m2aVar4 = this.e;
+        int t = (m2aVar4 != null ? m2aVar4.t() : 0) + this.h + this.r;
+        int i4 = this.y;
+        if (i4 > 0 && t > i4) {
+            t = i4;
+        }
+        int i5 = this.x;
+        if (i5 > 0 && t < i5) {
+            t = i5;
+        }
+        int mode = View.MeasureSpec.getMode(i2);
+        if (mode == Integer.MIN_VALUE) {
+            t = Math.min(t, View.MeasureSpec.getSize(i2));
+        } else if (mode == 1073741824) {
+            t = View.MeasureSpec.getSize(i2);
+        }
+        setMeasuredDimension(size, t);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Runnable runnable;
+        if (!this.H) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.w != null) {
+            int action = motionEvent.getAction();
+            byte b = 2;
+            if (action == 0) {
+                this.w.j0(this, (int) motionEvent.getX(), (int) motionEvent.getY());
+                ay9 ay9Var = this.I;
+                if (ay9Var == null) {
+                    ay9Var = new ay9(this, b);
+                    this.I = ay9Var;
+                }
+                removeCallbacks(ay9Var);
+                postDelayed(this.I, ViewConfiguration.getLongPressTimeout());
+            } else if ((action == 1 || action == 2 || action == 3) && (runnable = this.I) != null) {
+                removeCallbacks(runnable);
+            }
+        }
+        if (this.e != null) {
+            motionEvent.offsetLocation(-this.f, -this.h);
+            boolean L = this.e.L(motionEvent);
+            motionEvent.offsetLocation(this.f, this.h);
+            if (L) {
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void set(r7c r7cVar) {
+        if (this.d == r7cVar) {
+            return;
+        }
+        this.d = r7cVar;
+        vh7 vh7Var = this.c;
+        if (vh7Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            vh7 vh7Var2 = new vh7(this.a, tL_message, false, false);
+            this.c = vh7Var2;
+            vh7Var = vh7Var2;
+        }
+        vh7Var.k.rich_message = r7cVar;
+        m2a m2aVar = this.e;
+        if (m2aVar != null) {
+            m2aVar.f(this);
+        }
+        this.e = null;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setAllowActions(boolean z) {
+        this.H = z;
+    }
+
+    public void setMaxHeight(int i) {
+        this.y = i;
+    }
+
+    public void setMinHeight(int i) {
+        this.x = i;
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        if (this.f == i && this.h == i2 && this.n == i3 && this.r == i4) {
+            return;
+        }
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setResourcesProvider(krd krdVar) {
+        this.b = krdVar;
+        m2a m2aVar = this.e;
+        if (m2aVar != null) {
+            m2aVar.D = krdVar;
+        }
+    }
+
+    public void setTextSelectionHelper(qpd qpdVar) {
+        this.w = qpdVar;
+    }
+
+    public void setTranslationLoading(boolean z) {
+        this.s = z;
+        m2a m2aVar = this.e;
+        if (m2aVar != null) {
+            m2aVar.O = z;
+        }
+        invalidate();
+    }
 }

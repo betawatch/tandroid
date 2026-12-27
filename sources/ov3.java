@@ -1,137 +1,89 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.concurrent.CountDownLatch;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class ov3 extends Thread {
-    private static final int THREAD_PRIORITY_DEFAULT = -1000;
-    private static int indexPointer;
-    public final int index;
-    private long lastTaskTime;
-    private int threadPriority;
-    private volatile Handler handler = null;
-    private CountDownLatch syncLatch = new CountDownLatch(1);
+public final class ov3 extends qv3 implements m23, p13 {
+    public static final /* synthetic */ long n = cz.a.objectFieldOffset(ov3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
+    public final f23 d;
+    public final q13 e;
+    public Object f;
+    public final Object h;
 
-    public ov3(String str, boolean z) {
-        int i = indexPointer;
-        indexPointer = i + 1;
-        this.index = i;
-        this.threadPriority = THREAD_PRIORITY_DEFAULT;
-        setName(str);
-        if (z) {
-            start();
-        }
+    public ov3(f23 f23Var, q13 q13Var) {
+        super(-1);
+        this.d = f23Var;
+        this.e = q13Var;
+        this.f = ace.a;
+        this.h = opf.b(q13Var.getContext());
     }
 
-    public void cancelRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacks(runnable);
-        } catch (Exception e) {
-            rk4.g(e, false);
-        }
+    @Override // m23
+    public final m23 getCallerFrame() {
+        return this.e;
     }
 
-    public void cancelRunnables(Runnable[] runnableArr) {
-        try {
-            this.syncLatch.await();
-            for (Runnable runnable : runnableArr) {
-                this.handler.removeCallbacks(runnable);
+    @Override // p13
+    public final c23 getContext() {
+        return this.e.getContext();
+    }
+
+    @Override // qv3
+    public final Object i() {
+        Object obj = this.f;
+        this.f = ace.a;
+        return obj;
+    }
+
+    @Override // p13
+    public final void resumeWith(Object obj) {
+        Throwable a = pv9.a(obj);
+        Object ju2Var = a == null ? obj : new ju2(a, false);
+        q13 q13Var = this.e;
+        c23 context = q13Var.getContext();
+        f23 f23Var = this.d;
+        if (f23Var.e(context)) {
+            this.f = ju2Var;
+            this.c = 0;
+            f23Var.d(q13Var.getContext(), this);
+            return;
+        }
+        ub4 a2 = zud.a();
+        if (a2.c >= 4294967296L) {
+            this.f = ju2Var;
+            this.c = 0;
+            ju juVar = a2.e;
+            if (juVar == null) {
+                juVar = new ju();
+                a2.e = juVar;
             }
-        } catch (Exception e) {
-            rk4.g(e, false);
+            juVar.addLast(this);
+            return;
         }
-    }
-
-    public void cleanupQueue() {
+        a2.j(true);
         try {
-            this.syncLatch.await();
-            this.handler.removeCallbacksAndMessages(null);
-        } catch (Exception e) {
-            rk4.g(e, false);
-        }
-    }
-
-    public Handler getHandler() {
-        return this.handler;
-    }
-
-    public long getLastTaskTime() {
-        return this.lastTaskTime;
-    }
-
-    public boolean isReady() {
-        return this.syncLatch.getCount() == 0;
-    }
-
-    public boolean postRunnable(Runnable runnable, long j) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            rk4.g(e, false);
-        }
-        Handler handler = this.handler;
-        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-    }
-
-    public boolean postToFrontRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            rk4.g(e, false);
-        }
-        return this.handler.postAtFrontOfQueue(runnable);
-    }
-
-    public void recycle() {
-        this.handler.getLooper().quit();
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public void run() {
-        Looper.prepare();
-        this.handler = new Handler(Looper.myLooper(), new kv3(this, (byte) 0));
-        this.syncLatch.countDown();
-        int i = this.threadPriority;
-        if (i != THREAD_PRIORITY_DEFAULT) {
-            Process.setThreadPriority(i);
-        }
-        Looper.loop();
-    }
-
-    public void sendMessage(Message message, int i) {
-        try {
-            this.syncLatch.await();
-            Handler handler = this.handler;
-            if (i <= 0) {
-                handler.sendMessage(message);
-            } else {
-                handler.sendMessageDelayed(message, i);
+            c23 context2 = q13Var.getContext();
+            Object c = opf.c(context2, this.h);
+            try {
+                q13Var.resumeWith(obj);
+                while (a2.m()) {
+                }
+            } finally {
+                opf.a(context2, c);
             }
-        } catch (Exception unused) {
+        } finally {
+            try {
+            } finally {
+            }
         }
     }
 
-    public void handleMessage(Message message) {
+    public final String toString() {
+        return "DispatchedContinuation[" + this.d + ", " + ie3.b(this.e) + ']';
     }
 
-    public boolean postRunnable(Runnable runnable) {
-        this.lastTaskTime = SystemClock.elapsedRealtime();
-        return postRunnable(runnable, 0L);
-    }
-
-    public ov3(String str, int i) {
-        int i2 = indexPointer;
-        indexPointer = i2 + 1;
-        this.index = i2;
-        this.threadPriority = i;
-        setName(str);
-        start();
+    @Override // qv3
+    public final p13 d() {
+        return this;
     }
 }

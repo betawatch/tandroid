@@ -13,15 +13,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class CastDevice extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<CastDevice> CREATOR = new grf((byte) 21);
+    public static final Parcelable.Creator<CastDevice> CREATOR = new vbh((byte) 21);
     public final String H;
     public final byte[] I;
     public final String J;
     public final boolean K;
-    public final e9g L;
+    public final uth L;
     public final Integer M;
     public final String a;
     public final String b;
@@ -37,7 +37,7 @@ public class CastDevice extends c4 implements ReflectedParcelable {
     public final String x;
     public final int y;
 
-    public CastDevice(String str, String str2, String str3, String str4, String str5, int i, ArrayList arrayList, int i2, int i3, String str6, String str7, int i4, String str8, byte[] bArr, String str9, boolean z, e9g e9gVar, Integer num) {
+    public CastDevice(String str, String str2, String str3, String str4, String str5, int i, ArrayList arrayList, int i2, int i3, String str6, String str7, int i4, String str8, byte[] bArr, String str9, boolean z, uth uthVar, Integer num) {
         this.a = str == null ? "" : str;
         str2 = str2 == null ? "" : str2;
         this.b = str2;
@@ -62,7 +62,7 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         this.I = bArr;
         this.J = str9;
         this.K = z;
-        this.L = e9gVar;
+        this.L = uthVar;
         this.M = num;
     }
 
@@ -79,16 +79,16 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         return (this.r & i) == i;
     }
 
-    public final e9g e() {
-        e9g e9gVar = this.L;
-        if (e9gVar == null) {
+    public final uth e() {
+        uth uthVar = this.L;
+        if (uthVar == null) {
             boolean d = d(32);
             boolean d2 = d(64);
             if (d || d2) {
-                return new e9g(1, false, false);
+                return new uth(1, false, false);
             }
         }
-        return e9gVar;
+        return uthVar;
     }
 
     public final boolean equals(Object obj) {
@@ -108,15 +108,15 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         if (str3 == null) {
             return str2 == null;
         }
-        if (!tg1.d(str3, str2) || !tg1.d(this.c, castDevice.c) || !tg1.d(this.e, castDevice.e) || !tg1.d(this.d, castDevice.d)) {
+        if (!pg1.d(str3, str2) || !pg1.d(this.c, castDevice.c) || !pg1.d(this.e, castDevice.e) || !pg1.d(this.d, castDevice.d)) {
             return false;
         }
         String str4 = this.f;
-        if (!tg1.d(str4, str) || (i = this.h) != i2 || !tg1.d(this.n, castDevice.n) || this.r != castDevice.r || this.s != castDevice.s || !tg1.d(this.w, castDevice.w) || !tg1.d(Integer.valueOf(this.y), Integer.valueOf(castDevice.y)) || !tg1.d(this.H, castDevice.H) || !tg1.d(this.x, castDevice.x) || !tg1.d(str4, str) || i != i2) {
+        if (!pg1.d(str4, str) || (i = this.h) != i2 || !pg1.d(this.n, castDevice.n) || this.r != castDevice.r || this.s != castDevice.s || !pg1.d(this.w, castDevice.w) || !pg1.d(Integer.valueOf(this.y), Integer.valueOf(castDevice.y)) || !pg1.d(this.H, castDevice.H) || !pg1.d(this.x, castDevice.x) || !pg1.d(str4, str) || i != i2) {
             return false;
         }
         byte[] bArr2 = this.I;
-        return ((bArr2 == null && bArr == null) || Arrays.equals(bArr2, bArr)) && tg1.d(this.J, castDevice.J) && this.K == castDevice.K && tg1.d(e(), castDevice.e());
+        return ((bArr2 == null && bArr == null) || Arrays.equals(bArr2, bArr)) && pg1.d(this.J, castDevice.J) && this.K == castDevice.K && pg1.d(e(), castDevice.e());
     }
 
     public final int hashCode() {
@@ -134,35 +134,35 @@ public class CastDevice extends c4 implements ReflectedParcelable {
             int length = str.length();
             str = length <= 2 ? length == 2 ? "xx" : "x" : String.format(locale, "%c%d%c", Character.valueOf(str.charAt(0)), Integer.valueOf(length - 2), Character.valueOf(str.charAt(length - 1)));
         }
-        return y50.j("\"", str, "\" (", this.a, ")");
+        return w50.j("\"", str, "\" (", this.a, ")");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.l(parcel, 4, this.d);
-        nlf.l(parcel, 5, this.e);
-        nlf.l(parcel, 6, this.f);
-        nlf.q(parcel, 7, 4);
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.l(parcel, 4, this.d);
+        g6h.l(parcel, 5, this.e);
+        g6h.l(parcel, 6, this.f);
+        g6h.q(parcel, 7, 4);
         parcel.writeInt(this.h);
-        nlf.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
-        nlf.q(parcel, 9, 4);
+        g6h.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
+        g6h.q(parcel, 9, 4);
         parcel.writeInt(this.r);
-        nlf.q(parcel, 10, 4);
+        g6h.q(parcel, 10, 4);
         parcel.writeInt(this.s);
-        nlf.l(parcel, 11, this.w);
-        nlf.l(parcel, 12, this.x);
-        nlf.q(parcel, 13, 4);
+        g6h.l(parcel, 11, this.w);
+        g6h.l(parcel, 12, this.x);
+        g6h.q(parcel, 13, 4);
         parcel.writeInt(this.y);
-        nlf.l(parcel, 14, this.H);
-        nlf.c(parcel, 15, this.I);
-        nlf.l(parcel, 16, this.J);
-        nlf.q(parcel, 17, 4);
+        g6h.l(parcel, 14, this.H);
+        g6h.c(parcel, 15, this.I);
+        g6h.l(parcel, 16, this.J);
+        g6h.q(parcel, 17, 4);
         parcel.writeInt(this.K ? 1 : 0);
-        nlf.k(parcel, 18, e(), i);
-        nlf.i(parcel, 19, this.M);
-        nlf.s(parcel, r);
+        g6h.k(parcel, 18, e(), i);
+        g6h.i(parcel, 19, this.M);
+        g6h.s(parcel, r);
     }
 }

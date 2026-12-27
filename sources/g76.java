@@ -1,187 +1,110 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class g76 {
-    public static final ul3 c = new ul3(1);
-    public static final ul3 d = new ul3(2);
-    public final /* synthetic */ byte a;
+public final class g76 extends jee {
     public int b;
+    public Object c;
+    public final /* synthetic */ byte d;
+    public final Iterator e;
+    public final /* synthetic */ Object f;
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public g76(sta staVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = staVar;
+        this.e = staVar.c.iterator();
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object next;
+        i4h.q(this.b != 4);
+        int F = g19.F(this.b);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((n09) obj2).apply(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+                case 1:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((sta) obj2).d.contains(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (!((t5b) ((sta) obj2).d).d.equals(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+            }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            ye5.p();
+            return null;
+        }
+        this.b = 2;
+        Object obj = this.c;
+        this.c = null;
+        return obj;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public g76(Iterator it, n09 n09Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = n09Var;
+    }
 
     public g76() {
-        this.a = (byte) 0;
-        this.b = -1;
+        super((byte) 0);
+        this.b = 2;
     }
 
-    public static int c(int i, int i2) {
-        int i3 = i & 789516;
-        if (i3 == 0) {
-            return i;
-        }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 << 1;
-            i4 |= (-789517) & i5;
-            i3 = i5 & 789516;
-        }
-        return i4 | (i3 << 2);
-    }
-
-    public static String e(int i) {
-        return "" + ((char) ((i >> 24) & v28.d4)) + ((char) ((i >> 16) & v28.d4)) + ((char) ((i >> 8) & v28.d4)) + ((char) (i & v28.d4));
-    }
-
-    public static int m(int i, int i2) {
-        return i2 | i | (i2 << 8) | (i << 16);
-    }
-
-    public static void t(StringBuilder sb) {
-        sb.delete(0, sb.length());
-    }
-
-    public void a(RecyclerView recyclerView, vo9 vo9Var) {
-        View view = vo9Var.a;
-        Object tag = view.getTag();
-        if (tag instanceof Float) {
-            float floatValue = ((Float) tag).floatValue();
-            WeakHashMap weakHashMap = b3d.a;
-            t2d.h(view, floatValue);
-        }
-        view.setTag(null);
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
-    }
-
-    public int b(int i, int i2) {
-        int i3 = i & 3158064;
-        if (i3 == 0) {
-            return i;
-        }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 >> 1;
-            i4 |= (-3158065) & i5;
-            i3 = i5 & 3158064;
-        }
-        return i4 | (i3 >> 2);
-    }
-
-    public long d(RecyclerView recyclerView, int i, float f, float f2) {
-        eo9 itemAnimator = recyclerView.getItemAnimator();
-        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
-    }
-
-    public int f(RecyclerView recyclerView, vo9 vo9Var) {
-        return vo9Var.f != 3 ? m(0, 0) : m(3, 0);
-    }
-
-    public float h() {
-        return 0.5f;
-    }
-
-    public final int j(int i, int i2, long j) {
-        int i3 = this.b;
-        if (i3 == -1) {
-            i3 = cn.M(20.0f);
-            this.b = i3;
-        }
-        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
-        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public boolean l() {
-        return !(this instanceof k14);
-    }
-
-    public void n(Canvas canvas, RecyclerView recyclerView, vo9 vo9Var, float f, float f2, int i, boolean z) {
-        View view = vo9Var.a;
-        if (z && view.getTag() == null) {
-            WeakHashMap weakHashMap = b3d.a;
-            Float valueOf = Float.valueOf(t2d.e(view));
-            int childCount = recyclerView.getChildCount();
-            float f3 = 0.0f;
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = recyclerView.getChildAt(i2);
-                if (childAt != view) {
-                    WeakHashMap weakHashMap2 = b3d.a;
-                    float e = t2d.e(childAt);
-                    if (e > f3) {
-                        f3 = e;
-                    }
-                }
-            }
-            t2d.h(view, f3 + 1.0f);
-            view.setTag(valueOf);
-        }
-        view.setTranslationX(f);
-        view.setTranslationY(f2);
-    }
-
-    public abstract boolean o(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2);
-
-    public void p(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2, int i, int i2, int i3) {
-        View view = vo9Var2.a;
-        go9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof bi6) {
-            ((bi6) layoutManager).a1(vo9Var.a, view, i2, i3);
-            return;
-        }
-        if (layoutManager.d()) {
-            if (go9.w(view) <= recyclerView.getPaddingLeft()) {
-                recyclerView.B0(i);
-            }
-            if (go9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
-                recyclerView.B0(i);
-            }
-        }
-        if (layoutManager.e()) {
-            if (go9.y(view) <= recyclerView.getPaddingTop()) {
-                recyclerView.B0(i);
-            }
-            if (go9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
-                recyclerView.B0(i);
-            }
-        }
-    }
-
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return e(this.b);
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ g76(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
-
-    public g76 s() {
-        return this;
-    }
-
-    public float g(float f) {
-        return f;
-    }
-
-    public float i(float f) {
-        return f;
-    }
-
-    public void r(vo9 vo9Var) {
-    }
-
-    public void q(vo9 vo9Var, int i) {
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public g76(sta staVar, byte b) {
+        this();
+        this.d = (byte) 2;
+        this.f = staVar;
+        this.e = staVar.c.iterator();
     }
 }

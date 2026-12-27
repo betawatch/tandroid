@@ -1,22 +1,38 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class wxb extends zxb {
+    public final zxb c;
+    public final Object[][] d;
+    public final zxb[] e;
+    public final zxb f;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class wxb extends tr5 {
-    public final kp r;
+    public wxb(zxb zxbVar, Object[][] objArr, zxb[] zxbVarArr, zxb zxbVar2) {
+        this.c = zxbVar;
+        this.d = objArr;
+        this.e = zxbVarArr;
+        this.f = zxbVar2;
+    }
 
-    public wxb(Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        kp kpVar = new kp(context, true, true, true);
-        this.r = kpVar;
-        kpVar.b(0.45f, 240L, k93.h);
-        kpVar.setGravity(uo6.a0 ? 3 : 5);
-        kpVar.setTextSize(cn.M(15.0f));
-        kpVar.setTypeface(cn.o());
-        f8c.U(kpVar, d7c.F6, z6cVar);
-        addView(kpVar, eff.d(-2, 24.0f, (uo6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        f8c.h(d7c.b5, z6cVar, this);
+    @Override // zxb
+    public final Object c(m65 m65Var) {
+        Object c = this.c.c(m65Var);
+        if (c != null) {
+            int i = 0;
+            while (true) {
+                Object[][] objArr = this.d;
+                if (i >= objArr.length) {
+                    break;
+                }
+                for (Object obj : objArr[i]) {
+                    if (zxb.b(c, obj)) {
+                        return this.e[i].c(m65Var);
+                    }
+                }
+                i++;
+            }
+        }
+        return this.f.c(m65Var);
     }
 }

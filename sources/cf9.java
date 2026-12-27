@@ -1,157 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class cf9 extends FrameLayout {
-    public final /* synthetic */ byte a = 1;
-    public float b;
-    public final ImageView c;
-    public final KeyEvent.Callback d;
+public final class cf9 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df9 b;
 
-    public cf9(Context context) {
-        super(context);
-        this.b = 12.0f;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, eff.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTypeface(cn.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        addView(textView, eff.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
+    public /* synthetic */ cf9(df9 df9Var, byte b) {
+        this.a = b;
+        this.b = df9Var;
     }
 
-    public final void a(int i, CharSequence charSequence, boolean z) {
-        ImageView imageView = this.c;
-        if (z) {
-            cn.P3(imageView, i);
-        } else {
-            imageView.setImageResource(i);
-        }
-        ((TextView) this.d).setText(charSequence);
-        requestLayout();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00bb  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00c1  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00aa  */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        boolean z;
-        int i4;
-        StaticLayout staticLayout;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        ImageView imageView = this.c;
-        KeyEvent.Callback callback = this.d;
+        df9 df9Var = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                yi9 yi9Var = ((df9) callback).p1;
-                float measuredHeight = (r3.o1 / 768.0f) * ((b71) imageView).getMeasuredHeight();
-                if (this.b != measuredHeight) {
-                    this.b = measuredHeight;
-                    ViewGroup.LayoutParams layoutParams = yi9Var.getLayoutParams();
-                    int i5 = (int) measuredHeight;
-                    yi9Var.getLayoutParams().width = i5;
-                    layoutParams.height = i5;
-                    super.onMeasure(i, i2);
+                df9Var.h0(true);
+                break;
+            case 1:
+                if (!df9Var.O) {
+                    EditTextBoldCursor editTextBoldCursor = df9Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    df9Var.O = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
+                        if (intValue < 0) {
+                            editTextBoldCursor.setText("0");
+                        } else if (intValue > 65535) {
+                            editTextBoldCursor.setText("65535");
+                        } else {
+                            editTextBoldCursor.setText(sb.toString());
+                        }
+                    } else if (selectionStart >= 0) {
+                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                    }
+                    df9Var.O = false;
+                    df9Var.h0(true);
                     break;
                 }
                 break;
             default:
-                int size = View.MeasureSpec.getSize(i) - cn.M(8.0f);
-                TextView textView = (TextView) callback;
-                CharSequence text = textView.getText();
-                if (size > 0 && !TextUtils.isEmpty(text)) {
-                    FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
-                    TextPaint textPaint = new TextPaint(textView.getPaint());
-                    textPaint.setTextSize(cn.M(this.b));
-                    float measureText = textPaint.measureText(text, 0, text.length());
-                    float f = this.b;
-                    float f2 = size;
-                    if (measureText > f2) {
-                        textPaint.setTextSize(cn.M(f - 1.0f));
-                        String[] split = text.toString().split("\\s+");
-                        int length = split.length;
-                        int i6 = 0;
-                        while (true) {
-                            if (i6 >= length) {
-                                i3 = 2;
-                                staticLayout = new StaticLayout(text, textPaint, size, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-                            } else if (textPaint.measureText(split[i6]) > f2) {
-                                staticLayout = null;
-                                i3 = 2;
-                            } else {
-                                i6++;
-                            }
-                        }
-                        if (staticLayout == null || staticLayout.getLineCount() > i3) {
-                            f = Math.max(8.0f, (this.b * f2) / measureText);
-                        } else {
-                            f = this.b - 1.0f;
-                            i4 = i3;
-                            z = true;
-                            textView.setTextSize(z ? 1 : 0, f);
-                            textView.setMaxLines(i4);
-                            textView.setSingleLine(i4 != z ? z ? 1 : 0 : false);
-                            textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
-                            if (i4 == i3) {
-                                z = false;
-                            }
-                            textView.setIncludeFontPadding(z);
-                            layoutParams2.topMargin = cn.M(i4 != i3 ? 29.0f : 35.0f);
-                            ((FrameLayout.LayoutParams) imageView.getLayoutParams()).topMargin = cn.M(i4 == i3 ? 4.0f : 8.0f);
-                        }
-                    } else {
-                        i3 = 2;
-                    }
-                    z = true;
-                    i4 = 1;
-                    textView.setTextSize(z ? 1 : 0, f);
-                    textView.setMaxLines(i4);
-                    textView.setSingleLine(i4 != z ? z ? 1 : 0 : false);
-                    textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
-                    if (i4 == i3) {
-                    }
-                    textView.setIncludeFontPadding(z);
-                    layoutParams2.topMargin = cn.M(i4 != i3 ? 29.0f : 35.0f);
-                    ((FrameLayout.LayoutParams) imageView.getLayoutParams()).topMargin = cn.M(i4 == i3 ? 4.0f : 8.0f);
-                }
-                super.onMeasure(i, i2);
+                df9Var.h0(true);
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cf9(df9 df9Var, Context context, b71 b71Var) {
-        super(context);
-        this.d = df9Var;
-        this.c = b71Var;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

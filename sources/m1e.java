@@ -1,41 +1,98 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.Window;
+import androidx.appcompat.widget.Toolbar;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class m1e extends c4 {
-    public static final Parcelable.Creator<m1e> CREATOR = new u0e(6);
-    public final x0e a;
-    public final x0e b;
+public final class m1e implements af3 {
+    public Toolbar a;
+    public int b;
+    public View c;
+    public Drawable d;
+    public Drawable e;
+    public Drawable f;
+    public boolean g;
+    public CharSequence h;
+    public CharSequence i;
+    public CharSequence j;
+    public Window.Callback k;
+    public boolean l;
+    public e9 m;
+    public int n;
+    public Drawable o;
 
-    public m1e(x0e x0eVar, x0e x0eVar2) {
-        this.a = x0eVar;
-        this.b = x0eVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(int i) {
+        View view;
+        Toolbar toolbar = this.a;
+        int i2 = this.b ^ i;
+        this.b = i;
+        if (i2 != 0) {
+            if ((i2 & 4) != 0) {
+                if ((i & 4) != 0) {
+                    b();
+                }
+                if ((this.b & 4) != 0) {
+                    Drawable drawable = this.f;
+                    if (drawable == null) {
+                        drawable = this.o;
+                    }
+                    toolbar.setNavigationIcon(drawable);
+                } else {
+                    toolbar.setNavigationIcon((Drawable) null);
+                }
+            }
+            if ((i2 & 3) != 0) {
+                c();
+            }
+            if ((i2 & 8) != 0) {
+                if ((i & 8) != 0) {
+                    toolbar.setTitle(this.h);
+                    toolbar.setSubtitle(this.i);
+                } else {
+                    toolbar.setTitle((CharSequence) null);
+                    toolbar.setSubtitle((CharSequence) null);
+                }
+            }
+            if ((i2 & 16) == 0 || (view = this.c) == null) {
+                return;
+            }
+            if ((i & 16) != 0) {
+                toolbar.addView(view);
+            } else {
+                toolbar.removeView(view);
+            }
         }
-        if (!(obj instanceof m1e)) {
-            return false;
+    }
+
+    public final void b() {
+        if ((this.b & 4) != 0) {
+            boolean isEmpty = TextUtils.isEmpty(this.j);
+            Toolbar toolbar = this.a;
+            if (isEmpty) {
+                toolbar.setNavigationContentDescription(this.n);
+            } else {
+                toolbar.setNavigationContentDescription(this.j);
+            }
         }
-        m1e m1eVar = (m1e) obj;
-        return tg1.d(this.a, m1eVar.a) && tg1.d(this.b, m1eVar.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 2, this.a, i);
-        nlf.k(parcel, 3, this.b, i);
-        nlf.s(parcel, r);
+    public final void c() {
+        Drawable drawable;
+        int i = this.b;
+        if ((i & 2) == 0) {
+            drawable = null;
+        } else if ((i & 1) != 0) {
+            drawable = this.e;
+            if (drawable == null) {
+                drawable = this.d;
+            }
+        } else {
+            drawable = this.d;
+        }
+        this.a.setLogo(drawable);
     }
 }

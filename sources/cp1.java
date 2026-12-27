@@ -1,85 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
-import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cp1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ r28 e;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ rx1 b;
+    public final /* synthetic */ kq7 c;
+    public final /* synthetic */ CharSequence d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ cp1(wx1 wx1Var, long j, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = wx1Var;
-        this.d = j;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ cp1(rx1 rx1Var, kq7 kq7Var, CharSequence charSequence, boolean z) {
+        this.b = rx1Var;
+        this.c = kq7Var;
+        this.d = charSequence;
+        this.e = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = 2131751837;
-        long j = this.d;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        r28 r28Var = this.e;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ((wx1) r28Var).k9(j, z2, z);
-                break;
-            case 1:
-                os2 os2Var = (os2) r28Var;
-                String M0 = uo6.M0(2131751838, null);
-                if (z2) {
-                    i = 2131751840;
-                } else if (z) {
-                    i = 2131751839;
-                }
-                el.s0(os2Var, M0, uo6.M0(i, null), uo6.M0(2131745885, null), true, new is2(os2Var, j, (byte) 0));
-                break;
-            case 2:
-                ot2 ot2Var = (ot2) r28Var;
-                Context context = ot2Var.getContext();
-                z6c z6cVar = ot2Var.K0;
-                String M02 = uo6.M0(2131751838, null);
-                if (z2) {
-                    i = 2131751840;
-                } else if (z) {
-                    i = 2131751839;
-                }
-                ef M = el.M(context, z6cVar, M02, uo6.M0(i, null), uo6.M0(2131745885, null), new jv((Object) ot2Var, j, (byte) 10));
-                M.show();
-                TextView textView = (TextView) M.d(-1);
-                if (textView != null) {
-                    f8c.X(textView, d7c.k7, null);
-                    break;
-                }
+                this.b.M9(this.d, this.c, this.e);
                 break;
             default:
-                cq7 cq7Var = (cq7) r28Var;
-                ArrayList arrayList = z2 ? cq7Var.r0 : cq7Var.q0;
-                if (!z) {
-                    arrayList.remove(Long.valueOf(j));
-                    break;
-                } else if (!arrayList.contains(Long.valueOf(j))) {
-                    arrayList.add(Long.valueOf(j));
-                    break;
-                }
+                rx1 rx1Var = this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rx1Var.Na, rx1Var.getParentActivity());
+                String M0 = qo6.M0(R.string.AppName, null);
+                df dfVar = alertDialog$Builder.a;
+                dfVar.V = M0;
+                String M02 = qo6.M0(2131747396, null);
+                kq7 kq7Var = this.c;
+                alertDialog$Builder.j(M02, new uh((e) rx1Var, (a38) kq7Var, this.d, this.e, (byte) 1));
+                alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+                dfVar.X = qo6.M0(2131745247, null);
+                rx1Var.showDialog(dfVar);
+                kq7Var.E2 = 0;
+                kq7.g1().edit().putInt("secretWebpage2", kq7Var.E2).commit();
                 break;
         }
     }
 
-    public /* synthetic */ cp1(r28 r28Var, boolean z, boolean z2, long j, byte b) {
-        this.a = b;
-        this.e = r28Var;
-        this.b = z;
-        this.c = z2;
-        this.d = j;
+    public /* synthetic */ cp1(rx1 rx1Var, CharSequence charSequence, kq7 kq7Var, boolean z) {
+        this.b = rx1Var;
+        this.d = charSequence;
+        this.c = kq7Var;
+        this.e = z;
     }
 }

@@ -1,42 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.net.Uri;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class kt5 implements Comparable {
-    public final String a;
-    public final jt5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final by3 f;
+public final class kt5 {
+    public final Uri a;
+    public final cx4 b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
     public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
 
-    public kt5(String str, jt5 jt5Var, long j, int i, long j2, by3 by3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = jt5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = by3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
-        }
-        return j < l.longValue() ? -1 : 0;
+    public kt5(Uri uri, cx4 cx4Var, String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = uri;
+        this.b = cx4Var;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        this.g = str5;
+        this.h = str6;
     }
 }

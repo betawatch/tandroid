@@ -1,118 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class wf4 {
-    public static wf4 e;
-    public boolean a = false;
-    public boolean b = true;
-    public boolean c = false;
-    public Object d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class wf4 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ uf4 c;
+    public final /* synthetic */ TextView[] d;
+    public final /* synthetic */ c3c e;
 
-    public wf4(Context context) {
-        this.d = context;
+    public wf4(int i, uf4 uf4Var, TextView[] textViewArr, c3c c3cVar) {
+        this.b = i;
+        this.c = uf4Var;
+        this.d = textViewArr;
+        this.e = c3cVar;
     }
 
-    public static wf4 c() {
-        wf4 wf4Var = e;
-        if (wf4Var != null) {
-            return wf4Var;
-        }
-        wf4 wf4Var2 = new wf4();
-        e = wf4Var2;
-        return wf4Var2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final xf4 a() {
-        boolean z;
-        zpe zpeVar = new zpe();
-        boolean z2 = this.c;
-        zpeVar.a = z2 ? 1 : 0;
-        boolean z3 = this.a;
-        zpeVar.b = z3 ? 1 : 0;
-        boolean z4 = false;
-        zpeVar.c = 0;
-        zpeVar.d = false;
-        zpeVar.e = this.b;
-        zpeVar.f = -1.0f;
-        if (z2 == 2 || z3 != 2) {
-            z = true;
-        } else {
-            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
-            z = false;
-        }
-        if (zpeVar.b == 2 && zpeVar.c == 1) {
-            Log.e("FaceDetector", "Classification is not supported with contour.");
-        } else {
-            z4 = z;
-        }
-        if (z4) {
-            return new xf4(new u2e((Context) this.d, zpeVar));
-        }
-        to6.k("Invalid build options");
-        return null;
-    }
-
-    public final qkd b(String str) {
-        d();
-        qkd qkdVar = (qkd) ((HashMap) this.d).get(str);
-        if (qkdVar == null) {
-            return null;
-        }
-        qkdVar.a = Math.max(qkdVar.a, System.currentTimeMillis());
-        e();
-        return qkdVar;
-    }
-
-    public final void d() {
-        if (this.a || this.b) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
             return;
         }
-        this.b = true;
-        if (((HashMap) this.d) == null) {
-            this.d = new HashMap();
+        int length = editable.length();
+        boolean z = true;
+        int i = this.b;
+        if (length > i) {
+            this.a = true;
+            editable.delete(i, editable.length());
+            uf4 uf4Var = this.c;
+            an.E3(uf4Var);
+            try {
+                uf4Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            this.a = false;
         }
-        Utilities.e.b(new nkd(this, (byte) 1));
+        TextView[] textViewArr = this.d;
+        if (textViewArr[0] != null) {
+            if (editable.length() <= 0 && this.e != null) {
+                z = false;
+            }
+            textViewArr[0].setText(qo6.M0(z ? 2131751277 : 2131745885, null));
+            textViewArr[0].setTextColor(ord.v0(null, z ? ord.B5 : ord.k7, false));
+        }
     }
 
-    public final void e() {
-        byte b = 0;
-        cn.r(new nkd(this, b));
-        if (this.c) {
-            return;
-        }
-        nkd nkdVar = new nkd(this, b);
-        boolean z = e41.a;
-        cn.h3(nkdVar, 1000L);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void f(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.a = i;
-            return;
-        }
-        StringBuilder sb = new StringBuilder(34);
-        sb.append("Invalid landmark type: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void g(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.c = i;
-            return;
-        }
-        StringBuilder sb = new StringBuilder(25);
-        sb.append("Invalid mode: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

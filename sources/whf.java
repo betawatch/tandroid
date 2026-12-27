@@ -1,155 +1,270 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class whf {
-    public static void a(d76 d76Var, LinearLayout linearLayout, z6c z6cVar, String str, String str2, boolean z, HashSet hashSet, String str3, j18 j18Var) {
-        int i = d7c.y8;
-        c8 c8Var = new c8(0, z6cVar, linearLayout.getContext(), false, false);
-        c8Var.setPadding(cn.M(16.0f), 0, cn.M(15.0f), 0);
-        c8Var.setText(str2);
-        c8Var.getTextView().setTextSize(1, 16.0f);
-        int i2 = d7c.A6;
-        c8Var.d(d7c.u0(i2, z6cVar), d7c.u0(i2, z6cVar));
-        c8Var.setSelectorColor(d7c.q1(0.12f, d7c.u0(i, z6cVar)));
-        zna znaVar = new zna(str, str3, z, hashSet, c8Var, z6cVar);
-        znaVar.run();
-        if (z) {
-            c8Var.setOnClickListener(new xh((Object) str, (Object) str3, (Object) hashSet, (Object) znaVar, (byte) 13));
-        } else {
-            c8Var.setOnClickListener(new hc3(d76Var, TextUtils.equals(str, str3), j18Var, str));
-        }
-        linearLayout.addView(c8Var, eff.o(-1, -2));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class whf extends dbf {
+    public final /* synthetic */ byte b = 2;
+    public final Object c;
+
+    public whf(uz1 uz1Var) {
+        super("com.google.android.gms.cast.framework.ICastStateListener", (byte) 4);
+        this.c = uz1Var;
     }
 
-    public static void b(e eVar, View view, String str, HashSet hashSet, j18 j18Var, cxc cxcVar) {
-        int i;
-        float f;
-        Context context = eVar.getContext();
-        if (context == null) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // dbf
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        CastDevice castDevice;
+        CastDevice castDevice2;
+        byte b = this.b;
+        Object obj = this.c;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                uz1 uz1Var = (uz1) obj;
+                if (i == 1) {
+                    v68 v68Var = new v68(uz1Var);
+                    parcel2.writeNoException();
+                    hsf.d(parcel2, v68Var);
+                    break;
+                } else if (i == 2) {
+                    int readInt = parcel.readInt();
+                    hsf.b(parcel);
+                    uz1Var.getClass();
+                    Log.d("CAST_STATE", "onCastStateChanged " + readInt);
+                    parcel2.writeNoException();
+                    break;
+                } else if (i == 3) {
+                    parcel2.writeNoException();
+                    parcel2.writeInt(12451000);
+                    break;
+                } else {
+                    break;
+                }
+            case 1:
+                jra jraVar = (jra) obj;
+                switch (i) {
+                    case 1:
+                        v68 v68Var2 = new v68(jraVar);
+                        parcel2.writeNoException();
+                        hsf.d(parcel2, v68Var2);
+                        break;
+                    case 2:
+                        Bundle bundle = (Bundle) hsf.a(parcel, Bundle.CREATOR);
+                        hsf.b(parcel);
+                        ((lg1) jraVar).i(bundle);
+                        parcel2.writeNoException();
+                        break;
+                    case 3:
+                        Bundle bundle2 = (Bundle) hsf.a(parcel, Bundle.CREATOR);
+                        hsf.b(parcel);
+                        ((lg1) jraVar).i(bundle2);
+                        parcel2.writeNoException();
+                        break;
+                    case 4:
+                        int i2 = hsf.a;
+                        int i3 = parcel.readInt() != 0 ? 1 : 0;
+                        hsf.b(parcel);
+                        lg1 lg1Var = (lg1) jraVar;
+                        hkf hkfVar = lg1Var.e;
+                        if (hkfVar != null) {
+                            try {
+                                wjf wjfVar = (wjf) hkfVar;
+                                Parcel R = wjfVar.R();
+                                R.writeInt(i3);
+                                R.writeInt(0);
+                                wjfVar.V(R, 6);
+                            } catch (RemoteException e) {
+                                lg1.m.a(e, "Unable to call %s on %s.", "disconnectFromDevice", hkf.class.getSimpleName());
+                            }
+                            lg1Var.d(0);
+                        }
+                        parcel2.writeNoException();
+                        break;
+                    case 5:
+                        lg1 lg1Var2 = (lg1) jraVar;
+                        g4h.e("Must be called from the main thread.");
+                        fr9 fr9Var = lg1Var2.j;
+                        long g = fr9Var == null ? 0L : fr9Var.g() - lg1Var2.j.a();
+                        parcel2.writeNoException();
+                        parcel2.writeLong(g);
+                        break;
+                    case 6:
+                        parcel2.writeNoException();
+                        parcel2.writeInt(12451000);
+                        break;
+                    case 7:
+                        Bundle bundle3 = (Bundle) hsf.a(parcel, Bundle.CREATOR);
+                        hsf.b(parcel);
+                        ((lg1) jraVar).k = CastDevice.b(bundle3);
+                        parcel2.writeNoException();
+                        break;
+                    case 8:
+                        Bundle bundle4 = (Bundle) hsf.a(parcel, Bundle.CREATOR);
+                        hsf.b(parcel);
+                        ((lg1) jraVar).k = CastDevice.b(bundle4);
+                        parcel2.writeNoException();
+                        break;
+                    case 9:
+                        Bundle bundle5 = (Bundle) hsf.a(parcel, Bundle.CREATOR);
+                        hsf.b(parcel);
+                        lg1 lg1Var3 = (lg1) jraVar;
+                        CastDevice b3 = CastDevice.b(bundle5);
+                        if (b3 != null) {
+                            String str = b3.d;
+                            if (!b3.equals(lg1Var3.k)) {
+                                Object[] objArr = !TextUtils.isEmpty(str) && ((castDevice2 = lg1Var3.k) == null || !TextUtils.equals(castDevice2.d, str));
+                                lg1Var3.k = b3;
+                                lg1.m.b("update to device (%s) with name %s", b3, true != objArr ? "unchanged" : "changed");
+                                if (objArr != false && (castDevice = lg1Var3.k) != null) {
+                                    dsh dshVar = lg1Var3.h;
+                                    if (dshVar != null) {
+                                        lr6 lr6Var = dsh.v;
+                                        Log.i(lr6Var.a, lr6Var.d("update Cast device to %s", castDevice));
+                                        dshVar.o = castDevice;
+                                        dshVar.b();
+                                    }
+                                    Iterator it = new HashSet(lg1Var3.d).iterator();
+                                    while (it.hasNext()) {
+                                        ((nth) it.next()).getClass();
+                                    }
+                                }
+                            }
+                        }
+                        parcel2.writeNoException();
+                        break;
+                }
+            case 2:
+                gjf gjfVar = (gjf) obj;
+                kg1 kg1Var = gjfVar.d;
+                if (i == 1) {
+                    String readString = parcel.readString();
+                    hsf.b(parcel);
+                    cx5 f = new lg1(gjfVar.a, gjfVar.b, readString, gjfVar.d, gjfVar.e, new dsh(gjfVar.a, kg1Var, gjfVar.e)).f();
+                    parcel2.writeNoException();
+                    hsf.d(parcel2, f);
+                    break;
+                } else if (i == 2) {
+                    boolean z = kg1Var.e;
+                    parcel2.writeNoException();
+                    int i4 = hsf.a;
+                    parcel2.writeInt(z ? 1 : 0);
+                    break;
+                } else if (i == 3) {
+                    String str2 = gjfVar.b;
+                    parcel2.writeNoException();
+                    parcel2.writeString(str2);
+                    break;
+                } else if (i == 4) {
+                    parcel2.writeNoException();
+                    parcel2.writeInt(12451000);
+                    break;
+                } else {
+                    break;
+                }
+            case 3:
+                if (i == 1) {
+                    long readLong = parcel.readLong();
+                    long readLong2 = parcel.readLong();
+                    hsf.b(parcel);
+                    ((uag) obj).publishProgress(Long.valueOf(readLong), Long.valueOf(readLong2));
+                    parcel2.writeNoException();
+                    break;
+                } else if (i == 2) {
+                    parcel2.writeNoException();
+                    parcel2.writeInt(12451000);
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                lg1 lg1Var4 = (lg1) obj;
+                if (i == 1) {
+                    String readString2 = parcel.readString();
+                    String readString3 = parcel.readString();
+                    hsf.b(parcel);
+                    yqf yqfVar = lg1Var4.i;
+                    if (yqfVar != null && yqfVar.G == 2) {
+                        knd b4 = lnd.b();
+                        b4.a = new fof(yqfVar, readString2, readString3, b2);
+                        b4.d = (char) 8407;
+                        yqfVar.e(1, b4.a()).addOnCompleteListener(new tee((Object) this, (byte) 17));
+                    }
+                    parcel2.writeNoException();
+                    break;
+                } else if (i == 2) {
+                    String readString4 = parcel.readString();
+                    cf6 cf6Var = (cf6) hsf.a(parcel, cf6.CREATOR);
+                    hsf.b(parcel);
+                    yqf yqfVar2 = lg1Var4.i;
+                    if (yqfVar2 != null && yqfVar2.G == 2) {
+                        knd b5 = lnd.b();
+                        b5.a = new sh8(yqfVar2, readString4, cf6Var, false, (byte) 28);
+                        b5.d = (char) 8406;
+                        yqfVar2.e(1, b5.a()).addOnCompleteListener(new rff((Object) this, (byte) 10));
+                    }
+                    parcel2.writeNoException();
+                    break;
+                } else if (i == 3) {
+                    String readString5 = parcel.readString();
+                    hsf.b(parcel);
+                    yqf yqfVar3 = lg1Var4.i;
+                    if (yqfVar3 != null && yqfVar3.G == 2) {
+                        knd b6 = lnd.b();
+                        b6.a = new l8b(yqfVar3, readString5, (byte) 19);
+                        b6.d = (char) 8409;
+                        yqfVar3.e(1, b6.a());
+                    }
+                    parcel2.writeNoException();
+                    break;
+                } else if (i == 4) {
+                    int readInt2 = parcel.readInt();
+                    hsf.b(parcel);
+                    lg1.g(lg1Var4, readInt2);
+                    parcel2.writeNoException();
+                    break;
+                } else if (i == 5) {
+                    parcel2.writeNoException();
+                    parcel2.writeInt(12451000);
+                    break;
+                } else {
+                    break;
+                }
+                break;
         }
-        z6c resourceProvider = eVar.getResourceProvider();
-        byte b = 1;
-        boolean z = hashSet != null;
-        d76 K = d76.K(eVar, view);
-        K.u = false;
-        K.v = true;
-        K.C = cn.M(16.0f);
-        if (z) {
-            int[] iArr = new int[2];
-            view.getLocationOnScreen(iArr);
-            Rect rect = new Rect();
-            view.getWindowVisibleDisplayFrame(rect);
-            i = k09.C(6.0f, view.getHeight() + iArr[1], rect.bottom - cn.M(8.0f));
-        } else {
-            i = 0;
-        }
-        boolean z2 = z && i >= cn.M(192.0f) + (cn.M(48.0f) + 1);
-        if (z) {
-            K.Y(5);
-            int[] iArr2 = new int[2];
-            view.getLocationOnScreen(iArr2);
-            int min = Math.min(view.getRootView().getWidth() - cn.M(12.0f), Math.max(cn.M(220.0f) + cn.M(12.0f), view.getWidth() + iArr2[0]));
-            if (z2) {
-                K.n0 = true;
-                K.d0(min - r9, cn.M(6.0f) + view.getHeight());
-            } else {
-                K.l0 = true;
-                K.d0(min - r9, cn.M(8.0f) + (-cn.M(6.0f)));
-            }
-            f = 8.0f;
-        } else {
-            K.n0 = true;
-            K.i = (byte) 3;
-            int M = cn.M(1.0f);
-            K.d0(-cn.M(16.0f), cn.M(6.0f) + view.getHeight() + M);
-            f = 8.0f;
-            K.G.set(-cn.M(2.0f), M, -cn.M(3.0f), M);
-            K.Z(d7c.Z(cn.M(10.0f), d7c.u0(d7c.X5, resourceProvider)));
-        }
-        K.t = !z;
-        K.q0 = true;
-        K.s = (short) 51;
-        LinearLayout j = hd9.j(context, 1);
-        int u0 = d7c.u0(d7c.y8, resourceProvider);
-        d7c.u0(d7c.z8, resourceProvider);
-        K.i0 = true;
-        FrameLayout frameLayout = new FrameLayout(context);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImageResource(R.drawable.outline_search_1_24);
-        int q1 = d7c.q1(0.6f, d7c.u0(d7c.A6, resourceProvider));
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        imageView.setColorFilter(q1, mode);
-        frameLayout.addView(imageView, eff.d(24, 24.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        int i2 = i;
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setTextColor(u0);
-        editTextBoldCursor.setHintText(uo6.M0(2131745398, null));
-        editTextBoldCursor.setHintColor(d7c.u0(d7c.s6, resourceProvider));
-        editTextBoldCursor.setCursorColor(d7c.u0(d7c.xi, resourceProvider));
-        editTextBoldCursor.setCursorSize(cn.M(18.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setInputType(524289);
-        editTextBoldCursor.setImeOptions(268435459);
-        editTextBoldCursor.setGravity(19);
-        editTextBoldCursor.setOnEditorActionListener(new i(editTextBoldCursor, b));
-        frameLayout.addView(editTextBoldCursor, eff.d(-1, -1.0f, v28.D1, 52.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(R.drawable.miniplayer_close);
-        imageView2.setColorFilter(q1, mode);
-        imageView2.setBackground(d7c.d0(d7c.q1(0.12f, u0), 1, -1));
-        imageView2.setContentDescription(uo6.M0(2131752022, null));
-        imageView2.setVisibility(8);
-        imageView2.setOnClickListener(new j(editTextBoldCursor, (byte) 2));
-        frameLayout.addView(imageView2, eff.d(32, 32.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
-        j.addView(frameLayout, eff.o(-1, 48));
-        View view2 = new View(context);
-        view2.setBackgroundColor(d7c.u0(d7c.X6, resourceProvider));
-        j.addView(view2, new LinearLayout.LayoutParams(-1, 1));
-        ep3 ep3Var = new ep3(context, (byte) 4);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        ep3Var.addView(linearLayout);
-        j.addView(ep3Var, eff.l(1.0f, -1, 0));
-        j37 j37Var = new j37(linearLayout, editTextBoldCursor, str, z, hashSet, K, resourceProvider, j18Var, (byte) 5);
-        j37Var.run();
-        editTextBoldCursor.addTextChangedListener(new ir2(imageView2, j37Var, ep3Var));
-        K.p = new fp7(editTextBoldCursor, z, cxcVar, hashSet);
-        int M2 = cn.M(384.0f);
-        if (z2) {
-            M2 = Math.min(M2, i2);
-        } else if (!z) {
-            int[] iArr3 = new int[2];
-            view.getLocationOnScreen(iArr3);
-            Rect rect2 = new Rect();
-            view.getWindowVisibleDisplayFrame(rect2);
-            M2 = Math.max(cn.M(144.0f), Math.min(M2, (rect2.bottom - cn.M(f)) - (cn.M(6.0f) + (cn.M(2.0f) + (view.getHeight() + iArr3[1])))));
-        }
-        K.r(j, new LinearLayout.LayoutParams(cn.M(220.0f), M2));
-        K.c0();
-        j.getViewTreeObserver().addOnGlobalLayoutListener(new w08(j, new int[]{TLObject.FLAG_31, 0}, M2, Math.min(M2, cn.M(216.0f) + cn.M(48.0f) + 1), new ValueAnimator[1], new float[]{0.0f, M2}, K));
+        return true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public whf(lg1 lg1Var) {
+        super("com.google.android.gms.cast.framework.ICastConnectionController", (byte) 4);
+        this.c = lg1Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public whf(jra jraVar) {
+        super("com.google.android.gms.cast.framework.ISessionProxy", (byte) 4);
+        this.c = jraVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public whf(gjf gjfVar) {
+        super("com.google.android.gms.cast.framework.ISessionProvider", (byte) 4);
+        this.c = gjfVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public whf(uag uagVar) {
+        super("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTaskProgressPublisher", (byte) 4);
+        this.c = uagVar;
     }
 }

@@ -1,68 +1,26 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class psc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qsc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ j91 d;
-    public final /* synthetic */ TLRPC.TL_error e;
-
-    public /* synthetic */ psc(qsc qscVar, TLObject tLObject, j91 j91Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = qscVar;
-        this.c = tLObject;
-        this.d = j91Var;
-        this.e = tL_error;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class psc extends TLMethod {
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.Password.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        j91 j91Var = this.d;
-        qsc qscVar = this.b;
-        switch (b) {
-            case 0:
-                rsc rscVar = qscVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    rscVar.getClass();
-                    r1 = false;
-                }
-                j91Var.a(Boolean.valueOf(r1));
-                rscVar.getClass();
-                break;
-            case 1:
-                rsc rscVar2 = qscVar.i;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                if (z) {
-                    cq7.w1(rscVar2.a).e4((TLRPC.Updates) tLObject, false);
-                }
-                w61.a(rscVar2.a).b();
-                j91Var.a(Boolean.valueOf(z && tL_error == null));
-                break;
-            default:
-                rsc rscVar3 = qscVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    rscVar3.getClass();
-                    r1 = false;
-                }
-                j91Var.a(Boolean.valueOf(r1));
-                rscVar3.getClass();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getPassword";
     }
 
-    public /* synthetic */ psc(qsc qscVar, j91 j91Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = qscVar;
-        this.d = j91Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1418342645);
     }
 }

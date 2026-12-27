@@ -1,86 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class t5b {
-    public static final zea g = new zea((byte) 8);
-    public static final zea h = new zea((byte) 9);
-    public int d;
-    public int e;
-    public int f;
-    public final s5b[] b = new s5b[5];
-    public final ArrayList a = new ArrayList();
-    public int c = -1;
+public final class t5b extends f16 {
+    public final transient Object d;
 
-    public final void a(float f, int i) {
-        s5b s5bVar;
-        int i2 = this.c;
-        ArrayList arrayList = this.a;
-        if (i2 != 1) {
-            Collections.sort(arrayList, g);
-            this.c = 1;
-        }
-        int i3 = this.f;
-        s5b[] s5bVarArr = this.b;
-        if (i3 > 0) {
-            int i4 = i3 - 1;
-            this.f = i4;
-            s5bVar = s5bVarArr[i4];
-        } else {
-            s5bVar = new s5b();
-        }
-        int i5 = this.d;
-        this.d = i5 + 1;
-        s5bVar.a = i5;
-        s5bVar.b = i;
-        s5bVar.c = f;
-        arrayList.add(s5bVar);
-        this.e += i;
-        while (true) {
-            int i6 = this.e;
-            if (i6 <= 2000) {
-                return;
-            }
-            int i7 = i6 - 2000;
-            s5b s5bVar2 = (s5b) arrayList.get(0);
-            int i8 = s5bVar2.b;
-            if (i8 <= i7) {
-                this.e -= i8;
-                arrayList.remove(0);
-                int i9 = this.f;
-                if (i9 < 5) {
-                    this.f = i9 + 1;
-                    s5bVarArr[i9] = s5bVar2;
-                }
-            } else {
-                s5bVar2.b = i8 - i7;
-                this.e -= i7;
-            }
-        }
+    public t5b(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    public final float b() {
-        int i = this.c;
-        ArrayList arrayList = this.a;
-        if (i != 0) {
-            Collections.sort(arrayList, h);
-            this.c = 0;
-        }
-        float f = 0.5f * this.e;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            s5b s5bVar = (s5b) arrayList.get(i3);
-            i2 += s5bVar.b;
-            if (i2 >= f) {
-                return s5bVar.c;
-            }
-        }
-        if (arrayList.isEmpty()) {
-            return Float.NaN;
-        }
-        return ((s5b) y50.g(1, arrayList)).c;
+    @Override // f16, o06
+    public final t06 c() {
+        return t06.u(this.d);
+    }
+
+    @Override // o06, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
+    }
+
+    @Override // o06
+    public final int g(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // f16, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override // o06
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final jee iterator() {
+        return new l76(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

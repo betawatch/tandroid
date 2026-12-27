@@ -1,13 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fz3 {
-    public final int a;
-    public final int b;
-
-    public fz3(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+public interface fz3 {
+    void a(z8b z8bVar, boolean z, float f, float f2);
 }

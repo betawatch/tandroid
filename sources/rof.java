@@ -1,37 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class rof {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
-        }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case v28.u0 /* 58 */:
-                    case v28.v0 /* 59 */:
-                    case v28.w0 /* 60 */:
-                    case v28.x0 /* 61 */:
-                    case v28.y0 /* 62 */:
-                    case v28.z0 /* 63 */:
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case v28.b1 /* 91 */:
-                            case v28.c1 /* 92 */:
-                            case v28.d1 /* 93 */:
-                                break;
-                            default:
-                        }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
+    public static final byte[] a = {48, 49, 53, 0};
+    public static final byte[] b = {48, 49, 48, 0};
+    public static final byte[] c = {48, 48, 57, 0};
+    public static final byte[] d = {48, 48, 53, 0};
+    public static final byte[] e = {48, 48, 49, 0};
+    public static final byte[] f = {48, 48, 49, 0};
+    public static final byte[] g = {48, 48, 50, 0};
 }

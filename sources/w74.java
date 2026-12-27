@@ -1,203 +1,320 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.os.SystemClock;
+import android.util.SparseArray;
 import android.view.MotionEvent;
-import android.view.VelocityTracker;
+import android.view.View;
 import android.view.ViewConfiguration;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.animation.OvershootInterpolator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class w74 extends bca {
-    public float A0;
-    public boolean B0;
-    public float C0;
-    public float D0;
-    public boolean E0;
-    public boolean F0;
-    public VelocityTracker G0;
-    public final /* synthetic */ n94 H0;
-    public final int y0;
-    public boolean z0;
+public final class w74 extends oo9 {
+    public boolean i3;
+    public SparseArray j3;
+    public final OvershootInterpolator k3;
+    private Path l3;
+    public final /* synthetic */ j94 m3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w74(n94 n94Var, Context context, z6c z6cVar) {
-        super(z6cVar, context, n94Var.l2);
-        this.H0 = n94Var;
-        this.B0 = true;
-        this.y0 = ViewConfiguration.get(context).getScaledTouchSlop();
+    public w74(j94 j94Var, Context context) {
+        super(context, null);
+        this.m3 = j94Var;
+        this.k3 = new OvershootInterpolator(3.0f);
+        d93 d93Var = d93.f;
     }
 
-    @Override // bca, android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.s != null) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        if (motionEvent.getAction() == 0) {
-            this.F0 = false;
-            this.E0 = false;
-            this.C0 = motionEvent.getRawX();
-            this.D0 = motionEvent.getRawY();
-        } else if (!this.E0 && !this.F0) {
-            n94 n94Var = this.H0;
-            if (n94Var.S0 != null && Math.abs(motionEvent.getRawY() - this.D0) >= this.y0) {
-                this.E0 = true;
-                this.D0 = motionEvent.getRawY();
-                ((pxc) n94Var.S0).d();
-                if (this.z0) {
-                    n94Var.h.i();
-                    this.z0 = false;
+    public final long I1() {
+        j94 j94Var = this.m3;
+        return Math.max(400L, Math.min(45, j94Var.w2 - j94Var.v2) * 35) + Math.max(600L, Math.min(55, j94Var.w2 - j94Var.v2) * 40) + 150;
+    }
+
+    public final void J1(View view) {
+        if (this.j3 != null) {
+            int i = 0;
+            while (i < this.j3.size()) {
+                v74 v74Var = (v74) this.j3.valueAt(i);
+                if (v74Var.d == view) {
+                    this.j3.removeAt(i);
+                    i--;
+                    if (v74Var.d.getBackground() instanceof RippleDrawable) {
+                        v74Var.d.getBackground().setState(new int[0]);
+                    }
+                    v74Var.d.setPressed(false);
                 }
+                i++;
+            }
+        }
+    }
+
+    @Override // oo9
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        Canvas canvas2;
+        super.Q0(canvas, rectF, j);
+        canvas.save();
+        canvas.clipRect(rectF);
+        j94 j94Var = this.m3;
+        if (j94Var.x2 > 0 && SystemClock.elapsedRealtime() - j94Var.x2 < I1() && j94Var.u2 != null && j94Var.v2 >= 0) {
+            int i = 0;
+            while (i < getChildCount()) {
+                if (RecyclerView.U(getChildAt(i)) == j94Var.v2 - 1) {
+                    float interpolation = d93.g.getInterpolation(x0h.a((SystemClock.elapsedRealtime() - j94Var.x2) / 140.0f, 0.0f, 1.0f));
+                    if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas.quickReject(r15.getLeft(), r15.getTop(), r15.getRight(), r15.getBottom()))) {
+                        float f = 1.0f - interpolation;
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(r15.getLeft(), r15.getTop(), r15.getRight(), r15.getBottom(), (int) (255.0f * f), 31);
+                        canvas2.translate(r15.getLeft(), r15.getTop());
+                        float f2 = (f * 0.5f) + 0.5f;
+                        canvas2.scale(f2, f2, r15.getWidth() / 2.0f, r15.getHeight() / 2.0f);
+                        j94Var.u2.draw(canvas2);
+                        canvas2.restore();
+                        i++;
+                        canvas = canvas2;
+                    }
+                }
+                canvas2 = canvas;
+                i++;
+                canvas = canvas2;
+            }
+        }
+        canvas.restore();
+    }
+
+    @Override // oo9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        j94 j94Var = this.m3;
+        j94Var.p2.g();
+        boolean z = j94Var.x2 > 0 && SystemClock.elapsedRealtime() - j94Var.x2 < I1();
+        if (z && j94Var.u2 != null && j94Var.v2 >= 0) {
+            for (int i = 0; i < getChildCount(); i++) {
+                if (RecyclerView.U(getChildAt(i)) == j94Var.v2 - 1) {
+                    float interpolation = d93.g.getInterpolation(x0h.a((SystemClock.elapsedRealtime() - j94Var.x2) / 140.0f, 0.0f, 1.0f));
+                    if (interpolation < 1.0f) {
+                        float f = 1.0f - interpolation;
+                        canvas.saveLayerAlpha(r12.getLeft(), r12.getTop(), r12.getRight(), r12.getBottom(), (int) (255.0f * f), 31);
+                        canvas.translate(r12.getLeft(), r12.getTop());
+                        float f2 = (f * 0.5f) + 0.5f;
+                        canvas.scale(f2, f2, r12.getWidth() / 2.0f, r12.getHeight() / 2.0f);
+                        j94Var.u2.draw(canvas);
+                        canvas.restore();
+                    }
+                }
+            }
+        }
+        if (z) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof s84) {
+                    childAt.invalidate();
+                }
+            }
+            invalidate();
+        }
+    }
+
+    @Override // oo9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z = motionEvent.getActionMasked() == 5 || motionEvent.getActionMasked() == 0;
+        boolean z2 = motionEvent.getActionMasked() == 6 || motionEvent.getActionMasked() == 1;
+        boolean z3 = motionEvent.getActionMasked() == 3;
+        if (z || z2 || z3) {
+            int actionIndex = motionEvent.getActionIndex();
+            int pointerId = motionEvent.getPointerId(actionIndex);
+            if (this.j3 == null) {
+                this.j3 = new SparseArray();
+            }
+            float x = motionEvent.getX(actionIndex);
+            float y = motionEvent.getY(actionIndex);
+            View H = H(x, y);
+            if (!z) {
+                v74 v74Var = (v74) this.j3.get(pointerId);
+                this.j3.remove(pointerId);
+                if (H != null && v74Var != null) {
+                    if (Math.sqrt(Math.pow(y - v74Var.b, 2.0d) + Math.pow(x - v74Var.a, 2.0d)) < an.e * 3.0f && !z3) {
+                        j94 j94Var = this.m3;
+                        if (!j94Var.F1.isShowing() || SystemClock.elapsedRealtime() - v74Var.c < ViewConfiguration.getLongPressTimeout()) {
+                            View view = v74Var.d;
+                            int U = RecyclerView.U(view);
+                            try {
+                                if (view instanceof s84) {
+                                    j94Var.F((s84) view, null);
+                                    performHapticFeedback(3, 1);
+                                } else if (view instanceof z74) {
+                                    j94Var.V.E(U, (z74) view);
+                                    performHapticFeedback(3, 1);
+                                } else {
+                                    view.callOnClick();
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                    }
+                }
+                if (v74Var != null && (v74Var.d.getBackground() instanceof RippleDrawable)) {
+                    v74Var.d.getBackground().setState(new int[0]);
+                }
+                if (v74Var != null) {
+                    v74Var.d.setPressed(false);
+                }
+            } else if (H != null) {
+                v74 v74Var2 = new v74();
+                v74Var2.a = x;
+                v74Var2.b = y;
+                v74Var2.c = SystemClock.elapsedRealtime();
+                v74Var2.d = H;
+                if (H.getBackground() instanceof RippleDrawable) {
+                    H.getBackground().setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+                }
+                v74Var2.d.setPressed(true);
+                this.j3.put(pointerId, v74Var2);
+                I0();
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent) || (!z3 && this.j3.size() > 0);
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        j94 j94Var = this.m3;
+        if (j94Var.f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent) || h13.e().h(motionEvent, this, j94Var.j2, this.r2);
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        j94 j94Var = this.m3;
+        if (j94Var.h0 && j94Var.g0) {
+            this.i3 = true;
+            j94Var.U.g1(0, 0);
+            j94Var.g0 = false;
+            this.i3 = false;
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        j94Var.h(true);
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.i3 = true;
+        int size = View.MeasureSpec.getSize(i);
+        j94 j94Var = this.m3;
+        l74 l74Var = j94Var.U;
+        int i3 = l74Var.J;
+        l74Var.x1(Math.max(1, size / an.M(an.S1() ? 60.0f : 45.0f)));
+        this.i3 = false;
+        super.onMeasure(i, i2);
+        if (i3 != l74Var.J) {
+            j94Var.V.F(false);
+        }
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        j94 j94Var = this.m3;
+        int[] iArr = j94Var.H1;
+        a44 a44Var = j94Var.F1;
+        if (j94Var.V1 != null && a44Var != null) {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (a44Var != null && a44Var.isShowing() && !a44Var.d) {
+                    a44Var.dismiss();
+                    int i = a44Var.c.n[0];
+                    String str = (i < 1 || i > 5) ? null : (String) aw2.a.get(i - 1);
+                    String str2 = (String) j94Var.V1.getTag();
+                    if (j94Var.V1.b) {
+                        String replace = str2.replace("🏻", "").replace("🏼", "").replace("🏽", "").replace("🏾", "").replace("🏿", "");
+                        s84 s84Var = j94Var.V1;
+                        if (str != null) {
+                            j94Var.F(s84Var, j94.a(replace, str));
+                        } else {
+                            j94Var.F(s84Var, replace);
+                        }
+                    } else {
+                        if (str != null) {
+                            p24.j.put(str2, str);
+                            str2 = j94.a(str2, str);
+                        } else {
+                            p24.j.remove(str2);
+                        }
+                        j94Var.V1.a(p24.f(str2), j94Var.V1.b);
+                        j94Var.F(j94Var.V1, null);
+                        try {
+                            performHapticFeedback(3, 1);
+                        } catch (Exception unused) {
+                        }
+                        p24.r();
+                    }
+                }
+                if (a44Var == null || !a44Var.d) {
+                    j94Var.V1 = null;
+                }
+                j94Var.Y1 = -10000.0f;
+                j94Var.Z1 = -10000.0f;
+            } else if (motionEvent.getAction() == 2) {
+                float f = j94Var.Y1;
+                if (f != -10000.0f) {
+                    if (Math.abs(f - motionEvent.getX()) > an.d1(true, 0.2f) || Math.abs(j94Var.Z1 - motionEvent.getY()) > an.d1(false, 0.2f)) {
+                        j94Var.Y1 = -10000.0f;
+                        j94Var.Z1 = -10000.0f;
+                    }
+                }
+                getLocationOnScreen(iArr);
+                float x = motionEvent.getX() + iArr[0];
+                a44Var.c.getLocationOnScreen(iArr);
+                int M = (int) (x - (an.M(3.0f) + iArr[0]));
+                boolean z = a44Var.d;
+                z34 z34Var = a44Var.c;
+                if (!z) {
+                    int max = Math.max(0, Math.min(5, M / (an.M(4.0f) + a44Var.e)));
+                    if (z34Var.n[0] != max) {
+                        an.c4(z34Var);
+                        int[] iArr2 = z34Var.n;
+                        if (iArr2[0] != max) {
+                            iArr2[0] = max;
+                            z34Var.invalidate();
+                        }
+                    }
+                }
+            }
+            if (a44Var == null || !a44Var.d || a44Var.isShowing()) {
                 return true;
             }
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        j94Var.W1 = motionEvent.getX();
+        j94Var.X1 = motionEvent.getY();
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // bca, android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        n94 n94Var = this.H0;
-        x04 x04Var = n94Var.i2;
-        d74 d74Var = n94Var.h;
-        if (this.s != null) {
-            return super.onTouchEvent(motionEvent);
-        }
-        if (this.B0) {
-            this.B0 = false;
-            this.A0 = motionEvent.getX();
-        }
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            n94Var.a2 = motionEvent.getRawX();
-        }
-        if (motionEvent.getAction() == 0) {
-            this.F0 = false;
-            this.E0 = false;
-            this.C0 = motionEvent.getRawX();
-            this.D0 = motionEvent.getRawY();
-        } else if (!this.E0 && !this.F0 && n94Var.S0 != null) {
-            float abs = Math.abs(motionEvent.getRawX() - this.C0);
-            float f = this.y0;
-            if (abs >= f && canScrollHorizontally((int) (this.C0 - motionEvent.getRawX()))) {
-                this.F0 = true;
-                cn.r(x04Var);
-                n94Var.b2 = true;
-                n94Var.Y();
-            } else if (Math.abs(motionEvent.getRawY() - this.D0) >= f) {
-                this.E0 = true;
-                this.D0 = motionEvent.getRawY();
-                ((pxc) n94Var.S0).d();
-                if (this.z0) {
-                    d74Var.i();
-                    this.z0 = false;
-                }
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void p0(int i) {
+        if (i == 0) {
+            boolean canScrollVertically = canScrollVertically(-1);
+            j94 j94Var = this.m3;
+            if (!canScrollVertically || !canScrollVertically(1)) {
+                j94Var.K(true);
             }
-        }
-        if (n94Var.b2 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
-            cn.h3(x04Var, 1500L);
-        }
-        if (!this.E0) {
-            float translationX = getTranslationX();
-            if (getScrollX() == 0 && translationX == 0.0f) {
-                if (this.z0 || this.A0 - motionEvent.getX() >= 0.0f) {
-                    if (this.z0 && this.A0 - motionEvent.getX() > 0.0f && d74Var.i0) {
-                        d74Var.i();
-                        this.z0 = false;
-                    }
-                } else if (!d74Var.Q) {
-                    d74Var.i0 = true;
-                    d74Var.setScrollState(1);
-                    d74Var.V = 0.0f;
-                    d74Var.a0 = 0.0f;
-                    VelocityTracker velocityTracker = d74Var.d0;
-                    if (velocityTracker == null) {
-                        d74Var.d0 = VelocityTracker.obtain();
-                    } else {
-                        velocityTracker.clear();
-                    }
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 0, 0.0f, 0.0f, 0);
-                    d74Var.d0.addMovement(obtain);
-                    obtain.recycle();
-                    this.z0 = true;
-                    getTranslationX();
-                }
+            if (canScrollVertically(1)) {
+                return;
             }
-            if (this.z0) {
-                motionEvent.getX();
-            }
-            this.A0 = motionEvent.getX();
-            if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-                this.B0 = true;
-                this.F0 = false;
-                this.E0 = false;
-                if (this.z0) {
-                    d74Var.i();
-                    this.z0 = false;
-                }
-            }
-            return this.z0 || super.onTouchEvent(motionEvent);
+            j94Var.o(1, an.M(36.0f));
         }
-        VelocityTracker velocityTracker2 = this.G0;
-        if (velocityTracker2 == null) {
-            velocityTracker2 = VelocityTracker.obtain();
-            this.G0 = velocityTracker2;
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.i3) {
+            return;
         }
-        velocityTracker2.addMovement(motionEvent);
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.G0.computeCurrentVelocity(1000);
-            float yVelocity = this.G0.getYVelocity();
-            this.G0.recycle();
-            this.G0 = null;
-            int action = motionEvent.getAction();
-            v74 v74Var = n94Var.S0;
-            if (action == 1) {
-                pxc pxcVar = (pxc) v74Var;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) pxcVar.c;
-                if (pxcVar.a()) {
-                    chatActivityEnterView.w4 = false;
-                    if ((!pxcVar.a || yVelocity < cn.M(200.0f)) && (pxcVar.a || yVelocity > cn.M(-200.0f))) {
-                        boolean z = pxcVar.a;
-                        float f2 = chatActivityEnterView.u4;
-                        if (!z ? f2 < 0.4f : f2 > 0.6f) {
-                            chatActivityEnterView.g2(z, true, true, true);
-                        }
-                    }
-                    chatActivityEnterView.g2(!pxcVar.a, true, true, true);
-                }
-            } else {
-                pxc pxcVar2 = (pxc) v74Var;
-                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) pxcVar2.c;
-                if (chatActivityEnterView2.p4) {
-                    chatActivityEnterView2.w4 = false;
-                    chatActivityEnterView2.g2(pxcVar2.a, true, false, true);
-                }
-            }
-            this.B0 = true;
-            this.F0 = false;
-            this.E0 = false;
-        } else {
-            v74 v74Var2 = n94Var.S0;
-            int round = Math.round(motionEvent.getRawY() - this.D0);
-            pxc pxcVar3 = (pxc) v74Var2;
-            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) pxcVar3.c;
-            if (pxcVar3.a()) {
-                Point point = cn.q;
-                int max = Math.max(Math.min(round + pxcVar3.b, 0), -(chatActivityEnterView3.v4 - (point.x > point.y ? chatActivityEnterView3.q3 : chatActivityEnterView3.p3)));
-                if (chatActivityEnterView3.d9 == null) {
-                    float f3 = max;
-                    chatActivityEnterView3.Y0.setTranslationY(f3);
-                    chatActivityEnterView3.setTranslationY(f3);
-                }
-                chatActivityEnterView3.u4 = max / (-(chatActivityEnterView3.v4 - r4));
-                chatActivityEnterView3.e2.invalidate();
-            }
-        }
-        cancelLongPress();
-        return true;
+        super.requestLayout();
     }
 }

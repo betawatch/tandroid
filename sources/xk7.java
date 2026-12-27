@@ -1,169 +1,102 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xk7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cq7 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ kq7 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ xk7(cq7 cq7Var, long j, byte b) {
+    public /* synthetic */ xk7(kq7 kq7Var, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = cq7Var;
-        this.c = j;
+        this.b = kq7Var;
+        this.d = j;
+        this.c = arrayList;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00cd, code lost:
-    
-        if (r6 == null) goto L40;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00e0  */
-    /* JADX WARN: Removed duplicated region for block: B:56:? A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r6v0, types: [cq7, li0] */
-    /* JADX WARN: Type inference failed for: r6v10 */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v2 */
-    /* JADX WARN: Type inference failed for: r6v5, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v9 */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        Throwable th;
-        SQLiteCursor sQLiteCursor;
         byte b = this.a;
-        long j = this.c;
-        ?? r6 = this.b;
+        long j = this.d;
+        ArrayList arrayList = this.c;
+        kq7 kq7Var = this.b;
         switch (b) {
             case 0:
-                v28.f(r6.currentAccount).k(v28.N5, Long.valueOf(j));
-                return;
+                at7 messagesStorage = kq7Var.getMessagesStorage();
+                long j2 = this.d;
+                ArrayList arrayList2 = this.c;
+                kq7Var.getMessagesStorage().X1(j2, -j2, arrayList2, messagesStorage.T0(j2, arrayList2, false, true, 0, 0));
+                break;
             case 1:
-                v28.f(r6.currentAccount).k(v28.N5, Long.valueOf(j));
-                return;
-            case 2:
-                v28.f(r6.currentAccount).k(v28.N5, Long.valueOf(j));
-                return;
-            case 3:
-                v28.f(r6.currentAccount).k(v28.N5, Long.valueOf(j));
-                return;
-            case 4:
-                v28.f(r6.currentAccount).k(v28.N5, Long.valueOf(j));
-                return;
-            case 5:
-                v28.f(r6.currentAccount).k(v28.N5, Long.valueOf(j));
-                return;
-            case 6:
-                r6.j3(0, j, true);
-                return;
-            case 7:
-                long j2 = -j;
-                r6.U0.delete(j2);
-                r6.v0.delete(j2);
-                r6.w0.e(j2);
-                r6.x0.delete(j2);
-                r6.y0.e(j2);
-                return;
-            case 8:
-                r6.getNotificationCenter().k(82, Long.valueOf(j));
-                return;
-            case 9:
-                long j3 = this.c;
-                cq7 cq7Var = this.b;
-                SQLiteCursor sQLiteCursor2 = null;
-                r1 = null;
-                r1 = null;
-                r1 = null;
-                TLRPC.messages_SavedReactionTags messages_savedreactiontags = null;
-                try {
-                    try {
-                        sQLiteCursor = cq7Var.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
-                        try {
-                            boolean next = sQLiteCursor.next();
-                            r6 = sQLiteCursor;
-                            if (next) {
-                                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                                r6 = sQLiteCursor;
-                                if (byteBufferValue != null) {
-                                    messages_savedreactiontags = TLRPC.messages_SavedReactionTags.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                                    r6 = sQLiteCursor;
+                kq7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j), Boolean.FALSE);
+                if (j == 0) {
+                    int size = arrayList.size();
+                    for (int i = 0; i < size; i++) {
+                        vh7 vh7Var = (vh7) kq7Var.a0.get(((Integer) arrayList.get(i)).intValue());
+                        if (vh7Var != null) {
+                            vh7Var.Z = true;
+                        }
+                    }
+                    break;
+                } else {
+                    ArrayList arrayList3 = (ArrayList) kq7Var.X.f(-j);
+                    if (arrayList3 != null) {
+                        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                            vh7 vh7Var2 = (vh7) arrayList3.get(i2);
+                            int size2 = arrayList.size();
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 >= size2) {
+                                    break;
+                                } else if (vh7Var2.i1() == ((Integer) arrayList.get(i3)).intValue()) {
+                                    vh7Var2.Z = true;
+                                } else {
+                                    i3++;
                                 }
                             }
-                        } catch (Exception e) {
-                            e = e;
-                            rk4.g(e, true);
-                            r6 = sQLiteCursor;
-                            break;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        sQLiteCursor2 = r6;
-                        if (sQLiteCursor2 != null) {
-                            throw th;
-                        }
-                        sQLiteCursor2.dispose();
-                        throw th;
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    if (sQLiteCursor2 != null) {
+                        break;
                     }
                 }
-                r6.dispose();
-                cn.g3(new dp6((Object) cq7Var, (Object) messages_savedreactiontags, j3, (byte) 5));
-                return;
-            case 10:
-                r6.n.remove(Long.valueOf(j));
-                return;
-            case 11:
-                r6.getNotificationCenter().k(28, Long.valueOf(j));
-                return;
-            case 12:
-                r6.getNotificationCenter().k(256, Long.valueOf(j));
-                return;
-            case 13:
-                r6.j3(0, j, true);
-                return;
-            case 14:
-                r6.j3(0, j, true);
-                return;
-            case 15:
-                r6.getNotificationCenter().k(v28.g5, Long.valueOf(j), 0L);
-                return;
-            case 16:
-                cn.g3(new xk7(r6, j, (byte) 5));
-                return;
-            case 17:
-                r6.j3(0, j, true);
-                return;
-            case 18:
-                cn.g3(new xk7(r6, j, (byte) 23));
-                return;
-            case 19:
-                r6.j3(0, j, true);
-                return;
-            case 20:
-                r6.j3(0, j, true);
-                return;
-            case 21:
-                r6.j3(0, j, true);
-                return;
-            case 22:
-                r6.j3(0, j, true);
-                return;
+                break;
+            case 2:
+                an.h3(new xk7(this.b, this.d, this.c, (byte) 5));
+                break;
+            case 3:
+                if (arrayList != null) {
+                    kq7Var.getClass();
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i4);
+                        kq7 messagesController = kq7Var.getMessagesController();
+                        int i5 = tL_forumTopic.top_message;
+                        TLRPC.Message message = tL_forumTopic.topMessage;
+                        int i6 = message != null ? message.date : 0;
+                        long j3 = this.d;
+                        messagesController.w3(j3, i5, 0, i6, false, kq7Var.F2(j3) ? dm3.n(tL_forumTopic.from_id) : tL_forumTopic.id, 0, true, 0);
+                        kq7Var.getMessagesStorage().k2(tL_forumTopic.top_message, 0, -j3, kq7Var.F2(j3) ? dm3.n(tL_forumTopic.from_id) : tL_forumTopic.id);
+                    }
+                }
+                kq7Var.getMessagesStorage().a.b(new xn7(kq7Var, (byte) 4));
+                break;
+            case 4:
+                kq7Var.G5(0, -j, arrayList);
+                kq7Var.getNotificationCenter().k(3, new Object[0]);
+                break;
             default:
-                r6.getNotificationsController().N(j);
-                return;
+                kq7Var.G5(0, j, arrayList);
+                kq7Var.getNotificationCenter().k(3, new Object[0]);
+                break;
         }
+    }
+
+    public /* synthetic */ xk7(kq7 kq7Var, ArrayList arrayList, long j, byte b) {
+        this.a = b;
+        this.b = kq7Var;
+        this.c = arrayList;
+        this.d = j;
     }
 }

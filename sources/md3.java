@@ -1,31 +1,31 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class md3 extends w13 {
-    public Object a;
-    public Object b;
-    public Serializable c;
-    public fp9 d;
-    public boolean e;
-    public int f;
-    public /* synthetic */ Object h;
-    public final /* synthetic */ rd3 n;
-    public int r;
+public final class md3 {
+    public static final u43 b = new u43();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final yr2 e = new yr2((byte) 19);
+    public final dt9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public md3(rd3 rd3Var, w13 w13Var) {
-        super(w13Var);
-        this.n = rd3Var;
+    public md3(dt9 dt9Var) {
+        this.a = dt9Var;
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.h = obj;
-        this.r |= TLObject.FLAG_31;
-        return this.n.h(false, this);
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            po6.j("Invalid input received");
+            return null;
+        }
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
+            }
+        }
+        return sb.toString();
     }
 }

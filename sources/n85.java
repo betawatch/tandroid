@@ -1,21 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class n85 extends nma {
-    public final /* synthetic */ b95 t2;
+public final class n85 extends nn {
+    public final /* synthetic */ o85 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n85(b95 b95Var, Context context, int i, s75 s75Var, long j, g85 g85Var) {
-        super(context, i, null, s75Var, j, g85Var, false, false);
-        this.t2 = b95Var;
+    public n85(o85 o85Var, View view, int i) {
+        super(i, view);
+        this.Q = o85Var;
     }
 
-    @Override // nma
-    public final b61 V0() {
-        b95 b95Var = this.t2;
-        return new b61(b95Var.c, b95Var.K0);
+    @Override // nn, xn
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.Q;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

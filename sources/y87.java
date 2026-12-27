@@ -1,66 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.widget.SeekBar;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class y87 {
-    public static final y87 c = new y87(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public final class y87 implements SeekBar.OnSeekBarChangeListener {
+    public final /* synthetic */ z87 a;
 
-    public y87(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
+    public y87(z87 z87Var) {
+        this.a = z87Var;
     }
 
-    public static y87 b(Bundle bundle) {
-        if (bundle != null) {
-            return new y87(bundle, null);
-        }
-        return null;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            l97 l97Var = (l97) seekBar.getTag();
+            r87 r87Var = (r87) this.a.P.get(l97Var.c);
+            if (r87Var != null) {
+                r87Var.u(i == 0);
             }
+            l97Var.j(i);
         }
     }
 
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
-
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof y87)) {
-            return false;
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        z87 z87Var = this.a;
+        if (z87Var.Q != null) {
+            z87Var.L.removeMessages(2);
         }
-        y87 y87Var = (y87) obj;
-        a();
-        y87Var.a();
-        return this.b.equals(y87Var.b);
+        z87Var.Q = (l97) seekBar.getTag();
     }
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.L.sendEmptyMessageDelayed(2, 500L);
     }
 }

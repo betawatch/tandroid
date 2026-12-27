@@ -1,30 +1,17 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ljc extends na {
-    public final TLRPC.TL_forumTopic c;
-
-    public ljc(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
+public final class ljc extends jjc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.sponsoredPeersEmpty";
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ljc.class != obj.getClass()) {
-            return false;
-        }
-        ljc ljcVar = (ljc) obj;
-        if (this.a != ljcVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        return tL_forumTopic2 == null || (tL_forumTopic = ljcVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-365775695);
     }
 }

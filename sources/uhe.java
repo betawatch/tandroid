@@ -1,36 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class uhe extends jte {
-    private static final uhe zzb;
-    private int zzd;
-    private String zze = "";
+import android.text.TextUtils;
+import java.util.regex.Pattern;
 
-    static {
-        uhe uheVar = new uhe();
-        zzb = uheVar;
-        jte.k(uhe.class, uheVar);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class uhe {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static uhe c;
+    public final ju7 a;
+
+    public uhe(ju7 ju7Var) {
+        this.a = ju7Var;
     }
 
-    @Override // jte
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean a(ad0 ad0Var) {
+        if (TextUtils.isEmpty(ad0Var.c)) {
+            return true;
         }
-        if (i2 == 2) {
-            return new a2f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new uhe();
-        }
-        if (i2 == 4) {
-            return new lge(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        long j = ad0Var.f + ad0Var.e;
+        this.a.getClass();
+        return j < (System.currentTimeMillis() / 1000) + 3600;
     }
 }

@@ -1,137 +1,64 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r5d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h6d b;
+public final class r5d extends TLMethod {
+    private int flags;
+    public int limit;
+    public String link;
+    public int offset_date;
+    public TLRPC.InputUser offset_user;
+    public TLRPC.InputPeer peer;
+    public String q;
+    public boolean requested;
+    public boolean subscription_expired;
 
-    public /* synthetic */ r5d(h6d h6dVar, byte b) {
-        this.a = b;
-        this.b = h6dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        clc clcVar;
+        if (-2118733814 != i) {
+            clcVar = null;
+        } else {
+            clcVar = new clc();
+            clcVar.importers = new ArrayList<>();
+            clcVar.users = new ArrayList<>();
+        }
+        return (clc) TLObject.TLdeserialize("messages.chatInviteImporters", clcVar, inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h6d h6dVar = this.b;
-        switch (b) {
-            case 0:
-                h6dVar.x0.b();
-                break;
-            case 1:
-                h6dVar.x0.b();
-                break;
-            case 2:
-                h6dVar.x0.b();
-                break;
-            case 3:
-                o5d o5dVar = h6dVar.d0;
-                o5dVar.g0 = false;
-                o5dVar.invalidate();
-                break;
-            case 4:
-                h6dVar.x0.b();
-                break;
-            case 5:
-                h6dVar.t0 = h6dVar.s0;
-                h6dVar.y();
-                break;
-            case 6:
-                h6dVar.s();
-                break;
-            case 7:
-                int[] iArr = new int[2];
-                h6dVar.i0.getLocationOnScreen(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                h6dVar.e.getLocationOnScreen(iArr);
-                h6dVar.e.setTranslationX(cn.M(42.0f) + (i - iArr[0]));
-                h6dVar.e.setTranslationY(cn.M(44.0f) + (i2 - iArr[1]));
-                h6dVar.h.getLocationOnScreen(iArr);
-                h6dVar.h.setTranslationX(cn.M(42.0f) + (i - iArr[0]));
-                h6dVar.h.setTranslationY(cn.M(44.0f) + (i2 - iArr[1]));
-                h6dVar.f.getLocationOnScreen(iArr);
-                h6dVar.f.setTranslationX(cn.M(42.0f) + (i - iArr[0]));
-                h6dVar.f.setTranslationY(cn.M(44.0f) + (i2 - iArr[1]));
-                h6dVar.n.getLocationOnScreen(iArr);
-                h6dVar.n.setTranslationX((((h6dVar.i0.getWidth() + i) - iArr[0]) - cn.M(49.0f)) - cn.M(60.0f));
-                h6dVar.n.setTranslationY(cn.M(44.0f) + (i2 - iArr[1]));
-                h6dVar.n.setAlpha(1.0f);
-                h6dVar.e.setAlpha(1.0f);
-                h6dVar.h.setAlpha(1.0f);
-                h6dVar.f.setAlpha(1.0f);
-                h6dVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                h6dVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                h6dVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                h6dVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                break;
-            case 8:
-                h6dVar.x0.b();
-                break;
-            case 9:
-                int i3 = xwa.b1;
-                if (i3 < 2) {
-                    xwa.b1 = i3 + 1;
-                    SharedPreferences.Editor edit = cq7.g1().edit();
-                    edit.putInt("callEncryptionHintDisplayedCount", xwa.b1);
-                    edit.apply();
-                    h6dVar.R0.setTranslationY(h6dVar.R.getY() + cn.M(36.0f));
-                    h6dVar.R0.y();
-                    break;
-                }
-                break;
-            case 10:
-                h6dVar.x0.b();
-                break;
-            case 11:
-                h6dVar.x0.setAlpha(1.0f);
-                h6dVar.x0.invalidate();
-                ValueAnimator a = h6dVar.a(true);
-                h6dVar.L.setAlpha(0.0f);
-                h6dVar.M.setAlpha(0.0f);
-                h6dVar.R.setAlpha(0.0f);
-                h6dVar.b0.setAlpha(0.0f);
-                h6dVar.m0.setAlpha(0.0f);
-                h6dVar.k0.setAlpha(0.0f);
-                h6dVar.l0.setAlpha(0.0f);
-                h6dVar.O.setAlpha(0.0f);
-                h6dVar.P0.setAlpha(0.0f);
-                h6dVar.c0.f0 = true;
-                cn.h3(new yvc(h6dVar, a, (byte) 26), 32L);
-                break;
-            case 12:
-                h6dVar.U0 = false;
-                v8d v8dVar = h6dVar.Q0;
-                boolean z = v8dVar != null && v8dVar.c0;
-                if (h6dVar.C0 && h6dVar.A0 && !h6dVar.F0 && !z) {
-                    h6dVar.N0 = System.currentTimeMillis();
-                    h6dVar.r(false);
-                    h6dVar.t0 = h6dVar.s0;
-                    h6dVar.y();
-                    break;
-                }
-                break;
-            case 13:
-                if (h6dVar.s0 == 3) {
-                    h6dVar.H.b(true, false);
-                    u8d u8dVar = h6dVar.w;
-                    if (!u8dVar.V) {
-                        u8dVar.V = true;
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!h6dVar.J0 && !h6dVar.H0) {
-                    h6dVar.g();
-                    break;
-                }
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getChatInviteImporters";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-553329330);
+        int flag = TLObject.setFlag(this.flags, 1, this.requested);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.subscription_expired);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 2, this.link != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4, this.q != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.link);
         }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.q);
+        }
+        outputSerializedData.writeInt32(this.offset_date);
+        this.offset_user.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

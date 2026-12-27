@@ -1,28 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class vjc {
-    public TLRPC.TL_forumTopic a;
-    public paa b;
-    public final /* synthetic */ zjc c;
+public final class vjc extends tjc {
+    public i3c settings;
 
-    public vjc(zjc zjcVar) {
-        this.c = zjcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.feedMessagesNotModified";
     }
 
-    public final long a() {
-        paa paaVar = this.b;
-        if (paaVar != null) {
-            return paaVar.a;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = zjc.u0;
-        return this.c.c ? im3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.settings = i3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-945711390);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

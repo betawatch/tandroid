@@ -1,36 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gkc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ykc b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public /* synthetic */ gkc(ykc ykcVar, byte b) {
-        this.a = b;
-        this.b = ykcVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class gkc extends fkc {
+    public l2c countries_langs;
+    public int hash;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.passportConfig";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ykc ykcVar = this.b;
-        switch (b) {
-            case 0:
-                if (ykcVar.i()) {
-                    ykcVar.j();
-                    break;
-                }
-                break;
-            default:
-                okc okcVar = ykcVar.N;
-                okcVar.I1(true);
-                mkc mkcVar = ykcVar.y;
-                mkcVar.I1(true);
-                ykcVar.Q.a(true, true);
-                cn.Z3(mkcVar);
-                cn.Z3(okcVar);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.countries_langs = l2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1600596305);
+        outputSerializedData.writeInt32(this.hash);
+        this.countries_langs.serializeToStream(outputSerializedData);
     }
 }

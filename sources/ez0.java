@@ -1,51 +1,133 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class ez0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ rz0 f;
+public final class ez0 extends m52 {
+    public final /* synthetic */ byte g0;
+    public final /* synthetic */ Object h0;
 
-    public ez0(rz0 rz0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = rz0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ez0(byte b, Context context, Object obj) {
+        super(context);
+        this.g0 = b;
+        this.h0 = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        rz0 rz0Var = this.f;
-        jz0 jz0Var = rz0Var.H;
-        oz0 oz0Var = rz0Var.b0;
-        iz0 iz0Var = rz0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        rz0Var.l0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0096  */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        float f;
+        int size;
+        byte b = this.g0;
+        Object obj = this.h0;
+        switch (b) {
+            case 0:
+                nz0 nz0Var = (nz0) obj;
+                jz0 jz0Var = nz0Var.q0;
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (!an.S1()) {
+                    Point point = an.q;
+                    if (point.x > point.y) {
+                        i3 = (int) (size2 / 3.5f);
+                        if (i3 < 0) {
+                            i3 = 0;
+                        }
+                        f = i3;
+                        if (getOffsetY() != f && !nz0Var.h0 && nz0Var.Y0) {
+                            nz0Var.K = true;
+                            setOffsetY(f);
+                            nz0Var.K = false;
+                            nz0Var.Y0 = false;
+                        }
+                        if (!nz0Var.i0 && an.S1() && !an.E && !an.R1()) {
+                            Point point2 = an.q;
+                            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point2.x, point2.y) * 0.8f), TLObject.FLAG_30);
+                        }
+                        size = View.MeasureSpec.getSize(i2);
+                        if (!nz0Var.i0) {
+                            size = (size - an.m) - a.getCurrentActionBarHeight();
+                        }
+                        if (jz0Var != null && jz0Var.getTotalHeight() > 0) {
+                            size -= jz0Var.getTotalHeight();
+                        }
+                        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(24.0f) + size, TLObject.FLAG_30));
+                        break;
+                    }
+                }
+                i3 = (size2 / 5) << 1;
+                if (i3 < 0) {
+                }
+                f = i3;
+                if (getOffsetY() != f) {
+                    nz0Var.K = true;
+                    setOffsetY(f);
+                    nz0Var.K = false;
+                    nz0Var.Y0 = false;
+                }
+                if (!nz0Var.i0) {
+                    Point point22 = an.q;
+                    i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point22.x, point22.y) * 0.8f), TLObject.FLAG_30);
+                }
+                size = View.MeasureSpec.getSize(i2);
+                if (!nz0Var.i0) {
+                }
+                if (jz0Var != null) {
+                    size -= jz0Var.getTotalHeight();
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(24.0f) + size, TLObject.FLAG_30));
+            default:
+                n52 n52Var = (n52) obj;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - n52Var.d.N0()) - an.M(84.0f)) + n52Var.e0, TLObject.FLAG_30));
+                break;
         }
-        rz0Var.k0 = floatValue;
-        oz0Var.setAlpha(1.0f - floatValue);
-        oz0Var.setTranslationY((-a.getCurrentActionBarHeight()) * rz0Var.k0);
-        float f = this.b;
-        float f2 = rz0Var.l0;
-        float f3 = this.c;
-        iz0Var.setTranslationY(cn.V1(f, f3, f2));
-        iz0Var.setTranslationX(cn.V1(this.d, 0.0f, rz0Var.l0));
-        rz0Var.q0.setTranslationX(cn.V1(this.e, 0.0f, rz0Var.l0));
-        rz0Var.r0.setAlpha(rz0Var.k0);
-        rz0Var.f.invalidate();
-        jz0Var.setViewPortHeightOffset(iz0Var.getTranslationY() - f3);
-        jz0Var.l(false, false);
-        rz0Var.H();
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.g0) {
+            case 0:
+                if (!((nz0) this.h0).K) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.requestLayout();
+                break;
+        }
+    }
+
+    @Override // m52, android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.g0) {
+            case 0:
+                super.setTranslationY(f);
+                nz0 nz0Var = (nz0) this.h0;
+                ss0 ss0Var = nz0Var.r0;
+                if (ss0Var != null) {
+                    ss0Var.setTranslationY(an.M(24.0f) + f);
+                }
+                FrameLayout frameLayout = nz0Var.u0;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationY(nz0Var.x.getTranslationY() + an.Y1(nz0Var.k0, a.getCurrentActionBarHeight() - an.M(24.0f), an.M(70.0f) + nz0Var.n.top));
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
     }
 }

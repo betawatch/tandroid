@@ -1,27 +1,49 @@
 // default package
 
-import android.media.VolumeProvider;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class jad extends VolumeProvider {
-    public final /* synthetic */ p54 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jad extends TLMethod {
+    public int button_id;
+    public int flags;
+    public String in_app_origin;
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public String url;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jad(p54 p54Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = p54Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.UrlAuthResult.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        p54 p54Var = this.a;
-        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 1));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.requestUrlAuth";
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        p54 p54Var = this.a;
-        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 0));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1991456356);
+        int flag = TLObject.setFlag(this.flags, 4, this.url != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.in_app_origin != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.in_app_origin);
+        }
     }
 }

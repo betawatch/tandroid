@@ -1,37 +1,65 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yp4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FiltersSetupActivity b;
+public final class yp4 extends FrameLayout implements hrd {
+    public TextView a;
+    public TextView b;
+    public id9 c;
+    public boolean d;
+    public n2c e;
 
-    public /* synthetic */ yp4(FiltersSetupActivity filtersSetupActivity, byte b) {
-        this.a = b;
-        this.b = filtersSetupActivity;
+    public n2c getSuggestedFilter() {
+        return this.e;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        FiltersSetupActivity filtersSetupActivity = this.b;
-        switch (b) {
-            case 0:
-                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
-            case 1:
-                filtersSetupActivity.a.k1(new yx3(filtersSetupActivity, (byte) 23));
-                break;
-            case 2:
-                filtersSetupActivity.showDialog(new a19((e) filtersSetupActivity, 9, true));
-                break;
-            default:
-                filtersSetupActivity.getMessagesController().p3(true, null);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, ord.h0);
         }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setText(this.c.getText());
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(64.0f));
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        TextView textView = this.a;
+        id9 id9Var = this.c;
+        measureChildWithMargins(textView, i, id9Var.getMeasuredWidth(), i2, 0);
+        measureChildWithMargins(this.b, i, id9Var.getMeasuredWidth(), i2, 0);
+    }
+
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.c.setOnClickListener(onClickListener);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(ord.v0(null, ord.wi, false));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

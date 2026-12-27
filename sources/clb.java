@@ -1,34 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class clb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ flb b;
+public final class clb {
+    public a7c a;
+    public vh7 b;
 
-    public /* synthetic */ clb(flb flbVar, byte b) {
-        this.a = b;
-        this.b = flbVar;
+    public final int a() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).forwards;
+        }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).forwards;
+        }
+        return 0;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        flb flbVar = this.b;
-        switch (b) {
-            case 0:
-                flbVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                flbVar.invalidate();
-                break;
-            case 1:
-                flbVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                flbVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                flbVar.invalidate();
-                break;
+    public final int b() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).msg_id;
         }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).story_id;
+        }
+        return 0;
+    }
+
+    public final int c() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).reactions;
+        }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).reactions;
+        }
+        return 0;
+    }
+
+    public final int d() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).views;
+        }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).views;
+        }
+        return 0;
     }
 }

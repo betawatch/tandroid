@@ -1,34 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ta0 extends vn2 {
-    public final qa0 a;
+public final class ta0 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
+    public fb0 j;
+    public ab0 k;
+    public xa0 l;
+    public byte m;
 
-    public ta0(qa0 qa0Var) {
-        this.a = qa0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ua0 a() {
+        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
+            return new ua0(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
         }
-        if (!(obj instanceof vn2)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" sdkVersion");
         }
-        vn2 vn2Var = (vn2) obj;
-        Object obj2 = un2.a;
-        if (obj2.equals(obj2)) {
-            return this.a.equals(((ta0) vn2Var).a);
+        if (this.b == null) {
+            sb.append(" gmpAppId");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((un2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + un2.a + ", androidClientInfo=" + this.a + "}";
+        if ((this.m & 1) == 0) {
+            sb.append(" platform");
+        }
+        if (this.d == null) {
+            sb.append(" installationUuid");
+        }
+        if (this.h == null) {
+            sb.append(" buildVersion");
+        }
+        if (this.i == null) {
+            sb.append(" displayVersion");
+        }
+        dld.b(sw2.o("Missing required properties:", sb));
+        return null;
     }
 }

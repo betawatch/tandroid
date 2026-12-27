@@ -1,32 +1,11 @@
 // default package
 
-import java.util.List;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class t97 {
-    public final x06 a;
-    public final int b;
-    public final long c;
-
-    public t97(List list, int i, long j) {
-        this.a = x06.q(list);
-        this.b = i;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof t97)) {
-            return false;
-        }
-        t97 t97Var = (t97) obj;
-        return this.a.equals(t97Var.a) && this.b == t97Var.b && this.c == t97Var.c;
-    }
-
-    public final int hashCode() {
-        return bgf.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+public abstract class t97 {
+    public static MediaRouter.VolumeCallback a(r97 r97Var) {
+        return new s97(r97Var);
     }
 }

@@ -1,16 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class mv3 {
-    public final boolean a;
-    public final Runnable b;
-    public final long c;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mv3(int i, long j, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
-        this.c = j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class mv3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final /* synthetic */ i13 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mv3(i13 i13Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = i13Var;
+    }
+
+    @Override // java.util.concurrent.ThreadPoolExecutor
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                mk4.g(e, true);
+            }
+        }
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.d(this);
     }
 }

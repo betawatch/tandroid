@@ -1,61 +1,28 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class n3e implements Iterator {
-    public final /* synthetic */ byte a;
-    public Iterator b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class n3e extends na {
+    public final TLRPC.TL_forumTopic c;
 
-    public n3e(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                break;
-            default:
-                it.getClass();
-                this.b = it;
-                break;
-        }
+    public n3e(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        switch (this.a) {
+        if (obj != null && n3e.class == obj.getClass()) {
+            n3e n3eVar = (n3e) obj;
+            int i = this.a;
+            if (i == n3eVar.a && i == 0 && this.c.id == n3eVar.c.id) {
+                return true;
+            }
         }
-        return (String) this.b.next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public n3e(h8g h8gVar) {
-        this.a = (byte) 4;
-        this.b = h8gVar.a.iterator();
+        return false;
     }
 }

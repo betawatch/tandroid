@@ -14,70 +14,70 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class hd extends FrameLayout {
-    public final z6c a;
-    public final yg0 b;
-    public final le0 c;
-    public final pn d;
+    public final krd a;
+    public final vg0 b;
+    public final je0 c;
+    public final nn d;
     public final TextView e;
     public final TextView f;
     public final ImageView h;
     public final ImageView n;
     public boolean r;
 
-    public hd(int i, z6c z6cVar, Context context) {
+    public hd(int i, krd krdVar, Context context) {
         super(context);
-        le0 le0Var = new le0((z6c) null);
-        this.c = le0Var;
-        this.a = z6cVar;
-        yg0 yg0Var = new yg0(context);
-        this.b = yg0Var;
-        yg0Var.setRoundRadius(cn.M(8.0f));
-        le0Var.r = cn.M(8.0f);
-        addView(yg0Var, eff.d(28, 28.0f, (uo6.a0 ? 5 : 3) | 16, 15.0f, 0.0f, 15.0f, 0.0f));
-        pn pnVar = new pn(cn.M(28.0f), 7, yg0Var, false);
-        this.d = pnVar;
-        pnVar.y = Integer.valueOf(i);
-        LinearLayout j = hd9.j(context, 1);
+        je0 je0Var = new je0((krd) null);
+        this.c = je0Var;
+        this.a = krdVar;
+        vg0 vg0Var = new vg0(context);
+        this.b = vg0Var;
+        vg0Var.setRoundRadius(an.M(8.0f));
+        je0Var.r = an.M(8.0f);
+        addView(vg0Var, tzg.d(28, 28.0f, (qo6.a0 ? 5 : 3) | 16, 15.0f, 0.0f, 15.0f, 0.0f));
+        nn nnVar = new nn(an.M(28.0f), 7, vg0Var, false);
+        this.d = nnVar;
+        nnVar.y = Integer.valueOf(i);
+        LinearLayout j = de9.j(context, 1);
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 16.0f);
-        textView.setTextColor(d7c.u0(d7c.A6, z6cVar));
+        textView.setTextColor(ord.u0(ord.A6, krdVar));
         textView.setSingleLine();
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        textView.setGravity(uo6.a0 ? 5 : 3);
-        j.addView(textView, eff.o(-1, -2));
+        textView.setGravity(qo6.a0 ? 5 : 3);
+        j.addView(textView, tzg.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 13.0f);
-        textView2.setTextColor(d7c.u0(d7c.s6, z6cVar));
+        textView2.setTextColor(ord.u0(ord.s6, krdVar));
         textView2.setSingleLine();
         textView2.setEllipsize(truncateAt);
-        textView2.setGravity(uo6.a0 ? 5 : 3);
-        j.addView(textView2, eff.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        boolean z = uo6.a0;
-        addView(j, eff.d(-1, -2.0f, 23, z ? 56.0f : 61.0f, 0.0f, z ? 61.0f : 56.0f, 0.0f));
+        textView2.setGravity(qo6.a0 ? 5 : 3);
+        j.addView(textView2, tzg.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        boolean z = qo6.a0;
+        addView(j, tzg.d(-1, -2.0f, 23, z ? 56.0f : 61.0f, 0.0f, z ? 61.0f : 56.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.h = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.checkbig);
-        int u0 = d7c.u0(d7c.vi, z6cVar);
+        int u0 = ord.u0(ord.vi, krdVar);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(u0, mode));
-        addView(imageView, eff.d(24, 24.0f, (uo6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        addView(imageView, tzg.d(24, 24.0f, (qo6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.n = imageView2;
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(R.drawable.msg_arrowright);
-        imageView2.setColorFilter(new PorterDuffColorFilter(d7c.u0(d7c.g6, z6cVar), mode));
-        if (uo6.a0) {
+        imageView2.setColorFilter(new PorterDuffColorFilter(ord.u0(ord.g6, krdVar), mode));
+        if (qo6.a0) {
             imageView2.setScaleX(-1.0f);
         }
-        addView(imageView2, eff.d(24, 24.0f, (uo6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(imageView2, tzg.d(24, 24.0f, (qo6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
         setWillNotDraw(false);
     }
 
@@ -99,26 +99,26 @@ public final class hd extends FrameLayout {
         } else if (z || !agentprovider.models_searchable) {
             textView.setText(agentprovider.vendor);
         } else {
-            textView.setText(uo6.M0(2131754274, null));
+            textView.setText(qo6.M0(2131754274, null));
         }
-        yg0 yg0Var = this.b;
-        pn pnVar = this.d;
+        vg0 vg0Var = this.b;
+        nn nnVar = this.d;
         if (agentprovider != null && (agentprovider.flags & 2) != 0) {
             long j = agentprovider.icon_emoji_id;
             if (j != 0) {
-                pnVar.j(j, false);
-                yg0Var.setImageDrawable(pnVar);
+                nnVar.j(j, false);
+                vg0Var.setImageDrawable(nnVar);
                 this.h.setVisibility(!z2 ? 0 : 8);
                 this.n.setVisibility(z3 ? 0 : 8);
                 this.r = z4;
                 invalidate();
             }
         }
-        pnVar.i(null, false);
+        nnVar.i(null, false);
         long hashCode = str2 != null ? str2.hashCode() : 0L;
-        le0 le0Var = this.c;
-        le0Var.j(hashCode, str2, null, null);
-        yg0Var.setImageDrawable(le0Var);
+        je0 je0Var = this.c;
+        je0Var.j(hashCode, str2, null, null);
+        vg0Var.setImageDrawable(je0Var);
         this.h.setVisibility(!z2 ? 0 : 8);
         this.n.setVisibility(z3 ? 0 : 8);
         this.r = z4;
@@ -141,12 +141,12 @@ public final class hd extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.r) {
-            canvas.drawLine(uo6.a0 ? 0.0f : cn.M(61.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(61.0f) : 0), getMeasuredHeight() - 1, d7c.V0(this.a));
+            canvas.drawLine(qo6.a0 ? 0.0f : an.M(61.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(61.0f) : 0), getMeasuredHeight() - 1, ord.V0(this.a));
         }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(60.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(60.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
     }
 }

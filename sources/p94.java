@@ -1,28 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class p94 implements r16 {
-    public final boolean a;
+public final class p94 implements c23, Serializable {
+    public static final p94 a = new p94();
 
-    public p94(boolean z) {
-        this.a = z;
-    }
-
-    @Override // r16
-    public final b28 b() {
+    @Override // c23
+    public final a23 get(b23 b23Var) {
+        b23Var.getClass();
         return null;
     }
 
-    @Override // r16
-    public final boolean isActive() {
-        return this.a;
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // c23
+    public final c23 minusKey(b23 b23Var) {
+        b23Var.getClass();
+        return this;
+    }
+
+    @Override // c23
+    public final c23 plus(c23 c23Var) {
+        c23Var.getClass();
+        return c23Var;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Empty{");
-        sb.append(this.a ? "Active" : "New");
-        sb.append('}');
-        return sb.toString();
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // c23
+    public final Object fold(Object obj, k15 k15Var) {
+        return obj;
     }
 }

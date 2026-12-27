@@ -1,68 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ia3 extends ImageView {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ia3 extends Binder implements IInterface {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ia3(Object obj, Context context, Object obj2, byte b) {
-        super(context);
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public ia3(vqh vqhVar) {
+        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
+        this.b = new Handler(Looper.getMainLooper());
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                FrameLayout frameLayout = (FrameLayout) this.b;
-                int min = Math.min(View.MeasureSpec.getSize(i), cn.M(360.0f));
-                hy5 hy5Var = (hy5) this.c;
-                if (hy5Var.a.getHeight() > 0) {
-                    min = Math.min(min, Math.max(cn.M(120.0f), ((((hy5Var.a.getHeight() - hy5Var.a.getPaddingTop()) - hy5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - cn.M(16.0f)));
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        byte b = 4;
         switch (this.a) {
             case 0:
-                ka3 ka3Var = (ka3) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (ka3Var.n || ka3Var.f)) {
-                    ka3Var.n = false;
-                    ka3Var.f = false;
-                    removeCallbacks(ka3Var.r);
-                    removeCallbacks(ka3Var.h);
+                Handler handler = (Handler) this.b;
+                if (i == 2) {
+                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                    handler.post(new px(this, parcel.readInt(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null));
+                    parcel2.writeNoException();
+                    break;
+                } else {
+                    byte b2 = 3;
+                    if (i == 3) {
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        handler.post(new px(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b2));
+                        parcel2.writeNoException();
+                        break;
+                    } else if (i == 4) {
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        handler.post(new px(this, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b));
+                        parcel2.writeNoException();
+                        break;
+                    } else {
+                        byte b3 = 5;
+                        if (i == 5) {
+                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                            handler.post(new px(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b3));
+                            parcel2.writeNoException();
+                            break;
+                        } else if (i == 1598968902) {
+                            parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
+                            break;
+                        } else {
+                            break;
+                        }
+                    }
                 }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((jo4) this.b).b).onTouchEvent(motionEvent);
             default:
-                return super.onTouchEvent(motionEvent);
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                }
+                if (i == 1) {
+                    ((alh) this.b).a((Status) nsf.a(parcel, Status.CREATOR));
+                    break;
+                } else if (i == 2) {
+                    break;
+                } else if (i == 4) {
+                    break;
+                }
+                break;
         }
+        return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ia3(bl9 bl9Var, Context context) {
-        super(context);
-        this.a = (byte) 2;
-        this.c = bl9Var;
+    public ia3(alh alhVar) {
+        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
+        this.b = alhVar;
     }
 }

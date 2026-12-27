@@ -1,87 +1,42 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class anf {
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long a(String str, long j, long j2, long j3) {
-        String str2;
-        Long l;
-        boolean z;
-        int i = g0c.a;
-        try {
-            str2 = System.getProperty(str);
-        } catch (SecurityException unused) {
-            str2 = null;
-        }
-        if (str2 == null) {
-            return j;
-        }
-        str2.getClass();
-        int length = str2.length();
-        if (length != 0) {
-            int i2 = 0;
-            char charAt = str2.charAt(0);
-            long j4 = -9223372036854775807L;
-            if (n46.b(charAt, 48) < 0) {
-                z = true;
-                if (length != 1) {
-                    if (charAt == '+') {
-                        z = false;
-                        i2 = 1;
-                    } else if (charAt == '-') {
-                        j4 = Long.MIN_VALUE;
-                        i2 = 1;
-                    }
-                }
-            } else {
-                z = false;
-            }
-            long j5 = 0;
-            long j6 = -256204778801521550L;
-            while (i2 < length) {
-                int digit = Character.digit((int) str2.charAt(i2), 10);
-                if (digit >= 0) {
-                    if (j5 < j6) {
-                        if (j6 == -256204778801521550L) {
-                            j6 = j4 / 10;
-                            if (j5 < j6) {
-                            }
-                        }
-                    }
-                    long j7 = j5 * 10;
-                    int i3 = length;
-                    int i4 = i2;
-                    long j8 = digit;
-                    if (j7 >= j4 + j8) {
-                        j5 = j7 - j8;
-                        i2 = i4 + 1;
-                        length = i3;
-                    }
-                }
-            }
-            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
-            if (l != null) {
-                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
-            }
-            long longValue = l.longValue();
-            if (j2 <= longValue && longValue <= j3) {
-                return longValue;
-            }
-            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
-        }
-        l = null;
-        if (l != null) {
-        }
-    }
+    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
+    public static final int[] b = {44100, 48000, 32000};
+    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
+    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
+    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
+    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
+    public static final int[] g = {8000, nf1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
-    public static int b(int i, int i2, String str) {
-        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
+    public static int a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return -1;
+        }
+        int i6 = b[i5];
+        if (i2 == 2) {
+            i6 /= 2;
+        } else if (i2 == 0) {
+            i6 /= 4;
+        }
+        int i7 = (i >>> 9) & 1;
+        if (i3 == 3) {
+            return de9.g(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
+        }
+        int i8 = i2 == 3 ? i3 == 2 ? e[i4 - 1] : f[i4 - 1] : g[i4 - 1];
+        int i9 = e38.Z1;
+        if (i2 == 3) {
+            return de9.g(i8, e38.Z1, i6, i7);
+        }
+        if (i3 == 1) {
+            i9 = 72;
+        }
+        return de9.g(i9, i8, i6, i7);
     }
 }

@@ -1,24 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ppf {
-    public static final Object a(nba nbaVar, nba nbaVar2, o15 o15Var) {
-        Object pu2Var;
-        Object C;
-        try {
-            nrc.a(2, o15Var);
-            pu2Var = o15Var.invoke(nbaVar2, nbaVar);
-        } catch (Throwable th) {
-            pu2Var = new pu2(th, false);
-        }
-        r23 r23Var = r23.a;
-        if (pu2Var == r23Var || (C = nbaVar.C(pu2Var)) == w1e.b) {
-            return r23Var;
-        }
-        if (C instanceof pu2) {
-            throw ((pu2) C).a;
-        }
-        return w1e.a(C);
+public abstract class ppf implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+    }
+
+    public boolean b() {
+        return false;
     }
 }

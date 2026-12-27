@@ -1,43 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zq5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ br5 b;
+public final class zq5 extends TextView {
+    public boolean a;
 
-    public /* synthetic */ zq5(br5 br5Var, byte b) {
-        this.a = b;
-        this.b = br5Var;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, ord.h0);
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ey1 ey1Var;
-        ew ewVar;
-        byte b = this.a;
-        br5 br5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                br5Var.x = floatValue;
-                br5Var.e.setTranslationY(floatValue * cn.M(48.0f));
-                br5Var.e.setPadding(0, 0, 0, (int) (br5Var.x * cn.M(48.0f)));
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                br5Var.I = floatValue2;
-                br5Var.n.setScaleX(cn.V1(0.95f, 1.0f, floatValue2));
-                br5Var.n.setScaleY(cn.V1(0.95f, 1.0f, br5Var.I));
-                fu1 fu1Var = br5Var.f;
-                if (fu1Var != null && (ey1Var = fu1Var.a) != null && (ewVar = ey1Var.e4) != null) {
-                    ewVar.setScaleX(cn.V1(1.0f, 0.95f, br5Var.I));
-                    br5Var.f.a.e4.setScaleY(cn.V1(1.0f, 0.95f, br5Var.I));
-                }
-                br5Var.h.setAlpha(br5Var.I);
-                break;
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(48.0f) + 1);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.a = z;
     }
 }

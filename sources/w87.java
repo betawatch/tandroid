@@ -1,170 +1,91 @@
 // default package
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class w87 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+public final class w87 extends r87 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final h6 H;
+    public final /* synthetic */ x87 I;
+    public final View z;
 
-    public w87(Context context, jo4 jo4Var) {
-        this.e = new c1(this, (byte) 10);
-        if (context == null) {
-            to6.k("context must not be null");
-            throw null;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public w87(x87 x87Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.I = x87Var;
+        z87 z87Var = x87Var.x;
+        this.H = new h6(this, (byte) 12);
+        this.z = view;
+        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
+        this.B = progressBar;
+        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
+        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
+        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
+        this.E = checkBox;
+        Context context = z87Var.H;
+        Drawable a = uyf.a(context, R.drawable.mr_cast_checkbox);
+        if (k1h.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
-        this.a = context;
-        if (jo4Var == null) {
-            this.d = new jo4((Object) new ComponentName(context, getClass()), (byte) 19);
-        } else {
-            this.d = jo4Var;
-        }
+        checkBox.setButtonDrawable(a);
+        k1h.i(context, progressBar);
+        this.F = k1h.c(context);
+        Resources resources = context.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
+        this.G = (int) typedValue.getDimension(displayMetrics);
     }
 
-    public u87 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        to6.k("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract v87 d(String str);
-
-    public v87 e(String str, String str2) {
-        if (str == null) {
-            to6.k("routeId cannot be null");
-            return null;
-        }
-        if (str2 != null) {
-            return d(str);
-        }
-        to6.k("routeGroupId cannot be null");
-        return null;
-    }
-
-    public abstract void f(b87 b87Var);
-
-    public final void g(bx4 bx4Var) {
-        g97.b();
-        if (((bx4) this.n) != bx4Var) {
-            this.n = bx4Var;
-            if (this.c) {
-                return;
+    public final boolean v(l97 l97Var) {
+        if (!l97Var.g()) {
+            bl3 b = this.I.x.r.b(l97Var);
+            if (b == null) {
+                return false;
             }
-            this.c = true;
-            ((c1) this.e).sendEmptyMessage(1);
-        }
-    }
-
-    public final void h(b87 b87Var) {
-        g97.b();
-        if (Objects.equals((b87) this.h, b87Var)) {
-            return;
-        }
-        this.h = b87Var;
-        if (this.b) {
-            return;
-        }
-        this.b = true;
-        ((c1) this.e).sendEmptyMessage(2);
-    }
-
-    public abstract Object i(pz3 pz3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        return m() != null;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
-                return;
-            }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
+            b97 b97Var = (b97) b.b;
+            if ((b97Var != null ? b97Var.b : 1) != 3) {
+                return false;
             }
         }
+        return true;
     }
 
-    public final Object m() {
-        pz3 pz3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                pz3Var = pz3.c(this.a, pz3.c, (String) this.f);
-            } catch (mz3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
-                try {
-                    pz3Var = pz3.c(this.a, pz3.b, concat);
-                } catch (mz3 e) {
-                    xef.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        String str2 = (String) this.h;
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    pz3Var = null;
-                }
-            }
-            if (pz3Var != null) {
-                try {
-                    this.n = i(pz3Var, this.a);
-                } catch (RemoteException | mz3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (z) {
-                if (obj2 != null) {
-                    Log.w((String) this.e, "Native handle is now available.");
-                }
-            } else if (obj2 == null) {
-                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                this.c = true;
-            }
-            return this.n;
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
         }
-    }
-
-    public w87(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
+        if (z2) {
+            this.I.D(z ? this.G : 0, this.D);
+        }
     }
 }

@@ -1,6 +1,6 @@
 package org.scilab.forge.jlatexmath;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class InvalidDelimiterException extends JMathTeXException {
     private static final long serialVersionUID = 212553180078002724L;
@@ -10,6 +10,6 @@ public class InvalidDelimiterException extends JMathTeXException {
     }
 
     public InvalidDelimiterException(String str) {
-        super(jz6.n("The symbol with the name '", str, "' is not defined as a delimiter (del='true') in 'TeXSymbols.xml'!"));
+        super(qz6.n("The symbol with the name '", str, "' is not defined as a delimiter (del='true') in 'TeXSymbols.xml'!"));
     }
 }

@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pme implements k68 {
-    public static final pme a = new pme();
-    public static final hj4 b = new hj4("logEventKey", y50.o(u9e.i(tbe.class, new lae(1))));
-    public static final hj4 c = new hj4("eventCount", y50.o(u9e.i(tbe.class, new lae(2))));
-    public static final hj4 d = new hj4("inferenceDurationStats", y50.o(u9e.i(tbe.class, new lae(3))));
+public final class pme extends Exception {
+    public final cx4 a;
 
-    @Override // la4
-    public final void a(Object obj, Object obj2) {
-        vge vgeVar = (vge) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, vgeVar.a);
-        l68Var.a(c, vgeVar.b);
-        l68Var.a(d, vgeVar.c);
+    public pme(Throwable th, cx4 cx4Var) {
+        super(th);
+        this.a = cx4Var;
     }
 }

@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 final class zzqh extends zzqk {
     private final int zzc;
@@ -18,9 +18,9 @@ final class zzqh extends zzqk {
             return ((zzqk) this).zza[i];
         }
         if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(bxb.i(i, "Index < 0: "));
+            throw new ArrayIndexOutOfBoundsException(ayb.i(i, "Index < 0: "));
         }
-        throw new ArrayIndexOutOfBoundsException(y50.h(i, i2, "Index > length: ", ", "));
+        throw new ArrayIndexOutOfBoundsException(w50.h(i, i2, "Index > length: ", ", "));
     }
 
     @Override // com.google.android.recaptcha.internal.zzqk, com.google.android.recaptcha.internal.zzqm

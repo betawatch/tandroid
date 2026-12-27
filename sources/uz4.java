@@ -1,31 +1,39 @@
 // default package
 
-import android.util.Log;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class uz4 {
-    public static final tz4 a = tz4.a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uz4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ wz4 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ krd f;
 
-    public static tz4 a(cy4 cy4Var) {
-        while (cy4Var != null) {
-            if (cy4Var.t()) {
-                cy4Var.p();
-            }
-            cy4Var = cy4Var.Q;
-        }
-        return a;
+    public /* synthetic */ uz4(Activity activity, int i, wz4 wz4Var, String str, krd krdVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = i;
+        this.d = wz4Var;
+        this.e = str;
+        this.f = krdVar;
     }
 
-    public static void b(kz4 kz4Var) {
-        if (fz4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(kz4Var.a.getClass().getName()), kz4Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                krd krdVar = this.f;
+                wz4 wz4Var = this.d;
+                tge.g(this.b, this.c, wz4Var, this.e, wz4Var.k1, krdVar);
+                break;
+            default:
+                krd krdVar2 = this.f;
+                wz4 wz4Var2 = this.d;
+                tge.g(this.b, this.c, wz4Var2, this.e, wz4Var2.k1, krdVar2);
+                break;
         }
-    }
-
-    public static final void c(cy4 cy4Var, String str) {
-        str.getClass();
-        b(new kz4(cy4Var, "Attempting to reuse fragment " + cy4Var + " with previous ID " + str));
-        a(cy4Var).getClass();
     }
 }

@@ -1,43 +1,30 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fi6 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ni6 b;
+public final class fi6 extends bxa {
+    public final /* synthetic */ ji6 T2;
 
-    public /* synthetic */ fi6(ni6 ni6Var, byte b) {
-        this.a = b;
-        this.b = ni6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fi6(ji6 ji6Var, Context context, String str, String str2, krd krdVar) {
+        super(context, null, str, false, str2, false, krdVar);
+        this.T2 = ji6Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ni6 ni6Var = this.b;
-        switch (b) {
-            case 0:
-                o8 o8Var = ni6Var.s;
-                if (o8Var != null) {
-                    o8Var.d(true);
-                }
-                ni6Var.r.a();
-                break;
-            case 1:
-                ni6Var.g();
-                break;
-            case 2:
-                o8 o8Var2 = ni6Var.s;
-                if (o8Var2 != null) {
-                    o8Var2.d(true);
-                }
-                ni6Var.d();
-                break;
-            default:
-                ni6Var.r.e();
-                break;
+    @Override // bxa
+    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (fv6Var == null || fv6Var.m() != 1) {
+                a0 = qo6.a0(null, null, 2131748829, qo6.G(i, "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) fv6Var.n(0)).id;
+                a0 = (j == 0 || j == mfe.h(this.a).e()) ? qo6.M0(2131748827, null) : qo6.a0(null, null, 2131748826, kq7.w1(this.a).E1(j, true));
+            }
+            this.T2.f(an.X2(a0));
         }
     }
 }

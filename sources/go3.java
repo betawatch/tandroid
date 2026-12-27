@@ -1,59 +1,52 @@
 // default package
 
-import android.graphics.Point;
 import android.view.View;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class go3 implements ep5, ln9 {
-    public final /* synthetic */ eq3 a;
+public final class go3 extends rp {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ zp3 c;
 
-    public /* synthetic */ go3(eq3 eq3Var) {
-        this.a = eq3Var;
-    }
-
-    @Override // ep5
-    public final void a(fp5 fp5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(ps7.a(-j, 0L));
-        eq3 eq3Var = this.a;
-        yp3 yp3Var = eq3Var.H2;
-        if (eq3Var.G2) {
-            eq3Var.removeSelfFromStack();
-        }
-        yp3Var.t(eq3Var, arrayList, null, true, eq3Var.O2, eq3Var.P2, eq3Var.Q2, null);
-    }
-
-    @Override // ln9
-    public final void e() {
-        Point point = cn.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public go3(zp3 zp3Var, byte b) {
+        super("animationValue", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = zp3Var;
+                super("viewPagerTranslation", (byte) 0);
+                break;
+            default:
+                this.c = zp3Var;
+                break;
         }
     }
 
-    @Override // ln9
-    public final boolean f(float f, float f2, int i, View view) {
-        boolean z = view instanceof ub9;
-        eq3 eq3Var = this.a;
-        if (z) {
-            ub9 ub9Var = (ub9) view;
-            if (ub9Var.r0) {
-                eq3Var.q5(ub9Var.getDialogId(), view);
-                return true;
-            }
+    @Override // rp
+    public final void c(Object obj, float f) {
+        switch (this.b) {
+            case 0:
+                ((zp3) obj).e5(f);
+                break;
+            default:
+                zp3 zp3Var = this.c;
+                zp3Var.M0 = f;
+                ((View) obj).setTranslationY(zp3Var.N0 + f);
+                zp3Var.i3();
+                break;
         }
-        lp3 lp3Var = eq3Var.G0;
-        bda bdaVar = lp3Var.e0;
-        return eq3Var.L4(view, i, f, lp3Var.h0);
     }
 
-    @Override // ln9
-    public final void j(float f) {
-        Point point = cn.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        zp3 zp3Var = this.c;
+        switch (b) {
+            case 0:
+                return Float.valueOf(zp3Var.R);
+            default:
+                return Float.valueOf(zp3Var.M0);
         }
     }
 }

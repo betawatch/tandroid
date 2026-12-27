@@ -1,29 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.List;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class eb0 extends d43 {
-    public final fb0 a;
+public final class eb0 {
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public gb0 g;
+    public fc0 h;
+    public ec0 i;
+    public jb0 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public eb0(fb0 fb0Var) {
-        this.a = fb0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final fb0 a() {
+        String str;
+        String str2;
+        gb0 gb0Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (gb0Var = this.g) != null) {
+            return new fb0(str, str2, this.c, this.d, this.e, this.f, gb0Var, this.h, this.i, this.j, this.k, this.l);
         }
-        if (!(obj instanceof d43)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
         }
-        return this.a.equals(((eb0) ((d43) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        if (this.b == null) {
+            sb.append(" identifier");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        dld.b(sw2.o("Missing required properties:", sb));
+        return null;
     }
 }

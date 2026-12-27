@@ -1,15 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qs4 extends js {
-    public static final qs4 e;
+import java.util.List;
 
-    static {
-        int[] iArr = new int[32];
-        for (int i = 0; i < 32; i++) {
-            iArr[i] = 5;
-        }
-        e = new qs4(iArr);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class qs4 extends oj0 {
+    @Override // ge4
+    public final int d() {
+        return 0;
+    }
+
+    @Override // ge4
+    public final int o() {
+        return 0;
+    }
+
+    @Override // ge4
+    public final Object r() {
+        return null;
+    }
+
+    @Override // ge4
+    public final void b(long j, long j2, long j3, List list, zz6[] zz6VarArr) {
     }
 }

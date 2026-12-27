@@ -1,34 +1,71 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_resetAuthorization;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class psa extends UndoView {
-    public final /* synthetic */ SessionsActivity n0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class psa {
+    public static final lr6 c = new lr6("SessionManager", null);
+    public final omf a;
+    public final Context b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public psa(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.n0 = sessionsActivity;
+    public psa(omf omfVar, Context context) {
+        this.a = omfVar;
+        this.b = context;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
-            tLMethod_account_resetAuthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.n0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_resetAuthorization, new ao7(this, tL_authorization, (byte) 23));
+    public final void a(qsa qsaVar) {
+        g4h.e("Must be called from the main thread.");
+        try {
+            omf omfVar = this.a;
+            hpf hpfVar = new hpf(qsaVar);
+            Parcel R = omfVar.R();
+            hsf.d(R, hpfVar);
+            omfVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", omf.class.getSimpleName());
         }
-        super.d(i, z);
+    }
+
+    public final void b(boolean z) {
+        lr6 lr6Var = c;
+        g4h.e("Must be called from the main thread.");
+        try {
+            Log.i(lr6Var.a, lr6Var.d("End session for %s", this.b.getPackageName()));
+            omf omfVar = this.a;
+            Parcel R = omfVar.R();
+            int i = hsf.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            omfVar.V(R, 6);
+        } catch (RemoteException e) {
+            lr6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", omf.class.getSimpleName());
+        }
+    }
+
+    public final lg1 c() {
+        g4h.e("Must be called from the main thread.");
+        jra d = d();
+        if (d == null || !(d instanceof lg1)) {
+            return null;
+        }
+        return (lg1) d;
+    }
+
+    public final jra d() {
+        g4h.e("Must be called from the main thread.");
+        try {
+            omf omfVar = this.a;
+            Parcel T = omfVar.T(omfVar.R(), 1);
+            cx5 T2 = v68.T(T.readStrongBinder());
+            T.recycle();
+            return (jra) v68.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", omf.class.getSimpleName());
+            return null;
+        }
     }
 }

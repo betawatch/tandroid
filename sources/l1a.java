@@ -1,210 +1,158 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.text.Layout;
+import android.graphics.RectF;
 import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class l1a extends o0a {
-    public final r1a c0;
-    public final r1a[] d0;
-    public int e0;
-    public LinearGradient f0;
-    public final Matrix g0;
-    public final Paint h0;
+public final class l1a extends ReplacementSpan {
+    public final j1a a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public l1a(s1a s1aVar, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(s1aVar, rect, i);
-        this.g0 = new Matrix();
-        this.h0 = new Paint(1);
-        r1a r1aVar = new r1a(s1aVar, spannableStringBuilder, this.c);
-        this.c0 = r1aVar;
-        this.d0 = new r1a[]{r1aVar};
-    }
-
-    @Override // o0a
-    public final int J() {
-        Rect rect = this.b;
-        return this.c0.b.getHeight() + rect.top + rect.bottom;
-    }
-
-    @Override // o0a
-    public final int K() {
-        Rect rect = this.b;
-        return this.c0.q() + rect.left + rect.right;
-    }
-
-    @Override // o0a
-    public final int L() {
-        Rect rect = this.b;
-        return this.c0.r() + rect.left + rect.right;
-    }
-
-    @Override // o0a
-    public final p5c[] M() {
-        return this.d0;
-    }
-
-    @Override // o0a
-    public final void U() {
-        this.c0.k(this.b0);
-    }
-
-    @Override // o0a
-    public final void W() {
-        this.c0.h(this.b0);
-    }
-
-    @Override // o0a
-    public final void X(Canvas canvas) {
-        r1a r1aVar = this.c0;
-        int i = r1aVar.f;
-        s1a s1aVar = this.a;
-        canvas.saveLayerAlpha(0.0f, 0.0f, s1aVar.C, J(), v28.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            r1aVar.c = (this.b.left + j0) - i;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public l1a(m2a m2aVar, int i, TL_iv.textButton textbutton, Boolean bool) {
+        boolean z;
+        boolean z2;
+        this.b = textbutton;
+        TL_iv.RichText richText = textbutton.text;
+        if (richText instanceof TL_iv.textConcat) {
+            TL_iv.textConcat textconcat = (TL_iv.textConcat) richText;
+            if (!textconcat.texts.isEmpty()) {
+                boolean z3 = textconcat.texts.get(0) instanceof TL_iv.textCustomEmoji;
+                z2 = w50.g(1, textconcat.texts) instanceof TL_iv.textCustomEmoji;
+                z = z3;
+                TL_keyboard.RichButtonStyle richButtonStyle = textbutton.style;
+                boolean z4 = richButtonStyle == null && richButtonStyle.link;
+                SpannableStringBuilder l = m2aVar.l(textbutton.text, !z4 ? m2a.Q(512, 0) : m2a.Q(16, 13));
+                TL_keyboard.InlineButtonType inlineButtonType = textbutton.type;
+                j1a j1aVar = new j1a(m2aVar, i, l, null, inlineButtonType, textbutton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new ay9(this, (byte) 4));
+                this.a = j1aVar;
+                j1aVar.e = j1aVar.h();
+            }
         }
-        r1aVar.d(canvas, r1aVar.W);
-        if (s1aVar.E()) {
-            canvas.save();
-            canvas.translate(-i, 0.0f);
-            co.drawAnimatedEmojis(canvas, r1aVar.b, r1aVar.I, 0.0f, r1aVar.x, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
+        z = false;
+        z2 = false;
+        TL_keyboard.RichButtonStyle richButtonStyle2 = textbutton.style;
+        if (richButtonStyle2 == null) {
         }
-        if (j0 != 0) {
-            canvas.restore();
-        }
-        k0();
-        Matrix matrix = this.g0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.f0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, s1aVar.C, J(), this.h0);
-        canvas.restore();
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
-        }
+        SpannableStringBuilder l2 = m2aVar.l(textbutton.text, !z4 ? m2a.Q(512, 0) : m2a.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType2 = textbutton.type;
+        j1a j1aVar2 = new j1a(m2aVar, i, l2, null, inlineButtonType2, textbutton.style, inlineButtonType2 instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new ay9(this, (byte) 4));
+        this.a = j1aVar2;
+        j1aVar2.e = j1aVar2.h();
     }
 
-    @Override // o0a
-    public final void Y(Canvas canvas, int i, float f) {
-        r1a r1aVar = this.c0;
-        int i2 = r1aVar.f;
-        s1a s1aVar = this.a;
-        int i3 = s1aVar.C;
-        TextPaint textPaint = s1aVar.w;
-        canvas.saveLayerAlpha(0.0f, 0.0f, i3, J(), v28.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            r1aVar.c = (this.b.left + j0) - i2;
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        j1a j1aVar = this.a;
+        int i6 = j1aVar.a.s;
+        int i7 = (i6 <= 0 || this.f <= 0) ? 0 : 1;
+        if (i7 == 0 && i6 > 0 && (charSequence instanceof Spanned)) {
+            j2a[] j2aVarArr = (j2a[]) ((Spanned) charSequence).getSpans(i, i2, j2a.class);
+            int length = j2aVarArr.length;
+            int i8 = 0;
+            while (true) {
+                if (i8 >= length) {
+                    break;
+                }
+                if ((j2aVarArr[i8].b & 15) == 14) {
+                    i7 = 1;
+                    break;
+                }
+                i8++;
+            }
+        }
+        if (i7 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
         }
         canvas.save();
-        canvas.translate(j0 - i2, 0.0f);
-        int color = textPaint.getColor();
-        textPaint.setColor(-1);
-        textPaint.linkColor = d7c.u0(s1aVar.D() ? d7c.Sc : d7c.Rc, s1aVar.D);
-        bw7.b(canvas, r1aVar.b, i, f, new nk8((Object) this, (Object) this.b0, (byte) 27));
+        int round = Math.round(f + (j1aVar.s ? 0 : an.M(1.0f)));
+        int ceil = (int) Math.ceil((f2 - (j1aVar.c() / 2.0f)) + (i7 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + j1aVar.e, j1aVar.c() + ceil);
+        canvas.translate(f3, f4);
+        j1aVar.a(canvas);
         canvas.restore();
-        textPaint.setColor(color);
-        k0();
-        Matrix matrix = this.g0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.f0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, s1aVar.C, J(), this.h0);
-        canvas.restore();
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        boolean z = this.e && fontMetricsInt != null;
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
         }
-    }
-
-    @Override // o0a
-    public final boolean Z(MotionEvent motionEvent) {
-        int j0 = j0();
-        r1a r1aVar = this.c0;
-        if (j0 == 0) {
-            return r1aVar.t(motionEvent);
+        int M = an.M(8.0f);
+        int M2 = an.M(10.0f);
+        j1a j1aVar = this.a;
+        if (fontMetricsInt != null && j1aVar.s) {
+            float f = this.d;
+            int i8 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i8;
+            int i9 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i9;
+            fontMetricsInt.ascent = i8;
+            fontMetricsInt.descent = i9;
+            fontMetricsInt.leading = 0;
         }
-        motionEvent.offsetLocation(-j0, 0.0f);
-        boolean t = r1aVar.t(motionEvent);
-        motionEvent.offsetLocation(j0, 0.0f);
-        return t;
-    }
-
-    @Override // o0a, zv7
-    public final Layout a() {
-        return this.c0.b;
-    }
-
-    @Override // o0a
-    public final void a0(int i, int i2, int i3) {
-        super.a0(i, i2, i3);
-        int j0 = j0();
-        if (j0 != 0) {
-            r1a r1aVar = this.c0;
-            r1aVar.c = (i + j0) - r1aVar.f;
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i10 = this.f;
+            int i11 = i5 - i4;
+            if (i10 > i11) {
+                int i12 = i10 - i11;
+                int i13 = (i12 + 1) / 2;
+                int i14 = i4 - i13;
+                fontMetricsInt.ascent = i14;
+                fontMetricsInt.descent = i5 + (i12 - i13);
+                fontMetricsInt.top = Math.min(i3, i14);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+            }
         }
-    }
-
-    public final int j0() {
-        s1a s1aVar = this.a;
-        if (!s1aVar.H()) {
-            return 0;
-        }
-        int M = (s1aVar.C + s1aVar.T) - cn.M(14.0f);
-        Rect rect = this.b;
-        return ((M - rect.right) - rect.left) - this.c0.r();
-    }
-
-    public final void k0() {
-        s1a s1aVar = this.a;
-        int u0 = d7c.u0(s1aVar.D() ? d7c.Qc : d7c.Pc, s1aVar.D);
-        if (this.f0 == null || this.e0 != u0) {
-            this.e0 = u0;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{d7c.q1(0.7f, u0), d7c.q1(0.25f, u0), d7c.q1(0.7f, u0)}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.REPEAT);
-            this.f0 = linearGradient;
-            Paint paint = this.h0;
-            paint.setShader(linearGradient);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
-    }
-
-    @Override // o0a
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        o0a.m(spannableStringBuilder, this.c0, this.d0);
-    }
-
-    @Override // o0a
-    public final boolean t(Canvas canvas, ColorFilter colorFilter) {
-        return false;
-    }
-
-    @Override // o0a
-    public final boolean v(CharacterStyle characterStyle, int i, g0a g0aVar) {
-        if (!this.c0.o(characterStyle, g0aVar)) {
-            return false;
-        }
-        Rect rect = this.b;
-        g0aVar.e = (j0() + rect.left) - r0.f;
-        g0aVar.f = i + rect.top;
-        return true;
+        return j1aVar.e + (j1aVar.s ? 0 : an.M(1.0f) << 1);
     }
 }

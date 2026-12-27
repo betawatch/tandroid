@@ -1,40 +1,35 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.os.Build;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class cq extends Exception {
+public class cq extends dq {
+    public final /* synthetic */ byte d;
 
-    @Deprecated
-    protected final Status mStatus;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public cq(Status status) {
-        super(r4.toString());
-        int i = status.a;
-        String str = status.b;
-        str = str == null ? "" : str;
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 2 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(": ");
-        sb.append(str);
-        this.mStatus = status;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cq(String str, String str2, byte b) {
+        super(str, str2);
+        this.d = b;
     }
 
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    @Override // dq
+    public final boolean a() {
+        switch (this.d) {
+            case 0:
+                return true;
+            case 1:
+                return Build.VERSION.SDK_INT >= 24;
+            case 2:
+                return false;
+            case 3:
+                return Build.VERSION.SDK_INT >= 26;
+            case 4:
+                return Build.VERSION.SDK_INT >= 27;
+            case 5:
+                return Build.VERSION.SDK_INT >= 28;
+            default:
+                return Build.VERSION.SDK_INT >= 29;
+        }
     }
 }

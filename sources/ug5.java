@@ -1,16 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.ui.Wallet.WalletEngine2;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class ug5 extends dhe {
-    public final /* synthetic */ d81 a;
+public final class ug5 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final long e;
+    public final boolean f;
 
-    public ug5(d81 d81Var) {
-        this.a = d81Var;
-    }
-
-    @Override // dhe, c01
-    public final boolean b() {
-        return !this.a.U;
+    public ug5(JSONObject jSONObject) {
+        String string = jSONObject.getString("address");
+        this.a = string;
+        if (string.contains(":") || !WalletEngine2.isValidAddress(string)) {
+            po6.j("Expected a friendly destination address");
+            throw null;
+        }
+        this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
+        Object obj = jSONObject.get("amount");
+        if (obj instanceof String) {
+            String str = (String) obj;
+            if (str.matches("[0-9]+")) {
+                long parseLong = Long.parseLong(str);
+                this.e = parseLong;
+                if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
+                    po6.j("Extra currencies are not supported");
+                    throw null;
+                }
+                if (parseLong < 0) {
+                    po6.j("Transfer amount must not be negative");
+                    throw null;
+                }
+                String string2 = jSONObject.has("payload") ? jSONObject.getString("payload") : null;
+                this.b = string2;
+                String string3 = jSONObject.has("stateInit") ? jSONObject.getString("stateInit") : null;
+                this.c = string3;
+                if ((string2 == null || WalletEngine2.isValidCellBoc(string2)) && (string3 == null || WalletEngine2.isValidCellBoc(string3))) {
+                    this.d = WalletEngine2.textCommentFromBody(string2);
+                    return;
+                } else {
+                    po6.j("Invalid transaction cell");
+                    throw null;
+                }
+            }
+        }
+        po6.j("Invalid transfer amount");
+        throw null;
     }
 }

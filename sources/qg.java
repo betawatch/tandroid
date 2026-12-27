@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qg implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hs7 b;
+    public final /* synthetic */ qhe b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ qg(hs7 hs7Var, byte b) {
+    public /* synthetic */ qg(qhe qheVar, long j, byte b) {
         this.a = b;
-        this.b = hs7Var;
+        this.b = qheVar;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        hs7 hs7Var = this.b;
+        long j = this.c;
+        qhe qheVar = this.b;
         switch (b) {
             case 0:
-                hs7Var.p(false);
-                break;
-            case 1:
-                hs7Var.p(false);
+                qheVar.a(Long.valueOf(j));
                 break;
             default:
-                hs7Var.p(true);
+                qheVar.a(Long.valueOf(j));
                 break;
         }
     }

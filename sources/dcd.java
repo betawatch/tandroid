@@ -1,48 +1,63 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class dcd implements r28 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ js5 c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class dcd extends TLMethod {
+    public int flags;
+    public TLRPC.InputPeer peer;
+    public String ref;
+    public String to_lang;
+    public String tone;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<TL_iv.TL_inputRichMessage> text = new ArrayList<>();
 
-    public dcd(int i, TL_wallet.walletTransaction[] wallettransactionArr, js5 js5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = js5Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        snc sncVar;
+        if (1107532175 != i) {
+            sncVar = null;
+        } else {
+            sncVar = new snc();
+            sncVar.result = new ArrayList<>();
+        }
+        return (snc) TLObject.TLdeserialize("messages.translatedRichMessage", sncVar, inputSerializedData, i, z);
     }
 
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == v28.i4 || i == v28.j4) {
-            ArrayList arrayList = c.F(this.a).J().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 >= size) {
-                    wallettransaction = null;
-                    break;
-                }
-                Object obj = arrayList.get(i3);
-                i3++;
-                wallettransaction = (TL_wallet.walletTransaction) obj;
-                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                if (wallettransaction == wallettransaction2 || c.D0(wallettransaction2, wallettransaction)) {
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.translateRichMessage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(262611257);
+        int flag = TLObject.setFlag(this.flags, 4, this.tone != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.ref != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+            Vector.serializeInt(outputSerializedData, this.id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.text);
+        }
+        outputSerializedData.writeString(this.to_lang);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ref);
         }
     }
 }

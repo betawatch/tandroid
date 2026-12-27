@@ -1,22 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class iff {
-    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
-        if (parcelable == null) {
-            return null;
-        }
-        Parcel obtain = Parcel.obtain();
+public final class iff implements yb5, zb5 {
+    public final zp a;
+    public final boolean b;
+    public rdf c;
+
+    public iff(zp zpVar, boolean z) {
+        this.a = zpVar;
+        this.b = z;
+    }
+
+    @Override // yb5
+    public final void onConnected(Bundle bundle) {
+        g4h.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
+    }
+
+    @Override // zb5
+    public final void onConnectionFailed(nx2 nx2Var) {
+        zp zpVar = this.a;
+        boolean z = this.b;
+        g4h.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        rdf rdfVar = this.c;
+        rdfVar.a.lock();
         try {
-            parcelable.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            return (Parcelable) creator.createFromParcel(obtain);
+            rdfVar.m.A(nx2Var, zpVar, z);
         } finally {
-            obtain.recycle();
+            rdfVar.a.unlock();
         }
+    }
+
+    @Override // yb5
+    public final void onConnectionSuspended(int i) {
+        g4h.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
     }
 }

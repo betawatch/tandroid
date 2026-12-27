@@ -1,38 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class ddd extends FrameLayout {
-    private final Path a;
+public final class ddd extends TLMethod {
+    public String address;
+    public String base_amount;
+    public String base_currency;
+    public String crypto_amount;
+    public String crypto_currency;
+    public String fail_return_url;
+    private int flags;
+    public String memo;
+    public String payment_method;
+    public String provider;
+    public String success_return_url;
+    public String theme;
 
-    public ddd(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (i6c) TLObject.TLdeserialize("onrampSession", -773575132 != i ? null : new i6c(), inputSerializedData, i, z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.createOnrampSession";
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1575387914);
+        int flag = TLObject.setFlag(this.flags, 1, this.payment_method != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.base_currency != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.base_amount != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.memo != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.theme != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.success_return_url != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 64, this.fail_return_url != null);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 128, this.crypto_amount != null);
+        this.flags = flag8;
+        outputSerializedData.writeInt32(flag8);
+        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeString(this.crypto_currency);
+        outputSerializedData.writeString(this.address);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.payment_method);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.base_currency);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.base_amount);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.memo);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.theme);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeString(this.success_return_url);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeString(this.fail_return_url);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeString(this.crypto_amount);
+        }
     }
 }

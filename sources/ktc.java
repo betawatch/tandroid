@@ -1,20 +1,35 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ktc implements axc, bxc {
-    public final /* synthetic */ ltc a;
+public final class ktc extends TLMethod {
+    public String message;
+    public TLRPC.InputPeer peer;
+    public TLRPC.InputPhoto photo_id;
+    public m7c reason;
 
-    @Override // bxc
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(yrcVar, view));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((yrc) obj, (View) obj2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.reportProfilePhoto";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-91437323);
+        this.peer.serializeToStream(outputSerializedData);
+        this.photo_id.serializeToStream(outputSerializedData);
+        this.reason.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.message);
     }
 }

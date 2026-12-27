@@ -1,25 +1,30 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ek9 extends nt4 {
-    public final /* synthetic */ jk9 b0;
+public final /* synthetic */ class ek9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dr0 b;
+    public final /* synthetic */ tj9 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ek9(jk9 jk9Var, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.b0 = jk9Var;
+    public /* synthetic */ ek9(dr0 dr0Var, tj9 tj9Var, byte b) {
+        this.a = b;
+        this.b = dr0Var;
+        this.c = tj9Var;
     }
 
-    @Override // nt4
-    public final int getAdditionalHeight() {
-        mg7 mg7Var;
-        jk9 jk9Var = this.b0;
-        if (jk9Var.L.isEmpty() || (mg7Var = jk9Var.N) == null) {
-            return 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tj9 tj9Var = this.c;
+        dr0 dr0Var = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new ek9(dr0Var, tj9Var, (byte) 1));
+                break;
+            default:
+                dr0Var.removeView(tj9Var);
+                break;
         }
-        return cn.M(8.0f) + mg7Var.getMeasuredHeight();
     }
 }

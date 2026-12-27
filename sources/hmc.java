@@ -1,83 +1,27 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class hmc implements ct3 {
-    public final /* synthetic */ Integer a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+public final class hmc extends TLObject {
+    public long id;
 
-    public hmc(Integer num, qh7 qh7Var, int i, long j, long j2) {
-        this.a = num;
-        this.b = qh7Var;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.historyImport";
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ct3
-    public final void a(String str, int[] iArr, boolean z) {
-        if (z) {
-            HashMap hashMap = jmc.V;
-            Integer num = this.a;
-            hashMap.remove(num);
-            jmc.U.remove(num);
-        }
-        qh7 qh7Var = this.b;
-        if (str == null) {
-            jmc.r(qh7Var);
-            return;
-        }
-        TLRPC.Message message = qh7Var.k;
-        if (z) {
-            cn.h3(new dg(qh7Var, message, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
-            return;
-        }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        message.voiceTranscription = str;
-        message.voiceTranscriptionWords = iArr;
-        message.voiceTranscriptionLocal = true;
-        message.voiceTranscriptionFinal = false;
-        message.voiceTranscriptionOpen = true;
-        jmc.u(qh7Var);
-        v28.f(this.c).k(v28.C1, qh7Var, null, null, Boolean.TRUE, Boolean.FALSE);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
     }
 
-    public final void b(boolean z, String str, long j, long j2) {
-        jf1 jf1Var;
-        qh7 qh7Var = this.b;
-        Integer valueOf = Integer.valueOf(jmc.v(qh7Var));
-        if (!z) {
-            jmc.q(valueOf);
-            return;
-        }
-        if (jmc.U.containsKey(valueOf)) {
-            jmc.W.put(valueOf, qh7Var);
-            jf1 jf1Var2 = jmc.X;
-            if (jf1Var2 == null) {
-                e T = LaunchActivity.T();
-                if (T == null || T.getContext() == null) {
-                    return;
-                }
-                jf1 jf1Var3 = new jf1(T, str, new ebb((byte) 10));
-                jmc.X = jf1Var3;
-                jf1Var = jf1Var3;
-            } else {
-                jf1Var = jf1Var2;
-            }
-            jf1Var.h(j, j2, true);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(375566091);
+        outputSerializedData.writeInt64(this.id);
     }
 }

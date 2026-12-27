@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ma extends f6f {
+public final class ma extends uqg {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ma extends f6f {
         this.c = arrayList2;
     }
 
-    @Override // f6f
+    @Override // uqg
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ma extends f6f {
         }
     }
 
-    @Override // f6f
+    @Override // uqg
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ma extends f6f {
                 }
                 return false;
             default:
-                wjc wjcVar = (wjc) this.b.get(i);
-                wjc wjcVar2 = (wjc) this.c.get(i2);
-                return wjcVar.a == wjcVar2.a && Objects.equals(wjcVar.b, wjcVar2.b);
+                k4e k4eVar = (k4e) this.b.get(i);
+                k4e k4eVar2 = (k4e) this.c.get(i2);
+                return k4eVar.a == k4eVar2.a && Objects.equals(k4eVar.b, k4eVar2.b);
         }
     }
 
-    @Override // f6f
+    @Override // uqg
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // f6f
+    @Override // uqg
     public final int d() {
         switch (this.a) {
         }

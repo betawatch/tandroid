@@ -1,32 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class wsc implements g23, h23 {
-    public static final wsc a = new wsc();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    @Override // i23
-    public final Object fold(Object obj, o15 o15Var) {
-        return o15Var.invoke(obj, this);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class wsc extends TLMethod {
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // i23
-    public final g23 get(h23 h23Var) {
-        return q1f.a(this, h23Var);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getSimBindState";
     }
 
-    @Override // i23
-    public final i23 minusKey(h23 h23Var) {
-        return q1f.b(this, h23Var);
-    }
-
-    @Override // i23
-    public final i23 plus(i23 i23Var) {
-        return q1f.c(this, i23Var);
-    }
-
-    @Override // g23
-    public final h23 getKey() {
-        return this;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1317694125);
     }
 }

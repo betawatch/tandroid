@@ -1,10 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class n6c extends hn0 {
-    @Override // iw6
-    public final void a(hde hdeVar) {
-        hdeVar.p(this);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class n6c extends TLObject {
+    public static n6c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (n6c) TLObject.TLdeserialize("PasswordKdfAlgo", i != -732254058 ? i != 982592842 ? null : new o6c() : new p6c(), inputSerializedData, i, z);
     }
 }

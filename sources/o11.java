@@ -1,47 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class o11 {
-    public final int a;
-    public int b;
-    public int c;
-    public long d;
-    public final boolean e;
-    public final yd8 f;
-    public final yd8 g;
-    public int h;
-    public int i;
+public final class o11 implements l11 {
+    public final te8 a;
+    public final int b;
+    public final int c;
+    public int d;
+    public short e;
 
-    public o11(yd8 yd8Var, yd8 yd8Var2, boolean z) {
-        this.g = yd8Var;
-        this.f = yd8Var2;
-        this.e = z;
-        yd8Var2.N(12);
-        this.a = yd8Var2.E();
-        yd8Var.N(12);
-        this.i = yd8Var.E();
-        p8f.a("first_chunk must be 1", yd8Var.m() == 1);
-        this.b = -1;
+    public o11(kv7 kv7Var) {
+        te8 te8Var = kv7Var.e;
+        this.a = te8Var;
+        te8Var.N(12);
+        this.c = te8Var.E() & e38.d4;
+        this.b = te8Var.E();
     }
 
-    public final boolean a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == this.a) {
-            return false;
+    @Override // l11
+    public final int a() {
+        return -1;
+    }
+
+    @Override // l11
+    public final int b() {
+        return this.b;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v4, types: [int, short] */
+    @Override // l11
+    public final int c() {
+        te8 te8Var = this.a;
+        int i = this.c;
+        if (i == 8) {
+            return te8Var.A();
         }
-        boolean z = this.e;
-        yd8 yd8Var = this.f;
-        this.d = z ? yd8Var.G() : yd8Var.C();
-        if (this.b == this.h) {
-            yd8 yd8Var2 = this.g;
-            this.c = yd8Var2.E();
-            yd8Var2.O(4);
-            int i2 = this.i - 1;
-            this.i = i2;
-            this.h = i2 > 0 ? yd8Var2.E() - 1 : -1;
+        if (i == 16) {
+            return te8Var.H();
         }
-        return true;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        if (i2 % 2 != 0) {
+            return this.e & 15;
+        }
+        ?? A = te8Var.A();
+        this.e = A;
+        return (A & 240) >> 4;
     }
 }

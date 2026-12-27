@@ -1,27 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xp0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq0 b;
+public final class xp0 {
+    public final /* synthetic */ vq0 a;
+    public final /* synthetic */ krd b;
+    public final /* synthetic */ yp0 c;
 
-    public /* synthetic */ xp0(bq0 bq0Var, byte b) {
-        this.a = b;
-        this.b = bq0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bq0 bq0Var = this.b;
-        switch (b) {
-            case 0:
-                bq0Var.dismiss();
-                break;
-            default:
-                bq0Var.onBackPressed();
-                break;
-        }
+    public xp0(yp0 yp0Var, vq0 vq0Var, krd krdVar) {
+        this.c = yp0Var;
+        this.a = vq0Var;
+        this.b = krdVar;
     }
 }

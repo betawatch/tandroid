@@ -1,73 +1,46 @@
 // default package
 
-import android.app.KeyguardManager;
-import android.graphics.Typeface;
-import android.security.keystore.KeyPermanentlyInvalidatedException;
-import java.security.KeyPairGenerator;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import javax.crypto.Cipher;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class o9f {
-    public static KeyStore a;
-    public static KeyPairGenerator b;
-    public static Boolean c;
+public class o9f extends n9f {
+    public t26 n;
 
-    public static boolean a() {
-        Boolean bool = c;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        try {
-            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
-            c = Boolean.FALSE;
-            return false;
-        } catch (KeyPermanentlyInvalidatedException unused) {
-            c = Boolean.TRUE;
-            return true;
-        } catch (Exception e) {
-            rk4.g(e, true);
-            c = Boolean.FALSE;
-            return false;
-        }
+    public o9f(w9f w9fVar, WindowInsets windowInsets) {
+        super(w9fVar, windowInsets);
+        this.n = null;
     }
 
-    public static void b(boolean z) {
-        if (d()) {
-            return;
-        }
-        Typeface typeface = cn.a;
-        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && ar4.b(a.b) && ar4.a(a.b)) {
-            Utilities.e.b(new ns3((byte) 1, z));
-        }
+    @Override // t9f
+    public w9f b() {
+        return w9f.h(null, this.c.consumeStableInsets());
     }
 
-    public static KeyStore c() {
-        KeyStore keyStore = a;
-        if (keyStore != null) {
-            return keyStore;
-        }
-        try {
-            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
-            a = keyStore2;
-            keyStore2.load(null);
-            return a;
-        } catch (Exception e) {
-            rk4.g(e, true);
-            return null;
-        }
+    @Override // t9f
+    public w9f c() {
+        return w9f.h(null, this.c.consumeSystemWindowInsets());
     }
 
-    public static boolean d() {
-        try {
-            return c().containsAlias("tmessages_passcode");
-        } catch (KeyStoreException e) {
-            rk4.g(e, true);
-            return false;
+    @Override // t9f
+    public final t26 i() {
+        t26 t26Var = this.n;
+        if (t26Var != null) {
+            return t26Var;
         }
+        WindowInsets windowInsets = this.c;
+        t26 b = t26.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
+    }
+
+    @Override // t9f
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override // t9f
+    public void s(t26 t26Var) {
+        this.n = t26Var;
     }
 }

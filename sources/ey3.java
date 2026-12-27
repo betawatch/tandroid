@@ -1,30 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ey3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gy3 b;
-    public final /* synthetic */ hy3 c;
+public interface ey3 {
+    public static final bv3 t = new bv3(1);
 
-    public /* synthetic */ ey3(gy3 gy3Var, hy3 hy3Var, byte b) {
-        this.a = b;
-        this.b = gy3Var;
-        this.c = hy3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hy3 hy3Var = this.c;
-        gy3 gy3Var = this.b;
-        switch (b) {
-            case 0:
-                hy3Var.J(gy3Var.a, gy3Var.b);
-                break;
-            default:
-                hy3Var.z(gy3Var.a, gy3Var.b);
-                break;
-        }
-    }
+    void release();
 }

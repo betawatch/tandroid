@@ -1,67 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.SecretMediaViewer;
+import android.app.Activity;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ffa extends Fade {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ SecretMediaViewer d;
+public final class ffa extends tq3 {
+    public final /* synthetic */ zp3 j0;
+    public final /* synthetic */ gp3 k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ffa(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                break;
-            default:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                break;
-        }
+    public ffa(gp3 gp3Var, oo9 oo9Var, Activity activity, int i, int i2, zp3 zp3Var) {
+        super(oo9Var, activity, i, i2);
+        this.k0 = gp3Var;
+        this.j0 = zp3Var;
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.b0) {
-                    onAppear.addListener(new k49((Object) this, (byte) 15));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new j69(this, (byte) 27));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
-    }
-
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.b0) {
-                    onDisappear.addListener(new k49((Object) this, (byte) 16));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new j69(this, (byte) 28));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+    @Override // wde
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        super.O(z);
+        xea xeaVar = this.k0.m0;
+        xeaVar.e(this.c0 || this.d0 || (arrayList = this.V) == null || !arrayList.isEmpty() || (arrayList2 = this.W) == null || !arrayList2.isEmpty() || (arrayList3 = this.Y) == null || !arrayList3.isEmpty() || (arrayList4 = this.X) == null || !arrayList4.isEmpty(), z);
+        if (!TextUtils.isEmpty(this.h0)) {
+            xeaVar.d.setText(qo6.M0(2131747736, null));
+            xeaVar.e.setVisibility(8);
+        } else {
+            xeaVar.d.setText(qo6.M0(2131747800, null));
+            xeaVar.e.setVisibility(0);
+            xeaVar.e.setText(qo6.M0(2131747801, null));
         }
     }
 }

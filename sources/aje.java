@@ -1,50 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class aje extends uie {
-    public static final aje e = new aje(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class aje {
+    public final byte a;
+    public final byte b;
 
-    public aje(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public aje(int i) {
+        this.a = (byte) (i & e38.A3);
+        this.b = (byte) (i & 31);
     }
 
-    @Override // uie, hie
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // hie
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        gtf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // hie
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // hie
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    /* JADX WARN: Multi-variable type inference failed */
+    public aje(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

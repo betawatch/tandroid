@@ -1,150 +1,213 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class dh0 extends LinearLayout implements r28 {
-    public final int a;
-    public final z6c b;
-    public final TextView c;
-    public final tj6 d;
-    public kl e;
-    public final nr2[] f;
-    public boolean h;
-    public boolean n;
-
-    public dh0(Context context, int i, kl klVar, z6c z6cVar) {
-        super(context);
-        this.f = new nr2[1];
-        this.a = i;
-        this.b = z6cVar;
-        this.e = klVar;
-        setOrientation(1);
-        setPadding(cn.M(18.0f), cn.M(9.0f), cn.M(18.0f), cn.M(9.0f));
-        int M = cn.M(24.0f);
-        int i2 = d7c.oj;
-        Drawable Z = d7c.Z(M, d7c.u0(i2, z6cVar));
-        b8c M2 = f8c.M(i2);
-        setBackground(Z);
-        f8c.j(this, Z, M2, null, z6cVar);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        f8c.X(textView, d7c.qj, z6cVar);
-        textView.setGravity(17);
-        addView(textView, eff.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
-        tj6 tj6Var = new tj6(context, z6cVar);
-        this.d = tj6Var;
-        tj6Var.setTextSize(1, 12.0f);
-        tj6Var.setText(cn.I2(cn.R2(uo6.M0(2131749993, null), -1, 0, new ch0(context, z6cVar, (byte) 0), null), true, cn.M(2.6666667f), cn.M(1.0f)));
-        tj6Var.setGravity(17);
-        addView(tj6Var, eff.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
-        b();
+public final class dh0 extends gi0 {
+    @Override // gi0
+    public float getMinDistance() {
+        return 0.1f;
     }
 
-    public final void a() {
-        this.h = true;
-        this.e = kl.b;
-        setPadding(cn.M(14.0f), cn.M(7.0f), cn.M(12.0f), cn.M(7.0f));
-        int M = cn.M(18.0f);
-        int i = d7c.b5;
-        z6c z6cVar = this.b;
-        ShapeDrawable Z = d7c.Z(M, d7c.u0(i, z6cVar));
-        b8c M2 = f8c.M(i);
-        setBackground(Z);
-        f8c.j(this, Z, M2, null, z6cVar);
-        setElevation(cn.M(2.0f));
-        int i2 = d7c.A6;
-        TextView textView = this.c;
-        f8c.X(textView, i2, z6cVar);
-        textView.setTextSize(1, 14.0f);
-        this.d.setVisibility(8);
-        int i3 = this.a;
-        if (c.F(i3).C() == 0) {
-            c.F(i3).O();
-        }
-        b();
-    }
-
-    public final void b() {
-        kl klVar = kl.b;
-        jl j = (this.h || (this.n && this.e == klVar)) ? jl.j(c.F(this.a).C(), klVar) : zfb.u(this.a, this.e).p();
-        if (this.h) {
-            this.c.setText(cn.I2(eib.j1(true, uo6.a0(null, null, 2131749471, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, cn.M(2.0f), cn.M(0.5f)));
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0091  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x01ae A[SYNTHETIC] */
+    @Override // gi0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k(Canvas canvas) {
+        float f;
+        float f2;
+        int i;
+        ArrayList arrayList;
+        float f3;
+        int i2;
+        float f4;
+        float f5;
+        float f6;
+        int i3;
+        Canvas canvas2 = canvas;
+        on1 on1Var = this.l0;
+        if (on1Var == null) {
             return;
         }
-        kl klVar2 = this.e;
-        if (klVar2 == kl.a) {
-            this.c.setText(eib.j1(false, uo6.a0(null, null, 2131749994, uo6.E(j.a(), ',')), 0.6f, null));
-            tj6 tj6Var = this.d;
-            int i = d7c.pj;
-            f8c.X(tj6Var, i, this.b);
-            f8c.G(this.d, i, this.b);
-            this.d.setText(cn.I2(cn.R2(uo6.M0(2131749993, null), -1, 0, new h00(this, (byte) 12), null), true, cn.M(2.6666667f), cn.M(1.0f)));
-            return;
+        float f7 = this.J0;
+        un1 un1Var = this.k0;
+        float f8 = un1Var.l;
+        float f9 = un1Var.k;
+        float f10 = f7 / (f8 - f9);
+        float f11 = (f9 * f10) - gi0.o1;
+        int i4 = 1;
+        int i5 = this.J - 1;
+        int i6 = 0;
+        int i7 = i5 < 0 ? 0 : i5;
+        int i8 = this.K + 1;
+        if (i8 > ((nn1) on1Var.d.get(0)).a.length - 1) {
+            i8 = ((nn1) this.l0.d.get(0)).a.length - 1;
         }
-        if (klVar2 == klVar) {
-            this.c.setText(eib.j1(true, cn.W2(uo6.a0(null, null, 2131749992, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
-            this.f[0].a(d7c.pj);
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            yk0.h();
-            sb.append(yk0.f("USD", 2, (long) (j.c() * cq7.w1(this.a).r4.k.i * 100.0d), false));
-            tj6 tj6Var2 = this.d;
-            int i2 = d7c.qj;
-            int i3 = d7c.oj;
-            e8c e8cVar = f8c.a;
-            f8c.m(tj6Var2, i2, i3, 3, 0.33f, this.b);
-            f8c.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
-            this.d.setText(sb);
-        }
-    }
-
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != v28.E3) {
-            if (i != v28.i4) {
-                return;
+        int i9 = i8;
+        canvas2.save();
+        float f12 = 0.0f;
+        canvas2.clipRect(this.H0, 0.0f, this.I0, getMeasuredHeight() - this.s);
+        canvas2.save();
+        byte b = this.C0;
+        float f13 = 2.0f;
+        int i10 = 2;
+        float f14 = 1.0f;
+        if (b == 2) {
+            this.j0 = true;
+            this.z0 = 0.0f;
+            h7e h7eVar = this.D0;
+            float f15 = h7eVar.f;
+            f2 = 1.0f - f15;
+            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, h7eVar.d, h7eVar.e);
+        } else if (b == 1) {
+            h7e h7eVar2 = this.D0;
+            f2 = h7eVar2.f;
+            canvas2.scale(f2, 1.0f, h7eVar2.d, h7eVar2.e);
+        } else {
+            f = 1.0f;
+            i = 0;
+            while (true) {
+                arrayList = this.d;
+                if (i < arrayList.size()) {
+                    canvas.restore();
+                    canvas.restore();
+                    return;
+                }
+                eh0 eh0Var = (eh0) arrayList.get(i);
+                boolean z = eh0Var.n;
+                float[] fArr = eh0Var.k;
+                float f16 = f14;
+                Paint paint = eh0Var.r;
+                int i11 = i4;
+                Paint paint2 = eh0Var.c;
+                if (z || eh0Var.o != f12) {
+                    float[] fArr2 = this.l0.b;
+                    f3 = f13;
+                    float f17 = fArr2.length < i10 ? f16 : fArr2[i11] * f10;
+                    long[] jArr = eh0Var.a.a;
+                    float f18 = eh0Var.o;
+                    i2 = i;
+                    int i12 = i6;
+                    float f19 = f12;
+                    float f20 = f19;
+                    int i13 = i12;
+                    int i14 = i7;
+                    while (i14 <= i9) {
+                        float f21 = f19;
+                        float f22 = ((this.l0.b[i14] * f10) + (f17 / f3)) - f11;
+                        float f23 = f10;
+                        float f24 = f11;
+                        float measuredHeight = (getMeasuredHeight() - this.s) - (((jArr[i14] / this.w) * f18) * ((getMeasuredHeight() - this.s) - gi0.r1));
+                        if (i14 == this.w0 && this.y0) {
+                            f20 = measuredHeight;
+                            i12 = i11;
+                            f19 = f22;
+                        } else {
+                            fArr[i13] = f22;
+                            fArr[i13 + 1] = measuredHeight;
+                            int i15 = i13 + 3;
+                            fArr[i13 + 2] = f22;
+                            i13 += 4;
+                            fArr[i15] = getMeasuredHeight() - this.s;
+                            f19 = f21;
+                        }
+                        i14++;
+                        f10 = f23;
+                        f11 = f24;
+                    }
+                    float f25 = f19;
+                    f4 = f10;
+                    f5 = f11;
+                    Paint paint3 = (i12 != 0 || this.j0) ? paint : paint2;
+                    paint3.setStrokeWidth(f17);
+                    if (i12 != 0) {
+                        paint.setColor(gr2.f(f16 - this.z0, eh0Var.m, eh0Var.s));
+                    }
+                    if (this.j0) {
+                        f6 = 0.0f;
+                        paint.setColor(gr2.f(0.0f, eh0Var.m, eh0Var.s));
+                    } else {
+                        f6 = 0.0f;
+                    }
+                    int i16 = (int) (255.0f * f);
+                    paint3.setAlpha(i16);
+                    i3 = 0;
+                    canvas2.drawLines(fArr, 0, i13, paint3);
+                    if (i12 != 0) {
+                        paint2.setStrokeWidth(f17);
+                        paint2.setAlpha(i16);
+                        canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
+                        paint2.setAlpha(e38.d4);
+                    }
+                } else {
+                    i2 = i;
+                    f4 = f10;
+                    f5 = f11;
+                    i3 = i6;
+                    f6 = f12;
+                    f3 = f13;
+                }
+                i = i2 + 1;
+                canvas2 = canvas;
+                i6 = i3;
+                f12 = f6;
+                f14 = f16;
+                i4 = i11;
+                f13 = f3;
+                f10 = f4;
+                f11 = f5;
+                i10 = 2;
             }
-            if (!this.h && !this.n) {
+        }
+        f = f2;
+        i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i < arrayList.size()) {
+            }
+            i = i2 + 1;
+            canvas2 = canvas;
+            i6 = i3;
+            f12 = f6;
+            f14 = f16;
+            i4 = i11;
+            f13 = f3;
+            f10 = f4;
+            f11 = f5;
+            i10 = 2;
+        }
+    }
+
+    @Override // gi0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.q0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.r0 = i;
+            int i2 = this.r0;
+            if (i2 >= this.q0) {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
                 return;
+            } else {
+                l(canvas, (rn1) arrayList.get(i2));
+                p(canvas, (rn1) arrayList.get(this.r0));
+                i = this.r0 + 1;
             }
         }
-        b();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return isEnabled() && super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b();
-        int i = this.a;
-        v28.f(i).b(this, v28.E3);
-        v28.f(i).b(this, v28.I3);
-        v28.f(i).b(this, v28.i4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        v28.f(i).n(this, v28.E3);
-        v28.f(i).n(this, v28.I3);
-        v28.f(i).n(this, v28.i4);
-    }
-
-    public dh0(int i, z6c z6cVar, Context context) {
-        this(context, i, kl.a, z6cVar);
+    @Override // gi0
+    public final void o(Canvas canvas) {
     }
 }

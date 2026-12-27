@@ -1,31 +1,36 @@
 // default package
 
-import android.view.TextureView;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kk5 implements zt8 {
-    public final /* synthetic */ ul5 a;
+public final /* synthetic */ class kk5 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
 
-    public kk5(ul5 ul5Var) {
-        this.a = ul5Var;
+    public /* synthetic */ kk5(Object obj, df dfVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = dfVar;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // zt8
-    public final TextureView J() {
-        return null;
-    }
-
-    @Override // zt8
-    public final void Y(qh7 qh7Var) {
-        this.a.b.invalidate();
-    }
-
-    @Override // zt8
-    public final void t(qh7 qh7Var) {
-        ul5 ul5Var = this.a;
-        ul5Var.I1.P0(true);
-        ul5Var.U3.f.q0(cn.M(13.0f), cn.M(13.0f), 0, 0);
-        ul5Var.b.invalidate();
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        df dfVar = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((rk5) obj).b.g1(null, dfVar, editTextBoldCursor, true);
+                break;
+            default:
+                ((mk5) obj).q1.b.g1(null, dfVar, editTextBoldCursor, true);
+                break;
+        }
     }
 }

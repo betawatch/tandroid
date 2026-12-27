@@ -1,20 +1,20 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kyd {
-    public static final kyd a;
-    public static final /* synthetic */ kyd[] b;
-
-    static {
-        kyd kydVar = new kyd("DEFAULT", 0);
-        a = kydVar;
-        b = new kyd[]{kydVar, new kyd("SIGNED", 1), new kyd("FIXED", 2)};
+public enum kyd extends u0e {
+    public kyd() {
+        super("RawtextEndTagOpen", 14);
     }
 
-    public static kyd[] values() {
-        return (kyd[]) b.clone();
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        if (in1Var.o()) {
+            eydVar.d(false);
+            eydVar.c = u0e.I;
+        } else {
+            eydVar.h("</");
+            eydVar.c = u0e.e;
+        }
     }
 }

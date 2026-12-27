@@ -1,17 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class n08 {
-    public final qh7 a;
-    public final TLRPC.PhotoSize b;
-    public final int c;
+public final class n08 extends gi4 {
+    public final /* synthetic */ int I;
+    public final /* synthetic */ wp0 J;
 
-    public n08(qh7 qh7Var, TLRPC.PhotoSize photoSize, int i) {
-        this.a = qh7Var;
-        this.b = photoSize;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n08(wp0 wp0Var, Context context, t08 t08Var, krd krdVar, xr7 xr7Var, int i) {
+        super(context, t08Var, krdVar, xr7Var);
+        this.J = wp0Var;
+        this.I = i;
+    }
+
+    @Override // gi4, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !((y08) this.J.c).b1(this.I) && super.onInterceptTouchEvent(motionEvent);
     }
 }

@@ -1,22 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class n60 extends Exception {
-    public final boolean a;
-    public final gx4 b;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public n60(int i, int i2, int i3, int i4, gx4 gx4Var, boolean z, i30 i30Var) {
-        super(r3.toString(), i30Var);
-        StringBuilder p = yw2.p("AudioTrack init failed 0 Config(", i, ", ", i2, ", ");
-        yw2.w(p, i3, ", ", i4, ") ");
-        p.append(gx4Var);
-        p.append(z ? " (recoverable)" : "");
-        this.a = z;
-        this.b = gx4Var;
+public class n60 extends Exception {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n60(String str) {
+        super(str);
+        g4h.g(str, "Detail message must not be empty");
     }
 }

@@ -1,37 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class cdf extends jte {
-    private static final cdf zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public final class cdf extends qdf {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
 
-    static {
-        cdf cdfVar = new cdf();
-        zzb = cdfVar;
-        jte.k(cdf.class, cdfVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cdf(ddf ddfVar, ddf ddfVar2) {
+        super(ddfVar2);
+        this.c = ddfVar;
     }
 
-    @Override // jte
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // qdf
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((ddf) obj).j(1);
+                break;
+            default:
+                ((yi0) obj).a(new nx2(16, null, null));
+                break;
         }
-        if (i2 == 2) {
-            return new a2f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new cdf();
-        }
-        if (i2 == 4) {
-            return new lge(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cdf(gdf gdfVar, pdf pdfVar, yi0 yi0Var) {
+        super(pdfVar);
+        this.c = yi0Var;
     }
 }

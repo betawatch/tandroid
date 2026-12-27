@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum pse implements gff {
-    b(0),
-    c(1),
-    d(2);
+public final /* synthetic */ class pse implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AudioManager b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    pse(int i) {
-        this.a = i;
+    public /* synthetic */ pse(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + pse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.lambda$onDestroy$95(audioManager);
+                break;
+            default:
+                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
+                break;
+        }
     }
 }

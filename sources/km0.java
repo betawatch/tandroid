@@ -1,135 +1,132 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
 public final class km0 {
-    public static volatile km0[] f = new km0[4];
-    public static final Object[] g = new Object[4];
-    public final int a;
-    public long b;
-    public im0 c;
-    public final Set d;
-    public boolean e;
+    public final byte[] a;
+    public int b;
+    public int c;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            g[i] = new Object();
-        }
+    public km0(byte[] bArr, int i, int i2) {
+        this.a = bArr;
+        this.b = i;
+        this.c = i2;
     }
 
-    public km0(int i) {
-        km0 km0Var;
-        Exception exc;
-        jm0 jm0Var;
-        this.a = i;
-        SharedPreferences sharedPreferences = cq7.w1(i).d4;
-        this.b = sharedPreferences.getLong("bday_check", 0L);
-        jm0 jm0Var2 = null;
-        String string = sharedPreferences.getString("bday_contacts", null);
-        if (string != null) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                int readInt32 = serializedData.readInt32(true);
-                if (readInt32 != 290452237) {
-                    try {
-                        int i2 = jm0.b;
-                    } catch (Exception e) {
-                        exc = e;
-                        km0Var = this;
-                        rk4.g(exc, true);
-                        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                } else {
-                    try {
-                        jm0Var2 = new jm0();
-                    } catch (Exception e2) {
-                        km0Var = this;
-                        exc = e2;
-                        rk4.g(exc, true);
-                        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                }
-                jm0Var = (jm0) TLObject.TLdeserialize(jm0.class, jm0Var2, serializedData, readInt32, true);
-            } catch (Exception e3) {
-                e = e3;
-                km0Var = this;
+    public final int a() {
+        return ((this.a.length - this.b) << 3) - this.c;
+    }
+
+    public final int b() {
+        int i = this.b;
+        byte[] bArr = this.a;
+        int i2 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        this.b = i + 4;
+        return i2;
+    }
+
+    public final int[] c() {
+        int g = (int) g();
+        int i = this.b + g;
+        int[] iArr = new int[Math.max(4, g)];
+        int i2 = 0;
+        while (this.b < i) {
+            iArr[i2] = (int) g();
+            i2++;
+        }
+        int[] iArr2 = new int[i2];
+        System.arraycopy(iArr, 0, iArr2, 0, i2);
+        return iArr2;
+    }
+
+    public final int d(int i) {
+        int i2 = 0;
+        if (i < 1 || i > 32 || i > a()) {
+            po6.j(String.valueOf(i));
+            return 0;
+        }
+        int i3 = this.c;
+        byte[] bArr = this.a;
+        if (i3 > 0) {
+            int i4 = 8 - i3;
+            int min = Math.min(i, i4);
+            int i5 = i4 - min;
+            int i6 = (e38.d4 >> (8 - min)) << i5;
+            int i7 = this.b;
+            int i8 = (bArr[i7] & i6) >> i5;
+            i -= min;
+            int i9 = this.c + min;
+            this.c = i9;
+            if (i9 == 8) {
+                this.c = 0;
+                this.b = i7 + 1;
             }
-            if (jm0Var != null && !jm0Var.a.isEmpty()) {
-                ArrayList arrayList = new ArrayList();
-                for (int i3 = 0; i3 < jm0Var.a.size(); i3++) {
-                    arrayList.add(Long.valueOf(((TL_account.TL_contactBirthday) jm0Var.a.get(i3)).contact_id));
-                }
-                km0Var = this;
-                try {
-                    qs7.a0(i).a.b(new g27((Object) km0Var, i, (Object) arrayList, (Object) jm0Var, (byte) 6));
-                } catch (Exception e4) {
-                    e = e4;
-                    exc = e;
-                    rk4.g(exc, true);
-                    km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                }
-                km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+            i2 = i8;
+        }
+        if (i <= 0) {
+            return i2;
+        }
+        while (i >= 8) {
+            int i10 = this.b;
+            i2 = (i2 << 8) | (bArr[i10] & 255);
+            this.b = i10 + 1;
+            i -= 8;
+        }
+        if (i <= 0) {
+            return i2;
+        }
+        int i11 = 8 - i;
+        int i12 = (i2 << i) | ((bArr[this.b] & ((e38.d4 >> i11) << i11)) >> i11);
+        this.c += i;
+        return i12;
+    }
+
+    public final void e(int i) {
+        if (i == 0) {
+            g();
+            return;
+        }
+        if (i == 1) {
+            this.b += 8;
+            return;
+        }
+        if (i == 2) {
+            this.b += (int) g();
+        } else if (i == 5) {
+            this.b += 4;
+        } else {
+            po6.o(ayb.i(i, "wire type "));
+        }
+    }
+
+    public final String f() {
+        int g = (int) g();
+        String str = new String(this.a, this.b, g, StandardCharsets.UTF_8);
+        this.b += g;
+        return str;
+    }
+
+    public final long g() {
+        int i = 0;
+        long j = 0;
+        while (true) {
+            int i2 = this.b;
+            if (i2 >= this.c) {
+                po6.o("truncated varint");
+                return 0L;
             }
-        }
-        km0Var = this;
-        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-    }
-
-    public static km0 a(int i) {
-        km0 km0Var;
-        km0 km0Var2 = f[i];
-        if (km0Var2 != null) {
-            return km0Var2;
-        }
-        synchronized (g[i]) {
-            km0Var = f[i];
-            if (km0Var == null) {
-                km0[] km0VarArr = f;
-                km0 km0Var3 = new km0(i);
-                km0VarArr[i] = km0Var3;
-                km0Var = km0Var3;
+            this.b = i2 + 1;
+            j |= (r5 & Byte.MAX_VALUE) << i;
+            if ((this.a[i2] & 128) == 0) {
+                return j;
             }
+            i += 7;
         }
-        return km0Var;
     }
 
-    public static boolean d(TLRPC.UserFull userFull) {
-        return (userFull == null || !e(userFull.birthday) || lvc.c(userFull)) ? false : true;
-    }
-
-    public static boolean e(TL_account.TL_birthday tL_birthday) {
-        if (tL_birthday == null) {
-            return false;
-        }
-        Calendar calendar = Calendar.getInstance();
-        return tL_birthday.day == calendar.get(5) && tL_birthday.month == calendar.get(2) + 1;
-    }
-
-    public final im0 b() {
-        im0 im0Var = this.c;
-        if (im0Var == null || this.d.contains(im0Var.a)) {
-            return null;
-        }
-        return this.c;
-    }
-
-    public final boolean c(long j) {
-        im0 im0Var = this.c;
-        if (im0Var != null && im0Var.a(j)) {
-            return true;
-        }
-        TLRPC.UserFull c2 = cq7.w1(this.a).c2(j);
-        return (c2 == null || !e(c2.birthday) || lvc.c(c2)) ? false : true;
+    public km0(byte[] bArr) {
+        this.a = bArr;
     }
 }

@@ -1,55 +1,132 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bh2 implements Runnable {
-    public final /* synthetic */ dh2 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bh2 extends zn1 {
+    public StaticLayout B0;
+    public int C0;
+    public final RectF D0;
 
-    public bh2(dh2 dh2Var) {
-        this.a = dh2Var;
+    public bh2(krd krdVar, Context context, boolean z) {
+        super(krdVar, context, z);
+        this.D0 = new RectF();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        dh2 dh2Var = this.a;
-        jv6 jv6Var = dh2Var.P;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i2 = 0;
-        boolean z = false;
-        while (i2 < jv6Var.m()) {
-            long j = jv6Var.j(i2);
-            if (uptimeMillis - ((TLRPC.GroupCallParticipant) jv6Var.f(j)).lastSpeakTime >= 500) {
-                jv6Var.l(j);
-                k5 k5Var = dh2Var.C;
-                if (j > 0) {
-                    TLRPC.User b2 = cq7.w1(k5Var.a).b2(Long.valueOf(j));
-                    StringBuilder o = k09.o(j, "remove from speaking ", " ");
-                    o.append(b2 != null ? b2.first_name : null);
-                    Log.d("GroupCall", o.toString());
-                    i = i2;
-                } else {
-                    cq7 w1 = cq7.w1(k5Var.a);
-                    i = i2;
-                    TLRPC.Chat O0 = w1.O0(Long.valueOf(-j));
-                    StringBuilder o2 = k09.o(j, "remove from speaking ", " ");
-                    o2.append(O0 != null ? O0.title : null);
-                    Log.d("GroupCall", o2.toString());
-                }
-                i2 = i - 1;
-                z = true;
+    public static CharSequence j0(CharSequence charSequence, TextPaint textPaint) {
+        if (charSequence instanceof Spannable) {
+            Spannable spannable = (Spannable) charSequence;
+            for (m24 m24Var : (m24[]) spannable.getSpans(0, spannable.length(), m24.class)) {
+                spannable.removeSpan(m24Var);
             }
-            i2++;
         }
-        if (jv6Var.m() > 0) {
-            cn.h3(dh2Var.Q, 550L);
+        return p24.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
+    }
+
+    @Override // zn1
+    public final StaticLayout A(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.B0 = null;
+        this.C0 = 0;
+        if (!this.i0) {
+            return super.A(i, textPaint, charSequence);
         }
-        if (z) {
-            v28.f(dh2Var.C.a).k(v28.z2, Long.valueOf(dh2Var.c), Long.valueOf(dh2Var.b.id), Boolean.FALSE);
+        CharSequence j0 = j0(charSequence, textPaint);
+        StaticLayout staticLayout = new StaticLayout(p24.n(an.X2(qo6.M0(2131743815, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        this.B0 = staticLayout;
+        this.C0 = an.M(12.0f) + staticLayout.getHeight();
+        return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    }
+
+    @Override // zn1
+    public final void C(Canvas canvas) {
+        if (this.B0 == null) {
+            return;
         }
+        canvas.save();
+        canvas.translate((getLayoutWidth() - this.B0.getWidth()) / 2, getTextY() - this.C0);
+        this.B0.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // zn1
+    public final RectF K(int i) {
+        if (this.B0 == null) {
+            return null;
+        }
+        float measuredWidth = getMeasuredWidth() / 2;
+        float textWidth = (measuredWidth - (getTextWidth() / 2.0f)) - an.M(17.0f);
+        float f = i;
+        float textWidth2 = (getTextWidth() / 2.0f) + measuredWidth + an.M(17.0f);
+        float M = an.M(28.0f) + getTextHeight() + i + this.C0;
+        RectF rectF = this.D0;
+        rectF.set(textWidth, f, textWidth2, M);
+        return rectF;
+    }
+
+    @Override // zn1
+    public final int O(int i) {
+        if (this.i0) {
+            return Math.min(i - an.M(this.L ? 28.0f : 82.0f), an.M(272.0f));
+        }
+        return i;
+    }
+
+    @Override // zn1
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override // zn1
+    public int getCardExtraHeight() {
+        if (this.B0 == null) {
+            return 0;
+        }
+        return an.M(24.0f) + this.C0;
+    }
+
+    @Override // zn1, rw5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override // zn1
+    public nh7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // zn1
+    public xd2 getItemType() {
+        return xd2.O;
+    }
+
+    @Override // zn1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // zn1, rw5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // zn1
+    public TextPaint getTextLayoutPaint() {
+        return this.i0 ? (TextPaint) Q("paintChatActionText3") : super.getTextLayoutPaint();
+    }
+
+    @Override // zn1
+    public int getTextTopOffset() {
+        if (this.B0 == null) {
+            return 0;
+        }
+        return an.M(11.0f) + this.C0;
     }
 }

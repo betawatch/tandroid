@@ -1,90 +1,53 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class tm2 implements w3d {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ View c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class tm2 {
+    public final HashMap a = new HashMap();
+    public final HashMap b;
 
-    public /* synthetic */ tm2(View view, byte b) {
-        this.a = b;
-        this.c = view;
+    public tm2(HashMap hashMap) {
+        this.b = hashMap;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            vf6 vf6Var = (vf6) entry.getValue();
+            List list = (List) this.a.get(vf6Var);
+            if (list == null) {
+                list = new ArrayList();
+                this.a.put(vf6Var, list);
+            }
+            list.add((um2) entry.getKey());
+        }
     }
 
-    @Override // w3d
-    public final void a(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                j89 j89Var = (j89) this.c;
-                ProfileActivity profileActivity = j89Var.n;
-                int k = profileActivity.r0.H0.k(i);
-                j89Var.a(this.b != k);
-                this.b = k;
-                if (profileActivity.u0 != null) {
-                    if (!profileActivity.W0.y()) {
-                        j89Var.c();
-                        break;
-                    } else {
-                        cn.h3(new s69(j89Var, (byte) 2), 500L);
-                        break;
+    public static void a(List list, fg6 fg6Var, vf6 vf6Var, Object obj) {
+        if (list != null) {
+            for (int size = list.size() - 1; size >= 0; size--) {
+                um2 um2Var = (um2) list.get(size);
+                Method method = um2Var.b;
+                try {
+                    byte b = um2Var.a;
+                    if (b == 0) {
+                        method.invoke(obj, null);
+                    } else if (b == 1) {
+                        method.invoke(obj, fg6Var);
+                    } else if (b == 2) {
+                        method.invoke(obj, fg6Var, vf6Var);
                     }
+                } catch (IllegalAccessException e) {
+                    zwd.j(e);
+                    return;
+                } catch (InvocationTargetException e2) {
+                    zwd.h("Failed to call observer method", e2.getCause());
+                    return;
                 }
-                break;
-        }
-    }
-
-    @Override // w3d
-    public final void b(float f, int i, int i2) {
-        ia5 ia5Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((q99) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    break;
-                }
-                break;
-            default:
-                ia5Var = ((e) ((j89) view).n).glassEngine;
-                ia5Var.g();
-                break;
-        }
-    }
-
-    @Override // w3d
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                break;
-        }
-    }
-
-    public final void d() {
-        q99 q99Var = (q99) this.c;
-        if (q99Var.A0 != null) {
-            int currentItem = q99Var.getCurrentItem();
-            int k = q99Var.A0.k(currentItem) + q99Var.A0.j();
-            if (currentItem != k) {
-                q99Var.x(k, false);
             }
         }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
     }
 }

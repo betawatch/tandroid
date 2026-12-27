@@ -1,13 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class jf2 extends jmc {
-    public final /* synthetic */ kf2 Y;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jf2(kf2 kf2Var, dg2 dg2Var, gga ggaVar) {
-        super(dg2Var, ggaVar);
-        this.Y = kf2Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jf2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wf2 b;
+
+    public /* synthetic */ jf2(wf2 wf2Var, byte b) {
+        this.a = b;
+        this.b = wf2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean I2;
+        switch (this.a) {
+            case 0:
+                pf2 pf2Var = this.b.rb;
+                if (pf2Var != null) {
+                    pf2Var.r();
+                    break;
+                }
+                break;
+            default:
+                wf2 wf2Var = this.b;
+                jf2 jf2Var = wf2Var.Vb;
+                vh7 vh7Var = wf2Var.W5;
+                if (vh7Var != null && (I2 = wf2Var.I2(vh7Var)) != wf2Var.n3) {
+                    wf2Var.n3 = I2;
+                    if (I2) {
+                        vh7 vh7Var2 = wf2Var.W5;
+                        wf2Var.W5 = null;
+                        wf2Var.M3(vh7Var2, wf2Var.N, wf2Var.I, wf2Var.H, wf2Var.J);
+                    } else {
+                        an.i3(jf2Var, 1000L);
+                        wf2Var.Eb = true;
+                        int M = wf2Var.j7 - an.M(91.0f);
+                        wf2Var.k3 = new StaticLayout(TextUtils.ellipsize(qo6.M0(2131753919, null), ord.B2, M, TextUtils.TruncateAt.END), ord.B2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    }
+                }
+                if (!wf2Var.n3) {
+                    RectF rectF = wf2Var.i4;
+                    wf2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
+                    if (wf2Var.Eb) {
+                        an.i3(jf2Var, 1000L);
+                        break;
+                    }
+                } else {
+                    wf2Var.invalidate();
+                    wf2Var.Eb = false;
+                    break;
+                }
+                break;
+        }
     }
 }

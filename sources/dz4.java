@@ -1,26 +1,36 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dz4 implements cz4 {
-    public final int a;
-    public final /* synthetic */ fz4 b;
+public final class dz4 implements Parcelable {
+    public static final Parcelable.Creator<dz4> CREATOR = new a61((byte) 19);
+    public ArrayList a;
+    public ArrayList b;
+    public dg0[] c;
+    public int d;
+    public String e;
+    public ArrayList f;
+    public ArrayList h;
+    public ArrayList n;
 
-    public dz4(fz4 fz4Var, int i) {
-        this.b = fz4Var;
-        this.a = i;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // cz4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        fz4 fz4Var = this.b;
-        cy4 cy4Var = fz4Var.z;
-        int i = this.a;
-        if (cy4Var == null || i >= 0 || !cy4Var.l().T(-1, 0)) {
-            return fz4Var.U(arrayList, arrayList2, i, 1);
-        }
-        return false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeTypedArray(this.c, i);
+        parcel.writeInt(this.d);
+        parcel.writeString(this.e);
+        parcel.writeStringList(this.f);
+        parcel.writeTypedList(this.h);
+        parcel.writeTypedList(this.n);
     }
 }

@@ -1,25 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yu4 extends ImageButton {
-    public final /* synthetic */ dv4 a;
+public final class yu4 {
+    public final LinearLayout a;
+    public final int b;
+    public final int c;
+    public final Context d;
+    public final /* synthetic */ zu4 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yu4(dv4 dv4Var, Context context) {
-        super(context);
-        this.a = dv4Var;
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public yu4(zu4 zu4Var, Context context, int i) {
+        this.e = zu4Var;
+        this.d = context;
+        this.b = i;
+        int M = an.M(18.0f);
+        this.c = M;
+        bv4 bv4Var = zu4Var.Q;
+        nu4 nu4Var = bv4.p;
+        LinearLayout b = bv4Var.b(context, null, true, false, false);
+        b.setPadding(M, 0, M, 0);
+        this.a = b;
     }
 }

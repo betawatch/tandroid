@@ -1,49 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class deb implements vwc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ vwc c;
-    public final /* synthetic */ cxc d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 
-    public /* synthetic */ deb(cxc cxcVar, boolean[] zArr, vwc vwcVar) {
-        this.d = cxcVar;
-        this.b = zArr;
-        this.c = vwcVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class deb extends cu2 {
+    public final z71 c;
+    public final Paint d;
+    private final Path e;
+    public final long f;
+    public float h;
+
+    public deb(z71 z71Var, int i) {
+        super(z71Var);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Path path = new Path();
+        this.e = path;
+        this.f = System.currentTimeMillis();
+        this.h = 1.0f;
+        this.c = z71Var;
+        ((Paint) this.b).setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(i);
+        path.rewind();
+        path.moveTo(-an.O(2.91f), an.O(1.08f));
+        path.lineTo(0.0f, -an.O(1.08f));
+        path.lineTo(an.O(2.91f), an.O(1.08f));
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        cxc cxcVar = this.d;
-        vwc vwcVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                if (cxcVar != null) {
-                    cxcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                vwcVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                break;
-            default:
-                zArr[0] = true;
-                vwcVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                if (cxcVar != null) {
-                    cxcVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = (Paint) this.b;
+        paint.setAlpha((int) (this.h * 255.0f));
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
+        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
+        Paint paint2 = this.d;
+        int alpha = paint2.getAlpha();
+        paint2.setAlpha((int) (alpha * this.h));
+        paint2.setStrokeWidth(an.O(1.33f));
+        canvas.save();
+        de9.m(xr1.e(1.166f, 2.0f, an.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
+        int i = 0;
+        while (i < 4) {
+            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
+            paint2.setAlpha((int) (f * 255.0f * this.h));
+            canvas.save();
+            float V1 = an.V1(0.5f, 1.0f, f);
+            canvas.scale(V1, V1);
+            canvas.drawPath(this.e, paint2);
+            canvas.restore();
+            canvas.translate(0.0f, an.O(3.3260002f) * f);
+            i++;
+        }
+        canvas.restore();
+        paint2.setAlpha(alpha);
+        z71 z71Var = this.c;
+        if (z71Var != null) {
+            z71Var.invalidate();
         }
     }
 
-    public /* synthetic */ deb(boolean[] zArr, vwc vwcVar, cxc cxcVar) {
-        this.b = zArr;
-        this.c = vwcVar;
-        this.d = cxcVar;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(18.0f);
+    }
+
+    @Override // cu2, android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i / 255.0f;
     }
 }

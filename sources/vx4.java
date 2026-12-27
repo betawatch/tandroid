@@ -1,72 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.Build;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class vx4 extends d81 implements fg4 {
-    public final ep0 p0;
-    public final z6c q0;
-    public boolean r0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class vx4 {
+    public final /* synthetic */ yx4 a;
 
-    public vx4(Context context, z6c z6cVar) {
-        super(z6cVar, context, true);
-        this.p0 = new ep0(0, this, k93.h, 320L, true);
-        this.q0 = z6cVar;
-        f();
-        setOutlineProvider(s3d.b);
+    public vx4(yx4 yx4Var) {
+        this.a = yx4Var;
     }
 
-    public final int m(int i) {
-        z6c z6cVar = this.q0;
-        return z6cVar != null ? z6cVar.h(i) : d7c.v0(null, i, false);
-    }
-
-    @Override // d81, w6c
-    public final void updateColors() {
-        super.updateColors();
-        ep0 ep0Var = this.p0;
-        if (ep0Var == null || !this.r0) {
-            return;
-        }
-        try {
-            float f = ep0Var.e;
-            int f2 = mr2.f(f, m(d7c.X5), m(d7c.xi));
-            Drawable background = getBackground();
-            if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
-                ((ShapeDrawable) background).getPaint().setColor(f2);
-                background.invalidateSelf();
-            }
-            setTextColor(mr2.f(f, m(d7c.k7), m(d7c.Bi)));
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override // fg4
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        this.r0 = true;
-        z6c z6cVar = this.q0;
-        boolean a = z6cVar != null ? z6cVar.a() : d7c.I.o();
-        float f3 = this.p0.e;
-        setElevation((1.0f - f3) * cn.M(1.0f));
-        setColor(mr2.f(f3, m(d7c.X5), m(d7c.xi)));
-        setTextColor(mr2.f(f3, m(d7c.k7), m(d7c.Bi)));
-        if (Build.VERSION.SDK_INT >= 28) {
-            if (a) {
-                setOutlineAmbientShadowColor(553648127);
-                setOutlineSpotShadowColor(553648127);
-            } else {
-                setOutlineAmbientShadowColor(1610612736);
-                setOutlineSpotShadowColor(1610612736);
-            }
-        }
-    }
-
-    @Override // fg4
-    public final void u0(float f, int i) {
+    public final void a() {
+        yx4 yx4Var = this.a;
+        yx4Var.k0.f();
+        xof.b(yx4Var);
+        Bundle bundle = yx4Var.b;
+        yx4Var.k0.g(bundle != null ? bundle.getBundle("registryState") : null);
     }
 }

@@ -1,98 +1,97 @@
 // default package
 
-import java.util.Hashtable;
-import java.util.StringTokenizer;
+import android.app.Activity;
+import android.app.Application;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class hg4 {
-    public static final Hashtable b;
-    public static final Object[] c;
-    public static /* synthetic */ Class d;
-    public final ClassLoader a;
+public final class hg4 implements Application.ActivityLifecycleCallbacks {
+    public final ArrayDeque a = new ArrayDeque(10);
 
-    static {
-        Hashtable hashtable = new Hashtable();
-        b = hashtable;
-        hashtable.put("void", Void.TYPE);
-        hashtable.put("boolean", Boolean.TYPE);
-        hashtable.put("byte", Byte.TYPE);
-        hashtable.put("char", Character.TYPE);
-        hashtable.put("short", Short.TYPE);
-        hashtable.put("int", Integer.TYPE);
-        hashtable.put("long", Long.TYPE);
-        hashtable.put("float", Float.TYPE);
-        hashtable.put("double", Double.TYPE);
-        c = new Object[0];
-    }
-
-    public hg4(Class cls, String str) {
-        this.a = cls.getClassLoader();
-    }
-
-    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
-    public static Class a(ClassLoader classLoader, String str) {
-        if (str.equals("*")) {
-            return null;
-        }
-        Class cls = (Class) b.get(str);
-        if (cls != null) {
-            return cls;
-        }
+    public final void a(Intent intent) {
+        ArrayDeque arrayDeque = this.a;
+        Bundle bundle = null;
         try {
-            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
-        } catch (ClassNotFoundException unused) {
-            Class<ClassNotFoundException> cls2 = d;
-            if (cls2 == null) {
-                cls2 = ClassNotFoundException.class;
-                d = cls2;
+            Bundle extras = intent.getExtras();
+            if (extras != null) {
+                String string = extras.getString("google.message_id");
+                if (string == null) {
+                    string = extras.getString("message_id");
+                }
+                if (!TextUtils.isEmpty(string)) {
+                    if (arrayDeque.contains(string)) {
+                        return;
+                    } else {
+                        arrayDeque.add(string);
+                    }
+                }
+                bundle = extras.getBundle("gcm.n.analytics_data");
             }
-            return cls2;
+        } catch (RuntimeException e) {
+            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
+        }
+        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
+            if (bundle != null) {
+                if ("1".equals(bundle.getString("google.c.a.tc"))) {
+                    if (yq4.c().b(kl.class) != null) {
+                        zwd.f();
+                        return;
+                    } else {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
+                        }
+                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
+                    }
+                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
+                }
+            }
+            m1h.c("_no", bundle);
         }
     }
 
-    public static qqa b(sp4 sp4Var, Object obj, Object obj2) {
-        return new qqa(sp4Var, obj, obj2, c);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        Intent intent = activity.getIntent();
+        if (intent == null) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT <= 25) {
+            new Handler(Looper.getMainLooper()).post(new e34(this, intent, (byte) 16));
+        } else {
+            a(intent);
+        }
     }
 
-    public static qqa c(sp4 sp4Var, Object obj, Object obj2, Object obj3) {
-        return new qqa(sp4Var, obj, obj2, new Object[]{obj3});
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
     }
 
-    public final la d(String str, String str2, String str3, String str4, String str5) {
-        ClassLoader classLoader = this.a;
-        Class a = a(classLoader, str2);
-        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
-        int countTokens = stringTokenizer.countTokens();
-        Class[] clsArr = new Class[countTokens];
-        for (int i = 0; i < countTokens; i++) {
-            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
-        }
-        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
-        int countTokens2 = stringTokenizer2.countTokens();
-        String[] strArr = new String[countTokens2];
-        for (int i2 = 0; i2 < countTokens2; i2++) {
-            strArr[i2] = stringTokenizer2.nextToken();
-        }
-        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
-        int countTokens3 = stringTokenizer3.countTokens();
-        Class[] clsArr2 = new Class[countTokens3];
-        for (int i3 = 0; i3 < countTokens3; i3++) {
-            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
-        }
-        Class a2 = a(classLoader, str5);
-        la laVar = new la((byte) 2);
-        laVar.b = 1;
-        laVar.c = str;
-        laVar.e = a;
-        laVar.g = clsArr;
-        laVar.h = a2;
-        return laVar;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
     }
 
-    public final sp4 e(la laVar) {
-        sp4 sp4Var = new sp4((byte) 12, false);
-        sp4Var.b = laVar;
-        return sp4Var;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

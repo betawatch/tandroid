@@ -1,33 +1,36 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hsd extends dsd {
-    public final /* synthetic */ TaskCompletionSource h;
-    public final /* synthetic */ dsd n;
-    public final /* synthetic */ sqd r;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hsd implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jsd b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hsd(sqd sqdVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, dsd dsdVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = dsdVar;
-        this.r = sqdVar;
+    public /* synthetic */ hsd(jsd jsdVar, byte b) {
+        this.a = b;
+        this.b = jsdVar;
     }
 
-    @Override // dsd
-    public final void b() {
-        synchronized (this.r.f) {
-            sqd sqdVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            sqdVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new f5b(sqdVar, taskCompletionSource, (byte) 10));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
-            }
-            sqd.b(this.r, this.n);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jsd jsdVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jsdVar.a.setStyleMorphProgress(floatValue);
+                jsdVar.x = floatValue;
+                jsdVar.requestLayout();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jsdVar.s = floatValue2;
+                jsdVar.x = floatValue2;
+                jsdVar.requestLayout();
+                jsdVar.invalidate();
+                break;
         }
     }
 }

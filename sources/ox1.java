@@ -1,58 +1,20 @@
 // default package
 
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ox1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ux1 b;
+public final class ox1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ zu7 a;
 
-    public /* synthetic */ ox1(ux1 ux1Var, byte b) {
-        this.a = b;
-        this.b = ux1Var;
+    public ox1(zu7 zu7Var) {
+        this.a = zu7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        dx5 dx5Var;
-        dx5 dx5Var2;
-        byte b = this.a;
-        ux1 ux1Var = this.b;
-        switch (b) {
-            case 0:
-                wx1 wx1Var = ux1Var.B;
-                ux1Var.e = new SparseIntArray();
-                if (ux1Var.a.isEmpty()) {
-                    ux1Var.n = true;
-                    ux1Var.n();
-                    ux1Var.o();
-                }
-                qg7 qg7Var = (qg7) wx1Var.getThemedDrawable("drawableMsgOut");
-                ux1Var.o = qg7Var;
-                dx5Var = ((e) wx1Var).parentLayout;
-                qg7Var.J = dx5Var.getMessageDrawableOutStart();
-                qg7 qg7Var2 = (qg7) wx1Var.getThemedDrawable("drawableMsgOutMedia");
-                ux1Var.p = qg7Var2;
-                dx5Var2 = ((e) wx1Var).parentLayout;
-                qg7Var2.J = dx5Var2.getMessageDrawableOutMediaStart();
-                ux1Var.o.K = 0.0f;
-                ux1Var.p.K = 0.0f;
-                wx1Var.rd();
-                ux1Var.v(0.0f);
-                break;
-            default:
-                ux1Var.o.J = null;
-                ux1Var.p.J = null;
-                ux1Var.e = null;
-                if (ux1Var.n) {
-                    ux1Var.n = false;
-                    ux1Var.a.clear();
-                    ux1Var.b.clear();
-                }
-                ux1Var.v(1.0f);
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.u(1.0f);
     }
 }

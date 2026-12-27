@@ -1,180 +1,236 @@
 // default package
 
-import android.net.Uri;
-import android.os.Looper;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import androidx.media3.decoder.ffmpeg.FfmpegLibrary;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class nj0 {
-    public final ArrayList a = new ArrayList(1);
-    public final HashSet b = new HashSet(1);
-    public final lr c = new lr((Object) new CopyOnWriteArrayList(), 0, (Object) null, (byte) 10);
-    public final gy3 d = new gy3(new CopyOnWriteArrayList(), 0, null);
-    public Looper e;
-    public lbc f;
-    public jw8 g;
-    public wf3 h;
+public abstract class nj0 implements hx8 {
+    public boolean H;
+    public boolean I;
+    public xc7 K;
+    public bj3 M;
+    public final byte b;
+    public as9 d;
+    public int e;
+    public ex8 f;
+    public y0c h;
+    public byte n;
+    public uaa r;
+    public cx4[] s;
+    public long w;
+    public long x;
+    public final Object a = new Object();
+    public final ti4 c = new ti4((byte) 5, false);
+    public long y = Long.MIN_VALUE;
+    public awd J = awd.a;
+    public long L = -9223372036854775807L;
 
-    public abstract boolean a(d67 d67Var);
-
-    public final lr b(qc7 qc7Var) {
-        return new lr(this.c.d, 0, (Object) qc7Var, (byte) 10);
+    /* JADX WARN: Multi-variable type inference failed */
+    public nj0(int i) {
+        this.b = i;
     }
 
-    public abstract u67 c(qc7 qc7Var, z63 z63Var, long j);
+    public final int A(ti4 ti4Var, te3 te3Var, int i) {
+        boolean z = (i & 1) != 0;
+        uaa uaaVar = this.r;
+        uaaVar.getClass();
+        int u = uaaVar.u(ti4Var, te3Var, i);
+        if (u == -4) {
+            if (te3Var.isEndOfStream()) {
+                if (!z) {
+                    this.y = Long.MIN_VALUE;
+                }
+                return this.H ? -4 : -3;
+            }
+            long j = te3Var.e + this.w;
+            te3Var.e = j;
+            if (!z) {
+                this.y = Math.max(this.y, j);
+                return u;
+            }
+        } else if (u == -5) {
+            cx4 cx4Var = (cx4) ti4Var.c;
+            cx4Var.getClass();
+            long j2 = cx4Var.y;
+            if (j2 != Long.MAX_VALUE) {
+                bx4 a = cx4Var.a();
+                a.x = j2 + this.w;
+                ti4Var.c = new cx4(a);
+            }
+        }
+        return u;
+    }
 
-    public final void d(rc7 rc7Var) {
-        HashSet hashSet = this.b;
-        boolean isEmpty = hashSet.isEmpty();
-        hashSet.remove(rc7Var);
-        if (isEmpty || !hashSet.isEmpty()) {
+    public abstract void B(long j, long j2);
+
+    public final void C(cx4[] cx4VarArr, uaa uaaVar, long j, long j2, xc7 xc7Var) {
+        i4h.q(!this.H);
+        this.r = uaaVar;
+        this.K = xc7Var;
+        J();
+        if (this.y == Long.MIN_VALUE) {
+            this.y = j;
+        }
+        this.s = cx4VarArr;
+        this.w = j2;
+        y(cx4VarArr, j, j2, xc7Var);
+    }
+
+    public final void D(long j, boolean z, boolean z2) {
+        this.H = false;
+        this.x = j;
+        this.y = j;
+        if (!z2) {
+            z2 = F(j) != 0;
+        }
+        s(j, z, z2);
+    }
+
+    public final int F(long j) {
+        uaa uaaVar = this.r;
+        uaaVar.getClass();
+        return uaaVar.n(j - this.w);
+    }
+
+    public int G(cx4 cx4Var) {
+        String str = cx4Var.t;
+        String str2 = FfmpegLibrary.a;
+        return !vt7.m(str) ? de9.b(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? de9.b(1, 0, 0, 0) : cx4Var.X != 0 ? de9.b(2, 0, 0, 0) : e38.V1;
+    }
+
+    public int H() {
+        return 0;
+    }
+
+    public boolean I(long j) {
+        return false;
+    }
+
+    public final void J() {
+        xc7 xc7Var;
+        if (this.J.p() || (xc7Var = this.K) == null) {
+            this.L = -9223372036854775807L;
             return;
         }
-        e();
-    }
-
-    public final void f(rc7 rc7Var) {
-        this.e.getClass();
-        HashSet hashSet = this.b;
-        boolean isEmpty = hashSet.isEmpty();
-        hashSet.add(rc7Var);
-        if (isEmpty) {
-            g();
+        int b = this.J.b(xc7Var.a);
+        if (b == -1) {
+            this.L = -9223372036854775807L;
+            return;
+        }
+        this.L = this.J.f(b, new xvd(), false).d;
+        int i = xc7Var.b;
+        if (i != -1) {
+            this.L = ha.c.a(i).e[xc7Var.c];
+            return;
+        }
+        int i2 = xc7Var.e;
+        if (i2 != -1) {
+            ha.c.a(i2).getClass();
+            this.L = 0L;
         }
     }
 
-    public lbc h() {
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0028  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x002a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final cd4 e(Throwable th, cx4 cx4Var, boolean z, int i) {
+        int i2;
+        if (cx4Var != null && !this.I) {
+            this.I = true;
+            try {
+                i2 = G(cx4Var) & 7;
+            } catch (cd4 unused) {
+            } finally {
+                this.I = false;
+            }
+            return new cd4(1, th, i, i(), this.e, cx4Var, cx4Var != null ? 4 : i2, this.K, z);
+        }
+        i2 = 4;
+        return new cd4(1, th, i, i(), this.e, cx4Var, cx4Var != null ? 4 : i2, this.K, z);
+    }
+
+    public long g(long j, long j2) {
+        if (this.n == 1) {
+            return (m() || l()) ? 1000000L : 10000L;
+        }
+        return 10000L;
+    }
+
+    public a07 h() {
         return null;
     }
 
-    public abstract d67 i();
+    public String i() {
+        return "FfmpegAudioRenderer";
+    }
 
-    public boolean j() {
+    public final boolean j() {
+        return this.y == Long.MIN_VALUE;
+    }
+
+    public boolean l() {
+        return j();
+    }
+
+    public boolean m() {
         return true;
     }
 
-    public final void l(rc7 rc7Var, jw8 jw8Var, wf3 wf3Var) {
-        Looper myLooper = Looper.myLooper();
-        Looper looper = this.e;
-        tjf.f(looper == null || looper == myLooper);
-        this.g = jw8Var;
-        this.h = wf3Var;
-        lbc lbcVar = this.f;
-        this.a.add(rc7Var);
-        if (this.e == null) {
-            this.e = myLooper;
-            this.b.add(rc7Var);
-            wf3Var.getClass();
-            m(wf3Var);
-            return;
+    public final boolean n() {
+        if (j()) {
+            return this.H;
         }
-        if (lbcVar != null) {
-            f(rc7Var);
-            rc7Var.a(this, lbcVar);
+        uaa uaaVar = this.r;
+        uaaVar.getClass();
+        return uaaVar.j();
+    }
+
+    public final void u() {
+        bj3 bj3Var;
+        synchronized (this.a) {
+            bj3Var = this.M;
+        }
+        if (bj3Var != null) {
+            bj3Var.g.getClass();
         }
     }
 
-    public abstract void m(kmc kmcVar);
-
-    public final void n(lbc lbcVar) {
-        this.f = lbcVar;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((rc7) obj).a(this, lbcVar);
-        }
+    public void f() {
     }
 
-    public void o(u67 u67Var) {
-        dt5 dt5Var = (dt5) u67Var;
-        dt5Var.b.e.remove(dt5Var);
-        for (cu5 cu5Var : dt5Var.N) {
-            if (cu5Var.X) {
-                for (bu5 bu5Var : cu5Var.P) {
-                    bu5Var.l();
-                    dy3 dy3Var = bu5Var.h;
-                    if (dy3Var != null) {
-                        dy3Var.c(bu5Var.e);
-                        bu5Var.h = null;
-                        bu5Var.g = null;
-                    }
-                }
-            }
-            at5 at5Var = cu5Var.d;
-            int m = at5Var.s.m();
-            fh3 fh3Var = at5Var.g;
-            Uri b = at5Var.e[m].b();
-            eh3 eh3Var = (eh3) fh3Var.d.get(b);
-            if (eh3Var != null) {
-                HashMap hashMap = eh3Var.b;
-                tjf.q(hashMap.containsKey(b));
-                dh3 dh3Var = (dh3) hashMap.get(b);
-                dh3Var.getClass();
-                dh3Var.x = false;
-            }
-            at5Var.o = null;
-            cu5Var.s.l0(cu5Var);
-            cu5Var.L.removeCallbacksAndMessages(null);
-            cu5Var.b0 = true;
-            cu5Var.M.clear();
-        }
-        dt5Var.K = null;
+    public void p() {
     }
 
-    public final void p(rc7 rc7Var) {
-        ArrayList arrayList = this.a;
-        arrayList.remove(rc7Var);
-        if (!arrayList.isEmpty()) {
-            d(rc7Var);
-            return;
-        }
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.b.clear();
-        q();
+    public void t() {
     }
 
-    public abstract void q();
-
-    public final void r(hy3 hy3Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = this.d.c;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            fy3 fy3Var = (fy3) it.next();
-            if (fy3Var.b == hy3Var) {
-                copyOnWriteArrayList.remove(fy3Var);
-            }
-        }
+    public void v() {
     }
 
-    public final void s(uc7 uc7Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.c.d;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            tc7 tc7Var = (tc7) it.next();
-            if (tc7Var.b == uc7Var) {
-                copyOnWriteArrayList.remove(tc7Var);
-            }
-        }
+    public void w() {
     }
 
-    public abstract void t(d67 d67Var);
-
-    public void e() {
+    public void x() {
     }
 
-    public void g() {
+    public void z() {
     }
 
-    public void k() {
+    public void E(float f, float f2) {
+    }
+
+    @Override // hx8
+    public void d(int i, Object obj) {
+    }
+
+    public void r(boolean z, boolean z2) {
+    }
+
+    public void s(long j, boolean z, boolean z2) {
+    }
+
+    public void y(cx4[] cx4VarArr, long j, long j2, xc7 xc7Var) {
     }
 }

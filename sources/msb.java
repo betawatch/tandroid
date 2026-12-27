@@ -1,42 +1,44 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
 import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class msb extends vsb {
-    public final /* synthetic */ ssb Q;
+public final class msb extends FrameLayout {
+    public final TL_stories.MediaArea a;
+    public final oq6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public msb(ssb ssbVar, Context context, z6c z6cVar, jsb jsbVar) {
-        super(context, z6cVar, jsbVar);
-        this.Q = ssbVar;
+    public msb(Context context, oq6 oq6Var, TL_stories.MediaArea mediaArea) {
+        super(context);
+        this.a = mediaArea;
+        this.b = oq6Var;
+        addView(oq6Var);
     }
 
-    @Override // vsb
-    public final void setContainerHeight(float f) {
-        super.setContainerHeight(f);
-        ssb ssbVar = this.Q;
-        rh5 rh5Var = ssbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = ssbVar.e;
-        rh5Var.setTranslationY((Math.min(cn.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ssb ssbVar = this.Q;
-        rh5 rh5Var = ssbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = ssbVar.e;
-        rh5Var.setTranslationY((Math.min(cn.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        oq6 oq6Var = this.b;
+        oq6Var.measure(i, i2);
+        int measuredWidth = (oq6Var.getMeasuredWidth() - oq6Var.getPaddingLeft()) - oq6Var.getPaddingRight();
+        int measuredHeight = (oq6Var.getMeasuredHeight() - oq6Var.getPaddingTop()) - oq6Var.getPaddingBottom();
+        float f = measuredWidth;
+        float f2 = f / 2.0f;
+        oq6Var.setPivotX(oq6Var.getPaddingLeft() + f2);
+        float f3 = measuredHeight;
+        float f4 = f3 / 2.0f;
+        oq6Var.setPivotY(oq6Var.getPaddingTop() + f4);
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f5 = size;
+        float f6 = size2;
+        float min = Math.min(f5 / f, f6 / f3);
+        oq6Var.setTranslationX((f5 / 2.0f) - (f2 + oq6Var.getPaddingLeft()));
+        oq6Var.setTranslationY((f6 / 2.0f) - (f4 + oq6Var.getPaddingTop()));
+        oq6Var.setScaleX(min);
+        oq6Var.setScaleY(min);
     }
 }

@@ -1,29 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ey5 implements at7 {
-    public final String a;
-
-    public ey5(String str) {
-        this.a = str;
+public final class ey5 extends sb5 {
+    @Override // aj0
+    public final ig4[] f() {
+        return vqf.c;
     }
 
-    @Override // at7
-    public final gx4 a() {
-        return null;
+    @Override // aj0
+    public final boolean p() {
+        return true;
     }
 
-    @Override // at7
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return this.a;
-    }
-
-    @Override // at7
-    public void b(j67 j67Var) {
+    @Override // aj0
+    public final boolean x() {
+        return true;
     }
 }

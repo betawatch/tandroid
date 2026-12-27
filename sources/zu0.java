@@ -1,209 +1,436 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import java.io.File;
-import org.json.JSONObject;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zu0 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
-
-    public /* synthetic */ zu0(ef efVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, z6c z6cVar, ww0 ww0Var, o oVar) {
-        this.d = efVar;
-        this.e = context;
-        this.c = i;
-        this.b = j;
-        this.f = tL_messages_preparedInlineMessage;
-        this.h = fileArr;
-        this.n = z6cVar;
-        this.r = ww0Var;
-        this.s = oVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class zu0 implements pf2 {
+    @Override // pf2
+    public final boolean B1(ao aoVar) {
+        return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0054  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        String h;
-        xg5 xg5Var;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique;
-        byte b = this.a;
-        Object obj = this.s;
-        Object obj2 = this.r;
-        Object obj3 = this.h;
-        Object obj4 = this.n;
-        Object obj5 = this.e;
-        TLObject tLObject = this.f;
-        Object obj6 = this.d;
-        switch (b) {
-            case 0:
-                ((ef) obj6).dismiss();
-                new hv0((Context) obj5, this.c, this.b, (TLRPC.TL_messages_preparedInlineMessage) tLObject, ((File[]) obj3)[0], null, (z6c) obj4, (ww0) obj2, (o) obj).show();
-                break;
-            case 1:
-                bh5 bh5Var = (bh5) obj6;
-                TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj5;
-                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) tLObject;
-                ue5 ue5Var = (ue5) obj3;
-                String str = (String) obj4;
-                byte[] bArr = (byte[]) obj2;
-                cj2 cj2Var = (cj2) obj;
-                bh5Var.getClass();
-                try {
-                } catch (Exception e) {
-                    e = e;
-                }
-                try {
-                    JSONObject f = bh5.f(ue5Var, tonconnectpending.session, str, bArr, tonconnectrequest.body, bh5Var.f.getCurrentTime());
-                    ue5Var = ue5Var;
-                    h = null;
-                    xg5Var = new xg5(tonconnectpending, tonconnectrequest, f, str, bArr);
-                } catch (Exception e2) {
-                    e = e2;
-                    ue5Var = ue5Var;
-                    h = bh5.h("decode request", e);
-                    xg5Var = null;
-                    cn.g3(new mg(bh5Var, xg5Var, cj2Var, h, this.b, this.c, ue5Var, (byte) 1));
-                    return;
-                }
-                cn.g3(new mg(bh5Var, xg5Var, cj2Var, h, this.b, this.c, ue5Var, (byte) 1));
-            case 2:
-                k5 k5Var = (k5) obj3;
-                y86 y86Var = (y86) obj4;
-                Context context = (Context) obj5;
-                e eVar = (e) obj2;
-                TLRPC.Peer peer = (TLRPC.Peer) obj;
-                try {
-                    ((ef) obj6).dismiss();
-                } catch (Exception e3) {
-                    rk4.g(e3, true);
-                }
-                if (tLObject != null) {
-                    TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
-                    if (joinaspeers.peers.size() != 1) {
-                        a96.B1 = joinaspeers.peers;
-                        long j = this.b;
-                        a96.D1 = j;
-                        a96.C1 = SystemClock.elapsedRealtime();
-                        int i = k5Var.a;
-                        a96.E1 = i;
-                        cq7.w1(i).i4(joinaspeers.chats, false);
-                        cq7.w1(k5Var.a).p4(joinaspeers.users, false);
-                        a96.B0(context, j, joinaspeers.peers, eVar, this.c, peer, y86Var);
-                        break;
-                    } else {
-                        y86Var.a(cq7.w1(k5Var.a).n1(qh7.F1(joinaspeers.peers.get(0))), false, false, false);
-                        break;
-                    }
-                }
-                break;
-            default:
-                Context context2 = (Context) obj5;
-                z6c z6cVar = (z6c) obj4;
-                b61 b61Var = (b61) obj3;
-                Boolean bool = (Boolean) obj2;
-                t88 t88Var = (t88) obj;
-                ((cxc) obj6).a(Boolean.FALSE);
-                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
-                int i2 = this.c;
-                if (z) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    cq7.w1(i2).p4(tL_payments_uniqueStarGift.users, false);
-                    cq7.w1(i2).i4(tL_payments_uniqueStarGift.chats, false);
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
-                        if (tL_starGiftUnique == null) {
-                            zfb.v(i2, false).b0(tL_starGiftUnique);
-                            zt9.w0(i2, tL_starGiftUnique);
-                            if (!b98.p(tL_starGiftUnique)) {
-                                b98.u(context2, z6cVar, uo6.M0(b98.f(bool, 2131749512, 2131749511, 2131749511), null), bool);
-                                break;
-                            } else {
-                                long j2 = tL_starGiftUnique.getResellAmount(kl.b).b;
-                                if (j2 > 0) {
-                                    long j3 = this.b;
-                                    if (j2 != j3) {
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z6cVar, context2);
-                                        String M0 = uo6.M0(2131749477, null);
-                                        ef efVar = alertDialog$Builder.a;
-                                        efVar.V = M0;
-                                        efVar.X = cn.W2(uo6.a0(null, null, 2131749478, b98.j(tL_starGiftUnique), b98.k(j3), b98.k(j2)));
-                                        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                                        alertDialog$Builder.j(uo6.a0(null, null, 2131749479, b98.k(j2)), new tu6(t88Var, tL_starGiftUnique, (byte) 14));
-                                        alertDialog$Builder.o();
-                                        break;
-                                    }
-                                }
-                                b98.v(context2, i2, z6cVar, b61Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
-                                break;
-                            }
-                        } else {
-                            b98.v(context2, i2, z6cVar, b61Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
-                            break;
-                        }
-                    }
-                }
-                tL_starGiftUnique = null;
-                if (tL_starGiftUnique == null) {
-                }
-        }
+    @Override // pf2
+    public final boolean J() {
+        return false;
     }
 
-    public /* synthetic */ zu0(ef efVar, TLObject tLObject, k5 k5Var, y86 y86Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
-        this.d = efVar;
-        this.f = tLObject;
-        this.h = k5Var;
-        this.n = y86Var;
-        this.b = j;
-        this.e = context;
-        this.r = eVar;
-        this.c = i;
-        this.s = peer;
+    @Override // pf2
+    public final yu8 K1() {
+        return null;
     }
 
-    public /* synthetic */ zu0(bh5 bh5Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, ue5 ue5Var, String str, byte[] bArr, cj2 cj2Var, long j, int i) {
-        this.d = bh5Var;
-        this.e = tonconnectpending;
-        this.f = tonconnectrequest;
-        this.h = ue5Var;
-        this.n = str;
-        this.r = bArr;
-        this.s = cj2Var;
-        this.b = j;
-        this.c = i;
+    @Override // pf2
+    public final boolean L() {
+        return false;
     }
 
-    public /* synthetic */ zu0(cxc cxcVar, TLObject tLObject, int i, Context context, z6c z6cVar, b61 b61Var, Boolean bool, long j, t88 t88Var) {
-        this.d = cxcVar;
-        this.f = tLObject;
-        this.c = i;
-        this.e = context;
-        this.n = z6cVar;
-        this.h = b61Var;
-        this.r = bool;
-        this.b = j;
-        this.s = t88Var;
+    @Override // pf2
+    public final boolean M1(long j) {
+        return false;
+    }
+
+    @Override // pf2
+    public final int O() {
+        return 0;
+    }
+
+    @Override // pf2
+    public final boolean O0(wf2 wf2Var, q9c q9cVar) {
+        return false;
+    }
+
+    @Override // pf2
+    public final String P0(wf2 wf2Var) {
+        return null;
+    }
+
+    @Override // pf2
+    public final int Q(wf2 wf2Var) {
+        return 0;
+    }
+
+    @Override // pf2
+    public final boolean R0(wf2 wf2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean S1(vh7 vh7Var) {
+        return true;
+    }
+
+    @Override // pf2
+    public final by1 T() {
+        return null;
+    }
+
+    @Override // pf2
+    public final boolean W1(wf2 wf2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean Y1(wf2 wf2Var) {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // pf2
+    public final CharacterStyle b0(wf2 wf2Var) {
+        return null;
+    }
+
+    @Override // pf2
+    public final boolean d0() {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean h1(wf2 wf2Var, q9c q9cVar, boolean z) {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // pf2
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override // pf2
+    public final /* synthetic */ boolean j1(vh7 vh7Var) {
+        return xr1.a(vh7Var);
+    }
+
+    @Override // pf2
+    public final boolean j2(wf2 wf2Var, vh7 vh7Var) {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean k0(wf2 wf2Var, boolean z) {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean k1(wf2 wf2Var, int i) {
+        return false;
+    }
+
+    @Override // pf2
+    public final rpd l2() {
+        return null;
+    }
+
+    @Override // pf2
+    public final boolean o0(wf2 wf2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean r0(wf2 wf2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // pf2
+    public final String u(long j) {
+        return null;
+    }
+
+    @Override // pf2
+    public final boolean u0(wf2 wf2Var) {
+        return false;
+    }
+
+    @Override // pf2
+    public final int v0() {
+        return 0;
+    }
+
+    @Override // pf2
+    public final void v1(wf2 wf2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        g31.u(wf2Var.getContext(), str);
+    }
+
+    @Override // pf2
+    public final boolean x1() {
+        return false;
+    }
+
+    @Override // pf2
+    public final boolean y0(long j) {
+        return false;
+    }
+
+    @Override // pf2
+    public final void A1() {
+    }
+
+    @Override // pf2
+    public final void S0() {
+    }
+
+    @Override // pf2
+    public final void d2() {
+    }
+
+    @Override // pf2
+    public final void j() {
+    }
+
+    @Override // pf2
+    public final void k2() {
+    }
+
+    @Override // pf2
+    public final void q0() {
+    }
+
+    @Override // pf2
+    public final void r() {
+    }
+
+    @Override // pf2
+    public final void B(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void D0(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void F(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void H1(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void J1(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void L0(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void P(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void P1(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void Q0(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void R(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void T0(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void U(vh7 vh7Var) {
+    }
+
+    @Override // pf2
+    public final void W0(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void Z(int i) {
+    }
+
+    @Override // pf2
+    public final void Z0(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void e0(vh7 vh7Var) {
+    }
+
+    @Override // pf2
+    public final void e2(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void f0(String str) {
+    }
+
+    @Override // pf2
+    public final void g1(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void i0(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void m1(sh7 sh7Var) {
+    }
+
+    @Override // pf2
+    public final void m2(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void n(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void w1(wf2 wf2Var) {
+    }
+
+    @Override // pf2
+    public final void B0(wf2 wf2Var, boolean z) {
+    }
+
+    @Override // pf2
+    public final void I0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // pf2
+    public final void L1(String str, String str2) {
+    }
+
+    @Override // pf2
+    public final void V(wf2 wf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // pf2
+    public final void V1(wf2 wf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // pf2
+    public final void W(wf2 wf2Var, vc8 vc8Var) {
+    }
+
+    @Override // pf2
+    public final void g0(wf2 wf2Var, int i) {
+    }
+
+    @Override // pf2
+    public final void l0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // pf2
+    public final void l1(wf2 wf2Var, boolean z) {
+    }
+
+    @Override // pf2
+    public final void r1(wf2 wf2Var, int i) {
+    }
+
+    @Override // pf2
+    public final void t0(wf2 wf2Var, long j) {
+    }
+
+    @Override // pf2
+    public final void y1(wf2 wf2Var, ct0 ct0Var) {
+    }
+
+    @Override // pf2
+    public final void E(wf2 wf2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // pf2
+    public final void F1(wf2 wf2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // pf2
+    public final void K(wf2 wf2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // pf2
+    public final void M0(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override // pf2
+    public final void c2(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override // pf2
+    public final void f1(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override // pf2
+    public final void h2(wf2 wf2Var, boolean z, boolean z2) {
+    }
+
+    @Override // pf2
+    public final void n0(wf2 wf2Var, int i, int i2) {
+    }
+
+    @Override // pf2
+    public final void s1(wf2 wf2Var, boolean z, boolean z2) {
+    }
+
+    @Override // pf2
+    public final void w(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override // pf2
+    public final void A(wf2 wf2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // pf2
+    public final void X(wf2 wf2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // pf2
+    public final void p0(wf2 wf2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // pf2
+    public final void q(wf2 wf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // pf2
+    public final void H(wf2 wf2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // pf2
+    public final void U0(wf2 wf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // pf2
+    public final void b1(wf2 wf2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // pf2
+    public final void U1(wf2 wf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // pf2
+    public final void u1(vh7 vh7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

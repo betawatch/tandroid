@@ -1,42 +1,34 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class lha extends wh5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ xia R;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class lha extends kha {
+    public final ArrayList j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lha(xia xiaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = xiaVar;
+    public lha(dk9 dk9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(dk9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
-    @Override // go9
-    public final void u0(RecyclerView recyclerView, so9 so9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    d34 d34Var = new d34((byte) 3, recyclerView.getContext(), this);
-                    d34Var.a = i;
-                    v0(d34Var);
-                    break;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-            default:
-                try {
-                    d34 d34Var2 = new d34((byte) 5, recyclerView.getContext(), this);
-                    d34Var2.a = i;
-                    v0(d34Var2);
-                    break;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                    return;
-                }
-        }
+    @Override // pha
+    public final pha a() {
+        return new lha(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override // kha
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override // kha
+    public final dk9 i(et9 et9Var, long j) {
+        return (dk9) this.j.get((int) (j - this.d));
+    }
+
+    @Override // kha
+    public final boolean j() {
+        return true;
     }
 }

@@ -1,45 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class nt7 {
-    public final xt7 a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final nt7 e;
-    public final int f;
+    public final us4 a;
+    public final t63 b;
+    public final HashMap c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nt7(tq4 tq4Var, xt7 xt7Var, int i, int i2, int i3, nt7 nt7Var, kyc kycVar) {
-        this.a = xt7Var;
-        this.b = i;
-        xt7 xt7Var2 = xt7.h;
-        int i4 = (xt7Var == xt7Var2 || nt7Var == null) ? i2 : nt7Var.c;
-        this.c = i4;
-        this.d = i3;
-        this.e = nt7Var;
-        boolean z = false;
-        int i5 = nt7Var != null ? nt7Var.f : 0;
-        if ((xt7Var == xt7Var2 && nt7Var == null && i4 != 0) || (nt7Var != null && i4 != nt7Var.c)) {
-            z = true;
+    public nt7(Context context, t63 t63Var) {
+        us4 us4Var = new us4(context);
+        this.c = new HashMap();
+        this.a = us4Var;
+        this.b = t63Var;
+    }
+
+    public final synchronized o9e a(String str) {
+        if (this.c.containsKey(str)) {
+            return (o9e) this.c.get(str);
         }
-        i5 = (nt7Var == null || xt7Var != nt7Var.a || z) ? i5 + xt7Var.a(kycVar) + 4 : i5;
-        int ordinal = xt7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal == 2) {
-                i5 += i3 != 1 ? 11 : 6;
-            } else if (ordinal == 4) {
-                i5 += ((String) tq4Var.b).substring(i, i3 + i).getBytes(((rz3) tq4Var.c).a[i2].charset()).length << 3;
-                if (z) {
-                    i5 += 12;
-                }
-            } else if (ordinal == 6) {
-                i5 += 13;
-            }
-        } else {
-            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
+        CctBackendFactory U = this.a.U(str);
+        if (U == null) {
+            return null;
         }
-        this.f = i5;
+        t63 t63Var = this.b;
+        o9e create = U.create(new gc0((Context) t63Var.b, (xn2) t63Var.c, (xn2) t63Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

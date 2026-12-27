@@ -1,68 +1,26 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ps1 implements View.OnClickListener {
-    public final /* synthetic */ aj7 a;
-    public final /* synthetic */ un9 b;
-    public final /* synthetic */ LinearLayout c;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ wx1 f;
+public final class ps1 implements c09 {
+    public boolean a = true;
+    public final /* synthetic */ vl9 b;
 
-    public ps1(wx1 wx1Var, aj7 aj7Var, un9 un9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = wx1Var;
-        this.a = aj7Var;
-        this.b = un9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    public ps1(vl9 vl9Var) {
+        this.b = vl9Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        aj7 aj7Var = this.a;
-        ArrayList arrayList = aj7Var.b;
-        ArrayList arrayList2 = aj7Var.c;
-        wx1 wx1Var = this.f;
-        if (wx1Var.o9 == null || arrayList2.isEmpty()) {
-            return;
-        }
-        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject != null) {
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                }
-                wx1Var.presentFragment(new ProfileActivity(bundle, null));
-                wx1Var.S5(true);
-                return;
+    @Override // c09
+    public final void a(float f, float f2) {
+        vl9 vl9Var = this.b;
+        if (f == 0.0f && !this.a) {
+            vl9Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            vl9Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
             }
-            return;
         }
-        if (xwa.Y0 > 0 && wx1Var.q1.getKeyboardHeight() < cn.M(20.0f)) {
-            u51 t = new b61(n41.a(wx1Var.getParentActivity()), wx1Var.Ma).t(cn.W2(uo6.M0(2131748127, null)), null);
-            wx1Var.G1 = t;
-            t.j = 4000;
-            t.j();
-            xwa.Q(xwa.Y0 - 1);
-        }
-        un9 un9Var = this.b;
-        un9Var.requestLayout();
-        this.c.requestLayout();
-        un9Var.getAdapter().f();
-        this.d.getSwipeBack().e(this.e[0]);
     }
 }

@@ -1,28 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class od4 implements fl6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yd4 b;
+import android.media.MediaFormat;
 
-    public /* synthetic */ od4(yd4 yd4Var, byte b) {
-        this.a = b;
-        this.b = yd4Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class od4 implements zje, hx8 {
+    public zje a;
+    public od4 b;
+
+    @Override // zje
+    public final void a(long j, long j2, cx4 cx4Var, MediaFormat mediaFormat) {
+        zje zjeVar = this.a;
+        if (zjeVar != null) {
+            zjeVar.a(j, j2, cx4Var, mediaFormat);
+        }
     }
 
-    @Override // fl6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        yd4 yd4Var = this.b;
-        cw8 cw8Var = (cw8) obj;
-        switch (b) {
-            case 2:
-                cw8Var.L(yd4Var.P);
-                break;
-            default:
-                cw8Var.D(yd4Var.R);
-                break;
+    public final void b() {
+        od4 od4Var = this.b;
+        if (od4Var != null) {
+            od4Var.b();
+        }
+    }
+
+    public final void c() {
+        od4 od4Var = this.b;
+        if (od4Var != null) {
+            od4Var.c();
+        }
+    }
+
+    @Override // hx8
+    public final void d(int i, Object obj) {
+        if (i == 7) {
+            this.a = (zje) obj;
+            return;
+        }
+        if (i == 8) {
+            this.b = (od4) obj;
+        } else {
+            if (i != 10000 || obj == null) {
+                return;
+            }
+            zwd.f();
         }
     }
 }

@@ -1,49 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class qrb extends xrc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qrb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ urb b;
+    public final /* synthetic */ gi7 c;
 
-    static {
-        xrc.h(new qrb());
+    public /* synthetic */ qrb(urb urbVar, gi7 gi7Var, byte b) {
+        this.a = b;
+        this.b = urbVar;
+        this.c = gi7Var;
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        rrb rrbVar = (rrb) view;
-        Object obj = yrcVar.H;
-        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
-        View.OnClickListener onClickListener = yrcVar.E;
-        kp kpVar = rrbVar.e;
-        ImageView imageView = rrbVar.b;
-        ImageView imageView2 = rrbVar.c;
-        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
-        imageView.setAlpha(z2 ? 1.0f : 0.0f);
-        imageView.setScaleX(z2 ? 1.0f : 0.4f);
-        imageView.setScaleY(z2 ? 1.0f : 0.4f);
-        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
-        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
-        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
-        kp kpVar2 = rrbVar.d;
-        if (z2) {
-            kpVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
-            kpVar.c(webPage.description, false, true);
-        } else {
-            kpVar2.c(rrbVar.h, false, true);
-            kpVar.c(rrbVar.n, false, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        qrb qrbVar;
+        byte b = this.a;
+        gi7 gi7Var = this.c;
+        urb urbVar = this.b;
+        switch (b) {
+            case 0:
+                gi7Var.a(urbVar.d1);
+                return;
+            default:
+                urbVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        trb trbVar = urbVar.d1;
+                        if (trbVar == null) {
+                            trbVar = new trb();
+                            urbVar.d1 = trbVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(urbVar.L.getAbsolutePath());
+                        int r = MediaController.r(mediaExtractor, false);
+                        mediaExtractor.selectTrack(r);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            trbVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            trbVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        urbVar.d1 = urbVar.d1;
+                        qrbVar = new qrb(urbVar, gi7Var, b2);
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        urbVar.d1 = urbVar.d1;
+                        qrbVar = new qrb(urbVar, gi7Var, b2);
+                    }
+                    an.h3(qrbVar);
+                    return;
+                } catch (Throwable th) {
+                    urbVar.d1 = urbVar.d1;
+                    an.h3(new qrb(urbVar, gi7Var, b2));
+                    throw th;
+                }
         }
-        rrbVar.f.setOnClickListener(onClickListener);
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new rrb(context);
     }
 }

@@ -1,42 +1,65 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mzd extends sxd {
-    public final Object i;
-    public String j;
-    public l2f k;
-
-    public mzd(xg8 xg8Var, String str, l2f l2fVar) {
-        super(xg8Var, str, l2fVar);
-        this.i = new Object();
+public enum mzd extends u0e {
+    public mzd() {
+        super("AttributeValue_unquoted", 39);
     }
 
-    @Override // sxd
-    public final Object d(String str) {
-        l2f l2fVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    l2f g = l2f.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                l2fVar = this.k;
-            }
-            return l2fVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        String h = in1Var.h(u0e.L0);
+        if (h.length() > 0) {
+            eydVar.i.w(h);
         }
+        char d = in1Var.d();
+        if (d == 0) {
+            eydVar.m(this);
+            eydVar.i.v((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '`') {
+                pyd pydVar = u0e.a;
+                if (d == 65535) {
+                    eydVar.l(this);
+                    eydVar.c = pydVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    if (d == '&') {
+                        int[] c = eydVar.c('>', true);
+                        zxd zxdVar = eydVar.i;
+                        if (c != null) {
+                            zxdVar.x(c);
+                            return;
+                        } else {
+                            zxdVar.v('&');
+                            return;
+                        }
+                    }
+                    if (d != '\'') {
+                        switch (d) {
+                            case e38.w0 /* 60 */:
+                            case e38.x0 /* 61 */:
+                                break;
+                            case e38.y0 /* 62 */:
+                                eydVar.k();
+                                eydVar.c = pydVar;
+                                break;
+                            default:
+                                eydVar.i.v(d);
+                                break;
+                        }
+                        return;
+                    }
+                }
+            }
+            eydVar.m(this);
+            eydVar.i.v(d);
+            return;
+        }
+        eydVar.c = u0e.a0;
     }
 }

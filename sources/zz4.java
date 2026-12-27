@@ -1,29 +1,37 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_fragment;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zz4 implements Runnable {
+public final class zz4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ TL_fragment.TL_collectibleInfo c;
+    public final /* synthetic */ a05 b;
 
-    public /* synthetic */ zz4(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+    public /* synthetic */ zz4(a05 a05Var, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = tL_collectibleInfo;
+        this.b = a05Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a05 a05Var = this.b;
+        switch (b) {
             case 0:
-                k31.u(this.b, this.c.url);
+                int[] iArr = a05Var.Q;
+                a05Var.P = iArr;
+                a05Var.R = 0.0f;
+                a05Var.c(iArr, 0);
+                if (a05Var.isAttachedToWindow()) {
+                    an.i3(a05Var.U, 2000L);
+                    break;
+                }
                 break;
             default:
-                k31.u(this.b, this.c.url);
+                a05Var.c0 = 1.0f;
+                a05Var.invalidate();
                 break;
         }
     }

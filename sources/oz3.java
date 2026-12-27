@@ -1,9 +1,15 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public interface oz3 {
-    lf0 a(Context context, String str, nz3 nz3Var);
+    int a(int i);
+
+    boolean b(int i);
+
+    char charAt(int i);
+
+    int length();
+
+    CharSequence subSequence(int i, int i2);
 }

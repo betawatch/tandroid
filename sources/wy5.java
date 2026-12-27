@@ -1,91 +1,55 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class wy5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sz5 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ wy5(sz5 sz5Var, String str, byte b) {
-        this.a = b;
-        this.b = sz5Var;
-        this.c = str;
+    public /* synthetic */ wy5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.c;
-        sz5 sz5Var = this.b;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                gz5 gz5Var = (gz5) sz5Var.g.get(str);
-                if (gz5Var != null) {
-                    nz5 nz5Var = gz5Var.t;
-                    if (nz5Var != null) {
-                        nz5 nz5Var2 = new nz5(sz5Var, nz5Var.a, nz5Var.c);
-                        gz5Var.t = nz5Var2;
-                        sz5Var.n.add(nz5Var2);
-                    }
-                    sz5Var.R(false);
-                    break;
-                }
-                break;
-            case 1:
-                gz5 gz5Var2 = (gz5) sz5Var.g.get(str);
-                if (gz5Var2 != null) {
-                    fz5 fz5Var = gz5Var2.s;
-                    if (fz5Var != null) {
-                        fz5 fz5Var2 = new fz5(sz5Var, fz5Var.a);
-                        gz5Var2.s = fz5Var2;
-                        sz5Var.o.add(fz5Var2);
-                    }
-                    sz5Var.Q(false);
-                    break;
-                }
-                break;
-            case 2:
-                gz5 gz5Var3 = (gz5) sz5Var.g.get(str);
-                if (gz5Var3 != null) {
-                    gz5Var3.c(null, null);
-                    break;
-                }
-                break;
-            case 3:
-                sz5Var.w.remove(str);
+                e38.f(i).k(e38.X1, str, Boolean.valueOf(z));
                 break;
             default:
-                String x = sz5.x(str, "jpg");
-                String str2 = Utilities.a(str) + "." + x;
-                File file = new File(mk4.B(4), str2);
-                if (!file.exists()) {
-                    tz5 g = tz5.g(str);
-                    gz5 gz5Var4 = new gz5(sz5Var);
-                    gz5Var4.m = 1;
-                    gz5Var4.d = Utilities.a(str);
-                    gz5Var4.f = null;
-                    gz5Var4.i = g;
-                    gz5Var4.g = x;
-                    gz5Var4.j = null;
-                    byte b2 = g.p;
-                    if (b2 != 0) {
-                        gz5Var4.l = b2;
+                r7f r7fVar = (r7f) v7f.a.get(str);
+                if (r7fVar != null && r7fVar.v != null) {
+                    if (!v7f.g.contains(r7fVar)) {
+                        r7fVar.M = i;
+                        r7fVar.N = z;
+                        ArrayList arrayList = v7f.f;
+                        arrayList.remove(r7fVar);
+                        arrayList.add(r7fVar);
+                        v7f.o();
+                        break;
+                    } else {
+                        r7fVar.M = i;
+                        r7fVar.v.m(i);
+                        break;
                     }
-                    gz5Var4.e = str2;
-                    sz5Var.g.put(str2, gz5Var4);
-                    gz5Var4.q = new File(mk4.B(4), pl4.q(Utilities.a(g.g), "_temp.jpg"));
-                    gz5Var4.p = file;
-                    fz5 fz5Var3 = new fz5(sz5Var, gz5Var4);
-                    gz5Var4.s = fz5Var3;
-                    sz5Var.o.add(fz5Var3);
-                    sz5Var.Q(false);
-                    break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ wy5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

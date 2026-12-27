@@ -1,31 +1,38 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class l0e extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public l0e(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+public enum l0e extends u0e {
+    public l0e() {
+        super("DoctypeSystemIdentifier_doubleQuoted", 62);
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        vxd vxdVar = eydVar.m;
+        char d = in1Var.d();
+        if (d == 0) {
+            eydVar.m(this);
+            vxdVar.g.append((char) 65533);
+            return;
+        }
+        if (d == '\"') {
+            eydVar.c = u0e.F0;
+            return;
+        }
+        pyd pydVar = u0e.a;
+        if (d == '>') {
+            eydVar.m(this);
+            eydVar.j();
+            eydVar.c = pydVar;
+        } else {
+            if (d != 65535) {
+                vxdVar.g.append(d);
+                return;
+            }
+            eydVar.l(this);
+            eydVar.j();
+            eydVar.c = pydVar;
+        }
     }
 }

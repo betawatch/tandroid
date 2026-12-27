@@ -1,61 +1,57 @@
 // default package
 
 import android.app.Activity;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xea implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bfa b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ ef d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xea extends hmb {
+    public final /* synthetic */ byte O;
+    public final /* synthetic */ gp3 P;
 
-    public /* synthetic */ xea(bfa bfaVar, Activity activity, ef efVar, byte b) {
-        this.a = b;
-        this.b = bfaVar;
-        this.c = activity;
-        this.d = efVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xea(gp3 gp3Var, Activity activity, it4 it4Var, byte b) {
+        super(activity, it4Var, 1, null);
+        this.O = b;
+        this.P = gp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ef efVar = this.d;
-        Activity activity = this.c;
-        bfa bfaVar = this.b;
+    @Override // hmb, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.O;
+        gp3 gp3Var = this.P;
         switch (b) {
             case 0:
-                bfaVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        efVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        rk4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                if (!activity.isFinishing()) {
-                    bfaVar.n = false;
-                    try {
-                        efVar.dismiss();
-                    } catch (Exception e2) {
-                        rk4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = uo6.M0(R.string.AppName, null);
-                    ef efVar2 = alertDialog$Builder.a;
-                    efVar2.V = M0;
-                    efVar2.X = uo6.M0(2131751673, null);
-                    alertDialog$Builder.j(uo6.M0(2131747396, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                if (gp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
                     break;
                 }
-                break;
+            case 1:
+                if (gp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 2:
+                if (gp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            default:
+                if (gp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
         }
     }
 }

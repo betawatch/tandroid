@@ -1,43 +1,48 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p5d implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h6d b;
-    public final /* synthetic */ VoIPService c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class p5d extends TLMethod {
+    public byte[] data;
+    private int flags;
+    public boolean game;
+    public int msg_id;
+    public b4c password;
+    public TLRPC.InputPeer peer;
 
-    public /* synthetic */ p5d(h6d h6dVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = h6dVar;
-        this.c = voIPService;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_botCallbackAnswer.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        h6d h6dVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new r5d(h6dVar, (byte) 8));
-                int i = h6dVar.P;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    break;
-                }
-                break;
-            default:
-                cn.g3(new r5d(h6dVar, (byte) 10));
-                int i2 = h6dVar.P;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    break;
-                }
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getBotCallbackAnswer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1824339449);
+        int flag = TLObject.setFlag(this.flags, 2, this.game);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.data != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.password != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.password.serializeToStream(outputSerializedData);
         }
     }
 }

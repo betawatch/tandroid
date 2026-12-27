@@ -1,35 +1,26 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class f4c extends tj6 {
-    public final /* synthetic */ byte P;
-    public final /* synthetic */ g4c Q;
+public final class f4c extends e4c {
+    public String phone;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f4c(g4c g4cVar, Context context, z6c z6cVar, byte b) {
-        super(context, z6cVar);
-        this.P = b;
-        this.Q = g4cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputCollectiblePhone";
     }
 
-    @Override // tj6
-    public final int c() {
-        byte b = this.P;
-        g4c g4cVar = this.Q;
-        switch (b) {
-        }
-        return g4cVar.a(super.c());
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone = inputSerializedData.readString(z);
     }
 
-    @Override // tj6
-    public final int d(int i) {
-        byte b = this.P;
-        g4c g4cVar = this.Q;
-        switch (b) {
-        }
-        return g4cVar.a(i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1562241884);
+        outputSerializedData.writeString(this.phone);
     }
 }

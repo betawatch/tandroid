@@ -1,102 +1,71 @@
 // default package
 
-import android.app.Notification;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.PackageInfo;
-import android.hardware.display.DisplayManager;
-import android.view.Display;
-import android.view.ViewConfiguration;
-import android.webkit.WebView;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class b36 {
-    public static Context a;
-    public static Boolean b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b36 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
 
-    public static Notification.Builder a(Context context, String str) {
-        return new Notification.Builder(context, str);
+    public /* synthetic */ b36(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
     }
 
-    public static boolean b(Context context) {
-        Display.HdrCapabilities hdrCapabilities;
-        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
-        Display display = displayManager != null ? displayManager.getDisplay(0) : null;
-        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
-            return false;
-        }
-        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
-            if (i == 1) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static PackageInfo c() {
-        return WebView.getCurrentWebViewPackage();
-    }
-
-    public static float d(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledHorizontalScrollFactor();
-    }
-
-    public static float e(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledVerticalScrollFactor();
-    }
-
-    public static synchronized boolean f(Context context) {
-        Boolean bool;
-        Boolean bool2;
-        synchronized (b36.class) {
-            Context applicationContext = context.getApplicationContext();
-            Context context2 = a;
-            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
-                return bool2.booleanValue();
-            }
-            b = null;
-            if (njf.a()) {
-                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
-                b = bool;
-            } else {
-                try {
-                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
-                    bool = Boolean.TRUE;
-                    b = bool;
-                } catch (ClassNotFoundException unused) {
-                    bool = Boolean.FALSE;
-                    b = bool;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                sVar.y.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sVar.I2 = floatValue;
+                sVar.M.setAlpha(floatValue > 0.01f ? 0.0f : 1.0f);
+                f36 f36Var = sVar.F2;
+                if (f36Var != null) {
+                    f36Var.invalidate();
+                    break;
                 }
-            }
-            a = applicationContext;
-            return bool.booleanValue();
+                break;
+            case 2:
+                sVar.C2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = an.M(3.0f);
+                GradientDrawable gradientDrawable = sVar.E2;
+                et4 et4Var = sVar.M;
+                gradientDrawable.setBounds(M, M, et4Var.getWidth() - M, et4Var.getHeight() - M);
+                sVar.E2.setAlpha((int) (sVar.C2 * 255.0f));
+                et4Var.invalidate();
+                break;
+            case 3:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sVar.D0 = floatValue2;
+                y6a y6aVar = sVar.V;
+                if (y6aVar != null) {
+                    y6aVar.G(floatValue2);
+                    break;
+                }
+                break;
+            case 4:
+                sVar.y.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 5:
+                sVar.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sVar.y2 = floatValue3;
+                z5a z5aVar = sVar.y;
+                z5aVar.setArcFade(floatValue3);
+                z5aVar.setArcReveal((sVar.y2 * 0.3f) + 0.7f);
+                break;
+            default:
+                sVar.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * sVar.getMeasuredHeight() * 0.5f;
+                sVar.f0();
+                break;
         }
-    }
-
-    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
-        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
-    }
-
-    public static void h(Notification.Builder builder) {
-        builder.setBadgeIconType(0);
-    }
-
-    public static void i(Notification.Builder builder, int i) {
-        builder.setGroupAlertBehavior(i);
-    }
-
-    public static void j(Notification.Builder builder) {
-        builder.setSettingsText(null);
-    }
-
-    public static void k(Notification.Builder builder, String str) {
-        builder.setShortcutId(str);
-    }
-
-    public static void l(Notification.Builder builder, long j) {
-        builder.setTimeoutAfter(j);
     }
 }

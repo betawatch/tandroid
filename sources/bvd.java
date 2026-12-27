@@ -1,24 +1,13 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bvd implements kv2, c6g {
-    public final /* synthetic */ byte a;
+public final class bvd {
+    public final Object[] a;
+    public final y13[] b;
 
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
-    }
-
-    @Override // kv2
-    public final Object w(pq2 pq2Var) {
-        switch (this.a) {
-            case 0:
-                return new ivd();
-            default:
-                return new fo2((byte) 0);
-        }
+    public bvd(int i, c23 c23Var) {
+        this.a = new Object[i];
+        this.b = new y13[i];
     }
 }

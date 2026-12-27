@@ -1,33 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.media.MediaDataSource;
+import java.io.DataInputStream;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class nc4 extends c4 {
-    public static final Parcelable.Creator<nc4> CREATOR = new q7e((byte) 19);
-    public String a;
+public final class nc4 extends MediaDataSource {
+    public long a;
+    public final /* synthetic */ sc4 b;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof nc4) {
-            return lif.a(this.a, ((nc4) obj).a);
-        }
-        return false;
+    public nc4(sc4 sc4Var) {
+        this.b = sc4Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return -1L;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 1, this.a);
-        nlf.s(parcel, r);
+    @Override // android.media.MediaDataSource
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        sc4 sc4Var = this.b;
+        DataInputStream dataInputStream = sc4Var.a;
+        if (i2 == 0) {
+            return 0;
+        }
+        if (j >= 0) {
+            try {
+                long j2 = this.a;
+                if (j2 != j) {
+                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
+                        sc4Var.b(j);
+                        this.a = j;
+                    }
+                }
+                if (i2 > dataInputStream.available()) {
+                    i2 = dataInputStream.available();
+                }
+                int read = sc4Var.read(bArr, i, i2);
+                if (read >= 0) {
+                    this.a += read;
+                    return read;
+                }
+            } catch (IOException unused) {
+            }
+            this.a = -1L;
+            return -1;
+        }
+        return -1;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

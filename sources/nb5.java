@@ -1,39 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nb5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l54 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public abstract class nb5 extends FrameLayout {
-    public final LinearLayout a;
-    public float b;
-    public final Rect c;
-    public final Rect d;
-    public final Paint e;
-
-    public nb5(Context context) {
-        super(context);
-        this.c = new Rect();
-        this.d = new Rect();
-        this.e = new Paint(1);
-        setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(0);
-        addView(linearLayout, eff.c(-1.0f, -1));
+    public /* synthetic */ nb5(l54 l54Var, int i, byte b) {
+        this.a = b;
+        this.b = l54Var;
+        this.c = i;
     }
 
-    public void setLensVisibility(float f) {
-        this.b = f;
-        int M = cn.M(f * 7.0f);
-        Rect rect = this.c;
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        l54 l54Var = this.b;
+        switch (b) {
+            case 0:
+                l97 l97Var = ((pb5) ((t63) l54Var.f).d).d;
+                if (l97Var != null) {
+                    l97Var.j(i);
+                    break;
+                }
+                break;
+            default:
+                l97 l97Var2 = ((pb5) ((t63) l54Var.f).d).d;
+                if (l97Var2 != null) {
+                    l97Var2.k(i);
+                    break;
+                }
+                break;
+        }
     }
 }

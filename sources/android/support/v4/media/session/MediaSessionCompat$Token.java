@@ -3,37 +3,37 @@ package android.support.v4.media.session;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class MediaSessionCompat$Token implements Parcelable {
-    public static final Parcelable.Creator<MediaSessionCompat$Token> CREATOR = new ha7(3);
+    public static final Parcelable.Creator<MediaSessionCompat$Token> CREATOR = new oa7(3);
     public final Parcelable b;
-    public vw5 c;
+    public qw5 c;
     public final Object a = new Object();
-    public nyc d = null;
+    public eje d = null;
 
     public MediaSessionCompat$Token(Parcelable parcelable, d dVar) {
         this.b = parcelable;
         this.c = dVar;
     }
 
-    public final vw5 a() {
-        vw5 vw5Var;
+    public final qw5 a() {
+        qw5 qw5Var;
         synchronized (this.a) {
-            vw5Var = this.c;
+            qw5Var = this.c;
         }
-        return vw5Var;
+        return qw5Var;
     }
 
-    public final void b(vw5 vw5Var) {
+    public final void b(qw5 qw5Var) {
         synchronized (this.a) {
-            this.c = vw5Var;
+            this.c = qw5Var;
         }
     }
 
-    public final void c(nyc nycVar) {
+    public final void c(eje ejeVar) {
         synchronized (this.a) {
-            this.d = nycVar;
+            this.d = ejeVar;
         }
     }
 

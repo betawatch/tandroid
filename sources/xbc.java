@@ -1,15 +1,26 @@
 // default package
 
-import android.graphics.Bitmap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class xbc {
-    public final Bitmap a;
-    public final io b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class xbc extends x9c {
+    public int chat_id;
 
-    public xbc(ybc ybcVar, Bitmap bitmap) {
-        this.b = new io(0.0f, ybcVar.q, 0L, 240L, k93.h);
-        this.a = bitmap;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateEncryptedChatTyping";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(386986326);
+        outputSerializedData.writeInt32(this.chat_id);
     }
 }

@@ -1,17 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class um2 extends na8 {
-    public abstract int j();
+import java.lang.reflect.Method;
 
-    public final int k(int i) {
-        int size = ((p99) this).c.size();
-        int j = j();
-        if (i < j) {
-            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class um2 {
+    public final byte a;
+    public final Method b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public um2(int i, Method method) {
+        this.a = i;
+        this.b = method;
+        method.setAccessible(true);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i2 = size - j;
-        return i >= i2 ? i - i2 : i - j;
+        if (!(obj instanceof um2)) {
+            return false;
+        }
+        um2 um2Var = (um2) obj;
+        return this.a == um2Var.a && this.b.getName().equals(um2Var.b.getName());
+    }
+
+    public final int hashCode() {
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

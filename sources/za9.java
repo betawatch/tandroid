@@ -1,15 +1,55 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface za9 {
-    void a(float f);
+public final class za9 extends bxa {
+    public final /* synthetic */ e T2;
+    public final /* synthetic */ uya U2;
 
-    void b(dc8 dc8Var, Canvas canvas);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public za9(uya uyaVar, Context context, String str, String str2, krd krdVar, e eVar) {
+        super(context, null, str, false, str2, false, krdVar);
+        this.U2 = uyaVar;
+        this.T2 = eVar;
+    }
 
-    void c(float f);
-
-    void d(int i, int i2);
+    @Override // bxa
+    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        x51 b0;
+        if (!z || (b0 = x51.b0(this.T2)) == null) {
+            return;
+        }
+        if (fv6Var.m() == 1) {
+            long j = fv6Var.j(0);
+            if (j == mfe.h(this.a).n) {
+                q51 G = b0.G(R.raw.saved_messages, 5000, an.X2(qo6.a0(null, null, 2131749668, new Object[0])));
+                G.s = false;
+                G.j();
+            } else {
+                int i2 = this.a;
+                if (j < 0) {
+                    q51 G2 = b0.G(R.raw.forward, 5000, an.X2(qo6.a0(null, null, 2131749672, tL_forumTopic != null ? tL_forumTopic.title : kq7.w1(i2).O0(Long.valueOf(-j)).title)));
+                    G2.s = false;
+                    G2.j();
+                } else {
+                    q51 G3 = b0.G(R.raw.forward, 5000, an.X2(qo6.a0(null, null, 2131749672, kq7.w1(i2).b2(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
+                }
+            }
+        } else {
+            q51 Q = b0.Q(R.raw.forward, 36, an.X2(qo6.G(fv6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(fv6Var.m()))));
+            Q.s = false;
+            Q.j();
+        }
+        try {
+            this.U2.performHapticFeedback(3);
+        } catch (Exception unused) {
+        }
+    }
 }

@@ -1,47 +1,22 @@
 // default package
 
-import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class et5 {
-    public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+public final class et5 extends ft5 {
+    public final String x;
+    public final t06 y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public et5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
-        }
-        tjf.q(z);
-        this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
+    public et5(String str, et5 et5Var, String str2, long j, int i, long j2, xx3 xx3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, et5Var, j, i, j2, xx3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = t06.q(list);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof et5)) {
-            return false;
-        }
-        et5 et5Var = (et5) obj;
-        return this.b == et5Var.b && Double.compare(this.c, et5Var.c) == 0 && this.a.equals(et5Var.a) && Objects.equals(this.d, et5Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
-    }
-
-    public et5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public et5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, tq9.e);
+        vv4 vv4Var = t06.b;
     }
 }

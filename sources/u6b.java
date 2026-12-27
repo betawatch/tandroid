@@ -1,69 +1,62 @@
 // default package
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class u6b implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+public final class u6b implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final /* synthetic */ s6b d;
 
-    public u6b(Object obj) {
-        this.a = obj;
+    public u6b(s6b s6bVar) {
+        this.d = s6bVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof urc)) {
-            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it != null) {
+            return it;
         }
+        Iterator it2 = this.d.b.entrySet().iterator();
+        this.c = it2;
+        return it2;
     }
 
-    @Override // android.text.SpanWatcher
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() <= 0 || !(obj instanceof urc)) {
-            if (Build.VERSION.SDK_INT < 28) {
-                if (i > i2) {
-                    i = 0;
-                }
-                if (i3 > i4) {
-                    i5 = i;
-                    i6 = 0;
-                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-                }
-            }
-            i5 = i;
-            i6 = i3;
-            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        s6b s6bVar = this.d;
+        return i < s6bVar.a.size() || (!s6bVar.b.isEmpty() && a().hasNext());
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        s6b s6bVar = this.d;
+        return i < s6bVar.a.size() ? (Map.Entry) s6bVar.a.get(this.a) : (Map.Entry) a().next();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.b) {
+            dld.b("remove() was called before next()");
+            return;
         }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof urc)) {
-            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+        this.b = false;
+        int i = s6b.f;
+        s6b s6bVar = this.d;
+        s6bVar.c();
+        if (this.a >= s6bVar.a.size()) {
+            a().remove();
+            return;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+        int i2 = this.a;
+        this.a = i2 - 1;
+        s6bVar.i(i2);
     }
 }

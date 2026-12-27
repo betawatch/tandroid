@@ -1,35 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class idb extends AnimatorListenerAdapter {
-    public final /* synthetic */ jdb a;
+public final class idb {
+    public final byte a;
+    public final byte b;
+    public float c;
 
-    public idb(jdb jdbVar) {
-        this.a = jdbVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public idb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        jdb jdbVar = this.a;
-        gab gabVar = jdbVar.t0;
-        jdbVar.D0 = jdbVar.C0;
-        jdbVar.d(jdbVar.f0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = jdbVar.e;
-        int i = 2 - jdbVar.C0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) jdbVar.h0.f;
-        eib.m1(jdbVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - jdbVar.C0].document, v28.p2);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) jdbVar.i0.f;
-        if (stargiftattributepattern != null) {
-            rn l = rn.l(yuc.w0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.t();
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
         }
-        cn.r(gabVar);
-        cn.h3(gabVar, 2500L);
+        if (b2 == i) {
+            return 1.0f - this.c;
+        }
+        return 0.0f;
+    }
+
+    public final boolean b(int i) {
+        return this.a == i || this.b == i;
+    }
+
+    public final boolean c(int i) {
+        return this.b == i;
+    }
+
+    public final boolean d(int i) {
+        return this.b == i;
     }
 }

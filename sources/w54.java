@@ -1,22 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.text.InputFilter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class w54 extends v54 {
-    public final /* synthetic */ x54 S;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class w54 extends csg {
+    public final v54 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w54(x54 x54Var, Context context, int i) {
-        super(x54Var.s, context, i);
-        this.S = x54Var;
+    public w54(TextView textView) {
+        this.a = new v54(textView);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.S.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    @Override // csg
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        return !(f44.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
+    }
+
+    @Override // csg
+    public final void b(boolean z) {
+        if (f44.j != null) {
+            this.a.b(z);
+        }
+    }
+
+    @Override // csg
+    public final void c(boolean z) {
+        boolean z2 = f44.j != null;
+        v54 v54Var = this.a;
+        if (z2) {
+            v54Var.c(z);
+        } else {
+            v54Var.c = z;
+        }
     }
 }

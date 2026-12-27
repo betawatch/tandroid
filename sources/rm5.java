@@ -1,28 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class rm5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ um5 a;
+public final class rm5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wm5 b;
 
-    public rm5(um5 um5Var) {
-        this.a = um5Var;
+    public /* synthetic */ rm5(wm5 wm5Var, byte b) {
+        this.a = b;
+        this.b = wm5Var;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.p0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            cn.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wm5 wm5Var = this.b;
+        switch (b) {
+            case 0:
+                wm5Var.b.setVisibility(8);
+                wm5Var.I = false;
+                wm5Var.J = 0.0f;
+                break;
+            default:
+                wm5Var.e.setVisibility(8);
+                break;
         }
-        arrayList.clear();
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

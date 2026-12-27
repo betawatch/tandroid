@@ -1,53 +1,14 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kq6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pq6 b;
-    public final /* synthetic */ oq6 c;
-
-    public /* synthetic */ kq6(pq6 pq6Var, oq6 oq6Var, byte b) {
-        this.a = b;
-        this.b = pq6Var;
-        this.c = oq6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oq6 oq6Var = this.c;
-        pq6 pq6Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = pq6Var.M;
-                arrayList.remove(oq6Var);
-                pq6Var.N.l(oq6Var.a);
-                if (arrayList.isEmpty()) {
-                    pq6.s();
-                }
-                v28.e().k(v28.M4, new Object[0]);
-                break;
-            case 1:
-                ArrayList arrayList2 = pq6Var.M;
-                arrayList2.remove(oq6Var);
-                pq6Var.N.l(oq6Var.a);
-                if (arrayList2.isEmpty()) {
-                    pq6.s();
-                }
-                v28.e().k(v28.M4, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList3 = pq6Var.M;
-                arrayList3.remove(oq6Var);
-                pq6Var.N.l(oq6Var.a);
-                if (arrayList3.isEmpty()) {
-                    pq6.s();
-                }
-                v28.e().k(v28.M4, new Object[0]);
-                break;
-        }
-    }
+public final class kq6 {
+    public long a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public vh7 h;
 }

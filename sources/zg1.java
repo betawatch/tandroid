@@ -1,18 +1,23 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zg1 {
-    public static final wa c = new wa((byte) 18);
-    public final m93 a;
-    public final int b;
+public final class zg1 extends pyb implements Comparable {
+    public long s;
 
-    public zg1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
-        this.a = new m93(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, z ? i3 : -16777216, TLObject.FLAG_31, 0.0f, 0);
-        this.b = i4;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        zg1 zg1Var = (zg1) obj;
+        if (isEndOfStream() != zg1Var.isEndOfStream()) {
+            return isEndOfStream() ? 1 : -1;
+        }
+        long j = this.e - zg1Var.e;
+        if (j == 0) {
+            j = this.s - zg1Var.s;
+            if (j == 0) {
+                return 0;
+            }
+        }
+        return j > 0 ? 1 : -1;
     }
 }

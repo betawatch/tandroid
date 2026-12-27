@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zwe implements k68 {
-    public static final zwe a = new zwe();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class zwe extends cq3 {
+    public final ShapeDrawable K;
+    public final /* synthetic */ pxe L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zwe(pxe pxeVar, Context context) {
+        super(context);
+        this.L = pxeVar;
+        this.K = ord.Z(an.M(22.0f), pxeVar.getThemedColor(ord.X5));
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // cq3, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.K;
+            shapeDrawable.getPaint().setColor(this.L.getThemedColor(ord.X5));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
-        throw null;
+        super.dispatchDraw(canvas);
     }
 }

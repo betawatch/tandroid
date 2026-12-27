@@ -1,28 +1,22 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
 public final class l21 {
-    public final byte a;
-    public final byte[] b;
+    public final m21 a;
+    public final String b;
     public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
+    public final int d;
+    public e21 e;
+    public e21 f;
+    public int g;
+    public long h;
+    public boolean i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public l21(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
-    }
-
-    public l21(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    public l21(m21 m21Var, String str, int i, int i2) {
+        this.a = m21Var;
+        this.b = str;
+        this.c = i;
+        this.d = i2;
     }
 }

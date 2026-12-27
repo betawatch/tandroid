@@ -1,93 +1,73 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ge9 implements TextWatcher {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ge9 implements ia4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ he9 b;
+    public final HashMap b;
+    public final HashMap c;
 
-    public /* synthetic */ ge9(he9 he9Var, byte b) {
+    public ge9(byte b) {
         this.a = b;
-        this.b = he9Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        he9 he9Var = this.b;
         switch (b) {
-            case 0:
-                he9Var.g0(true);
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
                 break;
-            case 1:
-                if (!he9Var.O) {
-                    EditTextBoldCursor editTextBoldCursor = he9Var.a[1];
-                    int selectionStart = editTextBoldCursor.getSelectionStart();
-                    String obj = editTextBoldCursor.getText().toString();
-                    StringBuilder sb = new StringBuilder(obj.length());
-                    int i = 0;
-                    while (i < obj.length()) {
-                        int i2 = i + 1;
-                        String substring = obj.substring(i, i2);
-                        if ("0123456789".contains(substring)) {
-                            sb.append(substring);
-                        }
-                        i = i2;
-                    }
-                    he9Var.O = true;
-                    int intValue = Utilities.z(sb.toString()).intValue();
-                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
-                        if (intValue < 0) {
-                            editTextBoldCursor.setText("0");
-                        } else if (intValue > 65535) {
-                            editTextBoldCursor.setText("65535");
-                        } else {
-                            editTextBoldCursor.setText(sb.toString());
-                        }
-                    } else if (selectionStart >= 0) {
-                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                    }
-                    he9Var.O = false;
-                    he9Var.g0(true);
-                    break;
-                }
+            case 3:
+                this.b = new HashMap();
+                this.c = new HashMap();
                 break;
             default:
-                he9Var.g0(true);
+                this.b = new HashMap();
+                this.c = new HashMap();
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void a(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        fe9 fe9Var = new fe9(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
+        }
+        t68 t68Var = (t68) hashMap2.get(obj.getClass());
+        if (t68Var != null) {
+            t68Var.a(obj, fe9Var);
+            return;
+        }
+        throw new ma4("No encoder for " + obj.getClass());
+    }
+
+    @Override // ia4
+    public final /* bridge */ /* synthetic */ ia4 c(Class cls, t68 t68Var) {
         byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 1:
+                hashMap2.put(cls, t68Var);
+                hashMap.remove(cls);
+                break;
+            case 2:
+                hashMap2.put(cls, t68Var);
+                hashMap.remove(cls);
+                break;
+            default:
+                hashMap2.put(cls, t68Var);
+                hashMap.remove(cls);
+                break;
+        }
+        return this;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    public ge9(HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 0;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 }

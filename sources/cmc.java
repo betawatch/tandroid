@@ -1,36 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cmc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    public /* synthetic */ cmc(qh7 qh7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = j;
-        this.d = str;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class cmc extends bmc {
+    public long hash;
+    public ArrayList<TLRPC.StickerSetCovered> sets;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.foundStickerSets";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                v28 f = v28.f(qh7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(v28.C1, qh7Var, valueOf, str, bool, bool);
-                break;
-            default:
-                jmc.h(qh7Var, j, str);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1963942446);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.sets);
     }
 }

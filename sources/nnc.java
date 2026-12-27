@@ -1,40 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nnc extends zn9 {
-    public Context c;
-    public View d;
-    public int e;
+public final class nnc extends mnc {
+    public ArrayList<TLRPC.StickerSetCovered> sets;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.stickerSetInstallResultArchive";
     }
 
-    @Override // zn9
-    public final int b() {
-        return 2;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
     }
 
-    @Override // zn9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new en9(new mnc(this.c, (byte) 0)) : new en9(this.d);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(904138920);
+        Vector.serialize(outputSerializedData, this.sets);
     }
 }

@@ -1,68 +1,76 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class csa {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final pra d;
+    public static final bsa Companion = new bsa();
+    public static final ef6[] d = {null, null, wzg.a(new px8())};
+    public final gsa a;
+    public final nvd b;
+    public final Map c;
 
-    static {
-        String str = swc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
-    }
-
-    public csa(int i, Bundle bundle, long j, pra praVar) {
-        boolean z = true;
-        if (praVar != null && i >= 0 && i != 1) {
-            z = false;
+    public /* synthetic */ csa(int i, gsa gsaVar, nvd nvdVar, Map map) {
+        if (1 != (i & 1)) {
+            e4h.a(i, 1, asa.a.d());
+            throw null;
         }
-        tjf.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (praVar == null && i < 0) {
-            praVar = new pra(i);
-        }
-        this.d = praVar;
-    }
-
-    public static csa a(Bundle bundle) {
-        pra praVar;
-        int i = bundle.getInt(e, -1);
-        Bundle p = swc.p(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(pra.d, 1000);
-            String string = bundle2.getString(pra.e, "");
-            Bundle p2 = swc.p(bundle2.getBundle(pra.f));
-            if (p2 == null) {
-                p2 = Bundle.EMPTY;
-            }
-            praVar = new pra(string, i2, p2);
+        this.a = gsaVar;
+        if ((i & 2) == 0) {
+            this.b = null;
         } else {
-            praVar = i != 0 ? new pra(i) : null;
+            this.b = nvdVar;
         }
-        pra praVar2 = praVar;
-        if (p == null) {
-            p = Bundle.EMPTY;
+        if ((i & 4) == 0) {
+            this.c = null;
+        } else {
+            this.c = map;
         }
-        return new csa(i, p, j, praVar2);
     }
 
-    public csa(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+    public static csa a(csa csaVar, gsa gsaVar, nvd nvdVar, Map map, int i) {
+        if ((i & 1) != 0) {
+            gsaVar = csaVar.a;
+        }
+        if ((i & 2) != 0) {
+            nvdVar = csaVar.b;
+        }
+        if ((i & 4) != 0) {
+            map = csaVar.c;
+        }
+        csaVar.getClass();
+        gsaVar.getClass();
+        return new csa(gsaVar, nvdVar, map);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof csa)) {
+            return false;
+        }
+        csa csaVar = (csa) obj;
+        return i46.a(this.a, csaVar.a) && i46.a(this.b, csaVar.b) && i46.a(this.c, csaVar.c);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        nvd nvdVar = this.b;
+        int hashCode2 = (hashCode + (nvdVar == null ? 0 : nvdVar.hashCode())) * 31;
+        Map map = this.c;
+        return hashCode2 + (map != null ? map.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+    }
+
+    public csa(gsa gsaVar, nvd nvdVar, Map map) {
+        gsaVar.getClass();
+        this.a = gsaVar;
+        this.b = nvdVar;
+        this.c = map;
     }
 }

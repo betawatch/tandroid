@@ -1,24 +1,74 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class iq2 {
-    public static List a(Object obj) {
-        List singletonList = Collections.singletonList(obj);
-        singletonList.getClass();
-        return singletonList;
+public final class iq2 {
+    public final int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public final /* synthetic */ jq2 j;
+
+    public iq2(jq2 jq2Var, int i, int i2) {
+        this.j = jq2Var;
+        this.a = i;
+        this.b = i2;
+        a();
     }
 
-    public static List b(Object... objArr) {
-        if (objArr.length <= 0) {
-            return w94.a;
+    public final void a() {
+        jq2 jq2Var = this.j;
+        int[] iArr = (int[]) jq2Var.b;
+        int[] iArr2 = (int[]) jq2Var.c;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i2 = Integer.MIN_VALUE;
+        int i3 = Integer.MIN_VALUE;
+        int i4 = 0;
+        int i5 = Integer.MAX_VALUE;
+        int i6 = Integer.MAX_VALUE;
+        int i7 = Integer.MIN_VALUE;
+        for (int i8 = this.a; i8 <= this.b; i8++) {
+            int i9 = iArr[i8];
+            i4 += iArr2[i9];
+            int i10 = (i9 >> 10) & 31;
+            int i11 = (i9 >> 5) & 31;
+            int i12 = i9 & 31;
+            if (i10 > i7) {
+                i7 = i10;
+            }
+            if (i10 < i) {
+                i = i10;
+            }
+            if (i11 > i2) {
+                i2 = i11;
+            }
+            if (i11 < i5) {
+                i5 = i11;
+            }
+            if (i12 > i3) {
+                i3 = i12;
+            }
+            if (i12 < i6) {
+                i6 = i12;
+            }
         }
-        List asList = Arrays.asList(objArr);
-        asList.getClass();
-        return asList;
+        this.d = i;
+        this.e = i7;
+        this.f = i5;
+        this.g = i2;
+        this.h = i6;
+        this.i = i3;
+        this.c = i4;
+    }
+
+    public final int b() {
+        return ((this.i - this.h) + 1) * ((this.g - this.f) + 1) * ((this.e - this.d) + 1);
     }
 }

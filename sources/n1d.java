@@ -1,88 +1,36 @@
 // default package
 
-import android.content.Context;
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class n1d implements b0d {
-    public final c0d a;
-    public final Object b = new Object();
-    public final p0c c;
-    public final boolean d;
-    public final long e;
-    public int f;
-    public int g;
-    public final /* synthetic */ o1d h;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class n1d extends TLMethod {
+    private int flags;
+    public String referer;
+    public String username;
 
-    public n1d(o1d o1dVar, Context context, a0d a0dVar, rq2 rq2Var, ntf ntfVar, List list, p0c p0cVar, long j, boolean z) {
-        this.h = o1dVar;
-        this.c = p0cVar;
-        this.d = z;
-        this.e = j;
-        c0d a = a0dVar.a(context, rq2Var, this, gv3.a, j, z);
-        this.a = a;
-        a.h(list);
-        a.m(ntfVar);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ijc) TLObject.TLdeserialize("contacts.resolvedPeer", 2131196633 != i ? null : new ijc(), inputSerializedData, i, z);
     }
 
-    @Override // b0d
-    public final void a(long j) {
-        this.h.h = j;
-        try {
-            this.h.f.b();
-        } catch (ve4 e) {
-            this.c.accept(e);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.resolveUsername";
     }
 
-    public final void b() {
-        boolean z;
-        int i;
-        synchronized (this.b) {
-            int i2 = this.g;
-            if (i2 <= 0 || (i = this.f) >= -1) {
-                z = false;
-            } else {
-                z = true;
-                this.f = i + 1;
-                this.g = i2 - 1;
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1918565308);
+        int flag = TLObject.setFlag(this.flags, 1, this.referer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.username);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.referer);
         }
-        if (z) {
-            this.a.k(-3L);
-        }
-    }
-
-    @Override // b0d
-    public final void c(jzc jzcVar) {
-        this.c.accept(ve4.e(jzcVar));
-    }
-
-    @Override // b0d
-    public final void g(int i, int i2) {
-        yyb yybVar;
-        try {
-            yybVar = this.h.f.a(i, i2);
-        } catch (ve4 e) {
-            this.c.accept(e);
-            yybVar = null;
-        }
-        this.a.p(yybVar);
-    }
-
-    @Override // b0d
-    public final void i(long j, boolean z) {
-        if (this.d) {
-            return;
-        }
-        synchronized (this.b) {
-            this.g++;
-        }
-        b();
-    }
-
-    @Override // b0d
-    public final void k(float f) {
     }
 }

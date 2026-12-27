@@ -1,53 +1,28 @@
 // default package
 
-import java.util.Locale;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pd9 {
+    public final int a;
+    public final boolean b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pd9 implements p58, r58 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ud9 b;
-
-    public /* synthetic */ pd9(ud9 ud9Var, byte b) {
-        this.a = b;
-        this.b = ud9Var;
+    public pd9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // p58
-    public final String c(int i) {
-        byte b = this.a;
-        ud9 ud9Var = this.b;
-        switch (b) {
-            case 0:
-                return ud9Var.S ? uo6.a0("MilesShort", null, 2131748061, Integer.valueOf(i)) : uo6.a0("KMetersShort", null, 2131748703, Integer.valueOf(i));
-            default:
-                if (!ud9Var.S) {
-                    if (i == 1) {
-                        return uo6.a0("MetersShort", null, 2131748076, 50);
-                    }
-                    if (i > 1) {
-                        i--;
-                    }
-                    return uo6.a0("MetersShort", null, 2131748076, Integer.valueOf(i * 100));
-                }
-                if (i == 1) {
-                    return uo6.a0("FootsShort", null, 2131750519, Integer.valueOf(v28.Y3));
-                }
-                if (i > 1) {
-                    i--;
-                }
-                Locale locale = Locale.US;
-                return bxb.i(i, ".");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || pd9.class != obj.getClass()) {
+            return false;
+        }
+        pd9 pd9Var = (pd9) obj;
+        return this.a == pd9Var.a && this.b == pd9Var.b;
     }
 
-    @Override // r58
-    public final void g(t58 t58Var, int i) {
-        ud9 ud9Var = this.b;
-        try {
-            ud9Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        ud9Var.c(true);
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

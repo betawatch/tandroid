@@ -1,38 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class tm3 extends qr2 {
-    public int H;
-    public final /* synthetic */ Drawable I;
-    public final /* synthetic */ Drawable J;
-    public final /* synthetic */ to3 K;
+public final class tm3 extends oa {
+    public final boolean d;
+    public final /* synthetic */ oo3 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tm3(to3 to3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.K = to3Var;
-        this.I = drawable3;
-        this.J = drawable4;
+    public tm3(oo3 oo3Var, boolean z) {
+        this.e = oo3Var;
+        this.d = z;
     }
 
-    @Override // qr2, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        to3 to3Var = this.K;
-        int i = to3Var.b;
-        int f = to3Var.f(i == 0 ? d7c.m8 : d7c.G8);
-        if (this.H != f) {
-            this.H = f;
-            int f2 = mr2.f(0.1f, to3Var.f(i == 0 ? d7c.u8 : d7c.J8), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.I.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.J.setColorFilter(new PorterDuffColorFilter(f, mode));
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        return false;
+    }
+
+    @Override // to9
+    public final int b() {
+        boolean z = this.d;
+        oo3 oo3Var = this.e;
+        return (z ? oo3Var.H : oo3Var.y).size();
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        wm3 wm3Var = (wm3) pp9Var.a;
+        wm3Var.b = i;
+        boolean z = this.d;
+        oo3 oo3Var = this.e;
+        if (z) {
+            wm3Var.setDialogId(((um3) oo3Var.H.get(i)).c);
+        } else {
+            wm3Var.setDialogId(((um3) oo3Var.y.get(i)).c);
         }
-        super.draw(canvas);
+    }
+
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        wm3 wm3Var = new wm3(this.e, viewGroup.getContext());
+        boolean z = this.d;
+        wm3Var.R = z;
+        if (z) {
+            wm3Var.d(1.0f, 1.0f, 0.0f, false);
+        }
+        return new yn9(wm3Var);
     }
 }

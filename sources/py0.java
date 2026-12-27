@@ -1,29 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class py0 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class py0 implements qhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rz0 b;
+    public final /* synthetic */ nz0 b;
 
-    public /* synthetic */ py0(rz0 rz0Var, byte b) {
+    public /* synthetic */ py0(nz0 nz0Var, byte b) {
         this.a = b;
-        this.b = rz0Var;
+        this.b = nz0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // qhe
+    public final void a(Object obj) {
         byte b = this.a;
-        rz0 rz0Var = this.b;
+        nz0 nz0Var = this.b;
         switch (b) {
             case 0:
-                rz0Var.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rz0Var.h();
+                Boolean bool = (Boolean) obj;
+                fz0 fz0Var = nz0Var.H;
+                if (fz0Var != null) {
+                    if (!bool.booleanValue()) {
+                        fz0Var.T = System.currentTimeMillis();
+                        fz0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        fz0Var.T = System.currentTimeMillis();
+                        fz0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
                 break;
             default:
-                rz0Var.I.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                an.h3(new y20(nz0Var, (TLRPC.UserFull) obj, (byte) 23));
                 break;
         }
     }

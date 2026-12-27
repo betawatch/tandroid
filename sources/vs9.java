@@ -1,271 +1,140 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vs9 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zt9 b;
+public final class vs9 extends FrameLayout {
+    public final go a;
+    public float b;
+    private final Path c;
+    public Boolean d;
+    public final /* synthetic */ zs9 e;
 
-    public /* synthetic */ vs9(zt9 zt9Var, byte b) {
-        this.a = b;
-        this.b = zt9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vs9(zs9 zs9Var, Context context) {
+        super(context);
+        this.e = zs9Var;
+        this.a = new go(250L, this, d93.h);
+        this.c = new Path();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00a5  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x013c  */
-    @Override // cxc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        boolean z;
-        int m0;
-        jtc jtcVar;
-        ot9 ot9Var;
-        boolean z2;
-        HashSet hashSet;
-        boolean z3;
-        HashSet hashSet2;
-        boolean z4;
-        byte b = this.a;
-        Long l = null;
-        zt9 zt9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = 0;
-                HashSet hashSet3 = (HashSet) obj;
-                ot9 ot9Var2 = zt9Var.d;
-                if (!hashSet3.equals(zt9Var.C0())) {
-                    zt9Var.P = null;
-                    zt9Var.R = null;
-                    ot9Var2.l.clear();
-                    if (!hashSet3.isEmpty()) {
-                        ArrayList arrayList = ot9Var2.h;
-                        int size = arrayList.size();
-                        while (i < size) {
-                            Object obj2 = arrayList.get(i);
-                            i++;
-                            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj2;
-                            TLRPC.Document document = stargiftattributemodel.document;
-                            if (document != null && !hashSet3.contains(Long.valueOf(document.id))) {
-                                ot9Var2.l.add(Long.valueOf(stargiftattributemodel.document.id));
-                            }
-                        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        wde wdeVar;
+        View[] viewArr;
+        lce G;
+        zs9 zs9Var = this.e;
+        View[] viewPages = zs9Var.k1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        int length = viewPages.length;
+        int i = 0;
+        while (i < length) {
+            View view = viewPages[i];
+            if (view == null) {
+                viewArr = viewPages;
+            } else {
+                ys9 ys9Var = (ys9) view;
+                FrameLayout frameLayout = ys9Var.e;
+                cee ceeVar = ys9Var.f;
+                float i2 = Utilities.i(1.0f - Math.abs(ys9Var.getTranslationX() / ys9Var.getMeasuredWidth()), 1.0f, f);
+                float f2 = this.b;
+                float paddingTop = frameLayout.getPaddingTop();
+                int i3 = 0;
+                while (true) {
+                    int childCount = ceeVar.getChildCount();
+                    wdeVar = ceeVar.j3;
+                    if (i3 >= childCount) {
+                        break;
                     }
-                    ot9Var2.r();
-                    zt9Var.J0();
-                    break;
+                    View childAt = ceeVar.getChildAt(i3);
+                    ceeVar.i3.getClass();
+                    int G2 = ap9.G(childAt);
+                    View[] viewArr2 = viewPages;
+                    if (G2 >= 0 && G2 < wdeVar.H.size() && (G = wdeVar.G(G2)) != null && G.a == 28) {
+                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
+                    }
+                    i3++;
+                    viewPages = viewArr2;
                 }
-                break;
-            case 1:
-                zt9Var.r0((HashSet) obj);
-                break;
-            default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                ot9 ot9Var3 = zt9Var.d;
-                if (!zt9Var.T) {
-                    xg8 xg8Var = zt9Var.R;
-                    if (xg8Var != null) {
-                        boolean z5 = ot9Var3.z;
-                        ArrayList arrayList2 = ot9Var3.j;
-                        ArrayList arrayList3 = ot9Var3.i;
-                        ArrayList arrayList4 = ot9Var3.h;
-                        if (!z5 && (!arrayList4.isEmpty() || !arrayList3.isEmpty() || !arrayList2.isEmpty())) {
-                            zt9Var.R = null;
-                            if (!ot9Var3.m()) {
-                                HashSet hashSet4 = (HashSet) xg8Var.b;
-                                HashSet hashSet5 = ot9Var3.l;
-                                if (!hashSet4.isEmpty()) {
-                                    ArrayList arrayList5 = new ArrayList();
-                                    int size2 = arrayList4.size();
-                                    boolean z6 = false;
-                                    int i2 = 0;
-                                    while (i2 < size2) {
-                                        Object obj3 = arrayList4.get(i2);
-                                        i2++;
-                                        TL_stars.starGiftAttributeModel stargiftattributemodel2 = (TL_stars.starGiftAttributeModel) obj3;
-                                        TLRPC.Document document2 = stargiftattributemodel2.document;
-                                        ot9 ot9Var4 = ot9Var3;
-                                        if (document2 != null) {
-                                            l = Long.valueOf(document2.id);
-                                        }
-                                        if (l != null) {
-                                            String str = stargiftattributemodel2.name;
-                                            if (str == null || !hashSet4.contains(zt9.s0(str))) {
-                                                arrayList5.add(l);
-                                            } else {
-                                                z6 = true;
-                                            }
-                                        }
-                                        ot9Var3 = ot9Var4;
-                                        l = null;
-                                    }
-                                    ot9Var = ot9Var3;
-                                    if (z6) {
-                                        hashSet5.clear();
-                                        hashSet5.addAll(arrayList5);
-                                        z2 = true;
-                                        hashSet = (HashSet) xg8Var.c;
-                                        ot9Var3 = ot9Var;
-                                        HashSet hashSet6 = ot9Var3.m;
-                                        if (!hashSet.isEmpty()) {
-                                            ArrayList arrayList6 = new ArrayList();
-                                            int size3 = arrayList3.size();
-                                            boolean z7 = false;
-                                            int i3 = 0;
-                                            while (i3 < size3) {
-                                                Object obj4 = arrayList3.get(i3);
-                                                i3++;
-                                                TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj4;
-                                                Integer valueOf = Integer.valueOf(stargiftattributebackdrop.backdrop_id);
-                                                String str2 = stargiftattributebackdrop.name;
-                                                if (str2 == null || !hashSet.contains(zt9.s0(str2))) {
-                                                    arrayList6.add(valueOf);
-                                                } else {
-                                                    z7 = true;
-                                                }
-                                            }
-                                            if (z7) {
-                                                hashSet6.clear();
-                                                hashSet6.addAll(arrayList6);
-                                                z3 = true;
-                                                boolean z8 = z2 | z3;
-                                                hashSet2 = (HashSet) xg8Var.d;
-                                                HashSet hashSet7 = ot9Var3.n;
-                                                if (!hashSet2.isEmpty()) {
-                                                    ArrayList arrayList7 = new ArrayList();
-                                                    int size4 = arrayList2.size();
-                                                    boolean z9 = false;
-                                                    int i4 = 0;
-                                                    while (i4 < size4) {
-                                                        Object obj5 = arrayList2.get(i4);
-                                                        i4++;
-                                                        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj5;
-                                                        TLRPC.Document document3 = stargiftattributepattern.document;
-                                                        Long valueOf2 = document3 == null ? null : Long.valueOf(document3.id);
-                                                        if (valueOf2 != null) {
-                                                            String str3 = stargiftattributepattern.name;
-                                                            if (str3 == null || !hashSet2.contains(zt9.s0(str3))) {
-                                                                arrayList7.add(valueOf2);
-                                                            } else {
-                                                                z9 = true;
-                                                            }
-                                                        }
-                                                    }
-                                                    if (z9) {
-                                                        hashSet7.clear();
-                                                        hashSet7.addAll(arrayList7);
-                                                        z4 = true;
-                                                        z = z8 | z4;
-                                                        if (z) {
-                                                            ot9Var3.r();
-                                                        }
-                                                        if (!z) {
-                                                            zt9Var.J0();
-                                                            break;
-                                                        } else {
-                                                            TL_stars.StarGiftAttribute starGiftAttribute = zt9Var.P;
-                                                            if (starGiftAttribute != null && !ot9Var3.z) {
-                                                                zt9Var.P = null;
-                                                                if (!ot9Var3.m() && ot9Var3.k(zt9Var.Q) && zt9Var.h0(starGiftAttribute)) {
-                                                                    zt9Var.J0();
-                                                                    break;
-                                                                }
-                                                            }
-                                                            za zaVar = zt9Var.h;
-                                                            if (zaVar != null && (jtcVar = zaVar.j3) != null) {
-                                                                jtcVar.O(true);
-                                                                if (booleanValue) {
-                                                                    zt9Var.h.B0(0);
-                                                                }
-                                                            }
-                                                            zt9Var.J0();
-                                                            if (zt9Var.M != null && (m0 = zt9Var.m0()) != zt9Var.N) {
-                                                                zt9Var.N = m0;
-                                                                zt9Var.M.run();
-                                                            }
-                                                            if (zt9Var.h != null && zt9Var.p0()) {
-                                                                ot9Var3.q(false);
-                                                                break;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                                z4 = false;
-                                                z = z8 | z4;
-                                                if (z) {
-                                                }
-                                                if (!z) {
-                                                }
-                                            }
-                                        }
-                                        z3 = false;
-                                        boolean z82 = z2 | z3;
-                                        hashSet2 = (HashSet) xg8Var.d;
-                                        HashSet hashSet72 = ot9Var3.n;
-                                        if (!hashSet2.isEmpty()) {
-                                        }
-                                        z4 = false;
-                                        z = z82 | z4;
-                                        if (z) {
-                                        }
-                                        if (!z) {
-                                        }
-                                    }
-                                    z2 = false;
-                                    hashSet = (HashSet) xg8Var.c;
-                                    ot9Var3 = ot9Var;
-                                    HashSet hashSet62 = ot9Var3.m;
-                                    if (!hashSet.isEmpty()) {
-                                    }
-                                    z3 = false;
-                                    boolean z822 = z2 | z3;
-                                    hashSet2 = (HashSet) xg8Var.d;
-                                    HashSet hashSet722 = ot9Var3.n;
-                                    if (!hashSet2.isEmpty()) {
-                                    }
-                                    z4 = false;
-                                    z = z822 | z4;
-                                    if (z) {
-                                    }
-                                    if (!z) {
-                                    }
-                                }
-                            }
-                            ot9Var = ot9Var3;
-                            z2 = false;
-                            hashSet = (HashSet) xg8Var.c;
-                            ot9Var3 = ot9Var;
-                            HashSet hashSet622 = ot9Var3.m;
-                            if (!hashSet.isEmpty()) {
-                            }
-                            z3 = false;
-                            boolean z8222 = z2 | z3;
-                            hashSet2 = (HashSet) xg8Var.d;
-                            HashSet hashSet7222 = ot9Var3.n;
-                            if (!hashSet2.isEmpty()) {
-                            }
-                            z4 = false;
-                            z = z8222 | z4;
-                            if (z) {
-                            }
-                            if (!z) {
-                            }
+                viewArr = viewPages;
+                this.b = (paddingTop * i2) + f2;
+                if (ys9Var.getVisibility() == 0) {
+                    dr0 dr0Var = ys9Var.h;
+                    float f3 = -dr0Var.getHeight();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= ceeVar.getChildCount()) {
+                            break;
                         }
+                        View childAt2 = ceeVar.getChildAt(i4);
+                        ceeVar.i3.getClass();
+                        if (wdeVar.G(ap9.G(childAt2)).a == 28) {
+                            f3 = childAt2.getY() + frameLayout.getPaddingTop();
+                            break;
+                        }
+                        i4++;
                     }
-                    z = false;
-                    if (!z) {
-                    }
+                    dr0Var.setTranslationY(Math.max(an.m, f3));
                 }
-                break;
+            }
+            i++;
+            viewPages = viewArr;
+            f = 0.0f;
         }
+        float f4 = this.a.f(false, this.b <= ((float) an.m) ? 1.0f : 0.0f);
+        float f5 = an.m;
+        float f6 = f5 * f4;
+        float max = Math.max(f5, this.b) - (an.m * f4);
+        this.b = max;
+        RectF rectF = an.P;
+        rectF.set(zs9Var.v0, max, getWidth() - zs9Var.v0, an.M(8.0f) + getHeight());
+        float Y1 = an.Y1(f4, an.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, zs9Var.l1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        boolean z = f6 > ((float) an.m) / 2.0f;
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = an.B(ord.u0(ord.b5, zs9Var.K0)) > 0.721f;
+            boolean z3 = an.B(ord.s(ord.u0(ord.m8, zs9Var.K0), 855638016)) > 0.721f;
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            an.s3(zs9Var.getWindow(), z2);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.e.dismiss();
+        return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

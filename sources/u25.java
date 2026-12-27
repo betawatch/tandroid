@@ -1,86 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u25 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class u25 extends b35 {
+    public final /* synthetic */ c35 y;
 
-    public /* synthetic */ u25(ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u25(c35 c35Var) {
+        super(c35Var);
+        this.y = c35Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
-    
-        if (r8.a != 0) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
-    
-        if (r8.a != 0) goto L31;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                b17 b17Var = (b17) obj;
-                b17 b17Var2 = (b17) obj2;
-                if (b17Var.a != 0) {
-                    break;
-                } else {
-                    break;
-                }
-                int indexOf = arrayList.indexOf(b17Var);
-                int indexOf2 = arrayList.indexOf(b17Var2);
-                if (indexOf <= indexOf2) {
-                    if (indexOf >= indexOf2) {
-                        return 0;
-                    }
-                    return -1;
-                }
-                return 1;
-            case 1:
-                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
-                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
-                if (indexOf3 > indexOf4) {
-                    return 1;
-                }
-                return indexOf3 < indexOf4 ? -1 : 0;
-            default:
-                e57 e57Var = (e57) obj;
-                e57 e57Var2 = (e57) obj2;
-                int indexOf5 = arrayList.indexOf(e57Var.a);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (indexOf5 < 0) {
-                    indexOf5 = Integer.MAX_VALUE;
-                }
-                int indexOf6 = arrayList.indexOf(e57Var2.a);
-                if (indexOf6 >= 0) {
-                    i = indexOf6;
-                }
-                if (indexOf5 >= i) {
-                    if (indexOf5 <= i) {
-                        int length = e57Var.b.length();
-                        int length2 = e57Var2.b.length();
-                        if (length >= length2) {
-                            if (length <= length2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
+    @Override // b35
+    public final void F(boolean z) {
+        c35 c35Var = this.y;
+        t7 t7Var = c35Var.K;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
+        c35Var.s.e(z, true);
+    }
+
+    @Override // to9
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        hmb hmbVar = this.y.s;
+        if (isEmpty) {
+            hmbVar.setStickerType(11);
+            hmbVar.d.setText(qo6.M0(2131745322, null));
+        } else {
+            hmbVar.setStickerType(1);
+            hmbVar.d.setText(qo6.a0(null, null, 2131747735, this.f));
         }
     }
 }

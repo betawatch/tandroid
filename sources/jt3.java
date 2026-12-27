@@ -1,75 +1,101 @@
 // default package
 
-import android.media.AudioRecord;
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class jt3 {
-    public final Object a = new Object();
-    public byte[] b = new byte[320000];
-    public int c;
-    public boolean d;
-    public AudioRecord e;
-    public Thread f;
-    public volatile qu3 g;
-    public double h;
-    public int i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jt3 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public final void a(int i, byte[] bArr) {
-        synchronized (this.a) {
-            int i2 = this.c + i;
-            if (i2 > 19200000) {
-                return;
-            }
-            byte[] bArr2 = this.b;
-            if (i2 > bArr2.length) {
-                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
-                this.b = bArr2;
-            }
-            System.arraycopy(bArr, 0, bArr2, this.c, i);
-            this.c += i;
-            this.a.notifyAll();
-        }
+    public /* synthetic */ jt3(z71 z71Var, boolean z, int i, n91 n91Var, Runnable runnable, Context context, krd krdVar) {
+        this.d = z71Var;
+        this.b = z;
+        this.c = i;
+        this.e = n91Var;
+        this.f = runnable;
+        this.h = context;
+        this.n = krdVar;
     }
 
-    public final byte[] b(int i, int i2) {
-        byte[] copyOfRange;
-        synchronized (this.a) {
-            int max = Math.max(0, Math.min(i, this.c));
-            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
-        }
-        return copyOfRange;
-    }
-
-    public final int c() {
-        int i;
-        synchronized (this.a) {
-            i = this.c;
-        }
-        return i;
-    }
-
-    public final void d() {
-        synchronized (this.a) {
-            this.d = true;
-            this.a.notifyAll();
-        }
-        AudioRecord audioRecord = this.e;
-        if (audioRecord != null) {
-            try {
-                audioRecord.stop();
-            } catch (Exception unused) {
-            }
-            try {
-                Thread thread = this.f;
-                if (thread != null) {
-                    thread.join(300L);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        boolean z2 = this.b;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                nt3 nt3Var = (nt3) obj5;
+                String str = (String) obj3;
+                String[] strArr = (String[]) obj2;
+                t65 t65Var = (t65) obj;
+                nt3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                String M0 = DictationAsr.M0((ys3) obj4, str);
+                int length = strArr.length;
+                int i = 0;
+                while (i < length) {
+                    String str2 = strArr[i];
+                    arrayList.add(new m7(nt3Var.h, nt3.R(str2), null, this.c, (z2 && str2.equals(M0)) ? true : z));
+                    arrayList2.add(new p33(nt3Var, str, str2, (byte) 9));
+                    i++;
+                    z = false;
                 }
-            } catch (InterruptedException unused2) {
-            }
-            this.e.release();
-            this.e = null;
+                t65Var.h(arrayList, arrayList2);
+                break;
+            default:
+                z71 z71Var = (z71) obj5;
+                n91 n91Var = (n91) obj4;
+                Runnable runnable = (Runnable) obj3;
+                Context context = (Context) obj2;
+                krd krdVar = (krd) obj;
+                z71Var.setLoading(true);
+                int i2 = this.c;
+                if (!z2) {
+                    juc jucVar = new juc();
+                    TLRPC.GlobalPrivacySettings globalPrivacySettings = b03.r(i2).b0;
+                    jucVar.settings = globalPrivacySettings;
+                    if (globalPrivacySettings == null) {
+                        globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
+                        jucVar.settings = globalPrivacySettings;
+                    }
+                    globalPrivacySettings.hide_read_marks = false;
+                    ConnectionsManager.getInstance(i2).sendRequest(jucVar, new dq0(context, krdVar, z71Var, n91Var, runnable, (byte) 8));
+                    break;
+                } else {
+                    luc lucVar = new luc();
+                    lucVar.key = p4c.y;
+                    lucVar.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+                    ConnectionsManager.getInstance(i2).sendRequest(lucVar, new qi5(z71Var, n91Var, runnable, (byte) 16));
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ jt3(nt3 nt3Var, ys3 ys3Var, String str, String[] strArr, int i, boolean z, t65 t65Var) {
+        this.d = nt3Var;
+        this.e = ys3Var;
+        this.f = str;
+        this.h = strArr;
+        this.c = i;
+        this.b = z;
+        this.n = t65Var;
     }
 }

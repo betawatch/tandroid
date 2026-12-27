@@ -1,17 +1,31 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class awc {
-    public final WeakReference a;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public wbc d;
+public final class awc extends TLMethod {
+    public int num;
+    public TL_aicompose.InputAiComposeTone tone;
 
-    public awc(h01 h01Var) {
-        this.a = new WeakReference(h01Var);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (j1c) TLObject.TLdeserialize("aiComposeToneExample", -237623060 != i ? null : new j1c(), inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "aicompose.getToneExample";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-776688876);
+        this.tone.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.num);
     }
 }

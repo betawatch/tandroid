@@ -1,68 +1,109 @@
 // default package
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class b87 {
-    public final Bundle a;
-    public y87 b;
+public final class b87 implements IBinder.DeathRecipient {
+    public final b27 a = new b27(this);
+    public xf3 b;
+    public c27 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ cr e;
 
-    public b87(y87 y87Var, boolean z) {
-        if (y87Var == null) {
-            to6.k("selector must not be null");
-            throw null;
-        }
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        this.b = y87Var;
-        bundle.putBundle("selector", y87Var.a);
-        bundle.putBoolean("activeScan", z);
+    public b87(cr crVar, byte b) {
+        this.d = b;
+        this.e = crVar;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            y87 b = y87.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = y87.c;
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        cr crVar = this.e;
+        switch (b) {
+            case 0:
+                e87 e87Var = (e87) crVar;
+                e87Var.p0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                e87Var.r();
+                e87Var.q(false);
+                break;
+            default:
+                z87 z87Var = (z87) crVar;
+                z87Var.f0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                z87Var.f();
+                z87Var.k();
+                break;
+        }
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                e87 e87Var = (e87) this.e;
+                e87Var.o0 = playbackStateCompat;
+                e87Var.q(false);
+                break;
+        }
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        cr crVar = this.e;
+        switch (b) {
+            case 0:
+                e87 e87Var = (e87) crVar;
+                ti4 ti4Var = e87Var.m0;
+                if (ti4Var != null) {
+                    ti4Var.D(e87Var.n0);
+                    e87Var.m0 = null;
+                    break;
+                }
+                break;
+            default:
+                z87 z87Var = (z87) crVar;
+                ti4 ti4Var2 = z87Var.d0;
+                if (ti4Var2 != null) {
+                    ti4Var2.D(z87Var.e0);
+                    z87Var.d0 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        xf3 xf3Var = this.b;
+        if (xf3Var != null) {
+            Message obtainMessage = xf3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            xf3 xf3Var = new xf3(this, handler.getLooper());
+            this.b = xf3Var;
+            xf3Var.b = true;
+        } else {
+            xf3 xf3Var2 = this.b;
+            if (xf3Var2 != null) {
+                xf3Var2.b = false;
+                xf3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
             }
         }
     }
 
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof b87) {
-            b87 b87Var = (b87) obj;
-            a();
-            y87 y87Var = this.b;
-            b87Var.a();
-            if (y87Var.equals(b87Var.b) && b() == b87Var.b()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ (b() ? 1 : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        this.b.a();
-        sb.append(!r2.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

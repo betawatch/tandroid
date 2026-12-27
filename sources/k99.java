@@ -1,78 +1,65 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class k99 implements w3d {
-    public final /* synthetic */ u69 a;
+public final /* synthetic */ class k99 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public k99(u69 u69Var) {
-        this.a = u69Var;
+    public /* synthetic */ k99(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    @Override // w3d
-    public final void a(int i) {
-        u69 u69Var = this.a;
-        int i2 = u69Var.s1;
-        boolean z = i >= i2;
-        if (i != i2) {
-            u69Var.s1 = i;
-        }
-        lp7 lp7Var = u69Var.W0;
-        if (lp7Var != null) {
-            p99 p99Var = u69Var.H0;
-            lp7Var.b(i - (p99Var != null ? p99Var.j() : 0), z);
-        }
-    }
-
-    @Override // w3d
-    public final void b(float f, int i, int i2) {
-        tz5 tz5Var;
-        u69 u69Var = this.a;
-        u69Var.B(f, i);
-        if (i2 == 0) {
-            int k = u69Var.H0.k(i);
-            u69Var.getCurrentItemView();
-            int childCount = u69Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = u69Var.getChildAt(i3);
-                if (childAt instanceof yg0) {
-                    p99 p99Var = u69Var.H0;
-                    int k2 = p99Var.k(p99Var.d.indexOf(childAt));
-                    ImageReceiver imageReceiver = ((yg0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.x0;
-                    if (k2 >= 0 && k2 < u69Var.a1.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.x0 = true;
-                                imageReceiver.v0(false);
-                            }
-                            tz5 tz5Var2 = (tz5) u69Var.a1.get(k2);
-                            if (tz5Var2 != null) {
-                                mk4 I = mk4.I(u69Var.P0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tz5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    mk4.N.b(new h34(I, tL_fileLocationToBeDeprecated, (byte) 22));
-                                }
-                            }
-                        } else if (z) {
-                            ho l = imageReceiver.l();
-                            if (l != null && (tz5Var = (tz5) u69Var.a1.get(k2)) != null) {
-                                l.y(tz5Var.j, false, true);
-                            }
-                            imageReceiver.x0 = false;
-                            imageReceiver.w0();
-                        }
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 1:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 2:
+                eVar.presentFragment(new am9());
+                break;
+            case 3:
+                eVar.presentFragment(new pxe());
+                break;
+            case 4:
+                pxe.X0(eVar.getContext(), eVar.getResourceProvider());
+                break;
+            case 5:
+                dl.q0(7, null, eVar);
+                break;
+            case 6:
+                dl.q0(8, null, eVar);
+                break;
+            case 7:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.b1 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 8:
+                ayb.s(1, eVar);
+                break;
+            case 9:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
+                break;
+            default:
+                if (x51.a(eVar)) {
+                    x51.b0(eVar).I(R.raw.contact_check, qo6.M0(2131742593, null), qo6.M0(2131742592, null)).j();
+                    break;
                 }
-            }
+                break;
         }
-    }
-
-    @Override // w3d
-    public final void c(int i) {
     }
 }

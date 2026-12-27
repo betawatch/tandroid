@@ -1,55 +1,75 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.EglRenderer;
-import org.webrtc.GlRectDrawer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ju8 implements VideoSink {
-    public final EglRenderer a;
-    public SurfaceTexture b;
-    public boolean c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ju8 {
+    public final /* synthetic */ ht8 a;
 
-    public ju8(mu8 mu8Var) {
-        EglRenderer eglRenderer = new EglRenderer("pip-egl");
-        this.a = eglRenderer;
-        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
-        mu8Var.setSurfaceTextureListener(new r46(this, (byte) 1));
-        SurfaceTexture surfaceTexture = mu8Var.getSurfaceTexture();
-        if (surfaceTexture == null || mu8Var.a == null) {
-            return;
-        }
-        int width = mu8Var.getWidth();
-        int height = mu8Var.getHeight();
-        if (this.c || this.b == surfaceTexture) {
-            return;
-        }
-        this.b = surfaceTexture;
-        if (width > 0 && height > 0) {
-            eglRenderer.setLayoutAspectRatio(width / height);
-        }
-        eglRenderer.createEglSurface(surfaceTexture);
+    public ju8(ht8 ht8Var) {
+        this.a = ht8Var;
     }
 
-    public final void a() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        this.a.release();
-        this.b = null;
+    @JavascriptInterface
+    public void onPlayerError(String str) {
+        an.h3(new xr7(this, Integer.parseInt(str), (byte) 10));
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        if (this.c) {
-            return;
+    @JavascriptInterface
+    public void onPlayerLoaded() {
+        an.h3(new hu8(this, (byte) 0));
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyBufferedPosition(float f) {
+        this.a.N = f;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyCurrentPosition(int i) {
+        this.a.M = i * 1000;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyDuration(int i) {
+        ht8 ht8Var = this.a;
+        ht8Var.L = i * 1000;
+        String str = ht8Var.s;
+        if (str != null) {
+            ht8Var.g(str);
+            ht8Var.s = null;
         }
-        this.a.onFrame(videoFrame);
+    }
+
+    @JavascriptInterface
+    public void onPlayerStateChange(String str) {
+        int i;
+        int parseInt = Integer.parseInt(str);
+        ht8 ht8Var = this.a;
+        boolean z = ht8Var.K;
+        boolean z2 = false;
+        byte b = 1;
+        ht8Var.K = parseInt == 1 || parseInt == 3;
+        ht8Var.a(z);
+        if (parseInt != 0) {
+            if (parseInt != 1) {
+                i = 2;
+                if (parseInt == 2) {
+                    i = 3;
+                } else if (parseInt != 3) {
+                    i = 1;
+                }
+            } else {
+                i = 3;
+            }
+            z2 = true;
+        } else {
+            i = 4;
+        }
+        if (i == 3 && ht8Var.h.getVisibility() != 4) {
+            an.i3(new hu8(this, b), 300L);
+        }
+        an.h3(new z47(this, z2, i, b));
     }
 }

@@ -1,46 +1,37 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ph1 implements in9 {
-    public final /* synthetic */ yh1 a;
+public final /* synthetic */ class ph1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qh1 b;
 
-    public ph1(yh1 yh1Var) {
-        this.a = yh1Var;
+    public /* synthetic */ ph1(qh1 qh1Var, byte b) {
+        this.a = b;
+        this.b = qh1Var;
     }
 
-    @Override // in9
-    public final void d(int i, View view) {
-        boolean z = view instanceof uh1;
-        yh1 yh1Var = this.a;
-        if (!z) {
-            if (view instanceof sh1) {
-                yh1Var.k0(true);
-                return;
-            }
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qh1 qh1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qh1Var.n = floatValue;
+                qh1Var.f.setTranslationX(floatValue * an.M(16.0f));
+                qh1Var.d.setAlpha(qh1Var.n);
+                break;
+            default:
+                qh1Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = ord.t6;
+                krd krdVar = qh1Var.b;
+                int f = gr2.f(qh1Var.J, ord.u0(i, krdVar), ord.u0(ord.h6, krdVar));
+                qh1Var.e.b(f);
+                qh1Var.f.setTextColor(f);
+                break;
         }
-        uh1 uh1Var = (uh1) view;
-        TLRPC.TL_username tL_username = uh1Var.w;
-        if (tL_username == null || uh1Var.r) {
-            return;
-        }
-        if (tL_username.editable && yh1Var.y == 0) {
-            yh1Var.b.E0(0);
-            yh1Var.k0(true);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yh1Var.getResourceProvider(), yh1Var.getParentActivity());
-        String M0 = uo6.M0(tL_username.active ? 2131743113 : 2131743120, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        efVar.X = uo6.M0(tL_username.active ? 2131743111 : 2131743118, null);
-        alertDialog$Builder.j(uo6.M0(tL_username.active ? 2131748967 : 2131744909, null), new cp((Object) this, (Object) tL_username, i, (Object) view, (byte) 2));
-        alertDialog$Builder.g(uo6.M0(2131752532, null), new oo0((byte) 22));
-        alertDialog$Builder.o();
     }
 }

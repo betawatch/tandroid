@@ -1,47 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ss9 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ ss9 b;
+import android.content.Context;
 
-    static {
-        try {
-            b = new ss9();
-        } catch (Throwable th) {
-            a = th;
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ss9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ x51 c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ krd e;
+
+    public /* synthetic */ ss9(Runnable runnable, x51 x51Var, Context context, krd krdVar, byte b) {
+        this.a = b;
+        this.b = runnable;
+        this.c = x51Var;
+        this.d = context;
+        this.e = krdVar;
     }
 
-    public static ss9 a() {
-        String stringBuffer;
-        ss9 ss9Var = b;
-        if (ss9Var != null) {
-            return ss9Var;
-        }
-        Throwable th = a;
-        if (th == null) {
-            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-        } else {
-            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-            stringBuffer2.append(th);
-            stringBuffer = stringBuffer2.toString();
-        }
-        x18 x18Var = new x18(stringBuffer);
-        x18Var.a = th;
-        throw x18Var;
-    }
-
-    public static void b(qqa qqaVar) {
-        Object obj = qqaVar.c;
-        if (obj instanceof y1) {
-            if (((y1) obj).isParsed()) {
-                return;
-            }
-            ((y1) obj).parseDetails();
-        } else {
-            throw new RuntimeException("Only methods in subclasses of " + y1.class.getName() + " can  be annotated with ParseDetail");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        krd krdVar = this.e;
+        Context context = this.d;
+        x51 x51Var = this.c;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                x51Var.c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 10), krdVar)).j();
+                break;
+            case 1:
+                runnable.run();
+                x51Var.c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 12), krdVar)).j();
+                break;
+            default:
+                runnable.run();
+                x51Var.c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 13), krdVar)).j();
+                break;
         }
     }
 }

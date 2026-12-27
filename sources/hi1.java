@@ -1,35 +1,24 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hi1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yi1 b;
+public final class hi1 extends o8 {
+    public final /* synthetic */ ui1 p;
 
-    public /* synthetic */ hi1(yi1 yi1Var, byte b) {
-        this.a = b;
-        this.b = yi1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hi1(ui1 ui1Var, gi1 gi1Var) {
+        super(gi1Var, -2, -2);
+        this.p = ui1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yi1 yi1Var = this.b;
-        switch (b) {
-            case 0:
-                yi1Var.L0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                yi1Var.q1();
-                yi1Var.M0 = null;
-                break;
-            case 1:
-                yi1Var.i1(false);
-                yi1Var.I.f();
-                break;
-            default:
-                yi1Var.h1();
-                break;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ui1 ui1Var = this.p;
+        if (ui1Var.K0 != this) {
+            return;
         }
+        q51.e();
+        ui1Var.K0 = null;
     }
 }

@@ -1,42 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class i4d extends ci6 {
-    public final /* synthetic */ bk2 r;
+public final class i4d extends TLMethod {
+    private int flags;
+    public boolean revoke;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i4d(bk2 bk2Var, Context context) {
-        super(context);
-        this.r = bk2Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        tkc tkcVar;
+        if (-275956116 != i) {
+            tkcVar = null;
+        } else {
+            tkcVar = new tkc();
+            tkcVar.messages = new ArrayList<>();
+        }
+        return (tkc) TLObject.TLdeserialize("messages.affectedFoundMessages", tkcVar, inputSerializedData, i, z);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((cn.M(21.0f) + r6.getRight()) > ((n4d) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // ci6, ro9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, qo9 qo9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - cn.M(21.0f) < 0)) {
-            j += cn.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= cn.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(v28.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            qo9Var.b(-j, -k, max, this.j);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deletePhoneCallHistory";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-104078327);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

@@ -1,38 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.view.View;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class f6b {
+    public int a;
+    public int b;
+    public int[] c = null;
+    public byte d = 1;
+    public khe e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class f6b extends ci6 {
-    public final /* synthetic */ tcd r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f6b(tcd tcdVar, Context context) {
-        super(context);
-        this.r = tcdVar;
+    public final int a() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[iArr.length - 1] : this.b;
     }
 
-    @Override // ci6, ro9
-    public final void g(View view, qo9 qo9Var) {
-        za zaVar = this.r.a;
-        if (zaVar != null) {
-            go9 layoutManager = zaVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, go9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                qo9Var.b(i, i2, m, this.j);
-            }
-        }
-    }
-
-    @Override // ci6
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
+    public final int b() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[0] : this.a;
     }
 }

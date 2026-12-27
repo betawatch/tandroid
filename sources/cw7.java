@@ -1,27 +1,34 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class cw7 extends w13 {
-    public FileOutputStream a;
-    public long b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ zt7 d;
-    public int e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class cw7 extends bla {
+    public final /* synthetic */ byte n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cw7(zt7 zt7Var, v13 v13Var) {
-        super(v13Var);
-        this.d = zt7Var;
+    public /* synthetic */ cw7(Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.n = b;
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.i(null, this);
+    @Override // bla
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return an.M(54.0f);
     }
 }

@@ -1,25 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class p8a extends ii3 {
-    @Override // ii3
-    public final void c(Context context, int i, r60 r60Var, Handler handler, sd4 sd4Var, ArrayList arrayList) {
-        arrayList.add(new o8a(context, this.b, handler, sd4Var, r60Var));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class p8a implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ y8a a;
+
+    public p8a(y8a y8aVar) {
+        this.a = y8aVar;
     }
 
-    @Override // ii3
-    public final void e(Context context, int i, Handler handler, sd4 sd4Var, ArrayList arrayList) {
-        l07 l07Var = new l07(context);
-        l07Var.c = this.b;
-        l07Var.d = (short) 5000;
-        l07Var.e = handler;
-        l07Var.f = sd4Var;
-        l07Var.g = (byte) 50;
-        arrayList.add(new q8a(l07Var));
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Surface surface = new Surface(surfaceTexture);
+        y8a y8aVar = this.a;
+        y8aVar.u0 = surface;
+        y8aVar.v();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        y8a y8aVar = this.a;
+        Surface surface = y8aVar.u0;
+        y8aVar.u0 = null;
+        dn6 dn6Var = new dn6(surface, surfaceTexture, (byte) 3);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (!y8aVar.v0 || sharedInstance == null) {
+            y8aVar.v0 = false;
+            dn6Var.run();
+        } else {
+            y8aVar.v0 = false;
+            sharedInstance.setRtmpStreamVideoOutput(null, dn6Var);
+        }
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        y8a y8aVar = this.a;
+        if (y8aVar.x0) {
+            return;
+        }
+        y8aVar.x0 = true;
+        an.r(y8aVar.P0);
+        y8aVar.w.setVisibility(8);
+        y8aVar.x.setVisibility(8);
+        y8aVar.p();
+        y8aVar.j();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

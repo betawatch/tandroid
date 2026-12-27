@@ -1,53 +1,17 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class z57 {
-    public static final z57 d = new z57(new z63((byte) 22, false));
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final Uri a;
-    public final String b;
-    public final Bundle c;
+    public long a;
+    public long b = Long.MIN_VALUE;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    static {
-        String str = swc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-    }
-
-    public z57(z63 z63Var) {
-        this.a = (Uri) z63Var.b;
-        this.b = (String) z63Var.c;
-        this.c = (Bundle) z63Var.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z57)) {
-            return false;
-        }
-        z57 z57Var = (z57) obj;
-        if (Objects.equals(this.a, z57Var.a) && Objects.equals(this.b, z57Var.b)) {
-            if ((this.c == null) == (z57Var.c == null)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Uri uri = this.a;
-        int hashCode = (uri == null ? 0 : uri.hashCode()) * 31;
-        String str = this.b;
-        return ((hashCode + (str == null ? 0 : str.hashCode())) * 31) + (this.c != null ? 1 : 0);
+    public final void a(long j) {
+        i4h.f(j == Long.MIN_VALUE || j >= 0);
+        this.b = j;
     }
 }

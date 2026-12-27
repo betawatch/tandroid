@@ -1,49 +1,68 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class pm8 extends nj9 {
-    public static final String c;
-    public final float b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pm8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ewb b;
 
-    static {
-        String str = swc.a;
-        c = "1";
+    public /* synthetic */ pm8(ewb ewbVar, byte b) {
+        this.a = b;
+        this.b = ewbVar;
     }
 
-    public pm8(float f) {
-        tjf.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
-        this.b = f;
-    }
-
-    @Override // nj9
-    public final boolean b() {
-        return this.b != -1.0f;
-    }
-
-    @Override // nj9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(nj9.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof pm8) {
-            return this.b == ((pm8) obj).b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ewb ewbVar = this.b;
+        switch (b) {
+            case 0:
+                ewbVar.U();
+                break;
+            case 1:
+                ewbVar.g0 = true;
+                ewbVar.k(true);
+                break;
+            case 2:
+                if (ewbVar.J != null) {
+                    tvb tvbVar = ewbVar.w;
+                    if (tvbVar != null) {
+                        uu5.c = true;
+                        tvbVar.setLayerType(2, null);
+                    }
+                    ewbVar.J.addListener(new nvb(ewbVar, b2));
+                    ewbVar.J.setDuration(320L);
+                    ewbVar.J.setInterpolator(d93.h);
+                    ewbVar.J.start();
+                    break;
+                }
+                break;
+            case 3:
+                ewbVar.z0 = null;
+                ewbVar.U();
+                break;
+            case 4:
+                ewbVar.P(true);
+                break;
+            case 5:
+                ewbVar.W();
+                bwb bwbVar = ewbVar.w0;
+                ImageReceiver imageReceiver = bwbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.u0(false, true);
+                }
+                ImageReceiver imageReceiver2 = bwbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.u0(false, true);
+                    break;
+                }
+                break;
+            default:
+                ewbVar.i();
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public pm8() {
-        this.b = -1.0f;
     }
 }

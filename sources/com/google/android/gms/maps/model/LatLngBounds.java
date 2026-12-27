@@ -5,19 +5,19 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class LatLngBounds extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LatLngBounds> CREATOR = new yge(29);
+    public static final Parcelable.Creator<LatLngBounds> CREATOR = new n1g(29);
     public final LatLng a;
     public final LatLng b;
 
     public LatLngBounds(LatLng latLng, LatLng latLng2) {
-        rjf.i(latLng, "southwest must not be null.");
-        rjf.i(latLng2, "northeast must not be null.");
+        g4h.i(latLng, "southwest must not be null.");
+        g4h.i(latLng2, "northeast must not be null.");
         double d = latLng2.a;
         double d2 = latLng.a;
-        rjf.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
+        g4h.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
         this.a = latLng;
         this.b = latLng2;
     }
@@ -38,17 +38,17 @@ public final class LatLngBounds extends c4 implements ReflectedParcelable {
     }
 
     public final String toString() {
-        at4 at4Var = new at4(this);
-        at4Var.b(this.a, "southwest");
-        at4Var.b(this.b, "northeast");
-        return at4Var.toString();
+        us4 us4Var = new us4(this);
+        us4Var.d(this.a, "southwest");
+        us4Var.d(this.b, "northeast");
+        return us4Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 2, this.a, i);
-        nlf.k(parcel, 3, this.b, i);
-        nlf.s(parcel, r);
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 2, this.a, i);
+        g6h.k(parcel, 3, this.b, i);
+        g6h.s(parcel, r);
     }
 }

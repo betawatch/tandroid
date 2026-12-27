@@ -1,33 +1,33 @@
 // default package
 
-import java.util.AbstractMap;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class f5e extends l1e {
-    public final /* synthetic */ k5e h;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f5e implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h5e b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f5e(k5e k5eVar) {
-        super((byte) 0);
-        this.h = k5eVar;
+    public /* synthetic */ f5e(h5e h5eVar, byte b) {
+        this.a = b;
+        this.b = h5eVar;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        k5e k5eVar = this.h;
-        pvf.a(i, k5eVar.r ? 1 : 0);
-        Object[] objArr = k5eVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        h5e h5eVar = this.b;
+        switch (b) {
+            case 0:
+                dd ddVar = h5eVar.f;
+                ddVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ddVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ddVar.invalidate();
+                break;
+            default:
+                h5eVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h5eVar.h();
+                break;
+        }
     }
 }

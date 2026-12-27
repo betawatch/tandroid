@@ -1,41 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum pfc extends hgc {
-    public pfc() {
-        super("AfterDoctypePublicKeyword", 54);
+public final class pfc extends x9c {
+    public TLRPC.EmojiStatus emoji_status;
+    public long user_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateUserEmojiStatus";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            rdcVar.c = hgc.w0;
-            return;
-        }
-        if (d == '\"') {
-            rdcVar.m(this);
-            rdcVar.c = hgc.x0;
-            return;
-        }
-        if (d == '\'') {
-            rdcVar.m(this);
-            rdcVar.c = hgc.y0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.m(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        } else if (d != 65535) {
-            rdcVar.m(this);
-            rdcVar.c = hgc.G0;
-        } else {
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.emoji_status = TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(674706841);
+        outputSerializedData.writeInt64(this.user_id);
+        this.emoji_status.serializeToStream(outputSerializedData);
     }
 }

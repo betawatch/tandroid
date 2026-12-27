@@ -1,890 +1,579 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import android.view.ViewConfiguration;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Vector;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public class fr9 extends TextureView {
-    public boolean H;
-    public er9 a;
-    public ysc b;
-    public final hd8 c;
-    public dr9 d;
-    public final l26 e;
-    public final bva f;
-    public Bitmap h;
-    public Bitmap n;
-    public boolean r;
-    public boolean s;
-    public float w;
-    public int x;
-    public t31 y;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class fr9 {
+    public static final lr6 k = new lr6("RemoteMediaClient", null);
+    public final zkf c;
+    public final nof d;
+    public final y57 e;
+    public yqf f;
+    public TaskCompletionSource g;
+    public final CopyOnWriteArrayList h = new CopyOnWriteArrayList();
+    public final CopyOnWriteArrayList i = new CopyOnWriteArrayList();
+    public final ConcurrentHashMap j = new ConcurrentHashMap();
+    public final Object a = new Object();
+    public final lq9 b = new lq9(Looper.getMainLooper(), (byte) 3);
 
-    public fr9(Context context, hd8 hd8Var, Bitmap bitmap, Bitmap bitmap2, so0 so0Var) {
-        super(context);
-        setOpaque(false);
-        this.h = bitmap;
-        this.n = bitmap2;
-        this.c = hd8Var;
-        hd8Var.f = this;
-        setSurfaceTextureListener(new br9(this, so0Var));
-        this.e = new l26(this);
-        zq9 zq9Var = new zq9(this, (byte) 0);
-        bva bvaVar = new bva();
-        Paint paint = new Paint(1);
-        bvaVar.c = paint;
-        Paint paint2 = new Paint(1);
-        bvaVar.d = paint2;
-        Paint paint3 = new Paint(1);
-        bvaVar.e = paint3;
-        Paint paint4 = new Paint(1);
-        bvaVar.f = paint4;
-        Paint paint5 = new Paint(1);
-        bvaVar.g = paint5;
-        bvaVar.m = new ArrayList();
-        bvaVar.n = new ArrayList();
-        bvaVar.p = new float[2];
-        bvaVar.a = this;
-        bvaVar.b = zq9Var;
-        paint2.setColor(-13840296);
-        Paint.Style style = Paint.Style.STROKE;
-        paint3.setStyle(style);
-        paint3.setColor(-1);
-        paint3.setStrokeWidth(cn.M(1.0f));
-        paint4.setColor(-16745729);
-        paint5.setStyle(style);
-        paint5.setColor(-1);
-        paint5.setStrokeWidth(cn.M(1.0f));
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint.setStrokeWidth(cn.M(0.8f));
-        paint.setPathEffect(new DashPathEffect(new float[]{cn.M(8.0f), cn.M(8.0f)}, 0.0f));
-        paint.setShadowLayer(4.0f, 0.0f, 1.5f, TLObject.FLAG_30);
-        this.f = bvaVar;
-        hd8Var.a = new dv8(this, (byte) 8);
+    static {
+        String str = zkf.v;
     }
 
-    public final void a() {
-        zq9 zq9Var = new zq9(this, (byte) 2);
-        l26 l26Var = this.e;
-        l26Var.g = new ww8(l26Var.a.getPainting().g.a, 0.0d, 1.0d);
-        l26Var.l = true;
-        l26Var.a(new p31(), false, zq9Var);
+    public fr9(zkf zkfVar) {
+        nof nofVar = new nof(this);
+        this.d = nofVar;
+        this.c = zkfVar;
+        zkfVar.h = new g9a((Object) this, (byte) 22);
+        zkfVar.c = nofVar;
+        y57 y57Var = new y57();
+        y57Var.m = DesugarCollections.synchronizedSet(new HashSet());
+        y57Var.b = new lr6("MediaQueue", null);
+        y57Var.c = this;
+        y57Var.d = new ArrayList();
+        y57Var.e = new SparseIntArray();
+        y57Var.g = new ArrayList();
+        y57Var.h = new ArrayDeque(20);
+        y57Var.i = new lq9(Looper.getMainLooper(), (byte) 3);
+        y57Var.j = new u34(y57Var, (byte) 4);
+        p(new umh(y57Var, (byte) 1));
+        y57Var.f = new vmh(y57Var);
+        y57Var.a = y57Var.e();
+        y57Var.d();
+        this.e = y57Var;
     }
 
-    public final void b() {
-        fr9 fr9Var;
-        bva bvaVar = this.f;
-        if (bvaVar == null || (fr9Var = bvaVar.a) == null || fr9Var.getPainting() == null || bvaVar.h == null) {
-            return;
+    public static nlb t() {
+        nlb nlbVar = new nlb(null, (byte) 1);
+        nlbVar.a(new vof(new Status(17, null, null, null), (byte) 0));
+        return nlbVar;
+    }
+
+    public static final void x(mpf mpfVar) {
+        try {
+            mpfVar.p();
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Throwable unused) {
+            mpfVar.a(new vof(new Status(2100, null, null, null), (byte) 1));
         }
-        hd8 painting = fr9Var.getPainting();
-        painting.f.f(new ed8(painting, (byte) 0));
-        bvaVar.m.clear();
-        bvaVar.n.clear();
-        bvaVar.h = null;
     }
 
-    public final Bitmap c(boolean z, boolean z2) {
-        if (this.y instanceof s31) {
-            this.f.e();
+    public final long a() {
+        long o;
+        synchronized (this.a) {
+            g4h.e("Must be called from the main thread.");
+            o = this.c.o();
         }
-        dr9 dr9Var = this.d;
-        if (dr9Var == null || !dr9Var.f) {
+        return o;
+    }
+
+    public final int b() {
+        int i;
+        synchronized (this.a) {
+            g4h.e("Must be called from the main thread.");
+            ld7 e = e();
+            i = e != null ? e.f : 0;
+        }
+        return i;
+    }
+
+    public final i77 c() {
+        g4h.e("Must be called from the main thread.");
+        ld7 e = e();
+        if (e == null) {
             return null;
         }
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        Bitmap[] bitmapArr = new Bitmap[1];
-        try {
-            dr9Var.postRunnable(new hb7(dr9Var, z, z2, bitmapArr, countDownLatch));
-            countDownLatch.await();
-        } catch (Exception e) {
-            rk4.g(e, true);
+        Integer num = (Integer) e.R.get(e.x);
+        if (num == null) {
+            return null;
         }
-        return bitmapArr[0];
+        return (i77) e.K.get(num.intValue());
     }
 
-    public final void d(Canvas canvas) {
-        Canvas canvas2;
-        if (this.y instanceof s31) {
-            bva bvaVar = this.f;
-            Paint paint = bvaVar.c;
-            ArrayList arrayList = bvaVar.m;
-            fr9 fr9Var = bvaVar.a;
-            if (fr9Var == null || fr9Var.getPainting() == null) {
-                return;
-            }
-            d5b d5bVar = fr9Var.getPainting().g;
-            for (int i = 0; i < arrayList.size(); i++) {
-                ava avaVar = (ava) arrayList.get(i);
-                if (avaVar.c && !avaVar.b) {
-                    bvaVar.b(canvas, d5bVar, avaVar);
-                }
-            }
-            sua suaVar = bvaVar.h;
-            if (suaVar != null && suaVar.h != 0.0f) {
-                canvas.save();
-                canvas.rotate((float) (((-r0.h) / 3.141592653589793d) * 180.0d), (bvaVar.h.b / d5bVar.a) * canvas.getWidth(), (bvaVar.h.c / d5bVar.b) * canvas.getHeight());
-            }
-            sua suaVar2 = bvaVar.h;
-            if (suaVar2 == null || suaVar2.a.n() != 4) {
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(canvas.getWidth() * (bvaVar.h.b / d5bVar.a), canvas.getHeight() * (bvaVar.h.c / d5bVar.b), canvas.getWidth() * (bvaVar.h.i / d5bVar.a), canvas.getHeight() * (bvaVar.h.j / d5bVar.b), paint);
-                canvas2.drawLine(canvas2.getWidth() * (bvaVar.h.d / d5bVar.a), canvas2.getHeight() * (bvaVar.h.e / d5bVar.b), canvas2.getWidth() * (bvaVar.h.i / d5bVar.a), canvas2.getHeight() * (bvaVar.h.j / d5bVar.b), paint);
-            }
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                ava avaVar2 = (ava) arrayList.get(i2);
-                if (avaVar2.c && avaVar2.b) {
-                    bvaVar.b(canvas2, d5bVar, avaVar2);
-                }
-            }
-            sua suaVar3 = bvaVar.h;
-            if (suaVar3 == null || suaVar3.h == 0.0f) {
-                return;
-            }
-            canvas2.restore();
+    public final MediaInfo d() {
+        MediaInfo mediaInfo;
+        synchronized (this.a) {
+            g4h.e("Must be called from the main thread.");
+            ld7 ld7Var = this.c.f;
+            mediaInfo = ld7Var == null ? null : ld7Var.a;
         }
+        return mediaInfo;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x024e, code lost:
-    
-        if (((r7 - java.lang.Math.min(r0.d, r0.e)) - (r1.h.f / 2.0f)) >= cn.M(30.0f)) goto L85;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x0212, code lost:
-    
-        if (r5 < cn.M(r34)) goto L88;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x03a2  */
-    /* JADX WARN: Removed duplicated region for block: B:156:0x03de  */
-    /* JADX WARN: Removed duplicated region for block: B:217:0x0578  */
-    /* JADX WARN: Removed duplicated region for block: B:247:0x06c4  */
-    /* JADX WARN: Removed duplicated region for block: B:256:0x073b  */
-    /* JADX WARN: Removed duplicated region for block: B:296:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r5v27 */
-    /* JADX WARN: Type inference failed for: r5v35, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v52 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(MotionEvent motionEvent) {
-        dr9 dr9Var;
-        boolean z;
-        boolean z2;
-        ?? r5;
+    public final ld7 e() {
+        ld7 ld7Var;
+        synchronized (this.a) {
+            g4h.e("Must be called from the main thread.");
+            ld7Var = this.c.f;
+        }
+        return ld7Var;
+    }
+
+    public final int f() {
         int i;
-        byte b;
-        float f;
-        float f2;
-        float f3;
-        float sqrt;
-        int i2;
-        int i3 = 1;
-        if (motionEvent.getPointerCount() > 1 || (dr9Var = this.d) == null || !dr9Var.f || !dr9Var.h) {
-            return;
+        synchronized (this.a) {
+            g4h.e("Must be called from the main thread.");
+            ld7 e = e();
+            i = e != null ? e.e : 1;
         }
-        ava avaVar = null;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        Object[] objArr3 = 0;
-        if (this.y instanceof s31) {
-            bva bvaVar = this.f;
-            getScaleX();
-            ArrayList arrayList = bvaVar.n;
-            ArrayList arrayList2 = bvaVar.m;
-            zq9 zq9Var = bvaVar.b;
-            float[] fArr = bvaVar.p;
-            fr9 fr9Var = bvaVar.a;
-            if (fr9Var == null || fr9Var.getPainting() == null || bvaVar.h == null) {
-                return;
-            }
-            int actionMasked = motionEvent.getActionMasked();
-            float x = motionEvent.getX();
-            float height = fr9Var.getHeight() - motionEvent.getY();
-            fArr[0] = x;
-            fArr[1] = height;
-            bvaVar.o.mapPoints(fArr);
-            float f4 = fArr[0];
-            float f5 = fArr[1];
-            zq9Var.run();
-            if (actionMasked != 0) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 1 || actionMasked == 3) {
-                        bvaVar.k = null;
-                        return;
-                    }
-                    return;
-                }
-                ava avaVar2 = bvaVar.k;
-                if (avaVar2 == null) {
-                    xua xuaVar = bvaVar.l;
-                    if (xuaVar != null) {
-                        if (xuaVar.b) {
-                            bvaVar.c(f4, f5, false);
-                        }
-                        float f6 = fArr[0] + bvaVar.i;
-                        xua xuaVar2 = bvaVar.l;
-                        float f7 = f6 - xuaVar2.d;
-                        float f8 = (fArr[1] + bvaVar.j) - xuaVar2.e;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            ava avaVar3 = (ava) arrayList.get(i4);
-                            avaVar3.b(avaVar3.d + f7, avaVar3.e + f8);
-                        }
-                    }
-                } else {
-                    if (avaVar2.b) {
-                        bvaVar.d(false);
-                    }
-                    bvaVar.k.b(fArr[0] + bvaVar.i, fArr[1] + bvaVar.j);
-                }
-                fr9Var.getPainting().k(bvaVar.h);
-                zq9Var.run();
-                return;
-            }
-            double d = Double.MAX_VALUE;
-            int i5 = 0;
-            while (i5 < arrayList2.size()) {
-                ava avaVar4 = (ava) arrayList2.get(i5);
-                if (avaVar4.c) {
-                    fArr[0] = f4;
-                    fArr[i3] = f5;
-                    if (avaVar4.b) {
-                        bvaVar.c(f4, f5, false);
-                    }
-                    double a = hgf.a(avaVar4.d, avaVar4.e, fArr[0], fArr[i3]);
-                    i2 = i3;
-                    if (a < cn.M(40.0f) && (avaVar == null || a < d)) {
-                        avaVar = avaVar4;
-                        d = a;
-                    }
-                } else {
-                    i2 = i3;
-                }
-                i5++;
-                i3 = i2;
-            }
-            int i6 = i3;
-            fArr[0] = f4;
-            fArr[i6] = f5;
-            bvaVar.c(f4, f5, false);
-            if (avaVar == null) {
-                sua suaVar = bvaVar.h;
-                if (suaVar != null) {
-                    if (suaVar.a.n() == 0 || bvaVar.h.a.n() == 2) {
-                        f = f4;
-                        f2 = f5;
-                        double sqrt2 = Math.sqrt(Math.pow(f2 - bvaVar.h.c, 2.0d) + Math.pow(f - bvaVar.h.b, 2.0d));
-                        sua suaVar2 = bvaVar.h;
-                    } else if (bvaVar.h.a.n() == i6 || bvaVar.h.a.n() == 3) {
-                        sua suaVar3 = bvaVar.h;
-                        float f9 = suaVar3.b;
-                        float f10 = suaVar3.d;
-                        float f11 = suaVar3.f / 2.0f;
-                        float f12 = (f9 - f10) - f11;
-                        float f13 = suaVar3.c;
-                        float f14 = suaVar3.e;
-                        float f15 = (f13 - f14) - f11;
-                        float f16 = f9 + f10 + f11;
-                        float f17 = f13 + f14 + f11;
-                        if (f5 > f15 && f5 < f17) {
-                            if (f4 < f12) {
-                                sqrt = f12 - f4;
-                            } else {
-                                if (f4 > f16) {
-                                    sqrt = f4 - f16;
-                                }
-                                f3 = 30.0f;
-                                sqrt = 0.0f;
-                            }
-                            f3 = 30.0f;
-                        } else if (f4 >= f12 || f4 <= f16) {
-                            double d2 = f4 - f12;
-                            f3 = 30.0f;
-                            double d3 = f5 - f15;
-                            double d4 = f4 - f16;
-                            double d5 = f5 - f17;
-                            sqrt = (float) Math.sqrt(Math.min(Math.min(Math.pow(d3, 2.0d) + Math.pow(d2, 2.0d), Math.pow(d3, 2.0d) + Math.pow(d4, 2.0d)), Math.min(Math.pow(d2, 2.0d) + Math.pow(d5, 2.0d), Math.pow(d5, 2.0d) + Math.pow(d4, 2.0d))));
-                        } else {
-                            if (f5 < f15) {
-                                sqrt = f15 - f5;
-                            } else {
-                                if (f5 > f17) {
-                                    sqrt = f5 - f17;
-                                }
-                                f3 = 30.0f;
-                                sqrt = 0.0f;
-                            }
-                            f3 = 30.0f;
-                        }
-                        if (bvaVar.h.a.n() == 3) {
-                            sua suaVar4 = bvaVar.h;
-                            f = f4;
-                            f2 = f5;
-                            sqrt = Math.min(sqrt, bva.a(f4, f5, suaVar4.b, suaVar4.c, suaVar4.i, suaVar4.j));
-                        } else {
-                            f = f4;
-                            f2 = f5;
-                        }
-                    } else if (bvaVar.h.a.n() == 4) {
-                        d5b d5bVar = fr9Var.getPainting().g;
-                        sua suaVar5 = bvaVar.h;
-                        float a2 = bva.a(f4, f5, suaVar5.b, suaVar5.c, suaVar5.i, suaVar5.j);
-                        sua suaVar6 = bvaVar.h;
-                        if (Math.min(a2, bva.a(f4, f5, suaVar6.d, suaVar6.e, suaVar6.i, suaVar6.j)) - (bvaVar.h.f / 2.0f) < Math.min(d5bVar.a, d5bVar.b) * 0.1f) {
-                            f = f4;
-                            f2 = f5;
-                        }
-                    }
-                }
-                bvaVar.e();
-                return;
-            }
-            f = f4;
-            f2 = f5;
-            fArr[0] = f;
-            fArr[1] = f2;
-            bvaVar.k = avaVar;
-            if (avaVar != null) {
-                if (avaVar.b) {
-                    bvaVar.c(f, f2, false);
-                }
-                ava avaVar5 = bvaVar.k;
-                bvaVar.i = avaVar5.d - fArr[0];
-                bvaVar.j = avaVar5.e - fArr[1];
-                return;
-            }
-            xua xuaVar3 = bvaVar.l;
-            if (xuaVar3 != null) {
-                if (xuaVar3.b) {
-                    bvaVar.c(f, f2, false);
-                }
-                xua xuaVar4 = bvaVar.l;
-                bvaVar.i = xuaVar4.d - fArr[0];
-                bvaVar.j = xuaVar4.e - fArr[1];
-                return;
-            }
-            return;
+        return i;
+    }
+
+    public final long g() {
+        long j;
+        synchronized (this.a) {
+            g4h.e("Must be called from the main thread.");
+            ld7 ld7Var = this.c.f;
+            MediaInfo mediaInfo = ld7Var == null ? null : ld7Var.a;
+            j = mediaInfo != null ? mediaInfo.e : 0L;
         }
-        final l26 l26Var = this.e;
-        float scaleX = getScaleX();
-        if (l26Var.x != null || l26Var.r != null) {
-            return;
+        return j;
+    }
+
+    public final boolean h() {
+        g4h.e("Must be called from the main thread.");
+        if (i()) {
+            return true;
         }
-        int actionMasked2 = motionEvent.getActionMasked();
-        float x2 = motionEvent.getX();
-        float height2 = l26Var.a.getHeight() - motionEvent.getY();
-        float[] fArr2 = l26Var.u;
-        fArr2[0] = x2;
-        fArr2[1] = height2;
-        l26Var.t.mapPoints(fArr2);
-        float currentTimeMillis = System.currentTimeMillis() - l26Var.v;
-        l26Var.w = igf.a(l26Var.w - (currentTimeMillis / 125.0f), 0.6f, 1.0f);
-        if (l26Var.a.getCurrentBrush() != null && (l26Var.a.getCurrentBrush() instanceof m31)) {
-            l26Var.w = 1.0f - l26Var.w;
+        g4h.e("Must be called from the main thread.");
+        ld7 e = e();
+        return (e != null && e.e == 5) || m() || l() || k();
+    }
+
+    public final boolean i() {
+        g4h.e("Must be called from the main thread.");
+        ld7 e = e();
+        return e != null && e.e == 4;
+    }
+
+    public final boolean j() {
+        g4h.e("Must be called from the main thread.");
+        MediaInfo d = d();
+        return d != null && d.b == 2;
+    }
+
+    public final boolean k() {
+        g4h.e("Must be called from the main thread.");
+        ld7 e = e();
+        return (e == null || e.x == 0) ? false : true;
+    }
+
+    public final boolean l() {
+        g4h.e("Must be called from the main thread.");
+        ld7 e = e();
+        if (e == null) {
+            return false;
         }
-        l26Var.v = System.currentTimeMillis();
-        float f18 = l26Var.w;
-        if (motionEvent.getToolType(motionEvent.getActionIndex()) == 2) {
-            f18 = Math.max(0.1f, l26.B.getInterpolation(motionEvent.getPressure()));
-            if ((motionEvent.getButtonState() & 32) == 32) {
-                z = true;
-                if (l26Var.a.getCurrentBrush() != null) {
-                    f18 = (cn.V1(l26Var.a.getCurrentBrush().i(), 1.0f, igf.a(l26Var.o / 16.0f, 0.0f, 1.0f)) * (f18 - 1.0f)) + 1.0f;
-                }
-                float[] fArr3 = l26Var.u;
-                double d6 = fArr3[0];
-                double d7 = fArr3[1];
-                double d8 = f18;
-                ww8 ww8Var = new ww8(d6, d7, d8);
-                if (actionMasked2 != 0) {
-                    if (actionMasked2 == 1) {
-                        if (l26Var.z) {
-                            l26Var.z = false;
-                            return;
-                        }
-                        l26Var.l = false;
-                        l26Var.s.c();
-                        cn.r(l26Var.y);
-                        hd8 painting = l26Var.a.getPainting();
-                        if (painting.d == null || !painting.H || painting.q == 0) {
-                            if (!l26Var.e) {
-                                er9 er9Var = l26Var.a.a;
-                                if (er9Var == null || er9Var.N()) {
-                                    ww8Var.d = true;
-                                    fh8 fh8Var = new fh8();
-                                    Vector vector = new Vector();
-                                    fh8Var.b = vector;
-                                    vector.add(ww8Var);
-                                    l26Var.b(fh8Var);
-                                }
-                                l26Var.n = 0;
-                            } else if (l26Var.n > 0) {
-                                l26Var.c(true, l26Var.a.getCurrentBrush().i());
-                                if (l26Var.a.getCurrentBrush() instanceof m31) {
-                                    final float f19 = l26Var.k;
-                                    final ww8 ww8Var2 = l26Var.m[l26Var.n - 1];
-                                    ww8 ww8Var3 = l26Var.h;
-                                    double d9 = ww8Var3 == null ? d8 : ww8Var3.c;
-                                    final float currentWeight = l26Var.a.getCurrentWeight() * ((float) d9) * 12.0f;
-                                    ValueAnimator valueAnimator = l26Var.r;
-                                    if (valueAnimator != null) {
-                                        valueAnimator.cancel();
-                                    }
-                                    final float[] fArr4 = new float[1];
-                                    final boolean[] zArr = new boolean[1];
-                                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                    l26Var.r = ofFloat;
-                                    final double d10 = d9;
-                                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: h26
-                                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                            l26 l26Var2 = l26.this;
-                                            l26Var2.getClass();
-                                            float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                            double d11 = f19;
-                                            double cos = Math.cos(d11 - 2.5918139392115793d);
-                                            double sin = Math.sin(d11 - 2.748893571891069d);
-                                            ww8 ww8Var4 = ww8Var2;
-                                            double d12 = ww8Var4.a;
-                                            double d13 = currentWeight;
-                                            double d14 = cos * d13;
-                                            float[] fArr5 = fArr4;
-                                            double d15 = fArr5[0];
-                                            double d16 = (d14 * d15) + d12;
-                                            double d17 = ww8Var4.b;
-                                            double d18 = sin * d13;
-                                            double d19 = (d15 * d18) + d17;
-                                            double d20 = d10;
-                                            double d21 = floatValue;
-                                            l26Var2.b(new fh8(new ww8[]{new ww8(d16, d19, d20), new ww8((d14 * d21) + d12, (d18 * d21) + d17, d20, 0)}));
-                                            double cos2 = Math.cos(d11 + 2.5918139392115793d);
-                                            double sin2 = Math.sin(d11 + 2.748893571891069d);
-                                            double d22 = ww8Var4.a;
-                                            double d23 = cos2 * d13;
-                                            double d24 = fArr5[0];
-                                            double d25 = sin2 * d13;
-                                            l26Var2.b(new fh8(new ww8[]{new ww8((d23 * d24) + d22, (d24 * d25) + d17, d20), new ww8((d23 * d21) + d22, (d25 * d21) + d17, d20, 0)}));
-                                            boolean[] zArr2 = zArr;
-                                            if (!zArr2[0] && floatValue > 0.4f) {
-                                                zArr2[0] = true;
-                                                sz0.y.a();
-                                            }
-                                            fArr5[0] = floatValue;
-                                        }
-                                    });
-                                    l26Var.r.addListener(new qo4((Object) l26Var, (byte) 14));
-                                    l26Var.r.setDuration(240L);
-                                    l26Var.r.setInterpolator(k93.h);
-                                    l26Var.r.start();
-                                }
-                            }
-                            l26Var.a.getPainting().c(null, l26Var.a.getCurrentColor(), true, new i26(l26Var, objArr3 == true ? 1 : 0));
-                        } else {
-                            ValueAnimator valueAnimator2 = painting.L;
-                            if (valueAnimator2 != null) {
-                                valueAnimator2.cancel();
-                            }
-                            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                            painting.L = ofFloat2;
-                            byte b2 = 1;
-                            ofFloat2.addUpdateListener(new cd8(painting, b2));
-                            painting.L.addListener(new gd8(painting, b2));
-                            painting.L.setInterpolator(k93.h);
-                            painting.L.setDuration(350L);
-                            painting.L.start();
-                            sz0.n.a();
-                        }
-                        l26Var.n = 0;
-                        l26Var.o = 0;
-                        l26Var.j = false;
-                        l26Var.b = false;
-                        l26Var.p = 0.0d;
-                        l26Var.q = 0.0d;
-                        er9 er9Var2 = l26Var.a.a;
-                        if (er9Var2 != null) {
-                            er9Var2.j0();
+        if (e.e != 3) {
+            return j() && b() == 2;
+        }
+        return true;
+    }
+
+    public final boolean m() {
+        g4h.e("Must be called from the main thread.");
+        ld7 e = e();
+        return e != null && e.e == 2;
+    }
+
+    public final boolean n() {
+        g4h.e("Must be called from the main thread.");
+        ld7 e = e();
+        return e != null && e.L;
+    }
+
+    public final void o(String str) {
+        char c;
+        int i;
+        ld7 ld7Var;
+        int[] j;
+        zkf zkfVar = this.c;
+        vlf vlfVar = zkfVar.o;
+        vlf vlfVar2 = zkfVar.n;
+        vlf vlfVar3 = zkfVar.j;
+        List list = zkfVar.d;
+        lr6 lr6Var = zkfVar.a;
+        lr6Var.b("message received: %s", str);
+        String str2 = lr6Var.a;
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
+            long optLong = jSONObject.optLong("requestId", -1L);
+            c = 1;
+            try {
+                switch (string.hashCode()) {
+                    case -1830647528:
+                        if (string.equals("LOAD_CANCELLED")) {
+                            vlfVar3.b(optLong, 2101, zkf.c(jSONObject));
                             return;
                         }
                         return;
-                    }
-                    if (actionMasked2 != 2) {
-                        if (actionMasked2 == 3) {
-                            if (l26Var.z) {
-                                l26Var.z = false;
-                                return;
-                            }
-                            l26Var.l = false;
-                            l26Var.s.c();
-                            hd8 painting2 = l26Var.a.getPainting();
-                            if (painting2.L != null) {
-                                b = 1;
-                            } else {
-                                b = 1;
-                                painting2.f.f(new dd8(painting2, objArr2 == true ? 1 : 0, b));
-                            }
-                            cn.r(l26Var.y);
-                            hd8 painting3 = l26Var.a.getPainting();
-                            painting3.f.f(new ed8(painting3, b));
-                            l26Var.n = 0;
-                            l26Var.o = 0;
-                            l26Var.j = false;
-                            l26Var.b = false;
-                            l26Var.p = 0.0d;
-                            l26Var.q = 0.0d;
-                            t31 t31Var = l26Var.A;
-                            if (t31Var != null) {
-                                l26Var.a.g(t31Var);
-                                l26Var.A = null;
+                    case -1790231854:
+                        if (string.equals("QUEUE_ITEMS")) {
+                            zkfVar.s.b(optLong, 0, null);
+                            zkfVar.e("QUEUE_ITEMS", jSONObject);
+                            if (zkfVar.h != null) {
+                                JSONArray jSONArray = jSONObject.getJSONArray("items");
+                                i77[] i77VarArr = new i77[jSONArray.length()];
+                                for (int i2 = 0; i2 < jSONArray.length(); i2++) {
+                                    i77VarArr[i2] = new zo4(jSONArray.getJSONObject(i2)).C();
+                                }
+                                Iterator it = ((fr9) zkfVar.h.b).i.iterator();
+                                while (it.hasNext()) {
+                                    ((er9) it.next()).k(i77VarArr);
+                                }
                                 return;
                             }
                             return;
                         }
                         return;
-                    }
-                }
-                if (l26Var.z) {
-                    if (!l26Var.b) {
-                        l26Var.b = true;
-                        l26Var.e = false;
-                        l26Var.c = true;
-                        l26Var.g = ww8Var;
-                        l26Var.d = System.currentTimeMillis();
-                        l26Var.m[0] = ww8Var;
-                        l26Var.n = 1;
-                        l26Var.o = 1;
-                        l26Var.j = false;
-                        l26Var.f = true;
-                        l26Var.l = true;
-                        cn.h3(l26Var.y, ViewConfiguration.getLongPressTimeout());
+                    case -1125000185:
+                        if (string.equals("INVALID_REQUEST")) {
+                            Log.w(str2, lr6Var.d("received unexpected error: Invalid Request.", new Object[0]));
+                            Iterator it2 = list.iterator();
+                            while (it2.hasNext()) {
+                                ((vlf) it2.next()).b(optLong, 2001, zkf.c(jSONObject));
+                            }
+                            return;
+                        }
                         return;
-                    }
-                    float a3 = ww8Var.a(l26Var.g);
-                    if (a3 >= cn.M(5.0f) / scaleX) {
-                        if (l26Var.l && (a3 > cn.M(6.0f) / scaleX || l26Var.n > 4)) {
-                            l26Var.l = false;
-                            cn.r(l26Var.y);
+                    case -262628938:
+                        if (string.equals("LOAD_FAILED")) {
+                            vlfVar3.b(optLong, 2100, zkf.c(jSONObject));
+                            return;
                         }
-                        if (!l26Var.e) {
-                            er9 er9Var3 = l26Var.a.a;
-                            if (er9Var3 != null) {
-                                er9Var3.t0();
+                        return;
+                    case 66247144:
+                        if (string.equals("ERROR")) {
+                            Iterator it3 = list.iterator();
+                            while (it3.hasNext()) {
+                                ((vlf) it3.next()).b(optLong, 2100, zkf.c(jSONObject));
                             }
-                            l26Var.e = true;
-                            if (z && (l26Var.a.getCurrentBrush() instanceof r31)) {
-                                l26Var.A = l26Var.a.getCurrentBrush();
-                                l26Var.a.g((t31) bs1.n(1, t31.a));
+                            if (zkfVar.h != null) {
+                                MediaError b = MediaError.b(jSONObject);
+                                Iterator it4 = ((fr9) zkfVar.h.b).i.iterator();
+                                while (it4.hasNext()) {
+                                    ((er9) it4.next()).b(b);
+                                }
+                                return;
                             }
+                            return;
                         }
-                        l26Var.m[l26Var.n] = ww8Var;
-                        if (l26Var.a.getPainting() == null || !l26Var.a.getPainting().G) {
-                            if (System.currentTimeMillis() - l26Var.d > 3000) {
-                                l26Var.s.c();
-                                hd8 painting4 = l26Var.a.getPainting();
-                                if (painting4.L == null) {
-                                    painting4.f.f(new dd8(painting4, objArr == true ? 1 : 0, (byte) 1));
-                                }
-                            } else if ((l26Var.a.getCurrentBrush() instanceof r31) || (l26Var.a.getCurrentBrush() instanceof o31)) {
-                                wua wuaVar = l26Var.s;
-                                boolean z3 = a3 > ((float) cn.M(6.0f)) / scaleX;
-                                synchronized (wuaVar) {
-                                    wuaVar.b.add(new uua(d6, d7));
-                                    z2 = wuaVar.b.size() >= 8;
-                                }
-                                if (z2) {
-                                    ov3 ov3Var = wua.m;
-                                    tua tuaVar = wuaVar.l;
-                                    AtomicBoolean atomicBoolean = wuaVar.k;
-                                    if (!wuaVar.j.get()) {
-                                        if (atomicBoolean.get() && !wuaVar.d && z3) {
-                                            ov3Var.cancelRunnable(tuaVar);
-                                            ov3Var.postRunnable(tuaVar, 150L);
-                                        }
-                                        if (!atomicBoolean.get()) {
-                                            r5 = 1;
-                                            atomicBoolean.set(true);
-                                            ov3Var.postRunnable(tuaVar, 150L);
-                                            i = l26Var.n + r5;
-                                            l26Var.n = i;
-                                            l26Var.o += r5;
-                                            if (i == 3) {
-                                                ww8[] ww8VarArr = l26Var.m;
-                                                ww8 ww8Var4 = ww8VarArr[2];
-                                                double d11 = ww8Var4.b;
-                                                ww8 ww8Var5 = ww8VarArr[r5];
-                                                float atan2 = (float) Math.atan2(d11 - ww8Var5.b, ww8Var4.a - ww8Var5.a);
-                                                if (l26Var.j) {
-                                                    float a4 = igf.a(a3 / (cn.M(16.0f) / scaleX), 0.0f, 1.0f);
-                                                    if (a4 > 0.4f) {
-                                                        double d12 = 1.0f - a4;
-                                                        double d13 = l26Var.k;
-                                                        double d14 = a4;
-                                                        double d15 = atan2;
-                                                        l26Var.k = (float) Math.atan2((Math.sin(d15) * d14) + (Math.sin(d13) * d12), k09.d(d15, d14, Math.cos(d13) * d12));
-                                                    }
-                                                } else {
-                                                    l26Var.k = atan2;
-                                                    l26Var.j = r5;
+                        return;
+                    case 154411710:
+                        if (string.equals("QUEUE_CHANGE")) {
+                            zkfVar.t.b(optLong, 0, null);
+                            zkfVar.e("QUEUE_CHANGE", jSONObject);
+                            if (zkfVar.h != null) {
+                                String string2 = jSONObject.getString("changeType");
+                                int[] j2 = zkf.j(jSONObject.getJSONArray("itemIds"));
+                                int optInt = jSONObject.optInt("insertBefore", 0);
+                                if (j2 != null) {
+                                    switch (string2.hashCode()) {
+                                        case -2130463047:
+                                            if (string2.equals("INSERT")) {
+                                                Iterator it5 = ((fr9) zkfVar.h.b).i.iterator();
+                                                while (it5.hasNext()) {
+                                                    ((er9) it5.next()).j(j2, optInt);
                                                 }
-                                                l26Var.c(false, l26Var.a.getCurrentBrush().i());
+                                                return;
                                             }
-                                            l26Var.g = ww8Var;
-                                            if (a3 > cn.M(8.0f) / scaleX) {
-                                                l26Var.h = ww8Var;
-                                            }
-                                            l26Var.w = igf.a((currentTimeMillis / 75.0f) + l26Var.w, 0.6f, 1.0f);
                                             return;
+                                        case -1881281404:
+                                            if (string2.equals("REMOVE")) {
+                                                Iterator it6 = ((fr9) zkfVar.h.b).i.iterator();
+                                                while (it6.hasNext()) {
+                                                    ((er9) it6.next()).l(j2);
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        case -1785516855:
+                                            if (string2.equals("UPDATE")) {
+                                                int[] j3 = zkf.j(jSONObject.getJSONArray("itemIds"));
+                                                g4h.i(j3, "A list of item IDs is expected in a QUEUE UPDATE message.");
+                                                JSONArray optJSONArray = jSONObject.optJSONArray("reorderItemIds");
+                                                if (optJSONArray == null) {
+                                                    Iterator it7 = ((fr9) zkfVar.h.b).i.iterator();
+                                                    while (it7.hasNext()) {
+                                                        ((er9) it7.next()).i(j3);
+                                                    }
+                                                    return;
+                                                }
+                                                ArrayList c2 = pg1.c(j3);
+                                                int optInt2 = jSONObject.optInt("insertBefore", 0);
+                                                int[] j4 = zkf.j(optJSONArray);
+                                                g4h.h(j4);
+                                                ArrayList c3 = pg1.c(j4);
+                                                Iterator it8 = ((fr9) zkfVar.h.b).i.iterator();
+                                                while (it8.hasNext()) {
+                                                    ((er9) it8.next()).m(c2, c3, optInt2);
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        case 1122976047:
+                                            if (string2.equals("ITEMS_CHANGE")) {
+                                                Iterator it9 = ((fr9) zkfVar.h.b).i.iterator();
+                                                while (it9.hasNext()) {
+                                                    ((er9) it9.next()).n(j2);
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        default:
+                                            return;
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 431600379:
+                        if (string.equals("INVALID_PLAYER_STATE")) {
+                            Log.w(str2, lr6Var.d("received unexpected error: Invalid Player State.", new Object[0]));
+                            Iterator it10 = list.iterator();
+                            while (it10.hasNext()) {
+                                ((vlf) it10.next()).b(optLong, 2100, zkf.c(jSONObject));
+                            }
+                            return;
+                        }
+                        return;
+                    case 823510221:
+                        if (string.equals("MEDIA_STATUS")) {
+                            JSONArray jSONArray2 = jSONObject.getJSONArray("status");
+                            if (jSONArray2.length() > 0) {
+                                JSONObject jSONObject2 = jSONArray2.getJSONObject(0);
+                                boolean c4 = vlfVar3.c(optLong);
+                                int i3 = ((!vlfVar2.d() || vlfVar2.c(optLong)) && (!vlfVar.d() || vlfVar.c(optLong))) ? 0 : 1;
+                                if (c4 || (ld7Var = zkfVar.f) == null) {
+                                    ld7 ld7Var2 = new ld7(null, 0L, 0, 0.0d, 0, 0, 0L, 0L, 0.0d, false, null, 0, 0, null, 0, null, false, null, null, null, null);
+                                    ld7Var2.b(jSONObject2, 0);
+                                    zkfVar.f = ld7Var2;
+                                    zkfVar.e = SystemClock.elapsedRealtime();
+                                    i = e38.K1;
+                                } else {
+                                    i = ld7Var.b(jSONObject2, i3);
+                                }
+                                if ((i & 1) != 0) {
+                                    zkfVar.e = SystemClock.elapsedRealtime();
+                                    zkfVar.i = -1;
+                                    zkfVar.i();
+                                }
+                                if ((i & 2) != 0) {
+                                    zkfVar.e = SystemClock.elapsedRealtime();
+                                    zkfVar.i();
+                                }
+                                if ((i & 128) != 0) {
+                                    zkfVar.e = SystemClock.elapsedRealtime();
+                                }
+                                if ((i & 4) != 0) {
+                                    zkfVar.f();
+                                }
+                                if ((i & 8) != 0) {
+                                    zkfVar.h();
+                                }
+                                if ((i & 16) != 0) {
+                                    zkfVar.g();
+                                }
+                                if ((i & 32) != 0) {
+                                    zkfVar.e = SystemClock.elapsedRealtime();
+                                    g9a g9aVar = zkfVar.h;
+                                    if (g9aVar != null) {
+                                        fr9 fr9Var = (fr9) g9aVar.b;
+                                        Iterator it11 = fr9Var.h.iterator();
+                                        if (it11.hasNext()) {
+                                            throw qz6.k(it11);
+                                        }
+                                        Iterator it12 = fr9Var.i.iterator();
+                                        while (it12.hasNext()) {
+                                            ((er9) it12.next()).a();
                                         }
                                     }
                                 }
+                                if ((i & 64) != 0) {
+                                    zkfVar.e = SystemClock.elapsedRealtime();
+                                    zkfVar.i();
+                                }
+                            } else {
+                                zkfVar.f = null;
+                                zkfVar.i();
+                                zkfVar.f();
+                                zkfVar.h();
+                                zkfVar.g();
                             }
+                            Iterator it13 = list.iterator();
+                            while (it13.hasNext()) {
+                                ((vlf) it13.next()).b(optLong, 0, null);
+                            }
+                            return;
                         }
-                        r5 = 1;
-                        i = l26Var.n + r5;
-                        l26Var.n = i;
-                        l26Var.o += r5;
-                        if (i == 3) {
-                        }
-                        l26Var.g = ww8Var;
-                        if (a3 > cn.M(8.0f) / scaleX) {
-                        }
-                        l26Var.w = igf.a((currentTimeMillis / 75.0f) + l26Var.w, 0.6f, 1.0f);
                         return;
-                    }
+                    case 2107149050:
+                        if (string.equals("QUEUE_ITEM_IDS")) {
+                            zkfVar.r.b(optLong, 0, null);
+                            zkfVar.e("QUEUE_ITEM_IDS", jSONObject);
+                            if (zkfVar.h == null || (j = zkf.j(jSONObject.getJSONArray("itemIds"))) == null) {
+                                return;
+                            }
+                            Iterator it14 = ((fr9) zkfVar.h.b).i.iterator();
+                            while (it14.hasNext()) {
+                                ((er9) it14.next()).i(j);
+                            }
+                            return;
+                        }
+                        return;
+                    default:
+                        return;
+                }
+            } catch (JSONException e) {
+                e = e;
+                Object[] objArr = new Object[2];
+                objArr[0] = e.getMessage();
+                objArr[c] = str;
+                Log.w(str2, lr6Var.d("Message is malformed (%s); ignoring: %s", objArr));
+            }
+        } catch (JSONException e2) {
+            e = e2;
+            c = 1;
+        }
+    }
+
+    public final void p(er9 er9Var) {
+        g4h.e("Must be called from the main thread.");
+        if (er9Var != null) {
+            this.i.add(er9Var);
+        }
+    }
+
+    public final BasePendingResult q(u97 u97Var) {
+        g4h.e("Must be called from the main thread.");
+        if (!w()) {
+            return t();
+        }
+        plf plfVar = new plf(this, u97Var, (byte) 2);
+        x(plfVar);
+        return plfVar;
+    }
+
+    public final void r() {
+        g4h.e("Must be called from the main thread.");
+        int f = f();
+        if (f == 4 || f == 2) {
+            g4h.e("Must be called from the main thread.");
+            if (w()) {
+                x(new cif(this, (byte) 5));
+                return;
+            } else {
+                t();
+                return;
+            }
+        }
+        g4h.e("Must be called from the main thread.");
+        if (w()) {
+            x(new cif(this, (byte) 6));
+        } else {
+            t();
+        }
+    }
+
+    public final int s() {
+        i77 c;
+        if (d() != null && h()) {
+            if (i()) {
+                return 6;
+            }
+            if (m()) {
+                return 3;
+            }
+            if (l()) {
+                return 2;
+            }
+            if (k() && (c = c()) != null && c.a != null) {
+                return 6;
+            }
+        }
+        return 0;
+    }
+
+    public final void u() {
+        yqf yqfVar = this.f;
+        if (yqfVar == null) {
+            return;
+        }
+        g4h.e("Must be called from the main thread.");
+        String str = this.c.b;
+        pg1.b(str);
+        synchronized (yqfVar.D) {
+            yqfVar.D.put(str, this);
+        }
+        knd b = lnd.b();
+        b.a = new ynf(yqfVar, str, this);
+        b.d = (char) 8413;
+        yqfVar.e(1, b.a());
+        g4h.e("Must be called from the main thread.");
+        if (w()) {
+            x(new cif(this, (byte) 0));
+        } else {
+            t();
+        }
+    }
+
+    public final void v(yqf yqfVar) {
+        fr9 fr9Var;
+        yqf yqfVar2 = this.f;
+        if (yqfVar2 != yqfVar) {
+            if (yqfVar2 != null) {
+                this.c.m();
+                this.e.c();
+                g4h.e("Must be called from the main thread.");
+                String str = this.c.b;
+                if (TextUtils.isEmpty(str)) {
+                    po6.j("Channel namespace cannot be null or empty");
                     return;
                 }
-                return;
+                synchronized (yqfVar2.D) {
+                    fr9Var = (fr9) yqfVar2.D.remove(str);
+                }
+                knd b = lnd.b();
+                b.a = new ynf(yqfVar2, fr9Var, str);
+                b.d = (char) 8414;
+                yqfVar2.e(1, b.a());
+                this.d.b = null;
+                this.b.removeCallbacksAndMessages(null);
             }
-        }
-        z = false;
-        if (l26Var.a.getCurrentBrush() != null) {
-        }
-        float[] fArr32 = l26Var.u;
-        double d62 = fArr32[0];
-        double d72 = fArr32[1];
-        double d82 = f18;
-        ww8 ww8Var6 = new ww8(d62, d72, d82);
-        if (actionMasked2 != 0) {
-        }
-        if (l26Var.z) {
-        }
-    }
-
-    public final void f(Runnable runnable) {
-        dr9 dr9Var = this.d;
-        if (dr9Var == null) {
-            return;
-        }
-        dr9Var.postRunnable(new jg9(this, runnable, (byte) 12));
-    }
-
-    public t31 getCurrentBrush() {
-        return this.y;
-    }
-
-    public int getCurrentColor() {
-        return this.x;
-    }
-
-    public float getCurrentWeight() {
-        return this.w;
-    }
-
-    public hd8 getPainting() {
-        return this.c;
-    }
-
-    public ysc getUndoStore() {
-        return this.b;
-    }
-
-    public final void h() {
-        this.H = true;
-        if (this.d != null) {
-            f(new zq9(this, (byte) 1));
-        }
-        setVisibility(8);
-    }
-
-    public final void i() {
-        if (this.d == null) {
-            return;
-        }
-        Matrix matrix = new Matrix();
-        hd8 hd8Var = this.c;
-        float width = hd8Var != null ? getWidth() / hd8Var.g.a : 1.0f;
-        float f = width > 0.0f ? width : 1.0f;
-        d5b d5bVar = getPainting().g;
-        matrix.preTranslate(getWidth() / 2.0f, getHeight() / 2.0f);
-        matrix.preScale(f, -f);
-        matrix.preTranslate((-d5bVar.a) / 2.0f, (-d5bVar.b) / 2.0f);
-        if (this.y instanceof s31) {
-            bva bvaVar = this.f;
-            bvaVar.getClass();
-            Matrix matrix2 = new Matrix();
-            bvaVar.o = matrix2;
-            matrix.invert(matrix2);
-        } else {
-            l26 l26Var = this.e;
-            l26Var.getClass();
-            Matrix matrix3 = new Matrix();
-            l26Var.t = matrix3;
-            matrix.invert(matrix3);
-        }
-        dr9 dr9Var = this.d;
-        hd8Var.y = waf.c(waf.b(dr9Var.n, dr9Var.r), waf.a(matrix));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public void setBrush(t31 t31Var) {
-        boolean z = this.y instanceof s31;
-        bva bvaVar = this.f;
-        if (z) {
-            bvaVar.e();
-        }
-        this.y = t31Var;
-        i();
-        this.c.q(this.y);
-        t31 t31Var2 = this.y;
-        if (t31Var2 instanceof s31) {
-            int n = ((s31) t31Var2).n();
-            ArrayList arrayList = bvaVar.n;
-            ArrayList arrayList2 = bvaVar.m;
-            fr9 fr9Var = bvaVar.a;
-            if (fr9Var == null || fr9Var.getPainting() == null) {
-                return;
-            }
-            arrayList2.clear();
-            arrayList.clear();
-            bvaVar.h = new sua(s31.o(n));
-            d5b d5bVar = fr9Var.getPainting().g;
-            sua suaVar = bvaVar.h;
-            float f = d5bVar.a;
-            suaVar.b = f / 2.0f;
-            float f2 = d5bVar.b;
-            suaVar.c = f2 / 2.0f;
-            float min = Math.min(f, f2) / 5.0f;
-            suaVar.e = min;
-            suaVar.d = min;
-            bvaVar.h.f = fr9Var.getCurrentWeight();
-            bvaVar.h.g = cn.M(32.0f);
-            bvaVar.h.l = vm8.e(yuc.w0).k;
-            byte b = 4;
-            byte b2 = 1;
-            byte b3 = 0;
-            Object[] objArr = 0;
-            Object[] objArr2 = 0;
-            Object[] objArr3 = 0;
-            if (bvaVar.h.a.n() == 4) {
-                sua suaVar2 = bvaVar.h;
-                float f3 = d5bVar.a / 2.0f;
-                suaVar2.d = f3;
-                suaVar2.b = f3;
-                suaVar2.i = f3 + 1.0f;
-                float f4 = d5bVar.b;
-                float f5 = f4 / 3.0f;
-                float f6 = 1.0f * f5;
-                suaVar2.c = f6;
-                float f7 = f4 / 2.0f;
-                suaVar2.j = f7;
-                suaVar2.e = f5 * 2.0f;
-                suaVar2.k = Math.abs(f6 - f7);
-                xua xuaVar = new xua(bvaVar, b3);
-                arrayList2.add(xuaVar);
-                yua yuaVar = new yua(bvaVar, xuaVar, objArr3 == true ? 1 : 0);
-                arrayList2.add(yuaVar);
-                arrayList.add(yuaVar);
-                yua yuaVar2 = new yua(bvaVar, xuaVar, b2);
-                arrayList2.add(yuaVar2);
-                arrayList.add(yuaVar2);
-            }
-            if (bvaVar.h.a.n() == 0) {
-                arrayList2.add(new xua(bvaVar, b2));
-            }
-            byte b4 = 2;
-            if (bvaVar.h.a.n() == 2) {
-                arrayList2.add(new xua(bvaVar, b4));
-            }
-            byte b5 = 3;
-            if (bvaVar.h.a.n() == 1 || bvaVar.h.a.n() == 3) {
-                arrayList2.add(new zua(bvaVar, bvaVar.h, false, false));
-                arrayList2.add(new zua(bvaVar, bvaVar.h, true, false));
-                arrayList2.add(new zua(bvaVar, bvaVar.h, false, true));
-                arrayList2.add(new zua(bvaVar, bvaVar.h, true, true));
-                arrayList2.add(new xua(bvaVar, b5, objArr == true ? 1 : 0));
-            }
-            if (bvaVar.h.a.n() == 3) {
-                sua suaVar3 = bvaVar.h;
-                suaVar3.i = (suaVar3.d * 0.8f) + suaVar3.b;
-                suaVar3.j = (suaVar3.e * 1.2f) + suaVar3.c + suaVar3.f;
-                xua xuaVar2 = new xua(bvaVar, b);
-                arrayList2.add(xuaVar2);
-                xuaVar2.b = false;
-                arrayList.add(xuaVar2);
-            }
-            bvaVar.l = new xua(bvaVar, (byte) 5, objArr2 == true ? 1 : 0);
-            if (bvaVar.h.a.n() != 4) {
-                bvaVar.l.c = false;
-            }
-            xua xuaVar3 = bvaVar.l;
-            xuaVar3.b = false;
-            arrayList.add(xuaVar3);
-            arrayList2.add(bvaVar.l);
-            fr9Var.getPainting().k(bvaVar.h);
-        }
-    }
-
-    public void setBrushSize(float f) {
-        float f2 = this.c.g.a;
-        this.w = y50.y(f2, 0.043945312f, f, 0.00390625f * f2);
-        if (this.y instanceof s31) {
-            bva bvaVar = this.f;
-            fr9 fr9Var = bvaVar.a;
-            sua suaVar = bvaVar.h;
-            if (suaVar == null || suaVar.f == fr9Var.getCurrentWeight()) {
-                return;
-            }
-            bvaVar.h.f = fr9Var.getCurrentWeight();
-            fr9Var.getPainting().k(bvaVar.h);
-        }
-    }
-
-    public void setColor(int i) {
-        this.x = i;
-        if (this.y instanceof s31) {
-            bva bvaVar = this.f;
-            if (bvaVar.h != null) {
-                bvaVar.a.getPainting().k(bvaVar.h);
+            this.f = yqfVar;
+            if (yqfVar != null) {
+                this.d.b = yqfVar;
             }
         }
     }
 
-    public void setDelegate(er9 er9Var) {
-        this.a = er9Var;
-    }
-
-    public void setUndoStore(ysc yscVar) {
-        this.b = yscVar;
-    }
-
-    public void g(t31 t31Var) {
-    }
-
-    public void setQueue(ov3 ov3Var) {
+    public final boolean w() {
+        return this.f != null;
     }
 }

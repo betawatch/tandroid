@@ -1,65 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iq8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
-    public final /* synthetic */ Bitmap c;
+public final class iq8 extends FrameLayout {
+    public bq8 a;
+    public FrameLayout b;
+    public a c;
+    public oo9 d;
+    public int e;
+    public final /* synthetic */ jq8 f;
 
-    public /* synthetic */ iq8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = bitmap;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iq8(jq8 jq8Var, Context context) {
+        super(context);
+        this.f = jq8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.g(bitmap);
-                cn.g3(new iq8(photoViewer, bitmap, (byte) 5));
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.g(bitmap);
-                cn.g3(new iq8(photoViewer, bitmap, (byte) 4));
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.g(bitmap);
-                cn.g3(new iq8(photoViewer, bitmap, (byte) 6));
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                photoViewer.g(bitmap);
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer.E4.e0(bitmap);
-                photoViewer.v5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer.E4.e0(bitmap);
-                photoViewer.v5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                break;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                photoViewer.E4.e0(bitmap);
-                photoViewer.v5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                break;
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        iq8 iq8Var;
+        super.setTranslationX(f);
+        jq8 jq8Var = this.f;
+        iq8[] iq8VarArr = jq8Var.n;
+        if (jq8Var.s && (iq8Var = iq8VarArr[0]) == this) {
+            jq8Var.h.j(Math.abs(iq8Var.getTranslationX()) / iq8VarArr[0].getMeasuredWidth(), iq8VarArr[1].e);
         }
     }
 }

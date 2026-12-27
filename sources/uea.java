@@ -1,37 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class uea implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bfa b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+public final class uea extends w1 {
+    public static final Parcelable.Creator<uea> CREATOR = new v1((byte) 2);
+    public boolean c;
 
-    public /* synthetic */ uea(bfa bfaVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = bfaVar;
-        this.c = encryptedChat;
+    public uea(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        bfa bfaVar = this.b;
-        switch (b) {
-            case 0:
-                bfaVar.getNotificationCenter().k(38, encryptedChat);
-                bfaVar.w(encryptedChat, null);
-                break;
-            case 1:
-                bfaVar.getNotificationCenter().k(38, encryptedChat);
-                bfaVar.w(encryptedChat, null);
-                break;
-            default:
-                bfaVar.getNotificationCenter().k(38, encryptedChat);
-                break;
-        }
+    public final String toString() {
+        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
+    }
+
+    @Override // w1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeValue(Boolean.valueOf(this.c));
     }
 }

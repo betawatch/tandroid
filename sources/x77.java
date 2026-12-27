@@ -1,55 +1,42 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class x77 extends fm3 {
-    public boolean E0 = false;
-    public er F0;
-    public y87 G0;
+public final class x77 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
 
-    public x77() {
-        this.u0 = true;
-        Dialog dialog = this.z0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    public /* synthetic */ x77(int i, int i2, View view, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
-    @Override // fm3, cy4
-    public final void I() {
-        super.I();
-        er erVar = this.F0;
-        if (erVar == null || this.E0) {
-            return;
-        }
-        ((w77) erVar).i(false);
-    }
-
-    @Override // fm3
-    public final Dialog P() {
-        if (this.E0) {
-            r87 r87Var = new r87(n());
-            this.F0 = r87Var;
-            r87Var.i(this.G0);
-        } else {
-            this.F0 = new w77(n());
-        }
-        return this.F0;
-    }
-
-    @Override // cy4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.Y = true;
-        er erVar = this.F0;
-        if (erVar != null) {
-            if (this.E0) {
-                ((r87) erVar).j();
-            } else {
-                ((w77) erVar).s();
-            }
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                e87.o(i2 - ((int) ((i2 - i) * f)), view);
+                break;
+            default:
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = z87.n0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
+                break;
         }
     }
 }

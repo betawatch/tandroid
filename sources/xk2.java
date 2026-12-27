@@ -1,38 +1,7 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xk2 implements we, axc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bl2 b;
-
-    public /* synthetic */ xk2(bl2 bl2Var, byte b) {
-        this.a = b;
-        this.b = bl2Var;
-    }
-
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.b.l0((yrc) obj, (View) obj2);
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        bl2 bl2Var = this.b;
-        switch (b) {
-            case 0:
-                bl2Var.m0();
-                break;
-            case 1:
-                bl2Var.finishFragment();
-                break;
-            default:
-                bl2Var.m0();
-                break;
-        }
-    }
+public interface xk2 {
+    void f();
 }

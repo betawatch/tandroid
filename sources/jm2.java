@@ -1,80 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.animation.Animator;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class jm2 implements caa {
-    public final km2 a;
-    public final aaa b;
-    public final int c;
-    public boolean d;
-    public final /* synthetic */ km2 e;
+public final class jm2 implements Animator.AnimatorListener {
+    public final /* synthetic */ km2 a;
+    public final /* synthetic */ mm2 b;
 
-    public jm2(km2 km2Var, km2 km2Var2, aaa aaaVar, int i) {
-        this.e = km2Var;
-        this.a = km2Var2;
-        this.b = aaaVar;
-        this.c = i;
+    public jm2(mm2 mm2Var, km2 km2Var) {
+        this.b = mm2Var;
+        this.a = km2Var;
     }
 
-    @Override // caa
-    public final int a() {
-        return 0;
-    }
-
-    public final void b() {
-        if (this.d) {
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+        mm2 mm2Var = this.b;
+        km2 km2Var = this.a;
+        mm2Var.a(1.0f, km2Var, true);
+        km2Var.k = km2Var.e;
+        km2Var.l = km2Var.f;
+        km2Var.m = km2Var.g;
+        km2Var.a((km2Var.j + 1) % km2Var.i.length);
+        if (!mm2Var.f) {
+            mm2Var.e += 1.0f;
             return;
         }
-        km2 km2Var = this.e;
-        lr lrVar = km2Var.h;
-        int[] iArr = km2Var.b;
-        int i = this.c;
-        lrVar.j(iArr[i], km2Var.c[i], 0, null, km2Var.N);
-        this.d = true;
+        mm2Var.f = false;
+        animator.cancel();
+        animator.setDuration(1332L);
+        animator.start();
+        if (km2Var.n) {
+            km2Var.n = false;
+        }
     }
 
-    @Override // caa
-    public final boolean j() {
-        km2 km2Var = this.e;
-        return !km2Var.A() && this.b.A(km2Var.V);
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
     }
 
-    @Override // caa
-    public final int o(long j) {
-        km2 km2Var = this.e;
-        if (km2Var.A()) {
-            return 0;
-        }
-        boolean z = km2Var.V;
-        aaa aaaVar = this.b;
-        int x = aaaVar.x(j, z);
-        lj0 lj0Var = km2Var.P;
-        if (lj0Var != null) {
-            x = Math.min(x, lj0Var.d(this.c + 1) - aaaVar.v());
-        }
-        aaaVar.L(x);
-        if (x > 0) {
-            b();
-        }
-        return x;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
     }
 
-    @Override // caa
-    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
-        km2 km2Var = this.e;
-        if (km2Var.A()) {
-            return -3;
-        }
-        lj0 lj0Var = km2Var.P;
-        aaa aaaVar = this.b;
-        if (lj0Var != null && lj0Var.d(this.c + 1) <= aaaVar.v()) {
-            return -3;
-        }
-        b();
-        return aaaVar.F(yi4Var, ze3Var, i, km2Var.V);
-    }
-
-    @Override // caa
-    public final void g() {
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
     }
 }

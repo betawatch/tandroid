@@ -1,41 +1,38 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class w88 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ v28 b;
-    public final /* synthetic */ r28[] c;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ w88(v28 v28Var, r28[] r28VarArr) {
-        this.b = v28Var;
-        this.c = r28VarArr;
+    public /* synthetic */ w88(int i, String str) {
+        this.c = i;
+        this.b = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        r28[] r28VarArr = this.c;
-        v28 v28Var = this.b;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                r28 r28Var = r28VarArr[0];
-                if (r28Var != null) {
-                    v28Var.n(r28Var, 1);
-                    r28VarArr[0] = null;
-                    break;
-                }
+                q51 t = b98.h().t(qo6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
                 break;
             default:
-                OpusDred.lambda$loadDocument$12(v28Var, r28VarArr);
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
                 break;
         }
     }
 
-    public /* synthetic */ w88(r28[] r28VarArr, v28 v28Var) {
-        this.c = r28VarArr;
-        this.b = v28Var;
+    public /* synthetic */ w88(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

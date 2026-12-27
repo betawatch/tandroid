@@ -1,40 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum tfc extends hgc {
-    public tfc() {
-        super("AfterDoctypePublicIdentifier", 58);
+public final class tfc extends x9c {
+    public TLRPC.SendMessageAction action;
+    private int flags;
+    public int top_msg_id;
+    public long user_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateUserTyping";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            rdcVar.c = hgc.A0;
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
-        if (d == '\"') {
-            rdcVar.m(this);
-            rdcVar.c = hgc.D0;
-            return;
+        this.action = TLRPC.SendMessageAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(706199388);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.user_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-        if (d == '\'') {
-            rdcVar.m(this);
-            rdcVar.c = hgc.E0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        } else if (d != 65535) {
-            rdcVar.m(this);
-            rdcVar.c = hgc.G0;
-        } else {
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        }
+        this.action.serializeToStream(outputSerializedData);
     }
 }

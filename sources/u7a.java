@@ -1,28 +1,22 @@
 // default package
 
-import android.view.Surface;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class u7a implements r8a {
-    public final /* synthetic */ f8a a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class u7a extends VoIPService.ProxyVideoSink {
+    public final /* synthetic */ x7a a;
 
-    public u7a(f8a f8aVar) {
-        this.a = f8aVar;
+    public u7a(x7a x7aVar) {
+        this.a = x7aVar;
     }
 
-    @Override // r8a
-    public final void a(int i, int i2) {
-        cn.g3(new iv(this, i / i2, (byte) 5));
-    }
-
-    @Override // r8a
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // r8a
-    public final Surface getSurface() {
-        return this.a.u0;
+    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            an.h3(new ay9(this, (byte) 11));
+        }
     }
 }

@@ -1,13 +1,82 @@
 // default package
 
-import java.math.BigInteger;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class pk0 {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pk0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df[] b;
 
-    static {
-        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
+    public /* synthetic */ pk0(df[] dfVarArr, byte b) {
+        this.a = b;
+        this.b = dfVarArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        df[] dfVarArr = this.b;
+        switch (b) {
+            case 0:
+                df dfVar = new df(3, null, a.b);
+                dfVarArr[0] = dfVar;
+                dfVar.r(500L);
+                break;
+            case 1:
+                df dfVar2 = dfVarArr[0];
+                if (dfVar2 != null) {
+                    dfVar2.dismiss();
+                    break;
+                }
+                break;
+            case 2:
+                try {
+                    dfVarArr[0].dismiss();
+                } catch (Throwable unused) {
+                }
+                dfVarArr[0] = null;
+                break;
+            case 3:
+                try {
+                    dfVarArr[0].dismiss();
+                } catch (Throwable unused2) {
+                }
+                dfVarArr[0] = null;
+                break;
+            case 4:
+                an.h3(new pk0(dfVarArr, (byte) 6));
+                break;
+            case 5:
+                an.h3(new pk0(dfVarArr, (byte) 7));
+                break;
+            case 6:
+                dfVarArr[0].dismiss();
+                break;
+            case 7:
+                dfVarArr[0].dismiss();
+                break;
+            case 8:
+                df dfVar3 = dfVarArr[0];
+                if (dfVar3 != null) {
+                    dfVar3.dismiss();
+                    break;
+                }
+                break;
+            case 9:
+                try {
+                    dfVarArr[0].dismiss();
+                } catch (Throwable unused3) {
+                }
+                dfVarArr[0] = null;
+                break;
+            default:
+                try {
+                    dfVarArr[0].dismiss();
+                } catch (Throwable unused4) {
+                }
+                dfVarArr[0] = null;
+                break;
+        }
     }
 }

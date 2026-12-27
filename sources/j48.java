@@ -1,72 +1,81 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.PopupNotificationActivity;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t48 b;
-    public final /* synthetic */ ArrayList c;
+public final class j48 {
+    public static String d;
+    public static i48 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    public /* synthetic */ j48(t48 t48Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = t48Var;
-        this.c = arrayList;
+    public j48(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                t48 t48Var = this.b;
-                t48Var.x = this.c;
-                Intent intent = new Intent(a.b, (Class<?>) PopupNotificationActivity.class);
-                intent.putExtra("force", true);
-                intent.putExtra("currentAccount", t48Var.currentAccount);
-                intent.setFlags(268763140);
-                a.b.startActivity(intent);
-                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
-                break;
-            case 1:
-                t48 t48Var2 = this.b;
-                ArrayList arrayList = this.c;
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    t48Var2.w.remove(arrayList.get(i));
-                }
-                v28.e().k(v28.m4, new Object[0]);
-                break;
-            case 2:
-                t48 t48Var3 = this.b;
-                ArrayList arrayList2 = this.c;
-                int size2 = arrayList2.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    t48Var3.w.remove(arrayList2.get(i2));
-                }
-                v28.e().k(v28.m4, new Object[0]);
-                break;
-            case 3:
-                t48 t48Var4 = this.b;
-                ArrayList arrayList3 = this.c;
-                int size3 = arrayList3.size();
-                for (int i3 = 0; i3 < size3; i3++) {
-                    t48Var4.w.remove(arrayList3.get(i3));
-                }
-                v28.e().k(v28.m4, new Object[0]);
-                break;
-            default:
-                t48 t48Var5 = this.b;
-                ArrayList arrayList4 = this.c;
-                int size4 = arrayList4.size();
-                for (int i4 = 0; i4 < size4; i4++) {
-                    t48Var5.w.remove(arrayList4.get(i4));
-                }
-                v28.e().k(v28.m4, new Object[0]);
-                break;
+    public static j48 c(Context context) {
+        return new j48(context);
+    }
+
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return dk0.a(this.b);
         }
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
+    }
+
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
+    }
+
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
+            this.b.notify(str, i, notification);
+            return;
+        }
+        f48 f48Var = new f48(this.a.getPackageName(), i, str, notification);
+        synchronized (f) {
+            i48 i48Var = g;
+            if (i48Var == null) {
+                i48Var = new i48(this.a.getApplicationContext());
+                g = i48Var;
+            }
+            i48Var.b.obtainMessage(0, f48Var).sendToTarget();
+        }
+        this.b.cancel(str, i);
     }
 }

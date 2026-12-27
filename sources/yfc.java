@@ -1,38 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum yfc extends hgc {
-    public yfc() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+public final class yfc extends x9c {
+    public boolean delete;
+    public TL_account.WebDomainException exception;
+    public int flags;
+    public boolean open_external_browser;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateWebBrowserException";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        idc idcVar = rdcVar.m;
-        char d = mn1Var.d();
-        if (d == 0) {
-            rdcVar.m(this);
-            idcVar.g.append((char) 65533);
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.delete = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.open_external_browser = inputSerializedData.readBool(z);
         }
-        if (d == '\"') {
-            rdcVar.c = hgc.F0;
-            return;
+        this.exception = TL_account.WebDomainException.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(335872721);
+        int flag = TLObject.setFlag(this.flags, 2, this.delete);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.open_external_browser);
         }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.m(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        } else {
-            if (d != 65535) {
-                idcVar.g.append(d);
-                return;
-            }
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        }
+        this.exception.serializeToStream(outputSerializedData);
     }
 }

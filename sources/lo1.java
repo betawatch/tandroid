@@ -1,374 +1,74 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.style.ClickableSpan;
-import android.util.SparseArray;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
+import android.graphics.Shader;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lo1 implements View.OnClickListener {
+public final /* synthetic */ class lo1 implements jhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ rx1 b;
 
-    public /* synthetic */ lo1(wx1 wx1Var, byte b) {
+    public /* synthetic */ lo1(rx1 rx1Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
+        this.b = rx1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        boolean z;
-        int i;
-        int i2;
-        final byte b = 2;
-        qh7 qh7Var = null;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        switch (this.a) {
+    @Override // jhe
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        rx1 rx1Var = this.b;
+        switch (b) {
             case 0:
-                wx1 wx1Var = this.b;
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", wx1Var.r);
-                wx1Var.presentFragment(new ProfileActivity(bundle, null));
+                ab5 ab5Var = rx1Var.Y8;
+                ab5Var.b((Bitmap) obj2);
+                rn0.d(ab5Var, rx1Var.fragmentView);
+                rx1Var.Z8.d();
                 break;
             case 1:
-                wx1 wx1Var2 = this.b;
-                ph6.j1(wx1Var2, wx1Var2.W1, wx1Var2.X1, wx1Var2.p6, false);
+                rx1Var.a9 = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                rx1Var.c9 = paint;
+                Bitmap bitmap = rx1Var.a9;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                rx1Var.b9 = bitmapShader;
+                paint.setShader(bitmapShader);
+                rx1Var.d9 = new Matrix();
+                ab5 ab5Var2 = rx1Var.Y8;
+                ab5Var2.b((Bitmap) obj2);
+                rn0.d(ab5Var2, rx1Var.fragmentView);
+                rx1Var.Z8.d();
                 break;
             case 2:
-                wx1 wx1Var3 = this.b;
-                if (wx1Var3.d4 != null) {
-                    wx1Var3.zc(!wx1Var3.Od.f);
+                Boolean bool = (Boolean) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                boolean z = false;
+                rx1Var.ld = false;
+                if (!rx1Var.isFinished && x51.a(rx1Var)) {
+                    z = true;
+                }
+                x51 b0 = z ? x51.b0(rx1Var) : x51.Y();
+                if (bool.booleanValue()) {
+                    b0.I(R.raw.contact_check, qo6.M0(2131747688, null), qo6.M0(2131747689, null)).j();
+                } else {
+                    b0.Z(tL_error).j();
+                }
+                if (z) {
+                    rx1Var.Sd(true);
                     break;
                 }
                 break;
             case 3:
-                this.b.Tb(!r0.H0.R);
-                break;
-            case 4:
-                wx1 wx1Var4 = this.b;
-                bu1 bu1Var = wx1Var4.b2;
-                if (bu1Var != null) {
-                    bu1Var.setReversed(true);
-                    wx1Var4.b2.getAdapter().o0 = true;
-                    wx1Var4.E5();
-                }
-                wx1Var4.l3.setVisibility(8);
-                wx1Var4.m3.setVisibility(8);
-                wx1Var4.G3 = true;
-                wx1Var4.H3 = null;
-                wx1Var4.I3 = null;
-                wx1Var4.o0.setSearchFieldHint(uo6.M0(2131745319, null));
-                wx1Var4.o0.setSearchFieldCaption(uo6.M0(2131745328, null));
-                cn.I3(wx1Var4.o0.getSearchField());
-                wx1Var4.o0.o();
-                break;
-            case 5:
-                wx1 wx1Var5 = this.b;
-                if (wx1Var5.getParentActivity() != null) {
-                    t7 t7Var = wx1Var5.o0;
-                    if (t7Var != null) {
-                        cn.x1(t7Var.getSearchField());
-                    }
-                    wx1Var5.showDialog((h01) el.o(wx1Var5.getParentActivity(), new dv1(wx1Var5), wx1Var5.Ma).b);
-                    break;
-                }
-                break;
-            case 6:
-                this.b.finishPreviewFragment();
-                break;
-            case 7:
-                wx1 wx1Var6 = this.b;
-                el.g0(wx1Var6, wx1Var6.p6, wx1Var6.f, wx1Var6.e, wx1Var6.h, wx1Var6.g2.getTag(R.id.object_tag) != null, wx1Var6.x8, new bq1(wx1Var6, b), wx1Var6.Ma);
-                break;
-            case 8:
-                this.b.G8();
-                break;
-            case 9:
-                wx1 wx1Var7 = this.b;
-                if (wx1Var7.v4 != null) {
-                    gic gicVar = wx1Var7.getMessagesController().m4;
-                    long j = wx1Var7.e.id;
-                    TLRPC.TL_forumTopic tL_forumTopic = wx1Var7.v4;
-                    int i3 = tL_forumTopic.id;
-                    z = false;
-                    tL_forumTopic.closed = false;
-                    gicVar.A(i3, j, false);
-                } else {
-                    z = false;
-                }
-                wx1Var7.Pd();
-                wx1Var7.cd(z);
-                wx1Var7.Od(true);
-                break;
-            case 10:
-                wx1 wx1Var8 = this.b;
-                long j2 = wx1Var8.p6;
-                if (wx1Var8.h != null) {
-                    j2 = wx1Var8.f.id;
-                }
-                wx1Var8.hd = false;
-                wx1Var8.getMessagesController().j2(j2, wx1Var8.f, wx1Var8.e);
-                wx1Var8.Od(true);
-                wx1Var8.ld(true);
-                break;
-            case 11:
-                wx1 wx1Var9 = this.b;
-                wx1Var9.V4 = true;
-                if (!wx1Var9.r8() || wx1Var9.B4) {
-                    int i4 = wx1Var9.d5;
-                    if (i4 != 0) {
-                        if (wx1Var9.Z4.isEmpty()) {
-                            i = 0;
-                        } else if (i4 == ((Integer) y50.g(1, wx1Var9.Z4)).intValue()) {
-                            i = ((Integer) wx1Var9.Z4.get(0)).intValue() + 1;
-                            wx1Var9.g5 = true;
-                        } else {
-                            wx1Var9.g5 = false;
-                            i = i4 - 1;
-                        }
-                        wx1Var9.f5 = i;
-                        if (!wx1Var9.g5) {
-                            i = -i;
-                        }
-                        wx1Var9.l(i4, 0, true, 0, true, i);
-                        wx1Var9.rd();
-                        break;
-                    }
-                } else {
-                    wx1Var9.l((int) wx1Var9.w4, 0, true, 0, true, 0);
-                    break;
-                }
-                break;
-            case 12:
-                this.b.Fa(false);
-                break;
-            case 13:
-                this.b.F8();
-                break;
-            case 14:
-                wx1 wx1Var10 = this.b;
-                wx1Var10.showDialog(new a19((e) wx1Var10, 28, true));
-                break;
-            case 15:
-                wx1 wx1Var11 = this.b;
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", wx1Var11.a());
-                wx1Var11.presentFragment(new wu1(bundle2));
-                break;
-            case 16:
-                this.b.O8();
-                break;
-            case 17:
-                this.b.V9();
-                break;
-            case 18:
-                this.b.W9();
-                break;
-            case 19:
-                this.b.ya(false);
-                break;
-            case 20:
-                wx1 wx1Var12 = this.b;
-                SparseArray[] sparseArrayArr = wx1Var12.s6;
-                for (int i5 = 1; i5 >= 0; i5--) {
-                    if (qh7Var == null && sparseArrayArr[i5].size() != 0) {
-                        qh7Var = (qh7) wx1Var12.K6[i5].get(sparseArrayArr[i5].keyAt(0));
-                    }
-                    sparseArrayArr[i5].clear();
-                    wx1Var12.t6[i5].clear();
-                    wx1Var12.u6[i5].clear();
-                }
-                wx1Var12.H7();
-                if (qh7Var != null && ((i2 = qh7Var.k.id) > 0 || (i2 < 0 && wx1Var12.h != null))) {
-                    wx1Var12.pc(qh7Var);
-                }
-                wx1Var12.vd(0, true);
-                wx1Var12.Vd(false);
-                wx1Var12.Id();
-                break;
-            case 21:
-                this.b.S5(true);
-                break;
-            case 22:
-                wx1 wx1Var13 = this.b;
-                qh7 qh7Var2 = wx1Var13.z5;
-                if (qh7Var2 != null) {
-                    wx1Var13.ga(qh7Var2, false, false);
-                    k31.t(wx1Var13.getParentActivity(), Uri.parse(wx1Var13.z5.T0), true, false, false, null, null, false, wx1Var13.getMessagesController().r4.P2.f, false, false);
-                    break;
-                }
-                break;
-            case 23:
-                wx1 wx1Var14 = this.b;
-                if (cn.g(wx1Var14.z5.W0)) {
-                    new b61(n41.a(wx1Var14.getParentActivity()), wx1Var14.Ma).i(uo6.M0(2131743643, null)).j();
-                    break;
-                }
-                break;
-            case 24:
-                wx1 wx1Var15 = this.b;
-                if (cn.g(wx1Var15.z5.X0)) {
-                    new b61(n41.a(wx1Var15.getParentActivity()), wx1Var15.Ma).i(uo6.M0(2131743643, null)).j();
-                    break;
-                }
-                break;
-            case 25:
-                wx1 wx1Var16 = this.b;
-                if (wx1Var16.q1 != null && wx1Var16.getParentActivity() != null) {
-                    h01 h = hd9.h(1, null, wx1Var16.q1.getContext(), false);
-                    Activity parentActivity = wx1Var16.getParentActivity();
-                    ux1 ux1Var = wx1Var16.Ma;
-                    final s79 s79Var = new s79(parentActivity, (byte) 10);
-                    LinearLayout m = pl4.m(parentActivity, 1);
-                    TextView textView = new TextView(parentActivity);
-                    textView.setText(uo6.M0(2131744707, null));
-                    textView.setTypeface(cn.o());
-                    int i6 = d7c.A6;
-                    f8c.X(textView, i6, ux1Var);
-                    textView.setTextSize(1, 20.0f);
-                    tj6 tj6Var = new tj6(parentActivity, ux1Var);
-                    tj6Var.setText(cn.L2(uo6.N0("SponsoredMessageInfo2Description1"), ux1Var, null));
-                    f8c.G(tj6Var, d7c.Rc, ux1Var);
-                    f8c.X(tj6Var, i6, ux1Var);
-                    tj6Var.setTextSize(1, 14.0f);
-                    tj6Var.setLineSpacing(cn.M(2.0f), 1.0f);
-                    tj6Var.setOnLinkPressListener(new sj6() { // from class: g8b
-                        @Override // sj6
-                        public final void a(ClickableSpan clickableSpan) {
-                            byte b4 = b2;
-                            s79 s79Var2 = s79Var;
-                            switch (b4) {
-                                case 0:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                                case 1:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                                default:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                            }
-                        }
-                    });
-                    tj6 tj6Var2 = new tj6(parentActivity, null);
-                    tj6Var2.setText(cn.L2(uo6.N0("SponsoredMessageInfo2Description2"), ux1Var, null));
-                    f8c.X(tj6Var2, i6, ux1Var);
-                    tj6Var2.setTextSize(1, 14.0f);
-                    tj6Var2.setLineSpacing(cn.M(2.0f), 1.0f);
-                    tj6Var2.setOnLinkPressListener(new sj6() { // from class: g8b
-                        @Override // sj6
-                        public final void a(ClickableSpan clickableSpan) {
-                            byte b4 = b3;
-                            s79 s79Var2 = s79Var;
-                            switch (b4) {
-                                case 0:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                                case 1:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                                default:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                            }
-                        }
-                    });
-                    tj6 tj6Var3 = new tj6(parentActivity, null);
-                    tj6Var3.setText(cn.L2(uo6.N0("SponsoredMessageInfo2Description3"), ux1Var, null));
-                    f8c.X(tj6Var3, i6, ux1Var);
-                    tj6Var3.setTextSize(1, 14.0f);
-                    tj6Var3.setLineSpacing(cn.M(2.0f), 1.0f);
-                    tj6Var3.setOnLinkPressListener(new sj6() { // from class: g8b
-                        @Override // sj6
-                        public final void a(ClickableSpan clickableSpan) {
-                            byte b4 = b;
-                            s79 s79Var2 = s79Var;
-                            switch (b4) {
-                                case 0:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                                case 1:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                                default:
-                                    clickableSpan.onClick(s79Var2);
-                                    break;
-                            }
-                        }
-                    });
-                    Paint paint = new Paint(1);
-                    paint.setStyle(Paint.Style.STROKE);
-                    int i7 = d7c.xi;
-                    paint.setColor(d7c.u0(i7, ux1Var));
-                    paint.setStrokeWidth(cn.M(1.0f));
-                    zz0 zz0Var = new zz0(parentActivity, paint);
-                    zz0Var.setOnClickListener(new h6(parentActivity, (byte) 15));
-                    zz0Var.setPadding(cn.M(12.0f), 0, cn.M(12.0f), 0);
-                    zz0Var.setText(uo6.M0(2131744708, null));
-                    f8c.X(zz0Var, i7, ux1Var);
-                    int i8 = d7c.b5;
-                    k3a e = v6c.e(d7c.u0(i8, ux1Var), 4.0f);
-                    b8c M = f8c.M(i8);
-                    b8c e2 = f8c.e(i8);
-                    zz0Var.setBackground(e);
-                    f8c.j(zz0Var, e, M, e2, ux1Var);
-                    zz0Var.setTextSize(1, 14.0f);
-                    zz0Var.setGravity(16);
-                    tj6 tj6Var4 = new tj6(parentActivity, null);
-                    tj6Var4.setText(cn.L2(uo6.N0("SponsoredMessageInfo2Description4"), ux1Var, null));
-                    tj6Var4.setLineSpacing(cn.M(2.0f), 1.0f);
-                    f8c.X(tj6Var4, i6, ux1Var);
-                    tj6Var4.setTextSize(1, 14.0f);
-                    textView.setPadding(cn.M(22.0f), 0, cn.M(22.0f), 0);
-                    m.addView(textView);
-                    tj6Var.setPadding(cn.M(22.0f), 0, cn.M(22.0f), 0);
-                    m.addView(tj6Var, eff.t(-1, -2, 0, 0, 18, 0, 0));
-                    tj6Var2.setPadding(cn.M(22.0f), 0, cn.M(22.0f), 0);
-                    m.addView(tj6Var2, eff.t(-1, -2, 0, 0, 24, 0, 0));
-                    tj6Var3.setPadding(cn.M(22.0f), 0, cn.M(22.0f), 0);
-                    m.addView(tj6Var3, eff.t(-1, -2, 0, 0, 24, 0, 0));
-                    m.addView(zz0Var, eff.t(-2, 34, 1, 22, 14, 22, 0));
-                    tj6Var4.setPadding(cn.M(22.0f), 0, cn.M(22.0f), 0);
-                    m.addView(tj6Var4, eff.t(-1, -2, 0, 0, 14, 0, 0));
-                    ScrollView scrollView = new ScrollView(s79Var.getContext());
-                    scrollView.addView(m);
-                    s79Var.addView(scrollView, eff.d(-1, -2.0f, 0, 0.0f, 12.0f, 0.0f, 22.0f));
-                    h.Q = s79Var;
-                    h.show();
-                    break;
-                }
-                break;
-            case 26:
-                this.b.T8();
-                break;
-            case 27:
-                wx1 wx1Var17 = this.b;
-                qh7 qh7Var3 = wx1Var17.L5;
-                if (qh7Var3 != null) {
-                    wx1Var17.l(qh7Var3.i1(), 0, true, 0, true, 0);
-                    break;
-                }
-                break;
-            case 28:
-                wx1 wx1Var18 = this.b;
-                wx1Var18.Ja(wx1Var18.q8() ? "" : null);
+                rx1Var.K8((Integer) obj, (Boolean) obj2);
                 break;
             default:
-                wx1 wx1Var19 = this.b;
-                wx1Var19.o6();
-                wx1Var19.R3.m(wx1Var19.p6, uo6.M0(2131752823, null), 18);
+                rx1Var.L8((Long) obj, (Boolean) obj2);
                 break;
         }
     }

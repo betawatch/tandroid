@@ -1,48 +1,30 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class nlc {
-    public static final String c;
-    public static final String d;
-    public final hlc a;
-    public final x06 b;
-
-    static {
-        String str = swc.a;
-        c = "0";
-        d = "1";
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class nlc extends mlc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.dhConfig";
     }
 
-    public nlc(hlc hlcVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= hlcVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = hlcVar;
-        this.b = x06.q(list);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.g = inputSerializedData.readInt32(z);
+        this.p = inputSerializedData.readByteArray(z);
+        this.version = inputSerializedData.readInt32(z);
+        this.random = inputSerializedData.readByteArray(z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && nlc.class == obj.getClass()) {
-            nlc nlcVar = (nlc) obj;
-            if (this.a.equals(nlcVar.a) && this.b.equals(nlcVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public nlc(hlc hlcVar, int i) {
-        this(hlcVar, x06.u(Integer.valueOf(i)));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(740433629);
+        outputSerializedData.writeInt32(this.g);
+        outputSerializedData.writeByteArray(this.p);
+        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeByteArray(this.random);
     }
 }

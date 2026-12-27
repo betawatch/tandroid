@@ -1,162 +1,514 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.app.RemoteInput;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.LocusId;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Insets;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
+import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaFormat;
+import android.os.Binder;
 import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Process;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.SparseArray;
+import android.util.TypedValue;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.nio.ByteBuffer;
+import java.util.List;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class te extends df {
-    public float k;
-    public ValueAnimator l;
-    public boolean m;
-    public final b1 n;
-    public final /* synthetic */ ef o;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public te(ef efVar) {
-        super(efVar);
-        this.o = efVar;
-        this.n = new b1(this, (byte) 11);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class te {
+    public static void A(Notification.Action.Builder builder) {
+        builder.setContextual(false);
     }
 
-    @Override // df
-    public final void c() {
-        this.m = false;
-        cn.r(this.n);
-        ValueAnimator valueAnimator = this.l;
-        if (valueAnimator != null) {
-            this.l = null;
-            valueAnimator.cancel();
+    public static void B(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(ayb.i(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
     }
 
-    @Override // df
-    public final ValueAnimator e() {
-        return r(0.0f);
+    public static void C(RemoteInput.Builder builder) {
+        builder.setEditChoicesBeforeSending(0);
     }
 
-    @Override // df
-    public final View f() {
-        return this.o.b1;
+    public static void D(AudioAttributes.Builder builder, boolean z) {
+        builder.setHapticChannelsMuted(z);
     }
 
-    @Override // df
-    public final float h() {
-        ef efVar = this.o;
-        Window window = efVar.getWindow();
-        return (!this.i || window == null) ? efVar.R0 : window.getAttributes().dimAmount;
+    public static void E(Notification.Builder builder, Object obj) {
+        builder.setLocusId((LocusId) obj);
     }
 
-    @Override // df
-    public final View i() {
-        return this.o.b1;
-    }
-
-    @Override // df
-    public final void k(boolean z) {
-        if (z && this.m) {
-            b1 b1Var = this.n;
-            cn.r(b1Var);
-            cn.g3(b1Var);
+    public static int a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
+        boolean z;
+        int i3;
+        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints();
+        if (supportedPerformancePoints != null && !supportedPerformancePoints.isEmpty()) {
+            tx1.n();
+            MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(i, i2, (int) d);
+            int i4 = 0;
+            while (true) {
+                z = true;
+                if (i4 >= supportedPerformancePoints.size()) {
+                    i3 = 1;
+                    break;
+                }
+                if (po6.e(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
+                    i3 = 2;
+                    break;
+                }
+                i4++;
+            }
+            if (i3 == 1 && a1h.a == null) {
+                int i5 = Build.VERSION.SDK_INT;
+                if (i5 < 37) {
+                    int e = e(true);
+                    if (i5 < 35) {
+                        a1h.a = Boolean.valueOf(z);
+                        if (!z) {
+                        }
+                    } else {
+                        a1h.a = Boolean.valueOf(z);
+                        if (!z) {
+                        }
+                    }
+                }
+                z = false;
+                a1h.a = Boolean.valueOf(z);
+                if (!z) {
+                }
+            }
+            return i3;
         }
+        return 0;
     }
 
-    @Override // df
-    public final void n(int i) {
-        Window window = this.o.getWindow();
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.copyFrom(window.getAttributes());
-        layoutParams.width = i;
-        try {
-            window.setAttributes(layoutParams);
-        } catch (Throwable th) {
-            rk4.g(th, true);
+    public static int b(Context context, String str) {
+        if (str != null) {
+            return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new j48(context).a() ? 0 : -1;
         }
+        yaf.i("permission must be non-null");
+        return 0;
     }
 
-    @Override // df
-    public final void o(View view) {
-        ef efVar = this.o;
-        if (efVar.a <= 0) {
-            efVar.setContentView(view);
-            return;
+    public static LocusId c(String str) {
+        return new LocusId(str);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x007c, code lost:
+    
+        if (r1 != 22) goto L33;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static MediaFormat d(cx4 cx4Var) {
+        int i;
+        MediaFormat mediaFormat = new MediaFormat();
+        s(mediaFormat, "bitrate", cx4Var.k);
+        s(mediaFormat, "max-bitrate", cx4Var.j);
+        int i2 = cx4Var.N;
+        s(mediaFormat, "channel-count", i2);
+        int i3 = cx4Var.O;
+        if (i3 == -1) {
+            i3 = ghe.v(i2);
         }
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
-        layoutParams.gravity = 17;
-        efVar.setContentView(view, layoutParams);
-    }
-
-    @Override // df
-    public final void p(WindowManager.LayoutParams layoutParams, boolean z) {
-        ef efVar = this.o;
-        if (efVar.j0 == 3) {
-            layoutParams.width = -1;
-        } else {
-            if (efVar.Q0) {
-                layoutParams.dimAmount = efVar.R0;
-                layoutParams.flags |= 2;
+        if (i3 != 0) {
+            mediaFormat.setInteger("channel-mask", i3);
+        }
+        r(mediaFormat, cx4Var.L);
+        String str = cx4Var.t;
+        if (str != null) {
+            mediaFormat.setString("mime", str);
+        }
+        String str2 = cx4Var.l;
+        if (str2 != null) {
+            mediaFormat.setString("codecs-string", str2);
+        }
+        float f = cx4Var.F;
+        if (f != -1.0f) {
+            mediaFormat.setFloat("frame-rate", f);
+        }
+        s(mediaFormat, "width", cx4Var.A);
+        s(mediaFormat, "height", cx4Var.B);
+        B(mediaFormat, cx4Var.w);
+        int i4 = cx4Var.Q;
+        if (i4 != -1) {
+            s(mediaFormat, "exo-pcm-encoding-int", i4);
+            if (i4 == 0) {
+                i = 0;
+            } else if (i4 != 2) {
+                i = 3;
+                if (i4 != 3) {
+                    i = 4;
+                    if (i4 != 4) {
+                        i = 21;
+                        if (i4 != 21) {
+                            i = 22;
+                        }
+                    }
+                }
             } else {
-                layoutParams.dimAmount = 0.0f;
-                layoutParams.flags &= -3;
+                i = 2;
             }
-            layoutParams.width = efVar.e();
+            mediaFormat.setInteger("pcm-encoding", i);
         }
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 28) {
-            layoutParams.layoutInDisplayCutoutMode = 0;
+        String str3 = cx4Var.d;
+        if (str3 != null) {
+            mediaFormat.setString("language", str3);
         }
-        if (!z || i < 30) {
+        s(mediaFormat, "max-input-size", cx4Var.u);
+        s(mediaFormat, "sample-rate", cx4Var.P);
+        s(mediaFormat, "caption-service-number", cx4Var.T);
+        mediaFormat.setInteger("rotation-degrees", cx4Var.G);
+        int i5 = cx4Var.e;
+        int i6 = 1;
+        mediaFormat.setInteger("is-autoselect", (i5 & 4) != 0 ? 1 : 0);
+        mediaFormat.setInteger("is-default", (i5 & 1) != 0 ? 1 : 0);
+        mediaFormat.setInteger("is-forced-subtitle", (i5 & 2) != 0 ? 1 : 0);
+        mediaFormat.setInteger("encoder-delay", cx4Var.R);
+        mediaFormat.setInteger("encoder-padding", cx4Var.S);
+        float f2 = cx4Var.I;
+        mediaFormat.setFloat("exo-pixel-width-height-ratio-float", f2);
+        int i7 = TLObject.FLAG_30;
+        if (f2 < 1.0f) {
+            i6 = (int) (f2 * 1.0737418E9f);
+        } else if (f2 > 1.0f) {
+            i7 = (int) (1.0737418E9f / f2);
+            i6 = 1073741824;
+        } else {
+            i7 = 1;
+        }
+        mediaFormat.setInteger("sar-width", i6);
+        mediaFormat.setInteger("sar-height", i7);
+        String str4 = cx4Var.a;
+        if (str4 != null) {
+            try {
+                mediaFormat.setInteger("track-id", Integer.parseInt(str4));
+            } catch (NumberFormatException unused) {
+            }
+        }
+        return mediaFormat;
+    }
+
+    public static int e(boolean z) {
+        MediaCodecInfo.VideoCapabilities videoCapabilities;
+        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
+        try {
+            bx4 bx4Var = new bx4();
+            bx4Var.s = vt7.n("video/avc");
+            cx4 cx4Var = new cx4(bx4Var);
+            if (cx4Var.t != null) {
+                tq9 g = p07.g(cx4Var, z, false);
+                for (int i = 0; i < g.d; i++) {
+                    if (((g07) g.get(i)).d != null && (videoCapabilities = ((g07) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
+                        tx1.n();
+                        MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
+                        for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
+                            if (po6.e(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
+                                return 2;
+                            }
+                        }
+                        return 1;
+                    }
+                }
+            }
+        } catch (m07 unused) {
+        }
+        return 0;
+    }
+
+    public static String f(MediaCodec mediaCodec) {
+        return mediaCodec.getCanonicalName();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x0040, code lost:
+    
+        if (r6 == r8.hashCode()) goto L18;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ColorStateList g(Context context, int i) {
+        ColorStateList colorStateList;
+        ColorStateList colorStateList2;
+        dv9 dv9Var;
+        Resources resources = context.getResources();
+        Resources.Theme theme = context.getTheme();
+        ev9 ev9Var = new ev9(resources, theme);
+        synchronized (fv9.c) {
+            SparseArray sparseArray = (SparseArray) fv9.b.get(ev9Var);
+            colorStateList = null;
+            if (sparseArray != null && sparseArray.size() > 0 && (dv9Var = (dv9) sparseArray.get(i)) != null) {
+                if (dv9Var.b.equals(resources.getConfiguration())) {
+                    int i2 = dv9Var.c;
+                    if (theme == null) {
+                        if (i2 != 0) {
+                        }
+                        colorStateList2 = dv9Var.a;
+                    }
+                }
+                sparseArray.remove(i);
+            }
+            colorStateList2 = null;
+        }
+        if (colorStateList2 != null) {
+            return colorStateList2;
+        }
+        ThreadLocal threadLocal = fv9.a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
+        }
+        resources.getValue(i, typedValue, true);
+        int i3 = typedValue.type;
+        if (i3 < 28 || i3 > 31) {
+            try {
+                colorStateList = fr2.a(resources, resources.getXml(i), theme);
+            } catch (Exception e) {
+                Log.w("ResourcesCompat", "Failed to inflate ColorStateList, leaving it to the framework", e);
+            }
+        }
+        if (colorStateList == null) {
+            return resources.getColorStateList(i, theme);
+        }
+        fv9.a(ev9Var, i, colorStateList, theme);
+        return colorStateList;
+    }
+
+    public static tq9 h(c20 c20Var) {
+        r06 p = t06.p();
+        jee it = f20.h.keySet().iterator();
+        while (it.hasNext()) {
+            Integer num = (Integer) it.next();
+            int intValue = num.intValue();
+            if (Build.VERSION.SDK_INT >= ghe.u(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), c20Var.b())) {
+                p.c(num);
+            }
+        }
+        p.c(2);
+        return p.g();
+    }
+
+    public static float i(MediaFormat mediaFormat) {
+        int integer;
+        if (!mediaFormat.containsKey("frame-rate")) {
+            return -1.0f;
+        }
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                return mediaFormat.getFloat("frame-rate");
+            } catch (ClassCastException unused) {
+                integer = mediaFormat.getInteger("frame-rate");
+            }
+        } else {
+            if (mediaFormat.getValueTypeForKey("frame-rate") == 3) {
+                return mediaFormat.getFloat("frame-rate");
+            }
+            integer = mediaFormat.getInteger("frame-rate");
+        }
+        return integer;
+    }
+
+    public static int j(MediaFormat mediaFormat, String str, int i) {
+        return Build.VERSION.SDK_INT >= 29 ? mediaFormat.getInteger(str, i) : mediaFormat.containsKey(str) ? mediaFormat.getInteger(str) : i;
+    }
+
+    public static Executor k(Context context) {
+        return Build.VERSION.SDK_INT >= 28 ? fq.i(context) : new rl0(new Handler(context.getMainLooper()), (byte) 2);
+    }
+
+    public static int l(int i, int i2, c20 c20Var) {
+        for (int i3 = 10; i3 > 0; i3--) {
+            int v = ghe.v(i3);
+            if (v != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(v).build(), c20Var.b())) {
+                return i3;
+            }
+        }
+        return 0;
+    }
+
+    public static String m(Context context) {
+        return context.getOpPackageName();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00a2  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void n(Context context) {
+        boolean z;
+        Context applicationContext;
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        if (x4h.a(context).getBoolean("proxy_notification_initialized", false)) {
             return;
         }
-        this.i = true;
-        layoutParams.windowAnimations = R.style.DialogNoAnimation;
-        float f = (layoutParams.flags & 2) != 0 ? layoutParams.dimAmount : 0.0f;
-        this.k = f;
-        if (f > 0.0f) {
-            layoutParams.dimAmount = 0.0f;
+        try {
+            applicationContext = context.getApplicationContext();
+            packageManager = applicationContext.getPackageManager();
+        } catch (PackageManager.NameNotFoundException unused) {
+        }
+        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(applicationContext.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_messaging_notification_delegation_enabled")) {
+            z = applicationInfo.metaData.getBoolean("firebase_messaging_notification_delegation_enabled");
+            if (Build.VERSION.SDK_INT >= 29) {
+                Tasks.forResult(null);
+                return;
+            }
+            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+            try {
+                if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
+                    SharedPreferences.Editor edit = x4h.a(context).edit();
+                    edit.putBoolean("proxy_notification_initialized", true);
+                    edit.apply();
+                    NotificationManager notificationManager = (NotificationManager) context.getSystemService(NotificationManager.class);
+                    if (z) {
+                        notificationManager.setNotificationDelegate("com.google.android.gms");
+                    } else if ("com.google.android.gms".equals(notificationManager.getNotificationDelegate())) {
+                        notificationManager.setNotificationDelegate(null);
+                    }
+                } else {
+                    Log.e("FirebaseMessaging", "error configuring notification delegate for package " + context.getPackageName());
+                }
+                taskCompletionSource.trySetResult(null);
+                taskCompletionSource.getTask();
+                return;
+            } catch (Throwable th) {
+                taskCompletionSource.trySetResult(null);
+                throw th;
+            }
+        }
+        z = true;
+        if (Build.VERSION.SDK_INT >= 29) {
         }
     }
 
-    @Override // df
-    public final void q() {
-        Window window = this.o.getWindow();
-        View peekDecorView = window != null ? window.peekDecorView() : null;
-        this.m = true;
-        b1 b1Var = this.n;
-        if (window != null && (window.getAttributes().flags & 131072) == 0 && (peekDecorView == null || !peekDecorView.hasWindowFocus())) {
-            cn.h3(b1Var, 500L);
-            return;
+    public static boolean o(MediaCodecInfo mediaCodecInfo) {
+        return mediaCodecInfo.isHardwareAccelerated();
+    }
+
+    public static boolean p(Context context) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            if (Binder.getCallingUid() != context.getApplicationInfo().uid) {
+                Log.e("FirebaseMessaging", "error retrieving notification delegate for package " + context.getPackageName());
+                return false;
+            }
+            if ("com.google.android.gms".equals(((NotificationManager) context.getSystemService(NotificationManager.class)).getNotificationDelegate())) {
+                if (!Log.isLoggable("FirebaseMessaging", 3)) {
+                    return true;
+                }
+                Log.d("FirebaseMessaging", "GMS core is set for proxying");
+                return true;
+            }
+        } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Platform doesn't support proxying.");
         }
-        if (this.m) {
-            this.m = false;
-            cn.r(b1Var);
-            ValueAnimator r = r(this.k);
-            if (r != null) {
-                r.start();
+        return false;
+    }
+
+    public static boolean q(MediaCodecInfo mediaCodecInfo) {
+        return mediaCodecInfo.isSoftwareOnly();
+    }
+
+    public static void r(MediaFormat mediaFormat, lq2 lq2Var) {
+        if (lq2Var != null) {
+            s(mediaFormat, "color-transfer", lq2Var.c);
+            s(mediaFormat, "color-standard", lq2Var.a);
+            s(mediaFormat, "color-range", lq2Var.b);
+            byte[] bArr = lq2Var.d;
+            if (bArr != null) {
+                mediaFormat.setByteBuffer("hdr-static-info", ByteBuffer.wrap(bArr));
             }
         }
     }
 
-    public final ValueAnimator r(float f) {
-        Window window = this.o.getWindow();
-        if (window == null || this.k <= 0.0f) {
-            return null;
+    public static void s(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
         }
-        ValueAnimator valueAnimator = this.l;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    }
+
+    public static String t(Context context) {
+        String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
+        if (n3h.b(context, str) == 0) {
+            return str;
         }
-        float f2 = window.getAttributes().dimAmount;
-        se seVar = new se(this, new ValueAnimator[]{r7}, window, (byte) 0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        ofFloat.addUpdateListener(new f0(seVar, (byte) 6));
-        ofFloat.setDuration(220L).setInterpolator(k93.g);
-        this.l = ofFloat;
-        return ofFloat;
+        if (Build.VERSION.SDK_INT >= 29) {
+            str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
+            if (n3h.b(context, str) == 0) {
+                return str;
+            }
+        }
+        ar4.i(qz6.n("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
+        return null;
+    }
+
+    public static Insets u(int i, int i2, int i3, int i4) {
+        return Insets.of(i, i2, i3, i4);
+    }
+
+    public static void v(View view, aj2 aj2Var) {
+        view.getViewTreeObserver().registerFrameCommitCallback(aj2Var);
+    }
+
+    public static void w(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        if ((i & 2) == 0) {
+            if ((i & 4) == 0) {
+                po6.j("One of either RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED is required");
+                return;
+            }
+        } else if ((i & 4) != 0) {
+            po6.j("Cannot specify both RECEIVER_EXPORTED and RECEIVER_NOT_EXPORTED");
+            return;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 33) {
+            w26.g(context, broadcastReceiver, intentFilter, i);
+            return;
+        }
+        if (i2 >= 26) {
+            z20.h(context, broadcastReceiver, intentFilter, i);
+        } else if ((i & 4) != 0) {
+            context.registerReceiver(broadcastReceiver, intentFilter, t(context), null);
+        } else {
+            context.registerReceiver(broadcastReceiver, intentFilter, null, null);
+        }
+    }
+
+    public static void x(Notification.Builder builder, boolean z) {
+        builder.setAllowSystemGeneratedContextualActions(z);
+    }
+
+    public static void y(AudioAttributes.Builder builder, int i) {
+        builder.setAllowedCapturePolicy(i);
+    }
+
+    public static void z(Notification.Builder builder, Notification.BubbleMetadata bubbleMetadata) {
+        builder.setBubbleMetadata(bubbleMetadata);
     }
 }

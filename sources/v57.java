@@ -1,71 +1,22 @@
 // default package
 
 import android.net.Uri;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
+import java.io.IOException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v57 {
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final UUID a;
+public final class v57 extends IOException {
+    public final kc3 a;
     public final Uri b;
-    public final b16 c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final x06 g;
-    public final byte[] h;
+    public final Map c;
+    public final long d;
 
-    static {
-        String str = swc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
-        o = "6";
-        p = "7";
-    }
-
-    public v57(u57 u57Var) {
-        tjf.q((u57Var.f && u57Var.b == null) ? false : true);
-        UUID uuid = u57Var.a;
-        uuid.getClass();
-        this.a = uuid;
-        this.b = u57Var.b;
-        this.c = u57Var.c;
-        this.d = u57Var.d;
-        this.f = u57Var.f;
-        this.e = u57Var.e;
-        this.g = u57Var.g;
-        byte[] bArr = u57Var.h;
-        this.h = bArr != null ? Arrays.copyOf(bArr, bArr.length) : null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof v57)) {
-            return false;
-        }
-        v57 v57Var = (v57) obj;
-        return this.a.equals(v57Var.a) && Objects.equals(this.b, v57Var.b) && Objects.equals(this.c, v57Var.c) && this.d == v57Var.d && this.f == v57Var.f && this.e == v57Var.e && this.g.equals(v57Var.g) && Arrays.equals(this.h, v57Var.h);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        Uri uri = this.b;
-        return Arrays.hashCode(this.h) + ((this.g.hashCode() + ((((((((this.c.hashCode() + ((hashCode + (uri != null ? uri.hashCode() : 0)) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
+    public v57(kc3 kc3Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = kc3Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

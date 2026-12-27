@@ -1,64 +1,93 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ap7 implements r28 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ rp7 e;
-    public final /* synthetic */ cq7 f;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ap7(cq7 cq7Var, int i, int i2, int i3, long j, rp7 rp7Var) {
-        this.f = cq7Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = rp7Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ap7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ ap7(kq7 kq7Var, TLRPC.User user, long j, qhe qheVar, int i) {
+        this.d = kq7Var;
+        this.e = user;
+        this.b = j;
+        this.f = qheVar;
+        this.c = i;
     }
 
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = v28.H;
-        rp7 rp7Var = this.e;
-        int i4 = this.a;
-        cq7 cq7Var = this.f;
-        int i5 = v28.G;
-        if (i != i5 || ((Integer) objArr[0]).intValue() != i4) {
-            if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
-                cq7Var.getNotificationCenter().n(this, i5);
-                cq7Var.getNotificationCenter().n(this, i3);
-                if (rp7Var != null) {
-                    rp7Var.a();
-                    return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                kq7 kq7Var = (kq7) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                qhe qheVar = (qhe) obj;
+                ConcurrentHashMap concurrentHashMap = kq7Var.o1;
+                if (tL_error != null) {
+                    an.h3(new mk7(kq7Var, user, (byte) 1));
+                    break;
+                } else {
+                    mqc mqcVar = (mqc) tLObject;
+                    TLRPC.UserFull userFull = mqcVar.full_user;
+                    int size = mqcVar.users.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            TLRPC.User user2 = mqcVar.users.get(i);
+                            if (user2 != null) {
+                                long j = user2.id;
+                                if (j == user.id && user2.bot && !user2.min) {
+                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
+                                    if (num == null || user2.bot_info_version > num.intValue()) {
+                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
+                                    }
+                                }
+                            }
+                            i++;
+                        }
+                    }
+                    kq7Var.q4(mqcVar.users, false);
+                    kq7Var.j4(mqcVar.chats, false);
+                    TLRPC.UserFull userFull2 = mqcVar.full_user;
+                    userFull2.user = kq7Var.b2(Long.valueOf(userFull2.id));
+                    kq7Var.getMessagesStorage().q2(userFull, false);
+                    kq7Var.S1().p0(this.b, userFull.stories);
+                    fj2 e = fj2.e(kq7Var.currentAccount);
+                    TLRPC.UserFull userFull3 = mqcVar.full_user;
+                    e.p(userFull3.id, userFull3.wallpaper);
+                    if (qheVar != null) {
+                        qheVar.a(userFull);
+                    }
+                    an.h3(new n27(kq7Var, userFull, user, this.c, (byte) 1));
+                    break;
                 }
-                return;
-            }
-            return;
+                break;
+            default:
+                aa9 aa9Var = (aa9) obj3;
+                aa9Var.getClass();
+                an.h3(new cg(aa9Var, tLObject, (at7) obj2, this.b, this.c, (ArrayList) obj));
+                break;
         }
-        int intValue = ((Integer) objArr[1]).intValue();
-        boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
-        boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
-        int intValue2 = ((Integer) objArr[4]).intValue();
-        byte b = this.b;
-        if (intValue >= b / 2 || booleanValue2 || !booleanValue) {
-            cq7Var.getNotificationCenter().n(this, i5);
-            cq7Var.getNotificationCenter().n(this, i3);
-            if (rp7Var != null) {
-                rp7Var.f(booleanValue);
-                return;
-            }
-            return;
-        }
-        int i6 = this.c;
-        long j = this.d;
-        if (i6 != 0) {
-            cq7Var.m3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
-        } else {
-            cq7Var.m3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
-        }
+    }
+
+    public /* synthetic */ ap7(aa9 aa9Var, at7 at7Var, long j, int i, ArrayList arrayList) {
+        this.d = aa9Var;
+        this.e = at7Var;
+        this.b = j;
+        this.c = i;
+        this.f = arrayList;
     }
 }

@@ -1,66 +1,91 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class is1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a = 1;
-    public boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class is1 extends ib8 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ SparseArray d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ List f;
+    public final /* synthetic */ vh7 g;
+    public final /* synthetic */ rk9 h;
+    public final /* synthetic */ vh7 i;
+    public final /* synthetic */ SparseIntArray j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ poe l;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout m;
+    public final /* synthetic */ int[] n;
+    public final /* synthetic */ int o;
+    public final /* synthetic */ rx1 p;
 
-    public is1(ul5 ul5Var, eh2 eh2Var, boolean z) {
-        this.d = ul5Var;
-        this.c = eh2Var;
-        this.b = z;
+    public is1(rx1 rx1Var, int i, SparseArray sparseArray, boolean z, List list, vh7 vh7Var, rk9 rk9Var, vh7 vh7Var2, SparseIntArray sparseIntArray, int i2, poe poeVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
+        this.p = rx1Var;
+        this.c = i;
+        this.d = sparseArray;
+        this.e = z;
+        this.f = list;
+        this.g = vh7Var;
+        this.h = rk9Var;
+        this.i = vh7Var2;
+        this.j = sparseIntArray;
+        this.k = i2;
+        this.l = poeVar;
+        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.n = iArr;
+        this.o = i3;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                wx1 wx1Var = (wx1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                ot1 ot1Var = wx1Var.t1;
-                if (ot1Var != null) {
-                    ot1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return wx1Var.V6();
-            default:
-                ul5 ul5Var = (ul5) obj2;
-                dl5 dl5Var = ul5Var.I1;
-                dl5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                ul5Var.h4 = null;
-                eh2 eh2Var = (eh2) obj;
-                ul5Var.S3.h(eh2Var);
-                if (ul5Var.k2) {
-                    ul5Var.k2 = false;
-                    ul5Var.z0(true);
-                    if (this.b && eh2Var != null) {
-                        dl5Var.B0(0);
-                    }
-                    ul5Var.k2 = true;
-                } else {
-                    ul5Var.z0(true);
-                }
-                ul5Var.b.requestLayout();
-                return false;
+    @Override // ib8
+    public final void a(poe poeVar, Object obj) {
+        poeVar.removeView((View) obj);
+    }
+
+    @Override // ib8
+    public final int b() {
+        return this.c;
+    }
+
+    @Override // ib8
+    public final Object e(poe poeVar, int i) {
+        int i2;
+        SparseArray sparseArray = this.d;
+        View view = (View) sparseArray.get(i);
+        if (view != null) {
+            poeVar.addView(view);
+            return view;
         }
+        int i3 = this.e ? i - 1 : i;
+        TLRPC.ReactionCount reactionCount = i3 >= 0 ? (TLRPC.ReactionCount) this.f.get(i3) : null;
+        Context context = poeVar.getContext();
+        rx1 rx1Var = this.p;
+        px1 px1Var = rx1Var.Na;
+        i2 = ((e) rx1Var).currentAccount;
+        dl9 dl9Var = new dl9(context, px1Var, i2, this.g, reactionCount, true);
+        rk9 rk9Var = this.h;
+        dl9Var.d(rk9Var.getSeenUsers());
+        dl9Var.K = new ue1(this, (byte) 8);
+        dl9Var.I = new a31(this, this.i, (byte) 16);
+        dl9Var.H = new mp0(this.j, i, this.k, this.l, this.m, this.n);
+        if (i3 < 0) {
+            dl9Var.setPredictiveCount(this.o);
+            rk9Var.setSeenCallback(new ey(dl9Var, (byte) 3));
+        }
+        poeVar.addView(dl9Var);
+        sparseArray.put(i, dl9Var);
+        return dl9Var;
     }
 
-    public is1(wx1 wx1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = wx1Var;
-        this.c = viewTreeObserver;
+    @Override // ib8
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

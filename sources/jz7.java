@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class jz7 {
-    public static final iz7 a;
-    public static final iz7 b;
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
 
-    static {
-        gd9 gd9Var = gd9.c;
-        iz7 iz7Var = null;
-        try {
-            iz7Var = (iz7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = iz7Var;
-        b = new iz7();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jz7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final o03 a;
+
+    public jz7(o03 o03Var) {
+        this.a = o03Var;
+    }
+
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
     }
 }

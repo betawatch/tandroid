@@ -1,13 +1,39 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fe3 implements View.OnTouchListener {
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        return true;
+public final /* synthetic */ class fe3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+
+    public /* synthetic */ fe3(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    pxa.v(i2);
+                    break;
+                } else {
+                    pxa.v(-1);
+                    break;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    pxa.v(i3);
+                    break;
+                } else {
+                    pxa.v(-1);
+                    break;
+                }
+        }
     }
 }

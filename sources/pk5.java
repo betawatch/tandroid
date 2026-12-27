@@ -1,36 +1,33 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pk5 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ef b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+public final class pk5 implements a38 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ k5 c;
 
-    public /* synthetic */ pk5(Object obj, ef efVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = efVar;
-        this.c = editTextBoldCursor;
+    public pk5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        ef efVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((wk5) obj).b.g1(null, efVar, editTextBoldCursor, true);
-                break;
-            default:
-                ((rk5) obj).q1.b.g1(null, efVar, editTextBoldCursor, true);
-                break;
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        wg2 wg2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            e38.e().n(this, e38.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (wg2Var = sharedInstance.groupCall) == null || (groupCall = wg2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            pl5.O0(this.b, this.c, null, null, false, null);
         }
     }
 }

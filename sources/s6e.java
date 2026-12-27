@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class s6e implements k68 {
-    public static final s6e a = new s6e();
+import java.io.File;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class s6e implements a38 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ e38 b;
+    public final /* synthetic */ vh7 c;
+
+    public s6e(String str, e38 e38Var, vh7 vh7Var, pf2 pf2Var) {
+        this.a = str;
+        this.b = e38Var;
+        this.c = vh7Var;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.a.equals(objArr[0])) {
+            e38 e38Var = this.b;
+            int i3 = e38.a2;
+            e38Var.n(this, i3);
+            e38Var.n(this, e38.b2);
+            vh7 vh7Var = this.c;
+            if (i == i3 && objArr.length > 1) {
+                Object obj = objArr[1];
+                if (obj instanceof File) {
+                    v6e.D(vh7Var, ((File) obj).getAbsolutePath());
+                    return;
+                }
+            }
+            v6e.r(vh7Var);
         }
-        throw null;
     }
 }

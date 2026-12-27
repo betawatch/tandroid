@@ -1,335 +1,232 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.util.SparseIntArray;
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ro4 extends rh3 {
-    public final /* synthetic */ ap4 F;
+public final class ro4 extends b76 {
+    public final /* synthetic */ byte e;
+    public final Runnable f;
+    public final /* synthetic */ Object g;
 
-    public ro4(ap4 ap4Var) {
-        this.F = ap4Var;
+    public ro4(so4 so4Var) {
+        this.e = (byte) 0;
+        this.g = so4Var;
+        this.f = new g24((Object) this, (byte) 28);
     }
 
-    @Override // rh3
-    public final void C(vo9 vo9Var, qh3 qh3Var) {
-        super.C(vo9Var, qh3Var);
-        View view = vo9Var.a;
-        if (view instanceof xo4) {
-            xo4 xo4Var = (xo4) view;
-            if (xo4Var.x) {
-                ValueAnimator valueAnimator = xo4Var.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    xo4Var.a.removeAllUpdateListeners();
-                    xo4Var.a.cancel();
+    @Override // b76
+    public final void a(RecyclerView recyclerView, pp9 pp9Var) {
+        switch (this.e) {
+            case 0:
+                super.a(recyclerView, pp9Var);
+                View view = pp9Var.a;
+                view.setPressed(false);
+                view.setBackground(null);
+                view.setTag(R.id.dragging, null);
+                break;
+            default:
+                super.a(recyclerView, pp9Var);
+                View view2 = pp9Var.a;
+                view2.setPressed(false);
+                view2.setTag(R.id.dragging, null);
+                if (view2 instanceof tp4) {
+                    ((tp4) view2).setDragging(false);
+                    break;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new po4(xo4Var, (byte) 0));
-                ofFloat.addListener(new qo4((Object) xo4Var, (byte) 0));
-                xo4Var.a = ofFloat;
-                ofFloat.setDuration(this.e);
-                ofFloat.start();
-            }
+                break;
         }
     }
 
-    @Override // rh3, eo9
-    public final void f(vo9 vo9Var) {
-        super.f(vo9Var);
-        View view = vo9Var.a;
-        view.setTranslationX(0.0f);
-        if (view instanceof xo4) {
-            ((xo4) view).a();
+    @Override // b76
+    public final int f(RecyclerView recyclerView, pp9 pp9Var) {
+        switch (this.e) {
+            case 0:
+                so4 so4Var = (so4) this.g;
+                return (!kq7.w1(mfe.w0).T3() || (so4Var.n && !(pp9Var.b() == 0 && ((oo4) so4Var.h.get(0)).e && !mfe.h(mfe.w0).p()))) ? b76.m(12, 0) : b76.m(0, 0);
+            default:
+                return pp9Var.f != 2 ? b76.m(0, 0) : b76.m(3, 0);
         }
     }
 
-    @Override // rh3, eo9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
-            ofFloat.addUpdateListener(new lh4((Object) this, (byte) 7));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
+    @Override // b76
+    public final boolean l() {
+        switch (this.e) {
+            case 0:
+                return ((so4) this.g).n;
+            default:
+                return true;
         }
-        super.m();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0326, code lost:
-    
-        if (r1.getMeasuredWidth() != r1.n0) goto L100;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v1 */
-    /* JADX WARN: Type inference failed for: r2v18 */
-    /* JADX WARN: Type inference failed for: r4v3 */
-    /* JADX WARN: Type inference failed for: r4v35 */
-    /* JADX WARN: Type inference failed for: r4v4, types: [boolean, int] */
-    @Override // rh3, o4b
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean r(vo9 vo9Var, gh9 gh9Var, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        ?? r4;
-        boolean z;
-        int i9;
-        String str;
-        int i10;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        CharSequence charSequence;
-        CharSequence charSequence2;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        int i11;
-        int i12;
-        View view = vo9Var.a;
-        if (!(view instanceof xo4)) {
-            return super.r(vo9Var, gh9Var, i, i2, i3, i4);
-        }
-        int translationX = i + ((int) view.getTranslationX());
-        int translationY = i2 + ((int) view.getTranslationY());
-        R(vo9Var);
-        int i13 = i3 - translationX;
-        int i14 = i4 - translationY;
-        if (i13 != 0) {
-            view.setTranslationX(-i13);
-        }
-        if (i14 != 0) {
-            view.setTranslationY(-i14);
-        }
-        xo4 xo4Var = (xo4) view;
-        ap4 ap4Var = xo4Var.q0;
-        TextPaint textPaint = ap4Var.b;
-        TextPaint textPaint2 = ap4Var.c;
-        int i15 = xo4Var.b.d;
-        int i16 = xo4Var.M;
-        if (i15 != i16) {
-            xo4Var.L = true;
-            xo4Var.N = i16;
-            xo4Var.j0 = xo4Var.h0;
-            xo4Var.k0 = xo4Var.i0;
-            if (i16 <= 0 || i15 <= 0) {
-                i5 = translationX;
-                i6 = translationY;
-                i7 = i13;
-                z7 = true;
-                z8 = false;
-            } else {
-                String valueOf = String.valueOf(i16);
-                String valueOf2 = String.valueOf(xo4Var.b.d);
-                if (valueOf.length() == valueOf2.length()) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(valueOf);
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(valueOf2);
-                    SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(valueOf2);
-                    int i17 = 0;
-                    while (i17 < valueOf.length()) {
-                        int i18 = translationX;
-                        if (valueOf.charAt(i17) == valueOf2.charAt(i17)) {
-                            int i19 = i17 + 1;
-                            i11 = translationY;
-                            spannableStringBuilder.setSpan(new b33((byte) 1), i17, i19, 0);
-                            i12 = i13;
-                            spannableStringBuilder2.setSpan(new b33((byte) 1), i17, i19, 0);
-                        } else {
-                            i11 = translationY;
-                            i12 = i13;
-                            spannableStringBuilder3.setSpan(new b33((byte) 1), i17, i17 + 1, 0);
+    @Override // b76
+    public final boolean o(RecyclerView recyclerView, pp9 pp9Var, pp9 pp9Var2) {
+        qp7 qp7Var;
+        qp7 qp7Var2;
+        byte b = this.e;
+        Object obj = this.g;
+        switch (b) {
+            case 0:
+                if (!kq7.w1(mfe.w0).T3() || ((pp9Var.b() != 0 && pp9Var2.b() != 0) || mfe.h(mfe.w0).p())) {
+                    ma2 ma2Var = ((so4) obj).M;
+                    int b2 = pp9Var.b();
+                    int b3 = pp9Var2.b();
+                    so4 so4Var = (so4) ma2Var.e;
+                    ArrayList arrayList = so4Var.h;
+                    SparseIntArray sparseIntArray = so4Var.p0;
+                    int size = arrayList.size();
+                    if (b2 >= 0 && b3 >= 0 && b2 < size && b3 < size) {
+                        ArrayList V0 = kq7.w1(mfe.w0).V0();
+                        qp7 qp7Var3 = (qp7) V0.get(b2);
+                        qp7 qp7Var4 = (qp7) V0.get(b3);
+                        int i = qp7Var3.f;
+                        qp7Var3.f = qp7Var4.f;
+                        qp7Var4.f = i;
+                        V0.set(b2, qp7Var4);
+                        V0.set(b3, qp7Var3);
+                        oo4 oo4Var = (oo4) arrayList.get(b2);
+                        oo4 oo4Var2 = (oo4) arrayList.get(b3);
+                        int i2 = oo4Var.a;
+                        oo4Var.a = oo4Var2.a;
+                        oo4Var2.a = i2;
+                        int i3 = sparseIntArray.get(b2);
+                        sparseIntArray.put(b2, sparseIntArray.get(b3));
+                        sparseIntArray.put(b3, i3);
+                        so4Var.N.q(oo4Var2.a, oo4Var.a);
+                        int i4 = so4Var.O;
+                        if (i4 == b2) {
+                            so4Var.O = b3;
+                            so4Var.P = oo4Var.a;
+                        } else if (i4 == b3) {
+                            so4Var.O = b2;
+                            so4Var.P = oo4Var2.a;
                         }
-                        i17++;
-                        i13 = i12;
-                        translationY = i11;
-                        translationX = i18;
+                        int i5 = so4Var.v0;
+                        if (i5 == b2) {
+                            so4Var.v0 = b3;
+                            so4Var.w0 = oo4Var.a;
+                        } else if (i5 == b3) {
+                            so4Var.v0 = b2;
+                            so4Var.w0 = oo4Var2.a;
+                        }
+                        arrayList.set(b2, oo4Var2);
+                        arrayList.set(b3, oo4Var);
+                        so4Var.o();
+                        so4Var.H = true;
+                        so4Var.J.setItemAnimator(so4Var.x0);
+                        ma2Var.j(b2, b3);
                     }
-                    i5 = translationX;
-                    i6 = translationY;
-                    i7 = i13;
-                    z8 = false;
-                    int ceil = (int) Math.ceil(d7c.I0.measureText(valueOf));
-                    Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-                    z7 = true;
-                    xo4Var.P = new StaticLayout(spannableStringBuilder, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
-                    xo4Var.Q = new StaticLayout(spannableStringBuilder3, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
-                    xo4Var.O = new StaticLayout(spannableStringBuilder2, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
-                } else {
-                    i5 = translationX;
-                    i6 = translationY;
-                    i7 = i13;
-                    z7 = true;
-                    z8 = false;
-                    int ceil2 = (int) Math.ceil(d7c.I0.measureText(valueOf));
-                    Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
-                    xo4Var.P = new StaticLayout(valueOf, textPaint2, ceil2, alignment2, 1.0f, 0.0f, false);
-                    xo4Var.O = new StaticLayout(valueOf2, textPaint2, (int) Math.ceil(d7c.I0.measureText(valueOf2)), alignment2, 1.0f, 0.0f, false);
+                    break;
                 }
-            }
-            z = z7;
-            i8 = z7;
-            r4 = z8;
-        } else {
-            i5 = translationX;
-            i6 = translationY;
-            i7 = i13;
-            i8 = 1;
-            r4 = 0;
-            z = false;
-        }
-        int i20 = xo4Var.b.d;
-        if (i20 > 0) {
-            Object[] objArr = new Object[i8];
-            objArr[r4] = Integer.valueOf(i20);
-            str = String.format("%d", objArr);
-            i9 = Math.max(cn.M(7.333f), (int) Math.ceil(textPaint2.measureText(str))) + cn.M(10.0f);
-        } else {
-            i9 = r4;
-            str = null;
-        }
-        int i21 = xo4Var.b.c;
-        if (i9 != 0) {
-            i10 = cn.M((str != null ? 1.0f : ap4Var.x) * 6.0f) + i9;
-        } else {
-            i10 = r4;
-        }
-        int i22 = i10 + i21;
-        float measuredWidth = (xo4Var.getMeasuredWidth() - i22) / 2;
-        float f = xo4Var.I;
-        if (measuredWidth != f) {
-            xo4Var.K = i8;
-            xo4Var.J = f;
-            z2 = i8;
-        } else {
-            z2 = z;
-        }
-        CharSequence charSequence3 = xo4Var.R;
-        if (charSequence3 == null || xo4Var.b.b.equals(charSequence3)) {
-            z3 = r4;
-            z4 = z2;
-        } else {
-            if (xo4Var.R.length() > xo4Var.b.b.length()) {
-                charSequence = xo4Var.R;
-                charSequence2 = xo4Var.b.b;
-                z6 = i8;
-            } else {
-                charSequence = xo4Var.b.b;
-                charSequence2 = xo4Var.R;
-                z6 = r4;
-            }
-            int t = cn.t(charSequence, charSequence2);
-            if (t >= 0) {
-                CharSequence m = s24.m(charSequence, textPaint.getFontMetricsInt(), r4, null, r4);
-                CharSequence charSequence4 = charSequence2;
-                SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder(m);
-                SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder(m);
-                if (t != 0) {
-                    spannableStringBuilder5.setSpan(new b33(i8), r4, t, r4);
+                break;
+            default:
+                if (pp9Var.f == pp9Var2.f) {
+                    xp4 xp4Var = ((FiltersSetupActivity) obj).b;
+                    int b4 = pp9Var.b();
+                    int b5 = pp9Var2.b();
+                    FiltersSetupActivity filtersSetupActivity = xp4Var.e;
+                    int i6 = filtersSetupActivity.r;
+                    ArrayList arrayList2 = filtersSetupActivity.n;
+                    if (b4 >= i6 && b5 >= i6) {
+                        vp4 vp4Var = (vp4) arrayList2.get(b4);
+                        vp4 vp4Var2 = (vp4) arrayList2.get(b5);
+                        if (vp4Var != null && vp4Var2 != null && (qp7Var = vp4Var.d) != null && (qp7Var2 = vp4Var2.d) != null) {
+                            int i7 = qp7Var.f;
+                            qp7Var.f = qp7Var2.f;
+                            qp7Var2.f = i7;
+                            ArrayList arrayList3 = filtersSetupActivity.getMessagesController().L0;
+                            try {
+                                arrayList3.set(b4 - filtersSetupActivity.r, vp4Var2.d);
+                                arrayList3.set(b5 - filtersSetupActivity.r, vp4Var.d);
+                            } catch (Exception unused) {
+                            }
+                            filtersSetupActivity.e = true;
+                            filtersSetupActivity.o0(true);
+                        }
+                    }
+                    break;
                 }
-                if (charSequence4.length() + t != charSequence.length()) {
-                    spannableStringBuilder5.setSpan(new b33(i8), charSequence4.length() + t, charSequence.length(), r4);
-                }
-                spannableStringBuilder4.setSpan(new b33(i8), t, charSequence4.length() + t, r4);
-                boolean z9 = z6;
-                int M = cn.M(400.0f);
-                Layout.Alignment alignment3 = Layout.Alignment.ALIGN_NORMAL;
-                z3 = r4;
-                StaticLayout staticLayout = new StaticLayout(spannableStringBuilder4, textPaint, M, alignment3, 1.0f, 0.0f, false);
-                xo4Var.T = staticLayout;
-                if (xo4Var.p0) {
-                    int i23 = xo4Var.b.g ? 26 : z3 ? 1 : 0;
-                    yn ynVar = xo4Var.S;
-                    Layout[] layoutArr = new Layout[i8];
-                    layoutArr[z3 ? 1 : 0] = staticLayout;
-                    xo4Var.S = co.update(i23, xo4Var, ynVar, layoutArr);
-                }
-                StaticLayout staticLayout2 = new StaticLayout(spannableStringBuilder5, textPaint, cn.M(400.0f), alignment3, 1.0f, 0.0f, false);
-                xo4Var.a0 = staticLayout2;
-                if (xo4Var.p0) {
-                    int i24 = xo4Var.b.g ? 26 : z3 ? 1 : 0;
-                    yn ynVar2 = xo4Var.W;
-                    Layout[] layoutArr2 = new Layout[i8];
-                    layoutArr2[z3 ? 1 : 0] = staticLayout2;
-                    xo4Var.W = co.update(i24, xo4Var, ynVar2, layoutArr2);
-                }
-                xo4Var.b0 = i8;
-                xo4Var.c0 = z9;
-                xo4Var.e0 = t == 0 ? 0.0f : -xo4Var.a0.getPrimaryHorizontal(t);
-                xo4Var.g0 = xo4Var.f0;
-                xo4Var.V = null;
-                co.release(xo4Var, xo4Var.U);
-            } else {
-                z3 = r4;
-                CharSequence charSequence5 = xo4Var.b.b;
-                int M2 = cn.M(400.0f);
-                Layout.Alignment alignment4 = Layout.Alignment.ALIGN_NORMAL;
-                StaticLayout staticLayout3 = new StaticLayout(charSequence5, textPaint, M2, alignment4, 1.0f, 0.0f, false);
-                xo4Var.T = staticLayout3;
-                if (xo4Var.p0) {
-                    int i25 = xo4Var.b.g ? 26 : z3 ? 1 : 0;
-                    yn ynVar3 = xo4Var.S;
-                    Layout[] layoutArr3 = new Layout[i8];
-                    layoutArr3[z3 ? 1 : 0] = staticLayout3;
-                    xo4Var.S = co.update(i25, xo4Var, ynVar3, layoutArr3);
-                }
-                StaticLayout staticLayout4 = new StaticLayout(xo4Var.R, textPaint, cn.M(400.0f), alignment4, 1.0f, 0.0f, false);
-                xo4Var.V = staticLayout4;
-                if (xo4Var.p0) {
-                    int i26 = xo4Var.b.g ? 26 : z3 ? 1 : 0;
-                    yn ynVar4 = xo4Var.U;
-                    Layout[] layoutArr4 = new Layout[i8];
-                    layoutArr4[z3 ? 1 : 0] = staticLayout4;
-                    xo4Var.U = co.update(i26, xo4Var, ynVar4, layoutArr4);
-                }
-                xo4Var.a0 = null;
-                co.release(xo4Var, xo4Var.W);
-                xo4Var.b0 = i8;
-                xo4Var.e0 = 0.0f;
-                xo4Var.g0 = xo4Var.f0;
-            }
-            z4 = i8;
+                break;
         }
-        if (i22 == xo4Var.l0) {
-            z5 = z4;
-        }
-        xo4Var.d0 = i8;
-        xo4Var.m0 = xo4Var.l0;
-        z5 = i8;
-        if (z5) {
-            xo4Var.y = 0.0f;
-            xo4Var.x = i8;
-            ap4 ap4Var2 = this.F;
-            ap4Var2.J.invalidate();
-            ap4Var2.invalidate();
-        }
-        if (i7 == 0 && i14 == 0 && !z5) {
-            v(vo9Var);
-            return z3;
-        }
-        boolean z10 = i8;
-        this.r.add(new qh3(vo9Var, i5, i6, i3, i4));
-        return z10;
+        return true;
     }
 
-    @Override // o4b
-    public final void x(vo9 vo9Var) {
-        vo9Var.a.setTranslationX(0.0f);
-        View view = vo9Var.a;
-        if (view instanceof xo4) {
-            ((xo4) view).a();
+    @Override // b76
+    public final void p(RecyclerView recyclerView, pp9 pp9Var, pp9 pp9Var2, int i, int i2, int i3) {
+        switch (this.e) {
+            case 1:
+                break;
+            default:
+                super.p(recyclerView, pp9Var, pp9Var2, i, i2, i3);
+                break;
         }
+    }
+
+    @Override // b76
+    public final void q(pp9 pp9Var, int i) {
+        byte b = this.e;
+        Object obj = this.g;
+        Runnable runnable = this.f;
+        switch (b) {
+            case 0:
+                g24 g24Var = (g24) runnable;
+                so4 so4Var = (so4) obj;
+                if (i != 0) {
+                    so4Var.J.P0(false);
+                    pp9Var.a.setPressed(true);
+                    qsd.h(so4Var.g0, so4Var.a, pp9Var.a);
+                } else {
+                    an.r(g24Var);
+                    an.i3(g24Var, 320L);
+                }
+                if (pp9Var != null) {
+                    pp9Var.a.setTag(R.id.dragging, i == 2 ? Boolean.TRUE : null);
+                    break;
+                }
+                break;
+            default:
+                bp4 bp4Var = (bp4) runnable;
+                if (i != 0) {
+                    ((FiltersSetupActivity) obj).a.P0(false);
+                    pp9Var.a.setPressed(true);
+                } else {
+                    an.r(bp4Var);
+                    an.i3(bp4Var, 320L);
+                }
+                if (pp9Var != null) {
+                    View view = pp9Var.a;
+                    view.setTag(R.id.dragging, i == 2 ? Boolean.TRUE : null);
+                    if (view instanceof tp4) {
+                        ((tp4) view).setDragging(i == 2);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // b76
+    public final void r(pp9 pp9Var) {
+        byte b = this.e;
+    }
+
+    public ro4(FiltersSetupActivity filtersSetupActivity) {
+        this.e = (byte) 1;
+        this.g = filtersSetupActivity;
+        this.f = new bp4(this, (byte) 3);
+    }
+
+    private final void v(pp9 pp9Var) {
+    }
+
+    private final void w(pp9 pp9Var) {
+    }
+
+    private final void u(RecyclerView recyclerView, pp9 pp9Var, pp9 pp9Var2, int i, int i2, int i3) {
     }
 }

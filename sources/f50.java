@@ -1,16 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class f50 {
-    public static final f50 d = new e50().a();
-    public final long a;
-    public final lbc b;
-    public final Object c;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-    public f50(e50 e50Var) {
-        this.a = e50Var.a;
-        this.b = (lbc) e50Var.b;
-        this.c = e50Var.c;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface f50 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+
+    boolean c();
+
+    ByteBuffer d();
+
+    void e(d50 d50Var);
+
+    void f(ByteBuffer byteBuffer);
+
+    b50 g(b50 b50Var);
+
+    void h();
+
+    long i(long j);
+
+    boolean isActive();
+
+    void reset();
 }

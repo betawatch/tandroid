@@ -1,21 +1,23 @@
 // default package
 
 import android.app.Notification;
-import android.app.RemoteInput;
-import android.os.Bundle;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class s38 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
-        return builder.addExtras(bundle);
-    }
+public final class s38 extends a48 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
-    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
-        return builder.addRemoteInput(remoteInput);
-    }
-
-    public static Notification.Action c(Notification.Action.Builder builder) {
-        return builder.build();
+    @Override // a48
+    public final void b(k61 k61Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) k61Var.c;
+        if (i >= 34) {
+            h38.d(builder, h38.b(i38.a(h38.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            h38.d(builder, h38.b(h38.a(), this.e, this.f));
+        }
     }
 }

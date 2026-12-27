@@ -1,39 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum hec extends hgc {
-    public hec() {
-        super("ScriptDataEscapedDashDash", 23);
+public final class hec extends x9c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateReadFeaturedStickers";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        if (mn1Var.j()) {
-            rdcVar.l(this);
-            rdcVar.c = hgc.a;
-            return;
-        }
-        char d = mn1Var.d();
-        fec fecVar = hgc.O;
-        if (d == 0) {
-            rdcVar.m(this);
-            rdcVar.f((char) 65533);
-            rdcVar.c = fecVar;
-        } else {
-            if (d == '-') {
-                rdcVar.f(d);
-                return;
-            }
-            if (d == '<') {
-                rdcVar.c = hgc.R;
-            } else if (d != '>') {
-                rdcVar.f(d);
-                rdcVar.c = fecVar;
-            } else {
-                rdcVar.f(d);
-                rdcVar.c = hgc.f;
-            }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1461528386);
     }
 }

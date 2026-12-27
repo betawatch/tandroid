@@ -1,64 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.content.pm.ResolveInfo;
-import android.content.pm.Signature;
-import android.os.Build;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class k5f {
-    /* JADX WARN: Removed duplicated region for block: B:19:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:22:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static sw4 a(Context context) {
-        ProviderInfo providerInfo;
-        qw4 qw4Var;
-        ApplicationInfo applicationInfo;
-        xr5 mg3Var = Build.VERSION.SDK_INT >= 28 ? new mg3() : new xr5();
-        PackageManager packageManager = context.getPackageManager();
-        wjf.a(packageManager, "Package manager required to locate emoji font provider");
-        Iterator<ResolveInfo> it = packageManager.queryIntentContentProviders(new Intent("androidx.content.action.LOAD_EMOJI_FONT"), 0).iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                providerInfo = null;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class k5f extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l5f b;
+
+    public /* synthetic */ k5f(l5f l5fVar, byte b) {
+        this.a = b;
+        this.b = l5fVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l5f l5fVar = this.b;
+        switch (b) {
+            case 0:
+                l5fVar.H = null;
                 break;
-            }
-            providerInfo = it.next().providerInfo;
-            if (providerInfo != null && (applicationInfo = providerInfo.applicationInfo) != null && (applicationInfo.flags & 1) == 1) {
+            default:
+                l5fVar.H = null;
                 break;
-            }
-        }
-        if (providerInfo != null) {
-            try {
-                String str = providerInfo.authority;
-                String str2 = providerInfo.packageName;
-                Signature[] j = mg3Var.j(packageManager, str2);
-                ArrayList arrayList = new ArrayList();
-                for (Signature signature : j) {
-                    arrayList.add(signature.toByteArray());
-                }
-                qw4Var = new qw4(str, str2, "emojicompat-emoji-font", Collections.singletonList(arrayList));
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.wtf("emoji2.text.DefaultEmojiConfig", e);
-            }
-            if (qw4Var == null) {
-                return new sw4(new rw4(context, qw4Var));
-            }
-            return null;
-        }
-        qw4Var = null;
-        if (qw4Var == null) {
         }
     }
 }

@@ -1,31 +1,20 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
+import android.content.ClipDescription;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class o26 extends InputConnectionWrapper {
-    public final /* synthetic */ q26 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface o26 {
+    Uri c();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o26(InputConnection inputConnection, q26 q26Var) {
-        super(inputConnection, false);
-        this.a = q26Var;
-    }
+    void d();
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        mo4 mo4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            mo4Var = new mo4((Object) new r26(inputContentInfo), (byte) 10);
-        }
-        if (this.a.b(mo4Var, i, bundle)) {
-            return true;
-        }
-        return super.commitContent(inputContentInfo, i, bundle);
-    }
+    Uri e();
+
+    Object f();
+
+    ClipDescription getDescription();
+
+    void h();
 }

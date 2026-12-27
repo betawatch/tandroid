@@ -1,42 +1,73 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class jbf {
-    public static fj4 a(Context context, GoogleSignInOptions googleSignInOptions) {
-        rjf.h(googleSignInOptions);
-        return new fj4(context, j70.a, googleSignInOptions, new xb5(new fo2((byte) 14), Looper.getMainLooper()));
+    public static final qcf a = new qcf("PhoneskyVerificationUtils");
+
+    public static int a(Context context) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
+            }
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
+        }
     }
 
-    public static Task b(Intent intent) {
-        xc5 xc5Var;
-        GoogleSignInAccount googleSignInAccount;
-        hk0 hk0Var = vvd.a;
-        Status status = Status.h;
-        if (intent == null) {
-            xc5Var = new xc5(null, status);
-        } else {
-            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
-            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
-            if (googleSignInAccount2 == null) {
-                if (status2 != null) {
-                    status = status2;
-                }
-                xc5Var = new xc5(null, status);
-            } else {
-                xc5Var = new xc5(googleSignInAccount2, Status.e);
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        qcf qcfVar = a;
+        if (signatureArr == null || (signatureArr.length) == 0) {
+            qcfVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
+            return false;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (Signature signature : signatureArr) {
+            byte[] byteArray = signature.toByteArray();
+            try {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                messageDigest.update(byteArray);
+                str = Base64.encodeToString(messageDigest.digest(), 11);
+            } catch (NoSuchAlgorithmException unused) {
+                str = "";
+            }
+            arrayList.add(str);
+            if ("8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                return true;
+            }
+            String str2 = Build.TAGS;
+            if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
+                return true;
             }
         }
-        Status status3 = xc5Var.a;
-        return (!status3.b() || (googleSignInAccount = xc5Var.b) == null) ? Tasks.forException(aee.a(status3)) : Tasks.forResult(googleSignInAccount);
+        StringBuilder sb = new StringBuilder();
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            while (true) {
+                sb.append((CharSequence) it.next());
+                if (!it.hasNext()) {
+                    break;
+                }
+                sb.append((CharSequence) ", ");
+            }
+        }
+        qcfVar.c(qz6.n("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+        return false;
     }
 }

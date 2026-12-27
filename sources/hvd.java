@@ -1,43 +1,40 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class hvd implements Runnable {
-    public static final hk0 c = new hk0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final vkb b;
+public final class hvd implements kt7 {
+    public final long a;
 
-    public hvd(String str) {
-        rjf.f(str);
-        this.a = str;
-        this.b = new vkb(null, (byte) 0);
+    public hvd(long j) {
+        this.a = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        hk0 hk0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(hk0Var.b, hk0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            hk0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(hk0Var.b, hk0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(hk0Var.b, hk0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    @Override // kt7
+    public final cx4 a() {
+        return null;
+    }
+
+    @Override // kt7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.b.a(status);
+        return obj != null && hvd.class == obj.getClass() && this.a == ((hvd) obj).a;
+    }
+
+    public final int hashCode() {
+        return q0h.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override // kt7
+    public final void b(r67 r67Var) {
     }
 }

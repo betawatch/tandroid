@@ -1,29 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yq8 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dr8 b;
-    public final /* synthetic */ boolean c;
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ yq8(dr8 dr8Var, boolean z, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yq8 implements jhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
+
+    public /* synthetic */ yq8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.b = dr8Var;
-        this.c = z;
+        this.b = photoViewer;
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
+    @Override // jhe
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean z = this.c;
-        dr8 dr8Var = this.b;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                b61.F(dr8Var.b.i0, z).j();
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.c1((ClickableSpan) obj, (TextView) obj2);
                 break;
             default:
-                b61.F(dr8Var.b.i0, z).j();
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.x(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
                 break;
         }
     }

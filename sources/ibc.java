@@ -1,161 +1,47 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ibc {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+public final class ibc extends x9c {
+    private int flags;
+    public int max_id;
+    public TLRPC.Peer peer;
+    public int pts;
+    public int pts_count;
+    public int top_msg_id;
 
-    static {
-        String str = swc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateDeleteMessagesUpTo";
     }
 
-    public ibc() {
-        ha haVar = ha.c;
-    }
-
-    public final long a(int i2, int i3) {
-        fa a = ha.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
-        return -9223372036854775807L;
+        this.max_id = inputSerializedData.readInt32(z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
-    public final int b(long j2) {
-        fa a;
-        int i2;
-        ha haVar = ha.c;
-        long j3 = this.d;
-        int i3 = haVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i4 = 0;
-            while (i4 < i3) {
-                haVar.a(i4).getClass();
-                haVar.a(i4).getClass();
-                if (0 > j2 && ((i2 = (a = haVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
-                    break;
-                }
-                i4++;
-            }
-            if (i4 < i3) {
-                if (j3 != -9223372036854775807L) {
-                    haVar.a(i4).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i4;
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1578563076);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-        return -1;
-    }
-
-    public final int c(long j2) {
-        int i2;
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        int i4 = i3 - 1;
-        if (i4 == i3 - 1) {
-            haVar.a(i4).getClass();
-        }
-        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
-            haVar.a(i4).getClass();
-            if (j2 >= 0) {
-                break;
-            }
-            i4--;
-        }
-        if (i4 >= 0) {
-            fa a = haVar.a(i4);
-            int i5 = a.a;
-            if (i5 != -1) {
-                while (i2 < i5) {
-                    int i6 = a.d[i2];
-                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
-                }
-            }
-            return i4;
-        }
-        return -1;
-    }
-
-    public final long d(int i2) {
-        ha.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ha.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !ibc.class.equals(obj.getClass())) {
-            return false;
-        }
-        ibc ibcVar = (ibc) obj;
-        if (!Objects.equals(this.a, ibcVar.a) || !Objects.equals(this.b, ibcVar.b) || this.c != ibcVar.c || this.d != ibcVar.d || this.e != ibcVar.e || this.f != ibcVar.f) {
-            return false;
-        }
-        ha haVar = ha.c;
-        return haVar.equals(haVar);
-    }
-
-    public final boolean f(int i2) {
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        if (i2 != i3 - 1 || i2 != i3 - 1) {
-            return false;
-        }
-        haVar.a(i2).getClass();
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        ha.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ha haVar = ha.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (v28.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
-        Object obj2 = this.b;
-        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
-        long j2 = this.d;
-        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.e;
-        return ha.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

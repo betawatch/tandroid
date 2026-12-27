@@ -1,35 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Spanned;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class oa3 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-    public static final String e;
+public final class oa3 {
+    public final yh9 a;
+    public final boolean b;
 
-    static {
-        String str = swc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-        e = "4";
+    public oa3(yh9 yh9Var, boolean z) {
+        this.a = yh9Var;
+        this.b = z;
     }
 
-    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
-        Bundle bundle2 = new Bundle();
-        bundle2.putInt(a, spanned.getSpanStart(obj));
-        bundle2.putInt(b, spanned.getSpanEnd(obj));
-        bundle2.putInt(c, spanned.getSpanFlags(obj));
-        bundle2.putInt(d, i);
-        if (bundle != null) {
-            bundle2.putBundle(e, bundle);
+    public final boolean equals(Object obj) {
+        if (obj instanceof oa3) {
+            oa3 oa3Var = (oa3) obj;
+            if (oa3Var.a.equals(this.a) && oa3Var.b == this.b) {
+                return true;
+            }
         }
-        return bundle2;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

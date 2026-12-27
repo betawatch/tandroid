@@ -1,69 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fse extends sef {
-    private static final fse zzf;
-    private static volatile hnf zzg;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
+public final /* synthetic */ class fse implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ String f;
 
-    static {
-        fse fseVar = new fse();
-        zzf = fseVar;
-        sef.g(fse.class, fseVar);
+    public /* synthetic */ fse(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
-    public static ese k() {
-        return (ese) ((oef) zzf.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
-    @Override // sef
-    public final Object d(int i) {
-        hnf hnfVar;
-        switch (ste.a[i - 1]) {
-            case 1:
-                return new fse();
-            case 2:
-                return new ese(zzf);
-            case 3:
-                return new wnf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                hnf hnfVar2 = zzg;
-                if (hnfVar2 != null) {
-                    return hnfVar2;
-                }
-                synchronized (fse.class) {
-                    hnf hnfVar3 = zzg;
-                    hnfVar = hnfVar3;
-                    if (hnfVar3 == null) {
-                        ?? nefVar = new nef();
-                        zzg = nefVar;
-                        hnfVar = nefVar;
-                    }
-                }
-                return hnfVar;
-            case 6:
-                return (byte) 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
+                break;
             default:
-                pod.b();
-            case 7:
-                return null;
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
+                break;
         }
-    }
-
-    public final void j(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
-    }
-
-    public final void m(String str) {
-        this.zzc |= 2;
-        this.zze = str;
     }
 }

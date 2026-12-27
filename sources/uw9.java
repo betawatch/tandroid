@@ -1,34 +1,61 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class uw9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kx9 b;
+public final class uw9 implements aqd {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ww9 d;
 
-    public /* synthetic */ uw9(kx9 kx9Var, byte b) {
-        this.a = b;
-        this.b = kx9Var;
+    public uw9(ww9 ww9Var, Layout layout, int i, int i2) {
+        this.d = ww9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        kx9 kx9Var = this.b;
-        switch (b) {
-            case 0:
-                kx9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kx9Var.I0();
-                kx9Var.T.setTranslationX(cn.Y1(kx9Var.M, kx9Var.K[0] - kx9Var.L[0], 0));
-                kx9Var.T.setTranslationY(cn.Y1(kx9Var.M, kx9Var.K[1] - kx9Var.L[1], 0));
-                kx9Var.S.invalidate();
-                break;
-            default:
-                kx9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kx9Var.j0();
-                break;
+    @Override // aqd
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // aqd
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // aqd
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // aqd
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // aqd
+    public final CharSequence getText() {
+        jn0 jn0Var = this.d.f;
+        if (jn0Var == null) {
+            return "";
         }
+        TL_iv.PageBlock pageBlock = jn0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? r3a.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
+    }
+
+    @Override // aqd
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // aqd
+    public final int getY() {
+        return this.c;
     }
 }

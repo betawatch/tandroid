@@ -1,31 +1,27 @@
 // default package
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.Set;
-import java.util.SortedMap;
+import java.io.FileOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mw7 extends z2 {
-    public transient lw7 h;
+public final class mw7 extends q13 {
+    public FileOutputStream a;
+    public long b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ ju7 d;
+    public int e;
 
-    @Override // z2, r3
-    public final Map d() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mw7(ju7 ju7Var, p13 p13Var) {
+        super(p13Var);
+        this.d = ju7Var;
     }
 
-    @Override // z2, r3
-    public final Set f() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
-    }
-
-    @Override // z2
-    public final Collection m() {
-        return (List) this.h.get();
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.i(null, this);
     }
 }

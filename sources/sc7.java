@@ -1,34 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sc7 implements ly2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lr b;
-    public final /* synthetic */ on6 c;
-    public final /* synthetic */ h67 d;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.Surface;
+import android.view.SurfaceHolder;
 
-    public /* synthetic */ sc7(lr lrVar, on6 on6Var, h67 h67Var, byte b) {
-        this.a = b;
-        this.b = lrVar;
-        this.c = on6Var;
-        this.d = h67Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class sc7 implements SurfaceHolder {
+    public final Surface a;
+    public final Rect b;
+    public SurfaceHolder.Callback c;
+
+    public sc7(Surface surface, int i, int i2) {
+        Rect rect = new Rect();
+        this.b = rect;
+        this.a = surface;
+        rect.set(0, 0, i, i2);
     }
 
-    @Override // ly2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        h67 h67Var = this.d;
-        on6 on6Var = this.c;
-        lr lrVar = this.b;
-        uc7 uc7Var = (uc7) obj;
-        switch (b) {
-            case 0:
-                uc7Var.v(lrVar.b, (qc7) lrVar.c, on6Var, h67Var);
-                break;
-            default:
-                uc7Var.t(lrVar.b, (qc7) lrVar.c, on6Var, h67Var);
-                break;
+    @Override // android.view.SurfaceHolder
+    public final void addCallback(SurfaceHolder.Callback callback) {
+        this.c = callback;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Surface getSurface() {
+        return this.a;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Rect getSurfaceFrame() {
+        return this.b;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final boolean isCreating() {
+        return false;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Canvas lockCanvas() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void removeCallback(SurfaceHolder.Callback callback) {
+        if (this.c == callback) {
+            this.c = null;
         }
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setFixedSize(int i, int i2) {
+        this.b.set(0, 0, i, i2);
+        SurfaceHolder.Callback callback = this.c;
+        if (callback != null) {
+            callback.surfaceChanged(this, 1, i, i2);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Canvas lockCanvas(Rect rect) {
+        throw new UnsupportedOperationException();
+    }
+
+    public sc7(Surface surface) {
+        this.b = new Rect();
+        this.a = surface;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setSizeFromLayout() {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setFormat(int i) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setKeepScreenOn(boolean z) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setType(int i) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void unlockCanvasAndPost(Canvas canvas) {
     }
 }

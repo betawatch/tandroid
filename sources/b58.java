@@ -1,23 +1,33 @@
 // default package
 
-import android.widget.ImageView;
+import android.util.Pair;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class b58 extends w3c {
-    public ImageView e0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class b58 {
+    public final long a;
+    public String b;
+    public final HashMap c;
+    public boolean d;
+    public long e;
 
-    @Override // w3c, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = uo6.a0 ? cn.M(17.0f) : (i3 - i) - cn.M(41.0f);
-        int E = k09.E(24.0f, i4 - i2, 2);
-        this.e0.layout(M, E, cn.M(24.0f) + M, cn.M(24.0f) + E);
+    public b58(String str, long j, int i, long j2, long j3) {
+        HashMap hashMap = new HashMap();
+        this.c = hashMap;
+        this.a = j;
+        this.b = str;
+        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
+        this.e = j2;
     }
 
-    @Override // w3c, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.e0.measure(i, i2);
+    public final long a() {
+        long j = -1;
+        for (Pair pair : this.c.values()) {
+            if (j == -1 || j > ((Long) pair.first).longValue()) {
+                j = ((Long) pair.first).longValue();
+            }
+        }
+        return j;
     }
 }

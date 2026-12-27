@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class q2f {
-    public static final t13 a(i23 i23Var) {
-        if (i23Var.get(zt7.b) == null) {
-            i23Var = i23Var.plus(new g86());
-        }
-        return new t13(i23Var);
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public static final Object b(o15 o15Var, v13 v13Var) {
-        nba nbaVar = new nba(v13Var, v13Var.getContext());
-        return ppf.a(nbaVar, nbaVar, o15Var);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class q2f {
+    public final ru5 a;
+    public final String b;
+    public String c;
+    public final ArrayList d = new ArrayList();
+    public TLRPC.Document e;
+    public Object f;
+    public boolean g;
+
+    public q2f(ru5 ru5Var, String str) {
+        this.a = ru5Var;
+        this.b = str;
     }
 }

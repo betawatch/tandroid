@@ -1,276 +1,190 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.os.SystemClock;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextUtils;
 import android.text.style.CharacterStyle;
-import android.util.Pair;
-import android.view.View;
-import java.io.Serializable;
-import java.net.IDN;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
-import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class qj6 {
-    public Object c;
-    public Object d;
-    public Serializable e = new ArrayList();
-    public int a = 0;
-    public Serializable f = new ArrayList();
-    public int b = 0;
+    public static final ArrayList s = new ArrayList();
+    public int a;
+    public int b;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !il6.e(360928);
 
-    public qj6(View view) {
-        this.c = view;
+    public qj6(CharacterStyle characterStyle, krd krdVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(ord.u0(ord.we, krdVar));
+        this.j = f;
+        this.k = f2;
+        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
     }
 
-    public static ao6 j(Layout layout, CharacterStyle characterStyle, float f) {
-        if (layout == null || characterStyle == null || !(layout.getText() instanceof Spanned)) {
-            return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean a(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f;
+        boolean z4 = this.r;
+        int M = z4 ? 0 : an.M(4.0f);
+        boolean z5 = this.a != M;
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
         }
-        Spanned spanned = (Spanned) layout.getText();
-        jj6 jj6Var = new jj6(true);
-        int spanStart = spanned.getSpanStart(characterStyle);
-        int spanEnd = spanned.getSpanEnd(characterStyle);
-        jj6Var.d(layout, spanStart, f);
-        layout.getSelectionPath(spanStart, spanEnd, jj6Var);
-        ao6 ao6Var = new ao6();
-        ao6Var.m(jj6Var);
-        ao6Var.D = true;
-        ao6Var.k(4.0f);
-        ao6Var.l();
-        return ao6Var;
-    }
-
-    public final void a(uj6 uj6Var, Object obj) {
-        ((ArrayList) this.e).add(new Pair(uj6Var, obj));
-        this.a++;
-        i(obj, true);
-    }
-
-    public final void b(ao6 ao6Var, Object obj) {
-        ((ArrayList) this.f).add(new Pair(ao6Var, obj));
-        this.b++;
-        i(obj, true);
-    }
-
-    public final ce9 c() {
-        String str;
-        String str2;
-        if (this.a == 3) {
-            String str3 = (String) this.c;
-            if (TextUtils.isEmpty(str3)) {
-                str3 = "";
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
+        }
+        if (z5) {
+            this.a = M;
+            Paint paint3 = this.c;
+            if (M <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
             } else {
-                int indexOf = str3.indexOf(47);
-                if (indexOf >= 0) {
-                    str2 = str3.substring(0, indexOf);
-                    str = str3.substring(indexOf + 1);
-                } else {
-                    str = null;
-                    str2 = str3;
-                }
-                if (!TextUtils.isEmpty(str2) && str2.indexOf(58) < 0 && str2.indexOf(63) < 0 && str2.indexOf(35) < 0 && (str == null || (str.length() <= 128 && ce9.g.matcher(str).matches()))) {
-                    try {
-                        String lowerCase = IDN.toASCII(str2, 3).toLowerCase(Locale.US);
-                        if (str == null) {
-                            str3 = lowerCase;
-                        } else {
-                            str3 = lowerCase + '/' + str;
-                        }
-                    } catch (IllegalArgumentException unused) {
-                    }
-                }
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
             }
-            this.c = str3;
-            boolean z = str3 != null && str3.indexOf(47) >= 0;
-            String str4 = (String) this.f;
-            if (z) {
-                String b = ce9.b(str4);
-                if (b == null) {
-                    b = ((String) this.f).toLowerCase(Locale.US);
+        }
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect != null || this.h <= 0) {
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+        } else {
+            fj6 fj6Var = (fj6) arrayList.get(0);
+            RectF rectF = an.P;
+            fj6Var.computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                fj6 fj6Var2 = (fj6) arrayList.get(i);
+                RectF rectF2 = an.P;
+                fj6Var2.computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
+        }
+        if (z2) {
+            for (int i2 = z; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
+            }
+        } else {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = this.o;
+            if (j < 0) {
+                this.o = elapsedRealtime;
+                j = elapsedRealtime;
+            }
+            float interpolation = d93.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
+            float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
+            this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
+            this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * an.M(5.0f));
+            for (int i3 = z; i3 < this.h; i3++) {
+                ((fj6) arrayList.get(i3)).a();
+                canvas.drawPath((Path) arrayList.get(i3), this.c);
+            }
+            this.d.setAlpha((int) (this.f * 0.8f * min));
+            this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * an.M(5.0f));
+            if (interpolation < 1.0f) {
+                float f4 = interpolation * this.n;
+                canvas.save();
+                this.l.reset();
+                this.l.addCircle(f, f2, f4, Path.Direction.CW);
+                canvas.clipPath(this.l);
+                for (int i4 = z; i4 < this.h; i4++) {
+                    canvas.drawPath((Path) arrayList.get(i4), this.d);
                 }
-                this.f = b;
+                canvas.restore();
             } else {
-                this.f = str4.toLowerCase(Locale.US);
+                for (int i5 = z; i5 < this.h; i5++) {
+                    canvas.drawPath((Path) arrayList.get(i5), this.d);
+                }
             }
-        }
-        return new ce9(this);
-    }
-
-    public final void d() {
-        e(true);
-    }
-
-    public final void e(boolean z) {
-        ArrayList arrayList = (ArrayList) this.e;
-        if (z) {
-            for (int i = 0; i < this.a; i++) {
-                k(i);
+            if (interpolation < 1.0f || this.p >= 0) {
+                return z3;
             }
-        } else if (this.a > 0) {
-            for (int i2 = 0; i2 < this.a; i2++) {
-                ((uj6) ((Pair) arrayList.get(i2)).first).c();
-                i(((Pair) arrayList.get(i2)).second, false);
-            }
-            arrayList.clear();
-            this.a = 0;
-            i(null, true);
-        }
-    }
-
-    public final void f() {
-        for (int i = 0; i < this.b; i++) {
-            n(i, true);
-        }
-    }
-
-    public final boolean g(Canvas canvas) {
-        int i = 0;
-        boolean z = false;
-        while (i < this.b) {
-            ((ao6) ((Pair) ((ArrayList) this.f).get(i)).first).draw(canvas);
-            i++;
-            z = true;
-        }
-        for (int i2 = 0; i2 < this.a; i2++) {
-            z = ((uj6) ((Pair) ((ArrayList) this.e).get(i2)).first).a(canvas) || z;
         }
         return z;
     }
 
-    public final boolean h(Canvas canvas, Object obj) {
-        ArrayList arrayList = (ArrayList) this.e;
-        ArrayList arrayList2 = (ArrayList) this.f;
-        boolean z = false;
-        for (int i = 0; i < this.b; i++) {
-            if (((Pair) arrayList2.get(i)).second == obj) {
-                ((ao6) ((Pair) arrayList2.get(i)).first).draw(canvas);
-                z = true;
-            }
-        }
-        for (int i2 = 0; i2 < this.a; i2++) {
-            if (((Pair) arrayList.get(i2)).second == obj) {
-                z = ((uj6) ((Pair) arrayList.get(i2)).first).a(canvas) || z;
-            }
-        }
-        i(obj, false);
-        return z;
+    public final fj6 b() {
+        ArrayList arrayList = s;
+        fj6 fj6Var = !arrayList.isEmpty() ? (fj6) arrayList.remove(0) : new fj6(true);
+        fj6Var.c = !this.r;
+        fj6Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(fj6Var);
+        this.h = arrayList2.size();
+        return fj6Var;
     }
 
-    public final void i(Object obj, boolean z) {
-        View view;
-        View view2;
-        if (obj instanceof View) {
-            ((View) obj).invalidate();
-        } else if (obj instanceof ay) {
-            ay ayVar = (ay) obj;
-            if (!ayVar.c && (view2 = ayVar.b) != null) {
-                view2.invalidate();
-            }
-        } else if (z && (view = (View) this.c) != null) {
-            view.invalidate();
-        }
-        lf2 lf2Var = (lf2) this.d;
-        if (lf2Var != null) {
-            lf2Var.run();
-        }
-    }
-
-    public final void k(int i) {
-        ArrayList arrayList = (ArrayList) this.e;
-        if (i < 0 || i >= this.a) {
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
             return;
         }
-        Pair pair = (Pair) arrayList.get(i);
-        uj6 uj6Var = (uj6) pair.first;
-        if (uj6Var.p < 0) {
-            uj6Var.p = Math.max(uj6Var.o + uj6Var.q, SystemClock.elapsedRealtime());
-            i(pair.second, true);
-            cn.h3(new pj6(this, uj6Var, (byte) 1), Math.max(0L, (uj6Var.p - SystemClock.elapsedRealtime()) + 175));
-        }
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
     }
 
-    public final void l(uj6 uj6Var, boolean z) {
-        Pair pair;
-        ArrayList arrayList = (ArrayList) this.e;
-        if (uj6Var != null) {
-            int i = 0;
-            while (true) {
-                if (i >= this.a) {
-                    pair = null;
-                    break;
-                } else {
-                    if (((Pair) arrayList.get(i)).first == uj6Var) {
-                        pair = (Pair) arrayList.get(i);
-                        break;
-                    }
-                    i++;
-                }
-            }
-            if (pair != null) {
-                if (!z) {
-                    arrayList.remove(pair);
-                    uj6Var.c();
-                    this.a = arrayList.size();
-                    i(pair.second, true);
-                    return;
-                }
-                if (uj6Var.p < 0) {
-                    uj6Var.p = Math.max(uj6Var.o + uj6Var.q, SystemClock.elapsedRealtime());
-                    i(pair.second, true);
-                    cn.h3(new pj6(this, uj6Var, (byte) 0), Math.max(0L, (uj6Var.p - SystemClock.elapsedRealtime()) + 175));
-                }
-            }
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
         }
-    }
-
-    public final void m(ao6 ao6Var, boolean z) {
-        if (ao6Var != null) {
-            for (int i = 0; i < this.b; i++) {
-                if (((Pair) ((ArrayList) this.f).get(i)).first == ao6Var) {
-                    n(i, z);
-                    return;
-                }
-            }
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
         }
-    }
-
-    public final void n(int i, boolean z) {
-        Pair pair;
-        ArrayList arrayList = (ArrayList) this.f;
-        if (i < 0 || i >= this.b || (pair = (Pair) arrayList.get(i)) == null) {
-            return;
-        }
-        ao6 ao6Var = (ao6) pair.first;
-        if (!z) {
-            arrayList.remove(pair);
-            ao6Var.b = -1L;
-            ao6Var.c = -1L;
-            this.b = arrayList.size();
-            i(pair.second, true);
-            return;
-        }
-        if (ao6Var.c()) {
-            m(ao6Var, false);
-            return;
-        }
-        if (!ao6Var.d()) {
-            ao6Var.a();
-        }
-        cn.h3(new mc6(this, ao6Var, (byte) 17), ao6Var.c > 0 ? 320 - (SystemClock.elapsedRealtime() - ao6Var.c) : 0L);
-    }
-
-    public final void o(int i) {
-        if (i == 0) {
-            i = 1;
-        }
-        this.a = i;
-    }
-
-    public qj6() {
     }
 }

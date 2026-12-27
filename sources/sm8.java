@@ -1,6 +1,102 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class sm8 extends q70 {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sm8 implements nhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an8 b;
+    public final /* synthetic */ dn8 c;
+
+    public /* synthetic */ sm8(an8 an8Var, dn8 dn8Var, byte b) {
+        this.a = b;
+        this.b = an8Var;
+        this.c = dn8Var;
+    }
+
+    @Override // nhe
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        dn8 dn8Var = this.c;
+        an8 an8Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                long currentTimeMillis = System.currentTimeMillis();
+                fn8 fn8Var = an8Var.x;
+                s50 s50Var = fn8Var.q2;
+                dwb dwbVar = (dwb) s50Var.c;
+                if (dwbVar != null) {
+                    dwbVar.firstFrameRendered = false;
+                    s50Var.a = false;
+                    dwbVar.setOnReadyListener(new rl8(runnable, currentTimeMillis, (byte) 1));
+                    ((vvb) fn8Var.u1).g(false);
+                    tj9 tj9Var = fn8Var.d0;
+                    if (tj9Var != null) {
+                        tj9Var.setAnimation(dn8Var.u);
+                    }
+                    if (fn8Var.v2 > 0 && l.longValue() > fn8Var.v2 - 1400) {
+                        l = 0L;
+                    }
+                    fn8Var.I0(l.longValue(), true);
+                    fn8Var.x3 = false;
+                    an.i3(runnable, 400L);
+                    if (bool.booleanValue()) {
+                        fn8Var.W0(false);
+                        break;
+                    }
+                } else {
+                    ((vvb) fn8Var.u1).g(false);
+                    fn8Var.setActive(true);
+                    fn8Var.x3 = false;
+                    fn8Var.M0 = new tx2(runnable, (byte) 5);
+                    if (bool.booleanValue()) {
+                        fn8Var.W0(false);
+                    }
+                    an.i3(runnable, 400L);
+                    break;
+                }
+                break;
+            default:
+                Long l2 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                fn8 fn8Var2 = an8Var.x;
+                s50 s50Var2 = fn8Var2.q2;
+                dwb dwbVar2 = (dwb) s50Var2.c;
+                if (dwbVar2 != null) {
+                    dwbVar2.firstFrameRendered = false;
+                    s50Var2.a = false;
+                    dwbVar2.setOnReadyListener(new rl8(runnable2, currentTimeMillis2, (byte) 2));
+                    ((vvb) fn8Var2.u1).g(false);
+                    tj9 tj9Var2 = fn8Var2.d0;
+                    if (tj9Var2 != null) {
+                        tj9Var2.setAnimation(dn8Var.u);
+                    }
+                    if (fn8Var2.v2 > 0 && l2.longValue() > fn8Var2.v2 - 1400) {
+                        l2 = 0L;
+                    }
+                    fn8Var2.I0(l2.longValue(), true);
+                    fn8Var2.x3 = false;
+                    an.i3(runnable2, 400L);
+                    if (bool2.booleanValue()) {
+                        fn8Var2.W0(false);
+                        break;
+                    }
+                } else {
+                    ((vvb) fn8Var2.u1).g(false);
+                    fn8Var2.setActive(true);
+                    fn8Var2.x3 = false;
+                    fn8Var2.M0 = new tx2(runnable2, (byte) 6);
+                    if (bool2.booleanValue()) {
+                        fn8Var2.W0(false);
+                    }
+                    an.i3(runnable2, 400L);
+                    break;
+                }
+                break;
+        }
+    }
 }

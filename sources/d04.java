@@ -1,30 +1,62 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.view.KeyEvent;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.a;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class d04 {
-    public static final d04 a;
-    public static final d04 b;
-    public static final d04 c;
-    public static final /* synthetic */ d04[] d;
+public final class d04 implements View.OnFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    static {
-        d04 d04Var = new d04("NONE", 0);
-        a = d04Var;
-        d04 d04Var2 = new d04("VERTICAL", 1);
-        b = d04Var2;
-        d04 d04Var3 = new d04("FULL", 2);
-        c = d04Var3;
-        d = new d04[]{d04Var, d04Var2, d04Var3};
+    public /* synthetic */ d04(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    public static d04 valueOf(String str) {
-        return (d04) Enum.valueOf(d04.class, str);
-    }
-
-    public static d04[] values() {
-        return (d04[]) d.clone();
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                e04 e04Var = (e04) callback;
+                e04Var.n = z;
+                if (e04Var.h) {
+                    e04Var.c();
+                    break;
+                }
+                break;
+            case 1:
+                q04 q04Var = (q04) callback;
+                q04Var.s = z;
+                if (q04Var.n) {
+                    q04Var.c();
+                }
+                q04Var.a(z);
+                break;
+            case 2:
+                SearchView searchView = (SearchView) callback;
+                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
+                if (onFocusChangeListener != null) {
+                    onFocusChangeListener.onFocusChange(searchView, z);
+                    break;
+                }
+                break;
+            default:
+                if (z) {
+                    vja vjaVar = (vja) callback;
+                    vjaVar.c2 = true;
+                    xh6 xh6Var = (xh6) vjaVar.m1.getLayoutManager();
+                    zh6 zh6Var = new zh6(vjaVar.getContext(), 2);
+                    zh6Var.a = 1;
+                    zh6Var.p = (a.getCurrentActionBarHeight() + an.m) - an.M(1.0f);
+                    xh6Var.v0(zh6Var);
+                    break;
+                }
+                break;
+        }
     }
 }

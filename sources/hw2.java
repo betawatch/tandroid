@@ -1,50 +1,32 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Comparator;
+import org.telegram.messenger.voip.ConferenceCall;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class hw2 extends x98 implements Serializable {
-    public final Comparator[] a;
+public final /* synthetic */ class hw2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
 
-    public hw2(e81 e81Var, e81 e81Var2) {
-        this.a = new Comparator[]{e81Var, e81Var2};
+    public /* synthetic */ hw2(ConferenceCall conferenceCall, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i = 0;
-        while (true) {
-            Comparator[] comparatorArr = this.a;
-            if (i >= comparatorArr.length) {
-                return 0;
-            }
-            int compare = comparatorArr[i].compare(obj, obj2);
-            if (compare != 0) {
-                return compare;
-            }
-            i++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$checkParticipants$1();
+                break;
+            case 1:
+                conferenceCall.lambda$checkEmojiHash$0();
+                break;
+            default:
+                conferenceCall.poll();
+                break;
         }
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof hw2) {
-            return Arrays.equals(this.a, ((hw2) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return y50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

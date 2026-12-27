@@ -1,104 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class hpc extends View {
-    public final vi9 a;
-    public final jp b;
-    public final Paint c;
-    public final Paint d;
-    public final t71 e;
-    public boolean f;
-    public final io h;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class hpc extends TLObject {
+    public ArrayList<m3c> channels;
 
-    public hpc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new t71(this);
-        k93 k93Var = k93.h;
-        this.h = new io(this, 0L, 240L, k93Var);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.O(2.66f));
-        paint.setShadowLayer(cn.O(3.0f), 0.0f, cn.M(1.66f), 805306368);
-        paint2.setColor(855638016);
-        vi9 vi9Var = new vi9(R.raw.group_pip_delete_icon, cn.M(48.0f), cn.M(48.0f), true, null);
-        this.a = vi9Var;
-        vi9Var.N(this);
-        vi9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        vi9Var.h = true;
-        vi9Var.L(0);
-        vi9Var.F(true);
-        vi9Var.start();
-        jp jpVar = new jp(true, true, false);
-        this.b = jpVar;
-        jpVar.n(0.3f, 250L, k93Var);
-        jpVar.N = cn.q.x;
-        jpVar.w(cn.M(14.0f));
-        jpVar.u(-1);
-        jpVar.s(cn.O(1.33f), cn.M(1.0f), TLObject.FLAG_30);
-        jpVar.t(uo6.M0(2131743394, null), true, true);
-        jpVar.b = 17;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.groupCallStreamChannels";
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.e.c(z);
-        this.b.t(uo6.M0((z || z2) ? 2131743393 : 2131743394, null), true, true);
-        boolean z3 = z && !z2;
-        this.f = z3;
-        vi9 vi9Var = this.a;
-        if (z3) {
-            if (vi9Var.e0 > 34) {
-                vi9Var.J(0, false, false);
-            }
-            vi9Var.L(33);
-            vi9Var.start();
-        } else {
-            vi9Var.L(z2 ? 66 : 0);
-            vi9Var.start();
-        }
-        invalidate();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channels = Vector.deserialize(inputSerializedData, new fjc((byte) 28), z);
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float M = cn.M(30.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float e = (this.h.e(this.f) * cn.M(3.0f)) + M;
-        canvas.drawCircle(width, height, e, this.d);
-        canvas.drawCircle(width, height, e, this.c);
-        float M2 = cn.M(48.0f) / 2.0f;
-        vi9 vi9Var = this.a;
-        vi9Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
-        vi9Var.draw(canvas);
-        int width2 = getWidth();
-        int height2 = getHeight();
-        jp jpVar = this.b;
-        jpVar.setBounds(0, (int) (height + M + cn.M(7.0f)), width2, height2);
-        jpVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(i, cn.M(120.0f));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b || super.verifyDrawable(drawable);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-790330702);
+        Vector.serialize(outputSerializedData, this.channels);
     }
 }

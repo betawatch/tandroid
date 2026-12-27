@@ -1,98 +1,101 @@
 // default package
 
-import android.os.Bundle;
+import android.app.Activity;
+import android.content.Context;
+import android.text.InputFilter;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_importChatInvite;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c10 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+public final class c10 extends kjb {
+    public final /* synthetic */ i10 q0;
 
-    public /* synthetic */ c10(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c10(i10 i10Var, Context context, krd krdVar) {
+        super(context, krdVar);
+        this.q0 = i10Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                k10 k10Var = (k10) obj;
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    if (!lvc.C(j)) {
-                        Bundle bundle = new Bundle();
-                        if (j > 0) {
-                            bundle.putLong("user_id", j);
-                            if (j == yuc.h(k10Var.a).e()) {
-                                bundle.putBoolean("my_profile", true);
-                            }
-                        } else {
-                            bundle.putLong("chat_id", -j);
-                        }
-                        bundle.putBoolean("open_gifts", true);
-                        T.presentFragment(new ProfileActivity(bundle, null));
-                    }
-                }
-                Runnable runnable = k10Var.h2;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                k10Var.dismiss();
-                break;
-            case 1:
-                eq3 eq3Var = (eq3) obj;
-                cq7 messagesController = eq3Var.getMessagesController();
-                long j2 = this.b;
-                boolean t2 = messagesController.t2(j2, 0L, null);
-                if (t2) {
-                    eq3Var.getNotificationsController().T(j2, 4, 0L);
-                } else {
-                    eq3Var.getNotificationsController().T(j2, 3, 0L);
-                }
-                b61.A(eq3Var, !t2, null).j();
-                eq3Var.finishPreviewFragment();
-                break;
-            case 2:
-                b95 b95Var = (b95) obj;
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    b95Var.dismiss();
-                    T2.presentFragment(ProfileActivity.m3(j));
-                    break;
-                }
-                break;
-            case 3:
-                i96 i96Var = (i96) obj;
-                i96Var.dismiss();
-                TLMethod_messages_importChatInvite tLMethod_messages_importChatInvite = new TLMethod_messages_importChatInvite();
-                tLMethod_messages_importChatInvite.hash = i96Var.l1;
-                ConnectionsManager.getInstance(i96Var.a).sendRequestTyped(tLMethod_messages_importChatInvite, null, new e55((Object) i96Var, this.b, (Object) tLMethod_messages_importChatInvite, (byte) 1), 2);
-                break;
-            case 4:
-                jm8 jm8Var = (jm8) obj;
-                Bundle bundle2 = new Bundle();
-                if (j >= 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
-                jm8Var.n0.L(new ProfileActivity(bundle2, null));
-                break;
-            default:
-                ((jm9) obj).f.a(Long.valueOf(j));
-                break;
+    @Override // kjb
+    public final boolean d(float f) {
+        byte b = 0;
+        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
+            return false;
         }
+        i10 i10Var = this.q0;
+        Context context = i10Var.getContext();
+        Activity X = an.X(context);
+        e R = LaunchActivity.R();
+        if (X != null) {
+            X.getCurrentFocus();
+        }
+        View[] viewArr = new View[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, i10Var.K0, context);
+        String M0 = qo6.M0(2131750223, null);
+        df dfVar = alertDialog$Builder.a;
+        dfVar.V = M0;
+        dfVar.X = qo6.a0(null, null, 2131750222, Integer.valueOf(i10Var.f2.d.gifts_per_round));
+        e10 e10Var = new e10(context, i10Var.K0, w50.e(context, R.drawable.star_small_inner));
+        e10Var.setTextSize(1, 18.0f);
+        qsd.X(e10Var, ord.d5, i10Var.K0);
+        qsd.l(e10Var, 34, ord.Gi, i10Var.K0);
+        e10Var.setHintText(qo6.M0(2131750221, null));
+        e10Var.setFocusable(true);
+        byte b2 = 2;
+        e10Var.setInputType(2);
+        e10Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
+        qsd.F(e10Var, ord.e6, ord.f6, ord.j7, i10Var.K0);
+        e10Var.setImeOptions(268435462);
+        e10Var.setBackgroundDrawable(null);
+        e10Var.o1 = an.M(24.0f);
+        e10Var.setPadding(an.M(24.0f), an.M(6.0f), 0, an.M(6.0f));
+        e10Var.addTextChangedListener(new f10(i10Var, viewArr, b));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.addView(e10Var, tzg.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder.b();
+        alertDialog$Builder.n(linearLayout);
+        dfVar.a = an.M(300.0f);
+        alertDialog$Builder.j(qo6.M0(2131750225, null), new n(i10Var, e10Var, (byte) 15));
+        alertDialog$Builder.g(qo6.M0(2131752532, null), new yz((byte) 1));
+        df[] dfVarArr = {dfVar};
+        if (R != null) {
+            an.Z2(X, R.getClassGuid());
+        }
+        dfVarArr[0].setOnDismissListener(new xg(e10Var, R, X, b2));
+        dfVarArr[0].setOnShowListener(new ci(e10Var, (byte) 1));
+        dfVarArr[0].show();
+        View d = dfVarArr[0].d(-1);
+        viewArr[0] = d;
+        d.setAlpha(0.6f);
+        dfVarArr[0].n0 = false;
+        e10Var.setSelection(e10Var.getText().length());
+        return true;
+    }
+
+    @Override // kjb, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - an.M(48.0f)) {
+            return false;
+        }
+        super.dispatchTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override // kjb
+    public final void e(int i) {
+        this.q0.W0(i);
+    }
+
+    @Override // kjb
+    public final void setValue(int i) {
+        super.setValue(i);
+        this.q0.W0(i);
     }
 }

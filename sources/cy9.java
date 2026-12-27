@@ -1,44 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cy9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pw9 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ cy9(pw9 pw9Var, int i, byte b) {
-        this.a = b;
-        this.b = pw9Var;
-        this.c = i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class cy9 extends Drawable {
+    public final Context a;
+    public final Drawable b;
+    public Drawable c;
+    public int d;
+    public int e;
+    public Drawable f;
+    public boolean g;
+
+    public cy9(Context context, int i) {
+        Drawable e = w50.e(context, i);
+        this.d = ord.X5;
+        this.g = true;
+        this.a = context;
+        this.b = e;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        pw9 pw9Var = this.b;
-        switch (b) {
-            case 0:
-                pw9Var.P();
-                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
-                break;
-            case 1:
-                pw9Var.P();
-                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
-                break;
-            case 2:
-                pw9Var.P();
-                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
-                break;
-            case 3:
-                pw9Var.P();
-                pw9Var.setSelection(Math.min(i, pw9Var.length()));
-                break;
-            default:
-                pw9Var.P();
-                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
-                break;
+    public final void a(boolean z) {
+        if (this.g == z) {
+            return;
         }
+        this.g = z;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        Drawable drawable = this.b;
+        drawable.setBounds(xr1.z(2, centerX, drawable), xr1.y(2, centerY, drawable), xr1.w(2, centerX, drawable), xr1.j(2, centerY, drawable));
+        drawable.draw(canvas);
+        if (this.g) {
+            int M = an.M(9.0f) + centerX;
+            int M2 = an.M(9.0f) + centerY;
+            int v0 = ord.v0(null, this.d, false);
+            Drawable drawable2 = this.c;
+            Context context = this.a;
+            if (drawable2 == null) {
+                Drawable e = w50.e(context, R.drawable.star_premium_cutout);
+                this.c = e;
+                this.e = v0;
+                e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            if (v0 != this.e) {
+                Drawable drawable3 = this.c;
+                this.e = v0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.f == null) {
+                this.f = w50.e(context, R.drawable.star_premium);
+            }
+            this.c.setBounds(M - an.M(9.0f), M2 - an.M(9.0f), an.M(9.0f) + M, an.M(9.0f) + M2);
+            this.c.draw(canvas);
+            this.f.setBounds(M - an.M(9.0f), M2 - an.M(9.0f), an.M(9.0f) + M, an.M(9.0f) + M2);
+            this.f.draw(canvas);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return Math.max(an.M(38.0f), this.b.getIntrinsicHeight());
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return Math.max(an.M(38.0f), this.b.getIntrinsicWidth());
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

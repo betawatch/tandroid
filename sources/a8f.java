@@ -1,25 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public enum a8f implements jzd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    b(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+import org.telegram.utils.twidget.z;
 
-    public final byte a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a8f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b8f b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    a8f(int i) {
-        this.a = i;
+    public /* synthetic */ a8f(b8f b8fVar, byte b) {
+        this.a = b;
+        this.b = b8fVar;
     }
 
-    @Override // jzd
-    public final int zza() {
-        return this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b8f b8fVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = b8fVar.e;
+                if (zVar != null) {
+                    zVar.f(b8fVar.w);
+                    break;
+                }
+                break;
+            default:
+                z zVar2 = b8fVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(b8fVar.w);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,42 +1,26 @@
 // default package
 
-import org.telegram.tlgen.TLMethod_account_declinePasswordReset;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class md5 implements we {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TwoStepVerificationActivity b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class md5 {
+    public final int a;
+    public final long c;
+    public final int d;
+    public final WeakReference f;
+    public String g;
+    public boolean h;
+    public final long e = System.currentTimeMillis();
+    public final String b = Long.toHexString(Utilities.b.nextLong());
 
-    public /* synthetic */ md5(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.presentFragment(new lrc(6, null));
-                break;
-            case 1:
-                twoStepVerificationActivity.finishFragment();
-                break;
-            case 2:
-                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TLMethod_account_declinePasswordReset(), new uqc(twoStepVerificationActivity, (byte) 0));
-                break;
-            case 3:
-                twoStepVerificationActivity.k0();
-                break;
-            case 4:
-                twoStepVerificationActivity.H0();
-                break;
-            default:
-                twoStepVerificationActivity.H0();
-                break;
-        }
+    public md5(int i, long j, e eVar) {
+        this.a = i;
+        this.c = j;
+        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
+        this.f = new WeakReference(eVar);
     }
 }

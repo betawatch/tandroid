@@ -1,47 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q8d implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r8d b;
+public final class q8d extends TLMethod {
+    public int add_offset;
+    private int flags;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_id;
+    public TLRPC.InputPeer peer;
+    public TLRPC.InputPeer saved_peer_id;
+    public int top_msg_id;
 
-    public /* synthetic */ q8d(r8d r8dVar, byte b) {
-        this.a = b;
-        this.b = r8dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_Messages.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r8d r8dVar = this.b;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                r8dVar.d = intValue;
-                r8dVar.e = intValue;
-                r8dVar.f = intValue;
-                r8dVar.h = intValue;
-                r8dVar.n = intValue;
-                r8dVar.invalidate();
-                break;
-            default:
-                r8dVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r8dVar.d = cn.Y1(floatValue, r8dVar.J, cn.M(56.0f));
-                r8dVar.e = cn.Y1(floatValue, r8dVar.J, cn.M(36.0f));
-                r8dVar.f = cn.Y1(floatValue, r8dVar.J, cn.M(60.0f));
-                r8dVar.h = cn.Y1(floatValue, r8dVar.J, cn.M(36.0f));
-                r8dVar.n = cn.Y1(floatValue, r8dVar.J, cn.M(64.0f));
-                r8dVar.r = cn.Y1(floatValue, 0, cn.M(50.0f));
-                r8dVar.s = cn.Y1(floatValue, 0, cn.M(20.0f));
-                r8dVar.w = cn.Y1(floatValue, 0, 0);
-                r8dVar.x = cn.Y1(floatValue, 0, cn.M(-20.0f));
-                r8dVar.y = cn.Y1(floatValue, 0, cn.M(-40.0f));
-                r8dVar.invalidate();
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getUnreadReactions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1115713364);
+        int flag = TLObject.setFlag(this.flags, 2, this.saved_peer_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
     }
 }

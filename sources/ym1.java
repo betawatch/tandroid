@@ -1,37 +1,23 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ym1 extends ey5 {
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final ey5[] f;
+public final class ym1 extends fn1 {
+    public final fn1 a;
+    public final fn1 b;
 
-    public ym1(String str, boolean z, boolean z2, String[] strArr, ey5[] ey5VarArr) {
-        super("CTOC");
-        this.b = str;
-        this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = ey5VarArr;
+    public ym1(fn1 fn1Var, fn1 fn1Var2) {
+        this.a = fn1Var;
+        fn1Var2.getClass();
+        this.b = fn1Var2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ym1.class != obj.getClass()) {
-            return false;
-        }
-        ym1 ym1Var = (ym1) obj;
-        return this.c == ym1Var.c && this.d == ym1Var.d && this.b.equals(ym1Var.b) && Arrays.equals(this.e, ym1Var.e) && Arrays.equals(this.f, ym1Var.f);
+    @Override // fn1
+    public final boolean b(char c) {
+        return this.a.b(c) && this.b.b(c);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
+    public final String toString() {
+        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
     }
 }

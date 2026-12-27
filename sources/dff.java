@@ -1,26 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class dff {
-    public static boolean a(if6 if6Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(if6Var.a(context));
-        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && if6Var == if6.h);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class dff implements Handler.Callback {
+    public final qs8 a;
+    public final lq9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
+
+    public dff(Looper looper, qs8 qs8Var) {
+        this.a = qs8Var;
+        this.n = new lq9(looper, this);
     }
 
-    public static void b(if6 if6Var) {
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        if6[] values = if6.values();
-        int length = values.length;
-        for (int i = 0; i < length; i++) {
-            if6 if6Var2 = values[i];
-            packageManager.setComponentEnabledSetting(if6Var2.a(context), if6Var2 == if6Var ? 1 : 2, 1);
+    public final void a(zb5 zb5Var) {
+        g4h.h(zb5Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(zb5Var)) {
+                String valueOf = String.valueOf(zb5Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(zb5Var);
+            }
         }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i);
+            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+            return false;
+        }
+        yb5 yb5Var = (yb5) message.obj;
+        synchronized (this.r) {
+            if (this.e && this.a.Y0() && this.b.contains(yb5Var)) {
+                yb5Var.onConnected(null);
+            }
+        }
+        return true;
     }
 }

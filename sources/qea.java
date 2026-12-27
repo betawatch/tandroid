@@ -1,28 +1,32 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class qea extends lo9 {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class qea implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zp0 b;
+    public final /* synthetic */ SearchView b;
 
-    public /* synthetic */ qea(zp0 zp0Var, byte b) {
+    public /* synthetic */ qea(SearchView searchView, byte b) {
         this.a = b;
-        this.b = zp0Var;
+        this.b = searchView;
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zp0 zp0Var = this.b;
+        SearchView searchView = this.b;
         switch (b) {
             case 0:
-                ((lp3) zp0Var.c).T();
+                searchView.r();
                 break;
             default:
-                ((lp3) zp0Var.c).T();
+                o93 o93Var = searchView.l0;
+                if (o93Var instanceof izb) {
+                    o93Var.b(null);
+                    break;
+                }
                 break;
         }
     }

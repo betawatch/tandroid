@@ -1,26 +1,30 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public abstract /* synthetic */ class m8d {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class m8d extends TLMethod {
+    public long hash;
+    public int limit;
 
-    static {
-        int[] iArr = new int[RendererCommon.ScalingType.values().length];
-        a = iArr;
-        try {
-            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return tmc.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getTopReactions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1149164102);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

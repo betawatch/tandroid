@@ -1,43 +1,6 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
-
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pn2 {
-    public static final bq j = new bq("ClearcutLogger.API", new k46(10), new zp());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final mye f;
-    public final fj4 g;
-    public final mqf h;
-    public final syf i;
-
-    public pn2(Context context) {
-        fj4 fj4Var = new fj4(context, j, null, new fo2((byte) 14));
-        mqf mqfVar = mqf.c;
-        syf syfVar = new syf(context);
-        this.e = -1;
-        mye myeVar = mye.b;
-        this.f = myeVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
-        }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = fj4Var;
-        this.h = mqfVar;
-        this.f = myeVar;
-        this.i = syfVar;
-    }
+public abstract class pn2 {
 }

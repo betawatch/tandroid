@@ -1,27 +1,13 @@
 // default package
 
-import j$.util.Objects;
-import java.util.List;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class ow4 {
-    public String a;
-    public String b;
-    public List c;
+    public final e44 a;
+    public boolean b = false;
+    public final rg3 c = new rg3();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ow4)) {
-            return false;
-        }
-        ow4 ow4Var = (ow4) obj;
-        return Objects.equals(this.a, ow4Var.a) && Objects.equals(this.b, ow4Var.b) && Objects.equals(this.c, ow4Var.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public ow4(e44 e44Var) {
+        this.a = e44Var;
     }
 }

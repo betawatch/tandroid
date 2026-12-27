@@ -1,148 +1,154 @@
 // default package
 
+import android.R;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kx4 extends Drawable {
-    public static jzb j;
-    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
-    public static final SparseArray l;
-    public final jzb a;
-    public LinearGradient b;
-    public int e;
-    public final Paint f;
-    public final Paint g;
-    public int[] h;
-    public final Matrix c = new Matrix();
-    public final ArrayList d = new ArrayList();
-    public int i = -1;
+public final class kx4 {
+    public final wf2 a;
+    public final p71 d;
+    public int f;
+    public e4a g;
+    public wn6 h;
+    public final Path b = new Path();
+    public final Rect c = new Rect();
+    public final RectF e = new RectF();
 
-    static {
-        SparseArray sparseArray = new SparseArray();
-        l = sparseArray;
-        sparseArray.put(7322096, new int[]{-16687423, -11814913});
-        sparseArray.put(16766590, new int[]{-1419264, -9380});
-        sparseArray.put(13338331, new int[]{-6014789, -1737985});
-        sparseArray.put(9367192, new int[]{-15617007, -6823116});
-        sparseArray.put(16749490, new int[]{-1826470, -34407});
-        sparseArray.put(16478047, new int[]{-3795707, -36532});
+    public kx4(wf2 wf2Var) {
+        this.a = wf2Var;
+        this.d = new p71(wf2Var, 0.8f, 1.4f);
     }
 
-    public kx4(int i) {
-        jzb jzbVar = j;
-        if (jzbVar == null) {
-            jzbVar = kzb.g(R.raw.topic_bubble, -1);
-            j = jzbVar;
+    public final void a(Canvas canvas, boolean z) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        e4a e4aVar = this.g;
+        Rect rect = this.c;
+        if (e4aVar != null) {
+            e4aVar.setBounds(rect);
+            this.g.draw(canvas);
         }
-        jzb clone = jzbVar.clone();
-        SparseArray sparseArray = clone.q;
-        this.a = clone;
-        ArrayList arrayList = clone.a;
-        arrayList.add(arrayList.get(0));
-        Paint paint = new Paint(1);
-        this.g = paint;
-        Paint paint2 = new Paint(1);
-        this.f = paint2;
-        paint2.setStrokeWidth(cn.M(1.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        sparseArray.put(1, paint);
-        sparseArray.put(2, paint2);
-        b(i);
-    }
-
-    public static int a(int i, int i2) {
-        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + Math.abs(Color.red(i) - Color.red(i2));
-    }
-
-    public final void b(int i) {
-        int i2 = this.i;
-        if (i2 == i && i2 == -1) {
+        wn6 wn6Var = this.h;
+        if (z) {
+            if (wn6Var == null) {
+                wn6 wn6Var2 = new wn6();
+                this.h = wn6Var2;
+                wn6Var2.D = true;
+            } else if (wn6Var.c() || this.h.d()) {
+                wn6 wn6Var3 = this.h;
+                wn6Var3.b = -1L;
+                wn6Var3.c = -1L;
+            }
+        } else if (wn6Var != null && !wn6Var.d() && !this.h.c()) {
+            this.h.a();
+        }
+        canvas.restore();
+        wn6 wn6Var4 = this.h;
+        if (wn6Var4 == null || wn6Var4.c()) {
             return;
         }
-        this.i = i;
-        int[] iArr = k;
-        int a = a(iArr[0], i);
-        this.e = 0;
-        for (int i3 = 0; i3 < 6; i3++) {
-            int a2 = a(iArr[i3], i);
-            if (a2 < a) {
-                this.e = i3;
-                a = a2;
-            }
+        this.h.m(this.b);
+        this.h.h(ord.q1(0.7f, this.f), ord.q1(1.3f, this.f), ord.q1(1.5f, this.f), ord.q1(2.0f, this.f));
+        this.h.setBounds(rect);
+        canvas.save();
+        this.h.draw(canvas);
+        canvas.restore();
+        this.a.invalidate();
+    }
+
+    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
+        float M;
+        int M2 = an.M(4.0f) + (((int) ord.R2.getTextSize()) << 1);
+        float max = Math.max(0, Math.min(6, pxa.U0) - 1);
+        float min = Math.min(9, pxa.U0);
+        float min2 = Math.min(3, pxa.U0);
+        float f = -an.M(w50.B(min, 9.0f, 2.66f, 4.0f));
+        float f2 = -an.M(3.0f);
+        float M3 = an.M(5.0f) + M2;
+        float lineWidth = staticLayoutArr[0].getLineWidth(0) + an.M(r1);
+        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + an.M(r1);
+        this.b.rewind();
+        if (!z) {
+            max = pxa.U0 / 2.0f;
         }
-        int[] iArr2 = (int[]) l.get(iArr[this.e]);
-        int[] iArr3 = d7c.I.o() ? new int[]{mr2.f(0.2f, iArr2[0], -1), mr2.f(0.2f, iArr2[1], -1)} : iArr2;
-        this.h = iArr3;
-        Paint paint = new Paint(1);
-        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
-        this.b = linearGradient;
-        linearGradient.setLocalMatrix(this.c);
-        paint.setShader(this.b);
-        this.a.q.put(0, paint);
-        this.g.setColor(mr2.f(0.1f, iArr3[1], -1));
-        this.f.setColor(mr2.f(0.1f, iArr3[0], -16777216));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.setScale(1.0f, getBounds().height() / 100.0f);
-        this.b.setLocalMatrix(matrix);
-        Rect bounds = getBounds();
-        jzb jzbVar = this.a;
-        jzbVar.setBounds(bounds);
-        jzbVar.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return;
+        float M4 = an.M(max) << 1;
+        RectF rectF = this.e;
+        rectF.set(f, f2, f + M4, M4 + f2);
+        this.b.arcTo(rectF, 180.0f, 90.0f);
+        float f3 = lineWidth - lineWidth2;
+        float max2 = Math.abs(f3) < ((float) an.M(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
+        if (Math.abs(f3) > an.M(r14)) {
+            float M5 = an.M(min2) << 1;
+            if (lineWidth < lineWidth2) {
+                float z2 = kl4.z(M3, f2, 0.45f, f2);
+                M = an.M(min) << 1;
+                rectF.set(max2 - M, f2, max2, f2 + M);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(lineWidth, z2 - M5, M5 + lineWidth, z2);
+                this.b.arcTo(rectF, 180.0f, -90.0f);
+                float f4 = lineWidth2 - (M3 - z2);
+                rectF.set(f4, z2, lineWidth2, M3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(f4, z2, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+            } else {
+                float z3 = kl4.z(M3, f2, 0.55f, f2);
+                float f5 = z3 - f2;
+                rectF.set(max2 - f5, f2, max2, z3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                M = an.M(min) << 1;
+                rectF.set(lineWidth - f5, f2, lineWidth, z3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+                rectF.set(lineWidth2, z3, lineWidth2 + M5, M5 + z3);
+                this.b.arcTo(rectF, 270.0f, -90.0f);
+                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
             }
-            ((View) arrayList.get(i)).invalidate();
-            i++;
+        } else {
+            M = an.M(min) << 1;
+            float f6 = max2 - M;
+            rectF.set(f6, f2, max2, f2 + M);
+            this.b.arcTo(rectF, 270.0f, 90.0f);
+            rectF.set(f6, M3 - M, max2, M3);
+            this.b.arcTo(rectF, 0.0f, 90.0f);
+        }
+        rectF.set(f, M3 - M, M + f, M3);
+        this.b.arcTo(rectF, 90.0f, 90.0f);
+        this.b.close();
+        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) M3);
+    }
+
+    public final void c(int i) {
+        if (this.f != i) {
+            e4a e4aVar = this.g;
+            if (e4aVar == null) {
+                this.g = ord.d0(i, 2, -1);
+            } else {
+                ord.G1(e4aVar, i, true);
+            }
+            this.g.setCallback(this.a);
+            this.f = i;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void d(boolean z) {
+        e4a e4aVar;
+        Rect rect = this.c;
+        float centerX = rect.centerX();
+        float centerY = rect.centerY();
+        this.d.c(z);
+        if (z && (e4aVar = this.g) != null) {
+            e4aVar.setHotspot(centerX, centerY);
+        }
+        e4a e4aVar2 = this.g;
+        if (e4aVar2 != null) {
+            e4aVar2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
+        }
+        this.a.invalidate();
     }
 }

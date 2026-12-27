@@ -1,102 +1,33 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class fx7 extends Drawable {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final io d;
-    public boolean e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class fx7 extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public fx7(Context context) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new io(new r17(this, (byte) 20), 200L, k93.g, 0);
-        this.a = y50.e(context, R.drawable.filled_sound_on);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(cn.O(1.566f));
-        paint.setColor(-1);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Join join = Paint.Join.ROUND;
-        paint.setStrokeJoin(join);
-        paint2.setStyle(style);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStrokeWidth(cn.O(4.5f));
-        paint2.setColor(-65536);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeJoin(join);
+    static {
+        kce.h(new fx7());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, v28.d4, 31);
-        Drawable drawable = this.a;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float e = this.d.e(this.e);
-        if (e > 0.0f) {
-            float O = cn.O(0.783f);
-            float centerX = (bounds.centerX() - cn.M(9.0f)) + O;
-            float centerY = (bounds.centerY() - cn.M(9.0f)) + O;
-            float M = (cn.M(9.0f) + bounds.centerX()) - O;
-            float M2 = (cn.M(9.0f) + bounds.centerY()) - O;
-            if (this.e) {
-                centerX = cn.V1(M, centerX, e);
-                centerY = cn.V1(M2, centerY, e);
-            } else {
-                M = cn.V1(centerX, M, e);
-                M2 = cn.V1(centerY, M2, e);
-            }
-            float f = M2;
-            float f2 = centerX;
-            float f3 = centerY;
-            float f4 = M;
-            canvas.drawLine(f2, f3, f4, f, this.c);
-            int min = (int) (Math.min(1.0f, e * 10.0f) * 255.0f);
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawLine(f2, f3, f4, f, paint);
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        gx7 gx7Var = (gx7) view;
+        gx7Var.a(lceVar.d, lceVar.A, (urb) lceVar.H);
+        gx7Var.b(lceVar.e, false);
+        boolean z2 = lceVar.f;
+        if (gx7Var.h != z2) {
+            gx7Var.h = z2;
+            gx7Var.J.a(z2);
+            gx7Var.invalidate();
         }
-        canvas.restore();
+        gx7Var.setOnCheckboxClick(lceVar.E);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new gx7(context, krdVar);
     }
 }

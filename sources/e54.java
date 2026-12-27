@@ -1,341 +1,343 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import android.view.MotionEvent;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.widget.TextView;
+import java.util.regex.Pattern;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class e54 extends FrameLayout {
-    public final Paint a;
-    private Path b;
-    public Boolean c;
-    public boolean d;
-    public final SparseArray e;
-    public final ArrayList f;
-    public final zl2 h;
-    public final io n;
-    public ImageReceiver r;
+    public final pj6 a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final n19 e;
+    public final t7 f;
+    public final boolean h;
+    public final hx0 n;
+    public TLRPC.TL_messages_stickerSet r;
     public boolean s;
-    public final io w;
-    public final /* synthetic */ m54 x;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ i54 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e54(m54 m54Var, Context context) {
+    public e54(i54 i54Var, Context context, boolean z) {
         super(context);
-        this.x = m54Var;
-        this.a = new Paint();
-        this.b = new Path();
-        this.c = null;
-        this.e = new SparseArray();
-        this.f = new ArrayList();
-        this.h = new zl2(this);
-        k93 k93Var = k93.h;
-        this.n = new io(this, 0L, 350L, k93Var);
-        this.w = new io(this, 0L, 320L, k93Var);
-    }
-
-    public final void a() {
-        co[] coVarArr;
-        m54 m54Var = this.x;
-        hy hyVar = m54Var.p1;
-        if (hyVar == null) {
-            coVarArr = new co[0];
-        } else {
-            co[] coVarArr2 = new co[hyVar.getChildCount()];
-            for (int i = 0; i < hyVar.getChildCount(); i++) {
-                View childAt = hyVar.getChildAt(i);
-                if (childAt instanceof f54) {
-                    coVarArr2[i] = ((f54) childAt).a;
-                }
-            }
-            coVarArr = coVarArr2;
-        }
-        m54Var.k1 = co.update(3, this, coVarArr, (LongSparseArray<rn>) m54Var.k1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
         float f;
         float f2;
-        SparseArray sparseArray;
-        ArrayList arrayList;
-        zl2 zl2Var;
-        rm2 rm2Var;
-        SparseArray sparseArray2;
-        long j;
-        in inVar;
-        long j2;
-        PorterDuffColorFilter porterDuffColorFilter;
         float f3;
-        float f4;
-        co coVar;
-        PorterDuffColorFilter porterDuffColorFilter2;
-        e54 e54Var = this;
-        m54 m54Var = e54Var.x;
-        rm2 rm2Var2 = m54Var.y1;
-        hy hyVar = m54Var.p1;
-        if (e54Var.d) {
-            int u0 = d7c.u0(d7c.b5, m54Var.K0);
-            Paint paint = e54Var.a;
-            paint.setColor(u0);
-            d7c.m(paint);
-            e54Var.b.reset();
-            float z0 = m54Var.z0();
-            float e = e54Var.n.e(z0 <= ((float) m54Var.b.getPaddingTop()));
-            float f5 = 0.0f;
-            float V1 = cn.V1(z0, 0.0f, e);
-            if (e54Var.r != null) {
-                float M = cn.M(140.0f);
-                float M2 = cn.M(20.0f);
-                if (V1 < M + M2) {
-                    e54Var.s = false;
-                }
-                f = 20.0f;
-                f2 = 2.0f;
-                e54Var.r.setAlpha(e54Var.w.e(e54Var.s));
-                float alpha = e54Var.r.getAlpha();
-                ImageReceiver imageReceiver = e54Var.r;
-                if (alpha > 0.0f) {
-                    float alpha2 = ((imageReceiver.getAlpha() * 0.4f) + 0.6f) * M;
-                    float f6 = alpha2 / 2.0f;
-                    e54Var.r.h0((e54Var.getWidth() / 2.0f) - f6, ((V1 - M2) - (M / 2.0f)) - f6, alpha2, alpha2);
-                    e54Var.r.g(canvas);
-                } else {
-                    imageReceiver.J();
-                    e54Var.r = null;
-                }
+        this.y = i54Var;
+        this.n = new hx0(this, (byte) 4);
+        final byte b = 0;
+        this.s = false;
+        this.w = 0.0f;
+        this.h = z;
+        final byte b2 = 1;
+        if (z) {
+            f = 32.0f;
+        } else {
+            Pattern pattern = i54.O1;
+            float f4 = 8.0f;
+            if (mfe.h(i54Var.a).p()) {
+                f2 = 28.0f;
+                f3 = 16.0f;
             } else {
-                f = 20.0f;
-                f2 = 2.0f;
+                f3 = 16.0f;
+                f2 = 28.0f;
+                n19 n19Var = new n19(an.M(4.0f), i54Var.K0, context, false);
+                this.e = n19Var;
+                n19Var.b(qo6.M0(2131743325, null), new View.OnClickListener(this) { // from class: c54
+                    public final /* synthetic */ e54 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b;
+                        e54 e54Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                i54 i54Var2 = e54Var.y;
+                                i54Var2.J1 = SystemClock.elapsedRealtime();
+                                i54Var2.D0();
+                                break;
+                            case 1:
+                                i54.A0(e54Var.n, e54Var.r, true, null, null);
+                                e54Var.a(true, true);
+                                break;
+                            case 2:
+                                hx0 hx0Var = e54Var.n;
+                                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = e54Var.r;
+                                g24 g24Var = new g24(e54Var, (byte) 7);
+                                Pattern pattern2 = i54.O1;
+                                if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
+                                    q57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, g24Var, true);
+                                }
+                                e54Var.a(false, true);
+                                break;
+                            default:
+                                e54Var.f.U(null, null);
+                                break;
+                        }
+                    }
+                }, false);
+                n19Var.setIcon(R.raw.unlock_icon);
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) n19Var.getIconView().getLayoutParams();
+                marginLayoutParams.leftMargin = an.M(1.0f);
+                marginLayoutParams.topMargin = an.M(1.0f);
+                int M = an.M(20.0f);
+                marginLayoutParams.height = M;
+                marginLayoutParams.width = M;
+                ((ViewGroup.MarginLayoutParams) n19Var.getTextView().getLayoutParams()).leftMargin = an.M(3.0f);
+                n19Var.getChildAt(0).setPadding(an.M(8.0f), 0, an.M(8.0f), 0);
+                addView(n19Var, tzg.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+                n19Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(an.M(28.0f), TLObject.FLAG_30));
+                f4 = (an.M(16.0f) + n19Var.getMeasuredWidth()) / an.p;
             }
-            float f7 = 1.0f;
-            float M3 = cn.M((1.0f - e) * 14.0f);
-            RectF rectF = cn.P;
-            rectF.set(e54Var.getPaddingLeft(), V1, e54Var.getWidth() - e54Var.getPaddingRight(), e54Var.getBottom() + M3);
-            e54Var.b.addRoundRect(rectF, M3, M3, Path.Direction.CW);
-            canvas.drawPath(e54Var.b, paint);
-            boolean z = e > 0.5f;
-            Boolean bool = e54Var.c;
-            if (bool == null || z != bool.booleanValue()) {
-                e54Var.c = Boolean.valueOf(z);
-                m54Var.F0(z);
+            float f5 = f4;
+            TextView textView = new TextView(context);
+            this.c = textView;
+            textView.setTypeface(an.o());
+            qsd.X(textView, ord.Bi, i54Var.K0);
+            int i = ord.xi;
+            e4a e = grd.e(ord.u0(i, i54Var.K0), 14.0f);
+            msd M2 = qsd.M(i);
+            msd e2 = qsd.e(i);
+            krd krdVar = i54Var.K0;
+            textView.setBackground(e);
+            qsd.j(textView, e, M2, e2, krdVar);
+            textView.setText(qo6.M0(2131754479, null));
+            textView.setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
+            textView.setGravity(17);
+            textView.setOnClickListener(new View.OnClickListener(this) { // from class: c54
+                public final /* synthetic */ e54 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b3 = b2;
+                    e54 e54Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            i54 i54Var2 = e54Var.y;
+                            i54Var2.J1 = SystemClock.elapsedRealtime();
+                            i54Var2.D0();
+                            break;
+                        case 1:
+                            i54.A0(e54Var.n, e54Var.r, true, null, null);
+                            e54Var.a(true, true);
+                            break;
+                        case 2:
+                            hx0 hx0Var = e54Var.n;
+                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = e54Var.r;
+                            g24 g24Var = new g24(e54Var, (byte) 7);
+                            Pattern pattern2 = i54.O1;
+                            if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
+                                q57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, g24Var, true);
+                            }
+                            e54Var.a(false, true);
+                            break;
+                        default:
+                            e54Var.f.U(null, null);
+                            break;
+                    }
+                }
+            });
+            addView(textView, tzg.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(an.M(f2), TLObject.FLAG_30));
+            float max = Math.max(f5, (an.M(f3) + textView.getMeasuredWidth()) / an.p);
+            TextView textView2 = new TextView(context);
+            this.d = textView2;
+            textView2.setTypeface(an.o());
+            qsd.X(textView2, i, i54Var.K0);
+            e4a W = ord.W(ord.u0(i, i54Var.K0) & 268435455, 4, 4);
+            msd g = qsd.g(i, 15);
+            krd krdVar2 = i54Var.K0;
+            textView2.setBackground(W);
+            qsd.j(textView2, W, null, g, krdVar2);
+            textView2.setText(qo6.M0(2131744308, null));
+            textView2.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
+            textView2.setGravity(17);
+            final byte b3 = 2;
+            textView2.setOnClickListener(new View.OnClickListener(this) { // from class: c54
+                public final /* synthetic */ e54 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b32 = b3;
+                    e54 e54Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            i54 i54Var2 = e54Var.y;
+                            i54Var2.J1 = SystemClock.elapsedRealtime();
+                            i54Var2.D0();
+                            break;
+                        case 1:
+                            i54.A0(e54Var.n, e54Var.r, true, null, null);
+                            e54Var.a(true, true);
+                            break;
+                        case 2:
+                            hx0 hx0Var = e54Var.n;
+                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = e54Var.r;
+                            g24 g24Var = new g24(e54Var, (byte) 7);
+                            Pattern pattern2 = i54.O1;
+                            if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
+                                q57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, g24Var, true);
+                            }
+                            e54Var.a(false, true);
+                            break;
+                        default:
+                            e54Var.f.U(null, null);
+                            break;
+                    }
+                }
+            });
+            textView2.setClickable(false);
+            addView(textView2, tzg.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            textView2.setScaleX(0.0f);
+            textView2.setScaleY(0.0f);
+            textView2.setAlpha(0.0f);
+            textView2.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(an.M(f2), TLObject.FLAG_30));
+            f = Math.max(max, (an.M(f3) + textView2.getMeasuredWidth()) / an.p);
+        }
+        float f6 = f;
+        Pattern pattern2 = i54.O1;
+        pj6 pj6Var = new pj6(context, i54Var.K0);
+        this.a = pj6Var;
+        pj6Var.setPadding(an.M(2.0f), 0, an.M(2.0f), 0);
+        pj6Var.setTypeface(an.o());
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        pj6Var.setEllipsize(truncateAt);
+        pj6Var.setSingleLine(true);
+        pj6Var.setLines(1);
+        qsd.G(pj6Var, ord.D6, i54Var.K0);
+        qsd.X(pj6Var, ord.d5, i54Var.K0);
+        if (!z) {
+            pj6Var.setTextSize(1, 17.0f);
+            addView(pj6Var, tzg.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
+            TextView textView3 = new TextView(context);
+            this.b = textView3;
+            textView3.setTextSize(1, 13.0f);
+            qsd.X(textView3, ord.k5, i54Var.K0);
+            textView3.setEllipsize(truncateAt);
+            textView3.setSingleLine(true);
+            textView3.setLines(1);
+            addView(textView3, tzg.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
+            return;
+        }
+        pj6Var.setTextSize(1, 20.0f);
+        addView(pj6Var, tzg.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
+        t7 t7Var = new t7(context, null, 0, ord.u0(ord.sj, i54Var.K0), false, i54Var.K0);
+        this.f = t7Var;
+        t7Var.setLongClickEnabled(false);
+        t7Var.setSubMenuOpenSide(2);
+        t7Var.setIcon(R.drawable.ic_ab_other);
+        int i2 = ord.wj;
+        e4a d0 = ord.d0(ord.u0(i2, i54Var.K0), 1, -1);
+        msd M3 = qsd.M(i2);
+        krd krdVar3 = i54Var.K0;
+        t7Var.setBackground(d0);
+        qsd.j(t7Var, d0, null, M3, krdVar3);
+        addView(t7Var, tzg.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (i54Var.v0 / an.p), 0.0f));
+        t7Var.e(1, R.drawable.msg_share, qo6.M0(2131744299, null));
+        t7Var.e(2, R.drawable.msg_link, qo6.M0(2131751685, null));
+        final byte b4 = 3;
+        t7Var.setOnClickListener(new View.OnClickListener(this) { // from class: c54
+            public final /* synthetic */ e54 b;
+
+            {
+                this.b = this;
             }
-            d7c.q0.setColor(d7c.u0(d7c.rj, m54Var.K0));
-            d7c.q0.setAlpha((int) (igf.a(V1 / cn.M(f), 0.0f, 1.0f) * d7c.q0.getAlpha()));
-            int M4 = cn.M(36.0f);
-            float M5 = V1 + cn.M(10.0f);
-            rectF.set((e54Var.getMeasuredWidth() - M4) / 2, M5, (e54Var.getMeasuredWidth() + M4) / 2, cn.M(4.0f) + M5);
-            canvas.drawRoundRect(rectF, cn.M(f2), cn.M(f2), d7c.q0);
-            m54Var.r1.setVisibility((hyVar.canScrollVertically(1) || m54Var.u1.getVisibility() == 0) ? 0 : 4);
-            if (hyVar != null) {
-                canvas.save();
-                canvas.translate(hyVar.getLeft(), hyVar.getY() + 0.0f);
-                canvas.clipRect(0, 0, hyVar.getWidth(), hyVar.getHeight());
-                float f8 = 255.0f;
-                canvas.saveLayerAlpha(0.0f, 0.0f, hyVar.getWidth(), hyVar.getHeight(), (int) (hyVar.getAlpha() * 255.0f), 31);
-                int i = 0;
-                while (true) {
-                    sparseArray = e54Var.e;
-                    int size = sparseArray.size();
-                    arrayList = e54Var.f;
-                    if (i >= size) {
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b4;
+                e54 e54Var = this.b;
+                switch (b32) {
+                    case 0:
+                        i54 i54Var2 = e54Var.y;
+                        i54Var2.J1 = SystemClock.elapsedRealtime();
+                        i54Var2.D0();
                         break;
-                    }
-                    ArrayList arrayList2 = (ArrayList) sparseArray.valueAt(i);
-                    arrayList2.clear();
-                    arrayList.add(arrayList2);
-                    i++;
-                }
-                sparseArray.clear();
-                int i2 = 0;
-                while (i2 < hyVar.getChildCount()) {
-                    View childAt = hyVar.getChildAt(i2);
-                    if (childAt instanceof f54) {
-                        f54 f54Var = (f54) childAt;
-                        if (f54Var.isPressed()) {
-                            float f9 = f54Var.c;
-                            if (f9 != f7) {
-                                f54Var.c = Utilities.i(f9 + 0.16f, f7, f5);
-                                f54Var.invalidate();
-                            }
-                        }
-                        if (m54Var.k1 == null || (coVar = f54Var.a) == null) {
-                            f3 = f7;
-                        } else {
-                            f3 = f7;
-                            rn rnVar = (rn) m54Var.k1.get(coVar.getDocumentId());
-                            if (rnVar != null) {
-                                int u02 = d7c.u0(d7c.A6, m54Var.K0);
-                                if (u02 != m54Var.N1 || (porterDuffColorFilter2 = m54Var.M1) == null) {
-                                    m54Var.N1 = u02;
-                                    f4 = f8;
-                                    porterDuffColorFilter2 = new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN);
-                                    m54Var.M1 = porterDuffColorFilter2;
-                                } else {
-                                    f4 = f8;
-                                }
-                                rnVar.setColorFilter(porterDuffColorFilter2);
-                                ArrayList arrayList3 = (ArrayList) sparseArray.get(childAt.getTop());
-                                if (arrayList3 == null) {
-                                    arrayList3 = !arrayList.isEmpty() ? (ArrayList) pl4.n(1, arrayList) : new ArrayList();
-                                    sparseArray.put(childAt.getTop(), arrayList3);
-                                }
-                                arrayList3.add(f54Var);
-                            }
-                        }
-                        f4 = f8;
-                    } else {
-                        f3 = f7;
-                        f4 = f8;
-                        canvas.save();
-                        canvas.translate(childAt.getLeft(), childAt.getTop());
-                        childAt.draw(canvas);
-                        canvas.restore();
-                    }
-                    i2++;
-                    f7 = f3;
-                    f8 = f4;
-                    f5 = 0.0f;
-                }
-                float f10 = f7;
-                float f11 = f8;
-                long currentTimeMillis = System.currentTimeMillis();
-                int i3 = 0;
-                while (true) {
-                    int size2 = sparseArray.size();
-                    zl2Var = e54Var.h;
-                    if (i3 >= size2) {
+                    case 1:
+                        i54.A0(e54Var.n, e54Var.r, true, null, null);
+                        e54Var.a(true, true);
                         break;
-                    }
-                    ArrayList arrayList4 = (ArrayList) sparseArray.valueAt(i3);
-                    View view = (View) arrayList4.get(0);
-                    zl2Var.b = arrayList4;
-                    canvas.save();
-                    canvas.translate(0.0f, view.getY() + view.getPaddingTop());
-                    m54 m54Var2 = ((e54) zl2Var.c).x;
-                    if (((ArrayList) zl2Var.b) != null) {
-                        int i4 = 0;
-                        while (i4 < ((ArrayList) zl2Var.b).size()) {
-                            f54 f54Var2 = (f54) ((ArrayList) zl2Var.b).get(i4);
-                            co coVar2 = f54Var2.a;
-                            if (coVar2 == null) {
-                                sparseArray2 = sparseArray;
-                                j = currentTimeMillis;
-                                rm2Var = rm2Var2;
-                            } else {
-                                rm2Var = rm2Var2;
-                                rn rnVar2 = (rn) m54Var2.k1.get(coVar2.getDocumentId());
-                                if (rnVar2 == null || (inVar = rnVar2.k) == null) {
-                                    sparseArray2 = sparseArray;
-                                    j = currentTimeMillis;
-                                } else {
-                                    if (rnVar2.g == 8) {
-                                        sparseArray2 = sparseArray;
-                                        j = currentTimeMillis;
-                                        j2 = 0;
-                                    } else {
-                                        sparseArray2 = sparseArray;
-                                        j = currentTimeMillis;
-                                        j2 = j;
-                                    }
-                                    if (inVar.x() != null) {
-                                        rnVar2.k.x().R(j2);
-                                    }
-                                    if (rnVar2.k.l() != null) {
-                                        rnVar2.k.l().D(j2);
-                                    }
-                                    int u03 = d7c.u0(d7c.A6, m54Var2.K0);
-                                    if (u03 != m54Var2.N1 || (porterDuffColorFilter = m54Var2.M1) == null) {
-                                        m54Var2.N1 = u03;
-                                        porterDuffColorFilter = new PorterDuffColorFilter(u03, PorterDuff.Mode.SRC_IN);
-                                        m54Var2.M1 = porterDuffColorFilter;
-                                    }
-                                    rnVar2.setColorFilter(porterDuffColorFilter);
-                                    rnVar2.setAlpha((int) (f54Var2.getAlpha() * f11));
-                                    float width = ((f54Var2.getWidth() - f54Var2.getPaddingLeft()) - f54Var2.getPaddingRight()) / f2;
-                                    float height = ((f54Var2.getHeight() - f54Var2.getPaddingTop()) - f54Var2.getPaddingBottom()) / f2;
-                                    float right = (f54Var2.getRight() + f54Var2.getLeft()) / f2;
-                                    float paddingTop = f54Var2.getPaddingTop() + height;
-                                    float f12 = f54Var2.c;
-                                    float f13 = f12 != 0.0f ? (((f10 - f12) * 0.2f) + 0.8f) * f10 : f10;
-                                    rnVar2.setBounds((int) (right - ((f54Var2.getScaleX() * width) * f13)), (int) (paddingTop - ((f54Var2.getScaleY() * height) * f13)), (int) ((f54Var2.getScaleX() * width * f13) + right), (int) ((f54Var2.getScaleY() * height * f13) + paddingTop));
-                                    rnVar2.draw(canvas);
-                                }
-                            }
-                            i4++;
-                            sparseArray = sparseArray2;
-                            rm2Var2 = rm2Var;
-                            currentTimeMillis = j;
+                    case 2:
+                        hx0 hx0Var = e54Var.n;
+                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = e54Var.r;
+                        g24 g24Var = new g24(e54Var, (byte) 7);
+                        Pattern pattern22 = i54.O1;
+                        if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
+                            q57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, g24Var, true);
                         }
-                    }
-                    canvas.restore();
-                    i3++;
-                    e54Var = this;
-                    sparseArray = sparseArray;
-                    rm2Var2 = rm2Var2;
-                    currentTimeMillis = currentTimeMillis;
-                }
-                rm2 rm2Var3 = rm2Var2;
-                zl2Var.b = null;
-                canvas.restore();
-                canvas.restore();
-                if (hyVar.getAlpha() < f10) {
-                    int width2 = getWidth() / 2;
-                    int height2 = (getHeight() + ((int) M5)) / 2;
-                    int M6 = cn.M(16.0f);
-                    rm2Var3.setAlpha((int) ((f10 - hyVar.getAlpha()) * f11));
-                    rm2Var3.setBounds(width2 - M6, height2 - M6, width2 + M6, height2 + M6);
-                    rm2Var3.draw(canvas);
-                    invalidate();
+                        e54Var.a(false, true);
+                        break;
+                    default:
+                        e54Var.f.U(null, null);
+                        break;
                 }
             }
-            super.dispatchDraw(canvas);
-        }
+        });
+        t7Var.setDelegate(new ux3(i54Var, (byte) 5));
+        t7Var.setContentDescription(qo6.M0(2131754834, null));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            m54 m54Var = this.x;
-            if (y < m54Var.z0() - cn.M(6.0f)) {
-                m54Var.dismiss();
+    public final void a(boolean z, boolean z2) {
+        TextView textView;
+        if (this.s != z) {
+            this.s = z;
+            ValueAnimator valueAnimator = this.x;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.x = null;
             }
+            TextView textView2 = this.c;
+            if (textView2 == null || (textView = this.d) == null) {
+                return;
+            }
+            textView2.setClickable(!z);
+            textView.setClickable(z);
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new vu1(this, (byte) 25));
+                this.x.setInterpolator(d93.h);
+                this.x.setDuration(250L);
+                this.x.start();
+                return;
+            }
+            this.w = z ? 1.0f : 0.0f;
+            textView2.setScaleX(z ? 0.0f : 1.0f);
+            textView2.setScaleY(z ? 0.0f : 1.0f);
+            textView2.setAlpha(z ? 0.0f : 1.0f);
+            textView.setScaleX(z ? 1.0f : 0.0f);
+            textView.setScaleY(z ? 1.0f : 0.0f);
+            textView.setAlpha(z ? 1.0f : 0.0f);
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d = true;
-        ImageReceiver imageReceiver = this.r;
-        if (imageReceiver != null) {
-            imageReceiver.H();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d = false;
-        co.release(this, (LongSparseArray<rn>) this.x.k1);
-        ImageReceiver imageReceiver = this.r;
-        if (imageReceiver != null) {
-            imageReceiver.J();
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.h ? 42.0f : 56.0f), TLObject.FLAG_30));
     }
 }

@@ -1,43 +1,32 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class akc {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public xg8 b;
-    public final ScheduledThreadPoolExecutor c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class akc extends yjc {
+    public long amount;
+    public String nft_address;
+    public byte[] payload;
 
-    public akc(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "fragment.assignUsernameResultWallet";
     }
 
-    public final synchronized ohc a() {
-        ohc ohcVar;
-        String U = this.b.U();
-        Pattern pattern = ohc.d;
-        ohcVar = null;
-        if (!TextUtils.isEmpty(U)) {
-            String[] split = U.split("!", -1);
-            if (split.length == 2) {
-                ohcVar = new ohc(split[0], split[1]);
-            }
-        }
-        return ohcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.nft_address = inputSerializedData.readString(z);
+        this.payload = inputSerializedData.readByteArray(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
-    public final synchronized void b() {
-        this.b = xg8.C(this.a, this.c);
-    }
-
-    public final synchronized void c(ohc ohcVar) {
-        this.b.Y(ohcVar.c);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-150084943);
+        outputSerializedData.writeString(this.nft_address);
+        outputSerializedData.writeByteArray(this.payload);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

@@ -1,34 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class z64 extends zq {
-    public final /* synthetic */ n94 c;
+public final class z64 extends poe {
+    public final /* synthetic */ j94 A0;
 
-    public z64(n94 n94Var) {
-        this.c = n94Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z64(j94 j94Var, Context context) {
+        super(context);
+        this.A0 = j94Var;
     }
 
-    @Override // zq
-    public final int i(int i) {
-        n94 n94Var = this.c;
-        i94 i94Var = n94Var.D0;
-        zn9 adapter = n94Var.H0.getAdapter();
-        f94 f94Var = n94Var.C0;
-        if (adapter != f94Var) {
-            if (i == i94Var.y || !(i94Var.r.get(i) == null || (i94Var.r.get(i) instanceof TLRPC.Document))) {
-                return f94Var.d;
+    @Override // poe, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.A0.f) {
+            return false;
+        }
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+        }
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
+        }
+    }
+
+    @Override // poe
+    public final void x(int i, boolean z) {
+        j94 j94Var = this.A0;
+        p74 p74Var = j94Var.M;
+        j94Var.Q(i == 1);
+        if (i != getCurrentItem()) {
+            super.x(i, z);
+            return;
+        }
+        if (i != 0) {
+            if (i == 1) {
+                j94Var.l0.E0(0);
+                return;
+            } else {
+                j94Var.H0.E0(1);
+                return;
             }
-            return 1;
         }
-        if (i == 0) {
-            return f94Var.d;
+        j94Var.U0[1] = 0;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(p74Var, (Property<p74, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(d93.h);
+        ofFloat.start();
+        j94Var.D(1, 0);
+        if (p74Var != null) {
+            p74Var.j(0, true);
         }
-        if (i == f94Var.s || !(f94Var.h.get(i) == null || (f94Var.h.get(i) instanceof TLRPC.Document))) {
-            return f94Var.d;
-        }
-        return 1;
     }
 }

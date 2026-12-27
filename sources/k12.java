@@ -1,92 +1,53 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class k12 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ ChatActivityEnterView f;
+public final /* synthetic */ class k12 implements bl, ve {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public k12(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
-        this.f = chatActivityEnterView;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public /* synthetic */ k12(n12 n12Var, View view, Object obj, String str, Object obj2, t17 t17Var, boolean z) {
+        this.c = n12Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = t17Var;
+        this.b = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        float f;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        boolean z = this.a;
-        if (z) {
-            float f2 = ChatActivityEnterView.s9;
-            chatActivityEnterView.j0();
-        }
-        qpa qpaVar = chatActivityEnterView.t0;
-        if (qpaVar != null) {
-            qpaVar.setVisibility(z ? 0 : 8);
-            chatActivityEnterView.t0.setAlpha(this.d);
-            chatActivityEnterView.t0.setTranslationX(this.e);
-            f = chatActivityEnterView.t0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.U0.setTranslationX(f);
-        chatActivityEnterView.K = f;
-        chatActivityEnterView.I2();
-        chatActivityEnterView.requestLayout();
+    @Override // bl
+    public final void D(int i, int i2, boolean z) {
+        ((n12) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (t17) this.h, this.b);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        if (this.a) {
-            return;
-        }
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        qpa qpaVar = chatActivityEnterView.t0;
-        if (qpaVar != null) {
-            qpaVar.setVisibility(8);
-        }
-        chatActivityEnterView.U0.setTranslationX(0.0f);
-        chatActivityEnterView.K = 0.0f;
-        chatActivityEnterView.I2();
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        hk2 hk2Var = (hk2) this.c;
+        TLRPC.User user = (TLRPC.User) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        hk2Var.getClass();
+        hk2Var.F0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, hk2Var.h1 == 1 ? 0 : 1, false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        float f;
-        boolean z = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        if (z) {
-            float f2 = ChatActivityEnterView.s9;
-            chatActivityEnterView.j0();
-            chatActivityEnterView.t0.setVisibility(0);
-        }
-        qpa qpaVar = chatActivityEnterView.t0;
-        if (qpaVar != null) {
-            qpaVar.setAlpha(this.b);
-            chatActivityEnterView.t0.setTranslationX(this.c);
-            f = chatActivityEnterView.t0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.U0.setTranslationX(f);
-        chatActivityEnterView.K = f;
-        chatActivityEnterView.I2();
-        cs0 cs0Var = chatActivityEnterView.p0;
-        if (cs0Var == null || cs0Var.getTag() != null) {
-            return;
-        }
-        chatActivityEnterView.F0.clear();
+    public /* synthetic */ k12(hk2 hk2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = hk2Var;
+        this.d = user;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

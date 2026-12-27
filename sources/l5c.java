@@ -1,52 +1,31 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public class l5c extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class l5c extends TLObject {
+    public TL_stories.MediaAreaCoordinates coordinates;
+    public String nft_address;
 
-    private l5c() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputWalletCardSticker";
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        ArrayList arrayList = d;
-        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.coordinates = TL_stories.MediaAreaCoordinates.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.nft_address = inputSerializedData.readString(z);
     }
 
-    @Override // android.graphics.Path
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
-        }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
-    }
-
-    public /* synthetic */ l5c(int i) {
-        this();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1474250151);
+        this.coordinates.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.nft_address);
     }
 }

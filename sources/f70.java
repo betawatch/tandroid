@@ -1,53 +1,141 @@
 // default package
 
-import android.content.res.Resources;
+import android.media.AudioTrack;
 import android.os.Build;
-import android.util.Base64;
-import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
-import j$.util.Objects;
-import java.util.concurrent.Executors;
+import android.os.SystemClock;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f70 implements oyb {
-    public final /* synthetic */ byte a;
+public final class f70 {
+    public boolean A;
+    public long B;
+    public final kb5 a;
+    public final y0c b;
+    public final long[] c;
+    public final AudioTrack d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final t60 h;
+    public float i;
+    public long j;
+    public long k;
+    public long l;
+    public Method m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
+    public long r;
+    public int s;
+    public int t;
+    public long u;
+    public long v;
+    public long w;
+    public long x;
+    public long y;
+    public long z;
 
-    public /* synthetic */ f70(byte b) {
-        this.a = b;
+    public f70(kb5 kb5Var, y0c y0cVar, AudioTrack audioTrack, int i, int i2, int i3) {
+        this.a = kb5Var;
+        this.b = y0cVar;
+        this.d = audioTrack;
+        try {
+            this.m = AudioTrack.class.getMethod("getLatency", null);
+        } catch (NoSuchMethodException unused) {
+        }
+        this.c = new long[10];
+        this.z = -9223372036854775807L;
+        this.y = -9223372036854775807L;
+        this.h = new t60(audioTrack, kb5Var);
+        int sampleRate = audioTrack.getSampleRate();
+        this.e = sampleRate;
+        boolean P = ghe.P(i);
+        this.g = P;
+        this.f = P ? ghe.e0(sampleRate, i3 / i2) : -9223372036854775807L;
+        this.q = 0L;
+        this.r = 0L;
+        this.A = false;
+        this.B = 0L;
+        this.u = -9223372036854775807L;
+        this.v = -9223372036854775807L;
+        this.o = 0L;
+        this.n = 0L;
+        this.i = 1.0f;
+        this.j = -9223372036854775807L;
     }
 
-    /* JADX WARN: Unreachable blocks removed: 2, instructions: 4 */
-    @Override // oyb
-    public final Object get() {
-        switch (this.a) {
-            case 0:
-                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(swc.L("persist.audio.compressed_offload_implicit_aac"), "false"));
-            case 1:
-                return ghf.a(Executors.newSingleThreadExecutor());
-            case 2:
-                byte[] bArr = new byte[12];
-                hi3.i.nextBytes(bArr);
-                return Base64.encodeToString(bArr, 10);
-            case 3:
-                return new wh3(new xh0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, eq9.h);
-            case 4:
-                String L = swc.L("ro.vendor.api_level");
-                if (L == null) {
-                    L = "";
-                }
-                return hdf.g(L);
-            case 5:
-                Resources system = Resources.getSystem();
-                int i = system.getDisplayMetrics().widthPixels;
-                try {
-                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
-                } catch (Resources.NotFoundException unused) {
-                }
-                return Integer.valueOf(i);
-            case 6:
-                return DefaultVideoFrameProcessor$Factory$Builder.class;
-            default:
-                throw new IllegalStateException();
+    public final long a() {
+        if (this.u != -9223372036854775807L) {
+            return Math.min(this.x, c());
         }
+        this.b.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.p >= 5) {
+            int playState = this.d.getPlayState();
+            if (playState != 1) {
+                long playbackHeadPosition = r4.getPlaybackHeadPosition() & 4294967295L;
+                if (Build.VERSION.SDK_INT <= 29) {
+                    if (playbackHeadPosition != 0 || this.q <= 0 || playState != 3) {
+                        this.v = -9223372036854775807L;
+                    } else if (this.v == -9223372036854775807L) {
+                        this.v = elapsedRealtime;
+                    }
+                }
+                long j = this.q;
+                if (j > playbackHeadPosition) {
+                    if (this.A) {
+                        this.B += j;
+                        this.A = false;
+                    } else {
+                        this.r++;
+                    }
+                }
+                this.q = playbackHeadPosition;
+            }
+            this.p = elapsedRealtime;
+        }
+        return this.q + this.B + (this.r << 32);
+    }
+
+    public final long b(long j) {
+        int i = this.t;
+        int i2 = this.e;
+        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? ghe.e0(i2, c()) : ghe.e0(i2, a()) : ghe.F(j + this.k, this.i)) - this.n);
+        return this.u != -9223372036854775807L ? Math.min(ghe.e0(i2, this.x), max) : max;
+    }
+
+    public final long c() {
+        if (this.d.getPlayState() == 2) {
+            return this.w;
+        }
+        this.b.getClass();
+        return this.w + ghe.s(this.e, ghe.F(ghe.X(SystemClock.elapsedRealtime()) - this.u, this.i));
+    }
+
+    public final void d(long j) {
+        long j2 = this.j;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return;
+        }
+        long J = ghe.J(j - j2, this.i);
+        this.b.getClass();
+        long currentTimeMillis = System.currentTimeMillis() - ghe.n0(J);
+        this.j = -9223372036854775807L;
+        el6 el6Var = ((c70) this.a.a).i;
+        el6Var.getClass();
+        if (Thread.currentThread() == el6Var.b) {
+            el6Var.e(-1, new y60((byte) 0, currentTimeMillis));
+        }
+    }
+
+    public final void e() {
+        this.k = 0L;
+        this.t = 0;
+        this.s = 0;
+        this.l = 0L;
+        this.y = -9223372036854775807L;
+        this.z = -9223372036854775807L;
     }
 }

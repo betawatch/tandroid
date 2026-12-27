@@ -1,13 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class r21 {
-    public final String a;
-    public final int b;
+import j$.util.function.BiFunction$-CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-    public r21(String str, int i) {
-        this.a = str;
-        this.b = Math.max(0, i);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r21 implements BiFunction {
+    public final /* synthetic */ byte a;
+
+    public final /* synthetic */ BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.BiFunction
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+        }
     }
 }

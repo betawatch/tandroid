@@ -1,92 +1,107 @@
 // default package
 
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class y4b implements rf4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public int d;
-    public byte e;
-    public tf4 f;
-    public llc g;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class y4b extends View {
+    public final ImageReceiver a;
+    public final je0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public y4b(int i, int i2, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
+    public y4b(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new je0((krd) null);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        imageReceiver.p0(an.M(28.0f));
+        paint.setStrokeWidth(an.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // rf4
-    public final int b(sf4 sf4Var, u41 u41Var) {
-        byte b = this.e;
-        if (b != 1) {
-            if (b == 2) {
-                return -1;
-            }
-            qac.e();
-            return 0;
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        llc llcVar = this.g;
-        llcVar.getClass();
-        int f = llcVar.f(sf4Var, 1024, true);
-        if (f != -1) {
-            this.d += f;
-            return 0;
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            invalidate();
+            return;
         }
-        this.e = (byte) 2;
-        this.g.a(0L, 1, this.d, 0, null);
-        this.d = 0;
-        return 0;
+        ValueAnimator duration = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f).setDuration(200L);
+        duration.setInterpolator(d93.f);
+        duration.addUpdateListener(new fga(this, (byte) 14));
+        duration.addListener(new e59((Object) this, (byte) 28));
+        duration.start();
+        this.f = duration;
     }
 
-    @Override // rf4
-    public final boolean c(sf4 sf4Var) {
-        int i = this.b;
-        int i2 = this.a;
-        tjf.q((i2 == -1 || i == -1) ? false : true);
-        yd8 yd8Var = new yd8(i);
-        ((vg3) sf4Var).h(yd8Var.a, 0, i, false);
-        return yd8Var.H() == i2;
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.d == 1.0f;
     }
 
-    @Override // rf4
-    public final void d(long j, long j2) {
-        if (j == 0 || this.e == 1) {
-            this.e = (byte) 1;
-            this.d = 0;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int v0 = ord.v0(null, ord.g5, false);
+        Paint paint = this.c;
+        paint.setColor(v0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = an.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (this.e) {
+            return;
         }
+        float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+        float f2 = 2.0f * strokeWidth2;
+        float width = getWidth() - f2;
+        float height = getHeight() - f2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(strokeWidth2, strokeWidth2, width, height);
+        imageReceiver.g(canvas);
     }
 
-    @Override // rf4
-    public final List e() {
-        zv4 zv4Var = x06.b;
-        return zp9.e;
+    public void setAvatar(TLObject tLObject) {
+        je0 je0Var = this.b;
+        je0Var.k(tLObject);
+        this.a.T(tLObject, je0Var, null);
     }
 
-    @Override // rf4
-    public final void f(tf4 tf4Var) {
-        this.f = tf4Var;
-        llc m1 = tf4Var.m1(1024, 4);
-        this.g = m1;
-        fx4 fx4Var = new fx4();
-        String str = this.c;
-        fx4Var.r = lt7.n(str);
-        fx4Var.s = lt7.n(str);
-        bxb.t(fx4Var, m1);
-        this.f.Z();
-        this.f.z1(new a5b());
-        this.e = (byte) 1;
-    }
-
-    @Override // rf4
-    public final rf4 a() {
-        return this;
-    }
-
-    @Override // rf4
-    public final void release() {
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

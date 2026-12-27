@@ -1,10 +1,21 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class xta {
+    public final x50 a;
+    public final a30 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class xta {
-    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
+    public xta(long j, x50 x50Var, a30 a30Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = x50Var;
+        this.b = a30Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
+    }
 }

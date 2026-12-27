@@ -1,114 +1,37 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class um1 extends rga {
-    public final y31 g;
-    public final /* synthetic */ AtomicReferenceArray h;
+public final class um1 extends zx5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final zx5[] f;
 
-    public um1(long j, um1 um1Var, y31 y31Var, int i) {
-        super(j, um1Var, i);
-        this.g = y31Var;
-        this.h = new AtomicReferenceArray(a41.b << 1);
+    public um1(String str, boolean z, boolean z2, String[] strArr, zx5[] zx5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = zx5VarArr;
     }
 
-    @Override // rga
-    public final int g() {
-        return a41.b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
-    
-        n(r5, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
-    
-        if (r0 == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
-    
-        r2.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
-    
-        return;
-     */
-    @Override // rga
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(int i, i23 i23Var) {
-        int i2 = a41.b;
-        boolean z = i >= i2;
-        if (z) {
-            i -= i2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.h.get(i << 1);
-        while (true) {
-            Object l = l(i);
-            boolean z2 = l instanceof pad;
-            y31 y31Var = this.g;
-            if (z2 || (l instanceof qad)) {
-                if (k(i, l, z ? a41.j : a41.k)) {
-                    n(i, null);
-                    m(i, !z);
-                    if (z) {
-                        y31Var.getClass();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (l == a41.j || l == a41.k) {
-                    break;
-                }
-                if (l != a41.g && l != a41.f) {
-                    if (l == a41.i || l == a41.d || l == a41.l) {
-                        return;
-                    }
-                    bf5.j(l, "unexpected state: ");
-                    return;
-                }
-            }
+        if (obj == null || um1.class != obj.getClass()) {
+            return false;
         }
+        um1 um1Var = (um1) obj;
+        return this.c == um1Var.c && this.d == um1Var.d && this.b.equals(um1Var.b) && Arrays.equals(this.e, um1Var.e) && Arrays.equals(this.f, um1Var.f);
     }
 
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            y31 y31Var = this.g;
-            y31Var.getClass();
-            y31Var.F((this.d * a41.b) + i);
-        }
-        i();
-    }
-
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
-    }
-
-    public final void o(int i, a36 a36Var) {
-        this.h.set((i << 1) + 1, a36Var);
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

@@ -1,51 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nhc extends FrameLayout implements w6c {
-    public boolean a;
-    public yg0 b;
-    public TextView c;
-    public TextView d;
+public final class nhc extends lhc {
+    public TLRPC.Document document;
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.W8));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.savedRingtoneConverted";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(cn.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, d7c.h0);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        yg0 yg0Var = this.b;
-        if (yg0Var != null) {
-            try {
-                if (yg0Var.getImageReceiver() == null || !(yg0Var.getImageReceiver().s() instanceof mx4)) {
-                    return;
-                }
-                ((mx4) yg0Var.getImageReceiver().s()).a(d7c.v0(null, d7c.W8, false));
-                yg0Var.invalidate();
-            } catch (Exception e) {
-                rk4.g(e, true);
-            }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(523271863);
+        this.document.serializeToStream(outputSerializedData);
     }
 }

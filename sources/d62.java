@@ -1,29 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d62 implements j62 {
+public final /* synthetic */ class d62 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e03 b;
+    public final /* synthetic */ f62 b;
 
-    public /* synthetic */ d62(e03 e03Var, byte b) {
+    public /* synthetic */ d62(f62 f62Var, byte b) {
         this.a = b;
-        this.b = e03Var;
+        this.b = f62Var;
     }
 
-    @Override // j62
-    public final String run() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        e03 e03Var = this.b;
+        f62 f62Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = e03Var.e;
-                return !arrayList.isEmpty() ? an8.g().f((String) arrayList.get(0)) : "";
+                if (f62Var.f != null) {
+                    f62Var.w = ayb.k(new StringBuilder("+"), f62Var.f.phone, wn8.g());
+                    f62Var.s = f62Var.f;
+                    an.h3(new d62(f62Var, (byte) 1));
+                    break;
+                }
+                break;
             default:
-                ArrayList arrayList2 = e03Var.e;
-                return !arrayList2.isEmpty() ? an8.g().f((String) arrayList2.get(0)) : "";
+                f62Var.c.l(f62Var.w, false);
+                break;
         }
     }
 }

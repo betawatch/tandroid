@@ -1,42 +1,35 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zsd implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jud b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zsd extends vb5 {
-    @Override // dj0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public /* synthetic */ zsd(jud judVar, byte b) {
+        this.a = b;
+        this.b = judVar;
+    }
+
+    @Override // qhe
+    public final void a(Object obj) {
+        byte b = this.a;
+        jud judVar = this.b;
+        switch (b) {
+            case 0:
+                judVar.s1 = ((Float) obj).floatValue();
+                judVar.C0.invalidate();
+                judVar.f1();
+                break;
+            case 1:
+                judVar.a2 = (opc) obj;
+                judVar.Z1 = true;
+                judVar.u1(true);
+                judVar.Y1 = false;
+                break;
+            default:
+                judVar.g1((uj1) obj);
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        return queryLocalInterface instanceof jud ? (jud) queryLocalInterface : new jud(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
-    }
-
-    @Override // dj0
-    public final ng4[] f() {
-        return m5e.c;
-    }
-
-    @Override // dj0
-    public final int i() {
-        return 253600000;
-    }
-
-    @Override // dj0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
-
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
-
-    @Override // dj0
-    public final boolean p() {
-        return true;
     }
 }

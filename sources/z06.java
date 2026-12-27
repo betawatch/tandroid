@@ -1,65 +1,41 @@
 // default package
 
-import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class z06 implements Serializable {
-    public static final z06 c = new z06(0, new long[0]);
-    public final long[] a;
-    public final int b;
+public final class z06 extends o06 {
+    public final u06 b;
 
-    public z06(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public z06(u06 u06Var) {
+        this.b = u06Var;
     }
 
-    public final long a(int i) {
-        tjf.j(i, this.b);
-        return this.a[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof z06) {
-            z06 z06Var = (z06) obj;
-            int i = z06Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (a(i3) == z06Var.a(i3)) {
-                    }
-                }
+    @Override // o06, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
                 return true;
             }
         }
         return false;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + bgf.b(this.a[i2]);
-        }
-        return i;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final jee iterator() {
+        u06 u06Var = this.b;
+        u06Var.getClass();
+        return new y06(u06Var);
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.b.f;
     }
 }

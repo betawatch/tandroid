@@ -1,201 +1,160 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.Context;
+import android.os.Handler;
+import java.util.concurrent.ExecutorService;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.e;
 import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ht3 {
-    public final jt3 a;
-    public final dt3 b;
-    public final String c;
-    public final xg d;
-    public final StringBuilder e;
-    public final ArrayList f;
-    public volatile int[] g;
-    public gt3 h;
-    public int i;
-    public final int j;
-    public final int k;
-    public String l;
-    public int m;
-    public boolean n;
-    public volatile boolean o;
-    public volatile boolean p;
-    public volatile int q;
-    public volatile String r;
-    public mu3 s;
-    public bt3 t;
+public final /* synthetic */ class ht3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nt3 b;
 
-    public ht3(jt3 jt3Var, z63 z63Var, gt3 gt3Var, xg xgVar) {
-        StringBuilder sb = new StringBuilder();
-        this.e = sb;
-        this.f = new ArrayList();
-        this.l = "";
-        this.q = -1;
-        this.a = jt3Var;
-        this.b = (dt3) z63Var.b;
-        this.c = (String) z63Var.c;
-        this.d = xgVar;
-        if (gt3Var != null && !TextUtils.isEmpty(gt3Var.a)) {
-            sb.append(gt3Var.a);
-            int[] iArr = gt3Var.b;
-            int length = iArr.length;
-            int i = 0;
-            while (i < length) {
-                i = jz6.f(iArr[i], i, 1, this.f);
-            }
-            this.g = gt3Var.b;
-            this.h = gt3Var;
-            this.q = gt3Var.c;
-        }
-        this.j = this.e.length();
-        this.k = this.f.size();
+    public /* synthetic */ ht3(nt3 nt3Var, byte b) {
+        this.a = b;
+        this.b = nt3Var;
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x010f  */
-    /* JADX WARN: Removed duplicated region for block: B:49:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(String str) {
-        boolean z;
-        if (str == null || str.length() <= 2) {
-            return;
-        }
-        boolean z2 = false;
-        try {
-            JSONArray jSONArray = new JSONArray(str);
-            z = false;
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i);
-                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-                    switch (optString.hashCode()) {
-                        case -1613589672:
-                            if (!optString.equals("language")) {
-                                break;
-                            } else {
-                                String optString2 = jSONObject.optString("lang");
-                                rk4.b("Dictation: tinyasr: language → " + optString2);
-                                if (TextUtils.isEmpty(optString2)) {
-                                    break;
-                                } else {
-                                    this.r = DictationAsr.u(optString2);
-                                    continue;
+    @Override // java.lang.Runnable
+    public final void run() {
+        qt3 qt3Var;
+        qt3 qt3Var2;
+        qt3 qt3Var3;
+        byte b = this.a;
+        boolean z = false;
+        nt3 nt3Var = this.b;
+        switch (b) {
+            case 0:
+                byte b2 = nt3Var.r;
+                if ((b2 == 3 || b2 == 4) && !dm3.B(nt3Var.f.a.I3)) {
+                    nt3Var.w.setIsland(true);
+                    break;
+                }
+                break;
+            case 1:
+                nt3Var.getClass();
+                DictationAsr.D0(true);
+                if (nt3Var.r == 1 && nt3Var.J != null) {
+                    nt3Var.w.setLanguage(null);
+                    ru3 ru3Var = nt3Var.J;
+                    pu3 pu3Var = ru3Var.I;
+                    Handler handler = ru3Var.f;
+                    if (!ru3Var.i && !ru3Var.h && ru3Var.n && ru3Var.l != null) {
+                        ru3Var.t = true;
+                        ru3Var.x = false;
+                        ru3Var.w = false;
+                        ru3Var.H = null;
+                        ru3Var.G = null;
+                        ru3Var.D = 0;
+                        ru3Var.E = 0;
+                        ru3Var.z = 0;
+                        ru3Var.y = 0;
+                        ru3Var.F = 0L;
+                        ru3Var.C = null;
+                        boolean z2 = ru3Var.A;
+                        Context context = ru3Var.a;
+                        if (!z2) {
+                            ExecutorService executorService = DictationLid.a;
+                            if (DictationAsr.R()) {
+                                ys3[] k0 = DictationAsr.k0();
+                                int length = k0.length;
+                                int i = 0;
+                                while (true) {
+                                    if (i < length) {
+                                        ys3 ys3Var = k0[i];
+                                        if (DictationAsr.N(ys3Var) && DictationAsr.V(ys3Var)) {
+                                            z = true;
+                                        } else {
+                                            i++;
+                                        }
+                                    }
                                 }
+                                DictationLid.a(context, z, true);
                             }
-                        case -1354815177:
-                            if (optString.equals("commit")) {
-                                DictationAsr.t(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
-                                break;
-                            } else {
-                                break;
-                            }
-                        case -792934015:
-                            if (optString.equals("partial")) {
-                                StringBuilder sb = new StringBuilder();
-                                this.n = DictationAsr.J(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
-                                DictationAsr.t(sb, jSONObject.optJSONArray("open"), null, 0);
-                                this.m = sb.length();
-                                DictationAsr.t(sb, jSONObject.optJSONArray("tail"), null, 0);
-                                this.l = sb.toString();
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 1094496948:
-                            if (optString.equals("replace")) {
-                                this.e.setLength(this.j);
-                                while (this.f.size() > this.k) {
-                                    ArrayList arrayList = this.f;
-                                    arrayList.remove(arrayList.size() - 1);
-                                }
-                                DictationAsr.t(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
-                                break;
-                            } else {
-                                break;
-                            }
-                    }
-                    z = true;
-                } catch (Exception e) {
-                    e = e;
-                    z2 = z;
-                    rk4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
-                    z = z2;
-                    if (z) {
-                    }
-                }
-            }
-        } catch (Exception e2) {
-            e = e2;
-        }
-        if (z) {
-            return;
-        }
-        b(null);
-    }
-
-    public final void b(final Runnable runnable) {
-        final String sb = this.e.toString();
-        final String str = this.l;
-        final boolean z = this.n;
-        final int i = this.m;
-        final int max = Math.max(0, this.q);
-        final String w = DictationAsr.w(sb, str, z);
-        int size = this.f.size();
-        final int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) this.f.get(i2)).intValue();
-        }
-        cn.g3(new Runnable() { // from class: ft3
-            @Override // java.lang.Runnable
-            public final void run() {
-                ht3 ht3Var = ht3.this;
-                int[] iArr2 = iArr;
-                int i3 = max;
-                String str2 = w;
-                String str3 = sb;
-                String str4 = str;
-                boolean z2 = z;
-                int i4 = i;
-                Runnable runnable2 = runnable;
-                if (ht3Var.p) {
-                    return;
-                }
-                ht3Var.g = iArr2;
-                if (i3 > 0 && !str2.isEmpty()) {
-                    ht3Var.h = new gt3(i3, str2, iArr2);
-                }
-                xg xgVar = ht3Var.d;
-                vu3 vu3Var = (vu3) xgVar.c;
-                int i5 = xgVar.b;
-                z63 z63Var = (z63) xgVar.d;
-                if (!vu3Var.i && i5 == vu3Var.s) {
-                    String w2 = DictationAsr.w(str3, str4, z2);
-                    vu3Var.r = w2;
-                    if (!w2.trim().isEmpty()) {
-                        ht3 ht3Var2 = vu3Var.o;
-                        String str5 = ht3Var2 != null ? ht3Var2.r : null;
-                        if (str5 == null) {
-                            str5 = z63Var.o();
+                        } else if (context == null) {
+                            ExecutorService executorService2 = DictationLid.a;
+                        } else {
+                            DictationLid.a(context, true, true);
                         }
-                        vu3Var.n(str5);
-                    }
-                    int length = i4 <= 0 ? str3.length() : DictationAsr.w(str3, str4.substring(0, i4), z2).length();
-                    if (!vu3Var.h) {
-                        vu3Var.d.k(length, vu3Var.r);
+                        mk4.b("Dictation: tinyasr: Auto-Detect picked, tinylid on (route " + ru3Var.m + ")");
+                        handler.removeCallbacks(pu3Var);
+                        handler.post(pu3Var);
+                        break;
                     }
                 }
-                if (runnable2 != null) {
-                    runnable2.run();
+                break;
+            case 2:
+                p02 p02Var = nt3Var.f.a.I0;
+                if (p02Var != null) {
+                    p02Var.requestFocus();
+                    break;
                 }
-            }
-        });
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = nt3Var.f.a;
+                chatActivityEnterView.I1 = 0L;
+                chatActivityEnterView.J1 = null;
+                break;
+            case 4:
+                e eVar = nt3Var.f;
+                String B = nt3Var.B();
+                eq3 eq3Var = new eq3(nt3Var, (byte) 3);
+                ChatActivityEnterView chatActivityEnterView2 = eVar.a;
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView2.t1(B, eq3Var);
+                break;
+            case 5:
+                p02 p02Var2 = nt3Var.f.a.I0;
+                if (p02Var2 != null) {
+                    p02Var2.requestFocus();
+                    break;
+                }
+                break;
+            case 6:
+                if (nt3Var.r == 3 && (qt3Var = nt3Var.s) != null) {
+                    qt3Var.e();
+                    break;
+                }
+                break;
+            case 7:
+                if (nt3Var.r == 1) {
+                    nt3Var.Q(true);
+                    break;
+                }
+                break;
+            case 8:
+                if (nt3Var.r == 1) {
+                    nt3Var.Q(false);
+                    break;
+                }
+                break;
+            case 9:
+                nt3Var.a(0.0f, 320L, d93.h);
+                an.i3(new ht3(nt3Var, (byte) 12), 360L);
+                break;
+            case 10:
+                if (!nt3Var.s()) {
+                    nt3Var.f.d(null);
+                    nt3Var.a(0.0f, 240L, d93.g);
+                    break;
+                }
+                break;
+            case 11:
+                if (!nt3Var.s() && (qt3Var2 = nt3Var.s) != null) {
+                    qt3Var2.setShown(false);
+                    break;
+                }
+                break;
+            default:
+                if (!nt3Var.s() && (qt3Var3 = nt3Var.s) != null) {
+                    qt3Var3.e();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,26 +1,8 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class zqa implements View.OnClickListener {
-    public final /* synthetic */ f22 a;
-    public final /* synthetic */ TLRPC.TL_authorization b;
-    public final /* synthetic */ bra c;
-
-    public zqa(bra braVar, f22 f22Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = braVar;
-        this.a = f22Var;
-        this.b = tL_authorization;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ((Switch) this.a.f).c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.A0();
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class zqa extends q6h {
+    public static final zqa b = new zqa();
+    public static final zqa c = new zqa();
 }

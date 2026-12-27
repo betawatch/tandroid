@@ -1,162 +1,123 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public abstract class atb extends View {
-    public static final /* synthetic */ int a = 0;
+public final class atb extends na {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
 
-    public static void a(int i, crb crbVar) {
-        wsb wsbVar;
-        if (crbVar != null) {
-            try {
-                String string = cq7.w1(i).d4.getString("story_privacy2", null);
-                if (string == null) {
-                    wsbVar = new wsb();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    wsbVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (wsbVar.f.isEmpty() && wsbVar.b.isEmpty()) {
-                        wsbVar = new wsb();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(wsbVar.c);
-                        Iterator it = wsbVar.d.values().iterator();
-                        while (it.hasNext()) {
-                            hashSet.addAll((ArrayList) it.next());
-                        }
-                        if (!hashSet.isEmpty()) {
-                            qs7 a0 = qs7.a0(i);
-                            a0.a.b(new v79((Object) a0, (Object) hashSet, i, (byte) 23));
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                rk4.g(e, true);
-                wsbVar = new wsb();
-            }
-            crbVar.E0 = wsbVar;
-            crbVar.F0.clear();
-            crbVar.F0.addAll(crbVar.E0.b);
-            if (yuc.h(i).p()) {
-                crbVar.I0 = cq7.w1(i).d4.getInt("story_period", 86400);
-            } else {
-                crbVar.I0 = 86400;
-            }
-        }
+    public atb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    public static wsb b(SerializedData serializedData) {
-        boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) != 481674261) {
-            hr4.g("wrong Vector magic in TL_StoryPrivacy");
-            return null;
-        }
-        int readInt322 = serializedData.readInt32(true);
-        ArrayList arrayList = new ArrayList(readInt322);
-        for (int i = 0; i < readInt322; i++) {
-            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            hr4.g("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
-        }
-        int readInt323 = serializedData.readInt32(true);
-        ArrayList arrayList2 = new ArrayList(readInt323);
-        for (int i2 = 0; i2 < readInt323; i2++) {
-            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            hr4.g("wrong Vector magic in TL_StoryPrivacy (3)");
-            return null;
-        }
-        int readInt324 = serializedData.readInt32(true);
-        HashMap hashMap = new HashMap();
-        int i3 = 0;
-        while (i3 < readInt324) {
-            long readInt64 = serializedData.readInt64(z);
-            if (serializedData.readInt32(z) != 481674261) {
-                hr4.g("wrong Vector magic in TL_StoryPrivacy (4)");
-                return null;
-            }
-            int readInt325 = serializedData.readInt32(z);
-            ArrayList arrayList3 = new ArrayList(readInt325);
-            int i4 = 0;
-            while (i4 < readInt325) {
-                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                i4++;
-                z = true;
-            }
-            hashMap.put(Long.valueOf(readInt64), arrayList3);
-            i3++;
-            z = true;
-        }
-        HashSet hashSet = new HashSet();
-        hashSet.addAll(arrayList2);
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            hashSet.addAll((ArrayList) it.next());
-        }
-        wsb wsbVar = new wsb(readInt32, arrayList, 0);
-        ArrayList arrayList4 = wsbVar.c;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList2);
-        HashMap hashMap2 = wsbVar.d;
-        hashMap2.clear();
-        hashMap2.putAll(hashMap);
-        return wsbVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static atb b(String str, CharSequence charSequence, int i) {
+        atb atbVar = new atb(9, false);
+        atbVar.e = str;
+        atbVar.f = charSequence;
+        atbVar.q = i;
+        return atbVar;
     }
 
-    public static void c(SerializedData serializedData, wsb wsbVar) {
-        int i = wsbVar.a;
-        HashMap hashMap = wsbVar.d;
-        ArrayList arrayList = wsbVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(Vector.constructor);
-        ArrayList arrayList2 = wsbVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
+    public static atb c() {
+        return new atb(0, false);
+    }
+
+    public static atb d() {
+        atb atbVar = new atb(-1, false);
+        atbVar.o = -1;
+        return atbVar;
+    }
+
+    public static atb e() {
+        return new atb(1, false);
+    }
+
+    public static atb f() {
+        return new atb(2, false);
+    }
+
+    public static atb g(CharSequence charSequence) {
+        atb atbVar = new atb(6, false);
+        atbVar.e = charSequence;
+        return atbVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static atb h(int i, int i2, boolean z) {
+        atb atbVar = new atb(3, false);
+        atbVar.i = i;
+        atbVar.k = z;
+        atbVar.j = i2;
+        return atbVar;
+    }
+
+    public static atb i(TLRPC.User user, boolean z, boolean z2) {
+        atb atbVar = new atb(3, true);
+        atbVar.g = user;
+        atbVar.k = z;
+        atbVar.l = z2;
+        return atbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
+        if (obj == null || atb.class != obj.getClass()) {
+            return false;
         }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(Vector.constructor);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
-            }
+        atb atbVar = (atb) obj;
+        int i = this.a;
+        if (i != atbVar.a) {
+            return false;
         }
+        if (i == -1 && (this.o != atbVar.o || this.p != atbVar.p)) {
+            return false;
+        }
+        if (i == 3 && (this.g != atbVar.g || this.h != atbVar.h || this.i != atbVar.i || this.j != atbVar.j || this.k != atbVar.k || this.m != atbVar.m || this.n != atbVar.n)) {
+            return false;
+        }
+        if (i == 0 && this.c != atbVar.c) {
+            return false;
+        }
+        if (i == 2 && !TextUtils.equals(this.e, atbVar.e)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.e, atbVar.e)) {
+            return false;
+        }
+        int i2 = this.a;
+        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, atbVar.e) && TextUtils.equals(this.f, atbVar.f))) {
+            return false;
+        }
+        if (this.a == 6 && (!TextUtils.equals(this.e, atbVar.e) || this.c != atbVar.c)) {
+            return false;
+        }
+        if (this.a == 7 && (this.c != atbVar.c || !TextUtils.equals(this.e, atbVar.e) || this.k != atbVar.k)) {
+            return false;
+        }
+        if (this.a != 9 || (this.q == atbVar.q && this.d == atbVar.d && TextUtils.equals(this.e, atbVar.e) && TextUtils.equals(this.f, atbVar.f))) {
+            return this.a != 10 || this.q == atbVar.q;
+        }
+        return false;
     }
 }

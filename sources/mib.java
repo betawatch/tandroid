@@ -1,26 +1,93 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class mib extends wx1 {
-    public final /* synthetic */ boolean ie;
-    public final /* synthetic */ vib je;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class mib extends e11 implements a38 {
+    public final FrameLayout R1;
+    public wde S1;
+    public boolean T1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mib(vib vibVar, Bundle bundle, boolean z) {
-        super(bundle);
-        this.je = vibVar;
-        this.ie = z;
+    public mib(Context context, krd krdVar) {
+        super(context, (e) null, false, false, krdVar);
+        oo9 oo9Var = this.m1;
+        int i = this.v0;
+        oo9Var.setPadding(i, 0, i, 0);
+        this.m1.setOnItemClickListener(new ig9(this, (byte) 16));
+        lh3 lh3Var = new lh3();
+        lh3Var.m = false;
+        lh3Var.C = false;
+        lh3Var.o(d93.h);
+        lh3Var.n(350L);
+        this.m1.setItemAnimator(lh3Var);
+        int i2 = ord.X5;
+        q0(i2);
+        G(i2);
+        this.n1.setTitle(qo6.M0(2131744604, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.R1 = frameLayout;
+        pj6 pj6Var = new pj6(context, krdVar);
+        frameLayout.setPadding(0, an.M(11.0f), 0, an.M(11.0f));
+        pj6Var.setTextSize(1, 12.0f);
+        qsd.X(pj6Var, ord.v6, krdVar);
+        qsd.G(pj6Var, ord.Rc, krdVar);
+        pj6Var.setText(an.S2(qo6.M0(2131744420, null), -1, 0, new tcb((Object) this, (byte) 10), null));
+        pj6Var.setGravity(17);
+        pj6Var.setMaxWidth(ns5.a(pj6Var.getText(), pj6Var.getPaint()));
+        frameLayout.addView(pj6Var, tzg.e(-2, -1, 17));
+        qsd.h(ord.b5, krdVar, frameLayout);
+        this.b.addView(new hs4(getContext()), tzg.c(-1.0f, -1));
+        wde wdeVar = this.S1;
+        if (wdeVar != null) {
+            wdeVar.O(false);
+        }
     }
 
-    @Override // wx1, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.ie) {
-            return;
+    @Override // d01
+    public final void C() {
+        super.C();
+        e38.f(this.a).n(this, e38.B3);
+        e38.f(this.a).n(this, e38.E3);
+    }
+
+    @Override // e11
+    public final no9 C0(oo9 oo9Var) {
+        wde wdeVar = new wde(this.m1, getContext(), this.a, 0, true, new hz8(this, (byte) 29), this.K0);
+        this.S1 = wdeVar;
+        wdeVar.r = false;
+        return wdeVar;
+    }
+
+    @Override // e11
+    public final CharSequence F0() {
+        return qo6.M0(2131744604, null);
+    }
+
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        wde wdeVar;
+        if ((i == e38.B3 || i == e38.E3) && (wdeVar = this.S1) != null) {
+            wdeVar.O(true);
         }
-        this.je.show();
+    }
+
+    @Override // d01, android.app.Dialog
+    public final void show() {
+        eu1 eu1Var;
+        long j = sgb.v(this.a, false).m().amount;
+        e R = LaunchActivity.R();
+        if (R instanceof rx1) {
+            rx1 rx1Var = (rx1) R;
+            if (rx1Var.g8() && (eu1Var = rx1Var.e0) != null) {
+                eu1Var.W();
+            }
+        }
+        super.show();
+        e38.f(this.a).b(this, e38.B3);
+        e38.f(this.a).b(this, e38.E3);
     }
 }

@@ -1,23 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class nn6 {
-    public long a;
-    public qc3 b;
-    public long c;
-    public Uri d;
-    public Map e = eq9.h;
-    public long f;
-    public long g;
+    public final byte a;
+    public final long b;
 
-    public nn6(long j, qc3 qc3Var, long j2) {
-        this.a = j;
-        this.b = qc3Var;
-        this.d = qc3Var.a;
-        this.c = j2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public nn6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean a() {
+        byte b = this.a;
+        return b == 0 || b == 1;
     }
 }

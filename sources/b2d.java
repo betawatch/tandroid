@@ -1,18 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class b2d extends d73 {
-    public final yd8 b;
-    public final yd8 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_feed;
 
-    public b2d(llc llcVar) {
-        super(llcVar);
-        this.b = new yd8(b3e.a);
-        this.c = new yd8(4);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class b2d extends TLMethod {
+    private int flags;
+    public int limit;
+    public String query;
+    public boolean refresh;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_feed.ForYouFeed.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.getForYou";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(867755499);
+        int flag = TLObject.setFlag(this.flags, 2, this.refresh);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.query != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,75 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class h45 {
-    public static final h45 h = new h45(4201, TLObject.FLAG_12, 1);
-    public static final h45 i = new h45(1033, 1024, 1);
-    public static final h45 j = new h45(67, 64, 1);
-    public static final h45 k = new h45(19, 16, 1);
-    public static final h45 l = new h45(v28.H4, 256, 0);
-    public static final h45 m = new h45(v28.X4, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final i45 c;
-    public final i45 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
+public final class h45 extends zx5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public h45(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
-            }
-        }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
-        }
-        this.c = new i45(this, new int[]{0});
-        this.d = new i45(this, new int[]{1});
+    public h45(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
     }
 
-    public final i45 a(int i2, int i3) {
-        if (i2 < 0) {
-            qe8.d();
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i3 == 0) {
-            return this.c;
+        if (obj == null || h45.class != obj.getClass()) {
+            return false;
         }
-        int[] iArr = new int[i2 + 1];
-        iArr[0] = i3;
-        return new i45(this, iArr);
+        h45 h45Var = (h45) obj;
+        return Objects.equals(this.b, h45Var.b) && this.c.equals(h45Var.c) && this.d.equals(h45Var.d) && Arrays.equals(this.e, h45Var.e);
     }
 
-    public final int b(int i2) {
-        if (i2 == 0) {
-            throw new ArithmeticException();
-        }
-        return this.a[(this.e - this.b[i2]) - 1];
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + sw2.k(sw2.k((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
     }
 
-    public final int c(int i2, int i3) {
-        if (i2 == 0 || i3 == 0) {
-            return 0;
-        }
-        int[] iArr = this.b;
-        return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
-    }
-
+    @Override // zx5
     public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

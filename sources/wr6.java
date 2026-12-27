@@ -1,92 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wr6 implements RequestDelegate {
+public final class wr6 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bv6 b;
-    public final /* synthetic */ TLRPC.auth_SentCode c;
-    public final /* synthetic */ Bundle d;
-    public final /* synthetic */ boolean e;
+    public final /* synthetic */ xu6 b;
 
-    public /* synthetic */ wr6(byte b, bv6 bv6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, boolean z) {
+    public /* synthetic */ wr6(xu6 xu6Var, byte b) {
         this.a = b;
-        this.b = bv6Var;
-        this.c = auth_sentcode;
-        this.d = bundle;
-        this.e = z;
+        this.b = xu6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xu6 xu6Var = this.b;
+        switch (b) {
+            case 0:
+                if (xu6Var.d == animator) {
+                    xu6Var.d = null;
+                    break;
+                }
+                break;
+            default:
+                xu6Var.c.setVisibility(8);
+                if (xu6Var.d == animator) {
+                    xu6Var.d = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                final bv6 bv6Var = this.b;
-                final TLRPC.auth_SentCode auth_sentcode = this.c;
-                final Bundle bundle = this.d;
-                if (!z) {
-                    bv6Var.getClass();
-                    rk4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                    bv6Var.Y1(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
-                    break;
-                } else {
-                    bv6Var.O1(false, true);
-                    bv6Var.x0 = false;
-                    auth_sentcode.type.verifiedFirebase = true;
-                    final byte b = 0;
-                    final boolean z2 = this.e;
-                    cn.g3(new Runnable() { // from class: xr6
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            switch (b) {
-                                case 0:
-                                    bv6Var.F1(bundle, auth_sentcode, z2);
-                                    break;
-                                default:
-                                    bv6Var.F1(bundle, auth_sentcode, z2);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
+                this.b.c.setVisibility(0);
+                break;
             default:
-                boolean z3 = tLObject instanceof TLRPC.TL_boolTrue;
-                final bv6 bv6Var2 = this.b;
-                final TLRPC.auth_SentCode auth_sentcode2 = this.c;
-                final Bundle bundle2 = this.d;
-                if (!z3) {
-                    bv6Var2.getClass();
-                    rk4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                    bv6Var2.Y1(bundle2, auth_sentcode2, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
-                    break;
-                } else {
-                    bv6Var2.O1(false, true);
-                    bv6Var2.x0 = false;
-                    auth_sentcode2.type.verifiedFirebase = true;
-                    final byte b2 = 1;
-                    final boolean z4 = this.e;
-                    cn.g3(new Runnable() { // from class: xr6
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            switch (b2) {
-                                case 0:
-                                    bv6Var2.F1(bundle2, auth_sentcode2, z4);
-                                    break;
-                                default:
-                                    bv6Var2.F1(bundle2, auth_sentcode2, z4);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
+                super.onAnimationStart(animator);
+                break;
         }
     }
 }

@@ -1,112 +1,19 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class oe3 {
-    public static final Object[] a = new Object[0];
+public interface oe3 {
+    void a(long j);
 
-    public static final String a(Object obj) {
-        return Integer.toHexString(System.identityHashCode(obj));
-    }
+    Object c();
 
-    public static final Object[] b(Collection collection) {
-        int size = collection.size();
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                Object[] objArr = new Object[size];
-                int i = 0;
-                while (true) {
-                    int i2 = i + 1;
-                    objArr[i] = it.next();
-                    if (i2 >= objArr.length) {
-                        if (!it.hasNext()) {
-                            return objArr;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr = Arrays.copyOf(objArr, i3);
-                    } else if (!it.hasNext()) {
-                        return Arrays.copyOf(objArr, i2);
-                    }
-                    i = i2;
-                }
-            }
-        }
-        return a;
-    }
+    Object d();
 
-    public static final Object[] c(Collection collection, Object[] objArr) {
-        Object[] objArr2;
-        int size = collection.size();
-        int i = 0;
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                if (size <= objArr.length) {
-                    objArr2 = objArr;
-                } else {
-                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
-                    newInstance.getClass();
-                    objArr2 = (Object[]) newInstance;
-                }
-                while (true) {
-                    int i2 = i + 1;
-                    objArr2[i] = it.next();
-                    if (i2 >= objArr2.length) {
-                        if (!it.hasNext()) {
-                            return objArr2;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr2 = Arrays.copyOf(objArr2, i3);
-                    } else if (!it.hasNext()) {
-                        if (objArr2 != objArr) {
-                            return Arrays.copyOf(objArr2, i2);
-                        }
-                        objArr[i2] = null;
-                        return objArr;
-                    }
-                    i = i2;
-                }
-            } else if (objArr.length > 0) {
-                objArr[0] = null;
-            }
-        } else if (objArr.length > 0) {
-            objArr[0] = null;
-            return objArr;
-        }
-        return objArr;
-    }
+    void e(Object obj);
 
-    public static final String d(v13 v13Var) {
-        Object tu9Var;
-        if (v13Var instanceof sv3) {
-            return ((sv3) v13Var).toString();
-        }
-        try {
-            tu9Var = v13Var + '@' + a(v13Var);
-        } catch (Throwable th) {
-            tu9Var = new tu9(th);
-        }
-        if (uu9.a(tu9Var) != null) {
-            tu9Var = v13Var.getClass().getName() + '@' + a(v13Var);
-        }
-        return (String) tu9Var;
-    }
+    void flush();
+
+    String getName();
+
+    void release();
 }

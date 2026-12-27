@@ -1,26 +1,63 @@
 // default package
 
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gr8 implements cq5 {
-    public final /* synthetic */ PhotoViewer a;
+public final /* synthetic */ class gr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
 
-    public gr8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public /* synthetic */ gr8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    public final void a(int i) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.R4 = -1;
-        vz5 vz5Var = photoViewer.l5;
-        if (vz5Var != null) {
-            vz5Var.a();
-            photoViewer.l5 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, true, false, false);
+                break;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.j2();
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, false, false, false);
+                break;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.B(false, false);
+                t42 t42Var = photoViewer.e2;
+                if (t42Var != null) {
+                    t42Var.V(true);
+                }
+                e eVar = photoViewer.o4;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
+                break;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.w7 = null;
+                break;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.B(true, false);
+                break;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer.G2();
+                break;
         }
-        photoViewer.n5 = true;
-        photoViewer.L1(i);
-        photoViewer.n5 = false;
     }
 }

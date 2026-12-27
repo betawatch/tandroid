@@ -1,74 +1,41 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tzb extends BroadcastReceiver {
+public final class tzb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
     public final /* synthetic */ byte a = 0;
-    public Context b;
+    public Object b;
     public Object c;
 
-    public tzb(prf prfVar) {
-        this.c = prfVar;
+    public tzb(pf7 pf7Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = pf7Var;
+        this.b = onMenuItemClickListener;
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        ku0 ku0Var = (ku0) this.c;
-        if (ku0Var != null) {
-            Context context = ((FirebaseMessaging) ku0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
         switch (this.a) {
             case 0:
-                ku0 ku0Var = (ku0) this.c;
-                if (ku0Var != null && ku0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
                     }
-                    ku0 ku0Var2 = (ku0) this.c;
-                    Object obj = ku0Var2.d;
-                    FirebaseMessaging.b(ku0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    break;
+                } catch (Exception e) {
+                    zwd.j(e);
                 }
-                break;
+                return z;
             default:
-                Uri data = intent.getData();
-                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
-                    ((prf) this.c).a();
-                    b();
-                    break;
-                }
-                break;
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((pf7) this.c).f(menuItem));
         }
     }
 

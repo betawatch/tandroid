@@ -1,24 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
+import org.telegram.ui.Components.ClippingImageView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class iza extends fy1 {
-    public final /* synthetic */ a1b f;
+public final class iza extends ClippingImageView {
+    public final /* synthetic */ bza V;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iza(a1b a1bVar, Context context, dx5 dx5Var, Bundle bundle) {
-        super(context, dx5Var, bundle);
-        this.f = a1bVar;
+    public iza(Context context, bza bzaVar) {
+        super(context);
+        this.V = bzaVar;
     }
 
-    @Override // fy1
-    public final void b(boolean z) {
-        t7 t7Var = this.f.e0;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
-        }
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.V.invalidate();
     }
 }

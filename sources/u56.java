@@ -1,71 +1,93 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class u56 extends FrameLayout implements w6c {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
-    public int d;
-    public int e;
-    public final /* synthetic */ x56 f;
+public final class u56 extends vge {
+    public float f;
+    public float h;
+    public final Paint n;
+    public float r;
+    public sh8 s;
+    public final /* synthetic */ c66 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u56(x56 x56Var, Context context) {
-        super(context);
-        this.f = x56Var;
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setBackground(d7c.J(46, d7c.v0(null, d7c.L7, false), d7c.v0(null, d7c.S7, false)));
-        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(R.drawable.large_income);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, eff.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        yw2.t(textView, 1, 16.0f);
-        f8c.X(textView, d7c.A6, null);
-        addView(textView, eff.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTextSize(1, 14.0f);
-        f8c.X(textView2, d7c.s6, null);
-        addView(textView2, eff.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
+    public u56(c66 c66Var, Context context) {
+        super(c66Var, context);
+        this.w = c66Var;
+        this.n = new Paint();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(58.0f), TLObject.FLAG_30));
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        int v0 = d7c.v0(null, d7c.L7, false);
-        int v02 = d7c.v0(null, d7c.S7, false);
-        ImageView imageView = this.a;
-        if (imageView != null) {
-            if (v0 == this.d && v02 == this.e) {
-                return;
+    @Override // vge, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        c66 c66Var = this.w;
+        c66Var.O1.setTranslationY(an.M(64.0f) + an.M(6.0f) + (c66Var.w1 - c66Var.u0));
+        float f = c66Var.h2 + c66Var.n2;
+        hmb hmbVar = c66Var.s1;
+        if (hmbVar.getVisibility() != 0) {
+            this.f = f;
+            this.h = f;
+        } else {
+            float f2 = this.h;
+            if (f2 != f) {
+                this.h = f;
+                this.r = (f - this.f) * 0.10666667f;
+            } else {
+                f = f2;
             }
-            this.d = v0;
-            this.e = v02;
-            imageView.setBackground(d7c.J(46, v0, v02));
-            invalidate();
+        }
+        float f3 = this.f;
+        if (f3 != f) {
+            float f4 = this.r;
+            float f5 = f3 + f4;
+            this.f = f5;
+            if (f4 > 0.0f && f5 > f) {
+                this.f = f;
+            } else if (f4 >= 0.0f || f5 >= f) {
+                invalidate();
+            } else {
+                this.f = f;
+            }
+        }
+        hmbVar.setTranslationY(c66Var.w1 + this.f);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        c66 c66Var = this.w;
+        if (view != c66Var.O1) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipRect(0.0f, view.getY() - an.M(4.0f), getMeasuredWidth(), view.getY() + c66Var.d2 + 1.0f);
+        canvas.drawColor(gr2.p(ord.v0(null, ord.X5, false), (int) (c66Var.a2 * 255.0f)));
+        int p = gr2.p(ord.v0(null, ord.X6, false), (int) (c66Var.a2 * 255.0f));
+        Paint paint = this.n;
+        paint.setColor(p);
+        canvas.drawRect(0.0f, view.getY() + c66Var.d2, getMeasuredWidth(), view.getY() + c66Var.d2 + 1.0f, paint);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        sh8 sh8Var = this.s;
+        if (sh8Var != null) {
+            ((fje) sh8Var.b).b = true;
         }
     }
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        if (view == this.w.m2 && this.s == null) {
+            this.s = new sh8(view);
+        }
     }
 }

@@ -1,0 +1,123 @@
+// default package
+
+import android.app.Dialog;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.PrivacySettingsActivity;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p49 implements ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
+
+    public /* synthetic */ p49(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
+    }
+
+    public final void a() {
+        int i;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 2:
+                r49 r49Var = privacySettingsActivity.a;
+                if (r49Var != null && (i = privacySettingsActivity.s) >= 0) {
+                    r49Var.g(i);
+                    break;
+                }
+                break;
+            default:
+                privacySettingsActivity.L0();
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        String M0;
+        byte b = this.a;
+        Object[] objArr = 0;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.getClass();
+                try {
+                    Dialog dialog = privacySettingsActivity.visibleDialog;
+                    if (dialog != null) {
+                        dialog.dismiss();
+                    }
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
+                String M02 = qo6.M0(2131746360, "PrivacyPaymentsClearAlertTitle");
+                df dfVar2 = alertDialog$Builder.a;
+                dfVar2.V = M02;
+                dfVar2.X = qo6.M0(2131746362, "PrivacyPaymentsClearAlert");
+                alertDialog$Builder.j(qo6.M0(2131752022, "ClearButton"), new p49(privacySettingsActivity, b2));
+                alertDialog$Builder.g(qo6.M0(2131752532, "Cancel"), null);
+                privacySettingsActivity.showDialog(dfVar2);
+                privacySettingsActivity.showDialog(dfVar2);
+                TextView textView = (TextView) dfVar2.d(-1);
+                if (textView != null) {
+                    qsd.X(textView, ord.k7, null);
+                    break;
+                }
+                break;
+            case 1:
+                privacySettingsActivity.getClass();
+                zcd zcdVar = new zcd();
+                boolean[] zArr = privacySettingsActivity.d0;
+                zcdVar.credentials = zArr[1];
+                zcdVar.info = zArr[0];
+                privacySettingsActivity.getUserConfig().y = null;
+                privacySettingsActivity.getUserConfig().u(false);
+                privacySettingsActivity.getConnectionsManager().sendRequest(zcdVar, new cj2(objArr == true ? 1 : 0));
+                if (zArr[0]) {
+                    M0 = zArr[1] ? qo6.M0(2131746358, "PrivacyPaymentsPaymentShippingCleared") : qo6.M0(2131746357, "PrivacyPaymentsShippingInfoCleared");
+                } else if (zArr[1]) {
+                    M0 = qo6.M0(2131746359, "PrivacyPaymentsPaymentInfoCleared");
+                }
+                x51.b0(privacySettingsActivity).Q(R.raw.chats_infotip, 36, M0).j();
+                break;
+            case 2:
+            case 3:
+            default:
+                df o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
+                privacySettingsActivity.c = o;
+                o.m0 = false;
+                if (privacySettingsActivity.W != privacySettingsActivity.X) {
+                    mfe userConfig = privacySettingsActivity.getUserConfig();
+                    boolean z = privacySettingsActivity.X;
+                    userConfig.Y = z;
+                    privacySettingsActivity.W = z;
+                    privacySettingsActivity.getUserConfig().u(false);
+                }
+                b03 contactsController = privacySettingsActivity.getContactsController();
+                o49 o49Var = new o49(privacySettingsActivity, b2);
+                contactsController.K();
+                z0d z0dVar = new z0d();
+                int size = contactsController.i0.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    z0dVar.id.add(contactsController.getMessagesController().s1(((TLRPC.TL_contact) contactsController.i0.get(i2)).user_id));
+                }
+                contactsController.getConnectionsManager().sendRequest(z0dVar, new jn(contactsController, o49Var, (byte) 26));
+                break;
+            case 4:
+                privacySettingsActivity.getClass();
+                xu6 xu6Var = new xu6();
+                o49 o49Var2 = new o49(privacySettingsActivity, (byte) 2);
+                xu6Var.J = (byte) 3;
+                xu6Var.a = 12;
+                xu6Var.j0 = o49Var2;
+                privacySettingsActivity.presentFragment(xu6Var);
+                break;
+        }
+    }
+}

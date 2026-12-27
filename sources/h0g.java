@@ -1,38 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class h0g extends y5g {
-    private static final h0g zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+public final class h0g implements t68 {
+    public static final h0g a = new h0g();
 
     static {
-        h0g h0gVar = new h0g();
-        zzb = h0gVar;
-        y5g.e(h0g.class, h0gVar);
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
-    @Override // y5g
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // ha4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i2 == 2) {
-            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", f6g.w, "zzg"});
-        }
-        if (i2 == 3) {
-            return new h0g();
-        }
-        if (i2 == 4) {
-            return new zzf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        throw null;
     }
 }

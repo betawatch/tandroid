@@ -1,43 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class wn extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ co b;
+public final class wn {
+    public ArrayList a;
+    public HashMap b;
+    public ArrayList c;
 
-    public /* synthetic */ wn(co coVar, byte b) {
-        this.a = b;
-        this.b = coVar;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((vn) arrayList.get(i)).d.spanDrawn = false;
+        }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        Runnable runnable;
-        Runnable runnable2;
-        byte b = this.a;
-        co coVar = this.b;
-        switch (b) {
-            case 0:
-                coVar.scaleAnimator = null;
-                co.lockPositionChanging = false;
-                break;
-            case 1:
-                coVar.scaleAnimator = null;
-                runnable = coVar.removedAction;
-                if (runnable != null) {
-                    runnable2 = coVar.removedAction;
-                    runnable2.run();
-                    coVar.removedAction = null;
-                    break;
-                }
-                break;
-            default:
-                coVar.moveAnimator = null;
-                break;
+    public final void b(int i) {
+        vn vnVar = (vn) this.a.remove(i);
+        HashMap hashMap = this.b;
+        yn ynVar = (yn) hashMap.get(vnVar.c);
+        if (ynVar == null) {
+            ar4.i("!!!");
+            return;
+        }
+        ArrayList arrayList = ynVar.b;
+        arrayList.remove(vnVar);
+        if (arrayList.isEmpty()) {
+            hashMap.remove(vnVar.c);
+            this.c.remove(ynVar);
+        }
+        pn pnVar = vnVar.f;
+        if (pnVar != null) {
+            pnVar.n(vnVar);
         }
     }
 }

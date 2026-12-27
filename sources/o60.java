@@ -1,29 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface o60 {
-    void C();
+public final class o60 extends Exception {
+    public final int a;
+    public final boolean b;
+    public final cx4 c;
 
-    void Q(jxe jxeVar);
-
-    void Y();
-
-    void b0(Exception exc);
-
-    void d0();
-
-    void g0(jxe jxeVar);
-
-    void h(int i);
-
-    void j(boolean z);
-
-    void l(long j);
-
-    void s0();
-
-    void v0(long j, int i, long j2);
-
-    void z();
+    public o60(int i, cx4 cx4Var, boolean z) {
+        super(ayb.i(i, "AudioTrack write failed: "));
+        this.b = z;
+        this.a = i;
+        this.c = cx4Var;
+    }
 }

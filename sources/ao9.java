@@ -1,41 +1,66 @@
 // default package
 
-import android.database.Observable;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ao9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ao9 extends zo9 implements av5 {
+    public final rhe a;
+    public final oo9 b;
+    public final int c;
+    public final boolean d;
+
+    public ao9(oo9 oo9Var, rhe rheVar, int i, boolean z) {
+        this.b = oo9Var;
+        this.a = rheVar;
+        this.c = i;
+        this.d = z;
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((bo9) ((Observable) this).mObservers.get(size)).a();
+    @Override // av5
+    public final void a(tyb tybVar, RectF rectF) {
+        tybVar.b = true;
+    }
+
+    @Override // zo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+        int b;
+        if (((Boolean) this.a.a(view)).booleanValue()) {
+            int i = this.c;
+            rect.right = i;
+            rect.left = i;
+            pp9 W = recyclerView.W(view);
+            to9 adapter = recyclerView.getAdapter();
+            if (W == null || adapter == null || (b = W.b()) == -1) {
+                return;
+            }
+            boolean z = b == 0;
+            boolean z2 = b == adapter.b() - 1;
+            if (z) {
+                rect.top = this.d ? i : an.M(4.0f);
+            }
+            if (z2) {
+                rect.bottom = i;
+            }
         }
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((bo9) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
+    @Override // av5
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        this.b.X0(canvas);
+        canvas.restore();
     }
 
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((bo9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((bo9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
-    }
-
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((bo9) ((Observable) this).mObservers.get(size)).f(i, i2);
+    @Override // zo9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        if (recyclerView instanceof oo9) {
+            ((oo9) recyclerView).X0(canvas);
         }
     }
 }

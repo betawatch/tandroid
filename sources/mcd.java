@@ -1,40 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class mcd extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final gc d;
-    public final /* synthetic */ ycd e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class mcd extends TLMethod {
+    public String file_name;
+    public long import_id;
+    public TLRPC.InputMedia media;
+    public TLRPC.InputPeer peer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mcd(ycd ycdVar, Context context) {
-        super(context);
-        this.e = ycdVar;
-        this.d = new gc(this, (byte) 13);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.uploadImportedMedia";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.m1();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(713433234);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.import_id);
+        outputSerializedData.writeString(this.file_name);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

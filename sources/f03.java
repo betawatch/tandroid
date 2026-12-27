@@ -1,35 +1,25 @@
 // default package
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
+import android.accounts.Account;
+import android.accounts.OperationCanceledException;
+import android.content.AbstractThreadedSyncAdapter;
+import android.content.ContentProviderClient;
+import android.content.SyncResult;
+import android.os.Bundle;
+import org.telegram.messenger.ContactsSyncAdapterService;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class f03 extends ContentObserver {
-    public final wd a;
-    public final /* synthetic */ h03 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f03(h03 h03Var) {
-        super(null);
-        this.b = h03Var;
-        this.a = new wd((byte) 26);
-    }
-
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
+public final class f03 extends AbstractThreadedSyncAdapter {
+    @Override // android.content.AbstractThreadedSyncAdapter
+    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
+        try {
+            f03 f03Var = ContactsSyncAdapterService.a;
+            if (a41.a) {
+                mk4.b("performSync: " + account.toString());
             }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
+        } catch (OperationCanceledException e) {
+            mk4.g(e, true);
         }
     }
 }

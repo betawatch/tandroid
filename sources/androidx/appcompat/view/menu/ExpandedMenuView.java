@@ -8,34 +8,34 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ListView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ExpandedMenuView extends ListView implements af7, yf7, AdapterView.OnItemClickListener {
+public final class ExpandedMenuView extends ListView implements gf7, eg7, AdapterView.OnItemClickListener {
     public static final int[] b = {R.attr.background, R.attr.divider};
-    public bf7 a;
+    public hf7 a;
 
     public ExpandedMenuView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         setOnItemClickListener(this);
-        xg8 R = xg8.R(context, attributeSet, b, R.attr.listViewStyle);
-        TypedArray typedArray = (TypedArray) R.c;
+        sh8 T = sh8.T(context, attributeSet, b, R.attr.listViewStyle);
+        TypedArray typedArray = (TypedArray) T.c;
         if (typedArray.hasValue(0)) {
-            setBackgroundDrawable(R.G(0));
+            setBackgroundDrawable(T.J(0));
         }
         if (typedArray.hasValue(1)) {
-            setDivider(R.G(1));
+            setDivider(T.J(1));
         }
-        R.X();
+        T.X();
     }
 
-    @Override // af7
-    public final boolean a(ff7 ff7Var) {
-        return this.a.q(ff7Var, null, 0);
+    @Override // gf7
+    public final boolean a(lf7 lf7Var) {
+        return this.a.q(lf7Var, null, 0);
     }
 
-    @Override // yf7
-    public final void b(bf7 bf7Var) {
-        this.a = bf7Var;
+    @Override // eg7
+    public final void b(hf7 hf7Var) {
+        this.a = hf7Var;
     }
 
     public int getWindowAnimations() {
@@ -50,6 +50,6 @@ public final class ExpandedMenuView extends ListView implements af7, yf7, Adapte
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        a((ff7) getAdapter().getItem(i));
+        a((lf7) getAdapter().getItem(i));
     }
 }

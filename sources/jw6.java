@@ -1,50 +1,59 @@
 // default package
 
-import android.os.Looper;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class jw6 {
-    public static final sq5 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jw6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final /* synthetic */ lw6 f;
 
-    static {
-        Object obj;
-        int i = g0c.a;
-        try {
-            System.getProperty("kotlinx.coroutines.fast.service.loader");
-        } catch (SecurityException unused) {
-        }
-        try {
-            Iterator it = Arrays.asList(new yl()).iterator();
-            it.getClass();
-            Iterator it2 = bqa.a(new iy2(new cqa(it, (byte) 1))).iterator();
-            if (it2.hasNext()) {
-                Object next = it2.next();
-                if (it2.hasNext()) {
-                    ((yl) next).getClass();
-                    do {
-                        ((yl) it2.next()).getClass();
-                    } while (it2.hasNext());
-                }
-                obj = next;
-            } else {
-                obj = null;
-            }
-            if (((yl) obj) == null) {
-                qac.g("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-                return;
-            }
-            Looper mainLooper = Looper.getMainLooper();
-            if (mainLooper != null) {
-                a = new sq5(tq5.a(mainLooper), false);
-            } else {
-                qac.g("The main looper is not available");
-            }
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public jw6(lw6 lw6Var, int i, boolean z) {
+        this.f = lw6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(an.O(11.0f));
+        textPaint.setTypeface(an.o());
+        this.e = Math.max(an.M(7.333f), textPaint.measureText(valueOf)) + an.M(10.0f);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + an.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + an.M(1.0f);
+        float M3 = an.M(17.333f) / 2.0f;
+        int i6 = this.b ? ord.xi : ord.O9;
+        lw6 lw6Var = this.f;
+        int themedColor = lw6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = lw6Var.getThemedColor(ord.m8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = an.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float B = sw2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, B, textPaint);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(an.M(5.0f) + this.e);
     }
 }

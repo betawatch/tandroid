@@ -1,43 +1,12 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dw2 extends g2 {
-    public static final /* synthetic */ sp4 f;
-    public List e;
-
-    static {
-        hg4 hg4Var = new hg4(dw2.class, "CompositionTimeToSample.java");
-        hg4Var.e(hg4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = hg4Var.e(hg4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
-    }
-
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = rie.a(ldf.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new cw2(rie.a(ldf.g(byteBuffer)), byteBuffer.getInt()));
-        }
-    }
-
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (cw2 cw2Var : this.e) {
-            byteBuffer.putInt(cw2Var.a);
-            byteBuffer.putInt(cw2Var.b);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
+public abstract class dw2 {
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
     }
 }

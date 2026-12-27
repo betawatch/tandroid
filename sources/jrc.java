@@ -1,54 +1,29 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class jrc extends d6 {
-    public final /* synthetic */ lrc a;
+public final class jrc extends TLMethod {
+    public String username;
 
-    public jrc(lrc lrcVar) {
-        this.a = lrcVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // d6
-    public final void b(int i) {
-        dx5 dx5Var;
-        lrc lrcVar = this.a;
-        if (i == -1) {
-            if (lrcVar.M >= 0) {
-                dx5Var = ((e) lrcVar).parentLayout;
-                if (dx5Var.getFragmentStack().size() == 1) {
-                    lrcVar.P0();
-                    return;
-                }
-            }
-            lrcVar.finishFragment();
-            return;
-        }
-        if (i == 2) {
-            lrcVar.K0();
-            return;
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lrcVar.getParentActivity());
-            TL_account.Password password = lrcVar.X;
-            String M0 = (password == null || !password.has_password) ? uo6.M0(2131752521, null) : uo6.M0(2131752529, null);
-            String M02 = uo6.M0(2131752528, null);
-            String M03 = uo6.M0(2131754946, null);
-            ef efVar = alertDialog$Builder.a;
-            efVar.X = M0;
-            efVar.V = M02;
-            alertDialog$Builder.j(M03, new p0c(this, (byte) 13));
-            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-            lrcVar.showDialog(efVar);
-            TextView textView = (TextView) efVar.d(-1);
-            if (textView != null) {
-                f8c.X(textView, d7c.k7, null);
-            }
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.checkUsername";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(655677548);
+        outputSerializedData.writeString(this.username);
     }
 }

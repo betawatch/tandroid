@@ -1,26 +1,26 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class i02 implements kn9 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class i02 implements gz3 {
+    public boolean a = false;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ y4b c;
 
-    public /* synthetic */ i02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public i02(float f, y4b y4bVar) {
+        this.b = f;
+        this.c = y4bVar;
     }
 
-    @Override // kn9
-    public final boolean d(int i, View view) {
-        if (!(view instanceof as0)) {
-            return false;
+    @Override // gz3
+    public final void a(z8b z8bVar, float f, float f2) {
+        if (this.a || f < this.b) {
+            return;
         }
-        String str = ((as0) view).getCommand() + " ";
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.setFieldText(str);
-        chatActivityEnterView.q0.c();
-        return true;
+        this.a = true;
+        try {
+            this.c.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
     }
 }

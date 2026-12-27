@@ -1,21 +1,32 @@
 // default package
 
-import java.util.HashMap;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class bd9 {
-    public static final kd9 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bd9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gd9 b;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(bd9.class, da0.a);
-        hashMap2.remove(bd9.class);
-        hashMap.put(ws7.class, ca0.a);
-        hashMap2.remove(ws7.class);
-        hashMap.put(vs7.class, ba0.a);
-        hashMap2.remove(vs7.class);
-        a = new kd9(new HashMap(hashMap), new HashMap(hashMap2));
+    public /* synthetic */ bd9(gd9 gd9Var, byte b) {
+        this.a = b;
+        this.b = gd9Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gd9 gd9Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gd9Var.U = floatValue;
+                gd9Var.r.setUseGyroscope(floatValue);
+                break;
+            default:
+                gd9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gd9Var.e();
+                break;
+        }
     }
 }

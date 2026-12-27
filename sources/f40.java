@@ -1,100 +1,52 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.MediaController;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class f40 extends yi9 {
-    public final e40 H;
-    public final e40 I;
-    public long J;
-    public final /* synthetic */ float K;
-    public final /* synthetic */ a50 L;
-    public float r;
-    public float s;
-    public int w;
-    public long x;
-    public long y;
+public final class f40 extends jg1 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ a38 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f40(a50 a50Var, Activity activity, float f) {
-        super(activity);
-        this.L = a50Var;
-        this.K = f;
-        this.w = 0;
-        this.H = new e40(this, (byte) 0);
-        this.I = new e40(this, (byte) 1);
+    public /* synthetic */ f40(a38 a38Var, ContextThemeWrapper contextThemeWrapper, byte b) {
+        super(contextThemeWrapper);
+        this.b = b;
+        this.c = a38Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
-    
-        if (r6 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a50 a50Var = this.L;
-        f40 f40Var = a50Var.C1;
-        if (a50Var.L1.x || a50Var.z2 == 1) {
-            return false;
-        }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        e40 e40Var = this.H;
-        if (action == 0) {
-            this.r = rawX;
-            this.s = rawY;
-            this.J = System.currentTimeMillis();
-            a50Var.z2 = 0;
-            cn.h3(e40Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
-            }
-            setPressed(true);
-            return true;
-        }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.K;
-                if (f3 > f4 * f4 && a50Var.z2 == 0) {
-                    cn.r(e40Var);
-                    setPressed(false);
+    @Override // jg1
+    public final void c(boolean z) {
+        byte b = this.b;
+        a38 a38Var = this.c;
+        switch (b) {
+            case 0:
+                y40 y40Var = (y40) a38Var;
+                y40Var.updateColors();
+                ll2 ll2Var = y40Var.G1;
+                if (ll2Var != null) {
+                    ll2Var.a(fq.w());
+                    break;
                 }
-            }
-            return true;
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) a38Var;
+                c8 c8Var = photoViewer.J0;
+                if (c8Var != null) {
+                    c8Var.g(z);
+                    photoViewer.J0.setSelectorColor(z ? 259241196 : 268435455);
+                }
+                rle rleVar = photoViewer.J2;
+                if (rleVar != null) {
+                    rleVar.s0(fq.w() || photoViewer.r);
+                }
+                ll2 ll2Var2 = photoViewer.A0;
+                if (ll2Var2 != null) {
+                    ll2Var2.a(fq.w());
+                    break;
+                }
+                break;
         }
-        cn.r(e40Var);
-        e40 e40Var2 = this.I;
-        cn.r(e40Var2);
-        if (a50Var.z2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.J < 300) {
-            MediaController.x().T();
-            f40Var.setProgress(0.0f);
-            f40Var.d();
-        }
-        if (this.w > 0) {
-            this.y = 0L;
-            e40Var2.run();
-            MediaController.x().Z();
-        }
-        a50Var.A2 = -1.0f;
-        setPressed(false);
-        a50Var.z2 = 0;
-        this.w = 0;
-        return true;
     }
 }

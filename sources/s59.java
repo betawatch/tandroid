@@ -1,294 +1,91 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ProfileActivity;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s59 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class s59 extends b2 implements wh1, tma {
+    public final u31 e;
 
-    public /* synthetic */ s59(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public s59(c23 c23Var, u31 u31Var) {
+        super(c23Var, true);
+        this.e = u31Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                final byte b2 = 3;
-                cn.g3(new Runnable() { // from class: u59
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b3) {
-                            case 0:
-                                RectF rectF2 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF3 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF4 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                final byte b3 = 2;
-                cn.g3(new Runnable() { // from class: u59
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b32) {
-                            case 0:
-                                RectF rectF22 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF3 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF4 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                final byte b4 = 0;
-                cn.g3(new Runnable() { // from class: u59
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b32) {
-                            case 0:
-                                RectF rectF22 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF32 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF4 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 3:
-                RectF rectF4 = ProfileActivity.o7;
-                final byte b5 = 1;
-                cn.g3(new Runnable() { // from class: u59
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b5;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b32) {
-                            case 0:
-                                RectF rectF22 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF32 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF42 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                        bxb.v(null, 2131743328, b61.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b61.e0(tL_error2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 4:
-                RectF rectF5 = ProfileActivity.o7;
-                if (tLObject != null) {
-                    cn.g3(new x39(profileActivity, tLObject, (byte) 11));
-                    break;
-                }
-                break;
-            default:
-                RectF rectF6 = ProfileActivity.o7;
-                if (tLObject instanceof TL_account.TL_password) {
-                    profileActivity.L2 = (TL_account.TL_password) tLObject;
-                    break;
-                }
-                break;
+    @Override // b2
+    public final void P(Throwable th, boolean z) {
+        if (this.e.c(th, false) || z) {
+            return;
         }
+        bng.a(this.d, th);
+    }
+
+    @Override // b2
+    public final void Q(Object obj) {
+        this.e.c(null, false);
+    }
+
+    public final void S(z63 z63Var) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        u31 u31Var = this.e;
+        u31Var.getClass();
+        long j = u31.s;
+        do {
+            unsafe = cz.a;
+            if (unsafe.compareAndSwapObject(u31Var, u31.s, (Object) null, z63Var)) {
+                return;
+            }
+        } while (unsafe.getObjectVolatile(u31Var, j) == null);
+        while (true) {
+            Object objectVolatile = cz.a.getObjectVolatile(u31Var, j);
+            dy2 dy2Var = w31.q;
+            if (objectVolatile != dy2Var) {
+                if (objectVolatile == w31.r) {
+                    dld.b("Another handler was already registered and successfully invoked");
+                    return;
+                } else {
+                    ye5.j(objectVolatile, "Another handler is already registered: ");
+                    return;
+                }
+            }
+            dy2 dy2Var2 = w31.r;
+            do {
+                unsafe2 = cz.a;
+                if (unsafe2.compareAndSwapObject(u31Var, u31.s, dy2Var, dy2Var2)) {
+                    z63Var.invoke(u31Var.k());
+                    return;
+                }
+            } while (unsafe2.getObjectVolatile(u31Var, j) == dy2Var);
+        }
+    }
+
+    @Override // tma
+    public final Object a(p13 p13Var, Object obj) {
+        return this.e.a(p13Var, obj);
+    }
+
+    @Override // n86, z76
+    public final void cancel(CancellationException cancellationException) {
+        if (isCancelled()) {
+            return;
+        }
+        if (cancellationException == null) {
+            cancellationException = new a86(l(), null, this);
+        }
+        j(cancellationException);
+    }
+
+    @Override // tma
+    public final Object d(Object obj) {
+        return this.e.d(rde.a);
+    }
+
+    @Override // n86
+    public final void j(CancellationException cancellationException) {
+        CancellationException M = n86.M(this, cancellationException);
+        this.e.c(M, true);
+        i(M);
     }
 }

@@ -1,24 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.view.View;
+import org.telegram.ui.NotificationsSettingsActivity;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class o58 extends bga {
-    public final /* synthetic */ t58 d;
+public final /* synthetic */ class o58 implements do9, ve {
+    public final /* synthetic */ NotificationsSettingsActivity a;
 
-    public o58(t58 t58Var) {
-        this.d = t58Var;
+    public /* synthetic */ o58(NotificationsSettingsActivity notificationsSettingsActivity) {
+        this.a = notificationsSettingsActivity;
     }
 
-    @Override // bga
-    public final void c(boolean z) {
-        this.d.a(!z);
+    @Override // do9
+    public final void d(float f, float f2, int i, View view) {
+        this.a.H0(f, i, view);
     }
 
-    @Override // bga
-    public final CharSequence d() {
-        t58 t58Var = this.d;
-        dxc dxcVar = t58Var.y0;
-        int i = t58Var.L;
-        return dxcVar != null ? (CharSequence) dxcVar.a(Integer.valueOf(i)) : t58Var.d(i);
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        this.a.J0();
+    }
+
+    @Override // do9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // do9
+    public final void q(View view, float f, float f2) {
     }
 }

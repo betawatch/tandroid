@@ -1,23 +1,17 @@
 // default package
 
-import java.nio.charset.Charset;
+import java.util.ArrayList;
 
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final class qfe {
-    public static final bae b = new bae((byte) 1);
-    public final ege a;
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public qfe() {
-        whe wheVar;
-        try {
-            wheVar = (whe) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            wheVar = b;
-        }
-        whe[] wheVarArr = {bae.b, wheVar};
-        ege egeVar = new ege();
-        egeVar.a = wheVarArr;
-        Charset charset = nae.a;
-        this.a = egeVar;
+    public qfe(int i) {
+        this.a = i;
     }
 }

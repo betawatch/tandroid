@@ -1,21 +1,13 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class eo {
-    public BitmapShader a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public int e;
-    public boolean f;
+public final /* synthetic */ class eo {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public eo(Bitmap bitmap) {
-        this.b = bitmap;
-        this.c = bitmap.getWidth();
-        this.d = bitmap.getHeight();
+    public /* synthetic */ eo(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

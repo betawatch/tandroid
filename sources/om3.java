@@ -1,97 +1,38 @@
 // default package
 
 import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class om3 extends FrameLayout {
-    public int a;
-    public TextView b;
-    public TextView c;
-    public RadioButton d;
-    public boolean e;
-    public int f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class om3 extends kr2 {
+    public int H;
+    public final /* synthetic */ Drawable I;
+    public final /* synthetic */ Drawable J;
+    public final /* synthetic */ oo3 K;
 
-    public final void a(boolean z, boolean z2) {
-        RadioButton radioButton = this.d;
-        TextView textView = this.c;
-        setEnabled(z);
-        TextView textView2 = this.b;
-        if (z2) {
-            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
-            textView.animate().alpha(z ? 1.0f : 0.5f).start();
-            radioButton.animate().alpha(z ? 1.0f : 0.5f).start();
-        } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            radioButton.setAlpha(z ? 1.0f : 0.5f);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public om3(oo3 oo3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.K = oo3Var;
+        this.I = drawable3;
+        this.J = drawable4;
     }
 
-    public final void b() {
-        FrameLayout.LayoutParams d;
-        FrameLayout.LayoutParams d2;
-        TextView textView = this.b;
-        TextView textView2 = this.c;
-        int visibility = textView2.getVisibility();
-        boolean z = uo6.a0;
-        if (visibility == 0) {
-            d = eff.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? this.f : 61.0f, 0.0f, z ? 61.0f : this.f, 0.0f);
-        } else {
-            d = eff.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 61.0f : this.f, 0.0f, z ? this.f : 61.0f, 0.0f);
+    @Override // kr2, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        oo3 oo3Var = this.K;
+        int i = oo3Var.b;
+        int f = oo3Var.f(i == 0 ? ord.m8 : ord.G8);
+        if (this.H != f) {
+            this.H = f;
+            int f2 = gr2.f(0.1f, oo3Var.f(i == 0 ? ord.u8 : ord.J8), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.I.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.J.setColorFilter(new PorterDuffColorFilter(f, mode));
         }
-        textView.setLayoutParams(d);
-        RadioButton radioButton = this.d;
-        int visibility2 = textView2.getVisibility();
-        boolean z2 = uo6.a0;
-        if (visibility2 == 0) {
-            d2 = eff.d(22, 22.0f, (z2 ? 5 : 3) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
-        } else {
-            d2 = eff.d(22, 22.0f, (z2 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
-        }
-        radioButton.setLayoutParams(d2);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e) {
-            canvas.drawLine(cn.M(uo6.a0 ? 0.0f : this.f), getHeight() - 1, getMeasuredWidth() - cn.M(uo6.a0 ? this.f : 0.0f), getHeight() - 1, d7c.h0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f) + (this.e ? 1 : 0));
-        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-        int i3 = this.f + 61;
-        TextView textView = this.c;
-        int M = measuredWidth - cn.M(i3 + (textView.getVisibility() == 0 ? 12 : 0));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_30));
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-            M = k09.C(12.0f, textView.getMeasuredWidth(), M);
-        }
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-    }
-
-    public void setHorizontalPadding(int i) {
-        TextView textView = this.c;
-        if (this.f != i) {
-            this.f = i;
-            float f = i;
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = cn.M(f);
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = cn.M(f);
-            b();
-        }
-    }
-
-    public void setTextColor(int i) {
-        this.b.setTextColor(i);
+        super.draw(canvas);
     }
 }

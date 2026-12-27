@@ -1,23 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import java.lang.ref.WeakReference;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface zn0 {
-    int A1();
+public final class zn0 extends l1g {
+    public final Paint a;
+    public final Paint b;
+    public final Matrix c;
+    public WeakReference d;
+    public BitmapShader e;
+    public final /* synthetic */ eo0 f;
 
-    int E0();
+    public zn0(eo0 eo0Var) {
+        this.f = eo0Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Matrix();
+        this.d = new WeakReference(null);
+        paint.setFilterBitmap(true);
+    }
 
-    float I0();
-
-    float J0();
-
-    int i();
-
-    int j0();
-
-    float k1();
-
-    int l1();
-
-    int x0();
+    @Override // l1g
+    public final void b(Canvas canvas, wa5 wa5Var) {
+        ab5 ab5Var = (ab5) eo0.w(wa5Var);
+        eo0 eo0Var = this.f;
+        do0 do0Var = eo0Var.V;
+        int i = eo0Var.c;
+        Bitmap bitmap = ab5Var.f;
+        Object obj = this.d.get();
+        Paint paint = this.a;
+        if (bitmap != obj) {
+            this.d = new WeakReference(bitmap);
+            if (bitmap == null || bitmap.isRecycled()) {
+                this.e = null;
+                paint.setShader(null);
+            } else {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.e = bitmapShader;
+                paint.setShader(bitmapShader);
+            }
+        }
+        if (Color.alpha(eo0Var.x) > 0) {
+            eo0Var.h0.c(canvas, 0);
+        }
+        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
+            Matrix a = ab5Var.a();
+            Matrix matrix = this.c;
+            matrix.set(a);
+            matrix.postTranslate(-eo0Var.d, -eo0Var.e);
+            this.e.setLocalMatrix(matrix);
+            paint.setAlpha(i);
+            do0Var.c(canvas, paint);
+        }
+        int q1 = ord.q1(i / 255.0f, eo0Var.y);
+        if (Color.alpha(q1) > 0) {
+            Paint paint2 = this.b;
+            paint2.setColor(q1);
+            do0Var.c(canvas, paint2);
+        }
+    }
 }

@@ -4,10 +4,8 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_agent;
-import org.telegram.tlgen.TLMethod_agent_getModels;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class fd extends hc {
     public final bd H;
@@ -27,8 +25,8 @@ public final class fd extends hc {
     public final ArrayList V;
     public final qc y;
 
-    public fd(int i, View view, pq2 pq2Var, z6c z6cVar) {
-        super(i, view, pq2Var, z6cVar);
+    public fd(int i, View view, jq2 jq2Var, krd krdVar) {
+        super(i, view, jq2Var, krdVar);
         this.J = new ArrayList();
         this.K = "";
         this.O = -1;
@@ -39,25 +37,25 @@ public final class fd extends hc {
         this.y = qc.c(i);
         bd bdVar = new bd(this, view.getContext());
         this.H = bdVar;
-        this.f.a(bdVar, eff.o(v28.m4, -2));
+        this.f.a(bdVar, tzg.o(e38.m4, -2));
     }
 
-    public static TL_agent.agentModel e(String str, ArrayList arrayList) {
+    public static bic e(String str, ArrayList arrayList) {
         for (int i = 0; i < arrayList.size(); i++) {
-            if (TextUtils.equals(((TL_agent.agentModel) arrayList.get(i)).id, str)) {
-                return (TL_agent.agentModel) arrayList.get(i);
+            if (TextUtils.equals(((bic) arrayList.get(i)).id, str)) {
+                return (bic) arrayList.get(i);
             }
         }
         return null;
     }
 
-    @Override // kf7
+    @Override // qf7
     public final int getMenuAnchorTint() {
         int i = yc.h;
-        return d7c.q1(0.06f, d7c.u0(d7c.Fe, this.d));
+        return ord.q1(0.06f, ord.u0(ord.Fe, this.d));
     }
 
-    @Override // kf7
+    @Override // qf7
     public final int getMenuDimAlpha() {
         return 51;
     }
@@ -67,7 +65,7 @@ public final class fd extends hc {
         bd bdVar = this.H;
         byte b = 0;
         if (z) {
-            cn.r(this.U);
+            an.r(this.U);
             if (this.O >= 0) {
                 ConnectionsManager.getInstance(this.a).cancelRequest(this.O, true);
                 this.O = -1;
@@ -94,18 +92,18 @@ public final class fd extends hc {
         this.N = true;
         String str2 = this.K;
         String str3 = this.L;
-        cj2 cj2Var = new cj2((Object) this, (Object) str2, (byte) 2);
+        vi2 vi2Var = new vi2((Object) this, (Object) str2, (byte) 2);
         qc qcVar = this.y;
         qcVar.getClass();
-        TLMethod_agent_getModels tLMethod_agent_getModels = new TLMethod_agent_getModels();
-        tLMethod_agent_getModels.provider = str;
+        rvc rvcVar = new rvc();
+        rvcVar.provider = str;
         if (TextUtils.isEmpty(str2)) {
             str2 = null;
         }
-        tLMethod_agent_getModels.query = str2;
-        tLMethod_agent_getModels.offset = TextUtils.isEmpty(str3) ? null : str3;
-        tLMethod_agent_getModels.limit = 20;
-        this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_getModels, new oc(b), cj2Var);
+        rvcVar.query = str2;
+        rvcVar.offset = TextUtils.isEmpty(str3) ? null : str3;
+        rvcVar.limit = 20;
+        this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(rvcVar, new oc(b), vi2Var);
         bdVar.c();
     }
 }

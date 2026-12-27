@@ -1,37 +1,102 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ce0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ie0 d;
+public final class ce0 extends oo9 {
+    public final ArrayList i3;
+    public final int j3;
+    public int k3;
+    public final jt l3;
+    public be0 m3;
+    public final /* synthetic */ ge0 n3;
 
-    public ce0(ie0 ie0Var, float f, float f2, boolean z) {
-        this.d = ie0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ce0(ge0 ge0Var, Activity activity) {
+        super(activity, null);
+        byte b;
+        byte b2;
+        this.n3 = ge0Var;
+        this.i3 = new ArrayList();
+        this.j3 = e38.d3;
+        this.k3 = -1;
+        xh6 xh6Var = new xh6();
+        xh6Var.i1(0);
+        setLayoutManager(xh6Var);
+        int i = 0;
+        while (true) {
+            b = 7;
+            b2 = 1;
+            if (i >= 7) {
+                break;
+            }
+            be0 be0Var = new be0();
+            int i2 = this.j3;
+            this.j3 = i2 + 1;
+            be0Var.a = i2;
+            int[] iArr = ge0.i0[i];
+            be0Var.c = iArr[0];
+            be0Var.d = iArr[1];
+            be0Var.e = iArr[2];
+            be0Var.f = iArr[3];
+            this.i3.add(be0Var);
+            i++;
+        }
+        for (int i3 = 0; i3 < 30; i3++) {
+            be0 be0Var2 = new be0();
+            int i4 = this.j3;
+            this.j3 = i4 + 1;
+            be0Var2.a = i4;
+            int[] iArr2 = ge0.j0[i3];
+            be0Var2.c = iArr2[0];
+            be0Var2.d = iArr2[1];
+            be0Var2.e = 0;
+            be0Var2.f = 0;
+            be0Var2.b = true;
+            this.i3.add(be0Var2);
+        }
+        setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        setClipToPadding(false);
+        this.j1 = true;
+        setOnItemClickListener(new t(this, b));
+        jt jtVar = new jt(this, b2);
+        this.l3 = jtVar;
+        setAdapter(jtVar);
+        setOverScrollMode(1);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        v3b v3bVar;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ie0 ie0Var = this.d;
-        ie0Var.Q = floatValue;
-        float V1 = cn.V1(this.a, this.b, floatValue);
-        v3bVar = ((e) ie0Var).simpleActionBar;
-        v3bVar.setTitlesAlpha(ie0Var.Q);
-        if (ie0Var.J && !this.c) {
-            ie0Var.x0(false, 1.0f - ie0Var.Q);
+    public final void I1(be0 be0Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.i3;
+            if (i >= arrayList.size()) {
+                this.m3 = be0Var;
+                this.k3 = 1;
+                break;
+            } else {
+                if (((be0) arrayList.get(i)).equals(be0Var)) {
+                    this.k3 = ((be0) arrayList.get(i)).a;
+                    break;
+                }
+                i++;
+            }
         }
-        ie0Var.r.setTranslationY(V1);
-        ie0Var.y.setTranslationY(V1);
-        ie0Var.fragmentView.invalidate();
+        this.l3.f();
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i) / this.l3.b();
+        ge0 ge0Var = this.n3;
+        ge0Var.S = size;
+        if (size < an.M(39.0f)) {
+            ge0Var.S = an.M(39.0f);
+        } else if (ge0Var.S > an.M(150.0f)) {
+            ge0Var.S = an.M(48.0f);
+        }
+        super.onMeasure(i, i2);
     }
 }

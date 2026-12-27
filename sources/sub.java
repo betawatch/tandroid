@@ -1,55 +1,77 @@
 // default package
 
-import android.view.ScaleGestureDetector;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class sub extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final /* synthetic */ tub a;
+public final class sub extends e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lvb b;
 
-    public sub(tub tubVar) {
-        this.a = tubVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sub(lvb lvbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = lvbVar;
+                super(null);
+                this.currentAccount = lvbVar.c;
+                break;
+            default:
+                this.b = lvbVar;
+                break;
+        }
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        ztb ztbVar;
-        tub tubVar = this.a;
-        uub uubVar = tubVar.i0;
-        if (!tubVar.e0 || (ztbVar = uubVar.F0) == null || uubVar.j0 != 0 || ztbVar.s || uubVar.E0.getFilledProgress() >= 1.0f) {
-            return false;
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        lvb lvbVar = this.b;
+        switch (b) {
         }
-        float scaleFactor = uubVar.X1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        uubVar.X1 = scaleFactor;
-        uubVar.X1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        uubVar.F0.setZoom(uubVar.X1);
-        lqd lqdVar = uubVar.Z0;
-        if (lqdVar != null) {
-            lqdVar.b(false, uubVar.X1);
-        }
-        uubVar.j0(true);
-        return true;
+        return lvbVar.b;
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        tub tubVar = this.a;
-        uub uubVar = tubVar.i0;
-        if (uubVar.F0 == null || uubVar.j0 != 0 || uubVar.O0) {
-            return false;
+    @Override // org.telegram.ui.ActionBar.e
+    public final krd getResourceProvider() {
+        byte b = this.a;
+        lvb lvbVar = this.b;
+        switch (b) {
+            case 0:
+                return new gx0(lvbVar.a, (byte) 8);
+            default:
+                return new gx0(lvbVar.a, (byte) 9);
         }
-        tubVar.e0 = true;
-        return super.onScaleBegin(scaleGestureDetector);
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        tub tubVar = this.a;
-        tubVar.e0 = false;
-        uub uubVar = tubVar.i0;
-        uubVar.d(false);
-        uubVar.c();
-        super.onScaleEnd(scaleGestureDetector);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
+        }
     }
 }

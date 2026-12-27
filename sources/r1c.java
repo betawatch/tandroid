@@ -1,31 +1,46 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class r1c extends v1c {
-    public int d;
+public final class r1c extends TLObject {
+    private int flags;
+    public boolean offline_only;
+    public TL_account.TL_businessRecipients recipients;
+    public s1c schedule;
+    public int shortcut_id;
 
-    @Override // v1c
-    public final int a(e2c e2cVar, x1c x1cVar, q1c q1cVar, int i, boolean z) {
-        return Math.max(0, this.a - q1cVar.a(x1cVar, i));
+    public static r1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (r1c) TLObject.TLdeserialize("businessAwayMessage", -283809188 != i ? null : new r1c(), inputSerializedData, i, z);
     }
 
-    @Override // v1c
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "businessAwayMessage";
     }
 
-    @Override // v1c
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.offline_only = TLObject.hasFlag(readInt32, 1);
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.schedule = s1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.recipients = TL_account.TL_businessRecipients.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // v1c
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-283809188);
+        int flag = TLObject.setFlag(this.flags, 1, this.offline_only);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        this.schedule.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

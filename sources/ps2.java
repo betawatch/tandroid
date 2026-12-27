@@ -2,63 +2,78 @@
 
 import android.content.Context;
 import android.text.SpannableStringBuilder;
+import android.view.View;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ps2 extends j11 {
-    public final gl2 R1;
-    public jtc S1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ps2 extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public ps2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super(2, 0, (z6c) null, context, false);
-        this.D1 = cn.M(30.0f);
-        un9 un9Var = this.m1;
-        int i = this.v0;
-        un9Var.setPadding(i, 0, i, cn.M(130.0f) + cn.n);
-        this.m1.setClipToPadding(false);
-        d81 d81Var = new d81(this.K0, context, true);
-        d81Var.setText(uo6.M0(2131752532, null));
-        d81Var.e();
-        d81Var.f();
-        d81Var.setOnClickListener(new x91(this, (byte) 20));
-        boolean V = fh2.V(chat);
-        d81 d81Var2 = new d81(this.K0, context, true);
-        d81Var2.setText(uo6.M0(V ? 2131751847 : 2131751845, null));
-        d81Var2.f();
-        d81Var2.setOnClickListener(new te1((Object) this, (Object) runnable, (byte) 23));
-        gl2 gl2Var = new gl2(context, (byte) 3);
-        TextView textView = (TextView) gl2Var.d;
-        TextView textView2 = (TextView) gl2Var.c;
-        this.R1 = gl2Var;
-        gl2Var.setPadding(cn.M(20.0f), 0, cn.M(20.0f), cn.M(17.0f));
-        ((yg0) gl2Var.b).g(chat, new le0(chat));
-        textView2.setText(im3.l(chat));
-        int i2 = d7c.A6;
-        f8c.X(textView2, i2, this.K0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new nr2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) uo6.M0(V ? 2131751848 : 2131751846, null));
-        f8c.X(textView, i2, this.K0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(d81Var2, eff.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(70.0f) + cn.n));
-        this.b.addView(d81Var, eff.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(12.0f) + cn.n));
-        this.S1.O(false);
+    static {
+        kce.h(new ps2());
     }
 
-    @Override // j11
-    public final tn9 C0(un9 un9Var) {
-        jtc jtcVar = new jtc(this.m1, getContext(), this.a, 0, true, new nc2(this, (byte) 8), this.K0);
-        this.S1 = jtcVar;
-        jtcVar.r = false;
-        return jtcVar;
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        qs2 qs2Var = (qs2) view;
+        os2 os2Var = (os2) lceVar.H;
+        TLRPC.User user = os2Var.b;
+        long j = os2Var.a;
+        ns2 ns2Var = (ns2) lceVar.I;
+        boolean z2 = os2Var.c;
+        boolean z3 = !lceVar.j;
+        int i = qs2.L;
+        TextView textView = qs2Var.d;
+        qs2Var.I = ns2Var;
+        qs2Var.J = j;
+        qs2Var.K = user.id;
+        int i2 = qs2Var.b;
+        TLRPC.Chat O0 = kq7.w1(i2).O0(Long.valueOf(-j));
+        TLRPC.User b2 = kq7.w1(i2).b2(Long.valueOf(j));
+        qs2Var.f.setText(dm3.k(mfe.w0, j));
+        qs2Var.h.setText(an.R2(qo6.a0(null, null, b2 != null ? 2131751821 : yg2.V(O0) ? 2131751820 : 2131751819, dm3.t(user)), ord.Rl, null, new wd((byte) 10), false));
+        if (b2 != null) {
+            textView.setVisibility(8);
+        } else if (O0 == null || O0.participants_count <= 0) {
+            textView.setVisibility(8);
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
+            spannableStringBuilder.setSpan(qs2Var.s, 0, 1, 33);
+            long j2 = O0.participants_count;
+            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? qo6.E(j2, ',') : an.p0((int) j2, 1000000)));
+            textView.setText(spannableStringBuilder);
+            textView.setVisibility(0);
+        }
+        TextView textView2 = qs2Var.n;
+        if (z2) {
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(8);
+        }
+        qs2Var.y = z3;
+        vg0 vg0Var = qs2Var.c;
+        if (b2 != null) {
+            vg0Var.g(b2, new je0(0, b2));
+        } else {
+            vg0Var.g(O0, new je0(O0));
+        }
+        qs2Var.e.g(user, new je0(0, user));
     }
 
-    @Override // j11
-    public final CharSequence F0() {
-        return null;
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        qs2 qs2Var = new qs2(i, krdVar, context);
+        qs2Var.setLayoutParams(new bp9(-1, -2));
+        qs2Var.setClickable(false);
+        return qs2Var;
+    }
+
+    @Override // kce
+    public final boolean e(lce lceVar, lce lceVar2) {
+        os2 os2Var = (os2) lceVar.H;
+        os2 os2Var2 = (os2) lceVar2.H;
+        return os2Var.a == os2Var2.a && dm3.d(os2Var.b) == dm3.d(os2Var2.b);
     }
 }

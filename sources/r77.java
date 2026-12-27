@@ -1,107 +1,121 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.a;
-import android.util.Log;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.common.api.Scope;
+import j$.util.Objects;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.util.Comparator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class r77 implements View.OnClickListener {
+public final class r77 implements Comparator {
+    public static final r77 b = new r77(0);
+    public static final r77 c = new r77(1);
+    public static final r77 d = new r77(2);
+    public static final /* synthetic */ r77 e = new r77(3);
+    public static final /* synthetic */ r77 f = new r77(12);
+    public static final /* synthetic */ r77 h = new r77(13);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w77 b;
 
-    public /* synthetic */ r77(w77 w77Var, byte b) {
-        this.a = b;
-        this.b = w77Var;
+    public /* synthetic */ r77(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        PlaybackStateCompat playbackStateCompat;
-        PendingIntent sessionActivity;
-        byte b = this.a;
-        int i = 0;
-        w77 w77Var = this.b;
-        switch (b) {
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
+    
+        if (r5 == null) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
+    
+        return -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
+    
+        if (r5 != false) goto L46;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                Context context = w77Var.s;
-                AccessibilityManager accessibilityManager = w77Var.H0;
-                int id = view.getId();
-                if (id != 16908313 && id != 16908314) {
-                    if (id != R.id.mr_control_playback_ctrl) {
-                        if (id == R.id.mr_close) {
-                            w77Var.dismiss();
-                            break;
-                        }
-                    } else {
-                        yi4 yi4Var = w77Var.m0;
-                        if (yi4Var != null && (playbackStateCompat = w77Var.o0) != null) {
-                            if (playbackStateCompat.a == 3) {
-                                long j = playbackStateCompat.e;
-                                if ((514 & j) != 0) {
-                                    yi4Var.o().a.pause();
-                                    i = R.string.mr_controller_pause;
-                                } else if ((j & 1) != 0) {
-                                    yi4Var.o().a.stop();
-                                    i = R.string.mr_controller_stop;
-                                }
-                            } else if ((playbackStateCompat.e & 516) != 0) {
-                                yi4Var.o().a.play();
-                                i = R.string.mr_controller_play;
-                            }
-                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
-                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
-                                obtain.setPackageName(context.getPackageName());
-                                obtain.setClassName(r77.class.getName());
-                                obtain.getText().add(context.getString(i));
-                                accessibilityManager.sendAccessibilityEvent(obtain);
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    if (w77Var.r.g()) {
-                        g97 g97Var = w77Var.h;
-                        int i2 = id == 16908313 ? 2 : 1;
-                        g97Var.getClass();
-                        g97.j(i2);
-                    }
-                    w77Var.dismiss();
-                    break;
-                }
-                break;
+                return ((l97) obj).d.compareToIgnoreCase(((l97) obj2).d);
             case 1:
-                w77Var.dismiss();
-                break;
+                return ((l97) obj).d.compareToIgnoreCase(((l97) obj2).d);
             case 2:
-                yi4 yi4Var2 = w77Var.m0;
-                if (yi4Var2 != null && (sessionActivity = ((a) yi4Var2.b).a.getSessionActivity()) != null) {
-                    try {
-                        sessionActivity.send();
-                        w77Var.dismiss();
-                        break;
-                    } catch (PendingIntent.CanceledException unused) {
-                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
-                        return;
+                return ((l97) obj).d.compareToIgnoreCase(((l97) obj2).d);
+            case 3:
+                ((yff) obj2).getClass();
+                ((yff) obj).getClass();
+                return 0;
+            case 4:
+                return ((iq2) obj2).b() - ((iq2) obj).b();
+            case 5:
+                av3 av3Var = (av3) obj;
+                av3 av3Var2 = (av3) obj2;
+                int i = av3Var.a - av3Var2.a;
+                return i == 0 ? av3Var.b - av3Var2.b : i;
+            case 6:
+                Runnable runnable = (Runnable) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                return (runnable2 instanceof nv3 ? ((nv3) runnable2).a : 1) - (runnable instanceof nv3 ? ((nv3) runnable).a : 1);
+            case 7:
+                u35 u35Var = (u35) obj;
+                u35 u35Var2 = (u35) obj2;
+                RecyclerView recyclerView = u35Var.d;
+                if ((recyclerView == null) == (u35Var2.d == null)) {
+                    boolean z = u35Var.a;
+                    if (z == u35Var2.a) {
+                        int i2 = u35Var2.b - u35Var.b;
+                        if (i2 == 0 && (i2 = u35Var.c - u35Var2.c) == 0) {
+                            return 0;
+                        }
+                        return i2;
                     }
                 }
                 break;
-            default:
-                boolean z = w77Var.y0;
-                w77Var.y0 = !z;
-                if (!z) {
-                    w77Var.Y.setVisibility(0);
+            case 8:
+                return ((qjb) obj).d - ((qjb) obj2).d;
+            case 9:
+                InetAddress inetAddress = (InetAddress) obj;
+                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
+                    return inetAddress instanceof Inet6Address ? -1 : 1;
                 }
-                w77Var.E0 = w77Var.y0 ? w77Var.F0 : w77Var.G0;
-                w77Var.t(true);
-                break;
+                return 0;
+            case 10:
+                return ((loe) obj).b - ((loe) obj2).b;
+            case 11:
+                moe moeVar = (moe) ((View) obj).getLayoutParams();
+                moe moeVar2 = (moe) ((View) obj2).getLayoutParams();
+                boolean z2 = moeVar.a;
+                return z2 != moeVar2.a ? z2 ? 1 : -1 : moeVar.e - moeVar2.e;
+            case 12:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            case 13:
+                ig4 ig4Var = (ig4) obj2;
+                ig4 ig4Var2 = (ig4) obj;
+                return !ig4Var2.a.equals(ig4Var.a) ? ig4Var2.a.compareTo(ig4Var.a) : Long.compare(ig4Var2.b(), ig4Var.b());
+            case 14:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            default:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                Objects.requireNonNull(entry);
+                Objects.requireNonNull(entry2);
+                Comparable comparable = (Comparable) entry.getKey();
+                Comparable comparable2 = (Comparable) entry2.getKey();
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
         }
     }
 }

@@ -1,55 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class uac extends nj9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public final class uac extends x9c {
+    public TLRPC.TL_chatBannedRights default_banned_rights;
+    public TLRPC.Peer peer;
+    public int version;
 
-    static {
-        String str = swc.a;
-        d = "1";
-        e = "2";
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateChatDefaultBannedRights";
     }
 
-    public uac() {
-        this.b = false;
-        this.c = false;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
-    @Override // nj9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // nj9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(nj9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uac)) {
-            return false;
-        }
-        uac uacVar = (uac) obj;
-        return this.c == uacVar.c && this.b == uacVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public uac(boolean z) {
-        this.b = true;
-        this.c = z;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1421875280);
+        this.peer.serializeToStream(outputSerializedData);
+        this.default_banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

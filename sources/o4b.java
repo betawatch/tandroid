@@ -1,63 +1,27 @@
 // default package
 
-import java.util.ArrayList;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class o4b {
+    public static final o4b a;
+    public static final o4b b;
+    public static final /* synthetic */ o4b[] c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class o4b extends eo9 {
-    public boolean m;
-    public boolean n;
-
-    public o4b() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
+    static {
+        o4b o4bVar = new o4b("ICON", 0);
+        a = o4bVar;
+        o4b o4bVar2 = new o4b("TEXT", 1);
+        b = o4bVar2;
+        c = new o4b[]{o4bVar, o4bVar2};
     }
 
-    @Override // eo9
-    public boolean a(vo9 vo9Var, gh9 gh9Var, gh9 gh9Var2) {
-        int i;
-        int i2;
-        if (gh9Var != null && ((i = gh9Var.b) != (i2 = gh9Var2.b) || gh9Var.c != gh9Var2.c || this.n)) {
-            return r(vo9Var, gh9Var, i, gh9Var.c, i2, gh9Var2.c);
-        }
-        p(vo9Var);
-        return true;
+    public static o4b valueOf(String str) {
+        return (o4b) Enum.valueOf(o4b.class, str);
     }
 
-    public abstract void p(vo9 vo9Var);
-
-    public abstract boolean q(vo9 vo9Var, vo9 vo9Var2, gh9 gh9Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(vo9 vo9Var, gh9 gh9Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(vo9 vo9Var, gh9 gh9Var);
-
-    public boolean t(vo9 vo9Var) {
-        return !this.m || vo9Var.h();
-    }
-
-    public final void u(vo9 vo9Var) {
-        w(vo9Var);
-        d(vo9Var);
-    }
-
-    public final void v(vo9 vo9Var) {
-        x(vo9Var);
-        d(vo9Var);
-    }
-
-    public abstract void y();
-
-    public void w(vo9 vo9Var) {
-    }
-
-    public void x(vo9 vo9Var) {
+    public static o4b[] values() {
+        return (o4b[]) c.clone();
     }
 }

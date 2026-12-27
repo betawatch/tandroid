@@ -1,29 +1,29 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerRewinder;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class h1d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerRewinder b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class h1d extends TLMethod {
+    public String token;
 
-    public /* synthetic */ h1d(VideoPlayerRewinder videoPlayerRewinder, byte b) {
-        this.a = b;
-        this.b = videoPlayerRewinder;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerRewinder videoPlayerRewinder = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerRewinder.lambda$updateRewindSpeed$0();
-                break;
-            default:
-                videoPlayerRewinder.lambda$cancelRewind$1();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.importContactToken";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(318789512);
+        outputSerializedData.writeString(this.token);
     }
 }

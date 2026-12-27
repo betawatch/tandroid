@@ -1,90 +1,30 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class b08 extends ws8 {
-    public ImageReceiver a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ qh7 c;
-    public final /* synthetic */ o08 d;
+public final /* synthetic */ class b08 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y08 b;
 
-    public b08(o08 o08Var, int i, qh7 qh7Var) {
-        this.d = o08Var;
-        this.b = i;
-        this.c = qh7Var;
+    public /* synthetic */ b08(y08 y08Var, byte b) {
+        this.a = b;
+        this.b = y08Var;
     }
 
-    @Override // ws8, ct8
-    public final void C() {
-        ImageReceiver imageReceiver = this.a;
-        if (imageReceiver != null) {
-            imageReceiver.u0(true, true);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        y08 y08Var = this.b;
+        switch (b) {
+            case 0:
+                y08Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y08Var.m2();
+                break;
+            default:
+                y08Var.v1();
+                break;
         }
-        this.a = null;
-    }
-
-    @Override // ws8, ct8
-    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (qh7Var != null) {
-            o08 o08Var = this.d;
-            k08[] k08VarArr = o08Var.b;
-            int length = k08VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
-                }
-                j08 j08Var = k08VarArr[i2].h;
-                if (j08Var != null && j08Var.K) {
-                    for (int i3 = 0; i3 < j08Var.getChildCount(); i3++) {
-                        View childAt = j08Var.getChildAt(i3);
-                        if (childAt instanceof vh4) {
-                            vh4 vh4Var = (vh4) childAt;
-                            ArrayList<qh7> media = vh4Var.getMedia();
-                            int i4 = 0;
-                            while (i4 < media.size()) {
-                                qh7 qh7Var2 = media.get(i4);
-                                if (qh7Var2.i1() == qh7Var.i1() && qh7.E0(qh7Var2.k) == qh7.E0(qh7Var.k)) {
-                                    ArrayList arrayList = vh4Var.Q;
-                                    yg0 yg0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (yg0) arrayList.get(i4);
-                                    if (yg0Var != null && yg0Var.isAttachedToWindow() && yg0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        yg0Var.getLocationInWindow(iArr);
-                                        dt8 dt8Var = new dt8();
-                                        dt8Var.b = iArr[0];
-                                        dt8Var.c = iArr[1];
-                                        dt8Var.d = j08Var;
-                                        j08Var.getLocationInWindow(iArr);
-                                        dt8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = yg0Var.getImageReceiver();
-                                        dt8Var.a = imageReceiver;
-                                        dt8Var.e = imageReceiver.o();
-                                        dt8Var.h = dt8Var.a.y();
-                                        dt8Var.f = qh7.E0(qh7Var.k);
-                                        dt8Var.j = o08Var.R0();
-                                        this.a = dt8Var.a;
-                                        return dt8Var;
-                                    }
-                                } else {
-                                    i4++;
-                                }
-                            }
-                        }
-                    }
-                }
-                i2++;
-            }
-        }
-        return null;
-    }
-
-    @Override // ws8, ct8
-    public final void Y(wx1 wx1Var) {
-        this.d.K1(wx1Var, this.b, this.c);
     }
 }

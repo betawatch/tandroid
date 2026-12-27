@@ -1,38 +1,35 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class suc extends ey5 {
-    public final String b;
-    public final String c;
+public final class suc extends TLMethod {
+    public ArrayList<Long> other_uids;
+    public String token;
+    public int token_type;
 
-    public suc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || suc.class != obj.getClass()) {
-            return false;
-        }
-        suc sucVar = (suc) obj;
-        return this.a.equals(sucVar.a) && Objects.equals(this.b, sucVar.b) && this.c.equals(sucVar.c);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.unregisterDevice";
     }
 
-    public final int hashCode() {
-        int k = yw2.k(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((k + (str != null ? str.hashCode() : 0)) * 31);
-    }
-
-    @Override // ey5
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1779249670);
+        outputSerializedData.writeInt32(this.token_type);
+        outputSerializedData.writeString(this.token);
+        Vector.serializeLong(outputSerializedData, this.other_uids);
     }
 }

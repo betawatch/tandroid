@@ -1,102 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ld9 implements mxc {
-    public final /* synthetic */ byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public hj4 d;
-    public final l68 e;
+public final class ld9 extends ox4 {
+    public final /* synthetic */ qd9 b;
 
-    public /* synthetic */ ld9(l68 l68Var, byte b) {
-        this.a = b;
-        this.e = l68Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ld9(qd9 qd9Var, aha ahaVar) {
+        super(ahaVar);
+        this.b = qd9Var;
     }
 
-    @Override // mxc
-    public final mxc b(String str) {
-        byte b = this.a;
-        l68 l68Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((jd9) l68Var).i(this.d, str, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((kzd) l68Var).c(this.d, str, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((a0e) l68Var).c(this.d, str, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((y9e) l68Var).c(this.d, str, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((cce) l68Var).c(this.d, str, this.c);
-                return this;
-        }
-    }
-
-    @Override // mxc
-    public final mxc c(boolean z) {
-        byte b = this.a;
-        l68 l68Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((jd9) l68Var).c(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((kzd) l68Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((a0e) l68Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((y9e) l68Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new qa4("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((cce) l68Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-        }
+    @Override // ox4, aha
+    public final long h() {
+        return this.b.X;
     }
 }

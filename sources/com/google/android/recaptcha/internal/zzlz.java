@@ -4,13 +4,13 @@ import android.os.Build;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class zzlz {
     public static final Map zza() {
-        ld8[] ld8VarArr = {new ld8(-4, zzcd.zzo), new ld8(-12, zzcd.zzp), new ld8(-6, zzcd.zzk), new ld8(-11, zzcd.zzm), new ld8(-13, zzcd.zzq), new ld8(-14, zzcd.zzr), new ld8(-2, zzcd.zzl), new ld8(-7, zzcd.zzs), new ld8(-5, zzcd.zzt), new ld8(-9, zzcd.zzu), new ld8(-8, zzcd.zzE), new ld8(-15, zzcd.zzn), new ld8(-1, zzcd.zzv), new ld8(-3, zzcd.zzx), new ld8(-10, zzcd.zzy)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(fy6.b(15));
-        fy6.d(linkedHashMap, ld8VarArr);
+        ge8[] ge8VarArr = {new ge8(-4, zzcd.zzo), new ge8(-12, zzcd.zzp), new ge8(-6, zzcd.zzk), new ge8(-11, zzcd.zzm), new ge8(-13, zzcd.zzq), new ge8(-14, zzcd.zzr), new ge8(-2, zzcd.zzl), new ge8(-7, zzcd.zzs), new ge8(-5, zzcd.zzt), new ge8(-9, zzcd.zzu), new ge8(-8, zzcd.zzE), new ge8(-15, zzcd.zzn), new ge8(-1, zzcd.zzv), new ge8(-3, zzcd.zzx), new ge8(-10, zzcd.zzy)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(ny6.b(15));
+        ny6.d(linkedHashMap, ge8VarArr);
         int i = Build.VERSION.SDK_INT;
         if (i >= 26) {
             linkedHashMap.put(-16, zzcd.zzw);

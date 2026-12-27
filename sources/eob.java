@@ -1,24 +1,14 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class eob implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ cxc b;
-    public final /* synthetic */ uob c;
-
-    public eob(uob uobVar, long j, cxc cxcVar) {
-        this.c = uobVar;
-        this.a = j;
-        this.b = cxcVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cn.g3(new th9((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class eob extends EditTextBoldCursor {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
     }
 }

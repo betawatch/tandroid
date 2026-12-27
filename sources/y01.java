@@ -1,329 +1,58 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class y01 extends te4 {
-    public final /* synthetic */ byte o = 0;
-    public final Rect p;
-    public final /* synthetic */ View q;
+public final class y01 extends fz7 {
+    public final /* synthetic */ boolean g0;
+    public final /* synthetic */ e11 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y01(c11 c11Var, c11 c11Var2) {
-        super(c11Var2);
-        this.q = c11Var;
-        this.p = new Rect();
+    public y01(e11 e11Var, Context context, boolean z, boolean z2) {
+        super(context);
+        this.h0 = e11Var;
+        this.g0 = z;
     }
 
-    @Override // te4
-    public final int g(float f, float f2) {
-        byte b = this.o;
-        View view = this.q;
-        switch (b) {
-            case 0:
-                c11 c11Var = (c11) view;
-                ArrayList arrayList = c11Var.V;
-                if (c11Var.c0 >= 0.5f) {
-                    k3a k3aVar = c11Var.m0;
-                    if (k3aVar == null || !k3aVar.getBounds().contains((int) f, (int) f2)) {
-                        int size = arrayList.size() - 1;
-                        while (size >= 0) {
-                            b11 b11Var = (b11) arrayList.get(size);
-                            float f3 = b11Var.i;
-                            RectF rectF = b11Var.a;
-                            if (Math.abs(f3) < 0.4f && rectF.contains(f, f2)) {
-                                Rect bounds = b11Var.d.l.getBounds();
-                                if (!bounds.isEmpty() && bounds.contains((int) (f - rectF.left), (int) ((f2 - rectF.top) - cn.M(24.0f)))) {
-                                    break;
-                                } else {
-                                    break;
-                                }
-                            } else {
-                                size--;
-                            }
-                        }
-                        break;
-                    }
-                }
-                break;
-            default:
-                nm9 nm9Var = (nm9) view;
-                if (Math.abs(f - nm9Var.o0) > cn.M(30.0f) || Math.abs(f2 - nm9Var.n0) > cn.M(30.0f) || nm9Var.b() || nm9Var.y0) {
-                    if (Math.abs(f - nm9Var.p0) > cn.M(30.0f) || Math.abs(f2 - nm9Var.n0) > cn.M(30.0f) || nm9Var.b() || nm9Var.y0) {
-                        if (Math.abs(f - nm9Var.m0) > cn.M(60.0f) || Math.abs(f2 - nm9Var.n0) > cn.M(60.0f)) {
-                        }
-                    }
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        e11 e11Var = this.h0;
+        e11Var.N0(canvas, this);
+        super.dispatchDraw(canvas);
+        e11Var.M0(canvas, this);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            e11 e11Var = this.h0;
+            if (y < e11Var.t0.getBounds().top) {
+                e11Var.dismiss();
+            }
         }
-        return 1;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // te4
-    public final void h(ArrayList arrayList) {
-        byte b = this.o;
-        View view = this.q;
-        switch (b) {
-            case 0:
-                c11 c11Var = (c11) view;
-                ArrayList arrayList2 = c11Var.V;
-                if (c11Var.c0 >= 0.5f) {
-                    k3a k3aVar = c11Var.m0;
-                    if (k3aVar != null && !k3aVar.getBounds().isEmpty()) {
-                        arrayList.add(1);
-                    }
-                    for (int i = 0; i < arrayList2.size(); i++) {
-                        b11 b11Var = (b11) arrayList2.get(i);
-                        if (Math.abs(b11Var.i) < 0.4f && !b11Var.a.isEmpty()) {
-                            arrayList.add(Integer.valueOf(i + 1000));
-                            if (!b11Var.d.l.getBounds().isEmpty()) {
-                                arrayList.add(Integer.valueOf(i + 2000));
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                nm9 nm9Var = (nm9) view;
-                if (!nm9Var.b() && !nm9Var.y0) {
-                    arrayList.add(0);
-                }
-                arrayList.add(1);
-                if (!nm9Var.b() && !nm9Var.y0) {
-                    arrayList.add(2);
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // fz7, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        e11 e11Var = this.h0;
+        e11Var.p1 = size;
+        e11Var.J0(i, i2);
+        if (this.g0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(e11Var.p1, TLObject.FLAG_30);
         }
-    }
-
-    @Override // te4
-    public final boolean k(int i, int i2) {
-        int i3;
-        boolean z;
-        byte b = this.o;
-        View view = this.q;
-        switch (b) {
-            case 0:
-                c11 c11Var = (c11) view;
-                ArrayList arrayList = c11Var.V;
-                if (i2 == 16) {
-                    if (i == 1) {
-                        u01 u01Var = c11Var.a;
-                        if (u01Var != null) {
-                            u01Var.f();
-                        }
-                        c11Var.a(false);
-                    } else {
-                        if (i >= 2000) {
-                            i3 = i - 2000;
-                            z = true;
-                        } else if (i >= 1000) {
-                            i3 = i - 1000;
-                            z = false;
-                        }
-                        if (i3 >= 0 && i3 < arrayList.size()) {
-                            b11 b11Var = (b11) arrayList.get(i3);
-                            u01 u01Var2 = c11Var.a;
-                            if (z) {
-                                if (u01Var2 != null) {
-                                    u01Var2.g(b11Var.c, new x0(this, b11Var, (byte) 12));
-                                }
-                            } else if (u01Var2 != null) {
-                                c11Var.a(false);
-                                b11Var.getClass();
-                                c11Var.a.e(b11Var.c);
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                nm9 nm9Var = (nm9) view;
-                if (nm9Var.a != null && !nm9Var.y0 && i2 == 16) {
-                    if (i != 0) {
-                        if (i != 1) {
-                            if (i == 2 && !nm9Var.b()) {
-                                nm9Var.d(180.0f);
-                                ((utb) nm9Var.a).b();
-                            }
-                        } else if (nm9Var.b()) {
-                            ((utb) nm9Var.a).a();
-                        } else if (nm9Var.v0) {
-                            nm9Var.v0 = false;
-                            nm9Var.D0 = false;
-                            nm9Var.z0 = SystemClock.elapsedRealtime();
-                            nm9Var.y0 = true;
-                            ((utb) nm9Var.a).e(false);
-                            nm9Var.invalidate();
-                        } else {
-                            boolean z2 = nm9Var.s0;
-                            mm9 mm9Var = nm9Var.a;
-                            if (!z2) {
-                                ((utb) mm9Var).d();
-                            } else if (((utb) mm9Var).a.Z()) {
-                                nm9Var.V = 0L;
-                                nm9Var.U = System.currentTimeMillis();
-                                nm9Var.E0 = false;
-                                ((utb) nm9Var.a).f(new s69(this, (byte) 20), false);
-                            }
-                        }
-                    } else if (!nm9Var.b()) {
-                        if (nm9Var.v0 && nm9Var.E0) {
-                            nm9Var.D0 = false;
-                            nm9Var.K0.f(true, 1.0f);
-                            os5 os5Var = ((utb) nm9Var.a).a.X0;
-                            os5Var.a.t(uo6.M0(2131744111, null), true, true);
-                            os5Var.invalidate();
-                            nm9Var.invalidate();
-                        } else {
-                            ((utb) nm9Var.a).c();
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // te4
-    public final void l(int i, v4 v4Var) {
-        int i2;
-        boolean z;
-        boolean z2;
-        byte b = this.o;
-        String str = "";
-        View view = this.q;
-        Rect rect = this.p;
-        switch (b) {
-            case 0:
-                c11 c11Var = (c11) view;
-                ArrayList arrayList = c11Var.V;
-                v4Var.i("android.widget.Button");
-                v4Var.b(s4.e);
-                if (i != 1) {
-                    if (i < 2000) {
-                        if (i < 1000) {
-                            rect.set(0, 0, 1, 1);
-                            v4Var.h(rect);
-                            v4Var.p(false);
-                            break;
-                        } else {
-                            i2 = i - 1000;
-                            z = false;
-                        }
-                    } else {
-                        i2 = i - 2000;
-                        z = true;
-                    }
-                    if (i2 >= 0 && i2 < arrayList.size()) {
-                        b11 b11Var = (b11) arrayList.get(i2);
-                        t01 t01Var = b11Var.c;
-                        RectF rectF = b11Var.a;
-                        if (t01Var != null && t01Var.b() != null) {
-                            str = b11Var.c.b();
-                        }
-                        if (!z) {
-                            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                            v4Var.h(rect);
-                            v4Var.j(TextUtils.isEmpty(str) ? uo6.M0(2131747382, null) : y50.k(new StringBuilder(uo6.M0(2131747382, null)), ", ", str));
-                            break;
-                        } else {
-                            Rect bounds = b11Var.d.l.getBounds();
-                            rect.set((int) (rectF.left + bounds.left), (int) (rectF.top + cn.M(24.0f) + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.top + cn.M(24.0f) + bounds.bottom));
-                            v4Var.h(rect);
-                            v4Var.j(TextUtils.isEmpty(str) ? uo6.M0(2131751964, null) : y50.k(new StringBuilder(uo6.M0(2131751964, null)), ", ", str));
-                            break;
-                        }
-                    } else {
-                        rect.set(0, 0, 1, 1);
-                        v4Var.h(rect);
-                        v4Var.p(false);
-                        break;
-                    }
-                } else {
-                    k3a k3aVar = c11Var.m0;
-                    if (k3aVar != null) {
-                        rect.set(k3aVar.getBounds());
-                    } else {
-                        rect.set(0, 0, 1, 1);
-                        v4Var.p(false);
-                    }
-                    v4Var.h(rect);
-                    v4Var.j(uo6.M0(2131753054, null));
-                    break;
-                }
-                break;
-            default:
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                nm9 nm9Var = (nm9) view;
-                v4Var.i("android.widget.Button");
-                if (i == 0) {
-                    int M = cn.M(22.0f);
-                    float f = nm9Var.o0;
-                    float f2 = M;
-                    float f3 = nm9Var.n0;
-                    rect.set((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
-                    v4Var.h(rect);
-                    v4Var.j((nm9Var.v0 && nm9Var.E0) ? uo6.M0(2131754841, null) : uo6.M0(2131754908, null));
-                    z2 = (nm9Var.y0 || nm9Var.b()) ? false : true;
-                    accessibilityNodeInfo.setEnabled(z2);
-                    if (z2) {
-                        v4Var.b(s4.e);
-                        break;
-                    }
-                } else if (i == 1) {
-                    int M2 = cn.M(40.0f);
-                    float f4 = nm9Var.m0;
-                    float f5 = M2;
-                    float f6 = nm9Var.n0;
-                    rect.set((int) (f4 - f5), (int) (f6 - f5), (int) (f4 + f5), (int) (f6 + f5));
-                    v4Var.h(rect);
-                    v4Var.j(nm9Var.b() ? uo6.M0(2131745196, null) : nm9Var.v0 ? uo6.M0(2131754749, null) : nm9Var.s0 ? uo6.M0(2131754753, null) : uo6.M0(2131754742, null));
-                    accessibilityNodeInfo.setEnabled(!nm9Var.y0);
-                    if (!nm9Var.y0) {
-                        v4Var.b(s4.e);
-                        break;
-                    }
-                } else if (i == 2) {
-                    int M3 = cn.M(22.0f);
-                    float f7 = nm9Var.p0;
-                    float f8 = M3;
-                    float f9 = nm9Var.n0;
-                    rect.set((int) (f7 - f8), (int) (f9 - f8), (int) (f7 + f8), (int) (f9 + f8));
-                    v4Var.h(rect);
-                    v4Var.j(uo6.M0(2131754747, null));
-                    z2 = (nm9Var.y0 || nm9Var.b()) ? false : true;
-                    accessibilityNodeInfo.setEnabled(z2);
-                    if (z2) {
-                        v4Var.b(s4.e);
-                        break;
-                    }
-                } else {
-                    rect.set(0, 0, 1, 1);
-                    v4Var.h(rect);
-                    v4Var.p(false);
-                    v4Var.j("");
-                    break;
-                }
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y01(nm9 nm9Var, nm9 nm9Var2) {
-        super(nm9Var2);
-        this.q = nm9Var;
-        this.p = new Rect();
+        super.onMeasure(i, i2);
     }
 }

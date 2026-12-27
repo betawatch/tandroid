@@ -1,54 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class su7 implements at7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class su7 extends bvg implements ScheduledFuture, xk6, Future {
+    public final t2 b;
+    public final ScheduledFuture c;
 
-    public su7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public su7(t2 t2Var, ScheduledFuture scheduledFuture) {
+        this.b = t2Var;
+        this.c = scheduledFuture;
     }
 
-    @Override // at7
-    public final gx4 a() {
-        return null;
+    @Override // xk6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
-    @Override // at7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
         }
-        if (obj != null && su7.class == obj.getClass()) {
-            su7 su7Var = (su7) obj;
-            if (this.a == su7Var.a && this.b == su7Var.b && this.c == su7Var.c && this.d == su7Var.d && this.e == su7Var.e) {
-                return true;
-            }
-        }
-        return false;
+        return e;
     }
 
-    public final int hashCode() {
-        return bgf.b(this.e) + ((bgf.b(this.d) + ((bgf.b(this.c) + ((bgf.b(this.b) + ((bgf.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
     }
 
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    @Override // bvg
+    public final Object d() {
+        return this.b;
     }
 
-    @Override // at7
-    public final void b(j67 j67Var) {
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -1,46 +1,47 @@
 // default package
 
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j18 implements cxc {
+public final /* synthetic */ class j18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n18 b;
+    public final /* synthetic */ m18 b;
+    public final /* synthetic */ ica c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ j18(n18 n18Var, byte b) {
+    public /* synthetic */ j18(m18 m18Var, ica icaVar, String str, byte b) {
         this.a = b;
-        this.b = n18Var;
+        this.b = m18Var;
+        this.c = icaVar;
+        this.d = str;
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        n18 n18Var = this.b;
+        String str = this.d;
+        ica icaVar = this.c;
+        m18 m18Var = this.b;
         switch (b) {
             case 0:
-                n18Var.m0((HashSet) obj);
+                icaVar.dismiss();
+                an.g(str);
+                x51.b0(m18Var.a).i(qo6.M0(2131742645, null)).j();
                 break;
             case 1:
-                n18Var.s0((String) obj);
+                m18Var.getClass();
+                icaVar.dismiss();
+                an.g("@".concat(str));
+                x51.b0(m18Var.a).i(qo6.M0(2131743114, null)).j();
                 break;
             case 2:
-                int parseInt = Integer.parseInt((String) obj);
-                HashSet hashSet = n18Var.s;
-                if (!hashSet.remove(Integer.valueOf(parseInt))) {
-                    hashSet.add(Integer.valueOf(parseInt));
-                }
-                n18Var.k0();
-                break;
-            case 3:
-                n18Var.n0((String) obj);
-                break;
-            case 4:
-                n18Var.o0((String) obj);
+                icaVar.dismiss();
+                an.g(str);
+                x51.b0(m18Var.a).i(qo6.M0(2131752496, null)).j();
                 break;
             default:
-                n18Var.f = true;
-                n18Var.L = ((Integer) obj).intValue();
+                icaVar.dismiss();
+                an.g(str);
+                x51.b0(m18Var.a).i(qo6.M0(2131745899, null)).j();
                 break;
         }
     }

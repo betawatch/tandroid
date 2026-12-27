@@ -1,328 +1,183 @@
 // default package
 
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashSet;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class cq3 extends g76 {
-    public vo9 e;
-    public boolean f;
-    public boolean g;
-    public final dq3 h;
-    public final /* synthetic */ eq3 i;
+public class cq3 extends jo implements hrd {
+    public FragmentContextView H;
+    public boolean I;
+    public boolean J;
+    public eo0 s;
+    private final Path w;
+    public final RectF x;
+    public int y;
 
-    public cq3(eq3 eq3Var, dq3 dq3Var) {
-        this.i = eq3Var;
-        this.h = dq3Var;
+    public cq3(Context context) {
+        super(context);
+        this.w = new Path();
+        this.x = new RectF();
+        this.y = 24;
+        setOrientation(1);
+        updateColors();
     }
 
-    @Override // g76
-    public final int b(int i, int i2) {
-        if (this.g) {
-            return 0;
-        }
-        return super.b(i, i2);
-    }
-
-    @Override // g76
-    public final long d(RecyclerView recyclerView, int i, float f, float f2) {
-        eq3 eq3Var;
-        am3 am3Var;
-        if (i == 4) {
-            return 200L;
-        }
-        if (i == 8 && (am3Var = (eq3Var = this.i).c1) != null) {
-            cn.h3(new he(am3Var, (byte) 1), this.h.y.e);
-            eq3Var.c1 = null;
-        }
-        return super.d(recyclerView, i, f, f2);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0141, code lost:
-    
-        if (xwa.m(r14) == 4) goto L80;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x00e5, code lost:
-    
-        if (xwa.m(r14) != 2) goto L62;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00be, code lost:
-    
-        if (xwa.m(r8) != 5) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x00f9, code lost:
-    
-        if (r14 == 1) goto L66;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001d, code lost:
-    
-        if (((org.telegram.ui.ActionBar.ActionBarLayout) r2).w() == false) goto L8;
-     */
-    @Override // g76
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int f(RecyclerView recyclerView, vo9 vo9Var) {
-        dx5 dx5Var;
-        a aVar;
-        int i;
-        boolean z;
-        int i2;
-        TLRPC.Dialog dialog;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        dx5 dx5Var2;
-        dq3 dq3Var = this.h;
-        if (!dq3Var.y.k()) {
-            eq3 eq3Var = this.i;
-            dx5Var = ((e) eq3Var).parentLayout;
-            if (dx5Var != null) {
-                dx5Var2 = ((e) eq3Var).parentLayout;
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        int currentStyle;
+        FragmentContextView fragmentContextView;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a != 0.0f) {
+            eo0 eo0Var = this.s;
+            if (eo0Var != null) {
+                eo0Var.draw(canvas2);
             }
-            if (!eq3Var.K3.c() && eq3Var.d3 == 0) {
-                if (this.f && this.g) {
-                    View view = vo9Var.a;
-                    if (view instanceof am3) {
-                        ((am3) view).w = true;
-                    }
-                    this.f = false;
-                    return 0;
-                }
-                if (!eq3Var.q2 && dq3Var.a() && eq3Var.b1 == null) {
-                    View view2 = vo9Var.a;
-                    if (view2 instanceof am3) {
-                        am3 am3Var = (am3) view2;
-                        long dialogId = am3Var.getDialogId();
-                        aVar = ((e) eq3Var).actionBar;
-                        if (aVar.F(null)) {
-                            TLRPC.Dialog dialog2 = (TLRPC.Dialog) eq3Var.getMessagesController().W.f(dialogId);
-                            if (eq3Var.d1 && dialog2 != null && eq3Var.P3(dialog2) && !im3.C(dialogId) && !eq3Var.S3(dq3Var)) {
-                                am3 am3Var2 = (am3) vo9Var.a;
-                                eq3Var.c1 = am3Var2;
-                                f8c.h(d7c.X5, eq3Var.getResourceProvider(), am3Var2);
-                                this.g = false;
-                                return g76.m(3, 0);
-                            }
-                        } else {
-                            int i9 = eq3Var.W0;
-                            try {
-                                i9 = dq3Var.d.h;
-                            } catch (Exception unused) {
-                            }
-                            sp3 sp3Var = eq3Var.D0;
-                            if (sp3Var != null && sp3Var.getVisibility() == 0) {
-                                i8 = ((e) eq3Var).currentAccount;
-                            }
-                            if (eq3Var.h1) {
-                                if (dialogId == eq3Var.getUserConfig().n || dialogId == 777000 || i9 == 7 || i9 == 8) {
-                                    i = ((e) eq3Var).currentAccount;
-                                }
-                                if (eq3Var.getMessagesController().K2(dialogId, false)) {
-                                    int i10 = eq3Var.getMessagesController().y2;
-                                    int i11 = cq7.A5;
-                                }
-                                if (eq3Var.b3 == 0) {
-                                    i3 = ((e) eq3Var).currentAccount;
-                                    if (dialogId >= 0 || !fh2.Y(cq7.w1(i3).O0(Long.valueOf(-dialogId)))) {
-                                        i4 = ((e) eq3Var).currentAccount;
-                                        if (xwa.m(i4) != 3) {
-                                            i5 = ((e) eq3Var).currentAccount;
-                                            if (xwa.m(i5) != 1) {
-                                                i6 = ((e) eq3Var).currentAccount;
-                                                if (xwa.m(i6) != 0) {
-                                                    i7 = ((e) eq3Var).currentAccount;
-                                                }
-                                            }
-                                        }
-                                    }
-                                    if (!eq3Var.K3.c()) {
-                                        z = true;
-                                        i2 = ((e) eq3Var).currentAccount;
-                                        if (xwa.m(i2) == 1 && (dialog = (TLRPC.Dialog) eq3Var.getMessagesController().W.f(dialogId)) != null && eq3Var.P4(dq3Var, dialog) && eq3Var.getMessagesController().w2(dialog)) {
-                                            z = false;
-                                        }
-                                        this.g = false;
-                                        this.f = !(z || im3.C(am3Var.getDialogId())) || (xwa.m1 && im3.C(am3Var.getDialogId()));
-                                        am3Var.setSliding(true);
-                                        return g76.m(0, 4);
-                                    }
-                                }
-                                z = false;
-                                i2 = ((e) eq3Var).currentAccount;
-                                if (xwa.m(i2) == 1) {
-                                    z = false;
-                                }
-                                this.g = false;
-                                this.f = !(z || im3.C(am3Var.getDialogId())) || (xwa.m1 && im3.C(am3Var.getDialogId()));
-                                am3Var.setSliding(true);
-                                return g76.m(0, 4);
-                            }
-                        }
+            FragmentContextView fragmentContextView2 = this.H;
+            bk6 bk6Var = this.c;
+            View view = null;
+            if (fragmentContextView2 != null && ((currentStyle = fragmentContextView2.getCurrentStyle()) == 3 || currentStyle == 1)) {
+                int entriesCount = getEntriesCount();
+                for (int i = 0; i < entriesCount; i++) {
+                    yj6 g = bk6Var.g(i);
+                    float paddingTop = getPaddingTop() + g.b().top;
+                    View view2 = ((io) g.a).a;
+                    float c = g.c();
+                    if (c > 0.0f && (fragmentContextView = this.H) != null && (fragmentContextView == view2 || fragmentContextView.getParent() == view2)) {
+                        ae1 capsuleBlobDrawable = this.H.getCapsuleBlobDrawable();
+                        int M = an.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                        int i2 = -M;
+                        capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i2, (getMeasuredWidth() - getPaddingRight()) + M, an.M(36.0f) + (M << 1) + i2);
+                        capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                        canvas2.save();
+                        canvas2.translate(0.0f, paddingTop);
+                        capsuleBlobDrawable.draw(canvas2);
+                        canvas2.restore();
+                        view = view2;
                     }
                 }
             }
-        }
-        return 0;
-    }
-
-    @Override // g76
-    public final float g(float f) {
-        return 3500.0f;
-    }
-
-    @Override // g76
-    public final float h() {
-        return 0.45f;
-    }
-
-    @Override // g76
-    public final float i(float f) {
-        return Float.MAX_VALUE;
-    }
-
-    @Override // g76
-    public final boolean o(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2) {
-        eq3 eq3Var = this.i;
-        ArrayList arrayList = eq3Var.f1;
-        View view = vo9Var2.a;
-        if (view instanceof am3) {
-            long dialogId = ((am3) view).getDialogId();
-            TLRPC.Dialog dialog = (TLRPC.Dialog) eq3Var.getMessagesController().W.f(dialogId);
-            if (dialog != null && eq3Var.P3(dialog) && !im3.C(dialogId)) {
-                int b = vo9Var.b();
-                int b2 = vo9Var2.b();
-                dq3 dq3Var = this.h;
-                if (dq3Var.a.getItemAnimator() == null) {
-                    dq3Var.a.setItemAnimator(dq3Var.y);
+            View view3 = view;
+            canvas2.save();
+            canvas2.clipPath(this.w);
+            int entriesCount2 = getEntriesCount();
+            int i3 = 0;
+            while (i3 < entriesCount2) {
+                yj6 g2 = bk6Var.g(i3);
+                float paddingTop2 = getPaddingTop() + g2.b().top;
+                View view4 = ((io) g2.a).a;
+                float min = Math.min(1.0f, g2.c.a) * g2.c();
+                if (min > 0.0f && view3 != view4) {
+                    int alpha = ord.h0.getAlpha();
+                    ord.h0.setAlpha((int) (alpha * min));
+                    float f = 1.0f - min;
+                    canvas2.drawLine(getPaddingLeft() + (an.M(16.0f) * f), paddingTop2, getWidth() - ((an.M(16.0f) * f) + getPaddingRight()), paddingTop2, ord.h0);
+                    ord.h0.setAlpha(alpha);
                 }
-                jo3 jo3Var = dq3Var.d;
-                eq3 eq3Var2 = jo3Var.V;
-                int i = jo3Var.J;
-                ArrayList v3 = eq3Var2.v3(i, jo3Var.h, jo3Var.r, false);
-                int H = jo3Var.H(b);
-                int H2 = jo3Var.H(b2);
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) v3.get(H);
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) v3.get(H2);
-                int i2 = jo3Var.h;
-                if (i2 == 7 || i2 == 8) {
-                    LongSparseIntArray longSparseIntArray = cq7.w1(i).Q[jo3Var.h == 8 ? (char) 1 : (char) 0].j;
-                    int i3 = longSparseIntArray.get(dialog2.id);
-                    longSparseIntArray.put(dialog2.id, longSparseIntArray.get(dialog3.id));
-                    longSparseIntArray.put(dialog3.id, i3);
-                } else {
-                    int i4 = dialog2.pinnedNum;
-                    dialog2.pinnedNum = dialog3.pinnedNum;
-                    dialog3.pinnedNum = i4;
-                }
-                Collections.swap(v3, H, H2);
-                jo3Var.S(null);
-                int i5 = eq3Var.i0[0].s;
-                if (i5 != 7 && i5 != 8) {
-                    eq3Var.e1 = true;
-                    return true;
-                }
-                ip7 ip7Var = eq3Var.getMessagesController().Q[eq3Var.i0[0].s == 8 ? (char) 1 : (char) 0];
-                if (arrayList.contains(ip7Var)) {
-                    return true;
-                }
-                arrayList.add(ip7Var);
-                return true;
+                i3++;
+                canvas2 = canvas;
             }
-        }
-        return false;
-    }
-
-    @Override // g76
-    public final void q(vo9 vo9Var, int i) {
-        if (vo9Var != null) {
-            this.h.a.j1(false);
-        }
-        this.e = vo9Var;
-        if (vo9Var != null) {
-            View view = vo9Var.a;
-            if (view instanceof am3) {
-                ((am3) view).w = false;
+            this.I = view3 != null;
+            this.J = false;
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            if (view3 != null) {
+                this.J = true;
+                this.I = false;
+                super.dispatchDraw(canvas);
             }
         }
     }
 
-    @Override // g76
-    public final void r(vo9 vo9Var) {
-        int i;
-        eq3 eq3Var = this.i;
-        if (vo9Var == null) {
-            eq3Var.b1 = null;
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        eo0 eo0Var;
+        if (super.dispatchTouchEvent(motionEvent)) {
+            return true;
         }
-        am3 am3Var = (am3) vo9Var.a;
-        long dialogId = am3Var.getDialogId();
-        boolean C = im3.C(dialogId);
-        dq3 dq3Var = this.h;
-        if (C) {
-            aq3 aq3Var = dq3Var.a;
-            int i2 = aq3.F3;
-            aq3Var.L1(false, am3Var);
-            return;
-        }
-        TLRPC.Dialog dialog = (TLRPC.Dialog) eq3Var.getMessagesController().W.f(dialogId);
-        if (dialog == null) {
-            return;
-        }
-        if (!eq3Var.getMessagesController().K2(dialogId, false) && eq3Var.b3 == 0) {
-            i = ((e) eq3Var).currentAccount;
-            if (xwa.m(i) == 1) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Long.valueOf(dialogId));
-                eq3Var.S2 = (dialog.unread_count > 0 || dialog.unread_mark) ? 1 : 0;
-                eq3Var.S4(arrayList, 101, true, false, null);
-                return;
+        return motionEvent.getAction() == 0 && (eo0Var = this.s) != null && eo0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        FragmentContextView fragmentContextView = this.H;
+        if (fragmentContextView == null || !(fragmentContextView == view || fragmentContextView.getParent() == view)) {
+            if (this.J) {
+                return false;
             }
+        } else if (this.I) {
+            return false;
         }
-        if (fh2.Y(eq3Var.getMessagesController().O0(Long.valueOf(-dialogId)))) {
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(Long.valueOf(dialogId));
-            eq3Var.S4(arrayList2, v28.v1, true, false, null);
-            return;
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // jo
+    public final void f() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(an.M(this.y), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        eo0 eo0Var = this.s;
+        if (eo0Var != null) {
+            eo0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(an.M(4.0f), an.M(14.0f), getMeasuredWidth() - an.M(4.0f), ((getPaddingBottom() + getPaddingTop()) + ((int) f)) - an.M(14.0f));
+            this.s.s(Math.min(an.M(this.y), f / 2.0f));
         }
-        eq3Var.b1 = am3Var;
-        ys1 ys1Var = new ys1((Object) this, (Object) dialog, dq3Var.d.b(), vo9Var.b(), (byte) 4);
-        eq3Var.c5(true, true);
-        if (Utilities.b.nextInt(1000) != 1) {
-            ys1Var.run();
-            return;
+    }
+
+    @Override // jo, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(eo0 eo0Var) {
+        this.s = eo0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.H = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
+    }
+
+    public void setDefaultRadiusDp(int i) {
+        this.y = i;
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        eo0 eo0Var = this.s;
+        if (eo0Var != null) {
+            eo0Var.updateColors();
         }
-        la8 la8Var = eq3Var.a1;
-        if (la8Var == null) {
-            aq3 aq3Var2 = dq3Var.a;
-            la8Var = new la8();
-            la8Var.a = new Paint(1);
-            Paint paint = new Paint(1);
-            la8Var.b = paint;
-            la8Var.e = 0L;
-            la8Var.f = new RectF();
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(cn.M(2.0f));
-            la8Var.c = aq3Var2;
-            eq3Var.a1 = la8Var;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (super.verifyDrawable(drawable)) {
+            return true;
         }
-        la8Var.d = ys1Var;
-        la8Var.h = 0.0f;
-        la8Var.g = 0.0f;
-        la8Var.e = System.currentTimeMillis();
-        la8Var.c.invalidate();
+        FragmentContextView fragmentContextView = this.H;
+        return fragmentContextView != null && fragmentContextView.getCapsuleBlobDrawable() == drawable;
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

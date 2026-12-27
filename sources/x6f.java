@@ -1,41 +1,18 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class x6f implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class x6f implements Comparable {
+    public final int a;
+    public final t6f b;
+
+    public x6f(int i, t6f t6fVar) {
+        this.a = i;
+        this.b = t6fVar;
     }
 
-    public static x6f d(byte... bArr) {
-        bArr.getClass();
-        m7f m7fVar = new m7f(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return nvf.a(m7fVar);
-        } finally {
-            try {
-                m7fVar.close();
-            } catch (IOException unused) {
-            }
-        }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final x6f b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (x6f) cls.cast(this);
-        }
-        throw new n6f(jz6.o("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((x6f) obj).a);
     }
 }

@@ -1,39 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ina implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ epa b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ wpa b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
 
-    public /* synthetic */ ina(epa epaVar, TLRPC.Message message, boolean z, byte b) {
+    public /* synthetic */ ina(wpa wpaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = epaVar;
-        this.c = message;
-        this.d = z;
+        this.b = wpaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        epa epaVar = this.b;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        wpa wpaVar = this.b;
         switch (b) {
             case 0:
-                epaVar.c0(message.id);
-                epaVar.h0(message.id, z);
+                wpaVar.getMessagesController().y3(arrayList, j);
                 break;
             case 1:
-                epaVar.c0(message.id);
-                epaVar.h0(message.id, z);
+                wpaVar.getMessagesController().y3(arrayList, j);
                 break;
             default:
-                epaVar.f0(message, z);
+                wpaVar.getMessagesController().y3(arrayList, j);
                 break;
         }
     }

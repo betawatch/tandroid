@@ -1,53 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class io1 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class io1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ rx1 b;
+    public final /* synthetic */ zn1 c;
 
-    public /* synthetic */ io1(wx1 wx1Var, byte b) {
+    public /* synthetic */ io1(rx1 rx1Var, zn1 zn1Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
+        this.b = rx1Var;
+        this.c = zn1Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        wx1 wx1Var = this.b;
+        zn1 zn1Var = this.c;
+        rx1 rx1Var = this.b;
         switch (b) {
             case 0:
-                du1 du1Var = wx1Var.q2;
-                if (du1Var != null) {
-                    du1Var.c(false);
-                    break;
-                }
-                break;
-            case 1:
-                wx1Var.L9();
-                break;
-            case 2:
-                wx1Var.E6(false, true, 0.0f);
-                break;
-            case 3:
-                wx1Var.E6(false, true, 0.0f);
-                break;
-            case 4:
-                wx1Var.E6(false, true, 0.0f);
-                break;
-            case 5:
-                wx1Var.E6(false, true, 0.0f);
-                break;
-            case 6:
-                wx1Var.E6(false, true, 0.0f);
-                break;
-            case 7:
-                wx1Var.Pc = null;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.ja = an.M(30.0f) * floatValue;
+                rx1Var.W7();
+                zn1Var.setAlpha(floatValue);
                 break;
             default:
-                wx1Var.E6(false, true, 0.0f);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.ja = an.M(30.0f) * floatValue2;
+                rx1Var.W7();
+                rx1Var.Y7();
+                zn1Var.setAlpha(floatValue2);
                 break;
         }
     }

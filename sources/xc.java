@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class xc extends ViewGroup {
     public final TextView a;
@@ -22,7 +22,7 @@ public final class xc extends ViewGroup {
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setTextSize(1, 14.0f);
-        textView.setTypeface(cn.o());
+        textView.setTypeface(an.o());
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(16);
@@ -37,11 +37,11 @@ public final class xc extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = cn.M(10.0f);
-        int M2 = cn.M(6.83f);
+        int M = an.M(10.0f);
+        int M2 = an.M(6.83f);
         int i5 = i4 - i2;
         int i6 = i3 - i;
-        boolean z2 = uo6.a0;
+        boolean z2 = qo6.a0;
         TextView textView = this.a;
         int measuredWidth = textView.getMeasuredWidth();
         int i7 = z2 ? (i6 - M) - measuredWidth : M;
@@ -68,8 +68,8 @@ public final class xc extends ViewGroup {
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i2);
-        int M = cn.M(10.0f);
-        int M2 = cn.M(6.83f);
+        int M = an.M(10.0f);
+        int M2 = an.M(6.83f);
         int i3 = M << 1;
         int min = Math.min(this.d.e, View.MeasureSpec.getSize(i)) - i3;
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
@@ -89,7 +89,7 @@ public final class xc extends ViewGroup {
                 textView.measure(TLObject.FLAG_30, makeMeasureSpec);
             }
         }
-        textView2.measure(View.MeasureSpec.makeMeasureSpec(Math.max(cn.M(48.0f), min), TLObject.FLAG_31), makeMeasureSpec);
+        textView2.measure(View.MeasureSpec.makeMeasureSpec(Math.max(an.M(48.0f), min), TLObject.FLAG_31), makeMeasureSpec);
         setMeasuredDimension(textView2.getMeasuredWidth() + i3, size);
     }
 }

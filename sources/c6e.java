@@ -1,16 +1,43 @@
 // default package
 
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class c6e {
-    public static final Class a;
+public final class c6e {
+    public static final c6e d = new c6e(new t22());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
     static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
+        String str = ghe.a;
+        e = "1";
+        f = "2";
+        g = "3";
+    }
+
+    public c6e(t22 t22Var) {
+        this.a = t22Var.a;
+        this.b = t22Var.b;
+        this.c = t22Var.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a = cls;
+        if (obj != null && c6e.class == obj.getClass()) {
+            c6e c6eVar = (c6e) obj;
+            if (this.a == c6eVar.a && this.b == c6eVar.b && this.c == c6eVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

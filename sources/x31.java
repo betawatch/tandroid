@@ -1,150 +1,53 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class x31 implements pad {
-    public Object a = a41.p;
-    public xd1 b;
-    public final /* synthetic */ y31 c;
+public abstract class x31 {
+    public static final /* synthetic */ int a = 0;
 
-    public x31(y31 y31Var) {
-        this.c = y31Var;
-    }
-
-    @Override // pad
-    public final void a(rga rgaVar, int i) {
-        xd1 xd1Var = this.b;
-        if (xd1Var != null) {
-            xd1Var.a(rgaVar, i);
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            y2b.g(30);
+            y2b.g(31);
+            y2b.g(33);
+            y2b.g(1000000);
         }
     }
 
-    public final Object b(w13 w13Var) {
-        um1 um1Var;
-        um1 um1Var2;
-        Object obj = this.a;
-        boolean z = true;
-        if (obj == a41.p || obj == a41.l) {
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = y31.f;
-            y31 y31Var = this.c;
-            um1 um1Var3 = (um1) atomicReferenceFieldUpdater.get(y31Var);
-            while (true) {
-                if (y31Var.s()) {
-                    this.a = a41.l;
-                    Throwable k = y31Var.k();
-                    if (k != null) {
-                        int i = x8b.a;
-                        throw k;
+    public static final boolean a() {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            return true;
+        }
+        if (i >= 32) {
+            String str = Build.VERSION.CODENAME;
+            str.getClass();
+            if (!"REL".equals(str)) {
+                Locale locale = Locale.ROOT;
+                String upperCase = str.toUpperCase(locale);
+                upperCase.getClass();
+                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
+                String upperCase2 = "Tiramisu".toUpperCase(locale);
+                upperCase2.getClass();
+                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
+                if (num != null) {
+                    if (r1 == null || num.intValue() >= r1.intValue()) {
+                        return true;
                     }
-                    z = false;
-                } else {
-                    long andIncrement = y31.c.getAndIncrement(y31Var);
-                    long j = a41.b;
-                    long j2 = andIncrement / j;
-                    int i2 = (int) (andIncrement % j);
-                    if (um1Var3.d != j2) {
-                        um1 h = y31Var.h(j2, um1Var3);
-                        if (h != null) {
-                            um1Var = h;
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        um1Var = um1Var3;
-                    }
-                    Object C = y31Var.C(um1Var, i2, andIncrement, null);
-                    a36 a36Var = a41.m;
-                    if (C == a36Var) {
-                        qac.g("unreachable");
-                        return null;
-                    }
-                    a36 a36Var2 = a41.o;
-                    if (C == a36Var2) {
-                        if (andIncrement < y31Var.o()) {
-                            um1Var.b();
-                        }
-                        um1Var3 = um1Var;
-                    } else {
-                        if (C == a41.n) {
-                            xd1 a = lie.a(fdf.a(w13Var));
-                            try {
-                                this.b = a;
-                                Object C2 = y31Var.C(um1Var, i2, andIncrement, this);
-                                if (C2 == a36Var) {
-                                    a(um1Var, i2);
-                                } else {
-                                    if (C2 == a36Var2) {
-                                        if (andIncrement < y31Var.o()) {
-                                            um1Var.b();
-                                        }
-                                        um1 um1Var4 = (um1) y31.f.get(y31Var);
-                                        while (true) {
-                                            if (y31Var.s()) {
-                                                xd1 xd1Var = this.b;
-                                                xd1Var.getClass();
-                                                this.b = null;
-                                                this.a = a41.l;
-                                                Throwable k2 = y31Var.k();
-                                                if (k2 == null) {
-                                                    xd1Var.resumeWith(Boolean.FALSE);
-                                                } else {
-                                                    xd1Var.resumeWith(new tu9(k2));
-                                                }
-                                            } else {
-                                                long andIncrement2 = y31.c.getAndIncrement(y31Var);
-                                                long j3 = a41.b;
-                                                long j4 = andIncrement2 / j3;
-                                                int i3 = (int) (andIncrement2 % j3);
-                                                if (um1Var4.d != j4) {
-                                                    um1 h2 = y31Var.h(j4, um1Var4);
-                                                    if (h2 != null) {
-                                                        um1Var2 = h2;
-                                                    } else {
-                                                        continue;
-                                                    }
-                                                } else {
-                                                    um1Var2 = um1Var4;
-                                                }
-                                                C2 = y31Var.C(um1Var2, i3, andIncrement2, this);
-                                                um1 um1Var5 = um1Var2;
-                                                if (C2 == a41.m) {
-                                                    a(um1Var5, i3);
-                                                    break;
-                                                }
-                                                if (C2 == a41.o) {
-                                                    if (andIncrement2 < y31Var.o()) {
-                                                        um1Var5.b();
-                                                    }
-                                                    um1Var4 = um1Var5;
-                                                } else {
-                                                    if (C2 == a41.n) {
-                                                        throw new IllegalStateException("unexpected");
-                                                    }
-                                                    um1Var5.b();
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        um1Var.b();
-                                    }
-                                    this.a = C2;
-                                    this.b = null;
-                                    a.A(Boolean.TRUE, null);
-                                }
-                                return a.q();
-                            } catch (Throwable th) {
-                                a.z();
-                                throw th;
-                            }
-                        }
-                        um1Var.b();
-                        this.a = C;
+                } else if (r1 == null) {
+                    String upperCase3 = str.toUpperCase(locale);
+                    upperCase3.getClass();
+                    String upperCase4 = "Tiramisu".toUpperCase(locale);
+                    upperCase4.getClass();
+                    if (upperCase3.compareTo(upperCase4) >= 0) {
+                        return true;
                     }
                 }
             }
         }
-        return Boolean.valueOf(z);
+        return false;
     }
 }

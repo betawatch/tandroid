@@ -1,49 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zpb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rqb b;
-    public final /* synthetic */ z63 c;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ zpb(rqb rqbVar, z63 z63Var, byte b) {
-        this.a = b;
-        this.b = rqbVar;
-        this.c = z63Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class zpb extends ImageReceiver {
+    public final /* synthetic */ Runnable[] Q1;
+    public final /* synthetic */ ey0 R1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zpb(Runnable[] runnableArr, ey0 ey0Var) {
+        super(null);
+        this.Q1 = runnableArr;
+        this.R1 = ey0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        z63 z63Var = this.c;
-        rqb rqbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!rqbVar.i) {
-                    rqbVar.f = z63Var;
-                    rqbVar.a();
-                    Runnable runnable2 = rqbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (z63Var != null) {
-                    rqb.M = rqbVar.b;
-                    rqb.N = z63Var;
-                }
-                if (!rqbVar.i) {
-                    rqbVar.f = z63Var;
-                    if (z63Var != null && (runnable = rqbVar.e) != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean g0 = super.g0(drawable, str, i, z, i2);
+        Runnable runnable = this.Q1[0];
+        if (runnable != null) {
+            an.r(runnable);
+            ((lpb) this.R1.d).run();
         }
+        an.h3(new tcb((Object) this, (byte) 21));
+        return g0;
     }
 }

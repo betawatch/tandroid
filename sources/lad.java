@@ -1,172 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class lad implements at7 {
-    public final String a;
-    public final String b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public lad(String str, String str2) {
-        this.a = ife.d(str);
-        this.b = str2;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class lad extends TLMethod {
+    public TLRPC.InputPeer peer;
+    public TLRPC.InputPeer send_as;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // at7
-    public final gx4 a() {
-        return null;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.saveDefaultSendAs";
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // at7
-    public final void b(j67 j67Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-        }
-        String str2 = this.b;
-        switch (c) {
-            case 0:
-                Integer g = hdf.g(str2);
-                if (g != null) {
-                    j67Var.p = g;
-                    break;
-                }
-                break;
-            case 1:
-                Integer g2 = hdf.g(str2);
-                if (g2 != null) {
-                    j67Var.E = g2;
-                    break;
-                }
-                break;
-            case 2:
-                Integer g3 = hdf.g(str2);
-                if (g3 != null) {
-                    j67Var.o = g3;
-                    break;
-                }
-                break;
-            case 3:
-                j67Var.c = str2;
-                break;
-            case 4:
-                j67Var.F = str2;
-                break;
-            case 5:
-                j67Var.a = str2;
-                break;
-            case 6:
-                j67Var.g = str2;
-                break;
-            case 7:
-                j67Var.C = str2;
-                break;
-            case '\b':
-                Integer g4 = hdf.g(str2);
-                if (g4 != null) {
-                    j67Var.D = g4;
-                    break;
-                }
-                break;
-            case '\t':
-                j67Var.d = str2;
-                break;
-            case '\n':
-                j67Var.b = str2;
-                break;
-        }
-    }
-
-    @Override // at7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lad.class == obj.getClass()) {
-            lad ladVar = (lad) obj;
-            if (this.a.equals(ladVar.a) && this.b.equals(ladVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + yw2.k(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-855777386);
+        this.peer.serializeToStream(outputSerializedData);
+        this.send_as.serializeToStream(outputSerializedData);
     }
 }

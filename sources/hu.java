@@ -1,105 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class hu extends tn9 {
-    public final Context c;
-    public final /* synthetic */ iu d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class hu implements TypeEvaluator {
+    public static final hu a = new hu();
 
-    public hu(iu iuVar, Context context) {
-        this.d = iuVar;
-        this.c = context;
-    }
-
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return vo9Var.f == 0;
-    }
-
-    @Override // zn9
-    public final int b() {
-        return this.d.K;
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        iu iuVar = this.d;
-        if (i >= iuVar.y && i < iuVar.H) {
-            return 0;
-        }
-        if (i == iuVar.I) {
-            return 1;
-        }
-        return (i == iuVar.J || i == iuVar.x) ? 2 : 0;
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        int i2;
-        View view = vo9Var.a;
-        iu iuVar = this.d;
-        ArrayList arrayList = iuVar.h;
-        if (d(i) != 0) {
-            if (d(i) == 2) {
-                m4c m4cVar = (m4c) view;
-                if (i == iuVar.x) {
-                    m4cVar.setTopPadding(17);
-                    m4cVar.setBottomPadding(10);
-                    m4cVar.setText(uo6.M0(iuVar.L == 5 ? 2131754088 : 2131754077, null));
-                    return;
-                } else {
-                    m4cVar.setTopPadding(10);
-                    m4cVar.setBottomPadding(17);
-                    m4cVar.setText(null);
-                    return;
-                }
-            }
-            return;
-        }
-        int i3 = i - iuVar.y;
-        fu fuVar = (fu) view;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i3);
-        fuVar.b(stickerSetCovered, i3 != arrayList.size() - 1);
-        mc9 mc9Var = fuVar.f;
-        i2 = ((e) iuVar).currentAccount;
-        boolean E0 = i57.e0(i2).E0(stickerSetCovered.set.id, true);
-        fuVar.a(E0, false, false);
-        jv6 jv6Var = iuVar.a;
-        if (E0) {
-            jv6Var.l(stickerSetCovered.set.id);
-            if (mc9Var != null) {
-                mc9Var.a(false, false);
-            }
-        } else {
-            boolean z = jv6Var.h(stickerSetCovered.set.id) >= 0;
-            if (mc9Var != null) {
-                mc9Var.a(z, false);
-            }
-        }
-        fuVar.setOnCheckedChangeListener(new n(this, stickerSetCovered, (byte) 13));
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        Context context = this.c;
-        View view = null;
-        if (i == 0) {
-            fu fuVar = new fu(context, true);
-            f8c.h(d7c.X5, null, fuVar);
-            view = fuVar;
-        } else if (i == 1) {
-            view = new zn6(context);
-        } else if (i == 2) {
-            view = new m4c(context);
-        }
-        view.setLayoutParams(new ho9(-1, -2));
-        return new en9(view);
+    @Override // android.animation.TypeEvaluator
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        int intValue = ((Integer) obj).intValue();
+        float f2 = ((intValue >> 24) & e38.d4) / 255.0f;
+        float f3 = ((intValue >> 16) & e38.d4) / 255.0f;
+        float f4 = ((intValue >> 8) & e38.d4) / 255.0f;
+        int intValue2 = ((Integer) obj2).intValue();
+        float f5 = ((intValue2 >> 24) & e38.d4) / 255.0f;
+        float f6 = ((intValue2 >> 16) & e38.d4) / 255.0f;
+        float f7 = ((intValue2 >> 8) & e38.d4) / 255.0f;
+        float pow = (float) Math.pow(f3, 2.2d);
+        float pow2 = (float) Math.pow(f4, 2.2d);
+        float pow3 = (float) Math.pow((intValue & e38.d4) / 255.0f, 2.2d);
+        float pow4 = (float) Math.pow(f6, 2.2d);
+        float pow5 = (float) Math.pow(f7, 2.2d);
+        float pow6 = (float) Math.pow((intValue2 & e38.d4) / 255.0f, 2.2d);
+        return Integer.valueOf((Math.round(kl4.z(f5, f2, f, f2) * 255.0f) << 24) | (Math.round(((float) Math.pow(kl4.z(pow4, pow, f, pow), 0.45454545454545453d)) * 255.0f) << 16) | (Math.round(((float) Math.pow(kl4.z(pow5, pow2, f, pow2), 0.45454545454545453d)) * 255.0f) << 8) | Math.round(((float) Math.pow(kl4.z(pow6, pow3, f, pow3), 0.45454545454545453d)) * 255.0f));
     }
 }

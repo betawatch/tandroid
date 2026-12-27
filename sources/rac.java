@@ -1,18 +1,29 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class rac {
-    public static final Handler a = new Handler(Looper.getMainLooper());
+public final class rac extends x9c {
+    public long channel_id;
+    public boolean enabled;
 
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateChannelViewForumAsMessages";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.enabled = inputSerializedData.readBool(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(129403168);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

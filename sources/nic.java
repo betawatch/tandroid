@@ -1,25 +1,36 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nic implements View.OnClickListener {
-    public final /* synthetic */ gjc a;
+public final class nic extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TLRPC.TL_channelAdminLogEvent> events;
+    public ArrayList<TLRPC.User> users;
 
-    public nic(gjc gjcVar) {
-        this.a = gjcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.adminLogResults";
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        gjc gjcVar = this.a;
-        if (gjcVar.Q) {
-            el.g0(gjcVar, -gjcVar.a, null, gjcVar.e(), null, false, gjcVar.N, new ci1(this, (byte) 7), gjcVar.getResourceProvider());
-            return;
-        }
-        gjcVar.getMessagesController().k(gjcVar.a, gjcVar.getUserConfig().f(), null, gjcVar, false, new lx4(gjcVar, (byte) 3), new iic(gjcVar));
-        v28.e().k(v28.R4, new Object[0]);
-        gjcVar.a1(false);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.events = Vector.deserialize(inputSerializedData, new b1c((byte) 23), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-309659827);
+        Vector.serialize(outputSerializedData, this.events);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

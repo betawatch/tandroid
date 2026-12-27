@@ -1,37 +1,39 @@
 // default package
 
-import android.graphics.Point;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class h9c extends vfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r28 b;
+public final class h9c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    private int flags;
+    public boolean isDefault;
+    public long per_user_stars;
+    public int users;
 
-    public /* synthetic */ h9c(r28 r28Var, byte b) {
-        this.a = b;
-        this.b = r28Var;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starsGiveawayWinnersOption";
     }
 
-    @Override // vfe
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((h6d) this.b).w.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.isDefault = TLObject.hasFlag(readInt32, 1);
+        this.users = inputSerializedData.readInt32(z);
+        this.per_user_stars = inputSerializedData.readInt64(z);
     }
 
-    @Override // vfe
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = cn.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((y9c) this.b).C0.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1411605001);
+        int flag = TLObject.setFlag(this.flags, 1, this.isDefault);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.users);
+        outputSerializedData.writeInt64(this.per_user_stars);
     }
 }

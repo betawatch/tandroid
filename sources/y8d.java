@@ -1,39 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y8d implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b9d b;
+public final class y8d extends TLMethod {
+    public TLRPC.InputFile file;
+    public int media_count;
+    public TLRPC.InputPeer peer;
 
-    public /* synthetic */ y8d(b9d b9dVar, byte b) {
-        this.a = b;
-        this.b = b9dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (hmc) TLObject.TLdeserialize("messages.historyImport", 375566091 != i ? null : new hmc(), inputSerializedData, i, z);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        b9d b9dVar = this.b;
-        switch (b) {
-            case 0:
-                b9dVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b9dVar.invalidate();
-                break;
-            case 1:
-                b9dVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b9dVar.invalidate();
-                break;
-            case 2:
-                b9dVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b9dVar.invalidate();
-                break;
-            default:
-                b9dVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b9dVar.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.initHistoryImport";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(873008187);
+        this.peer.serializeToStream(outputSerializedData);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.media_count);
     }
 }

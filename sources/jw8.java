@@ -1,29 +1,55 @@
 // default package
 
-import android.media.metrics.LogSessionId;
-import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class jw8 {
-    public static final jw8 c;
-    public final String a;
-    public final iw8 b;
+    public static final jw8 d = new jw8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
     static {
-        new jw8("");
-        c = new jw8("preload");
+        String str = ghe.a;
+        e = "0";
+        f = "1";
     }
 
-    public jw8(String str) {
-        this.a = str;
-        this.b = Build.VERSION.SDK_INT >= 31 ? new iw8() : null;
+    public jw8(float f2, float f3) {
+        i4h.f(f2 > 0.0f);
+        i4h.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
     }
 
-    public final synchronized LogSessionId a() {
-        iw8 iw8Var;
-        iw8Var = this.b;
-        iw8Var.getClass();
-        return iw8Var.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && jw8.class == obj.getClass()) {
+            jw8 jw8Var = (jw8) obj;
+            if (this.a == jw8Var.a && this.b == jw8Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = ghe.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public jw8(float f2) {
+        this(f2, 1.0f);
     }
 }

@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wne implements k68 {
-    public static final wne a = new wne();
+public final class wne {
+    public static final re d = new re(20, (byte) 10);
+    public int a;
+    public ai9 b;
+    public ai9 c;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
-    }
-
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static wne a() {
+        wne wneVar = (wne) d.a0();
+        return wneVar == null ? new wne() : wneVar;
     }
 }

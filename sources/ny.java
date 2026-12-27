@@ -1,71 +1,43 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ny {
-    public TextPaint a;
-    public final SparseArray b = new SparseArray();
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public final SparseArray h = new SparseArray();
-    public final SparseArray i = new SparseArray();
-    public final SparseArray j = new SparseArray();
-    public final SparseArray k = new SparseArray();
-    public final SparseArray l = new SparseArray();
-    public final SparseArray m = new SparseArray();
-    public final SparseArray n = new SparseArray();
-    public final SparseArray o = new SparseArray();
-    public final SparseArray p = new SparseArray();
-    public final SparseArray q = new SparseArray();
-    public final SparseArray r = new SparseArray();
-    public final SparseArray s = new SparseArray();
-    public final SparseArray t = new SparseArray();
-    public final SparseArray u = new SparseArray();
-    public final SparseArray v = new SparseArray();
-    public final SparseArray w = new SparseArray();
-    public final SparseArray x = new SparseArray();
-    public final SparseArray y = new SparseArray();
-    public final SparseArray z = new SparseArray();
-    public final SparseArray A = new SparseArray();
+public final /* synthetic */ class ny implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qy b;
 
-    public static void a(ev5 ev5Var, SparseArray sparseArray) {
-        for (int i = 0; i < sparseArray.size(); i++) {
-            int keyAt = sparseArray.keyAt(i);
-            TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
-            if (textPaint != null) {
-                if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
-                    textPaint.setColor(d7c.v0(null, d7c.A6, false));
-                } else {
-                    textPaint.setColor(d7c.v0(null, d7c.D6, false));
-                }
-            }
-        }
+    public /* synthetic */ ny(qy qyVar, byte b) {
+        this.a = b;
+        this.b = qyVar;
     }
 
-    public static void b(int i, TextPaint textPaint, Typeface typeface, Typeface typeface2, Typeface typeface3, Typeface typeface4) {
-        if ((i & 1) != 0) {
-            if ((i & 2) != 0) {
-                textPaint.setTypeface(typeface2);
-                return;
-            } else {
-                textPaint.setTypeface(typeface3);
-                return;
-            }
-        }
-        if ((i & 2) != 0) {
-            textPaint.setTypeface(typeface4);
-        } else {
-            if ((i & 4) != 0) {
-                return;
-            }
-            textPaint.setTypeface(typeface);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qy qyVar = this.b;
+        switch (b) {
+            case 0:
+                qyVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qyVar.c.invalidate();
+                qyVar.u();
+                qyVar.r();
+                break;
+            case 1:
+                qyVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qyVar.A();
+                qyVar.u();
+                qyVar.r();
+                break;
+            default:
+                qyVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!qyVar.n) {
+                    qyVar.A();
+                }
+                qyVar.u();
+                qyVar.r();
+                break;
         }
     }
 }

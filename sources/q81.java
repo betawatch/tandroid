@@ -1,96 +1,67 @@
 // default package
 
-import java.io.InputStream;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class q81 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public an1 e;
+public final class q81 implements Parcelable {
+    public static final Parcelable.Creator<q81> CREATOR = new vbh((byte) 15);
+    public final el a;
 
-    public final int a() {
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
+    public q81(el elVar) {
+        this.a = elVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static q81 a(int i) {
+        uj9 uj9Var;
+        if (i == -262) {
+            uj9Var = uj9.b;
+        } else {
+            uj9[] values = uj9.values();
+            int length = values.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    for (mz3 mz3Var : mz3.values()) {
+                        if (mz3Var.a == i) {
+                            uj9Var = mz3Var;
+                        }
+                    }
+                    throw new p81(kl4.p(i, "Algorithm with COSE value ", " not supported"));
+                }
+                uj9 uj9Var2 = values[i2];
+                if (uj9Var2.a == i) {
+                    uj9Var = uj9Var2;
+                    break;
+                }
+                i2++;
             }
         }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        an1 an1Var = this.e;
-        char c = i2 == 0 ? '0' : '1';
-        int i3 = an1Var.c;
-        char[] cArr = an1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            an1Var.c = i3 + 1;
-        }
-        f++;
-        return i2;
+        return new q81(uj9Var);
     }
 
-    public final boolean b(String str) {
-        boolean z = a() != 0;
-        f(str, z ? "1" : "0");
-        return z;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final long c(int i) {
-        if (i > 64) {
-            to6.k("Can not readByte more then 64 bit");
-            return 0L;
-        }
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 1) | a();
-        }
-        return j;
+    public final boolean equals(Object obj) {
+        return (obj instanceof q81) && this.a.a() == ((q81) obj).a.a();
     }
 
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
-        }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
+    public final String toString() {
+        return qz6.n("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
     }
 
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        an1 an1Var = this.e;
-        String valueOf = String.valueOf(i - an1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - an1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(an1Var);
-        sb.append(" (" + str2 + ")");
-        an1Var.c = 0;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a.a());
     }
 }

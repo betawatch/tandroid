@@ -1,50 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lc2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tc2 b;
+import android.app.Activity;
+import android.text.SpannableString;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ lc2(tc2 tc2Var, byte b) {
-        this.a = b;
-        this.b = tc2Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class lc2 extends pja {
+    public boolean i2;
+    public final /* synthetic */ nc2 j2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lc2(nc2 nc2Var, nc2 nc2Var2, Activity activity, krd krdVar, int i) {
+        super(nc2Var2, activity, false, null, 6, false, krdVar, 16, i);
+        this.j2 = nc2Var;
+        this.i2 = true;
+        setDrawBackground(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tc2 tc2Var = this.b;
-        switch (b) {
-            case 0:
-                tc2Var.h.requestFocus();
-                break;
-            case 1:
-                tc2Var.h.setFocusableInTouchMode(true);
-                break;
-            case 2:
-                tc2Var.finishFragment();
-                break;
-            case 3:
-                if (tc2Var.T && !tc2Var.S) {
-                    tc2Var.S = true;
-                    v28.e().k(101, 512);
-                    tc2Var.c.setVisibility(0);
-                    tc2Var.c.setLayerType(2, null);
-                    tc2Var.q0(tc2Var.U.e);
-                    tc2Var.U.a(true, true);
-                    break;
-                }
-                break;
-            case 4:
-                k31.u(tc2Var.getParentActivity(), "https://t.me/stickers");
-                break;
-            case 5:
-                k31.u(tc2Var.getParentActivity(), uo6.M0(2131752340, null));
-                break;
-            default:
-                tc2Var.l0(false);
-                break;
+    @Override // pja
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        nc2 nc2Var = this.j2;
+        int i = nc2Var.R;
+        ArrayList arrayList = nc2Var.M;
+        LinkedHashMap linkedHashMap = nc2Var.L;
+        if (linkedHashMap.containsKey(l)) {
+            arrayList.remove(l);
+            ao aoVar = (ao) linkedHashMap.remove(l);
+            aoVar.setRemoved(new v02(this, aoVar, (byte) 24));
+            nc2Var.k0(aoVar);
+            nc2Var.b.w(l, true);
+            nc2Var.m0(false);
+            return;
+        }
+        if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
+            x51.b0(nc2Var).t(qo6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+            return;
+        }
+        try {
+            int editTextSelectionEnd = nc2Var.h.getEditTextSelectionEnd();
+            SpannableString spannableString = new SpannableString("b");
+            ao e = mm9.e(document, l, nc2Var.h.getFontMetricsInt());
+            e.cacheType = pn.f();
+            e.setAdded();
+            arrayList.add(x0h.b(editTextSelectionEnd, 0, arrayList.size()), l);
+            linkedHashMap.put(l, e);
+            spannableString.setSpan(e, 0, spannableString.length(), 33);
+            nc2Var.h.getText().insert(editTextSelectionEnd, spannableString);
+            nc2Var.h.setSelection(editTextSelectionEnd + spannableString.length());
+            nc2Var.b.w(l, true);
+            nc2Var.m0(true);
+            nc2Var.k0(e);
+        } catch (Exception e2) {
+            mk4.g(e2, true);
+        }
+    }
+
+    @Override // pja, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.b.q(null);
         }
     }
 }

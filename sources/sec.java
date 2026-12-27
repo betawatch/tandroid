@@ -1,58 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum sec extends hgc {
-    public sec() {
-        super("BeforeAttributeName", 33);
+public final class sec extends x9c {
+    private int flags;
+    public TLRPC.DialogPeer peer;
+    public boolean pinned;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateSavedDialogPinned";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        tec tecVar = hgc.b0;
-        if (d == 0) {
-            rdcVar.m(this);
-            rdcVar.i.A();
-            mn1Var.q();
-            rdcVar.c = tecVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    rdcVar.c = hgc.i0;
-                    return;
-                }
-                cec cecVar = hgc.a;
-                if (d == 65535) {
-                    rdcVar.l(this);
-                    rdcVar.c = cecVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case v28.w0 /* 60 */:
-                    case v28.x0 /* 61 */:
-                        break;
-                    case v28.y0 /* 62 */:
-                        rdcVar.k();
-                        rdcVar.c = cecVar;
-                        break;
-                    default:
-                        rdcVar.i.A();
-                        mn1Var.q();
-                        rdcVar.c = tecVar;
-                        break;
-                }
-                return;
-            }
-            rdcVar.m(this);
-            rdcVar.i.A();
-            rdcVar.i.u(d);
-            rdcVar.c = tecVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 1);
+        this.peer = TLRPC.DialogPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1364222348);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

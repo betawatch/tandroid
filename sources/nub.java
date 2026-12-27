@@ -1,64 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class nub extends pub {
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ Object h;
+public final class nub extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lvb b;
 
-    public /* synthetic */ nub(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+    public /* synthetic */ nub(lvb lvbVar, byte b) {
+        this.a = b;
+        this.b = lvbVar;
     }
 
-    @Override // pub
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lvb lvbVar = this.b;
         switch (b) {
             case 0:
-                t69 t69Var = (t69) obj;
-                t69Var.U = false;
-                t69Var.invalidate();
+                lvbVar.n2 = null;
+                lvbVar.r.setTranslationY(0.0f);
+                lvbVar.r.b(0.0f);
                 break;
             case 1:
-                jm8 w = ((nvb) obj).w();
-                if (w != null) {
-                    w.W(true);
-                    break;
-                }
+                lvbVar.n.removeView(lvbVar.Q0);
+                lvbVar.Q0 = null;
+                lvbVar.r2 = null;
+                lvbVar.t2 = null;
+                lvbVar.g1.P.b(lvbVar.j0 != 1);
                 break;
             default:
-                yg0 yg0Var = (yg0) obj;
-                yg0Var.post(new tsb(yg0Var, (byte) 4));
-                break;
-        }
-    }
-
-    @Override // pub
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                t69 t69Var = (t69) obj;
-                t69Var.U = true;
-                t69Var.invalidate();
-                break;
-            case 1:
-                jm8 w = ((nvb) obj).w();
-                if (w != null) {
-                    w.W(false);
+                wub wubVar = lvbVar.H2;
+                if (wubVar != null) {
+                    if (wubVar.getParent() != null) {
+                        ((ViewGroup) lvbVar.H2.getParent()).removeView(lvbVar.H2);
+                    }
+                    lvbVar.H2 = null;
                 }
-                ql8 ql8Var = this.f;
-                if (ql8Var != null) {
-                    ql8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                ((yg0) obj).setVisibility(0);
+                lvbVar.J2 = null;
+                super.onAnimationEnd(animator);
                 break;
         }
     }

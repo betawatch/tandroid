@@ -1,126 +1,35 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Paint;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class xxc extends ayc {
-    public lr d;
-    public float e;
-    public lr f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public Paint.Cap l;
-    public Paint.Join m;
-    public float n;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xxc extends TLMethod {
+    private int flags;
+    public String query;
 
-    @Override // zxc
-    public final boolean a() {
-        return this.f.o() || this.d.o();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.SearchPostsFlood.TLdeserialize(inputSerializedData, i, z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
-    @Override // zxc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(int[] iArr) {
-        boolean z;
-        lr lrVar;
-        lr lrVar2 = this.f;
-        boolean z2 = true;
-        if (lrVar2.o()) {
-            ColorStateList colorStateList = (ColorStateList) lrVar2.d;
-            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
-            if (colorForState != lrVar2.b) {
-                lrVar2.b = colorForState;
-                z = true;
-                lrVar = this.d;
-                if (lrVar.o()) {
-                    ColorStateList colorStateList2 = (ColorStateList) lrVar.d;
-                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
-                    if (colorForState2 != lrVar.b) {
-                        lrVar.b = colorForState2;
-                        return z | z2;
-                    }
-                }
-                z2 = false;
-                return z | z2;
-            }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.checkSearchPostsFlood";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(576090389);
+        int flag = TLObject.setFlag(this.flags, 1, this.query != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
         }
-        z = false;
-        lrVar = this.d;
-        if (lrVar.o()) {
-        }
-        z2 = false;
-        return z | z2;
-    }
-
-    public float getFillAlpha() {
-        return this.h;
-    }
-
-    public int getFillColor() {
-        return this.f.b;
-    }
-
-    public float getStrokeAlpha() {
-        return this.g;
-    }
-
-    public int getStrokeColor() {
-        return this.d.b;
-    }
-
-    public float getStrokeWidth() {
-        return this.e;
-    }
-
-    public float getTrimPathEnd() {
-        return this.j;
-    }
-
-    public float getTrimPathOffset() {
-        return this.k;
-    }
-
-    public float getTrimPathStart() {
-        return this.i;
-    }
-
-    public void setFillAlpha(float f) {
-        this.h = f;
-    }
-
-    public void setFillColor(int i) {
-        this.f.b = i;
-    }
-
-    public void setStrokeAlpha(float f) {
-        this.g = f;
-    }
-
-    public void setStrokeColor(int i) {
-        this.d.b = i;
-    }
-
-    public void setStrokeWidth(float f) {
-        this.e = f;
-    }
-
-    public void setTrimPathEnd(float f) {
-        this.j = f;
-    }
-
-    public void setTrimPathOffset(float f) {
-        this.k = f;
-    }
-
-    public void setTrimPathStart(float f) {
-        this.i = f;
     }
 }

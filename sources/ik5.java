@@ -1,46 +1,42 @@
 // default package
 
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ik5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ t58 b;
-    public final /* synthetic */ ek5 c;
-    public final /* synthetic */ fk5 d;
+public final class ik5 extends a {
+    public final /* synthetic */ ol2 L1;
+    public final /* synthetic */ pl5 M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ik5(LaunchActivity launchActivity, t58 t58Var, ek5 ek5Var, fk5 fk5Var) {
-        super(launchActivity);
-        this.b = t58Var;
-        this.c = ek5Var;
-        this.d = fk5Var;
-        this.a = false;
+    public ik5(pl5 pl5Var, LaunchActivity launchActivity, ol2 ol2Var) {
+        super(launchActivity, null);
+        this.M1 = pl5Var;
+        this.L1 = ol2Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        t58 t58Var = this.b;
-        t58Var.setItemCount(5);
-        ek5 ek5Var = this.c;
-        ek5Var.setItemCount(5);
-        fk5 fk5Var = this.d;
-        fk5Var.setItemCount(5);
-        t58Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        ek5Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        fk5Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - an.M(1.0f));
+            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            ol2 ol2Var = this.L1;
+            ol2Var.f = alpha;
+            ol2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
-        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.M1.b.invalidate();
+        }
     }
 }

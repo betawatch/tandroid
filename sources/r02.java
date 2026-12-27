@@ -1,35 +1,57 @@
 // default package
 
-import android.content.Context;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class r02 extends qj7 {
-    public final /* synthetic */ byte H0;
-    public final /* synthetic */ Object I0;
+public final class r02 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r02(Object obj, Context context, z6c z6cVar, byte b) {
-        super(context, z6cVar);
-        this.H0 = b;
-        this.I0 = obj;
+    public /* synthetic */ r02(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // qj7
-    public final void m(long j) {
-        byte b = this.H0;
-        Object obj = this.I0;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.K1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.t3) {
+                        if (keyEvent.isCtrlPressed()) {
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                    }
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.R2 == null) {
+                        chatActivityEnterView.K1();
+                    }
+                }
+                break;
+            case 1:
+                if (i == 6) {
+                    ((bg3) obj).run();
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 6) {
+                    ((Runnable) obj).run();
+                    break;
+                }
                 break;
             default:
-                y42 y42Var = (y42) obj;
-                a42 a42Var = y42Var.U1;
-                y42Var.Z1 = j;
-                a42Var.setEffect(j);
+                ((SearchView) obj).p();
                 break;
         }
+        return true;
     }
 }

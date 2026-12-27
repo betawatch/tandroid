@@ -1,47 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ql7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cq7 b;
-    public final /* synthetic */ mb4 c;
+    public final /* synthetic */ kq7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
 
-    public /* synthetic */ ql7(cq7 cq7Var, mb4 mb4Var, byte b) {
+    public /* synthetic */ ql7(kq7 kq7Var, long j, int i, boolean z, int i2, int i3, byte b) {
         this.a = b;
-        this.b = cq7Var;
-        this.c = mb4Var;
+        this.b = kq7Var;
+        this.c = j;
+        this.d = i;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        mb4 mb4Var = this.c;
-        cq7 cq7Var = this.b;
-        switch (b) {
+        boolean z;
+        int i;
+        switch (this.a) {
             case 0:
-                jv6 jv6Var = mb4Var.c;
-                int m = jv6Var.m();
-                for (int i = 0; i < m; i++) {
-                    cq7Var.getNotificationCenter().k(52, Long.valueOf(jv6Var.j(i)), jv6Var.n(i), Boolean.FALSE);
-                }
-                break;
-            case 1:
-                jv6 jv6Var2 = mb4Var.c;
-                int m2 = jv6Var2.m();
-                for (int i2 = 0; i2 < m2; i2++) {
-                    cq7Var.getNotificationCenter().k(52, Long.valueOf(jv6Var2.j(i2)), jv6Var2.n(i2), Boolean.FALSE);
-                }
+                an.h3(new ql7(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
                 break;
             default:
-                jv6 jv6Var3 = mb4Var.c;
-                if (!jv6Var3.i()) {
-                    int m3 = jv6Var3.m();
-                    for (int i3 = 0; i3 < m3; i3++) {
-                        cq7Var.getNotificationCenter().k(1, Long.valueOf(jv6Var3.j(i3)), jv6Var3.n(i3), Boolean.FALSE, 0);
+                kq7 kq7Var = this.b;
+                c58 notificationsController = kq7Var.getNotificationsController();
+                long j = this.c;
+                notificationsController.L(null, j, this.d, 0, this.e);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) kq7Var.W.f(j);
+                if (dialog != null) {
+                    int i2 = dialog.unread_count;
+                    int i3 = this.f;
+                    if (i3 != 0) {
+                        int i4 = dialog.top_message;
+                        int i5 = this.h;
+                        if (i5 > i4) {
+                            int max = Math.max(i2 - i3, 0);
+                            dialog.unread_count = max;
+                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
+                                dialog.unread_count = i;
+                            }
+                            z = dialog.unread_mark;
+                            if (z) {
+                                dialog.unread_mark = false;
+                                kq7Var.getMessagesStorage().L1(dialog.id, false);
+                            }
+                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
+                                kq7Var.t2(j, 0L, null);
+                                if (kq7Var.m0()) {
+                                    kq7Var.o5(null);
+                                    kq7Var.getNotificationCenter().k(3, new Object[0]);
+                                }
+                            }
+                            kq7Var.getNotificationCenter().k(2, 256);
+                        }
                     }
-                    break;
+                    dialog.unread_count = 0;
+                    z = dialog.unread_mark;
+                    if (z) {
+                    }
+                    if (i2 == 0) {
+                    }
+                    kq7Var.t2(j, 0L, null);
+                    if (kq7Var.m0()) {
+                    }
+                    kq7Var.getNotificationCenter().k(2, 256);
                 }
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j, 0);
+                kq7Var.getNotificationsController().J(longSparseIntArray);
                 break;
         }
     }

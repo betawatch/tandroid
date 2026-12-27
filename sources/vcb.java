@@ -1,134 +1,112 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class vcb {
-    public final Runnable a;
-    public ucb b;
-    public ucb c;
-    public ucb d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final ucb h;
-    public final ucb i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final io m;
-    public int n = -1;
+public final class vcb extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final go d;
+    private final Path e;
+    public final hjb f;
+    public int g;
+    public int h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vcb(Runnable runnable, ArrayList arrayList, ucb ucbVar, ucb ucbVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = ucbVar;
-        this.i = ucbVar2;
-        this.j = f;
-        this.k = i;
-        io ioVar = new io(runnable, 300L, k93.h);
-        this.m = ioVar;
-        ioVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = ucbVar;
-        this.c = d(false);
-        this.d = d(false);
+    public vcb() {
+        Paint paint = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new go(1.0f, new tcb((Object) this, (byte) 1), 0L, 420L, d93.h);
+        this.e = new Path();
+        this.f = new hjb(1, 45);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(an.O(1.0f));
+        paint2.setStyle(style);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(an.O(0.6666667f));
     }
 
-    public final void a() {
-        this.h.a();
-        this.i.a();
-    }
-
-    public final boolean b(float f) {
-        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
-    }
-
-    public final boolean c() {
-        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
-    }
-
-    public final ucb d(boolean z) {
-        ArrayList arrayList;
-        if (z) {
-            ucb ucbVar = this.i;
-            if (ucbVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return ucbVar;
-                }
-                this.l = i - 1;
-            }
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
+            return;
         }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.f(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        an.P.set(getBounds());
+        float M = an.M(24.0f);
+        int i = 0;
+        float f = this.d.f(false, 1.0f);
         while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
-                break;
+            LinearGradient[] linearGradientArr = this.b;
+            if (i >= linearGradientArr.length) {
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF = an.P;
+                path.addRoundRect(rectF, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                hjb hjbVar = this.f;
+                hjbVar.g(rectF);
+                hjbVar.h = 30.0f;
+                hjbVar.d();
+                hjbVar.a(canvas, ord.q1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                an.Q(canvas, rectF, M);
+                return;
             }
-            if (i2 != this.n && ((ucb) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((ucb) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
+            if (linearGradientArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.5d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.c;
+                    matrix.reset();
+                    RectF rectF2 = an.P;
+                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
+                    linearGradientArr[i].setLocalMatrix(matrix);
+                    LinearGradient linearGradient = linearGradientArr[i];
+                    Paint paint = this.a;
+                    paint.setShader(linearGradient);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF2, M, M, paint);
                 }
             }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
+            i++;
         }
-        Typeface typeface = cn.a;
-        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
-        this.n = intValue;
-        return (ucb) arrayList.get(intValue);
     }
 
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final float f(boolean z, float f) {
-        long j;
-        ucb ucbVar;
-        int i = this.l;
-        byte b = this.k;
-        if (i >= b) {
-            j = 450;
-        } else {
-            j = b == 3 ? 4500 : 2500;
-        }
-        io ioVar = this.m;
-        ioVar.g = j;
-        float V1 = (f * cn.V1(b == 3 ? 0.75f : 2.0f, 7.5f, ioVar.e(i >= b)) * this.j) + this.f;
-        this.f = V1;
-        ucb ucbVar2 = this.i;
-        if (V1 >= 0.0f) {
-            double d = V1;
-            if (Math.floor(d) + 1.0d > this.e && (ucbVar = this.c) != ucbVar2) {
-                this.b = ucbVar;
-                ucb ucbVar3 = this.d;
-                this.c = ucbVar3;
-                this.d = ucbVar3 == ucbVar2 ? null : d(z);
-                this.e = ((int) Math.floor(d)) + 1;
-            }
-        }
-        return this.c == ucbVar2 ? Math.min(V1, this.e + 0.5f) : V1;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

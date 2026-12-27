@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class cj0 implements bj0 {
-    public final /* synthetic */ t2b a;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-    public cj0(t2b t2bVar) {
-        this.a = t2bVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class cj0 extends BasePendingResult implements dj0 {
+    public final xp o;
+    public final zp p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cj0(zp zpVar, xdf xdfVar) {
+        super(xdfVar);
+        g4h.i(xdfVar, "GoogleApiClient must not be null");
+        g4h.i(zpVar, "Api must not be null");
+        this.o = zpVar.b;
+        this.p = zpVar;
     }
 
-    @Override // bj0
-    public final void a(tx2 tx2Var) {
-        boolean d = tx2Var.d();
-        t2b t2bVar = this.a;
-        if (d) {
-            t2bVar.j(null, t2bVar.E);
-            return;
-        }
-        ef9 ef9Var = t2bVar.u;
-        if (ef9Var != null) {
-            ((cc5) ef9Var.b).onConnectionFailed(tx2Var);
-        }
+    public abstract void n(sb5 sb5Var);
+
+    public final void o(Status status) {
+        g4h.a("Failed result must not be success", !status.b());
+        a(d(status));
     }
 }

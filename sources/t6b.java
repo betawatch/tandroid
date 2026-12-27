@@ -1,42 +1,71 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class t6b extends o3 {
-    public static final /* synthetic */ sp4 f;
-    public static final /* synthetic */ sp4 h;
-    public float e;
+public final class t6b implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final /* synthetic */ s6b c;
 
-    static {
-        hg4 hg4Var = new hg4(t6b.class, "SoundMediaHeaderBox.java");
-        f = hg4Var.e(hg4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
-        h = hg4Var.e(hg4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    public t6b(s6b s6bVar, Comparable comparable, Object obj) {
+        this.c = s6bVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = ldf.e(byteBuffer);
-        ldf.f(byteBuffer);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((t6b) obj).a);
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        odf.c(byteBuffer, this.e);
-        odf.d(0, byteBuffer);
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null ? key == null : comparable.equals(key)) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null ? value == null : obj2.equals(value)) {
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        Comparable comparable = this.a;
+        int hashCode = comparable == null ? 0 : comparable.hashCode();
+        Object obj = this.b;
+        return hashCode ^ (obj != null ? obj.hashCode() : 0);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
     }
 
     public final String toString() {
-        qqa b = hg4.b(h, this, this);
-        ss9.a().getClass();
-        ss9.b(b);
-        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
-        bs1.q(hg4.b(f, this, this));
-        sb.append(this.e);
-        sb.append("]");
-        return sb.toString();
+        return this.a + "=" + this.b;
     }
 }

@@ -1,39 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gm9 extends xrc {
-    public static final /* synthetic */ int b = 0;
+public final class gm9 implements Comparator {
+    public long a;
 
-    static {
-        xrc.h(new gm9());
-    }
-
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        zi7 zi7Var = (zi7) view;
-        zi7Var.a((TLObject) yrcVar.H, yrcVar.A, true);
-        zi7Var.setOnClickListener(yrcVar.E);
-    }
-
-    @Override // xrc
-    public final boolean c(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.C == yrcVar2.C;
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        zi7 zi7Var = new zi7(context);
-        zi7Var.setBackground(d7c.L0(false));
-        return zi7Var;
-    }
-
-    @Override // xrc
-    public final boolean e(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.C == yrcVar2.C;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        hm9 hm9Var = (hm9) obj;
+        hm9 hm9Var2 = (hm9) obj2;
+        if (this.a >= 0) {
+            boolean z = hm9Var.l;
+            if (z != hm9Var2.l) {
+                return z ? -1 : 1;
+            }
+            boolean z2 = hm9Var.P;
+            if (z2 != hm9Var2.P) {
+                return z2 ? -1 : 1;
+            }
+            if (z2 && (i3 = hm9Var.j) != (i4 = hm9Var2.j)) {
+                return i3 - i4;
+            }
+            i = hm9Var.a.lastDrawnPosition;
+            i2 = hm9Var2.a.lastDrawnPosition;
+        } else {
+            boolean z3 = hm9Var.l;
+            if (z3 != hm9Var2.l) {
+                return z3 ? -1 : 1;
+            }
+            int i5 = hm9Var.i;
+            int i6 = hm9Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
+            }
+            i = hm9Var.a.lastDrawnPosition;
+            i2 = hm9Var2.a.lastDrawnPosition;
+        }
+        return i - i2;
     }
 }

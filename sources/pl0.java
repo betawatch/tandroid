@@ -1,136 +1,15 @@
 // default package
 
-import android.app.KeyguardManager;
-import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import org.telegram.messenger.beta.R;
+import android.hardware.biometrics.BiometricPrompt;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pl0 implements n68 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wl0 b;
-
-    public /* synthetic */ pl0(wl0 wl0Var, byte b) {
-        this.a = b;
-        this.b = wl0Var;
+public abstract class pl0 {
+    public static void a(BiometricPrompt.Builder builder, boolean z) {
+        builder.setConfirmationRequired(z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00f7  */
-    @Override // n68
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void j1(Object obj) {
-        bx7 bx7Var;
-        byte b = this.a;
-        wl0 wl0Var = this.b;
-        switch (b) {
-            case 0:
-                ll0 ll0Var = (ll0) obj;
-                if (ll0Var != null) {
-                    int i = ll0Var.a;
-                    CharSequence charSequence = ll0Var.b;
-                    switch (i) {
-                        case 1:
-                        case 2:
-                        case 3:
-                        case 4:
-                        case 5:
-                        case 7:
-                        case 8:
-                        case 9:
-                        case 10:
-                        case 11:
-                        case 12:
-                        case 13:
-                        case 14:
-                        case 15:
-                            break;
-                        case 6:
-                        default:
-                            i = 8;
-                            break;
-                    }
-                    Context n = wl0Var.n();
-                    int i2 = Build.VERSION.SDK_INT;
-                    int i3 = 0;
-                    if (i2 < 29 && ((i == 7 || i == 9) && n != null)) {
-                        KeyguardManager a = ra6.a(n);
-                        if ((a == null ? false : ra6.b(a)) && mfe.b(wl0Var.p0.c())) {
-                            wl0Var.T();
-                            hm0 hm0Var = wl0Var.p0;
-                            bx7Var = hm0Var.q;
-                            if (bx7Var == null) {
-                                bx7Var = new bx7();
-                                hm0Var.q = bx7Var;
-                            }
-                            hm0.f(bx7Var, null);
-                            break;
-                        }
-                    }
-                    if (wl0Var.S()) {
-                        if (charSequence == null) {
-                            charSequence = z7f.a(wl0Var.n(), i);
-                        }
-                        hm0 hm0Var2 = wl0Var.p0;
-                        if (i == 5) {
-                            byte b2 = hm0Var2.j;
-                            if (b2 == 0 || b2 == 3) {
-                                wl0Var.V(i, charSequence);
-                            }
-                            wl0Var.P();
-                        } else {
-                            if (hm0Var2.u) {
-                                wl0Var.U(i, charSequence);
-                            } else {
-                                wl0Var.X(charSequence);
-                                Handler handler = wl0Var.o0;
-                                ml0 ml0Var = new ml0(wl0Var, i, charSequence, (byte) 1);
-                                Context n2 = wl0Var.n();
-                                if (n2 != null) {
-                                    String str = Build.MODEL;
-                                    if (i2 == 28 && str != null) {
-                                        for (String str2 : n2.getResources().getStringArray(R.array.hide_fingerprint_instantly_prefixes)) {
-                                            if (str.startsWith(str2)) {
-                                                handler.postDelayed(ml0Var, i3);
-                                            }
-                                        }
-                                    }
-                                }
-                                i3 = 2000;
-                                handler.postDelayed(ml0Var, i3);
-                            }
-                            wl0Var.p0.u = true;
-                        }
-                    } else {
-                        if (charSequence == null) {
-                            charSequence = wl0Var.q(R.string.default_error_msg) + " " + i;
-                        }
-                        wl0Var.U(i, charSequence);
-                    }
-                    hm0 hm0Var3 = wl0Var.p0;
-                    bx7Var = hm0Var3.q;
-                    if (bx7Var == null) {
-                    }
-                    hm0.f(bx7Var, null);
-                }
-                break;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    wl0Var.O(1);
-                    wl0Var.P();
-                    hm0 hm0Var4 = wl0Var.p0;
-                    bx7 bx7Var2 = hm0Var4.v;
-                    if (bx7Var2 == null) {
-                        bx7Var2 = new bx7();
-                        hm0Var4.v = bx7Var2;
-                    }
-                    hm0.f(bx7Var2, Boolean.FALSE);
-                    break;
-                }
-                break;
-        }
+    public static void b(BiometricPrompt.Builder builder, boolean z) {
+        builder.setDeviceCredentialAllowed(z);
     }
 }

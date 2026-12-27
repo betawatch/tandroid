@@ -1,56 +1,31 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface z1d {
-    Surface a();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class z1d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
 
-    void b();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
 
-    boolean c();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.dislikePost";
+    }
 
-    void d();
-
-    void e(float f);
-
-    void f(Surface surface, e5b e5bVar);
-
-    boolean g(long j, x1d x1dVar);
-
-    void h();
-
-    void i();
-
-    void j(long j);
-
-    void k(int i);
-
-    void l();
-
-    boolean m(gx4 gx4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(izc izcVar);
-
-    void t(ci3 ci3Var);
-
-    boolean u();
-
-    void v(int i, long j, gx4 gx4Var, List list);
-
-    void w();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1299191644);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+    }
 }

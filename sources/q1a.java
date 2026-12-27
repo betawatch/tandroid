@@ -1,65 +1,47 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q1a implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ r1a b;
-    public final /* synthetic */ s1a c;
-    public final /* synthetic */ View d;
+public final class q1a extends i1a {
+    public final Paint c0;
 
-    public /* synthetic */ q1a(r1a r1aVar, s1a s1aVar, View view) {
-        this.b = r1aVar;
-        this.c = s1aVar;
-        this.d = view;
+    public q1a(m2a m2aVar, Rect rect, int i) {
+        super(m2aVar, rect, i);
+        this.c0 = new Paint(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        s1a s1aVar = this.c;
-        r1a r1aVar = this.b;
-        switch (b) {
-            case 0:
-                r1aVar.getClass();
-                if (view != null) {
-                    view.post(new q1a(r1aVar, s1aVar, view));
-                    break;
-                }
-                break;
-            default:
-                if (s1aVar != null) {
-                    r1aVar.getClass();
-                    qh7 qh7Var = s1aVar.b;
-                    if (qh7Var != null) {
-                        qh7Var.N0 = true;
-                    }
-                    ArrayList arrayList = s1aVar.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        p5c p5cVar = (p5c) obj;
-                        if (p5cVar instanceof r1a) {
-                            ((r1a) p5cVar).x.clear();
-                        }
-                    }
-                } else {
-                    r1aVar.x.clear();
-                }
-                view.invalidate();
-                break;
-        }
+    @Override // i1a
+    public final int J() {
+        Rect rect = this.b;
+        return an.M(12.0f) + rect.top + rect.bottom;
     }
 
-    public /* synthetic */ q1a(r1a r1aVar, View view, s1a s1aVar) {
-        this.b = r1aVar;
-        this.d = view;
-        this.c = s1aVar;
+    @Override // i1a
+    public final int L() {
+        return an.M(32.0f);
+    }
+
+    @Override // i1a
+    public final void X(Canvas canvas) {
+        m2a m2aVar = this.a;
+        int i = m2aVar.C;
+        int i2 = m2aVar.S;
+        int i3 = i + i2 + m2aVar.T;
+        Rect rect = this.b;
+        int i4 = rect.left;
+        int i5 = ((i3 - i4) - rect.right) / 2;
+        float f = (((r1 - i5) / 2.0f) - i2) + i4;
+        float M = (an.M(12.0f) - an.M(1.0f)) / 2.0f;
+        int u0 = ord.u0(m2aVar.D() ? ord.fl : ord.el, m2aVar.D);
+        Paint paint = this.c0;
+        paint.setColor(u0);
+        RectF rectF = an.P;
+        rectF.set(f, M, i5 + f, an.M(1.0f) + M);
+        canvas.drawRoundRect(rectF, an.M(0.5f), an.M(0.5f), paint);
     }
 }

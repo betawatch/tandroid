@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum qfc extends hgc {
-    public qfc() {
-        super("BeforeDoctypePublicIdentifier", 55);
+public final class qfc extends x9c {
+    public String first_name;
+    public String last_name;
+    public long user_id;
+    public ArrayList<cgc> usernames;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateUserName";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            rdcVar.c = hgc.x0;
-            return;
-        }
-        if (d == '\'') {
-            rdcVar.c = hgc.y0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.m(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        } else if (d != 65535) {
-            rdcVar.m(this);
-            rdcVar.c = hgc.G0;
-        } else {
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.first_name = inputSerializedData.readString(z);
+        this.last_name = inputSerializedData.readString(z);
+        this.usernames = Vector.deserialize(inputSerializedData, new akd((byte) 8), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1484486364);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
+        Vector.serialize(outputSerializedData, this.usernames);
     }
 }

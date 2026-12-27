@@ -1,13 +1,28 @@
 // default package
 
-import android.view.TextureView;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface zt8 {
-    TextureView J();
-
-    void Y(qh7 qh7Var);
-
-    void t(qh7 qh7Var);
+public final class zt8 {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public View d;
+    public qz5 e;
+    public long f;
+    public long g;
+    public int[] h;
+    public int i;
+    public int j;
+    public boolean l;
+    public iza m;
+    public int n;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public boolean s;
+    public float k = 1.0f;
+    public boolean o = true;
 }

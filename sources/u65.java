@@ -1,29 +1,11 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u65 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w65 b;
-
-    public /* synthetic */ u65(w65 w65Var, byte b) {
-        this.a = b;
-        this.b = w65Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        w65 w65Var = this.b;
-        switch (b) {
-            case 0:
-                w65Var.c(null);
-                break;
-            default:
-                w65Var.d();
-                break;
-        }
-    }
+public final class u65 {
+    public long a;
+    public String b;
+    public TLRPC.Document c;
 }

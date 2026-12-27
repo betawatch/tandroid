@@ -1,51 +1,104 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class oae extends v9e {
-    public final /* synthetic */ wae s;
+public final class oae extends wh0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oae(wae waeVar) {
-        super((byte) 4);
-        this.s = waeVar;
-    }
-
-    @Override // v9e
-    public final f9e B() {
-        return new iae(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Map.Entry)) {
-            return false;
+    @Override // wh0
+    public final b50 a(b50 b50Var) {
+        if (!ghe.P(b50Var.c)) {
+            throw new e50(b50Var);
         }
-        Map.Entry entry = (Map.Entry) obj;
-        Object obj2 = this.s.get(entry.getKey());
-        return obj2 != null && obj2.equals(entry.getValue());
+        this.k = true;
+        return (this.i == 0 && this.j == 0) ? b50.e : b50Var;
     }
 
-    @Override // v9e, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return btf.a(this.s.entrySet());
+    @Override // wh0
+    public final void b() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return A().listIterator(0);
+    @Override // wh0, f50
+    public final boolean c() {
+        return super.c() && this.n == 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.s.d.size();
+    @Override // wh0, f50
+    public final ByteBuffer d() {
+        int i;
+        if (super.c() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
+        }
+        return super.d();
     }
 
-    @Override // vqd
-    public final wtc u() {
-        return A().listIterator(0);
+    @Override // f50
+    public final void f(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
+                return;
+            }
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int j = ghe.j(length, 0, this.n);
+            l.put(this.m, 0, j);
+            int j2 = ghe.j(length - j, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + j2);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i3 = i2 - j2;
+            int i4 = this.n - j;
+            this.n = i4;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, j, bArr, 0, i4);
+            byteBuffer.get(this.m, this.n, i3);
+            this.n += i3;
+            l.flip();
+        }
+    }
+
+    @Override // wh0, f50
+    public final long i(long j) {
+        return Math.max(0L, j - ghe.e0(this.b.a, this.j + this.i));
+    }
+
+    @Override // wh0
+    public final void j() {
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += r0 / this.b.d;
+            }
+            this.n = 0;
+        }
+    }
+
+    @Override // wh0
+    public final void k() {
+        this.m = ghe.b;
     }
 }

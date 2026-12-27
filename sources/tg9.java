@@ -1,57 +1,50 @@
 // default package
 
-import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tg9 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bh9 b;
-    public final /* synthetic */ String c;
+public final class tg9 implements a38 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final ee5 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    public /* synthetic */ tg9(bh9 bh9Var, String str, byte b) {
-        this.a = b;
-        this.b = bh9Var;
-        this.c = str;
+    public tg9(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, ee5 ee5Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = ee5Var;
+        e38.f(i).a(this, e38.a2);
+        hk4.I(i);
+        if (!hk4.M(document, null, true, true).exists()) {
+            hk4.I(i).a0(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        bh9 bh9Var = this.b;
-        kf9 kf9Var = (kf9) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(bh9Var.d, str)) {
-                    boolean z = bh9Var.x0 == null;
-                    bh9Var.x0 = kf9Var;
-                    if (!bh9Var.z0) {
-                        if (!z) {
-                            bh9Var.i1(kf9Var);
-                            break;
-                        } else {
-                            bh9Var.w0.a(kf9Var);
-                            bh9Var.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (TextUtils.equals(bh9Var.e, str)) {
-                    bh9Var.y0 = kf9Var;
-                    if (bh9Var.z0 && bh9Var.A0 && bh9Var.E0) {
-                        bh9Var.E0 = false;
-                        bh9Var.D0 = System.currentTimeMillis() + 60000;
-                        bh9Var.F2 = -1;
-                    }
-                    if (bh9Var.z0) {
-                        bh9Var.i1(kf9Var);
-                        break;
-                    }
-                }
-                break;
+    public final void a() {
+        if (this.e || this.f) {
+            return;
+        }
+        hk4.I(this.a);
+        if (hk4.M(this.b, null, true, true).exists()) {
+            this.f = true;
+            e38.f(this.a).n(this, e38.a2);
+            hk4.I(this.a);
+            Utilities.e.b(new g49(this, hk4.M(this.b, null, true, true), (byte) 28));
+        }
+    }
+
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.a2) {
+            a();
         }
     }
 }

@@ -1,85 +1,75 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class l41 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ u51 b;
+public abstract class l41 extends u41 {
+    private k41 button;
+    private int childrenMeasuredWidth;
+    krd resourcesProvider;
+    public j51 timerView;
+    private boolean wrapWidth;
 
-    public l41(u51 u51Var, boolean z) {
-        this.b = u51Var;
-        this.a = z;
+    public l41(Context context, krd krdVar) {
+        super(context, krdVar);
+        this.resourcesProvider = krdVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        q41 q41Var;
-        u51 u51Var = this.b;
-        y41 y41Var = u51Var.e;
-        y41Var.removeOnLayoutChangeListener(this);
-        if (u51Var.m) {
-            y41Var.onShow();
-            e eVar = u51Var.g;
-            boolean z = this.a;
-            if (z && (eVar instanceof b4d)) {
-                eVar = ((b4d) eVar).j0();
-            }
-            FrameLayout frameLayout = u51Var.h;
-            if (eVar == null || (q41Var = eVar.getBulletinDelegate()) == null) {
-                if (frameLayout != null) {
-                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
-                    if (tag instanceof q41) {
-                        q41Var = (q41) tag;
-                    }
-                }
-                q41Var = null;
-            }
-            u51Var.q = q41Var;
-            byte b = 1;
-            if (q41Var == null && eVar != null) {
-                q41Var = new ui0(eVar, b);
-                u51Var.q = q41Var;
-            }
-            h8b h8bVar = u51Var.d;
-            if (h8bVar == null || !h8bVar.f) {
-                u51Var.p = q41Var != null ? q41Var.e(u51Var.a) : 0;
-            }
-            q41 q41Var2 = u51Var.q;
-            if (q41Var2 != null) {
-                q41Var2.g(u51Var);
-            }
-            if (eVar != null) {
-                eVar.setupBulletinGlass(u51Var);
-            }
-            if (cq7.g1().getBoolean("view_animations", true) && !u51Var.t) {
-                if (y41Var != null && u51Var.r == null) {
-                    u51Var.r = y41Var.createTransition();
-                }
-                y41Var.transitionRunningEnter = true;
-                y41Var.delegate = u51Var.q;
-                y41Var.invalidate();
-                x41 x41Var = u51Var.r;
-                Objects.requireNonNull(y41Var);
-                x41Var.g(y41Var, new i41(y41Var, (byte) 1), new pu0(this, (byte) 13), new m82((byte) 2, this, z));
-                return;
-            }
-            q41 q41Var3 = u51Var.q;
-            y41Var.delegate = q41Var3;
-            if (q41Var3 != null && !z) {
-                q41Var3.b(y41Var.getHeight());
-            }
-            u51Var.l();
-            y41Var.onEnterTransitionStart();
-            y41Var.onEnterTransitionEnd();
-            if (u51Var.v) {
-                u51Var.i(true);
-            }
+    public k41 getButton() {
+        return this.button;
+    }
+
+    @Override // android.view.ViewGroup
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        k41 k41Var = this.button;
+        if (k41Var != null && view != k41Var) {
+            i2 = xr1.h(12.0f, k41Var.getMeasuredWidth(), i2);
         }
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        }
+        super.onMeasure(i, i2);
+        if (this.button == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
+            return;
+        }
+        setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
+    }
+
+    public void setButton(k41 k41Var) {
+        k41 k41Var2 = this.button;
+        if (k41Var2 != null) {
+            removeCallback(k41Var2);
+            removeView(this.button);
+        }
+        this.button = k41Var;
+        if (k41Var != null) {
+            addCallback(k41Var);
+            addView(k41Var, 0, tzg.h(-2.0f, -2.0f, 8388629));
+        }
+    }
+
+    public void setTimer() {
+        j51 j51Var = new j51(getContext(), this.resourcesProvider);
+        this.timerView = j51Var;
+        j51Var.b = 5000L;
+        addView(j51Var, tzg.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

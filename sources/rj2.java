@@ -1,61 +1,49 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rj2 implements ks7, we, jn9, kn9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ok2 b;
+public final class rj2 implements rh2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ hk2 d;
 
-    public /* synthetic */ rj2(ok2 ok2Var, byte b) {
-        this.a = b;
-        this.b = ok2Var;
+    public rj2(hk2 hk2Var, TLObject tLObject, long j, boolean z) {
+        this.d = hk2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // jn9
-    public final boolean G(View view) {
-        return false;
+    @Override // rh2
+    public final void a(TLRPC.User user) {
+        this.d.E0(user);
     }
 
-    @Override // kn9
-    public final boolean d(int i, View view) {
-        ok2 ok2Var = this.b;
-        if (ok2Var.getParentActivity() != null) {
-            zn9 adapter = ok2Var.c.getAdapter();
-            kk2 kk2Var = ok2Var.a;
-            if (adapter == kk2Var) {
-                return ok2Var.p0(kk2Var.E(i), false, view);
+    @Override // rh2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+        }
+        hk2 hk2Var = this.d;
+        ak2 ak2Var = hk2Var.p1;
+        if (ak2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                ak2Var.b(j);
+            } else {
+                ak2Var.c(j, tLObject);
             }
         }
-        return false;
-    }
-
-    @Override // jn9
-    public final void f(float f, float f2, int i, View view) {
-        this.b.A0(i, view);
-    }
-
-    @Override // ks7
-    public final void run(long j) {
-        this.b.B0(j);
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        ok2 ok2Var = this.b;
-        switch (b) {
-            case 1:
-                ok2Var.G0();
-                break;
-            default:
-                ok2Var.finishFragment();
-                break;
+        if (this.c) {
+            hk2Var.removeSelfFromStack();
         }
-    }
-
-    @Override // jn9
-    public final void x(View view, float f, float f2) {
     }
 }

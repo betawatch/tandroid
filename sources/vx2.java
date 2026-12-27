@@ -1,40 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vx2 extends c4 {
-    public static final Parcelable.Creator<vx2> CREATOR = new w8f((byte) 24);
-    public final n3a a;
-    public final boolean b;
-    public final boolean c;
-    public final int[] d;
-    public final int e;
-    public final int[] f;
+public final /* synthetic */ class vx2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public vx2(n3a n3aVar, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
-        this.a = n3aVar;
-        this.b = z;
-        this.c = z2;
-        this.d = iArr;
-        this.e = i;
-        this.f = iArr2;
+    public /* synthetic */ vx2(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 1, this.a, i);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        nlf.g(parcel, 4, this.d);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        nlf.g(parcel, 6, this.f);
-        nlf.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(i2, i);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onConnectionStateChanged$14(i2, i);
+                break;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                e38.f(i2).k(e38.o2, Integer.valueOf(i));
+                break;
+            default:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+        }
     }
 }

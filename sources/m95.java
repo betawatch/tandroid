@@ -1,15 +1,9 @@
 // default package
 
-import java.nio.FloatBuffer;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface m95 {
+    void H0(o95 o95Var, long j);
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class m95 {
-    public final int a;
-    public FloatBuffer b;
-    public byte c;
-
-    public m95(String str, int i) {
-        this.a = i;
-    }
+    void h();
 }

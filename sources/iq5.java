@@ -1,41 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class iq5 {
-    public final llc a;
-    public boolean b;
+    public final z5e a;
+    public long b;
     public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public long g;
-    public long h;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
+    public long l;
+    public boolean m;
 
-    public iq5(llc llcVar) {
-        this.a = llcVar;
+    public iq5(z5e z5eVar) {
+        this.a = z5eVar;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.c) {
-            int i3 = this.f;
-            int i4 = (i + 1) - i3;
-            if (i4 >= i2) {
-                this.f = (i2 - i) + i3;
-            } else {
-                this.d = ((bArr[i4] & 192) >> 6) == 0;
-                this.c = false;
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                int i2 = (int) (j2 - j3);
+                this.a.a(j, this.m ? 1 : 0, i2, i, null);
             }
-        }
-    }
-
-    public final void b(int i, long j, boolean z) {
-        tjf.q(this.h != -9223372036854775807L);
-        if (this.e == 182 && z && this.b) {
-            this.a.a(this.h, this.d ? 1 : 0, (int) (j - this.g), i, null);
-        }
-        if (this.e != 179) {
-            this.g = j;
         }
     }
 }

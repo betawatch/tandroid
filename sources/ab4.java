@@ -1,90 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class ab4 extends FrameLayout {
-    public boolean a;
-    public final za4 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+public final class ab4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ db4 b;
 
-    public ab4(Context context, za4 za4Var) {
-        super(context);
-        this.b = za4Var;
+    public /* synthetic */ ab4(db4 db4Var, byte b) {
+        this.a = b;
+        this.b = db4Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof nk9)) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        db4 db4Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == db4Var.f0) {
+                    db4Var.f0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (animator == db4Var.g0) {
+                    db4Var.g0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator == db4Var.U) {
+                    db4Var.U = null;
+                    db4Var.T = 0.0f;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator == db4Var.V) {
+                    db4Var.V = null;
+                    break;
+                }
+                break;
+            default:
+                if (!db4Var.q0) {
+                    an.F2(db4Var.M);
+                    db4Var.M = null;
+                    break;
+                }
+                break;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof w4c)) {
-            super.measureChildWithMargins(view, i, i2, i3, i4);
-            return;
-        }
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        za4 za4Var = this.b;
-        hb4 w0 = za4Var.w0();
-        if (w0 == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            w0.n = false;
-            w0.r = true;
-            this.c = false;
-            this.f = true;
-            invalidate();
-            return true;
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.c = false;
-            w0.n = false;
-            w0.r = false;
-            this.d = motionEvent.getX();
-            this.e = motionEvent.getY();
-            this.f = false;
-            return true;
-        }
-        if (!this.f && actionMasked == 2) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            if (this.c || hgf.a(x, y, this.d, this.e) > cn.e) {
-                this.c = true;
-                w0.n = true;
-                w0.e(x - this.d, y - this.e);
-                this.d = x;
-                this.e = y;
-                return true;
-            }
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            w0.n = false;
-            w0.r = true;
-            if (!this.c) {
-                za4Var.G();
-            }
-            invalidate();
-            return false;
-        }
-        return true;
     }
 }

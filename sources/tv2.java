@@ -1,44 +1,40 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class tv2 extends qv2 {
-    public final oua d;
-    public final oua e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class tv2 implements rqa {
+    public final rqa a;
+    public final t06 b;
 
-    public tv2() {
-        super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new oua(tileMode);
-        this.e = new oua(tileMode);
+    public tv2(rqa rqaVar, List list) {
+        this.a = rqaVar;
+        this.b = t06.q(list);
     }
 
-    @Override // iid
-    public final void t0(Canvas canvas, vhd vhdVar) {
-        Paint paint = (Paint) this.a;
-        boolean r = r(vhdVar.k, vhdVar);
-        Bitmap bitmap = vhdVar.h;
-        oua ouaVar = this.d;
-        boolean c = r | ouaVar.c(bitmap);
-        Bitmap d = vhdVar.d();
-        oua ouaVar2 = this.e;
-        boolean c2 = c | ouaVar2.c(d);
-        BitmapShader bitmapShader = ouaVar.d;
-        Matrix matrix = vhdVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        ouaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ouaVar.d, new ComposeShader(ouaVar2.d, ((oua) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
-        }
-        c(canvas, vhdVar);
+    @Override // rqa
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override // rqa
+    public final long h() {
+        return this.a.h();
+    }
+
+    @Override // rqa
+    public final boolean s(yn6 yn6Var) {
+        return this.a.s(yn6Var);
+    }
+
+    @Override // rqa
+    public final long t() {
+        return this.a.t();
+    }
+
+    @Override // rqa
+    public final void v(long j) {
+        this.a.v(j);
     }
 }

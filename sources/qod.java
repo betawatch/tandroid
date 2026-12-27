@@ -1,74 +1,35 @@
 // default package
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qod extends WindowInsetsAnimation$Callback {
-    public final fod a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class qod extends pj6 {
+    public final /* synthetic */ byte P;
+    public final /* synthetic */ rod Q;
 
-    public qod(fod fodVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = fodVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qod(rod rodVar, Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.P = b;
+        this.Q = rodVar;
     }
 
-    public final tod a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        tod todVar = (tod) hashMap.get(windowInsetsAnimation);
-        if (todVar == null) {
-            todVar = new tod(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                todVar.a = new rod(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, todVar);
+    @Override // pj6
+    public final int c() {
+        byte b = this.P;
+        rod rodVar = this.Q;
+        switch (b) {
         }
-        return todVar;
+        return rodVar.a(super.c());
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
+    @Override // pj6
+    public final int d(int i) {
+        byte b = this.P;
+        rod rodVar = this.Q;
+        switch (b) {
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            tod a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        ipd h = ipd.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        f5b e = this.a.e(a(windowInsetsAnimation), new f5b(bounds));
-        e.getClass();
-        qi3.d();
-        return qi3.a(((x26) e.b).d(), ((x26) e.c).d());
+        return rodVar.a(i);
     }
 }

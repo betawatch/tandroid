@@ -1,55 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ah3 implements yr5, zr5 {
-    public final kf6 a;
-    public final Context b;
-    public final od9 c;
-    public final Set d;
-    public final Executor e;
+public final class ah3 extends bvg implements Map {
+    public final Map b;
 
-    public ah3(Context context, String str, Set set, od9 od9Var, Executor executor) {
-        this.a = new kf6(new nv2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = od9Var;
-        this.b = context;
+    public ah3(Map map) {
+        this.b = map;
     }
 
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        bs5 bs5Var = (bs5) this.a.get();
-        if (!bs5Var.g(currentTimeMillis)) {
-            return 1;
-        }
-        bs5Var.e();
-        return 3;
+    @Override // java.util.Map
+    public final void clear() {
+        this.b.clear();
     }
 
-    public final Task b() {
-        if (Build.VERSION.SDK_INT >= 24 ? gk0.k(this.b) : true) {
-            return Tasks.call(this.e, new zg3(this, (byte) 0));
-        }
-        return Tasks.forResult("");
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return obj != null && this.b.containsKey(obj);
     }
 
-    public final void c() {
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
-            return;
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        jy6 jy6Var = new jy6(entrySet().iterator());
+        if (obj == null) {
+            while (jy6Var.hasNext()) {
+                if (jy6Var.next() == null) {
+                    return true;
+                }
+            }
+            return false;
         }
-        if (Build.VERSION.SDK_INT >= 24 ? gk0.k(this.b) : true) {
-            Tasks.call(this.e, new zg3(this, (byte) 1));
-        } else {
-            Tasks.forResult(null);
+        while (jy6Var.hasNext()) {
+            if (obj.equals(jy6Var.next())) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // bvg
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        return u6h.b(this.b.entrySet(), new r20((byte) 1));
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return obj != null && r0h.b(this, obj);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return u6h.c(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        Map map = this.b;
+        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        return u6h.b(this.b.keySet(), new r20((byte) 2));
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        return this.b.values();
     }
 }

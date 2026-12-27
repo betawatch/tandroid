@@ -1,45 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kd2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xd2 b;
+import android.content.Context;
 
-    public /* synthetic */ kd2(xd2 xd2Var, byte b) {
-        this.a = b;
-        this.b = xd2Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class kd2 implements ii6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ qd2 b;
+
+    public kd2(qd2 qd2Var, Context context) {
+        this.b = qd2Var;
+        this.a = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xd2 xd2Var = this.b;
-        switch (b) {
-            case 0:
-                xd2Var.g0 = true;
-                xd2Var.p0();
-                break;
-            case 1:
-                xd2Var.b0 = xd2Var.getMessagesController().O0(Long.valueOf(xd2Var.d0));
-                xd2Var.m0();
-                break;
-            case 2:
-                xd2Var.o0(false);
-                break;
-            case 3:
-                xd2Var.g0 = true;
-                if (xd2Var.b.length() > 0) {
-                    xd2Var.j0(xd2Var.b.getText().toString());
-                }
-                xd2Var.p0();
-                break;
-            case 4:
-                xd2Var.m0();
-                break;
-            default:
-                xd2Var.o0(true);
-                break;
-        }
+    @Override // ii6
+    public final void d() {
+        this.b.l0(true);
+    }
+
+    @Override // ii6
+    public final void e() {
+        qd2 qd2Var = this.b;
+        s56 s56Var = new s56(this.a, qd2Var.p0, qd2Var.c0, qd2Var.s0, qd2Var, qd2Var.d0, true, yg2.T(qd2Var.b0));
+        qd2Var.t0 = s56Var;
+        s56Var.show();
+    }
+
+    @Override // ii6
+    public final void a() {
+    }
+
+    @Override // ii6
+    public final void f() {
     }
 }

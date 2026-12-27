@@ -1,57 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public class gh9 {
-    public static final gh9 d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class gh9 extends ViewOutlineProvider {
     public final /* synthetic */ byte a;
-    public int b;
-    public int c;
+    public final /* synthetic */ hh9 b;
 
-    static {
-        int i = 0;
-        d = new gh9(i, i, (byte) 0);
-    }
-
-    public /* synthetic */ gh9(int i, int i2, byte b) {
+    public /* synthetic */ gh9(hh9 hh9Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
+        this.b = hh9Var;
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
-        }
-        if (i == 5) {
-            return 11;
-        }
-        if (i == 29) {
-            return 12;
-        }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
-    }
-
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        hh9 hh9Var = this.b;
+        switch (b) {
             case 0:
-                StringBuilder sb = new StringBuilder(gh9.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return bxb.j(sb, this.c, "]");
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(hh9Var.n - translationX), Math.round(hh9Var.r - translationY), Math.round(hh9Var.s - translationX), Math.round(hh9Var.w - translationY), hh9Var.x);
+                break;
             default:
-                return super.toString();
+                int height = view.getHeight();
+                outline.setRoundRect(hh9Var.e0, hh9Var.f0, view.getWidth() - hh9Var.e0, view.getHeight() - hh9Var.g0, ((height - r3) - hh9Var.g0) / 2.0f);
+                break;
         }
     }
 }

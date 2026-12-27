@@ -1,33 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.app.KeyguardManager;
+import android.content.Intent;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class nl0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wl0 b;
-
-    public /* synthetic */ nl0(wl0 wl0Var, byte b) {
-        this.a = b;
-        this.b = wl0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wl0 wl0Var = this.b;
-        switch (b) {
-            case 0:
-                hm0 hm0Var = wl0Var.p0;
-                gge ggeVar = hm0Var.c;
-                if (ggeVar == null) {
-                    ggeVar = new em0();
-                    hm0Var.c = ggeVar;
-                }
-                ggeVar.b();
-                break;
-            default:
-                wl0Var.p0.u = false;
-                break;
-        }
+public abstract class nl0 {
+    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
+        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
     }
 }

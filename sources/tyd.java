@@ -1,51 +1,33 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class tyd implements z5e {
-    public transient swd a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        vyd vydVar = (vyd) this;
-        e3 e3Var2 = new e3(vydVar, vydVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
+public enum tyd extends u0e {
+    public tyd() {
+        super("ScriptDataEscapedDash", 22);
     }
 
-    public final Set b() {
-        swd swdVar = this.a;
-        if (swdVar != null) {
-            return swdVar;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        if (in1Var.j()) {
+            eydVar.l(this);
+            eydVar.c = u0e.a;
+            return;
         }
-        vyd vydVar = (vyd) this;
-        swd swdVar2 = new swd(vydVar, vydVar.c);
-        this.a = swdVar2;
-        return swdVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        char d = in1Var.d();
+        syd sydVar = u0e.O;
+        if (d == 0) {
+            eydVar.m(this);
+            eydVar.f((char) 65533);
+            eydVar.c = sydVar;
+        } else if (d == '-') {
+            eydVar.f(d);
+            eydVar.c = u0e.Q;
+        } else if (d == '<') {
+            eydVar.c = u0e.R;
+        } else {
+            eydVar.f(d);
+            eydVar.c = sydVar;
         }
-        if (obj instanceof z5e) {
-            return a().equals(((tyd) ((z5e) obj)).a());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((cu2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((cu2) ((e3) a()).d).toString();
     }
 }

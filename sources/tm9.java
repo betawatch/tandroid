@@ -2,70 +2,55 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.graphics.Paint;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class tm9 extends FrameLayout {
-    public final qj6 a;
-    public final tj6 b;
-    public final CheckBoxSquare c;
+public final class tm9 extends FrameLayout implements hrd {
+    public final vg0 a;
+    public final hx b;
+    public final Paint c;
+    public TLRPC.Chat d;
+    public final je0 e;
 
-    public tm9(Context context, z6c z6cVar) {
+    public tm9(Context context) {
         super(context);
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        addView(checkBoxSquare, eff.d(18, 18.0f, (uo6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        qj6 qj6Var = new qj6(this);
-        this.a = qj6Var;
-        tj6 tj6Var = new tj6(context, qj6Var, z6cVar);
-        this.b = tj6Var;
-        f8c.X(tj6Var, d7c.A6, z6cVar);
-        f8c.G(tj6Var, d7c.D6, z6cVar);
-        tj6Var.setTextSize(1, 15.0f);
-        tj6Var.setMaxLines(2);
-        tj6Var.setGravity((uo6.a0 ? 5 : 3) | 16);
-        tj6Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = uo6.a0;
-        addView(tj6Var, eff.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
-        setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new je0((krd) null);
+        vg0 vg0Var = new vg0(getContext());
+        this.a = vg0Var;
+        vg0Var.setRoundRadius(an.M(30.0f));
+        hx hxVar = new hx(context);
+        Paint paint2 = new Paint(1);
+        hxVar.b = paint2;
+        hxVar.c = hxVar.getContext().getDrawable(R.drawable.mini_boost_remove);
+        int i = ord.b5;
+        paint2.setColor(ord.v0(null, i, false));
+        this.b = hxVar;
+        hxVar.setAlpha(0.0f);
+        addView(vg0Var, tzg.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(hxVar, tzg.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(ord.v0(null, i, false));
     }
 
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - an.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
     }
 
-    public TextView getTextView() {
-        return this.b;
+    @Override // hrd
+    public final void updateColors() {
+        this.c.setColor(ord.v0(null, ord.b5, false));
+        invalidate();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        qj6 qj6Var = this.a;
-        if (qj6Var != null) {
-            canvas.save();
-            tj6 tj6Var = this.b;
-            canvas.translate(tj6Var.getLeft(), tj6Var.getTop());
-            if (qj6Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
-        }
-    }
-
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

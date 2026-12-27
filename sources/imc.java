@@ -1,58 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class imc extends Drawable {
-    public final vi9 a;
-    public int b;
-    public final TextPaint c;
+public final class imc extends TLObject {
+    private int flags;
+    public boolean group;
+    public boolean pm;
+    public String title;
 
-    public imc(TextPaint textPaint) {
-        lp lpVar = new lp(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        vi9 vi9Var = new vi9(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = vi9Var;
-        vi9Var.setCallback(lpVar);
-        vi9Var.G(1);
-        vi9Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        vi9Var.F(true);
-        vi9Var.start();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.historyImportParsed";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        vi9 vi9Var = this.a;
-        if (color != i) {
-            vi9Var.d0 = true;
-            vi9Var.M(color, "Comp 1");
-            vi9Var.j();
-            vi9Var.F(true);
-            vi9Var.R(0L);
-            this.b = color;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pm = TLObject.hasFlag(readInt32, 1);
+        this.group = TLObject.hasFlag(this.flags, 2);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.title = inputSerializedData.readString(z);
         }
-        vi9Var.draw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1578088377);
+        int flag = TLObject.setFlag(this.flags, 1, this.pm);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.group);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.title != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.title);
+        }
     }
 }

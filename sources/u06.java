@@ -1,89 +1,69 @@
 // default package
 
 import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class u06 implements Serializable {
-    public static final u06 c = new u06(new int[0], 0);
-    public final int[] a;
-    public final int b;
+public class u06 extends bj0 implements Serializable {
+    public final transient yq9 e;
+    public final transient int f;
 
-    public u06(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public u06(yq9 yq9Var, int i) {
+        this.e = yq9Var;
+        this.f = i;
     }
 
-    public static u06 c(int... iArr) {
-        tjf.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
-        int length = iArr.length + 1;
-        int[] iArr2 = new int[length];
-        iArr2[0] = 0;
-        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
-        return new u06(iArr2, length);
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
     }
 
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.b) {
-                i2 = -1;
-                break;
-            }
-            if (this.a[i2] == i) {
-                break;
-            }
-            i2++;
-        }
-        return i2 >= 0;
+    @Override // r3
+    public final Collection e() {
+        return new z06(this);
     }
 
-    public final int b(int i) {
-        tjf.j(i, this.b);
-        return this.a[i];
+    @Override // r3
+    public final Collection g() {
+        return (o06) super.g();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof u06) {
-            u06 u06Var = (u06) obj;
-            int i = u06Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (b(i3) == u06Var.b(i3)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+    @Override // r3
+    public final Iterator h() {
+        return new y06(this);
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + this.a[i2];
+    @Override // r3
+    public final Collection i(Object obj) {
+        t06 t06Var = (t06) this.e.get(obj);
+        if (t06Var != null) {
+            return t06Var;
         }
-        return i;
+        vv4 vv4Var = t06.b;
+        return tq9.e;
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(iArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override // r3
+    public final Set j() {
+        return this.e.keySet();
+    }
+
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public x06 a() {
+        return this.e;
     }
 }

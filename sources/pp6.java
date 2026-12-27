@@ -1,48 +1,58 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pp6 extends d6 {
-    public final /* synthetic */ bq6 a;
+public final class pp6 implements i0b {
+    public final /* synthetic */ xp6 a;
 
-    public pp6(bq6 bq6Var) {
-        this.a = bq6Var;
+    public pp6(xp6 xp6Var) {
+        this.a = xp6Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        bq6 bq6Var = this.a;
-        if (i == -1) {
-            bq6Var.finishFragment();
-            return;
+    @Override // i0b
+    public final void c0() {
+        xp6 xp6Var = this.a;
+        qp6 qp6Var = xp6Var.U0;
+        int X = qp6Var == null ? 0 : qp6Var.X(8);
+        xp6Var.V0.setText(qo6.G(X, "LocationStories", new Object[0]));
+        np6 np6Var = xp6Var.T;
+        boolean z = X > 0;
+        if (np6Var.d0 != z) {
+            np6Var.d0 = z;
+            np6Var.f();
+            xp6Var.U.C0(0, an.M(200.0f), null);
         }
-        if (i != 1) {
-            if (i == 5) {
-                bq6Var.K0(false);
-                return;
-            }
-            if (i == 6) {
-                bq6Var.J0(null);
-                return;
-            }
-            if ((i == 2 || i == 3 || i == 4) && bq6Var.I != null) {
-                bq6Var.L0();
-                bq6Var.I.j(i != 3 ? i == 4 ? 2 : 0 : 1);
-                return;
-            }
-            return;
-        }
-        try {
-            TLRPC.GeoPoint geoPoint = bq6Var.M0.k.media.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            bq6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    }
+
+    @Override // i0b
+    public final oo9 d() {
+        return this.a.U;
+    }
+
+    @Override // i0b
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override // i0b
+    public final boolean f0() {
+        return false;
+    }
+
+    @Override // i0b
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // i0b
+    public final boolean v() {
+        return true;
+    }
+
+    @Override // i0b
+    public final void M() {
     }
 }

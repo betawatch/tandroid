@@ -1,68 +1,23 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dy6 extends AbstractMap {
-    public final Map a;
-    public final cy6 b;
+public final class dy6 extends c4 {
+    public static final Parcelable.Creator<dy6> CREATOR = new mag(22);
+    public final String a;
 
-    public dy6(Map map, cy6 cy6Var) {
-        map.getClass();
-        this.a = map;
-        this.b = cy6Var;
+    public dy6(String str) {
+        g4h.i(str, "json must not be null");
+        this.a = str;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean containsKey(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return new c3(this, (byte) 1);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        Map map = this.a;
-        Object obj2 = map.get(obj);
-        if (obj2 != null || map.containsKey(obj)) {
-            return this.b.c(obj, obj2);
-        }
-        return null;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set keySet() {
-        return this.a.keySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        Map map = this.a;
-        if (map.containsKey(obj)) {
-            return this.b.c(obj, map.remove(obj));
-        }
-        return null;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Collection values() {
-        return new q3((AbstractMap) this, (byte) 3);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.s(parcel, r);
     }
 }

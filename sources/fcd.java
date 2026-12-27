@@ -1,41 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class fcd extends TextView {
-    public final z5d a;
-    public final /* synthetic */ hf5 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class fcd extends TLMethod {
+    public TLRPC.InputStickerSet stickerset;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fcd(Context context, hf5 hf5Var) {
-        super(context);
-        this.b = hf5Var;
-        this.a = new z5d(this, (byte) 12);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a() {
-        z5d z5dVar = this.a;
-        removeCallbacks(z5dVar);
-        int n = this.b.n();
-        setText(n > 0 ? uo6.a0(null, null, 2131742379, hf5.c(n)) : uo6.M0(2131742378, null));
-        if (n <= 0 || !isAttachedToWindow()) {
-            return;
-        }
-        postDelayed(z5dVar, 1000L);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.uninstallStickerSet";
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-110209570);
+        this.stickerset.serializeToStream(outputSerializedData);
     }
 }

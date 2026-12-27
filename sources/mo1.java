@@ -2,37 +2,46 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mo1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
-    public final /* synthetic */ do1 c;
+    public final /* synthetic */ rx1 b;
 
-    public /* synthetic */ mo1(wx1 wx1Var, do1 do1Var, byte b) {
+    public /* synthetic */ mo1(rx1 rx1Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
-        this.c = do1Var;
+        this.b = rx1Var;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        do1 do1Var = this.c;
-        wx1 wx1Var = this.b;
+        rx1 rx1Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wx1Var.ia = cn.M(30.0f) * floatValue;
-                wx1Var.T7();
-                do1Var.setAlpha(floatValue);
+                rx1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.md();
+                break;
+            case 1:
+                rx1Var.nb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.W7();
+                break;
+            case 2:
+                rx1Var.nb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.W7();
+                break;
+            case 3:
+                rx1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.md();
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wx1Var.ia = cn.M(30.0f) * floatValue2;
-                wx1Var.T7();
-                wx1Var.V7();
-                do1Var.setAlpha(floatValue2);
+                rx1Var.j9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ew1 ew1Var = rx1Var.q1;
+                if (ew1Var != null) {
+                    ew1Var.invalidate();
+                    rx1Var.E0.invalidate();
+                    break;
+                }
                 break;
         }
     }

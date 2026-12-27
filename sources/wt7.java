@@ -1,47 +1,28 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.nio.charset.CharsetEncoder;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class wt7 implements Closeable, jg6 {
-    public static final j5 e = new j5("MobileVisionBase", "");
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final aw6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class wt7 {
+    public final int a;
+    public final byte b;
+    public final boolean c;
+    public final int d;
+    public final wt7 e;
+    public final int f;
 
-    public wt7(aw6 aw6Var, Executor executor) {
-        this.b = aw6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) aw6Var.b).incrementAndGet();
-        aw6Var.a(executor, w2e.a, cancellationTokenSource.getToken()).addOnFailureListener(h5g.f);
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @r78(ag6.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.t(this.d);
-        }
-    }
-
-    public final synchronized Task d(t26 t26Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new st7("This detector is already closed!", 14));
-        }
-        if (t26Var.b < 32 || t26Var.c < 32) {
-            return Tasks.forException(new st7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new f2b(this, t26Var), this.c.getToken());
+    /* JADX WARN: Multi-variable type inference failed */
+    public wt7(String str, int i, int i2, nz3 nz3Var, int i3, wt7 wt7Var) {
+        CharsetEncoder[] charsetEncoderArr = nz3Var.a;
+        this.a = i;
+        this.b = i2;
+        boolean z = i2 == 1 && str.charAt(i) == 65535;
+        this.c = z;
+        this.d = i3;
+        this.e = wt7Var;
+        int length = z ? 1 : i2 == 2 ? str.substring(i, i + 2).getBytes(charsetEncoderArr[i3].charset()).length : String.valueOf(str.charAt(i)).getBytes(charsetEncoderArr[i3].charset()).length;
+        length = (wt7Var != null ? wt7Var.d : 0) != i3 ? length + 3 : length;
+        this.f = wt7Var != null ? length + wt7Var.f : length;
     }
 }

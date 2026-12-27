@@ -1,24 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import java.io.Serializable;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class mrf {
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            krd krdVar = (krd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", krdVar.a);
-            bundle.putLong("event_timestamp", krdVar.b);
-            arrayList2.add(bundle);
+public final class mrf extends jxf implements Serializable {
+    public final Comparator a;
+
+    public mrf(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return arrayList2;
+        if (obj instanceof mrf) {
+            return this.a.equals(((mrf) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

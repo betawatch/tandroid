@@ -1,26 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class cx5 {
-    public final c7c a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public gi h;
-    public ox1 i;
-    public ox1 j;
-    public rx1 k;
-    public ux1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import android.os.IInterface;
 
-    public cx5(c7c c7cVar, int i, boolean z, boolean z2) {
-        this.a = c7cVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface cx5 extends IInterface {
 }

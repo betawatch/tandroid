@@ -1,29 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ekb extends bi2 {
-    public final /* synthetic */ boolean[] g1;
-    public final /* synthetic */ mkb h1;
-    public final /* synthetic */ gkb i1;
+public final class ekb extends xoe {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ elb e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ekb(gkb gkbVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, mkb mkbVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.i1 = gkbVar;
-        this.g1 = zArr;
-        this.h1 = mkbVar;
+    public ekb(elb elbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = elbVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            mkb mkbVar = this.h1;
-            if (b61.a(mkbVar)) {
-                b61.C(this.i1.a.first_name, mkbVar).j();
-            }
+    @Override // xoe
+    public final View d(int i) {
+        elb elbVar = this.e;
+        if (elbVar.r0) {
+            return elbVar.m0;
         }
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return elbVar.m0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return elbVar.n0;
+        }
+        return this.d;
+    }
+
+    @Override // xoe
+    public final int e() {
+        if (this.e.r0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override // xoe
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override // xoe
+    public final void b(View view, int i, int i2) {
     }
 }

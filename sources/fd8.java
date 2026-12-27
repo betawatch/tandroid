@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fd8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd8 b;
-    public final /* synthetic */ tz c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ fd8(hd8 hd8Var, tz tzVar, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class fd8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vl9 b;
+
+    public /* synthetic */ fd8(vl9 vl9Var, byte b) {
         this.a = b;
-        this.b = hd8Var;
-        this.c = tzVar;
+        this.b = vl9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        tz tzVar = this.c;
-        hd8 hd8Var = this.b;
+        vl9 vl9Var = this.b;
         switch (b) {
             case 0:
-                hd8Var.p(tzVar, true);
+                an.F2(vl9Var);
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                vl9Var.P0.e();
                 break;
             default:
-                hd8Var.f.f(new fd8(hd8Var, tzVar, (byte) 0));
+                super.onAnimationEnd(animator);
+                vl9Var.U = null;
+                vl9Var.r0 = 0.0f;
+                vl9Var.p0 = null;
+                vl9Var.invalidate();
                 break;
         }
     }

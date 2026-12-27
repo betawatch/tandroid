@@ -1,71 +1,42 @@
 // default package
 
-import android.os.Bundle;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class qt4 extends bga {
-    public final boolean d;
+public final class qt4 {
+    public final bv4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public qt4(boolean z) {
-        this.d = z;
+    public qt4(bv4 bv4Var) {
+        this.a = bv4Var;
     }
 
-    @Override // bga
-    public final boolean a() {
-        return k() > j();
-    }
-
-    @Override // bga
-    public final boolean b() {
-        return k() < i();
-    }
-
-    @Override // bga
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            bv4 bv4Var = this.a;
+            if (z || this.c || this.d || !this.e) {
+                zu4 zu4Var = bv4Var.b;
+                if (zu4Var.e()) {
+                    zu4Var.G = true;
+                    zu4Var.x.start();
+                    zu4Var.D.setEmpty();
+                    return;
+                }
+                return;
+            }
+            View view = bv4Var.a;
+            ou4 ou4Var = bv4Var.l;
+            view.removeOnLayoutChangeListener(ou4Var);
+            bv4Var.a.addOnLayoutChangeListener(ou4Var);
+            bv4Var.c();
+            this.g = System.currentTimeMillis();
         }
-        l(Math.min(i(), Math.max(j(), k() + h)));
     }
-
-    @Override // bga
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
-        }
-    }
-
-    @Override // bga
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
-        }
-        if (i != s4.j.a()) {
-            return false;
-        }
-        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-        return true;
-    }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

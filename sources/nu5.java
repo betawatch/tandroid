@@ -1,25 +1,45 @@
 // default package
 
-import java.util.regex.Pattern;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class nu5 extends g26 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+public class nu5 extends hc3 {
+    public final byte b;
 
-    @Override // g26
-    public final iw6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public nu5(IOException iOException, int i, int i2) {
+        super(iOException, i);
+        if (i == 2000 && i2 == 1) {
+            i = 2001;
         }
-        mo2 mo2Var = new mo2((byte) 1);
-        mo2Var.h = a;
-        return mo2Var;
+        this.b = i2;
     }
 
-    @Override // g26
-    public final char c() {
-        return '<';
+    public static nu5 a(IOException iOException, int i) {
+        String message = iOException.getMessage();
+        int i2 = iOException instanceof SocketTimeoutException ? 2002 : iOException instanceof InterruptedIOException ? 1004 : (message == null || !xzf.c(message).matches("cleartext.*not permitted.*")) ? 2001 : 2007;
+        return i2 == 2007 ? new mu5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007) : new nu5(iOException, i2, i);
+    }
+
+    public nu5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
+    }
+
+    public nu5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public nu5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

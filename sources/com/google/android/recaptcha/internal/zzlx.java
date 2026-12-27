@@ -1,43 +1,43 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-final class zzlx extends bzb implements o15 {
+final class zzlx extends b0c implements k15 {
     int zza;
     final /* synthetic */ zzly zzb;
     private /* synthetic */ Object zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlx(zzly zzlyVar, v13 v13Var) {
-        super(2, v13Var);
+    public zzlx(zzly zzlyVar, p13 p13Var) {
+        super(2, p13Var);
         this.zzb = zzlyVar;
     }
 
-    @Override // ki0
-    public final v13 create(Object obj, v13 v13Var) {
-        zzlx zzlxVar = new zzlx(this.zzb, v13Var);
+    @Override // hi0
+    public final p13 create(Object obj, p13 p13Var) {
+        zzlx zzlxVar = new zzlx(this.zzb, p13Var);
         zzlxVar.zzc = obj;
         return zzlxVar;
     }
 
-    @Override // o15
+    @Override // k15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlx) create((zzgr) obj, (v13) obj2)).invokeSuspend(etc.a);
+        return ((zzlx) create((zzgr) obj, (p13) obj2)).invokeSuspend(rde.a);
     }
 
-    @Override // ki0
+    @Override // hi0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        blf.b(obj);
+        q5h.b(obj);
         if (i == 0) {
             zzlw zzlwVar = new zzlw(this.zzb, (zzgr) this.zzc, null);
             this.zza = 1;
-            Object b = q2f.b(zzlwVar, this);
-            r23 r23Var = r23.a;
-            if (b == r23Var) {
-                return r23Var;
+            Object b = fng.b(zzlwVar, this);
+            l23 l23Var = l23.a;
+            if (b == l23Var) {
+                return l23Var;
             }
         }
-        return etc.a;
+        return rde.a;
     }
 }

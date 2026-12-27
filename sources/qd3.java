@@ -1,85 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qd3 extends bzb implements o15 {
-    public dp9 a;
-    public byte b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ dp9 d;
-    public final /* synthetic */ rd3 e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ boolean h;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qd3(dp9 dp9Var, rd3 rd3Var, Object obj, boolean z, v13 v13Var) {
-        super(2, v13Var);
-        this.d = dp9Var;
-        this.e = rd3Var;
-        this.f = obj;
-        this.h = z;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qd3 implements zn9, ve {
+    public final /* synthetic */ ud3 a;
+
+    public /* synthetic */ qd3(ud3 ud3Var) {
+        this.a = ud3Var;
     }
 
-    @Override // ki0
-    public final v13 create(Object obj, v13 v13Var) {
-        qd3 qd3Var = new qd3(this.d, this.e, this.f, this.h, v13Var);
-        qd3Var.c = obj;
-        return qd3Var;
-    }
-
-    @Override // o15
-    public final Object invoke(Object obj, Object obj2) {
-        return ((qd3) create((hm4) obj, (v13) obj2)).invokeSuspend(etc.a);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
-    
-        if (r6.b(r2, r8) == r7) goto L15;
-     */
-    @Override // ki0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        hm4 hm4Var;
-        dp9 dp9Var;
-        byte b = this.b;
-        Object obj2 = this.f;
-        rd3 rd3Var = this.e;
-        dp9 dp9Var2 = this.d;
-        r23 r23Var = r23.a;
-        if (b == 0) {
-            blf.b(obj);
-            hm4 hm4Var2 = (hm4) this.c;
-            g46 c = rd3Var.c();
-            this.c = hm4Var2;
-            this.a = dp9Var2;
-            this.b = (byte) 1;
-            Object a = c.a(this);
-            if (a != r23Var) {
-                hm4Var = hm4Var2;
-                obj = a;
-                dp9Var = dp9Var2;
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        ud3 ud3Var = this.a;
+        xd3 xd3Var = ud3Var.z3;
+        ArrayList arrayList = ud3Var.q3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            td3[] td3VarArr = ud3Var.r3;
+            if (i5 >= td3VarArr.length) {
+                i2 = ((e) xd3Var).currentAccount;
+                ilb.c(i2).l(0);
+                i3 = ((e) xd3Var).currentAccount;
+                ilb.c(i3).l(1);
+                i4 = ((e) xd3Var).currentAccount;
+                ilb.c(i4).l(2);
+                ud3Var.i3 = true;
+                ud3Var.L1();
+                ud3Var.M1(true);
+                return;
             }
-            return r23Var;
+            td3 td3Var = td3VarArr[i5];
+            if (td3Var.c > 0) {
+                arrayList.add(Integer.valueOf(td3Var.d));
+            }
+            i5++;
         }
-        if (b != 1) {
-            if (b != 2) {
-                qac.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
+    }
+
+    @Override // zn9
+    public final int run() {
+        ud3 ud3Var = this.a;
+        ArrayList arrayList = ud3Var.n3;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
             }
-            blf.b(obj);
-            if (this.h) {
-                rd3Var.h.h0(new nb3(obj2 != null ? obj2.hashCode() : 0, dp9Var2.a, obj2));
+            if (((pd3) arrayList.get(i)).a == 5) {
+                break;
             }
-            return etc.a;
+            i++;
         }
-        dp9Var = this.a;
-        hm4Var = (hm4) this.c;
-        blf.b(obj);
-        dp9Var.a = ((Number) obj).intValue();
-        this.c = null;
-        this.a = null;
-        this.b = (byte) 2;
+        if (i < 0) {
+            return -1;
+        }
+        ud3Var.k3.g1(i, an.M(60.0f));
+        return i;
     }
 }

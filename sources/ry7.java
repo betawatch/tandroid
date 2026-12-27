@@ -1,17 +1,54 @@
 // default package
 
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface ry7 {
-    void k(int i, View view);
+public final class ry7 extends qa8 implements Serializable {
+    public static final ry7 b = new ry7(0);
+    public static final ry7 c = new ry7(1);
+    public final /* synthetic */ byte a;
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public /* synthetic */ ry7(byte b2) {
+        this.a = b2;
+    }
 
-    boolean n(View view, View view2, int i, int i2);
+    @Override // qa8
+    public final qa8 a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
+    }
 
-    void q(View view, View view2, int i, int i2);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
 
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
+    }
 }

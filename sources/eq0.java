@@ -1,44 +1,119 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
+import org.telegram.messenger.ShortcutResultReceiver;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eq0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.Chat b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ cxc e;
+    public final /* synthetic */ qhe b;
 
-    public /* synthetic */ eq0(TLRPC.Chat chat, int i, ArrayList arrayList, cxc cxcVar, byte b) {
+    public /* synthetic */ eq0(qhe qheVar, byte b) {
         this.a = b;
-        this.b = chat;
-        this.c = i;
-        this.d = arrayList;
-        this.e = cxcVar;
+        this.b = qheVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        cxc cxcVar = this.e;
-        ArrayList arrayList = this.d;
-        int i = this.c;
-        TLRPC.Chat chat = this.b;
+        byte b2 = 1;
+        qhe qheVar = this.b;
         switch (b) {
             case 0:
-                if (chat == null) {
-                    mq0.o(i, arrayList);
+                qheVar.a(null);
+                break;
+            case 1:
+                qheVar.a(null);
+                break;
+            case 2:
+                an.h3(new eq0(qheVar, b2));
+                break;
+            case 3:
+                x91.l0 = false;
+                long v0 = x91.v0(hk4.k(4), 5);
+                long v02 = x91.v0(hk4.k(4), 4);
+                long v03 = x91.v0(hk4.k(100), 0) + x91.v0(hk4.k(0), 0);
+                long v04 = x91.v0(hk4.k(101), 0) + x91.v0(hk4.k(2), 0);
+                long v05 = x91.v0(hk4.k(5), 1) + x91.v0(hk4.k(3), 1);
+                long v06 = x91.v0(hk4.k(5), 2) + x91.v0(hk4.k(3), 2);
+                long v07 = x91.v0(hk4.k(4), 3) + x91.v0(new File(hk4.k(4), "acache"), 0);
+                long v08 = x91.v0(hk4.k(1), 0);
+                long v09 = x91.v0(hk4.k(6), 0);
+                long v010 = x91.v0(an.R0(), 1);
+                boolean z = a41.a;
+                long j = v0 + v02 + v04 + v08 + v03 + v05 + v06 + v07 + v09 + v010;
+                x91.n0 = Long.valueOf(j);
+                x91.m0 = System.currentTimeMillis();
+                if (!x91.l0) {
+                    an.h3(new qg(qheVar, j, (byte) 1));
+                    break;
                 }
-                cxcVar.a(arrayList);
+                break;
+            case 4:
+                if (qheVar != null) {
+                    qheVar.a(null);
+                    break;
+                }
+                break;
+            case 5:
+                if (qheVar != null) {
+                    qheVar.a(null);
+                    break;
+                }
+                break;
+            case 6:
+                if (qheVar != null) {
+                    qheVar.a(null);
+                    break;
+                }
+                break;
+            case 7:
+                if (qheVar != null) {
+                    qheVar.a(null);
+                    break;
+                }
+                break;
+            case 8:
+                if (qheVar != null) {
+                    qheVar.a(null);
+                    break;
+                }
+                break;
+            case 9:
+                qheVar.a(null);
+                break;
+            case 10:
+                if (qheVar != null) {
+                    qheVar.a(null);
+                    break;
+                }
+                break;
+            case 11:
+                if (qheVar != null) {
+                    qheVar.a(null);
+                    break;
+                }
+                break;
+            case 12:
+                int i = ShortcutResultReceiver.a;
+                qheVar.a(Boolean.TRUE);
+                break;
+            case 13:
+                qheVar.a(1);
+                break;
+            case 14:
+                qheVar.a(LaunchActivity.T());
+                break;
+            case 15:
+                qheVar.a("Wallet engine is closed");
+                break;
+            case 16:
+                qheVar.a(null);
                 break;
             default:
-                if (chat == null) {
-                    mq0.o(i, arrayList);
-                }
-                cxcVar.a(arrayList);
+                qheVar.a(null);
                 break;
         }
     }

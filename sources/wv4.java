@@ -1,19 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wv4 extends w13 {
-    public fp9 a;
-    public vv4 b;
-    public /* synthetic */ Object c;
-    public int d;
+public final class wv4 extends xv4 {
+    public final /* synthetic */ Iterable[] a;
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= TLObject.FLAG_31;
-        return gaf.a(null, this);
+    public wv4(Iterable[] iterableArr) {
+        this.a = iterableArr;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        vv4 vv4Var = new vv4(this, this.a.length);
+        j76 j76Var = new j76();
+        j76Var.b = i76.e;
+        j76Var.c = vv4Var;
+        return j76Var;
     }
 }

@@ -1,33 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zj2 implements yh2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ ok2 b;
+public final class zj2 extends a95 {
+    public final /* synthetic */ hk2 l1;
 
-    public zj2(ok2 ok2Var, TLObject tLObject) {
-        this.b = ok2Var;
-        this.a = tLObject;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zj2(hk2 hk2Var, Activity activity, hk2 hk2Var2) {
+        super(activity, hk2Var2);
+        this.l1 = hk2Var;
     }
 
-    @Override // yh2
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
-    }
-
-    @Override // yh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
-        }
+    @Override // a95
+    public final void A0() {
+        hk2 hk2Var = this.l1;
+        hk2Var.getMessagesController().Q(hk2Var.getParentActivity(), hk2Var.n, hk2Var, new ue1(this, (byte) 28));
     }
 }

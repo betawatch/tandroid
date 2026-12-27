@@ -1,53 +1,44 @@
 // default package
 
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class pfe extends ConnectivityManager.NetworkCallback {
-    public final /* synthetic */ wfe a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class pfe extends q04 {
+    public final /* synthetic */ byte I;
+    public final /* synthetic */ UserInfoActivity J;
 
-    public pfe(wfe wfeVar) {
-        this.a = wfeVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pfe(UserInfoActivity userInfoActivity, Context context, String str, int i, krd krdVar) {
+        super(context, str, true, false, i, krdVar);
+        this.I = (byte) 2;
+        this.J = userInfoActivity;
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLost(Network network) {
-        wfe wfeVar = this.a;
-        synchronized (wfeVar.h) {
-            if (wfeVar.d == null || wfeVar.e == null) {
-                return;
-            }
-            wfe.j.b("the network is lost", new Object[0]);
-            if (wfeVar.e.remove(network)) {
-                wfeVar.d.remove(network);
-            }
-            wfeVar.b();
+    @Override // q04
+    public final void b(Editable editable) {
+        byte b = this.I;
+        UserInfoActivity userInfoActivity = this.J;
+        switch (b) {
+            case 0:
+                userInfoActivity.n0(true);
+                break;
+            case 1:
+                userInfoActivity.n0(true);
+                break;
+            default:
+                userInfoActivity.n0(true);
+                userInfoActivity.r0();
+                break;
         }
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onUnavailable() {
-        wfe wfeVar = this.a;
-        synchronized (wfeVar.h) {
-            if (wfeVar.d == null || wfeVar.e == null) {
-                return;
-            }
-            wfe.j.b("all networks are unavailable.", new Object[0]);
-            wfeVar.d.clear();
-            wfeVar.e.clear();
-            wfeVar.b();
-        }
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onAvailable(Network network) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pfe(UserInfoActivity userInfoActivity, Context context, String str, krd krdVar, byte b) {
+        super(context, str, false, false, -1, krdVar);
+        this.I = b;
+        this.J = userInfoActivity;
     }
 }

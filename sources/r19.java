@@ -1,21 +1,21 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.widget.Scroller;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class r19 extends oia {
-    public final /* synthetic */ PremiumPreviewFragment e;
+public final class r19 extends Scroller {
+    public final /* synthetic */ s19 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r19(PremiumPreviewFragment premiumPreviewFragment, q19 q19Var) {
-        super(q19Var);
-        this.e = premiumPreviewFragment;
+    public r19(s19 s19Var, Context context) {
+        super(context);
+        this.a = s19Var;
     }
 
-    @Override // oia, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.y0 = null;
+    @Override // android.widget.Scroller
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        super.startScroll(i, i2, i3, i4, i5 * (this.a.B0 ? 3 : 1));
     }
 }

@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class zzjy implements zzjt {
     public static final zzjy zza = new zzjy();
@@ -14,7 +14,7 @@ public final class zzjy implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         int length = zzztVarArr.length;
         if (length < 2) {
-            pod.e(4, 3, null);
+            yaf.d(4, 3, null);
             return;
         }
         Class<?> zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -22,7 +22,7 @@ public final class zzjy implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            pod.e(4, 5, null);
+            yaf.d(4, 5, null);
             return;
         }
         Class<?> cls = zza2 instanceof Class ? zza2 : zza2.getClass();
@@ -32,19 +32,19 @@ public final class zzjy implements zzjt {
         }
         String str = (String) zza3;
         if (str == null) {
-            pod.e(4, 5, null);
+            yaf.d(4, 5, null);
             return;
         }
         String zza4 = zzizVar.zzh().zza(str);
-        if (n46.a(zza4, "forName")) {
-            pod.e(6, 48, null);
+        if (i46.a(zza4, "forName")) {
+            yaf.d(6, 48, null);
             return;
         }
-        Class[] zzf = zzizVar.zzc().zzf(uu.h(zzztVarArr).subList(2, length));
+        Class[] zzf = zzizVar.zzc().zzf(su.h(zzztVarArr).subList(2, length));
         try {
             zzizVar.zzc().zze(i, cls.getMethod(zza4, (Class[]) Arrays.copyOf(zzf, zzf.length)));
         } catch (Exception e) {
-            pod.e(6, 13, e);
+            yaf.d(6, 13, e);
         }
     }
 }

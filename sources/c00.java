@@ -1,90 +1,70 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class c00 {
-    public final Drawable a;
-    public final int b;
-    public final Paint c = new Paint();
-    public final Paint d = new Paint(1);
-    public final RectF e = new RectF();
-    private final Path f = new Path();
-    public final float[] g = new float[8];
-    public float h = Float.NaN;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
+public final /* synthetic */ class c00 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m00 b;
 
-    public c00(int i, Drawable drawable) {
-        this.a = drawable;
-        this.b = i;
+    public /* synthetic */ c00(m00 m00Var, byte b) {
+        this.a = b;
+        this.b = m00Var;
     }
 
-    public final void a(Canvas canvas, p00 p00Var) {
-        float M = cn.M(12.0f) * p00Var.v;
-        float M2 = cn.M(45.0f) + p00Var.e;
-        if (M < 1.0f) {
-            canvas.clipRect(p00Var.h, p00Var.u, p00Var.i, M2);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        m00 m00Var = this.b;
+        switch (b) {
+            case 0:
+                m00Var.b.invalidate();
+                c42 c42Var = m00Var.d;
+                if (c42Var != null) {
+                    c42Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                m00Var.q();
+                break;
+            case 2:
+                m00Var.X = false;
+                if (!m00Var.Q) {
+                    m00Var.q();
+                    break;
+                }
+                break;
+            case 3:
+                if (!m00Var.Q) {
+                    if (m00Var.e0 >= 0 && m00Var.W.g > 0) {
+                        m00Var.t();
+                        break;
+                    } else {
+                        m00Var.f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                DecelerateInterpolator decelerateInterpolator = m00.t0;
+                j00 j00Var = m00Var.b;
+                if (m00Var.e0 >= 0 && j00Var.getWindowToken() != null) {
+                    try {
+                        InputMethodManager inputMethodManager = (InputMethodManager) j00Var.getContext().getSystemService("input_method");
+                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(j00Var.getWindowToken(), 0, new h00(m00Var, m00Var.f0)) && !m00Var.g0) {
+                            c00 c00Var = m00Var.h0;
+                            an.r(c00Var);
+                            an.i3(c00Var, 2500L);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                    }
+                }
+                break;
         }
-        float f = this.h;
-        float f2 = p00Var.u;
-        if (f != f2 || this.i != M || this.j != p00Var.h || this.k != p00Var.i || this.l != M2) {
-            this.h = f2;
-            this.i = M;
-            this.j = p00Var.h;
-            this.k = p00Var.i;
-            this.l = M2;
-            this.f.rewind();
-            float f3 = p00Var.h;
-            float f4 = p00Var.u;
-            float f5 = p00Var.i;
-            RectF rectF = this.e;
-            rectF.set(f3, f4, f5, M2);
-            float[] fArr = this.g;
-            fArr[3] = M;
-            fArr[2] = M;
-            fArr[1] = M;
-            fArr[0] = M;
-            this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
-        }
-        canvas.clipPath(this.f);
-    }
-
-    public final void b(Canvas canvas, p00 p00Var, int i, int i2) {
-        Drawable drawable = this.a;
-        drawable.setAlpha(v28.d4);
-        int i3 = this.b;
-        drawable.setBounds(0, i2 - i3, i, hd9.v(45.0f, p00Var.e, i3));
-        drawable.draw(canvas);
-        if (p00Var.v < 1.0f) {
-            int i4 = p00Var.w;
-            Paint paint = this.c;
-            paint.setColor(i4);
-            paint.setAlpha((int) ((1.0f - p00Var.v) * Color.alpha(p00Var.w)));
-            int M = cn.M(24.0f);
-            float f = i2;
-            float f2 = i2 + M;
-            canvas.drawRect(p00Var.h, f, r10 + M, f2, paint);
-            canvas.drawRect(r8 - M, f, p00Var.i, f2, paint);
-        }
-    }
-
-    public final void c(Canvas canvas, p00 p00Var, int i, int i2, float f, float f2, float f3, float f4) {
-        if (f3 <= f || f4 <= f2) {
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        b(canvas, p00Var, i, i2);
-        canvas.restore();
     }
 }

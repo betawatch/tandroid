@@ -1,7 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class ibe {
-    public static final ng4[] a = {new ng4("app_client", 4), new ng4("carrier_auth", 1), new ng4("wear3_oem_companion", 1), new ng4("wear_consent", 2), new ng4("wear_consent_recordoptin", 1), new ng4("wear_consent_supervised", 1), new ng4("wear_fast_pair_account_key_sync", 1), new ng4("wear_get_related_configs", 1), new ng4("wear_get_node_id", 1), new ng4("wear_retry_connection", 1), new ng4("wear_set_cloud_sync_setting_by_node", 1), new ng4("wear_update_config", 1), new ng4("wear_update_connection_retry_strategy", 1), new ng4("wearable_services", 1)};
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ibe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TwoStepVerificationActivity b;
+
+    public /* synthetic */ ibe(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                twoStepVerificationActivity.L0();
+                break;
+            default:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
+                    editTextBoldCursor.requestFocus();
+                    an.J3(twoStepVerificationActivity.r);
+                    break;
+                }
+                break;
+        }
+    }
 }

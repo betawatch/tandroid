@@ -1,10 +1,208 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.text.Editable;
+import android.text.Spannable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.CharacterStyle;
+import android.text.style.ParagraphStyle;
+import android.text.style.SuggestionSpan;
+import android.util.Pair;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ak extends t58 {
-    @Override // t58
-    public final CharSequence d(int i) {
-        return uo6.G(i, "Hours", new Object[0]);
+public final class ak implements TextWatcher {
+    public final /* synthetic */ byte a = 2;
+    public int b;
+    public boolean c;
+    public Object d;
+
+    public ak(q04 q04Var, int i, boolean z) {
+        this.d = q04Var;
+        this.b = i;
+        this.c = z;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                cl clVar = (cl) this.d;
+                if (!this.c) {
+                    int length = editable.length();
+                    int i = this.b;
+                    if (length > i) {
+                        this.c = true;
+                        editable.delete(i, editable.length());
+                        an.E3(clVar);
+                        try {
+                            clVar.performHapticFeedback(3, 2);
+                        } catch (Exception unused) {
+                        }
+                        this.c = false;
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                int i2 = this.b;
+                q04 q04Var = (q04) this.d;
+                p04 p04Var = q04Var.d;
+                if (!q04Var.c) {
+                    if (i2 > 0 && editable != null && editable.length() > i2) {
+                        q04Var.c = true;
+                        p04Var.setText(editable.subSequence(0, i2));
+                        p04Var.setSelection(p04Var.length());
+                        q04Var.c = false;
+                    }
+                    q04Var.b(editable);
+                }
+                if (!this.c) {
+                    while (true) {
+                        int indexOf = editable.toString().indexOf("\n");
+                        if (indexOf < 0) {
+                            break;
+                        } else {
+                            editable.delete(indexOf, indexOf + 1);
+                        }
+                    }
+                }
+                break;
+            case 2:
+                break;
+            default:
+                ys6 ys6Var = (ys6) this.d;
+                n7 n7Var = ys6Var.c;
+                if (!this.c) {
+                    ys6Var.p(true);
+                    an.r(ys6Var.c0);
+                    ys6Var.n(false);
+                    if (TextUtils.isEmpty(editable)) {
+                        ys6Var.H = false;
+                    }
+                    if (!ys6Var.o(editable.toString())) {
+                        ys6Var.r(true);
+                        this.c = true;
+                        boolean z = n7Var.getSelectionEnd() >= n7Var.getText().length();
+                        if (!ys6Var.H) {
+                            String str = ys6Var.O;
+                            n7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
+                            if (z) {
+                                n7Var.setSelection(n7Var.getText().length());
+                            }
+                        }
+                        this.c = false;
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                q04 q04Var = (q04) this.d;
+                if (!q04Var.c) {
+                    q04Var.r = false;
+                    break;
+                }
+                break;
+            case 2:
+                if (!this.c) {
+                    HashMap hashMap = new HashMap();
+                    boolean z = charSequence instanceof Spannable;
+                    if (z) {
+                        Spannable spannable = (Spannable) charSequence;
+                        CharacterStyle[] characterStyleArr = (CharacterStyle[]) spannable.getSpans(0, spannable.length(), CharacterStyle.class);
+                        ParagraphStyle[] paragraphStyleArr = (ParagraphStyle[]) spannable.getSpans(0, spannable.length(), ParagraphStyle.class);
+                        if (characterStyleArr != null && characterStyleArr.length > 0) {
+                            for (CharacterStyle characterStyle : characterStyleArr) {
+                                if (characterStyle != null && !(characterStyle instanceof SuggestionSpan)) {
+                                    hashMap.put(characterStyle, new Pair(Integer.valueOf(spannable.getSpanStart(characterStyle)), Integer.valueOf(spannable.getSpanEnd(characterStyle))));
+                                }
+                            }
+                        }
+                        if (paragraphStyleArr != null && paragraphStyleArr.length > 0) {
+                            for (ParagraphStyle paragraphStyle : paragraphStyleArr) {
+                                if (paragraphStyle != null && !(paragraphStyle instanceof SuggestionSpan)) {
+                                    hashMap.put(paragraphStyle, new Pair(Integer.valueOf(spannable.getSpanStart(paragraphStyle)), Integer.valueOf(spannable.getSpanEnd(paragraphStyle))));
+                                }
+                            }
+                        }
+                    }
+                    this.d = hashMap;
+                    this.b = z ? ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length : 0;
+                    break;
+                }
+                break;
+            default:
+                if (!this.c && charSequence != null && ((ys6) this.d).O != null) {
+                    this.b = ys6.s(charSequence.toString()).length();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 2:
+                if (!this.c) {
+                    boolean z = charSequence instanceof Spannable;
+                    int length = z ? ((SuggestionSpan[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), SuggestionSpan.class)).length : 0;
+                    HashMap hashMap = (HashMap) this.d;
+                    if (hashMap != null) {
+                        if ((length > 0 || this.b > 0) && i == 0 && i2 == i3) {
+                            this.c = true;
+                            if (z) {
+                                Spannable spannable = (Spannable) charSequence;
+                                for (Map.Entry entry : hashMap.entrySet()) {
+                                    if (spannable.getSpanStart(entry.getKey()) == -1) {
+                                        spannable.setSpan(entry.getKey(), ((Integer) ((Pair) entry.getValue()).first).intValue(), ((Integer) ((Pair) entry.getValue()).second).intValue(), 33);
+                                    }
+                                }
+                            }
+                            this.c = false;
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ ak() {
+    }
+
+    public ak(int i, cl clVar) {
+        this.b = i;
+        this.d = clVar;
+    }
+
+    public ak(ys6 ys6Var) {
+        this.d = ys6Var;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

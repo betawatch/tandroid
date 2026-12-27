@@ -1,23 +1,13 @@
 // default package
 
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zw7 extends d73 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zw7(d73 d73Var) {
-        super((byte) 0);
-        d73Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) d73Var.a);
-    }
+public final class zw7 {
+    public final p95 a;
+    public final long b;
 
-    @Override // d73
-    public final Object b(c73 c73Var) {
-        return ((LinkedHashMap) this.a).get(c73Var);
-    }
-
-    public zw7() {
-        this(b73.b);
+    public zw7(p95 p95Var, long j) {
+        this.a = p95Var;
+        this.b = j;
     }
 }

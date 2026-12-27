@@ -1,15 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ww2 extends sw2 {
-    public float d;
+import java.util.function.LongSupplier;
 
-    public final xw2 u(gx2 gx2Var) {
-        float f = this.d;
-        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
-        xw2 xw2Var = new xw2(s(), this.a, this.d);
-        q(gx2Var, xw2Var);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ww2 extends mw2 {
+    public long d;
+    public long e;
+    public long f;
+
+    public final xw2 u(ax2 ax2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        xw2 xw2Var = new xw2(s(), new LongSupplier() { // from class: vw2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(ax2Var, xw2Var);
         return xw2Var;
+    }
+
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

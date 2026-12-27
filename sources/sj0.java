@@ -1,34 +1,55 @@
 // default package
 
-import j$.util.Objects;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class sj0 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
+public final class sj0 extends te3 {
+    public long r;
+    public int s;
+    public byte w;
 
-    public sj0(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+    @Override // te3, q31
+    public final void clear() {
+        super.clear();
+        this.s = 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final boolean e(te3 te3Var) {
+        ByteBuffer byteBuffer;
+        i4h.f(!te3Var.getFlag(TLObject.FLAG_30));
+        i4h.f(!te3Var.hasSupplementalData());
+        i4h.f(!te3Var.isEndOfStream());
+        if (f()) {
+            if (this.s >= this.w) {
+                return false;
+            }
+            ByteBuffer byteBuffer2 = te3Var.c;
+            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                    return false;
+                }
+            }
         }
-        if (!(obj instanceof sj0)) {
-            return false;
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = te3Var.e;
+            if (te3Var.isKeyFrame()) {
+                setFlags(1);
+            }
         }
-        sj0 sj0Var = (sj0) obj;
-        return this.c == sj0Var.c && this.d == sj0Var.d && Objects.equals(this.a, sj0Var.a) && Objects.equals(this.b, sj0Var.b);
+        ByteBuffer byteBuffer3 = te3Var.c;
+        if (byteBuffer3 != null) {
+            b(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = te3Var.e;
+        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
+    public final boolean f() {
+        return this.s > 0;
     }
 }

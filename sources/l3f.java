@@ -1,17 +1,11 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class l3f {
-    public static final l3f d = new l3f(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public l3f c;
+public interface l3f {
+    boolean a(pg3 pg3Var, long j);
 
-    public l3f(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
-    }
+    void b(long j);
+
+    void c(int i, long j);
 }

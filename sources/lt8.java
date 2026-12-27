@@ -1,44 +1,13 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nt8 b;
-
-    public /* synthetic */ lt8(nt8 nt8Var, byte b) {
-        this.a = b;
-        this.b = nt8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nt8 nt8Var = this.b;
-        switch (b) {
-            case 0:
-                ls8 ls8Var = nt8Var.a;
-                RadialProgressView radialProgressView = ls8Var.n;
-                c8 c8Var = ls8Var.r;
-                radialProgressView.setVisibility(4);
-                if (ls8Var.J) {
-                    ls8Var.J = false;
-                    ls8Var.setPlaybackSpeed(ls8Var.I);
-                }
-                c8Var.setEnabled(true);
-                c8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = ls8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.u();
-                    break;
-                }
-                break;
-            default:
-                nt8Var.a.h.setVisibility(4);
-                break;
-        }
-    }
+public final class lt8 {
+    public static final lt8 e = new lt8();
+    public DecelerateInterpolator b;
+    public short a = 200;
+    public boolean c = true;
+    public boolean d = true;
 }

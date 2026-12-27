@@ -1,41 +1,67 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class rhf {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
+public final class rhf extends c4 {
+    public static final Parcelable.Creator<rhf> CREATOR = new zgf(10);
+    public double a;
+    public boolean b;
+    public int c;
+    public vt d;
+    public int e;
+    public cmf f;
+    public double h;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        return b(context, componentName2) == null ? Intent.makeMainActivity(componentName2) : new Intent().setComponent(componentName2);
+        if (!(obj instanceof rhf)) {
+            return false;
+        }
+        rhf rhfVar = (rhf) obj;
+        if (this.a == rhfVar.a && this.b == rhfVar.b && this.c == rhfVar.c && pg1.d(this.d, rhfVar.d) && this.e == rhfVar.e) {
+            cmf cmfVar = this.f;
+            if (pg1.d(cmfVar, cmfVar) && this.h == rhfVar.h) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static String b(Context context, ComponentName componentName) {
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i = Build.VERSION.SDK_INT;
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i >= 29 ? 269222528 : i >= 24 ? 787072 : 640);
-        String str = activityInfo.parentActivityName;
-        if (str != null) {
-            return str;
-        }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
-        }
-        if (string.charAt(0) != '.') {
-            return string;
-        }
-        return context.getPackageName() + string;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
+    }
+
+    public final String toString() {
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        double d = this.a;
+        g6h.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        g6h.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        g6h.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        g6h.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        g6h.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        g6h.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        g6h.s(parcel, r);
     }
 }

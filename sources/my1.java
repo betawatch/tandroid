@@ -1,69 +1,86 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class my1 implements cxc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ String g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
-    public final /* synthetic */ Object j;
+public final /* synthetic */ class my1 implements fw7, tp3 {
+    public final /* synthetic */ ChatActivityEnterView a;
+    public final /* synthetic */ vh7 b;
+    public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer c;
 
-    public /* synthetic */ my1(s12 s12Var, Object obj, l17 l17Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
-        this.h = s12Var;
-        this.b = obj;
-        this.i = l17Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = z2;
-        this.g = str;
-        this.j = obj2;
+    public /* synthetic */ my1(ChatActivityEnterView chatActivityEnterView, vh7 vh7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
+        this.a = chatActivityEnterView;
+        this.b = vh7Var;
+        this.c = tL_buttonTypeRequestPeer;
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.i;
-        Object obj3 = this.h;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                float f = ChatActivityEnterView.s9;
-                xy1 xy1Var = new xy1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (mh7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
-                if (!chatActivityEnterView.m2(xy1Var)) {
-                    xy1Var.run();
-                    break;
-                }
-                break;
-            default:
-                s12 s12Var = (s12) obj3;
-                xy1 xy1Var2 = new xy1(s12Var, this.b, (l17) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
-                if (!s12Var.a.m2(xy1Var2)) {
-                    xy1Var2.run();
-                    break;
-                }
-                break;
+    @Override // tp3
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // fw7
+    public final void a(ArrayList arrayList) {
+        float f = ChatActivityEnterView.s9;
+        if (arrayList.isEmpty()) {
+            return;
         }
+        vad vadVar = new vad();
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        kq7 w1 = kq7.w1(chatActivityEnterView.U);
+        vh7 vh7Var = this.b;
+        vadVar.peer = w1.q1(vh7Var.k.peer_id);
+        vadVar.flags |= 1;
+        vadVar.msg_id = vh7Var.i1();
+        vadVar.button_id = this.c.button_id;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            vadVar.requested_peers.add(kq7.w1(chatActivityEnterView.U).n1(((Long) obj).longValue()));
+        }
+        ConnectionsManager.getInstance(chatActivityEnterView.U).sendRequest(vadVar, null);
     }
 
-    public /* synthetic */ my1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, mh7 mh7Var, boolean z, int i, int i2, Object obj, boolean z2) {
-        this.h = chatActivityEnterView;
-        this.i = document;
-        this.g = str;
-        this.j = mh7Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.b = obj;
-        this.f = z2;
+    @Override // tp3
+    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
+        float f = ChatActivityEnterView.s9;
+        if (!arrayList.isEmpty()) {
+            vad vadVar = new vad();
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            kq7 w1 = kq7.w1(chatActivityEnterView.U);
+            vh7 vh7Var = this.b;
+            vadVar.peer = w1.q1(vh7Var.k.peer_id);
+            vadVar.flags |= 1;
+            vadVar.msg_id = vh7Var.i1();
+            vadVar.button_id = this.c.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                hashSet.add(Long.valueOf(((zs7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                vadVar.requested_peers.add(kq7.w1(chatActivityEnterView.U).n1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(chatActivityEnterView.U).sendRequest(vadVar, null);
+        }
+        zp3Var.finishFragment();
+        return true;
+    }
+
+    @Override // tp3
+    public final boolean w(zp3 zp3Var) {
+        return false;
     }
 }

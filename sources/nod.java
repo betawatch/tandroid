@@ -1,135 +1,80 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
 import android.view.View;
-import android.view.WindowInsets;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class nod implements View.OnApplyWindowInsetsListener {
-    public final fod a;
-    public ipd b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class nod extends FrameLayout {
+    public static Paint d;
+    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
+    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
+    public final TextView a;
+    public boolean b;
+    public int c;
 
-    public nod(FrameLayout frameLayout, fod fodVar) {
-        ipd ipdVar;
-        this.a = fodVar;
-        WeakHashMap weakHashMap = b3d.a;
-        ipd a = u2d.a(frameLayout);
-        if (a != null) {
-            int i = Build.VERSION.SDK_INT;
-            ipdVar = (i >= 34 ? new xod(a) : i >= 30 ? new wod(a) : i >= 29 ? new vod(a) : new uod(a)).b();
-        } else {
-            ipdVar = null;
+    public nod(Context context, krd krdVar) {
+        super(context);
+        if (d == null) {
+            d = new Paint(1);
         }
-        this.b = ipdVar;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        qsd.X(textView, ord.A6, krdVar);
+        g19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((qo6.a0 ? 5 : 3) | 16);
+        addView(textView, tzg.d(-1, -1.0f, (qo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        int[] iArr;
-        boolean z;
-        if (!view.isLaidOut()) {
-            this.b = ipd.h(view, windowInsets);
-            return view.getTag(R.id.tag_on_apply_window_listener) != null ? windowInsets : view.onApplyWindowInsets(windowInsets);
-        }
-        ipd h = ipd.h(view, windowInsets);
-        fpd fpdVar = h.a;
-        ipd ipdVar = this.b;
-        if (ipdVar == null) {
-            WeakHashMap weakHashMap = b3d.a;
-            ipdVar = u2d.a(view);
-            this.b = ipdVar;
-        }
-        if (ipdVar == null) {
-            this.b = h;
-            if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
+    public final void a(ArrayList arrayList, boolean z) {
+        setEnabled(z);
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            setAlpha(z ? 1.0f : 0.5f);
         } else {
-            fod i = ood.i(view);
-            if (i == null || !Objects.equals(i.a, h)) {
-                int[] iArr2 = new int[1];
-                int[] iArr3 = new int[1];
-                ipd ipdVar2 = this.b;
-                int i2 = 1;
-                while (i2 <= 512) {
-                    x26 f = fpdVar.f(i2);
-                    x26 f2 = ipdVar2.a.f(i2);
-                    int i3 = f.a;
-                    int i4 = f.d;
-                    int i5 = f.c;
-                    int i6 = f.b;
-                    int i7 = f2.a;
-                    int i8 = f2.d;
-                    int i9 = f2.c;
-                    int i10 = f2.b;
-                    if (i3 > i7 || i6 > i10 || i5 > i9 || i4 > i8) {
-                        iArr = iArr2;
-                        z = true;
-                    } else {
-                        iArr = iArr2;
-                        z = false;
-                    }
-                    if (z != (i3 < i7 || i6 < i10 || i5 < i9 || i4 < i8)) {
-                        if (z) {
-                            iArr[0] = iArr[0] | i2;
-                        } else {
-                            iArr3[0] = iArr3[0] | i2;
-                        }
-                    }
-                    i2 <<= 1;
-                    iArr2 = iArr;
-                }
-                int i11 = iArr2[0];
-                int i12 = iArr3[0];
-                int i13 = i11 | i12;
-                if (i13 == 0) {
-                    this.b = h;
-                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
-                } else {
-                    ipd ipdVar3 = this.b;
-                    tod todVar = new tod(i13, (i11 & 8) != 0 ? ood.e : (i12 & 8) != 0 ? ood.f : (i11 & 519) != 0 ? ood.g : (i12 & 519) != 0 ? ood.h : null, (i13 & 8) != 0 ? 160L : 250L);
-                    todVar.a.d(0.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(todVar.a.a());
-                    x26 f3 = fpdVar.f(i13);
-                    x26 f4 = ipdVar3.a.f(i13);
-                    int min = Math.min(f3.a, f4.a);
-                    int i14 = f3.b;
-                    int i15 = f4.b;
-                    int min2 = Math.min(i14, i15);
-                    int i16 = f3.c;
-                    int i17 = f4.c;
-                    int min3 = Math.min(i16, i17);
-                    int i18 = f3.d;
-                    int i19 = f4.d;
-                    f5b f5bVar = new f5b(x26.b(min, min2, min3, Math.min(i18, i19)), x26.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), (byte) 9);
-                    ood.f(view, todVar, h, false);
-                    duration.addUpdateListener(new mod(todVar, h, ipdVar3, i13, view));
-                    duration.addListener(new fg8((Object) todVar, view, (byte) 27));
-                    gg1 gg1Var = new gg1(view, todVar, f5bVar, duration, (byte) 1);
-                    if (view != null) {
-                        i98 i98Var = new i98(view, gg1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(i98Var);
-                        view.addOnAttachStateChangeListener(i98Var);
-                    } else {
-                        pod.j("view == null");
-                    }
-                    this.b = h;
-                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
-                }
-            } else if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(this, (Property<nod, Float>) property, z ? 1.0f : 0.5f));
         }
-        return windowInsets;
+    }
+
+    public final void b(int i, String str, boolean z) {
+        this.a.setText(str);
+        this.b = z;
+        this.c = i;
+        setWillNotDraw(!z && i == 0);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.b) {
+            canvas2 = canvas;
+            canvas2.drawLine(qo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, ord.h0);
+        } else {
+            canvas2 = canvas;
+        }
+        int i = this.c;
+        if (i != 0) {
+            d.setColor(i);
+            canvas2.drawCircle(qo6.a0 ? an.M(33.0f) : getMeasuredWidth() - an.M(33.0f), getMeasuredHeight() / 2, an.M(10.0f), d);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f) + (this.b ? 1 : 0), TLObject.FLAG_30));
     }
 }

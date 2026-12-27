@@ -1,9 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface ex4 {
-    void a();
+import org.telegram.tgnet.ConnectionsManager;
 
-    void b();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ex4 {
+    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
+    public final nb4 a;
+    public final byte b;
+
+    public ex4(int i) {
+        int i2 = (i >> 3) & 3;
+        if (i2 < 0 || i2 >= 4) {
+            lf8.d();
+            throw null;
+        }
+        this.a = nb4.e[i2];
+        this.b = (byte) (i & 7);
+    }
+
+    public static ex4 a(int i, int i2) {
+        int bitCount;
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i4 = 0;
+        for (int i5 = 0; i5 < 32; i5++) {
+            int[] iArr = c[i5];
+            int i6 = iArr[0];
+            if (i6 == i || i6 == i2) {
+                return new ex4(iArr[1]);
+            }
+            int bitCount2 = Integer.bitCount(i ^ i6);
+            if (bitCount2 < i3) {
+                i4 = iArr[1];
+                i3 = bitCount2;
+            }
+            if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
+                i4 = iArr[1];
+                i3 = bitCount;
+            }
+        }
+        if (i3 <= 3) {
+            return new ex4(i4);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ex4)) {
+            return false;
+        }
+        ex4 ex4Var = (ex4) obj;
+        return this.a == ex4Var.a && this.b == ex4Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a.ordinal() << 3) | this.b;
+    }
 }

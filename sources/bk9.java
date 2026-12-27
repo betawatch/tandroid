@@ -1,27 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class bk9 extends un9 {
-    public final /* synthetic */ jk9 i3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class bk9 implements n09, Serializable {
+    public static final /* synthetic */ int c = 0;
+    public final ma3 a;
+    public final ma3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bk9(jk9 jk9Var, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.i3 = jk9Var;
+    static {
+        new bk9(ka3.d, ka3.c);
     }
 
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        jk9 jk9Var = this.i3;
-        mg7 mg7Var = jk9Var.N;
-        if (mg7Var != null) {
-            mg7Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
+    public bk9(ma3 ma3Var, ma3 ma3Var2) {
+        this.a = ma3Var;
+        this.b = ma3Var2;
+        if (ma3Var.compareTo(ma3Var2) > 0 || ma3Var == ka3.c || ma3Var2 == ka3.d) {
+            StringBuilder sb = new StringBuilder(16);
+            ma3Var.b(sb);
+            sb.append("..");
+            ma3Var2.c(sb);
+            po6.j("Invalid range: ".concat(sb.toString()));
+            throw null;
         }
-        super.onMeasure(i, i2);
-        jk9Var.f();
+    }
+
+    public static bk9 a(Long l, Long l2) {
+        return new bk9(new ka3(l, (byte) 2), new la3(l2));
+    }
+
+    @Override // n09
+    public final boolean apply(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        comparable.getClass();
+        return this.a.e(comparable) && !this.b.e(comparable);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof bk9)) {
+            return false;
+        }
+        bk9 bk9Var = (bk9) obj;
+        return this.a.equals(bk9Var.a) && this.b.equals(bk9Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(16);
+        this.a.b(sb);
+        sb.append("..");
+        this.b.c(sb);
+        return sb.toString();
     }
 }

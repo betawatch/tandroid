@@ -1,51 +1,38 @@
 // default package
 
-import org.telegram.ui.p;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class th8 implements Runnable {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class th8 implements nbe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ rhe c;
+    public final /* synthetic */ ex0 d;
+    public final /* synthetic */ yh8 e;
+    public final /* synthetic */ lhe f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ x94 r;
 
-    public /* synthetic */ th8(p pVar, byte b) {
+    public /* synthetic */ th8(int i, rhe rheVar, ex0 ex0Var, yh8 yh8Var, lhe lheVar, boolean z, boolean z2, x94 x94Var, byte b) {
         this.a = b;
-        this.b = pVar;
+        this.b = i;
+        this.c = rheVar;
+        this.d = ex0Var;
+        this.e = yh8Var;
+        this.f = lheVar;
+        this.h = z;
+        this.n = z2;
+        this.r = x94Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
+    @Override // nbe
+    public final void e(d4c d4cVar) {
+        switch (this.a) {
             case 0:
-                pVar.f[0].requestFocus();
-                cn.I3(pVar.f[0]);
-                break;
-            case 1:
-                if (pVar.h0 != null) {
-                    pVar.I0();
-                    pVar.h0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                pVar.p0();
+                zh8.a(this.b, this.c, this.d, d4cVar, this.e, this.f, this.h, this.n, this.r);
                 break;
             default:
-                pVar.getMessagesController().h4 = null;
-                if (pVar.j1 == 3 && !pVar.isFinishing()) {
-                    pVar.j1 = 4;
-                    vi8 vi8Var = pVar.d1;
-                    if (vi8Var != null) {
-                        vi8Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    break;
-                } else if (pVar.j1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    break;
-                }
+                zh8.a(this.b, this.c, this.d, d4cVar, this.e, this.f, this.h, this.n, this.r);
                 break;
         }
     }

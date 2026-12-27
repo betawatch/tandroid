@@ -1,45 +1,198 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qgb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ h01[] c;
+public final class qgb {
+    public final lgb a;
+    public final vh7 b;
+    public final rx1 c;
+    public final q51 d;
+    public final k51 e;
+    public final rgb f;
+    public final boolean g;
+    public long h;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public ueb o;
+    public final ogb p;
+    public final /* synthetic */ sgb q;
+    public boolean i = false;
+    public boolean j = false;
+    public Long n = null;
 
-    public /* synthetic */ qgb(h01[] h01VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = h01VarArr;
-        this.b = editTextBoldCursor;
+    public qgb(sgb sgbVar, lgb lgbVar, vh7 vh7Var, rx1 rx1Var, boolean z) {
+        this.q = sgbVar;
+        boolean z2 = false;
+        z2 = false;
+        ogb ogbVar = new ogb(this, z2 ? (byte) 1 : (byte) 0);
+        this.p = ogbVar;
+        this.a = lgbVar;
+        this.b = vh7Var;
+        this.c = rx1Var;
+        Context q = sgb.q(rx1Var);
+        k51 k51Var = new k51(q, rx1Var.Na);
+        this.e = k51Var;
+        k51Var.a.f(R.raw.stars_topup, 32, 32, null);
+        k51Var.b.setText(d());
+        o51 o51Var = new o51(rx1Var.Na, q, true, false);
+        o51Var.e(qo6.M0(2131744476, null));
+        o51Var.b = new ogb(this, (byte) 1);
+        rgb rgbVar = new rgb(q, rx1Var.Na);
+        this.f = rgbVar;
+        rgbVar.b = 5000L;
+        int i = ord.pj;
+        px1 px1Var = rx1Var.Na;
+        oga ogaVar = new oga((byte) 20);
+        oga ogaVar2 = new oga((byte) 21);
+        int P = qsd.P(i, -1, 0, 0.0f, px1Var);
+        ogaVar2.d(P, rgbVar);
+        ksd w = qsd.w(101, rgbVar);
+        w.c(i, -1, 0, 0.0f, px1Var);
+        w.n = ogaVar;
+        w.o = ogaVar2;
+        w.m = false;
+        w.g = P;
+        o51Var.addView(rgbVar, tzg.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        o51Var.e.setPadding(an.M(12.0f), an.M(8.0f), an.M(30.0f), an.M(8.0f));
+        k51Var.setButton(o51Var);
+        q51 b = x51.b0(rx1Var).b(k51Var, -1);
+        this.d = b;
+        b.s = false;
+        if (z) {
+            b.k(true);
+            this.m = true;
+        }
+        b.w = ogbVar;
+        this.h = 0L;
+        System.currentTimeMillis();
+        if (vh7Var.k.reactions != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= vh7Var.k.reactions.results.size()) {
+                    break;
+                }
+                if (vh7Var.k.reactions.results.get(i2).reaction instanceof TLRPC.TL_reactionPaid) {
+                    z2 = vh7Var.k.reactions.results.get(i2).chosen;
+                    break;
+                }
+                i2++;
+            }
+        }
+        this.g = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h01[] h01VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                h01VarArr[0].r0(true);
-                editTextBoldCursor.requestFocus();
-                cn.g3(new k(editTextBoldCursor, (byte) 6));
-                break;
-            case 1:
-                cn.x1(editTextBoldCursor);
-                h01VarArr[0].dismiss();
-                break;
-            default:
-                cn.x1(editTextBoldCursor);
-                h01VarArr[0].dismiss();
-                break;
+    public final void a() {
+        sgb sgbVar = this.q;
+        int i = sgbVar.a;
+        an.r(this.p);
+        this.j = true;
+        this.d.b();
+        ueb uebVar = this.o;
+        if (uebVar != null) {
+            uebVar.c();
+        }
+        int i2 = (int) (-this.h);
+        boolean z = this.g;
+        long c = c();
+        vh7 vh7Var = this.b;
+        vh7Var.f(i2, c, z);
+        sgbVar.g -= this.h;
+        e38.f(i).k(e38.E3, new Object[0]);
+        e38.f(i).k(e38.q1, Long.valueOf(vh7.E0(vh7Var.k)), Integer.valueOf(vh7Var.i1()), vh7Var.k.reactions);
+        if (sgbVar.B == this) {
+            sgbVar.B = null;
         }
     }
 
-    public /* synthetic */ qgb(EditTextBoldCursor editTextBoldCursor, h01[] h01VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = h01VarArr;
+    public final void b() {
+        vh7 vh7Var;
+        String str;
+        int i = e38.E3;
+        an.r(this.p);
+        byte b = 0;
+        if (!this.l) {
+            this.j = true;
+            this.b.f((int) (-this.h), c(), this.g);
+            sgb sgbVar = this.q;
+            sgbVar.g -= this.h;
+            e38.f(sgbVar.a).k(i, new Object[0]);
+        } else if (!this.i && !this.j) {
+            sgb v = sgb.v(this.q.a, false);
+            kq7 w1 = kq7.w1(this.q.a);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(this.q.a);
+            long j = this.h;
+            if (!v.e || v.n(null, false, false).amount >= j) {
+                this.i = true;
+                bbd bbdVar = new bbd();
+                bbdVar.peer = w1.n1(this.a.a);
+                bbdVar.msg_id = this.a.b;
+                bbdVar.random_id = (Utilities.b.nextLong() & 4294967295L) | (connectionsManager.getCurrentTime() << 32);
+                bbdVar.count = (int) this.h;
+                long c = c();
+                if (c == 0 || c == mfe.h(this.q.a).e()) {
+                    bbdVar.isPrivate = new TL_stars.paidReactionPrivacyDefault();
+                } else if (c == 2666000) {
+                    bbdVar.isPrivate = new TL_stars.paidReactionPrivacyAnonymous();
+                } else {
+                    TL_stars.paidReactionPrivacyPeer paidreactionprivacypeer = new TL_stars.paidReactionPrivacyPeer();
+                    bbdVar.isPrivate = paidreactionprivacypeer;
+                    paidreactionprivacypeer.peer = w1.n1(c);
+                }
+                this.q.L();
+                connectionsManager.sendRequest(bbdVar, new zl7(this, w1, j));
+            } else {
+                this.j = true;
+                this.b.f((int) (-this.h), c(), this.g);
+                sgb sgbVar2 = this.q;
+                sgbVar2.g = 0L;
+                e38.f(sgbVar2.a).k(i, new Object[0]);
+                e38.f(this.q.a).k(e38.q1, Long.valueOf(vh7.E0(this.b.k)), Integer.valueOf(this.b.i1()), this.b.k.reactions);
+                long j2 = this.a.a;
+                rx1 rx1Var = this.c;
+                if (j2 >= 0) {
+                    str = zfe.l(rx1Var.getMessagesController().b2(Long.valueOf(this.a.a)));
+                } else {
+                    TLRPC.Chat O0 = rx1Var.getMessagesController().O0(Long.valueOf(-this.a.a));
+                    str = O0 == null ? "" : O0.title;
+                }
+                String str2 = str;
+                Context parentActivity = this.c.getParentActivity();
+                if (parentActivity == null) {
+                    parentActivity = LaunchActivity.N1;
+                }
+                if (parentActivity == null) {
+                    parentActivity = a.b;
+                }
+                new lib(parentActivity, this.c.getResourceProvider(), j, 5, str2, new pgb(this, j, b), 0L).show();
+            }
+        }
+        this.d.b();
+        ueb uebVar = this.o;
+        if (uebVar != null && (vh7Var = this.b) != null && vh7Var.i1() == uebVar.c) {
+            this.o.c();
+        }
+        sgb sgbVar3 = this.q;
+        if (sgbVar3.B == this) {
+            sgbVar3.B = null;
+        }
+    }
+
+    public final long c() {
+        Long l = this.n;
+        return l != null ? l.longValue() : this.q.x(this.b);
+    }
+
+    public final String d() {
+        return c() == 2666000 ? qo6.M0(2131744482, null) : (c() == 0 || c() == mfe.h(this.q.a).e()) ? qo6.M0(2131744478, null) : qo6.a0(null, null, 2131744477, dm3.s(c()));
     }
 }

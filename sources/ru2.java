@@ -1,33 +1,36 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.UUID;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ru2 {
-    public static final ru2 a;
-    public static final /* synthetic */ ru2[] b;
+public final /* synthetic */ class ru2 implements u05 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    ru2 EF0;
-
-    static {
-        ru2 ru2Var = new ru2("NOT_SET", 0);
-        ru2 ru2Var2 = new ru2("EVENT_OVERRIDE", 1);
-        a = ru2Var2;
-        b = new ru2[]{ru2Var, ru2Var2};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, ru2Var);
-        sparseArray.put(5, ru2Var2);
+    public /* synthetic */ ru2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static ru2 valueOf(String str) {
-        return (ru2) Enum.valueOf(ru2.class, str);
-    }
-
-    public static ru2[] values() {
-        return (ru2[]) b.clone();
+    @Override // u05
+    public final Object invoke() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((av2) obj).reportFullyDrawn();
+                return null;
+            case 1:
+                ((as4) obj).a.await();
+                return rde.a;
+            default:
+                ((whe) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
+        }
     }
 }

@@ -1,21 +1,31 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ds2 implements axc, os7 {
-    public final /* synthetic */ hs2 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ds2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ is2 b;
 
-    @Override // os7
-    public final void a(String str) {
-        hs2 hs2Var = this.a;
-        hs2Var.getMessagesController().O0(Long.valueOf(-hs2Var.b));
-        hs2Var.showDialog(new as2(hs2Var.getParentActivity(), null, hs2Var.b, new uw1(hs2Var, str, (byte) 11)));
+    public /* synthetic */ ds2(is2 is2Var, byte b) {
+        this.a = b;
+        this.b = is2Var;
     }
 
-    @Override // axc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((yrc) obj);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        is2 is2Var = this.b;
+        switch (b) {
+            case 0:
+                is2Var.j0();
+                break;
+            default:
+                e38 notificationCenter = is2Var.getNotificationCenter();
+                int i = kq7.A5;
+                notificationCenter.k(2, Integer.valueOf(TLObject.FLAG_13));
+                break;
+        }
     }
 }

@@ -1,41 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class boc extends ScrollView {
-    public Drawable a;
-    public io b;
-    public boolean c;
+public final class boc extends TLObject {
+    public ArrayList<j2c> connected_bots;
+    public int count;
+    public ArrayList<TLRPC.User> users;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.b.f(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
-        if (f > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (f * 255.0f));
-            this.a.draw(canvas);
+    public static boc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        boc bocVar;
+        if (-1730811363 != i) {
+            bocVar = null;
+        } else {
+            bocVar = new boc();
+            bocVar.connected_bots = new ArrayList<>();
+            bocVar.users = new ArrayList<>();
         }
+        return (boc) TLObject.TLdeserialize("payments.connectedStarRefBots", bocVar, inputSerializedData, i, z);
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.connectedStarRefBots";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.connected_bots = Vector.deserialize(inputSerializedData, new fjc((byte) 20), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1730811363);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.connected_bots);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,50 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class p0d {
-    public float a;
-    public float b;
-    public long c;
-    public long d;
-    public short e;
-    public k93 f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public final boolean a(long j) {
-        long j2 = this.e;
-        return j2 > 0 && j - this.c < this.d + j2;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class p0d extends TLMethod {
+    public TLRPC.InputChannel community;
+    public int limit;
+    public String offset;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        zic zicVar;
+        if (574926765 != i) {
+            zicVar = null;
+        } else {
+            zicVar = new zic();
+            zicVar.requests = new ArrayList<>();
+            zicVar.chats = new ArrayList<>();
+            zicVar.users = new ArrayList<>();
+        }
+        return (zic) TLObject.TLdeserialize("communities.peerLinkRequests", zicVar, inputSerializedData, i, z);
     }
 
-    public final void b(float f) {
-        this.b = f;
-        this.a = f;
-        this.e = (short) 0;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "communities.getPeerLinkRequests";
     }
 
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public final void c(long j, float f, long j2, long j3, k93 k93Var) {
-        this.a = d(j);
-        this.b = f;
-        this.c = j;
-        this.d = j2;
-        this.e = (int) j3;
-        this.f = k93Var;
-    }
-
-    public final float d(long j) {
-        long j2 = this.e;
-        if (j2 <= 0) {
-            return this.b;
-        }
-        long j3 = (j - this.c) - this.d;
-        if (j3 <= 0) {
-            return this.a;
-        }
-        if (j3 >= j2) {
-            this.e = (short) 0;
-            return this.b;
-        }
-        float f = this.a;
-        return (this.f.getInterpolation(j3 / j2) * (this.b - f)) + f;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1820904636);
+        this.community.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

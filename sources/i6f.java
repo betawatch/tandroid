@@ -1,112 +1,43 @@
 // default package
 
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class i6f extends x6f {
-    public final int a;
-    public final wae b;
+public final class i6f extends dq {
+    public final Pattern d;
 
-    public i6f(wae waeVar) {
-        waeVar.getClass();
-        this.b = waeVar;
-        wtc u = waeVar.entrySet().u();
-        int i = 0;
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            int a = ((x6f) entry.getKey()).a();
-            i = i < a ? a : i;
-            int a2 = ((x6f) entry.getValue()).a();
-            if (i < a2) {
-                i = a2;
+    public i6f() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
+    }
+
+    @Override // dq
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
+            return b;
+        }
+        boolean z = h6f.a;
+        if (i >= 26) {
+            packageInfo = w26.c();
+        } else {
+            try {
+                packageInfo = h6f.b();
+            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                packageInfo = null;
             }
         }
-        int i2 = i + 1;
-        this.a = i2;
-        if (i2 > 8) {
-            throw new lp2("Exceeded cutoff limit for max depth of cbor value");
+        if (packageInfo == null) {
+            return false;
         }
-    }
-
-    @Override // x6f
-    public final int a() {
-        return this.a;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        int compareTo;
-        x6f x6fVar = (x6f) obj;
-        int zza = x6fVar.zza();
-        int c = x6f.c((byte) -96);
-        if (c != zza) {
-            return c - x6fVar.zza();
-        }
-        wae waeVar = ((i6f) x6fVar).b;
-        wae waeVar2 = this.b;
-        if (waeVar2.d.size() != waeVar.d.size()) {
-            return waeVar2.d.size() - waeVar.d.size();
-        }
-        wtc u = waeVar2.entrySet().u();
-        wtc u2 = waeVar.entrySet().u();
-        do {
-            if (!u.hasNext() && !u2.hasNext()) {
-                return 0;
-            }
-            Map.Entry entry = (Map.Entry) u.next();
-            Map.Entry entry2 = (Map.Entry) u2.next();
-            int compareTo2 = ((x6f) entry.getKey()).compareTo((x6f) entry2.getKey());
-            if (compareTo2 != 0) {
-                return compareTo2;
-            }
-            compareTo = ((x6f) entry.getValue()).compareTo((x6f) entry2.getValue());
-        } while (compareTo == 0);
-        return compareTo;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && i6f.class == obj.getClass()) {
-            return this.b.equals(((i6f) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(x6f.c((byte) -96)), this.b});
-    }
-
-    public final String toString() {
-        wae waeVar = this.b;
-        if (waeVar.isEmpty()) {
-            return "{}";
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        wtc u = waeVar.entrySet().u();
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            linkedHashMap.put(((x6f) entry.getKey()).toString().replace("\n", "\n  "), ((x6f) entry.getValue()).toString().replace("\n", "\n  "));
-        }
-        bvd bvdVar = new bvd((byte) 1);
-        StringBuilder sb = new StringBuilder("{\n  ");
-        try {
-            fsf.a(sb, linkedHashMap.entrySet().iterator(), bvdVar);
-            sb.append("\n}");
-            return sb.toString();
-        } catch (IOException e) {
-            rs7.h(e);
-            return null;
-        }
-    }
-
-    @Override // x6f
-    public final int zza() {
-        return x6f.c((byte) -96);
+        Matcher matcher = this.d.matcher(packageInfo.versionName);
+        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
     }
 }

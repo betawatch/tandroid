@@ -1,64 +1,35 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class koc implements vwc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yoc b;
-    public final /* synthetic */ zwc c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ long g;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class koc extends joc {
+    public ArrayList<y8c> auctions;
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TLRPC.User> users;
 
-    public /* synthetic */ koc(yoc yocVar, zwc zwcVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = yocVar;
-        this.c = zwcVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.starGiftActiveAuctions";
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        long j = this.g;
-        String str = this.f;
-        int i = this.e;
-        boolean z = this.d;
-        zwc zwcVar = this.c;
-        yoc yocVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 == null) {
-                    yocVar.L(j, false);
-                    v28.e().k(v28.Y4, 1, uo6.M0(bool.booleanValue() ? 2131743396 : 2131743395, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    zwcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
-                    break;
-                }
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 == null) {
-                    yocVar.L(j, false);
-                    v28.e().k(v28.Y4, 1, uo6.M0(bool2.booleanValue() ? 2131743396 : 2131743395, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    zwcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
-                    break;
-                }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.auctions = Vector.deserialize(inputSerializedData, new fjc((byte) 22), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1359565892);
+        Vector.serialize(outputSerializedData, this.auctions);
+        Vector.serialize(outputSerializedData, this.users);
+        Vector.serialize(outputSerializedData, this.chats);
     }
 }

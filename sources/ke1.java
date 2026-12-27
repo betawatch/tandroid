@@ -1,68 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ke1 extends ao0 {
-    public final /* synthetic */ byte s;
+public final class ke1 extends ImageView {
+    public final float a;
+    public final p71 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ke1(int i, z6c z6cVar) {
-        super(i, z6cVar);
-        this.s = (byte) 2;
+    public ke1(Context context) {
+        super(context);
+        this.b = new p71(this);
+        this.a = 0.2f;
     }
 
-    @Override // ao0, zn0
-    public final int A1() {
-        switch (this.s) {
-            case 2:
-                if (c()) {
-                    return 83886079;
-                }
-                return TLObject.FLAG_29;
-            default:
-                return super.A1();
-        }
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // ao0, zn0
-    public final int E0() {
-        switch (this.s) {
-            case 2:
-                if (c()) {
-                    return 301989887;
-                }
-                return TLObject.FLAG_29;
-            default:
-                return super.E0();
-        }
-    }
-
-    @Override // ao0
-    public final boolean c() {
-        switch (this.s) {
-            case 0:
-            case 1:
-                return true;
-            default:
-                return super.c();
-        }
-    }
-
-    @Override // ao0, zn0
-    public final int j0() {
-        switch (this.s) {
-            case 2:
-                return c() ? 117440511 : 285212672;
-            default:
-                return super.j0();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ke1(z6c z6cVar, int i, float f, byte b) {
-        super(f, i, z6cVar);
-        this.s = b;
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

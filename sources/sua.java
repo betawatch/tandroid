@@ -1,47 +1,30 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sua {
-    public final s31 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+public final class sua extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public sua(s31 s31Var) {
-        this.a = s31Var;
+    static {
+        kce.h(new sua());
     }
 
-    public final void a(RectF rectF) {
-        s31 s31Var = this.a;
-        if (s31Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (s31Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        Object obj = lceVar.H;
+        if (obj instanceof l99) {
+            l99 l99Var = (l99) obj;
+            ((uua) view).b(lceVar.m, l99Var.d, l99Var.e, z);
+        } else if (obj instanceof xp7) {
+            ((uua) view).a(lceVar.m, ((xp7) obj).b, true, z);
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+    }
+
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new uua(context);
     }
 }

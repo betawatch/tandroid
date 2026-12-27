@@ -1,37 +1,26 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class r9a implements jf6, Serializable {
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(r9a.class, Object.class, "b");
-    public volatile y05 a;
-    public volatile Object b;
+public final class r9a extends q13 {
+    public ira a;
+    public sx7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ ira d;
+    public int e;
 
-    @Override // jf6
-    public final Object getValue() {
-        Object obj = this.b;
-        jxe jxeVar = jxe.c;
-        if (obj != jxeVar) {
-            return obj;
-        }
-        y05 y05Var = this.a;
-        if (y05Var != null) {
-            Object invoke = y05Var.invoke();
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
-            while (!atomicReferenceFieldUpdater.compareAndSet(this, jxeVar, invoke)) {
-                if (atomicReferenceFieldUpdater.get(this) != jxeVar) {
-                }
-            }
-            this.a = null;
-            return invoke;
-        }
-        return this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r9a(ira iraVar, q13 q13Var) {
+        super(q13Var);
+        this.d = iraVar;
     }
 
-    public final String toString() {
-        return this.b != jxe.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.E(this);
     }
 }

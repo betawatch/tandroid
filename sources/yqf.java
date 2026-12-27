@@ -1,62 +1,123 @@
 // default package
 
+import android.content.Context;
+import android.os.Handler;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class yqf extends AbstractList implements jif, RandomAccess {
-    public final uhf a;
+public final class yqf extends vb5 {
+    public static final lr6 H = new lr6("CastClient", null);
+    public static final zp I = new zp("Cast.API_CXLESS", new f46(13), xjf.a);
+    public cmf A;
+    public final CastDevice B;
+    public final HashMap C;
+    public final HashMap D;
+    public final nth E;
+    public final List F;
+    public byte G;
+    public final rqf l;
+    public lq9 m;
+    public boolean n;
+    public boolean o;
+    public TaskCompletionSource p;
+    public TaskCompletionSource q;
+    public final AtomicLong r;
+    public final Object s;
+    public final Object t;
+    public vt u;
+    public String v;
+    public double w;
+    public boolean x;
+    public int y;
+    public int z;
 
-    public yqf(uhf uhfVar) {
-        this.a = uhfVar;
+    public yqf(Context context, fg1 fg1Var) {
+        super(context, I, fg1Var, ub5.c);
+        this.l = new rqf(this);
+        this.s = new Object();
+        this.t = new Object();
+        this.F = DesugarCollections.synchronizedList(new ArrayList());
+        this.E = fg1Var.b;
+        this.B = fg1Var.a;
+        this.C = new HashMap();
+        this.D = new HashMap();
+        this.r = new AtomicLong(0L);
+        this.G = (byte) 1;
+        j();
     }
 
-    @Override // jif
-    public final Object e(int i) {
-        return this.a.b.get(i);
+    public static void f(yqf yqfVar, long j, int i) {
+        TaskCompletionSource taskCompletionSource;
+        synchronized (yqfVar.C) {
+            HashMap hashMap = yqfVar.C;
+            Long valueOf = Long.valueOf(j);
+            taskCompletionSource = (TaskCompletionSource) hashMap.get(valueOf);
+            yqfVar.C.remove(valueOf);
+        }
+        if (taskCompletionSource != null) {
+            if (i == 0) {
+                taskCompletionSource.setResult(null);
+            } else {
+                taskCompletionSource.setException(pyf.a(new Status(i, null, null, null)));
+            }
+        }
     }
 
-    @Override // jif
-    public final void f(x9f x9fVar) {
-        throw new UnsupportedOperationException();
+    public static void g(yqf yqfVar, int i) {
+        synchronized (yqfVar.t) {
+            TaskCompletionSource taskCompletionSource = yqfVar.q;
+            if (taskCompletionSource == null) {
+                return;
+            }
+            if (i == 0) {
+                taskCompletionSource.setResult(new Status(0, null, null, null));
+            } else {
+                taskCompletionSource.setException(pyf.a(new Status(i, null, null, null)));
+            }
+            yqfVar.q = null;
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
+    public static Handler k(yqf yqfVar) {
+        lq9 lq9Var = yqfVar.m;
+        if (lq9Var != null) {
+            return lq9Var;
+        }
+        lq9 lq9Var2 = new lq9(yqfVar.g, (byte) 3);
+        yqfVar.m = lq9Var2;
+        return lq9Var2;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        n3e n3eVar = new n3e((byte) 3);
-        n3eVar.b = this.a.iterator();
-        return n3eVar;
+    public final void h() {
+        H.b("removing all MessageReceivedCallbacks", new Object[0]);
+        synchronized (this.D) {
+            this.D.clear();
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        mqe mqeVar = new mqe((byte) 1);
-        mqeVar.b = this.a.listIterator(i);
-        return mqeVar;
+    public final void i(int i) {
+        synchronized (this.s) {
+            TaskCompletionSource taskCompletionSource = this.p;
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setException(pyf.a(new Status(i, null, null, null)));
+            }
+            this.p = null;
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // jif
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // jif
-    public final jif zze() {
-        return this;
+    public final void j() {
+        CastDevice castDevice = this.B;
+        if (castDevice.d(2048) || !castDevice.d(4) || castDevice.d(1)) {
+            return;
+        }
+        "Chromecast Audio".equals(castDevice.e);
     }
 }

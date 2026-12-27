@@ -1,22 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class m86 extends i86 {
-    public final /* synthetic */ s86 e;
+public final /* synthetic */ class m86 extends w15 implements m15 {
+    public static final m86 a = new m86(3, n86.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    public m86(s86 s86Var) {
-        this.e = s86Var;
-    }
-
-    @Override // i86
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // i86
-    public final void l(Throwable th) {
-        this.e.v();
+    @Override // m15
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        n86 n86Var = (n86) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
+        }
+        int i = n86.c;
+        do {
+            v = n86Var.v();
+            if (!(v instanceof n16)) {
+                throw null;
+            }
+        } while (n86Var.K(v) < 0);
+        xyg.c(n86Var, true, new i86());
         throw null;
     }
 }

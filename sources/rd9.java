@@ -1,49 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class rd9 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ ud9 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class rd9 implements wc7 {
+    public final cc3 a;
+    public final ha8 b;
+    public final t63 c;
+    public final yhg d;
+    public final int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rd9(ud9 ud9Var, Activity activity) {
-        super(activity);
-        this.b = ud9Var;
-        this.a = false;
+    public rd9(cc3 cc3Var, qg3 qg3Var) {
+        ha8 ha8Var = new ha8(qg3Var, (byte) 27);
+        t63 t63Var = new t63((byte) 3);
+        yhg yhgVar = new yhg();
+        this.a = cc3Var;
+        this.b = ha8Var;
+        this.c = t63Var;
+        this.d = yhgVar;
+        this.e = TLObject.FLAG_20;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ud9 ud9Var = this.b;
-        t58 t58Var = ud9Var.L;
-        t58 t58Var2 = ud9Var.K;
-        this.a = true;
-        Point point = cn.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        t58Var2.setItemCount(i3);
-        t58Var.setItemCount(i3);
-        t58Var2.getLayoutParams().height = cn.M(54.0f) * i3;
-        t58Var.getLayoutParams().height = cn.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        ud9Var.R = size;
-        if (size != 0) {
-            ud9Var.c(false);
-        }
-        super.onMeasure(i, i2);
+    @Override // wc7
+    /* renamed from: e, reason: merged with bridge method [inline-methods] */
+    public final sd9 d(l67 l67Var) {
+        l67Var.b.getClass();
+        return new sd9(l67Var, this.a, this.b, this.c.q(l67Var), this.d, this.e, null);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    @Override // wc7
+    public final wc7 a() {
+        return this;
+    }
+
+    @Override // wc7
+    public final wc7 c() {
+        return this;
+    }
+
+    @Override // wc7
+    public final wc7 b(ceh cehVar) {
+        return this;
     }
 }

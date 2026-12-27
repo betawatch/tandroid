@@ -1,14 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hmd {
-    public static final zea c = new zea((byte) 25);
-    public final imd a;
-    public final int b;
+import android.graphics.Canvas;
+import android.view.View;
 
-    public hmd(imd imdVar, int i) {
-        this.a = imdVar;
-        this.b = i;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface hmd extends aqd {
+    int b();
+
+    void d(Canvas canvas, View view);
+
+    void h(View view);
+
+    void i(int i);
+
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

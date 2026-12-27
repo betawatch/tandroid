@@ -1,239 +1,158 @@
 // default package
 
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.os.Handler;
-import android.util.Size;
-import android.view.Surface;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
+import android.os.Build;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class x3a extends CameraCaptureSession.StateCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c4a b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class x3a {
+    public static float i;
+    public static float j;
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final SweepGradient[] c;
+    public int d;
+    public final Matrix e;
+    private final Path f;
+    public final RectF g;
+    public final RectF h;
 
-    public /* synthetic */ x3a(c4a c4aVar, byte b) {
-        this.a = b;
-        this.b = c4aVar;
+    public x3a() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new SweepGradient[4];
+        this.d = -1;
+        this.e = new Matrix();
+        this.f = new Path();
+        this.g = new RectF();
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
-        byte b = this.a;
-        c4a c4aVar = this.b;
-        switch (b) {
-            case 0:
-                if (c4aVar.A == cameraCaptureSession) {
-                    c4aVar.A = null;
-                    c4aVar.C = null;
-                    c4aVar.q0 = false;
-                    break;
-                }
-                break;
-            default:
-                if (c4aVar.z == cameraCaptureSession) {
-                    c4aVar.z = null;
-                    c4aVar.B = null;
-                    c4aVar.Q = false;
-                    c4aVar.j.b("capture session closed");
-                    break;
-                }
-                break;
+    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        float f5 = 0.004f;
+        if (f2 <= 0.004f || ug9.a(f, f2, i2, canvas, rectF)) {
+            return;
         }
-    }
-
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
-        switch (this.a) {
-            case 0:
-                cameraCaptureSession.close();
-                if (this.b.n0 && this.b.s0 != null) {
-                    CameraDevice device = cameraCaptureSession.getDevice();
-                    c4a c4aVar = this.b;
-                    if (device == c4aVar.s0) {
-                        c4aVar.z("standby session configuration failed", null, true);
-                        break;
-                    }
+        int i3 = this.d;
+        float[][] fArr = wof.a;
+        int i4 = 4;
+        SweepGradient[] sweepGradientArr = this.c;
+        int i5 = 1;
+        if (i3 != 1) {
+            this.d = 1;
+            int i6 = 0;
+            while (i6 < i4) {
+                float[] fArr2 = fArr[i6];
+                int[] iArr = new int[73];
+                float f6 = f5;
+                float[] fArr3 = new float[73];
+                int i7 = i4;
+                int i8 = 0;
+                for (int i9 = 73; i8 < i9; i9 = 73) {
+                    int i10 = i5;
+                    double radians = Math.toRadians(i8 * 5);
+                    int[] iArr2 = iArr;
+                    SweepGradient[] sweepGradientArr2 = sweepGradientArr;
+                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
+                    float f7 = (((float) Math.sin(radians)) < 0.0f ? fArr2[11] : fArr2[12]) / 100.0f;
+                    iArr2[i8] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f7) * pow) + f7)) * 255.0f) + 0.5f)) << 24;
+                    fArr3[i8] = i8 / 72.0f;
+                    i8++;
+                    i5 = i10;
+                    iArr = iArr2;
+                    sweepGradientArr = sweepGradientArr2;
                 }
-                break;
-            default:
-                cameraCaptureSession.close();
-                c4a c4aVar2 = this.b;
-                if (c4aVar2.y != null) {
-                    CameraDevice device2 = cameraCaptureSession.getDevice();
-                    c4a c4aVar3 = this.b;
-                    if (device2 == c4aVar3.y) {
-                        if (c4aVar3.z == cameraCaptureSession) {
-                            c4aVar3.z = null;
-                            c4aVar3.B = null;
-                        }
-                        if (c4aVar3.V) {
-                            c4a c4aVar4 = this.b;
-                            if (c4aVar4.y != null && !c4aVar4.Z) {
-                                boolean z = this.b.n0;
-                                c4a c4aVar5 = this.b;
-                                if (!z) {
-                                    if (c4aVar5.I != a6a.c) {
-                                        c4aVar5.R(new IllegalStateException("Camera capture session configuration failed"));
-                                        break;
-                                    } else {
-                                        c4aVar5.A("60 fps session configuration failed", null);
-                                        break;
-                                    }
-                                } else {
-                                    c4aVar5.z("active session configuration failed", null, false);
-                                    break;
-                                }
-                            }
-                        }
-                        this.b.j.b("stale capture session configuration failure ignored");
-                        break;
-                    } else {
-                        c4aVar2 = c4aVar3;
-                    }
-                }
-                c4aVar2.j.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
-                break;
+                SweepGradient[] sweepGradientArr3 = sweepGradientArr;
+                sweepGradientArr3[i6] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
+                i6++;
+                f5 = f6;
+                i4 = i7;
+                sweepGradientArr = sweepGradientArr3;
+            }
         }
-    }
-
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
-        Surface surface;
-        a4a a4aVar;
-        String str;
-        switch (this.a) {
-            case 0:
-                if (this.b.V && this.b.n0 && this.b.s0 != null) {
-                    CameraDevice device = cameraCaptureSession.getDevice();
-                    c4a c4aVar = this.b;
-                    CameraDevice cameraDevice = c4aVar.s0;
-                    if (device == cameraDevice && (surface = c4aVar.u) != null && (a4aVar = c4aVar.t0) != null) {
-                        try {
-                            c4aVar.A = cameraCaptureSession;
-                            c4aVar.C = c4aVar.v(cameraDevice, surface, a4aVar, false, true);
-                            CaptureRequest build = this.b.C.build();
-                            c4a c4aVar2 = this.b;
-                            cameraCaptureSession.setRepeatingRequest(build, c4aVar2.B1, c4aVar2.n);
-                            c4a c4aVar3 = this.b;
-                            c4aVar3.q0 = true;
-                            c4aVar3.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + c4a.y(this.b.I0));
-                            this.b.o();
-                            return;
-                        } catch (Exception e) {
-                            this.b.z("standby request submission failed", e, true);
-                            return;
-                        }
-                    }
+        float f8 = f5;
+        int i11 = i4;
+        SweepGradient[] sweepGradientArr4 = sweepGradientArr;
+        int i12 = i5;
+        float[] fArr4 = fArr[i2];
+        float f9 = i;
+        float f10 = j;
+        float O = an.O(fArr4[8]);
+        RectF rectF2 = this.g;
+        rectF2.set(rectF);
+        rectF2.inset(O, O);
+        float max = Math.max(0.0f, f - O);
+        Matrix matrix = this.e;
+        matrix.setRotate(f9);
+        matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
+        matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
+        float O2 = an.O(fArr4[i11]);
+        RectF rectF3 = this.h;
+        if (O2 > 0.05f) {
+            sweepGradientArr4[i2].setLocalMatrix(matrix);
+            SweepGradient sweepGradient = sweepGradientArr4[i2];
+            Paint paint = this.b;
+            paint.setShader(sweepGradient);
+            paint.setColor(-1);
+            paint.setAlpha((int) (f2 * 255.0f));
+            paint.setStrokeWidth(O2);
+            rectF3.set(rectF2);
+            float f11 = (-O2) / 2.0f;
+            rectF3.inset(f11, f11);
+            float f12 = (O2 / 2.0f) + max;
+            canvas.drawRoundRect(rectF3, f12, f12, paint);
+            paint.setShader(null);
+        }
+        double radians2 = Math.toRadians(f9);
+        float f13 = (float) (-Math.sin(radians2));
+        float cos = (float) Math.cos(radians2);
+        float O3 = an.O(fArr4[0]);
+        float O4 = an.O(fArr4[2]);
+        float min = Math.min(1.0f, (fArr4[i12] / 100.0f) * (f10 + 1.0f));
+        float min2 = Math.min(1.0f, (1.0f - f10) * (fArr4[3] / 100.0f));
+        int i13 = Build.VERSION.SDK_INT >= 29 ? i12 : 0;
+        float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
+        int i14 = 0;
+        for (int i15 = 2; i14 < i15; i15 = 2) {
+            if (i14 == 0) {
+                f3 = O3;
+                f4 = min;
+            } else {
+                f3 = -O4;
+                f4 = min2;
+            }
+            if (f4 > f8 && Math.abs(f3) >= 0.1f) {
+                rectF3.set(rectF2);
+                rectF3.offset(f13 * f3, f3 * cos);
+                this.f.rewind();
+                this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
+                canvas.save();
+                k00.f(canvas, this.f);
+                Paint paint2 = this.a;
+                if (i13 != 0) {
+                    int round = Math.round(Math.min(1.0f, f4) * 255.0f);
+                    paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
+                    paint2.setAlpha((int) (f2 * 255.0f));
+                    k00.w(i12, paint2);
+                } else {
+                    paint2.setColor(-1);
+                    paint2.setAlpha((int) (f4 * 255.0f * f2));
                 }
-                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
-                return;
-            default:
-                if (this.b.V && this.b.y != null) {
-                    CameraDevice device2 = cameraCaptureSession.getDevice();
-                    c4a c4aVar4 = this.b;
-                    CameraDevice cameraDevice2 = c4aVar4.y;
-                    if (device2 == cameraDevice2) {
-                        c4aVar4.z = cameraCaptureSession;
-                        try {
-                            c4aVar4.F = c4aVar4.G;
-                            if (cameraDevice2 == null || c4aVar4.t == null) {
-                                throw new IllegalStateException("Camera request surfaces are unavailable");
-                            }
-                            c4aVar4.B = c4aVar4.v(cameraDevice2, c4aVar4.t, c4aVar4.g(), true, true);
-                            u4a u4aVar = this.b.v;
-                            if (u4aVar != null) {
-                                Handler handler = u4aVar.E;
-                                if (u4aVar.W0 && handler != null) {
-                                    handler.post(new q4a(u4aVar, (byte) 5));
-                                }
-                            }
-                            boolean z = this.b.n0 && this.b.u0 != null;
-                            c4a c4aVar5 = this.b;
-                            boolean z2 = c4aVar5.X && !z;
-                            CameraCaptureSession cameraCaptureSession2 = c4aVar5.z;
-                            CaptureRequest.Builder builder = c4aVar5.B;
-                            if (cameraCaptureSession2 != null && builder != null) {
-                                cameraCaptureSession2.setRepeatingRequest(builder.build(), c4aVar5.B1, c4aVar5.n);
-                            }
-                            boolean z3 = this.b.e0;
-                            c4a c4aVar6 = this.b;
-                            if (z3) {
-                                c4aVar6.Z();
-                            } else {
-                                c4aVar6.n.removeCallbacks(c4aVar6.p1);
-                                c4a c4aVar7 = this.b;
-                                c4aVar7.n.postDelayed(c4aVar7.p1, 2000L);
-                            }
-                            if (this.b.n0) {
-                                this.b.p0 = true;
-                            }
-                            if (!z) {
-                                this.b.X = false;
-                            }
-                            if (z2) {
-                                this.b.W = false;
-                            }
-                            this.b.Y = z2;
-                            f4a f4aVar = this.b.j;
-                            StringBuilder sb = new StringBuilder("capture session configured: facing=");
-                            sb.append(this.b.F);
-                            sb.append(", fpsRange=");
-                            sb.append(this.b.J);
-                            sb.append(", elapsedMs=");
-                            sb.append(c4a.y(this.b.I0));
-                            sb.append(", segmentElapsedMs=");
-                            sb.append(c4a.y(this.b.G0));
-                            if (z2) {
-                                str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + c4a.y(this.b.J0);
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            f4aVar.b(sb.toString());
-                            c4a c4aVar8 = this.b;
-                            c4aVar8.c.post(new q3a(c4aVar8, (byte) 4));
-                            c4a c4aVar9 = this.b;
-                            ap8 ap8Var = c4aVar9.k;
-                            y5a y5aVar = c4aVar9.F;
-                            z5a z5aVar = c4aVar9.H;
-                            a6a a6aVar = c4aVar9.I;
-                            Size size = c4aVar9.q;
-                            c4a c4aVar10 = this.b;
-                            ((f6a) ap8Var.b).i.post(new r47((Object) ap8Var, (Object) new z3a(y5aVar, z5aVar, a6aVar, size, c4aVar10.N, c4aVar10.I()), z2, (byte) 22));
-                            c4a c4aVar11 = this.b;
-                            if (z) {
-                                c4aVar11.o();
-                                return;
-                            }
-                            y5a y5aVar2 = c4aVar11.E;
-                            c4a c4aVar12 = this.b;
-                            if (y5aVar2 != c4aVar12.F) {
-                                c4aVar12.d0(c4aVar12.E);
-                                return;
-                            }
-                            return;
-                        } catch (Exception e2) {
-                            boolean z4 = this.b.n0;
-                            c4a c4aVar13 = this.b;
-                            if (z4) {
-                                c4aVar13.z("active request submission failed", e2, false);
-                                return;
-                            } else if (c4aVar13.I == a6a.c) {
-                                c4aVar13.A("60 fps request submission rejected", e2);
-                                return;
-                            } else {
-                                c4aVar13.R(e2);
-                                return;
-                            }
-                        }
-                    }
+                canvas.drawRoundRect(rectF2, min3, min3, paint2);
+                if (i13 != 0) {
+                    k00.w(0, paint2);
                 }
-                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
-                return;
+                canvas.restore();
+            }
+            i14++;
         }
     }
 }

@@ -1,106 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bv7 implements iga {
-    public final long a;
-    public final cv7[] b;
-    public final int c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-    public bv7(long j, cv7[] cv7VarArr, int i) {
-        this.a = j;
-        this.b = cv7VarArr;
-        this.c = i;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bv7 extends Drawable {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public final go f;
+
+    public bv7() {
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.f = new go(new c57(this, (byte) 13), 320L, d93.h, 0);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint2.setPathEffect(new CornerPathEffect(an.O(2.0f)));
+        paint2.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        path.moveTo(-an.O(3.75f), -an.O(5.4166f));
+        path.lineTo(an.O(3.75f), 0.0f);
+        path.lineTo(-an.O(3.75f), an.O(5.4166f));
+        path.close();
     }
 
-    @Override // iga
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // iga
-    public final boolean e() {
-        return false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0061  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00ae  */
-    @Override // iga
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final hga f(long j) {
-        long j2;
-        long j3;
-        long j4;
-        long j5;
-        int i;
-        int b;
-        cv7[] cv7VarArr = this.b;
-        int length = cv7VarArr.length;
-        kga kgaVar = kga.c;
-        if (length == 0) {
-            return new hga(kgaVar, kgaVar);
-        }
-        int i2 = this.c;
-        if (i2 != -1) {
-            mlc mlcVar = cv7VarArr[i2].b;
-            int a = mlcVar.a(j);
-            if (a == -1) {
-                a = mlcVar.b(j);
-            }
-            long[] jArr = mlcVar.c;
-            long[] jArr2 = mlcVar.f;
-            if (a == -1) {
-                return new hga(kgaVar, kgaVar);
-            }
-            j3 = jArr2[a];
-            j2 = jArr[a];
-            if (j3 < j && a < mlcVar.b - 1 && (b = mlcVar.b(j)) != -1 && b != a) {
-                j5 = jArr2[b];
-                j4 = jArr[b];
-                long j6 = j2;
-                for (i = 0; i < cv7VarArr.length; i++) {
-                    if (i != i2) {
-                        mlc mlcVar2 = cv7VarArr[i].b;
-                        long[] jArr3 = mlcVar2.c;
-                        int a2 = mlcVar2.a(j3);
-                        if (a2 == -1) {
-                            a2 = mlcVar2.b(j3);
-                        }
-                        if (a2 != -1) {
-                            j6 = Math.min(jArr3[a2], j6);
-                        }
-                        if (j5 != -9223372036854775807L) {
-                            int a3 = mlcVar2.a(j5);
-                            if (a3 == -1) {
-                                a3 = mlcVar2.b(j5);
-                            }
-                            if (a3 != -1) {
-                                j4 = Math.min(jArr3[a3], j4);
-                            }
-                        }
-                    }
-                }
-                kga kgaVar2 = new kga(j3, j6);
-                return j5 != -9223372036854775807L ? new hga(kgaVar2, kgaVar2) : new hga(kgaVar2, new kga(j5, j4));
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float O = an.O(1.66f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(O);
+        float O2 = an.O(3.32f);
+        Paint paint2 = this.d;
+        paint2.setStrokeWidth(O2);
+        float e = this.f.e(this.e);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float O3 = an.O(10.66f);
+        RectF rectF = an.P;
+        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
+        canvas.drawRoundRect(rectF, an.O(8.33f), an.O(8.33f), paint);
+        if (e > 0.0f) {
+            canvas.saveLayerAlpha(rectF, e38.d4, 31);
         } else {
-            j2 = Long.MAX_VALUE;
-            j3 = j;
+            canvas.save();
         }
-        j4 = -1;
-        j5 = -9223372036854775807L;
-        long j62 = j2;
-        while (i < cv7VarArr.length) {
+        canvas.save();
+        canvas.translate(an.O(1.0f) + centerX, centerY - an.O(0.5f));
+        canvas.drawPath(this.a, this.c);
+        canvas.restore();
+        if (e <= 0.0f) {
+            canvas2 = canvas;
+        } else if (this.e) {
+            canvas2 = canvas;
+            canvas2.drawLine(centerX - an.O(8.33f), centerY - an.O(8.33f), xr1.e(16.66f, e, centerX - an.O(8.33f)), xr1.e(16.66f, e, centerY - an.O(8.33f)), paint2);
+            canvas2.drawLine(centerX - an.O(8.33f), centerY - an.O(8.33f), xr1.e(16.66f, e, centerX - an.O(8.33f)), xr1.e(16.66f, e, centerY - an.O(8.33f)), paint);
+        } else {
+            canvas2 = canvas;
+            canvas2.drawLine(an.O(8.33f) + centerX, an.O(8.33f) + centerY, (an.O(8.33f) + centerX) - (an.O(16.66f) * e), (an.O(8.33f) + centerY) - (an.O(16.66f) * e), paint2);
+            canvas2.drawLine(an.O(8.33f) + centerX, an.O(8.33f) + centerY, (an.O(8.33f) + centerX) - (an.O(16.66f) * e), (an.O(8.33f) + centerY) - (an.O(16.66f) * e), paint);
         }
-        kga kgaVar22 = new kga(j3, j62);
-        return j5 != -9223372036854775807L ? new hga(kgaVar22, kgaVar22) : new hga(kgaVar22, new kga(j5, j4));
+        canvas2.restore();
     }
 
-    @Override // iga
-    public final long h() {
-        return this.a;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

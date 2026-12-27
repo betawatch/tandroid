@@ -1,15 +1,11 @@
 // default package
 
-import android.graphics.PointF;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class bc6 {
-    public final PointF a;
-    public final int b;
-
-    public bc6(PointF pointF, int i) {
-        this.a = pointF;
-        this.b = i;
-    }
+public interface bc6 extends Closeable, eg6, ka8 {
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @j88(vf6.ON_DESTROY)
+    void close();
 }

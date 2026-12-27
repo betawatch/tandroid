@@ -1,27 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum bfc extends hgc {
-    public bfc() {
-        super("SelfClosingStartTag", 41);
+public final class bfc extends x9c {
+    public String job_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateSmsJob";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.i.l = true;
-            rdcVar.k();
-            rdcVar.c = cecVar;
-        } else if (d == 65535) {
-            rdcVar.l(this);
-            rdcVar.c = cecVar;
-        } else {
-            rdcVar.m(this);
-            mn1Var.q();
-            rdcVar.c = hgc.a0;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.job_id = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-245208620);
+        outputSerializedData.writeString(this.job_id);
     }
 }

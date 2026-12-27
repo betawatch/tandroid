@@ -1,51 +1,48 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lp6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq6 b;
-    public final /* synthetic */ ew5 c;
+public final class lp6 extends d6 {
+    public final /* synthetic */ xp6 a;
 
-    public /* synthetic */ lp6(bq6 bq6Var, ew5 ew5Var, byte b) {
-        this.a = b;
-        this.b = bq6Var;
-        this.c = ew5Var;
+    public lp6(xp6 xp6Var) {
+        this.a = xp6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                bq6 bq6Var = this.b;
-                ew5 ew5Var = this.c;
-                if (bq6Var.K != null && bq6Var.getParentActivity() != null) {
-                    try {
-                        ((pq2) ew5Var).x();
-                        ((jxe) a.j()).initializeMaps(a.b);
-                        ((pq2) bq6Var.K).m(new gy(bq6Var, (byte) 9));
-                        bq6Var.A0 = true;
-                        if (bq6Var.B0) {
-                            ((pq2) bq6Var.K).B();
-                            break;
-                        }
-                    } catch (Exception e) {
-                        rk4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                bq6 bq6Var2 = this.b;
-                ew5 ew5Var2 = this.c;
-                try {
-                    ((pq2) ew5Var2).x();
-                } catch (Exception unused) {
-                }
-                cn.g3(new lp6(bq6Var2, ew5Var2, (byte) 0));
-                break;
+    @Override // d6
+    public final void b(int i) {
+        xp6 xp6Var = this.a;
+        if (i == -1) {
+            xp6Var.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 5) {
+                xp6Var.K0(false);
+                return;
+            }
+            if (i == 6) {
+                xp6Var.J0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && xp6Var.I != null) {
+                xp6Var.L0();
+                xp6Var.I.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = xp6Var.M0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            xp6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 }

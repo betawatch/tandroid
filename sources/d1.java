@@ -2,9 +2,9 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class d1 implements ex4 {
+public final class d1 implements ax4 {
     public final Thread c;
     public final wd d;
     public volatile boolean e;
@@ -17,15 +17,15 @@ public final class d1 implements ex4 {
 
     public d1(wd wdVar) {
         this.d = wdVar;
-        vt vtVar = vt.f;
-        this.e = vtVar.a > 0;
-        vtVar.d.add(this);
+        tt ttVar = tt.f;
+        this.e = ttVar.a > 0;
+        ttVar.d.add(this);
         Thread thread = new Thread(new b1(this, (byte) 0), "ANRDetector");
         this.c = thread;
         thread.start();
     }
 
-    @Override // ex4
+    @Override // ax4
     public final void a() {
         synchronized (this.a) {
             this.f++;
@@ -35,7 +35,7 @@ public final class d1 implements ex4 {
         this.c.interrupt();
     }
 
-    @Override // ex4
+    @Override // ax4
     public final void b() {
         synchronized (this.a) {
             this.f++;

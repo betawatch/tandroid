@@ -1,21 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class n5b {
-    public int a;
-    public int b;
-    public int[] c = null;
-    public byte d = 1;
-    public wwc e;
+import org.telegram.tgnet.TLObject;
 
-    public final int a() {
-        int[] iArr = this.c;
-        return iArr != null ? iArr[iArr.length - 1] : this.b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class n5b extends q13 {
+    public sx7 a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ p5b d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n5b(p5b p5bVar, p13 p13Var) {
+        super(p13Var);
+        this.d = p5bVar;
     }
 
-    public final int b() {
-        int[] iArr = this.c;
-        return iArr != null ? iArr[0] : this.a;
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(null, this);
     }
 }

@@ -1,76 +1,29 @@
 // default package
 
+import android.content.DialogInterface;
 import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iv implements Runnable {
+public final /* synthetic */ class iv implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ iv(Object obj, float f, byte b) {
+    public /* synthetic */ iv(o oVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = oVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                ((o) obj).l0.Q.c(true, f);
-                break;
-            case 1:
-                k41 k41Var = (k41) obj;
-                if (k41Var.a.getTranslationX() == f) {
-                    k41Var.H.b();
-                    break;
-                }
-                break;
-            case 2:
-                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
-                break;
-            case 3:
-                ((rw7) ((jo4) obj).b).d.k(f);
-                break;
-            case 4:
-                h49 h49Var = (h49) obj;
-                b6d b6dVar = h49Var.c;
-                int i = b6dVar.x;
-                if (f > 0.0f) {
-                    if (i < 2) {
-                        b6dVar.c(i + 1, true);
-                    }
-                } else if (i > 0) {
-                    b6dVar.c(i - 1, true);
-                }
-                h49Var.b = false;
-                break;
-            case 5:
-                f8a f8aVar = ((u7a) obj).a;
-                if (f8aVar.w0 != f) {
-                    f8aVar.w0 = f;
-                    f8aVar.r();
-                    f8aVar.f.requestLayout();
-                    break;
-                }
-                break;
-            case 6:
-                s8a s8aVar = (s8a) obj;
-                s8aVar.i = f;
-                yd4 yd4Var = s8aVar.f;
-                if (yd4Var != null) {
-                    yd4Var.R(f);
-                    break;
-                }
+                oVar.o0 = null;
                 break;
             default:
-                ((s4b) ((nl2) obj).c).d.k(f);
+                oVar.c.e(true);
                 break;
         }
     }

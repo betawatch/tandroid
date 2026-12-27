@@ -1,93 +1,53 @@
 // default package
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g40 extends yi9 {
-    public final /* synthetic */ a50 H;
-    public float r;
-    public float s;
-    public boolean w;
-    public final o1 x;
-    public final /* synthetic */ float y;
+public final class g40 extends oo9 {
+    public boolean i3;
+    public final /* synthetic */ y40 j3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g40(a50 a50Var, Activity activity, float f) {
-        super(activity);
-        this.H = a50Var;
-        this.y = f;
-        this.x = new o1(this, (byte) 4);
+    public g40(y40 y40Var, Activity activity) {
+        super(activity, null);
+        this.j3 = y40Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
+    @Override // oo9
+    public final boolean L0(float f) {
+        y40 y40Var = this.j3;
+        return f < y40Var.w1.getY() - ((float) y40Var.q1.getTop());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
-    
-        if (r5 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a50 a50Var = this.H;
-        g40 g40Var = a50Var.D1;
-        if (a50Var.L1.x || a50Var.z2 == -1) {
-            return false;
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        y40 y40Var = this.j3;
+        int i5 = y40Var.k2;
+        if (i5 != -1 && !y40Var.l1.r0) {
+            this.i3 = true;
+            y40Var.r1.g1(i5, y40Var.l2 - y40Var.q1.getPaddingTop());
+            super.onLayout(false, i, i2, i3, i4);
+            this.i3 = false;
+            y40Var.k2 = -1;
+            return;
         }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        o1 o1Var = this.x;
-        if (action == 0) {
-            this.w = false;
-            this.r = rawX;
-            this.s = rawY;
-            cn.h3(o1Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
+        if (y40Var.j2) {
+            y40Var.j2 = false;
+            this.i3 = true;
+            if (y40Var.I0(true)) {
+                super.onLayout(false, i, i2, i3, i4);
             }
-            setPressed(true);
-            return true;
+            this.i3 = false;
         }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.y;
-                if (f3 > f4 * f4 && !this.w) {
-                    cn.r(o1Var);
-                    setPressed(false);
-                }
-            }
-            return true;
+    }
+
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.i3) {
+            return;
         }
-        if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
-            MediaController.x().S(false);
-            g40Var.setProgress(0.0f);
-            g40Var.d();
-        }
-        cn.r(o1Var);
-        if (a50Var.B2 > 0) {
-            MediaController.x().k0(true, 1.0f);
-            if (MediaController.x().G()) {
-                a50Var.D2 = 0L;
-                a50Var.G2.run();
-            }
-        }
-        a50Var.z2 = 0;
-        setPressed(false);
-        a50Var.B2 = 0;
-        a50Var.A2 = -1.0f;
-        return true;
+        super.requestLayout();
     }
 }

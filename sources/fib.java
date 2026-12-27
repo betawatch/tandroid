@@ -1,34 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fib implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vib b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ fib(vib vibVar, byte b) {
-        this.a = b;
-        this.b = vibVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class fib extends FrameLayout {
+    public final ip a;
+    public final ImageView b;
+    public int c;
+    public boolean d;
+
+    public fib(Context context) {
+        super(context);
+        ip ipVar = new ip(context, false, false, false);
+        this.a = ipVar;
+        ipVar.getDrawable().r(true, true);
+        ipVar.setTextSize(an.M(15.0f));
+        addView(ipVar, tzg.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.arrow_more);
+        addView(imageView, tzg.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vib vibVar = this.b;
-        switch (b) {
-            case 0:
-                vibVar.M1 = true;
-                vibVar.A0(null);
-                cn.h3(new fib(vibVar, (byte) 1), 240L);
-                break;
-            case 1:
-                vibVar.dismiss();
-                break;
-            default:
-                kib kibVar = vibVar.r1;
-                kibVar.J = false;
-                kibVar.invalidate();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(qo6.a0 ? 0.0f : an.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(22.0f) : 0), getMeasuredHeight(), ord.h0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(48.0f), TLObject.FLAG_30));
     }
 }

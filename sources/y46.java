@@ -1,783 +1,439 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.os.Bundle;
-import android.os.Vibrator;
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Property;
+import android.view.View;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_messages_editExportedChatInvite;
-import org.telegram.tlgen.TLMethod_messages_exportChatInvite;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PasskeysActivity;
-import org.telegram.ui.PopupNotificationActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.PrivacySettingsActivity;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class y46 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class y46 extends e implements a38, View.OnClickListener, ag4, t8f {
+    public final HashMap H;
+    public final ArrayList I;
+    public cp5 J;
+    public int K;
+    public int L;
+    public int M;
+    public final bg4 a;
+    public qy4 b;
+    public u4b c;
+    public w46 d;
+    public ScrollView e;
+    public x46 f;
+    public oo9 h;
+    public xh6 n;
+    public hmb r;
+    public v46 s;
+    public ArrayList w;
+    public int x;
+    public boolean y;
 
-    public /* synthetic */ y46(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public y46() {
+        super(null);
+        this.a = new bg4(3, this, d93.h, 350L, 0.0f);
+        this.H = new HashMap();
+        this.I = new ArrayList();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:256:0x0300  */
-    /* JADX WARN: Removed duplicated region for block: B:287:0x03ca  */
-    /* JADX WARN: Removed duplicated region for block: B:309:0x046f  */
-    /* JADX WARN: Removed duplicated region for block: B:321:0x049e  */
-    /* JADX WARN: Removed duplicated region for block: B:323:0x04a9  */
-    /* JADX WARN: Removed duplicated region for block: B:325:0x04c6  */
-    @Override // d6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        long j;
-        boolean z;
-        boolean z2;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        boolean z3;
-        boolean z4;
-        xi6 xi6Var;
-        String obj;
-        boolean z5;
-        Bitmap bitmap;
-        Runnable runnable;
-        byte b = this.a;
-        final byte b2 = 0;
-        boolean z6 = true;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                if (i == -1) {
-                    ((d56) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 1:
-                if (i == -1) {
-                    ((LanguageSelectActivity) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 2:
-                final aj6 aj6Var = (aj6) obj2;
-                if (i != -1) {
-                    if (i == 1) {
-                        long j2 = aj6Var.b;
-                        ArrayList arrayList = aj6Var.U;
-                        ArrayList arrayList2 = aj6Var.S;
-                        if (!aj6Var.Y) {
-                            int selectedIndex = aj6Var.d.getSelectedIndex();
-                            if (selectedIndex < arrayList2.size() && ((Integer) arrayList2.get(selectedIndex)).intValue() < 0) {
-                                cn.D3(aj6Var.x);
-                                Vibrator vibrator = (Vibrator) aj6Var.x.getContext().getSystemService("vibrator");
-                                if (vibrator != null) {
-                                    vibrator.vibrate(200L);
-                                    break;
-                                }
-                            } else {
-                                a4c a4cVar = aj6Var.n;
-                                if (a4cVar != null && a4cVar.e.h) {
-                                    try {
-                                        j = Long.parseLong(aj6Var.r.d.getText().toString());
-                                    } catch (Exception e) {
-                                        rk4.g(e, true);
-                                    }
-                                    z = aj6Var.a;
-                                    if (z) {
-                                        ef efVar = aj6Var.X;
-                                        if (efVar != null) {
-                                            efVar.dismiss();
-                                        }
-                                        aj6Var.Y = true;
-                                        ef efVar2 = new ef(3, null, aj6Var.getParentActivity());
-                                        aj6Var.X = efVar2;
-                                        efVar2.r(500L);
-                                        TLMethod_messages_exportChatInvite tLMethod_messages_exportChatInvite = new TLMethod_messages_exportChatInvite();
-                                        tLMethod_messages_exportChatInvite.peer = aj6Var.getMessagesController().n1(-j2);
-                                        tLMethod_messages_exportChatInvite.legacy_revoke_permanent = false;
-                                        int selectedIndex2 = aj6Var.d.getSelectedIndex();
-                                        tLMethod_messages_exportChatInvite.flags |= 1;
-                                        if (selectedIndex2 < arrayList2.size()) {
-                                            tLMethod_messages_exportChatInvite.expire_date = aj6Var.getConnectionsManager().getCurrentTime() + ((Integer) arrayList2.get(selectedIndex2)).intValue();
-                                        } else {
-                                            tLMethod_messages_exportChatInvite.expire_date = 0;
-                                        }
-                                        int selectedIndex3 = aj6Var.c.getSelectedIndex();
-                                        tLMethod_messages_exportChatInvite.flags |= 2;
-                                        if (selectedIndex3 < arrayList.size()) {
-                                            tLMethod_messages_exportChatInvite.usage_limit = ((Integer) arrayList.get(selectedIndex3)).intValue();
-                                        } else {
-                                            tLMethod_messages_exportChatInvite.usage_limit = 0;
-                                        }
-                                        xi6 xi6Var2 = aj6Var.f;
-                                        boolean z7 = xi6Var2 != null && xi6Var2.e.h;
-                                        tLMethod_messages_exportChatInvite.request_needed = z7;
-                                        if (z7) {
-                                            tLMethod_messages_exportChatInvite.usage_limit = 0;
-                                        }
-                                        String obj3 = aj6Var.O.getText().toString();
-                                        if (!TextUtils.isEmpty(obj3)) {
-                                            tLMethod_messages_exportChatInvite.title = obj3;
-                                        }
-                                        if (j > 0) {
-                                            tLMethod_messages_exportChatInvite.flags |= 32;
-                                            TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = new TL_stars.TL_starsSubscriptionPricing();
-                                            tLMethod_messages_exportChatInvite.subscription_pricing = tL_starsSubscriptionPricing;
-                                            tL_starsSubscriptionPricing.period = aj6Var.getConnectionsManager().isTestBackend() ? v28.W4 : 2592000;
-                                            tLMethod_messages_exportChatInvite.subscription_pricing.amount = j;
-                                        }
-                                        aj6Var.getConnectionsManager().sendRequest(tLMethod_messages_exportChatInvite, new RequestDelegate() { // from class: ri6
-                                            @Override // org.telegram.tgnet.RequestDelegate
-                                            public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-                                                byte b3 = b2;
-                                                final aj6 aj6Var2 = aj6Var;
-                                                switch (b3) {
-                                                    case 0:
-                                                        final byte b4 = 0;
-                                                        cn.g3(new Runnable() { // from class: si6
-                                                            @Override // java.lang.Runnable
-                                                            public final void run() {
-                                                                byte b5 = b4;
-                                                                TLObject tLObject2 = tLObject;
-                                                                TLRPC.TL_error tL_error2 = tL_error;
-                                                                aj6 aj6Var3 = aj6Var2;
-                                                                switch (b5) {
-                                                                    case 0:
-                                                                        aj6Var3.Y = false;
-                                                                        ef efVar3 = aj6Var3.X;
-                                                                        if (efVar3 != null) {
-                                                                            efVar3.dismiss();
-                                                                        }
-                                                                        if (tL_error2 != null) {
-                                                                            el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                            break;
-                                                                        } else {
-                                                                            zi6 zi6Var = aj6Var3.W;
-                                                                            if (zi6Var != null) {
-                                                                                zi6Var.c(tLObject2);
-                                                                            }
-                                                                            aj6Var3.finishFragment();
-                                                                            break;
-                                                                        }
-                                                                    default:
-                                                                        aj6Var3.Y = false;
-                                                                        ef efVar4 = aj6Var3.X;
-                                                                        if (efVar4 != null) {
-                                                                            efVar4.dismiss();
-                                                                        }
-                                                                        if (tL_error2 != null) {
-                                                                            el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                            break;
-                                                                        } else {
-                                                                            if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInvite) {
-                                                                                aj6Var3.e = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject2).invite;
-                                                                            }
-                                                                            zi6 zi6Var2 = aj6Var3.W;
-                                                                            if (zi6Var2 != null) {
-                                                                                zi6Var2.b(aj6Var3.e, tLObject2);
-                                                                            }
-                                                                            aj6Var3.finishFragment();
-                                                                            break;
-                                                                        }
-                                                                }
-                                                            }
-                                                        });
-                                                        break;
-                                                    default:
-                                                        final byte b5 = 1;
-                                                        cn.g3(new Runnable() { // from class: si6
-                                                            @Override // java.lang.Runnable
-                                                            public final void run() {
-                                                                byte b52 = b5;
-                                                                TLObject tLObject2 = tLObject;
-                                                                TLRPC.TL_error tL_error2 = tL_error;
-                                                                aj6 aj6Var3 = aj6Var2;
-                                                                switch (b52) {
-                                                                    case 0:
-                                                                        aj6Var3.Y = false;
-                                                                        ef efVar3 = aj6Var3.X;
-                                                                        if (efVar3 != null) {
-                                                                            efVar3.dismiss();
-                                                                        }
-                                                                        if (tL_error2 != null) {
-                                                                            el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                            break;
-                                                                        } else {
-                                                                            zi6 zi6Var = aj6Var3.W;
-                                                                            if (zi6Var != null) {
-                                                                                zi6Var.c(tLObject2);
-                                                                            }
-                                                                            aj6Var3.finishFragment();
-                                                                            break;
-                                                                        }
-                                                                    default:
-                                                                        aj6Var3.Y = false;
-                                                                        ef efVar4 = aj6Var3.X;
-                                                                        if (efVar4 != null) {
-                                                                            efVar4.dismiss();
-                                                                        }
-                                                                        if (tL_error2 != null) {
-                                                                            el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                            break;
-                                                                        } else {
-                                                                            if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInvite) {
-                                                                                aj6Var3.e = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject2).invite;
-                                                                            }
-                                                                            zi6 zi6Var2 = aj6Var3.W;
-                                                                            if (zi6Var2 != null) {
-                                                                                zi6Var2.b(aj6Var3.e, tLObject2);
-                                                                            }
-                                                                            aj6Var3.finishFragment();
-                                                                            break;
-                                                                        }
-                                                                }
-                                                            }
-                                                        });
-                                                        break;
-                                                }
-                                            }
-                                        });
-                                        break;
-                                    } else if (z) {
-                                        ef efVar3 = aj6Var.X;
-                                        if (efVar3 != null) {
-                                            efVar3.dismiss();
-                                        }
-                                        TLMethod_messages_editExportedChatInvite tLMethod_messages_editExportedChatInvite = new TLMethod_messages_editExportedChatInvite();
-                                        tLMethod_messages_editExportedChatInvite.link = aj6Var.e.link;
-                                        tLMethod_messages_editExportedChatInvite.revoked = false;
-                                        tLMethod_messages_editExportedChatInvite.peer = aj6Var.getMessagesController().n1(-j2);
-                                        int selectedIndex4 = aj6Var.d.getSelectedIndex();
-                                        int size = arrayList2.size();
-                                        int i2 = aj6Var.Z;
-                                        if (selectedIndex4 < size) {
-                                            if (i2 != ((Integer) arrayList2.get(selectedIndex4)).intValue()) {
-                                                tLMethod_messages_editExportedChatInvite.flags |= 1;
-                                                tLMethod_messages_editExportedChatInvite.expire_date = aj6Var.getConnectionsManager().getCurrentTime() + ((Integer) arrayList2.get(selectedIndex4)).intValue();
-                                                z2 = true;
-                                            }
-                                            z2 = false;
-                                        } else {
-                                            if (i2 != 0) {
-                                                tLMethod_messages_editExportedChatInvite.flags |= 1;
-                                                tLMethod_messages_editExportedChatInvite.expire_date = 0;
-                                                z2 = true;
-                                            }
-                                            z2 = false;
-                                        }
-                                        int selectedIndex5 = aj6Var.c.getSelectedIndex();
-                                        if (selectedIndex5 < arrayList.size()) {
-                                            int intValue = ((Integer) arrayList.get(selectedIndex5)).intValue();
-                                            tL_chatInviteExported = aj6Var.e;
-                                            z3 = z2;
-                                            if (tL_chatInviteExported.usage_limit != intValue) {
-                                                tLMethod_messages_editExportedChatInvite.flags |= 2;
-                                                tLMethod_messages_editExportedChatInvite.usage_limit = intValue;
-                                                z3 = true;
-                                            }
-                                            z4 = tL_chatInviteExported.request_needed;
-                                            xi6Var = aj6Var.f;
-                                            if (z4 != (xi6Var == null && xi6Var.e.h)) {
-                                                int i3 = tLMethod_messages_editExportedChatInvite.flags;
-                                                tLMethod_messages_editExportedChatInvite.flags = i3 | 8;
-                                                boolean z8 = xi6Var != null && xi6Var.e.h;
-                                                tLMethod_messages_editExportedChatInvite.request_needed = z8;
-                                                if (z8) {
-                                                    tLMethod_messages_editExportedChatInvite.flags = i3 | 10;
-                                                    tLMethod_messages_editExportedChatInvite.usage_limit = 0;
-                                                }
-                                                z3 = true;
-                                            }
-                                            obj = aj6Var.O.getText().toString();
-                                            z5 = z3;
-                                            if (!TextUtils.equals(aj6Var.e.title, obj)) {
-                                                tLMethod_messages_editExportedChatInvite.title = obj;
-                                                tLMethod_messages_editExportedChatInvite.flags |= 16;
-                                                z5 = true;
-                                            }
-                                            if (!z5) {
-                                                aj6Var.Y = true;
-                                                ef efVar4 = new ef(3, null, aj6Var.getParentActivity());
-                                                aj6Var.X = efVar4;
-                                                efVar4.r(500L);
-                                                ConnectionsManager connectionsManager = aj6Var.getConnectionsManager();
-                                                final boolean z9 = z6 ? 1 : 0;
-                                                connectionsManager.sendRequest(tLMethod_messages_editExportedChatInvite, new RequestDelegate() { // from class: ri6
-                                                    @Override // org.telegram.tgnet.RequestDelegate
-                                                    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-                                                        byte b3 = z9;
-                                                        final aj6 aj6Var2 = aj6Var;
-                                                        switch (b3) {
-                                                            case 0:
-                                                                final byte b4 = 0;
-                                                                cn.g3(new Runnable() { // from class: si6
-                                                                    @Override // java.lang.Runnable
-                                                                    public final void run() {
-                                                                        byte b52 = b4;
-                                                                        TLObject tLObject2 = tLObject;
-                                                                        TLRPC.TL_error tL_error2 = tL_error;
-                                                                        aj6 aj6Var3 = aj6Var2;
-                                                                        switch (b52) {
-                                                                            case 0:
-                                                                                aj6Var3.Y = false;
-                                                                                ef efVar32 = aj6Var3.X;
-                                                                                if (efVar32 != null) {
-                                                                                    efVar32.dismiss();
-                                                                                }
-                                                                                if (tL_error2 != null) {
-                                                                                    el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                                    break;
-                                                                                } else {
-                                                                                    zi6 zi6Var = aj6Var3.W;
-                                                                                    if (zi6Var != null) {
-                                                                                        zi6Var.c(tLObject2);
-                                                                                    }
-                                                                                    aj6Var3.finishFragment();
-                                                                                    break;
-                                                                                }
-                                                                            default:
-                                                                                aj6Var3.Y = false;
-                                                                                ef efVar42 = aj6Var3.X;
-                                                                                if (efVar42 != null) {
-                                                                                    efVar42.dismiss();
-                                                                                }
-                                                                                if (tL_error2 != null) {
-                                                                                    el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                                    break;
-                                                                                } else {
-                                                                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInvite) {
-                                                                                        aj6Var3.e = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject2).invite;
-                                                                                    }
-                                                                                    zi6 zi6Var2 = aj6Var3.W;
-                                                                                    if (zi6Var2 != null) {
-                                                                                        zi6Var2.b(aj6Var3.e, tLObject2);
-                                                                                    }
-                                                                                    aj6Var3.finishFragment();
-                                                                                    break;
-                                                                                }
-                                                                        }
-                                                                    }
-                                                                });
-                                                                break;
-                                                            default:
-                                                                final byte b5 = 1;
-                                                                cn.g3(new Runnable() { // from class: si6
-                                                                    @Override // java.lang.Runnable
-                                                                    public final void run() {
-                                                                        byte b52 = b5;
-                                                                        TLObject tLObject2 = tLObject;
-                                                                        TLRPC.TL_error tL_error2 = tL_error;
-                                                                        aj6 aj6Var3 = aj6Var2;
-                                                                        switch (b52) {
-                                                                            case 0:
-                                                                                aj6Var3.Y = false;
-                                                                                ef efVar32 = aj6Var3.X;
-                                                                                if (efVar32 != null) {
-                                                                                    efVar32.dismiss();
-                                                                                }
-                                                                                if (tL_error2 != null) {
-                                                                                    el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                                    break;
-                                                                                } else {
-                                                                                    zi6 zi6Var = aj6Var3.W;
-                                                                                    if (zi6Var != null) {
-                                                                                        zi6Var.c(tLObject2);
-                                                                                    }
-                                                                                    aj6Var3.finishFragment();
-                                                                                    break;
-                                                                                }
-                                                                            default:
-                                                                                aj6Var3.Y = false;
-                                                                                ef efVar42 = aj6Var3.X;
-                                                                                if (efVar42 != null) {
-                                                                                    efVar42.dismiss();
-                                                                                }
-                                                                                if (tL_error2 != null) {
-                                                                                    el.r0(aj6Var3, null, tL_error2.text, null);
-                                                                                    break;
-                                                                                } else {
-                                                                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInvite) {
-                                                                                        aj6Var3.e = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject2).invite;
-                                                                                    }
-                                                                                    zi6 zi6Var2 = aj6Var3.W;
-                                                                                    if (zi6Var2 != null) {
-                                                                                        zi6Var2.b(aj6Var3.e, tLObject2);
-                                                                                    }
-                                                                                    aj6Var3.finishFragment();
-                                                                                    break;
-                                                                                }
-                                                                        }
-                                                                    }
-                                                                });
-                                                                break;
-                                                        }
-                                                    }
-                                                });
-                                                break;
-                                            } else {
-                                                aj6Var.finishFragment();
-                                                break;
-                                            }
-                                        } else {
-                                            tL_chatInviteExported = aj6Var.e;
-                                            z3 = z2;
-                                            if (tL_chatInviteExported.usage_limit != 0) {
-                                                tLMethod_messages_editExportedChatInvite.flags |= 2;
-                                                tLMethod_messages_editExportedChatInvite.usage_limit = 0;
-                                                z3 = true;
-                                            }
-                                            z4 = tL_chatInviteExported.request_needed;
-                                            xi6Var = aj6Var.f;
-                                            if (z4 != (xi6Var == null && xi6Var.e.h)) {
-                                            }
-                                            obj = aj6Var.O.getText().toString();
-                                            z5 = z3;
-                                            if (!TextUtils.equals(aj6Var.e.title, obj)) {
-                                            }
-                                            if (!z5) {
-                                            }
-                                        }
-                                    }
-                                }
-                                j = 0;
-                                z = aj6Var.a;
-                                if (z) {
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    aj6Var.finishFragment();
-                    cn.x1(aj6Var.J);
-                    break;
-                }
-                break;
-            case 3:
-                if (i == -1) {
-                    ((ul6) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 4:
-                aq6 aq6Var = (aq6) obj2;
-                if (i != -1) {
-                    if (i == 1) {
-                        aq6Var.i0();
-                        break;
-                    }
-                } else if (aq6Var.onBackPressed(true)) {
-                    aq6Var.finishFragment();
-                    break;
-                }
-                break;
-            case 5:
-                bv6 bv6Var = (bv6) obj2;
-                if (i != 1) {
-                    if (i == -1 && bv6Var.onBackPressed(true)) {
-                        bv6Var.finishFragment();
-                        break;
-                    }
-                } else {
-                    bv6Var.T1();
-                    break;
-                }
-                break;
-            case 6:
-                if (i == -1) {
-                    ((ev6) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 7:
-                if (i == -1) {
-                    ((nx6) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 8:
-                qz6 qz6Var = (qz6) obj2;
-                if (i != -1) {
-                    if (i == 10) {
-                        pz6 pz6Var = qz6Var.V;
-                        pz6Var.t1(pz6Var.getClosestTab(), false);
-                        break;
-                    }
-                } else if (!qz6Var.V.E(true)) {
-                    qz6Var.finishFragment();
-                    break;
-                }
-                break;
-            case 9:
-                if (i == -1) {
-                    ((lx0) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 10:
-                bk7 bk7Var = (bk7) obj2;
-                if (i != -1) {
-                    if (i == 1) {
-                        Bundle bundle = new Bundle();
-                        bundle.putLong("chat_id", bk7Var.b);
-                        bk7Var.presentFragment(new mkb(bundle));
-                        break;
-                    }
-                } else {
-                    bk7Var.finishFragment();
-                    break;
-                }
-                break;
-            case 11:
-                o08 o08Var = (o08) obj2;
-                if (i != 1) {
-                    if (i == -1) {
-                        o08Var.presentFragment(new n18(new ci3(o08Var)));
-                        break;
-                    }
-                } else {
-                    o08Var.W1(!o08Var.X, false);
-                    break;
-                }
-                break;
-            case 12:
-                if (i == -1) {
-                    ((NotificationsCustomSettingsActivity) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 13:
-                if (i == -1) {
-                    ((NotificationsSettingsActivity) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 14:
-                o98 o98Var = (o98) obj2;
-                if (i != -1) {
-                    if (i == 1) {
-                        o98Var.p0();
-                        break;
-                    }
-                } else if (o98Var.onBackPressed(true)) {
-                    o98Var.finishFragment();
-                    break;
-                }
-                break;
-            case 15:
-                if (i == -1) {
-                    ((q98) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 16:
-                if (i == -1) {
-                    ((PasscodeActivity) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 17:
-                if (i == -1) {
-                    ((PasskeysActivity) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 18:
-                rn8 rn8Var = (rn8) obj2;
-                if (i != -1) {
-                    if (i != 1) {
-                        if (i == 2) {
-                            rn8Var.g0(null);
-                            break;
-                        }
-                    } else if (rn8Var.b0 != null) {
-                        rn8Var.finishFragment(false);
-                        rn8Var.b0.L();
-                        break;
-                    }
-                } else {
-                    rn8Var.finishFragment();
-                    break;
-                }
-                break;
-            case 19:
-                bo8 bo8Var = (bo8) obj2;
-                if (i != -1) {
-                    if (i == 1) {
-                        if (bo8Var.c != null && !bo8Var.f) {
-                            ao8 ao8Var = bo8Var.d;
-                            float f = ao8Var.f - ao8Var.y;
-                            float f2 = ao8Var.w;
-                            float f3 = f / f2;
-                            float f4 = (ao8Var.h - ao8Var.H) / ao8Var.x;
-                            float f5 = ao8Var.d / f2;
-                            float f6 = ao8Var.e / f2;
-                            bo8 bo8Var2 = ao8Var.L;
-                            int width = (int) (f3 * bo8Var2.a.getWidth());
-                            int height = (int) (f4 * bo8Var2.a.getHeight());
-                            int width2 = (int) (f5 * bo8Var2.a.getWidth());
-                            int width3 = (int) (f6 * bo8Var2.a.getWidth());
-                            int i4 = width < 0 ? 0 : width;
-                            int i5 = height < 0 ? 0 : height;
-                            if (i4 + width2 > bo8Var2.a.getWidth()) {
-                                width2 = bo8Var2.a.getWidth() - i4;
-                            }
-                            int i6 = width2;
-                            if (i5 + width3 > bo8Var2.a.getHeight()) {
-                                width3 = bo8Var2.a.getHeight() - i5;
-                            }
-                            int i7 = width3;
-                            try {
-                                bitmap = Bitmap.createBitmap(bo8Var2.a, i4, i5, i6, i7, (Matrix) null, false);
-                            } catch (Throwable th) {
-                                rk4.g(th, true);
-                                System.gc();
-                                try {
-                                    bitmap = Bitmap.createBitmap(bo8Var2.a, i4, i5, i6, i7, (Matrix) null, false);
-                                } catch (Throwable th2) {
-                                    rk4.g(th2, true);
-                                    bitmap = null;
-                                }
-                            }
-                            if (bitmap == bo8Var.a) {
-                                bo8Var.e = true;
-                            }
-                            bo8Var.c.r(false, bitmap, null);
-                            bo8Var.f = true;
-                        }
-                        bo8Var.finishFragment();
-                        break;
-                    }
-                } else {
-                    bo8Var.finishFragment();
-                    break;
-                }
-                break;
-            case 20:
-                gp8 gp8Var = (gp8) obj2;
-                if (i != -1) {
-                    if (i != 1) {
-                        if (i == 2) {
-                            ep8 ep8Var = gp8Var.w0;
-                            if (ep8Var != null) {
-                                ep8Var.I();
-                            }
-                            gp8Var.finishFragment();
-                            break;
-                        }
-                    } else {
-                        boolean z10 = gp8Var.c0;
-                        gp8Var.c0 = !z10;
-                        un9 un9Var = gp8Var.O;
-                        if (z10) {
-                            un9Var.setPadding(cn.M(2.0f), cn.M(2.0f), cn.M(2.0f), cn.M(50.0f));
-                        } else {
-                            un9Var.setPadding(0, 0, 0, cn.M(48.0f));
-                        }
-                        gp8Var.O.I0();
-                        gp8Var.Q.g1(0, 0);
-                        gp8Var.P.f();
-                        break;
-                    }
-                } else {
-                    gp8Var.finishFragment();
-                    break;
-                }
-                break;
-            case 21:
-                if (i == -1) {
-                    ((op8) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 22:
-                if (i == -1 && (runnable = ((jt8) obj2).r) != null) {
-                    cn.g3(runnable);
-                    break;
-                }
-                break;
-            case 23:
-                if (i == -1) {
-                    ((xy8) obj2).dismiss();
-                    break;
-                }
-                break;
-            case 24:
-                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) obj2;
-                if (i != -1) {
-                    if (i != 1) {
-                        if (i == 2) {
-                            int i8 = PopupNotificationActivity.f0;
-                            popupNotificationActivity.p();
-                            break;
-                        }
-                    } else {
-                        int i9 = PopupNotificationActivity.f0;
-                        popupNotificationActivity.k();
-                        break;
-                    }
-                } else {
-                    popupNotificationActivity.i();
-                    popupNotificationActivity.finish();
-                    break;
-                }
-                break;
-            case 25:
-                kz8 kz8Var = (kz8) obj2;
-                if (i != -1) {
-                    if (i == 1) {
-                        kz8Var.k0();
-                        break;
-                    }
-                } else if (kz8Var.onBackPressed(true)) {
-                    kz8Var.finishFragment();
-                    break;
-                }
-                break;
-            case 26:
-                if (i == -1) {
-                    ((a19) obj2).dismiss();
-                    break;
-                }
-                break;
-            case 27:
-                if (i == -1) {
-                    ((PremiumPreviewFragment) obj2).finishFragment();
-                    break;
-                }
-                break;
-            case 28:
-                PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) obj2;
-                if (i != -1) {
-                    if (i == 1) {
-                        privacyControlActivity.R0();
-                        break;
-                    }
-                } else if (privacyControlActivity.H0(true)) {
-                    privacyControlActivity.finishFragment();
-                    break;
-                }
-                break;
-            default:
-                if (i == -1) {
-                    ((PrivacySettingsActivity) obj2).finishFragment();
-                    break;
-                }
-                break;
+    @Override // ag4
+    public final void P(int i, float f, float f2, bg4 bg4Var) {
+        if (i == 3) {
+            int paddingTop = this.h.getPaddingTop();
+            this.d.invalidate();
+            j0();
+            int paddingTop2 = this.h.getPaddingTop();
+            if (paddingTop2 != paddingTop) {
+                this.h.scrollBy(0, paddingTop - paddingTop2);
+            }
         }
+    }
+
+    @Override // t8f
+    public final View X() {
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ord.N7));
+        hashSet.add(Integer.valueOf(ord.Ki));
+        hashSet.add(Integer.valueOf(ord.O7));
+        hashSet.add(Integer.valueOf(ord.M7));
+        hashSet.add(Integer.valueOf(ord.L7));
+        hashSet.add(Integer.valueOf(ord.K7));
+        hashSet.add(Integer.valueOf(ord.J7));
+        hashSet.add(Integer.valueOf(ord.I7));
+        hashSet.add(Integer.valueOf(ord.D7));
+        hashSet.add(Integer.valueOf(ord.s6));
+        hashSet.add(Integer.valueOf(ord.A6));
+        hashSet.add(Integer.valueOf(ord.Ji));
+        hashSet.add(Integer.valueOf(ord.X6));
+        hashSet.add(Integer.valueOf(ord.c6));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.y = false;
+        this.I.clear();
+        this.H.clear();
+        this.J = null;
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(qo6.M0(2131748793, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new t46(this, (byte) 0));
+        u4b a = this.simpleActionBar.E().a(1, R.drawable.outline_header_search);
+        this.c = a;
+        a.setContentDescription(qo6.M0(2131745398, null));
+        u4b u4bVar = this.c;
+        u4bVar.N();
+        u4bVar.H0 = new h40(this, (byte) 13);
+        this.c.setSearchFieldHint(qo6.M0(2131745398, null));
+        me meVar = new me((byte) 29, context, (Object) this);
+        this.fragmentView = meVar;
+        ScrollView scrollView = new ScrollView(context);
+        this.e = scrollView;
+        scrollView.setVerticalScrollBarEnabled(false);
+        this.e.setClipToPadding(false);
+        x46 x46Var = new x46(this, context);
+        this.f = x46Var;
+        this.e.addView(x46Var, tzg.c(-2.0f, -1));
+        this.d = new w46(this, context);
+        it4 it4Var = new it4(context, null);
+        it4Var.setViewType(6);
+        it4Var.x = false;
+        hmb hmbVar = new hmb(context, it4Var, 0, null);
+        this.r = hmbVar;
+        hmbVar.addView(it4Var, 0);
+        this.r.setAnimateLayoutChange(true);
+        this.r.d.setText(qo6.M0(2131747792, null));
+        this.r.e.setText("");
+        this.r.e(b03.r(this.currentAccount).y(), true);
+        this.n = new xh6(1, false);
+        this.s = new v46(this, context);
+        oo9 oo9Var = new oo9(context, null);
+        this.h = oo9Var;
+        oo9Var.z1();
+        this.h.setSectionsDrawBackground(true);
+        this.h.setEmptyView(this.r);
+        this.h.setAdapter(this.s);
+        this.h.setLayoutManager(this.n);
+        this.h.setVerticalScrollBarEnabled(false);
+        this.h.setVerticalScrollbarPosition(qo6.a0 ? 1 : 2);
+        meVar.addView(this.h, tzg.c(-1.0f, -1));
+        meVar.addView(this.r);
+        this.h.setOnItemClickListener(new uo4(this, (byte) 8));
+        this.h.setOnScrollListener(new ts2(this, (byte) 24));
+        yf0 yf0Var = new yf0(false);
+        yf0Var.l = (short) 180;
+        yf0Var.invalidateSelf();
+        qy4 qy4Var = new qy4(this.resourceProvider, context, false);
+        this.b = qy4Var;
+        qy4Var.c.setImageDrawable(yf0Var);
+        this.b.e(false, false);
+        this.b.setContentDescription(qo6.M0(2131747819, null));
+        this.b.setOnClickListener(new t75(this, (byte) 16));
+        v46 v46Var = this.s;
+        if (v46Var != null && !this.y) {
+            this.r.setVisibility(v46Var.b() != 2 ? (byte) 4 : (byte) 0);
+        }
+        meVar.addView(this.d, tzg.d(-1, -2.0f, 48, 6.0f, 0.0f, 6.0f, 0.0f));
+        meVar.addView(this.b, qy4.b());
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity != null) {
+            launchActivity.j1.d.add(this);
+        }
+        return this.fragmentView;
+    }
+
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        hmb hmbVar;
+        if (i == e38.O) {
+            l0();
+        } else {
+            if (i != e38.N || (hmbVar = this.r) == null) {
+                return;
+            }
+            hmbVar.e(false, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final oo9 getListViewForSimpleGlass() {
+        return this.h;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new ssd(this.h, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (rsd) null, ord.f7));
+        arrayList.add(new ssd(this.h, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (rsd) null, ord.g7));
+        arrayList.add(new ssd(this.h, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (rsd) null, ord.h7));
+        arrayList.add(new ssd(this.h, 4, new Class[]{d66.class}, new String[]{"textView"}, (Drawable[]) null, (rsd) null, ord.Ji));
+        arrayList.add(new ssd(this.h, 4, new Class[]{d66.class}, new String[]{"checkBox"}, (Drawable[]) null, (rsd) null, ord.c7));
+        arrayList.add(new ssd(this.h, 4, new Class[]{d66.class}, new String[]{"checkBox"}, (Drawable[]) null, (rsd) null, ord.e7));
+        arrayList.add(new ssd(this.h, 262148, new Class[]{d66.class}, new String[]{"statusTextView"}, (Drawable[]) null, (rsd) null, ord.h6));
+        arrayList.add(new ssd(this.f, 0, new Class[]{cp5.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.Li));
+        arrayList.add(new ssd(this.f, 0, new Class[]{cp5.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.Mi));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0() {
+        int i;
+        if (this.h == null) {
+            return;
+        }
+        float f = this.a.f;
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        if (f > 0.0f) {
+            i = an.M(4.0f) + ((int) f);
+        } else {
+            i = 0;
+        }
+        wi0.i(this.h, this.K, this.L, currentActionBarHeight + i, 0);
+        this.r.setPadding(0, a.getCurrentActionBarHeight() + this.K, 0, this.L);
+    }
+
+    public final void k0() {
+        this.y = false;
+        v46 v46Var = this.s;
+        if (v46Var.h) {
+            v46Var.h = false;
+            v46Var.f();
+        }
+        this.s.E(null);
+        this.h.setFastScrollVisible(true);
+        this.h.setVerticalScrollBarEnabled(false);
+        this.r.e(false, true);
+        this.r.setStickerType(0);
+        this.r.d.setText(qo6.M0(2131747792, null));
+        this.r.e.setText("");
+    }
+
+    public final void l0() {
+        ArrayList arrayList = new ArrayList(b03.r(this.currentAccount).e0);
+        this.w = arrayList;
+        Collections.sort(arrayList, new v43((byte) 27));
+        hmb hmbVar = this.r;
+        if (hmbVar != null) {
+            hmbVar.e(false, true);
+        }
+        v46 v46Var = this.s;
+        if (v46Var != null) {
+            v46Var.f();
+        }
+    }
+
+    public final void m0(int i, View view) {
+        d66 d66Var;
+        yz2 contact;
+        byte b = 1;
+        if (i == 0 && !this.y) {
+            try {
+                Intent intent = new Intent("android.intent.action.SEND");
+                intent.setType("text/plain");
+                String s = b03.r(this.currentAccount).s(0);
+                intent.putExtra("android.intent.extra.TEXT", s);
+                getParentActivity().startActivityForResult(Intent.createChooser(intent, s), 500);
+                return;
+            } catch (Exception e) {
+                mk4.g(e, true);
+                return;
+            }
+        }
+        if (!(view instanceof d66) || (contact = (d66Var = (d66) view).getContact()) == null) {
+            return;
+        }
+        cp5 cp5Var = (cp5) this.H.get(contact.b);
+        if (cp5Var != null) {
+            this.f.a(cp5Var);
+        } else {
+            cp5 cp5Var2 = new cp5(getParentActivity(), null, contact, true, this.resourceProvider);
+            x46 x46Var = this.f;
+            ArrayList arrayList = x46Var.c;
+            y46 y46Var = x46Var.f;
+            y46Var.I.add(cp5Var2);
+            y46Var.H.put(cp5Var2.getKey(), cp5Var2);
+            AnimatorSet animatorSet = x46Var.a;
+            if (animatorSet != null) {
+                animatorSet.setupEndValues();
+                x46Var.a.cancel();
+            }
+            x46Var.b = false;
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            x46Var.a = animatorSet2;
+            animatorSet2.addListener(new jo4((Object) x46Var, (byte) 15));
+            x46Var.a.setInterpolator(d93.h);
+            x46Var.a.setDuration(320L);
+            arrayList.clear();
+            arrayList.add(ObjectAnimator.ofFloat(cp5Var2, (Property<cp5, Float>) View.SCALE_X, 0.75f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(cp5Var2, (Property<cp5, Float>) View.SCALE_Y, 0.75f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(cp5Var2, (Property<cp5, Float>) View.ALPHA, 0.0f, 1.0f));
+            x46Var.addView(cp5Var2);
+            y46Var.e.post(new m46(x46Var, b));
+            cp5Var2.setOnClickListener(this);
+        }
+        this.b.e(!this.I.isEmpty(), true);
+        boolean z = cp5Var == null;
+        wk2 wk2Var = d66Var.e;
+        if (wk2Var != null) {
+            wk2Var.a(z, true);
+        }
+    }
+
+    public final void n0() {
+        ArrayList arrayList = this.I;
+        try {
+            StringBuilder sb = new StringBuilder();
+            int i = 0;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                yz2 contact = ((cp5) arrayList.get(i2)).getContact();
+                if (sb.length() != 0) {
+                    sb.append(';');
+                }
+                sb.append((String) contact.e.get(0));
+                if (i2 == 0 && arrayList.size() == 1) {
+                    i = contact.l;
+                }
+            }
+            Intent intent = new Intent("android.intent.action.SENDTO", Uri.parse("smsto:" + sb.toString()));
+            intent.putExtra("sms_body", b03.r(this.currentAccount).s(i));
+            getParentActivity().startActivityForResult(intent, 500);
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+        finishFragment();
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        d66 d66Var;
+        yz2 contact;
+        cp5 cp5Var = (cp5) view;
+        if (!cp5Var.H) {
+            cp5 cp5Var2 = this.J;
+            if (cp5Var2 != null) {
+                cp5Var2.a();
+            }
+            this.J = cp5Var;
+            cp5Var.b();
+            return;
+        }
+        this.J = null;
+        this.f.a(cp5Var);
+        this.b.e(!this.I.isEmpty(), true);
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            if ((childAt instanceof d66) && (contact = (d66Var = (d66) childAt).getContact()) != null) {
+                boolean containsKey = this.H.containsKey(contact.b);
+                wk2 wk2Var = d66Var.e;
+                if (wk2Var != null) {
+                    wk2Var.a(containsKey, true);
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        e38.f(this.currentAccount).b(this, e38.O);
+        e38.f(this.currentAccount).b(this, e38.N);
+        l0();
+        if (!mfe.h(this.currentAccount).L) {
+            b03.r(this.currentAccount).l();
+            mfe.h(this.currentAccount).L = true;
+            mfe.h(this.currentAccount).u(false);
+        }
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        e38.f(this.currentAccount).n(this, e38.O);
+        e38.f(this.currentAccount).n(this, e38.N);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.K = i2;
+        this.L = i4;
+        j0();
+        w46 w46Var = this.d;
+        if (w46Var != null) {
+            w46Var.setTranslationY(an.M(4.0f) + a.getCurrentActionBarHeight() + this.K);
+        }
+        qy4 qy4Var = this.b;
+        if (qy4Var != null) {
+            qy4Var.setTranslationY(-Math.max(this.L, this.M));
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            oo9 oo9Var = this.h;
+            if (oo9Var != null) {
+                oo9Var.F1();
+            }
+            if (this.f != null) {
+                for (int i = 0; i < this.f.getChildCount(); i++) {
+                    View childAt = this.f.getChildAt(i);
+                    if (childAt instanceof cp5) {
+                        childAt.invalidate();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override // t8f
+    public final void q(w9f w9fVar) {
+        this.M = w9fVar.a.f(8).d;
+        qy4 qy4Var = this.b;
+        if (qy4Var != null) {
+            qy4Var.setTranslationY(-Math.max(this.L, r2));
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    @Override // t8f
+    public final void V() {
+    }
+
+    @Override // t8f
+    public final void y() {
+    }
+
+    @Override // ag4
+    public final void e0(float f, int i) {
     }
 }

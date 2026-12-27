@@ -1,23 +1,14 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class dh6 extends r09 {
-    public final /* synthetic */ ph6 a0;
+public final class dh6 extends eh6 {
+    public final int g;
+    public final boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dh6(ph6 ph6Var, Context context, z6c z6cVar) {
-        super(z6cVar, context, true);
-        this.a0 = ph6Var;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.a0.Z1) {
-            return;
-        }
-        super.invalidate();
+    public dh6(int i, boolean z) {
+        super(-1, -1, -1, null, null);
+        this.g = i;
+        this.h = z;
     }
 }

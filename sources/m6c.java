@@ -1,97 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class m6c extends TextureView {
-    public static Boolean f;
-    public k6c a;
-    public final pp b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+public final class m6c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int date;
+    private int flags;
+    public String id;
+    public int last_usage_date;
+    public String name;
+    public long software_emoji_id;
 
-    public m6c(Context context, Runnable runnable) {
-        super(context);
-        this.b = new pp(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new r46(this, (byte) 5));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "passkey";
     }
 
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readString(z);
+        this.name = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.software_emoji_id = inputSerializedData.readInt64(z);
         }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            cn.g3(runnable);
-        } else {
-            runnable.run();
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.last_usage_date = inputSerializedData.readInt32(z);
         }
     }
 
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(cq7.g1().getBoolean("nothanos", false));
-            f = bool;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1738457409);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.name);
+        outputSerializedData.writeInt32(this.date);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.software_emoji_id);
         }
-        return bool == null || !bool.booleanValue();
-    }
-
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            l6c l6cVar = (l6c) arrayList.get(i2);
-            if (l6cVar.a == view) {
-                Runnable runnable = l6cVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    l6cVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (z) {
-            return;
-        }
-        k6c k6cVar = this.a;
-        ArrayList arrayList2 = k6cVar.a0;
-        if (k6cVar.b.get()) {
-            Handler handler = k6cVar.getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(5, view));
-                return;
-            }
-            while (i < arrayList2.size()) {
-                j6c j6cVar = (j6c) arrayList2.get(i);
-                if (j6cVar.a.contains(view)) {
-                    Runnable runnable2 = j6cVar.f;
-                    if (runnable2 != null) {
-                        b(runnable2);
-                        j6cVar.f = null;
-                    }
-                    arrayList2.remove(i);
-                    i--;
-                }
-                i++;
-            }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.last_usage_date);
         }
     }
 }

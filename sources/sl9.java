@@ -1,104 +1,145 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class sl9 {
-    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, rc2 rc2Var, Paint.FontMetricsInt fontMetricsInt) {
-        TLRPC.Document document = tL_availableReaction.activate_animation;
-        long j = document.id;
-        co e = e(document, Long.valueOf(j), fontMetricsInt);
-        linkedHashMap.put(Long.valueOf(j), e);
-        arrayList.add(Long.valueOf(j));
-        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
-        spannableString.setSpan(e, 0, spannableString.length(), 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        if (rc2Var != null) {
-            rc2Var.w(Long.valueOf(j), false);
+public final class sl9 extends vg0 {
+    public final /* synthetic */ byte K;
+    public final /* synthetic */ tl9 L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sl9(tl9 tl9Var, Context context, byte b) {
+        super(context);
+        this.K = b;
+        this.L = tl9Var;
+    }
+
+    @Override // vg0
+    public final ImageReceiver d() {
+        switch (this.K) {
+            case 0:
+                return new rl9(this, (byte) 0);
+            case 1:
+                return new rl9(this, (byte) 1);
+            default:
+                return super.d();
         }
     }
 
-    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
-        if (storyViews != null) {
-            int i = 0;
-            boolean z = false;
-            while (i < storyViews.reactions.size()) {
-                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
-                if (reaction != null && d(reactionCount.reaction, reaction)) {
-                    int i2 = reactionCount.count - 1;
-                    reactionCount.count = i2;
-                    if (i2 <= 0) {
-                        storyViews.reactions.remove(i);
-                        i--;
-                        i++;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.K) {
+            case 0:
+                tl9 tl9Var = this.L;
+                sl9 sl9Var = tl9Var.b;
+                super.dispatchDraw(canvas);
+                if (this.a.x() != null && !tl9Var.I) {
+                    this.a.x().start();
+                }
+                if (tl9Var.s && !tl9Var.w && this.a.x() != null && this.a.x().w() && sl9Var.a.x() != null && sl9Var.a.x().q()) {
+                    tl9Var.w = true;
+                    sl9Var.a.x().J(0, false, true);
+                    sl9Var.setVisibility(0);
+                    Runnable runnable = tl9Var.T.T0;
+                    if (runnable != null) {
+                        runnable.run();
                     }
+                    an.h3(new d99(this, (byte) 15));
                 }
-                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
-                    reactionCount.count++;
-                    z = true;
+                invalidate();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.K;
+        tl9 tl9Var = this.L;
+        switch (b) {
+            case 0:
+                vl9 vl9Var = tl9Var.T;
+                if (!tu5.c(this, vl9Var)) {
+                    super.invalidate();
+                    vl9Var.invalidate();
+                    break;
                 }
-                i++;
-            }
-            if (z) {
-                return;
-            }
-            TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
-            tL_reactionCount.count = 1;
-            tL_reactionCount.reaction = reaction2;
-            storyViews.reactions.add(tL_reactionCount);
+                break;
+            case 1:
+                if (!tu5.c(this)) {
+                    super.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                tl9Var.T.invalidate();
+                break;
         }
     }
 
-    public static boolean c(TLRPC.Reaction reaction, pl9 pl9Var) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && pl9Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, pl9Var.f)) {
-            return true;
+    @Override // vg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.K) {
+            case 1:
+                this.L.a();
+                super.onDraw(canvas);
+                break;
+            case 2:
+                pn pnVar = this.e;
+                ImageReceiver imageReceiver = pnVar != null ? pnVar.k : this.a;
+                if (imageReceiver != null && imageReceiver.x() != null) {
+                    imageReceiver.x().start();
+                }
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji)) {
-            return false;
-        }
-        long j = pl9Var.g;
-        return j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j;
     }
 
-    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
-            return true;
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.K) {
+            case 0:
+                if (!tu5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            case 1:
+                if (!tu5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
         }
-        return (reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id;
     }
 
-    public static co e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
-        co coVar;
-        if (document != null) {
-            coVar = new co(document.id, 1.0f, fontMetricsInt);
-            coVar.document = document;
-        } else {
-            coVar = new co(l.longValue(), 1.0f, fontMetricsInt);
+    @Override // android.view.View
+    public final void invalidate(Rect rect) {
+        switch (this.K) {
+            case 0:
+                vl9 vl9Var = this.L.T;
+                if (!tu5.c(this, vl9Var)) {
+                    super.invalidate(rect);
+                    vl9Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(rect);
+                break;
         }
-        coVar.cacheType = rn.f();
-        return coVar;
-    }
-
-    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
-        e R = LaunchActivity.R();
-        if (R == null || tL_premium_boostsStatus == null) {
-            return;
-        }
-        ph6 ph6Var = new ph6(21, yuc.w0, R.getResourceProvider(), R.getContext(), R);
-        ph6Var.L2 = i;
-        ph6Var.m1(tL_premium_boostsStatus, true);
-        ph6Var.o1(j);
-        ph6Var.K2 = new rl9(R, j);
-        ph6Var.show();
     }
 }

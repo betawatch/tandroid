@@ -1,36 +1,44 @@
 // default package
 
-import android.R;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class lg0 {
-    public static ExecutorService a;
-    public static final int[] b = {R.attr.name, R.attr.tint, R.attr.height, R.attr.width, R.attr.alpha, R.attr.autoMirrored, R.attr.tintMode, R.attr.viewportWidth, R.attr.viewportHeight};
-    public static final int[] c = {R.attr.name, R.attr.pivotX, R.attr.pivotY, R.attr.scaleX, R.attr.scaleY, R.attr.rotation, R.attr.translateX, R.attr.translateY};
-    public static final int[] d = {R.attr.name, R.attr.fillColor, R.attr.pathData, R.attr.strokeColor, R.attr.strokeWidth, R.attr.trimPathStart, R.attr.trimPathEnd, R.attr.trimPathOffset, R.attr.strokeLineCap, R.attr.strokeLineJoin, R.attr.strokeMiterLimit, R.attr.strokeAlpha, R.attr.fillAlpha, R.attr.fillType};
-    public static final int[] e = {R.attr.name, R.attr.pathData, R.attr.fillType};
-    public static final int[] f = {R.attr.drawable};
-    public static final int[] g = {R.attr.name, R.attr.animation};
-    public static final int[] h = {R.attr.interpolator, R.attr.duration, R.attr.startOffset, R.attr.repeatCount, R.attr.repeatMode, R.attr.valueFrom, R.attr.valueTo, R.attr.valueType};
-    public static final int[] i = {R.attr.ordering};
-    public static final int[] j = {R.attr.valueFrom, R.attr.valueTo, R.attr.valueType, R.attr.propertyName};
-    public static final int[] k = {R.attr.value, R.attr.interpolator, R.attr.valueType, R.attr.fraction};
-    public static final int[] l = {R.attr.propertyName, R.attr.pathData, R.attr.propertyXName, R.attr.propertyYName};
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lg0 implements og0 {
+    public final /* synthetic */ pg0 a;
+    public final /* synthetic */ k0g[] b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ z36[] d;
 
-    public static synchronized Executor a() {
-        ExecutorService executorService;
-        synchronized (lg0.class) {
-            executorService = a;
-            if (executorService == null) {
-                String str = swc.a;
-                executorService = Executors.newSingleThreadExecutor(new iw2("ExoPlayer:BackgroundExecutor", (byte) 1));
-                a = executorService;
+    public /* synthetic */ lg0(pg0 pg0Var, k0g[] k0gVarArr, Runnable[] runnableArr, z36[] z36VarArr) {
+        this.a = pg0Var;
+        this.b = k0gVarArr;
+        this.c = runnableArr;
+        this.d = z36VarArr;
+    }
+
+    @Override // og0
+    public final void dispose() {
+        pg0 pg0Var = this.a;
+        k0g[] k0gVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        z36[] z36VarArr = this.d;
+        k0gVarArr[0] = null;
+        if (pg0Var.e.contains(runnableArr)) {
+            jv3 jv3Var = Utilities.e;
+            jv3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                jv3Var.a(runnable);
+            }
+            pg0Var.e.remove(runnableArr);
+        }
+        for (z36 z36Var : z36VarArr) {
+            Bitmap bitmap = (Bitmap) pg0Var.b.remove(z36Var);
+            pg0Var.c.remove(z36Var);
+            if (bitmap != null) {
+                bitmap.recycle();
             }
         }
-        return executorService;
     }
 }

@@ -1,104 +1,49 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class so5 implements View.OnKeyListener {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ e c;
+public final class so5 extends hmb {
+    public final /* synthetic */ byte O;
 
-    public /* synthetic */ so5(e eVar, byte b) {
-        this.a = b;
-        this.c = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ so5(Context context, View view, int i, krd krdVar, byte b) {
+        super(context, view, i, krdVar);
+        this.O = b;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        e eVar = this.c;
-        switch (b) {
+    @Override // hmb, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.O) {
             case 0:
-                ap5 ap5Var = (ap5) eVar;
-                if (i == 67) {
-                    if (keyEvent.getAction() != 0) {
-                        if (keyEvent.getAction() == 1 && this.b && !ap5Var.e0.isEmpty()) {
-                            ap5Var.h.c((hp5) y50.g(1, ap5Var.e0));
-                            ap5Var.F0();
-                            ap5Var.t0();
-                            break;
-                        }
-                    } else {
-                        this.b = ap5Var.f.r.length() == 0;
-                    }
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().v0(false);
+                break;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().v0(false);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // hmb, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.O) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    break;
                 }
                 break;
             default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                ArrayList arrayList = usersSelectActivity.T;
-                if (i == 67) {
-                    if (keyEvent.getAction() != 0) {
-                        if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
-                            hp5 hp5Var = (hp5) y50.g(1, arrayList);
-                            usersSelectActivity.b.b(hp5Var);
-                            if (usersSelectActivity.y == 2) {
-                                if (hp5Var.getUid() == -9223372036854775800L) {
-                                    usersSelectActivity.O &= -2;
-                                } else if (hp5Var.getUid() == -9223372036854775799L) {
-                                    usersSelectActivity.O &= -3;
-                                } else if (hp5Var.getUid() == Long.MIN_VALUE) {
-                                    usersSelectActivity.O &= -5;
-                                } else if (hp5Var.getUid() == -9223372036854775807L) {
-                                    usersSelectActivity.O &= -9;
-                                }
-                            } else if (hp5Var.getUid() == Long.MIN_VALUE) {
-                                int i2 = usersSelectActivity.O;
-                                int i3 = cq7.A5;
-                                usersSelectActivity.O = i2 & (-2);
-                            } else if (hp5Var.getUid() == -9223372036854775807L) {
-                                int i4 = usersSelectActivity.O;
-                                int i5 = cq7.A5;
-                                usersSelectActivity.O = i4 & (-3);
-                            } else if (hp5Var.getUid() == -9223372036854775806L) {
-                                int i6 = usersSelectActivity.O;
-                                int i7 = cq7.A5;
-                                usersSelectActivity.O = i6 & (-5);
-                            } else if (hp5Var.getUid() == -9223372036854775805L) {
-                                int i8 = usersSelectActivity.O;
-                                int i9 = cq7.A5;
-                                usersSelectActivity.O = i8 & (-9);
-                            } else if (hp5Var.getUid() == -9223372036854775804L) {
-                                int i10 = usersSelectActivity.O;
-                                int i11 = cq7.A5;
-                                usersSelectActivity.O = i10 & (-17);
-                            } else if (hp5Var.getUid() == -9223372036854775803L) {
-                                int i12 = usersSelectActivity.O;
-                                int i13 = cq7.A5;
-                                usersSelectActivity.O = i12 & (-33);
-                            } else if (hp5Var.getUid() == -9223372036854775802L) {
-                                int i14 = usersSelectActivity.O;
-                                int i15 = cq7.A5;
-                                usersSelectActivity.O = i14 & (-65);
-                            } else if (hp5Var.getUid() == -9223372036854775801L) {
-                                int i16 = usersSelectActivity.O;
-                                int i17 = cq7.A5;
-                                usersSelectActivity.O = i16 & (-129);
-                            }
-                            usersSelectActivity.k0();
-                            usersSelectActivity.h0();
-                            break;
-                        }
-                    } else {
-                        this.b = usersSelectActivity.c.length() == 0;
-                    }
-                }
+                super.setVisibility(i);
                 break;
         }
-        return true;
     }
 }

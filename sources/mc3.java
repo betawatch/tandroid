@@ -1,49 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mc3 implements tm0 {
-    public static final oyb e = wmf.a(new f70((byte) 1));
-    public final hu7 a;
-    public final la7 b;
-    public final BitmapFactory.Options c;
-    public final int d;
+public final class mc3 extends q13 {
+    public ira a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ ira c;
+    public int d;
 
-    public mc3(l7g l7gVar) {
-        this.b = new la7((Context) l7gVar.b, (byte) 20);
-        hu7 hu7Var = (hu7) l7gVar.c;
-        if (hu7Var == null) {
-            hu7Var = (hu7) e.get();
-            hu7Var.getClass();
-        }
-        this.a = hu7Var;
-        this.c = (BitmapFactory.Options) l7gVar.d;
-        this.d = l7gVar.a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mc3(ira iraVar, q13 q13Var) {
+        super(q13Var);
+        this.c = iraVar;
     }
 
-    @Override // tm0
-    public final bl6 J(l67 l67Var) {
-        byte[] bArr = l67Var.k;
-        if (bArr != null) {
-            return Y(bArr);
-        }
-        Uri uri = l67Var.n;
-        if (uri != null) {
-            return a(uri);
-        }
-        return null;
-    }
-
-    @Override // tm0
-    public final bl6 Y(byte[] bArr) {
-        return this.a.a(new lc3(this, bArr, (byte) 0));
-    }
-
-    public final bl6 a(Uri uri) {
-        return this.a.a(new lc3(this, uri, (byte) 1));
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.h(this);
     }
 }

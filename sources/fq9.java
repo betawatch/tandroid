@@ -1,54 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fq9 extends h16 {
-    public static final fq9 n;
-    public final transient h68 e;
-    public final transient int f;
-    public transient g16 h;
+public final class fq9 extends c4 {
+    public static final Parcelable.Creator<fq9> CREATOR = new oa7((byte) 14);
 
-    static {
-        h68 h68Var = new h68();
-        h68Var.d(3);
-        n = new fq9(h68Var);
-    }
-
-    public fq9(h68 h68Var) {
-        this.e = h68Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = h68Var.c;
-            if (i >= i2) {
-                this.f = hdf.e(j);
-                return;
-            } else {
-                tjf.j(i, i2);
-                j += h68Var.b[i];
-                i++;
-            }
-        }
-    }
-
-    @Override // s06
-    public final boolean m() {
-        throw null;
-    }
-
-    @Override // h16
-    public final j16 o() {
-        g16 g16Var = this.h;
-        if (g16Var != null) {
-            return g16Var;
-        }
-        g16 g16Var2 = new g16(this, (byte) 1);
-        this.h = g16Var2;
-        return g16Var2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final int size() {
-        return this.f;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        g6h.s(parcel, g6h.r(parcel, 20293));
     }
 }

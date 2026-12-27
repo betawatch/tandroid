@@ -1,37 +1,32 @@
 // default package
 
-import android.util.Log;
-
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class bzd extends sxd {
-    public final /* synthetic */ byte i;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bzd(xg8 xg8Var, String str, Object obj, byte b) {
-        super(xg8Var, str, obj);
-        this.i = b;
+public enum bzd extends u0e {
+    public bzd() {
+        super("ScriptDataDoubleEscapedDash", 29);
     }
 
-    @Override // sxd
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (t8g.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (t8g.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        zyd zydVar = u0e.V;
+        if (d == 0) {
+            eydVar.m(this);
+            eydVar.f((char) 65533);
+            eydVar.c = zydVar;
+        } else if (d == '-') {
+            eydVar.f(d);
+            eydVar.c = u0e.X;
+        } else if (d == '<') {
+            eydVar.f(d);
+            eydVar.c = u0e.Y;
+        } else if (d != 65535) {
+            eydVar.f(d);
+            eydVar.c = zydVar;
+        } else {
+            eydVar.l(this);
+            eydVar.c = u0e.a;
         }
     }
 }

@@ -1,6 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class hxe extends pqd {
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class hxe extends FrameLayout implements hrd {
+    public final krd a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
+
+    public hxe(Context context, krd krdVar) {
+        super(context);
+        this.a = krdVar;
+        setPadding(an.M(36.0f), an.M(8.0f), an.M(36.0f), an.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, tzg.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tzg.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        sw2.t(textView, 1, 14.0f);
+        TextView l = de9.l(linearLayout, textView, tzg.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = l;
+        l.setTextSize(1, 14.0f);
+        linearLayout.addView(l, tzg.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
+    }
+
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.A6));
+        hashSet.add(Integer.valueOf(ord.t6));
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        int i = ord.A6;
+        krd krdVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(ord.u0(i, krdVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(ord.u0(i, krdVar));
+        this.d.setTextColor(ord.u0(ord.t6, krdVar));
+    }
 }

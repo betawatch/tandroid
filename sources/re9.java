@@ -1,52 +1,158 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class re9 extends c4 {
-    public static final Parcelable.Creator<re9> CREATOR = new jwd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class re9 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public final Paint c;
+    public final RectF d;
+    public int e;
+    public long f;
+    public float g;
+    public boolean h;
+    public boolean i;
 
-    public re9(String str, String str2, String str3) {
-        rjf.h(str);
-        this.a = str;
-        rjf.h(str2);
-        this.b = str2;
-        this.c = str3;
+    public re9(Context context) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RectF();
+        this.e = 0;
+        this.a = w50.e(context, R.drawable.outline_shield_plain_24);
+        this.b = w50.e(context, R.drawable.outline_shield_check);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.f = SystemClock.elapsedRealtime();
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof re9)) {
-            return false;
+    public final void a(Drawable drawable) {
+        Rect bounds = getBounds();
+        drawable.setBounds(xr1.z(2, bounds.centerX(), drawable), xr1.y(2, bounds.centerY(), drawable), xr1.w(2, bounds.centerX(), drawable), xr1.j(2, bounds.centerY(), drawable));
+    }
+
+    public final void b(boolean z, boolean z2, boolean z3) {
+        this.i = z;
+        this.h = z2;
+        this.f = SystemClock.elapsedRealtime();
+        if (!z3) {
+            this.g = this.h ? 1.0f : 0.0f;
         }
-        re9 re9Var = (re9) obj;
-        return lif.a(this.a, re9Var.a) && lif.a(this.b, re9Var.b) && lif.a(this.c, re9Var.c);
+        invalidateSelf();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    /* JADX WARN: Removed duplicated region for block: B:14:0x00a3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00b6  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.f;
+        this.f = elapsedRealtime;
+        boolean z2 = this.i;
+        Drawable drawable = this.a;
+        if (!z2) {
+            a(drawable);
+            drawable.draw(canvas);
+        } else if (!this.h || this.g != 1.0f) {
+            a(drawable);
+            drawable.draw(canvas);
+            int i = (int) ((1.0f - this.g) * 255.0f);
+            Paint paint = this.c;
+            paint.setAlpha(i);
+            this.e += (int) ((360 * j) / 1000.0f);
+            int width = getBounds().width();
+            int height = getBounds().height();
+            int M = an.M(4.0f);
+            RectF rectF = this.d;
+            rectF.set((width / 2) - M, (height / 2) - M, r0 + M + M, r4 + M + M);
+            canvas2 = canvas;
+            canvas2.drawArc(rectF, this.e - 90, 90.0f, false, paint);
+            invalidateSelf();
+            if (this.i && (this.h || this.g != 0.0f)) {
+                int i2 = (int) (this.g * 255.0f);
+                Drawable drawable2 = this.b;
+                drawable2.setAlpha(i2);
+                a(drawable2);
+                drawable2.draw(canvas2);
+            }
+            z = this.h;
+            float f = this.g;
+            if (z) {
+                if (f != 0.0f) {
+                    float f2 = f - (j / 300.0f);
+                    this.g = f2;
+                    if (f2 < 0.0f) {
+                        this.g = 0.0f;
+                    }
+                    invalidateSelf();
+                    return;
+                }
+                return;
+            }
+            if (f != 1.0f) {
+                float f3 = (j / 300.0f) + f;
+                this.g = f3;
+                if (f3 > 1.0f) {
+                    this.g = 1.0f;
+                }
+                invalidateSelf();
+                return;
+            }
+            return;
+        }
+        canvas2 = canvas;
+        if (this.i) {
+            int i22 = (int) (this.g * 255.0f);
+            Drawable drawable22 = this.b;
+            drawable22.setAlpha(i22);
+            a(drawable22);
+            drawable22.draw(canvas2);
+        }
+        z = this.h;
+        float f4 = this.g;
+        if (z) {
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return y50.k(sb, this.c, "'}");
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.l(parcel, 4, this.c);
-        nlf.s(parcel, r);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

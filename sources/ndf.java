@@ -1,41 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class ndf {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        int[] iArr = new int[ugf.values().length];
-        b = iArr;
-        try {
-            iArr[ugf.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            b[ugf.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            ugf ugfVar = ugf.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[k09.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ndf extends c4 {
+    public static final Parcelable.Creator<ndf> CREATOR = new bdf((byte) 4);
+    public final int a;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final boolean e;
+
+    public ndf(int i, int i2, long j, String str, boolean z) {
+        this.a = i;
+        this.b = str;
+        this.c = j;
+        this.d = i2;
+        this.e = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.l(parcel, 2, this.b);
+        g6h.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        g6h.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        g6h.s(parcel, r);
     }
 }

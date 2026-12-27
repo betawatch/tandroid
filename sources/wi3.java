@@ -1,379 +1,192 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class wi3 extends LinearLayout implements w6c {
-    public int H;
-    public final t7c a;
-    public bi6 b;
-    public final yi2 c;
-    public final vi9 d;
-    public final w3c e;
-    public final w3c f;
-    public int h;
-    public final byte n;
-    public byte r;
-    public Boolean s;
-    public c7c w;
-    public boolean x;
-    public k3a y;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class wi3 extends e6e {
+    public static final wi3 F0 = new wi3(new vi3());
+    public static final String G0;
+    public static final String H0;
+    public static final String I0;
+    public static final String J0;
+    public static final String K0;
+    public static final String L0;
+    public static final String M0;
+    public static final String N0;
+    public static final String O0;
+    public static final String P0;
+    public static final String Q0;
+    public static final String R0;
+    public static final String S0;
+    public static final String T0;
+    public static final String U0;
+    public static final String V0;
+    public static final String W0;
+    public static final String X0;
+    public static final String Y0;
+    public final boolean A0;
+    public final boolean B0;
+    public final boolean C0;
+    public final SparseArray D0;
+    public final SparseBooleanArray E0;
+    public final boolean w0;
+    public final boolean x0;
+    public final boolean y0;
+    public final boolean z0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wi3(Context context, e eVar, int i) {
-        super(context);
-        bi6 bi6Var;
-        z6c z6cVar = null;
-        this.b = null;
-        this.h = -1;
-        this.s = null;
-        this.n = i;
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, eff.c(-2.0f, -1));
-        yi2 yi2Var = new yi2(eVar.getCurrentAccount(), 0L, null, (i == 0 || i == -1) ? 0 : 1);
-        this.c = yi2Var;
-        t7c t7cVar = new t7c(getContext(), z6cVar, (byte) 5);
-        this.a = t7cVar;
-        t7cVar.setAdapter(yi2Var);
-        t7cVar.setSelectorDrawableColor(0);
-        t7cVar.setClipChildren(false);
-        t7cVar.setClipToPadding(false);
-        t7cVar.setHasFixedSize(true);
-        t7cVar.setItemAnimator(null);
-        t7cVar.setNestedScrollingEnabled(false);
-        b();
-        t7cVar.setFocusable(false);
-        t7cVar.setPadding(cn.M(12.0f), 0, cn.M(12.0f), 0);
-        t7cVar.setOnItemClickListener(new k0(this, eVar, (byte) 11));
-        nt4 nt4Var = new nt4(getContext(), null);
-        nt4Var.setViewType(14);
-        nt4Var.setVisibility(0);
-        if (i == 0 || i == -1) {
-            frameLayout.addView(nt4Var, eff.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(t7cVar, eff.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-        } else {
-            frameLayout.addView(nt4Var, eff.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(t7cVar, eff.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-        }
-        t7cVar.setEmptyView(nt4Var);
-        t7cVar.a2 = true;
-        t7cVar.b2 = false;
-        if (i == 0) {
-            vi9 vi9Var = new vi9(R.raw.sun_outline, cn.M(28.0f), cn.M(28.0f), true, null);
-            this.d = vi9Var;
-            vi9Var.h = true;
-            vi9Var.d0 = true;
-            vi9Var.j();
-            w3c w3cVar = new w3c(context);
-            this.e = w3cVar;
-            int i2 = d7c.c6;
-            k3a d0 = d7c.d0(d7c.v0(null, i2, false), 2, -1);
-            b8c M = f8c.M(i2);
-            w3cVar.setBackground(d0);
-            f8c.j(w3cVar, d0, null, M, null);
-            addView(w3cVar, eff.c(-2.0f, -1));
-            w3c w3cVar2 = new w3c(context);
-            this.f = w3cVar2;
-            w3cVar2.o(R.drawable.msg_colors, uo6.M0(2131745047, null), false);
-            addView(w3cVar2, eff.c(-2.0f, -1));
-            w3cVar.setOnClickListener(new ui3(this, eVar, r9));
-            vi9Var.h = true;
-            w3cVar2.setOnClickListener(new x91(eVar, (byte) 29));
-            if (d7c.j1()) {
-                w3cVar.p(uo6.M0(2131745022, null), vi9Var, true);
-                w3cVar.y += 2;
-            } else {
-                vi9Var.I(vi9Var.e[0] - 1);
-                w3cVar.p(uo6.M0(2131745023, null), vi9Var, true);
-                w3cVar.y += 2;
-            }
-        }
-        if (!i57.e0(eVar.getCurrentAccount()).E0.isEmpty()) {
-            ArrayList arrayList = new ArrayList(i57.e0(eVar.getCurrentAccount()).E0);
-            if (i == 0) {
-                f64 f64Var = new f64(eVar.getCurrentAccount());
-                f64Var.e = "🎨";
-                f64Var.c = k8c.d("🎨");
-                f64Var.d = TLRPC.ChatTheme.ofEmoticon(f64Var.e);
-                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                String string = sharedPreferences.getString("lastDayCustomTheme", null);
-                int i3 = sharedPreferences.getInt("lastDayCustomThemeAccentId", -1);
-                int i4 = 99;
-                String str = "Blue";
-                if (string == null || d7c.Q0(string) == null) {
-                    string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    c7c Q0 = d7c.Q0(string);
-                    if (Q0 == null) {
-                        i3 = 99;
-                        string = "Blue";
-                    } else {
-                        i3 = Q0.c0;
-                    }
-                    sharedPreferences.edit().putString("lastDayCustomTheme", string).apply();
-                } else if (i3 == -1) {
-                    i3 = d7c.Q0(string).j0;
-                }
-                if (i3 != -1) {
-                    str = string;
-                    i4 = i3;
-                }
-                String string2 = sharedPreferences.getString("lastDarkCustomTheme", null);
-                int i5 = sharedPreferences.getInt("lastDarkCustomThemeAccentId", -1);
-                String str2 = "Dark Blue";
-                if (string2 == null || d7c.Q0(string2) == null) {
-                    string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    c7c Q02 = d7c.Q0(string2);
-                    if (Q02 == null) {
-                        i5 = 0;
-                        string2 = "Dark Blue";
-                    } else {
-                        i5 = Q02.c0;
-                    }
-                    sharedPreferences.edit().putString("lastDarkCustomTheme", string2).apply();
-                } else if (i5 == -1) {
-                    i5 = d7c.Q0(str).j0;
-                }
-                if (i5 == -1) {
-                    i5 = 0;
-                } else {
-                    str2 = string2;
-                }
-                e64 e64Var = new e64();
-                e64Var.a = d7c.Q0(str);
-                e64Var.e = i4;
-                f64Var.f.add(e64Var);
-                f64Var.f.add(null);
-                e64 e64Var2 = new e64();
-                e64Var2.a = d7c.Q0(str2);
-                e64Var2.e = i5;
-                f64Var.f.add(e64Var2);
-                f64Var.f.add(null);
-                f64Var.n(eVar.getCurrentAccount());
-                zi2 zi2Var = new zi2(f64Var);
-                zi2Var.c = d7c.j1() ? (byte) 0 : (byte) 2;
-                arrayList.add(zi2Var);
-            }
-            yi2Var.d = arrayList;
-            yi2Var.f();
-        }
-        a();
-        c();
-        updateColors();
-        int i6 = this.h;
-        if (i6 < 0 || (bi6Var = this.b) == null) {
-            return;
-        }
-        bi6Var.g1(i6, cn.M(16.0f));
+    static {
+        String str = ghe.a;
+        G0 = "rs";
+        H0 = "rt";
+        I0 = "ru";
+        J0 = "rv";
+        K0 = "rw";
+        L0 = "rx";
+        M0 = "ry";
+        N0 = "rz";
+        O0 = "s0";
+        P0 = "s1";
+        Q0 = "s2";
+        R0 = "s3";
+        S0 = "s4";
+        T0 = "s5";
+        U0 = "s6";
+        V0 = "s7";
+        W0 = "s8";
+        X0 = "s9";
+        Y0 = "sa";
     }
 
-    public final void a() {
-        ArrayList arrayList;
-        byte b;
-        byte b2;
-        this.w = d7c.I;
-        this.x = d7c.j1();
-        byte b3 = this.n;
-        if (b3 == 0 || b3 == -1) {
-            this.r = d7c.j1() ? (byte) 0 : (byte) 2;
-        } else if (d7c.I.k().equals("Blue")) {
-            this.r = (byte) 0;
-        } else if (d7c.I.k().equals("Day")) {
-            this.r = (byte) 1;
-        } else if (d7c.I.k().equals("Night")) {
-            this.r = (byte) 2;
-        } else if (d7c.I.k().equals("Dark Blue")) {
-            this.r = (byte) 3;
-        } else {
-            if (d7c.j1() && ((b2 = this.r) == 2 || b2 == 3)) {
-                this.r = (byte) 0;
-            }
-            if (!d7c.j1() && ((b = this.r) == 0 || b == 1)) {
-                this.r = (byte) 2;
-            }
-        }
-        yi2 yi2Var = this.c;
-        if (yi2Var.d != null) {
-            int i = 0;
-            while (true) {
-                int size = yi2Var.d.size();
-                arrayList = yi2Var.d;
-                if (i >= size) {
-                    break;
-                }
-                ((zi2) arrayList.get(i)).c = this.r;
-                i++;
-            }
-            yi2Var.m(0, arrayList.size());
-        }
-        c();
+    public wi3(vi3 vi3Var) {
+        super(vi3Var);
+        this.w0 = vi3Var.J;
+        this.x0 = vi3Var.K;
+        this.y0 = vi3Var.L;
+        this.z0 = vi3Var.M;
+        this.A0 = vi3Var.N;
+        this.B0 = vi3Var.O;
+        this.C0 = vi3Var.P;
+        this.D0 = vi3Var.Q;
+        this.E0 = vi3Var.R;
     }
 
-    public final void b() {
-        Point point = cn.q;
-        boolean z = point.y > point.x;
-        Boolean bool = this.s;
-        if (bool == null || bool.booleanValue() != z) {
-            t7c t7cVar = this.a;
-            byte b = this.n;
-            if (b != 0 && b != -1) {
-                int i = z ? 3 : 9;
-                bi6 bi6Var = this.b;
-                if (bi6Var instanceof wh5) {
-                    ((wh5) bi6Var).x1(i);
-                } else {
-                    t7cVar.setHasFixedSize(false);
-                    getContext();
-                    wh5 wh5Var = new wh5(i);
-                    wh5Var.O = new vi3((byte) 0);
-                    this.b = wh5Var;
-                    t7cVar.setLayoutManager(wh5Var);
-                }
-            } else if (this.b == null) {
-                getContext();
-                bi6 bi6Var2 = new bi6(0, false);
-                this.b = bi6Var2;
-                t7cVar.setLayoutManager(bi6Var2);
-            }
-            this.s = Boolean.valueOf(z);
-        }
+    @Override // e6e
+    public final d6e a() {
+        return new vi3(this);
     }
 
-    public final void c() {
-        yi2 yi2Var = this.c;
-        if (yi2Var.d == null) {
-            return;
-        }
-        this.h = -1;
+    @Override // e6e
+    public final Bundle c() {
+        Bundle c = super.c();
+        c.putBoolean(G0, this.w0);
+        c.putBoolean(H0, false);
+        c.putBoolean(I0, this.x0);
+        c.putBoolean(U0, false);
+        c.putBoolean(J0, this.y0);
+        c.putBoolean(K0, false);
+        c.putBoolean(L0, false);
+        c.putBoolean(M0, false);
+        c.putBoolean(V0, false);
+        c.putBoolean(Y0, this.z0);
+        c.putBoolean(W0, this.A0);
+        c.putBoolean(N0, this.B0);
+        c.putBoolean(O0, false);
+        c.putBoolean(P0, this.C0);
+        c.putBoolean(X0, false);
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        SparseArray sparseArray = new SparseArray();
         int i = 0;
         while (true) {
-            if (i >= yi2Var.d.size()) {
-                break;
+            SparseArray sparseArray2 = this.D0;
+            if (i >= sparseArray2.size()) {
+                SparseBooleanArray sparseBooleanArray = this.E0;
+                int[] iArr = new int[sparseBooleanArray.size()];
+                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+                    iArr[i2] = sparseBooleanArray.keyAt(i2);
+                }
+                c.putIntArray(T0, iArr);
+                return c;
             }
-            TLRPC.TL_theme tL_theme = ((e64) ((zi2) yi2Var.d.get(i)).a.f.get(this.r)).b;
-            c7c j = ((zi2) yi2Var.d.get(i)).a.j(this.r);
-            if (tL_theme != null) {
-                if (d7c.I.a.equals(d7c.p0(tL_theme.settings.get(((e64) ((zi2) yi2Var.d.get(i)).a.f.get(this.r)).d)))) {
-                    LongSparseArray longSparseArray = d7c.I.g0;
-                    if (longSparseArray != null) {
-                        b7c b7cVar = (b7c) longSparseArray.get(tL_theme.id);
-                        if (b7cVar != null && b7cVar.a == d7c.I.c0) {
-                            this.h = i;
-                            break;
+            int keyAt = sparseArray2.keyAt(i);
+            for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
+                if (entry.getValue() != null) {
+                    zwd.f();
+                    return null;
+                }
+                arrayList2.add((w5e) entry.getKey());
+                arrayList.add(Integer.valueOf(keyAt));
+            }
+            c.putIntArray(Q0, wxg.f(arrayList));
+            c.putParcelableArrayList(R0, y51.e(arrayList2, new j61((byte) 5)));
+            SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
+            if (sparseArray.size() > 0) {
+                sparseArray.keyAt(0);
+                sw2.u(sparseArray.valueAt(0));
+                throw null;
+            }
+            c.putSparseParcelableArray(S0, sparseArray3);
+            i++;
+        }
+    }
+
+    @Override // e6e
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wi3.class == obj.getClass()) {
+            wi3 wi3Var = (wi3) obj;
+            if (super.equals(wi3Var) && this.w0 == wi3Var.w0 && this.x0 == wi3Var.x0 && this.y0 == wi3Var.y0 && this.z0 == wi3Var.z0 && this.A0 == wi3Var.A0 && this.B0 == wi3Var.B0 && this.C0 == wi3Var.C0) {
+                SparseBooleanArray sparseBooleanArray = wi3Var.E0;
+                SparseBooleanArray sparseBooleanArray2 = this.E0;
+                int size = sparseBooleanArray2.size();
+                if (sparseBooleanArray.size() == size) {
+                    int i = 0;
+                    while (true) {
+                        if (i >= size) {
+                            SparseArray sparseArray = wi3Var.D0;
+                            SparseArray sparseArray2 = this.D0;
+                            int size2 = sparseArray2.size();
+                            if (sparseArray.size() == size2) {
+                                for (int i2 = 0; i2 < size2; i2++) {
+                                    int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
+                                    if (indexOfKey >= 0) {
+                                        Map map = (Map) sparseArray2.valueAt(i2);
+                                        Map map2 = (Map) sparseArray.valueAt(indexOfKey);
+                                        if (map2.size() == map.size()) {
+                                            for (Map.Entry entry : map.entrySet()) {
+                                                w5e w5eVar = (w5e) entry.getKey();
+                                                if (map2.containsKey(w5eVar) && Objects.equals(entry.getValue(), map2.get(w5eVar))) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                return true;
+                            }
+                        } else {
+                            if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
+                                break;
+                            }
+                            i++;
                         }
-                    } else {
-                        this.h = i;
-                        break;
                     }
-                } else {
-                    continue;
                 }
-                i++;
-            } else {
-                if (j != null) {
-                    if (d7c.I.a.equals(j.k())) {
-                        if (((e64) ((zi2) yi2Var.d.get(i)).a.f.get(this.r)).e == d7c.I.c0) {
-                            this.h = i;
-                            break;
-                        }
-                    } else {
-                        continue;
-                    }
-                } else {
-                    continue;
-                }
-                i++;
             }
         }
-        if (this.h == -1 && this.n != 3) {
-            this.h = yi2Var.d.size() - 1;
-        }
-        int i2 = 0;
-        while (i2 < yi2Var.d.size()) {
-            ((zi2) yi2Var.d.get(i2)).d = i2 == this.h;
-            i2++;
-        }
-        yi2Var.E(this.h);
+        return false;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        b();
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        super.setBackgroundColor(i);
-        updateColors();
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        c7c c7cVar;
-        vi9 vi9Var;
-        if (this.c != null && (c7cVar = this.w) != null && (c7cVar != d7c.I || this.x != d7c.j1())) {
-            a();
-            if (this.e != null && (vi9Var = this.d) != null) {
-                if (!vi9Var.m0) {
-                    this.d.I(d7c.j1() ? 0 : this.d.e[0] - 1);
-                }
-                this.e.p(uo6.M0(d7c.j1() ? 2131745022 : 2131745023, null), this.d, true);
-                this.e.y += 2;
-            }
-        }
-        byte b = this.n;
-        if (b == 0 || b == -1) {
-            vi9 vi9Var2 = this.d;
-            if (vi9Var2 != null) {
-                vi9Var2.setColorFilter(new PorterDuffColorFilter(d7c.v0(null, d7c.k6, false), PorterDuff.Mode.SRC_IN));
-            }
-            w3c w3cVar = this.e;
-            if (w3cVar != null) {
-                d7c.G1(w3cVar.getBackground(), d7c.v0(null, d7c.c6, false), true);
-                this.e.g(-1, d7c.k6);
-            }
-            if (this.f != null) {
-                int v0 = d7c.v0(null, d7c.X5, false);
-                int v02 = d7c.v0(null, d7c.c6, false);
-                k3a k3aVar = this.y;
-                if (k09.B(k3aVar) && this.f.getBackground() == k3aVar && k3aVar.getNumberOfLayers() > 0 && (k3aVar.getDrawable(0) instanceof ColorDrawable)) {
-                    ((ColorDrawable) k3aVar.getDrawable(0)).setColor(v0);
-                    if (v02 != this.H) {
-                        this.H = v02;
-                        k3aVar.setColor(ColorStateList.valueOf(v02));
-                    }
-                } else {
-                    w3c w3cVar2 = this.f;
-                    k3a e0 = d7c.e0(v0, v02);
-                    this.y = e0;
-                    w3cVar2.setBackground(e0);
-                    this.H = v02;
-                }
-                w3c w3cVar3 = this.f;
-                int i = d7c.k6;
-                w3cVar3.g(i, i);
-            }
-        }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // e6e
+    public final int hashCode() {
+        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
     }
 }

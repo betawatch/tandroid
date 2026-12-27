@@ -1,58 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.tlgen.TLMethod_messages_updateDialogFilter;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cn4 implements we, kn9 {
+public final /* synthetic */ class cn4 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eo4 b;
+    public final /* synthetic */ zn4 b;
 
-    public /* synthetic */ cn4(eo4 eo4Var, byte b) {
+    public /* synthetic */ cn4(zn4 zn4Var, byte b) {
         this.a = b;
-        this.b = eo4Var;
+        this.b = zn4Var;
     }
 
-    @Override // kn9
-    public final boolean d(int i, View view) {
-        eo4 eo4Var = this.b;
-        wn4 wn4Var = (wn4) eo4Var.T.get(i);
-        if (wn4Var == null || !(view instanceof vuc)) {
-            return false;
-        }
-        vuc vucVar = (vuc) view;
-        eo4Var.J0(wn4Var, vucVar.getName(), vucVar.getCurrentObject(), wn4Var.g);
-        return true;
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        eo4 eo4Var = this.b;
+        zn4 zn4Var = this.b;
         switch (b) {
             case 0:
-                eo4Var.E0();
+                an.h3(new en4(zn4Var, tLObject, (byte) 2));
                 break;
-            case 1:
             default:
-                eo4Var.finishFragment();
-                break;
-            case 2:
-                byte b2 = 3;
-                ef efVar2 = null;
-                if (eo4Var.getParentActivity() != null) {
-                    ef efVar3 = new ef(3, null, eo4Var.getParentActivity());
-                    efVar3.m0 = false;
-                    efVar3.show();
-                    efVar2 = efVar3;
-                }
-                TLMethod_messages_updateDialogFilter tLMethod_messages_updateDialogFilter = new TLMethod_messages_updateDialogFilter();
-                tLMethod_messages_updateDialogFilter.id = eo4Var.r.a;
-                eo4Var.getConnectionsManager().sendRequest(tLMethod_messages_updateDialogFilter, new o34(eo4Var, efVar2, b2));
-                break;
-            case 3:
-                eo4Var.E0();
+                zn4Var.getClass();
+                an.h3(new p33(zn4Var, tL_error, tLObject, (byte) 29));
                 break;
         }
     }

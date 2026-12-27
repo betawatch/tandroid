@@ -1,58 +1,119 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class p84 extends xrc {
-    public static final /* synthetic */ int b = 0;
+public final class p84 extends we4 {
+    public final v5b X;
+    public final /* synthetic */ j94 Y;
 
-    static {
-        xrc.h(new p84());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p84(j94 j94Var) {
+        super(100, true);
+        this.Y = j94Var;
+        this.X = new v5b();
+        this.O = new rt0(this, (byte) 6);
     }
 
-    public static yrc i(TLRPC.StickerSetCovered stickerSetCovered, g84 g84Var, boolean z) {
-        yrc M = yrc.M(p84.class);
-        long j = stickerSetCovered.set.id;
-        long j2 = 1 + j;
-        M.d = (int) (j2 ^ (j2 >>> 32));
-        M.C = j;
-        M.H = stickerSetCovered;
-        M.I = g84Var;
-        M.e = z;
-        return M;
-    }
-
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        wx4 wx4Var = (wx4) view;
-        Object obj = yrcVar.H;
-        if (obj instanceof TLRPC.TL_messages_stickerSet) {
-            wx4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
-        } else if (obj instanceof TLRPC.StickerSetCovered) {
-            TLRPC.Document document = ((g84) yrcVar.I).e;
-            wx4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
-            wx4Var.c.d(document, null, null, null, false, false);
+    @Override // we4
+    public final v5b B1(int i) {
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.Document document;
+        j94 j94Var = this.Y;
+        o84 o84Var = j94Var.n0;
+        to9 adapter = j94Var.l0.getAdapter();
+        o84 o84Var2 = j94Var.r0;
+        TLRPC.Document document2 = null;
+        r4 = null;
+        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
+        if (adapter != o84Var2) {
+            if (o84Var.y.isEmpty()) {
+                arrayList = null;
+                return D1(document2, arrayList);
+            }
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) o84Var.y.get(i);
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList2 = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList2 = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    if (webDocument2 != null) {
+                        arrayList2 = webDocument2.attributes;
+                    }
+                }
+            }
+            arrayList = arrayList2;
+            document2 = document;
+            return D1(document2, arrayList);
         }
-        wx4Var.a(yrcVar.e, false);
+        int i2 = o84Var2.L;
+        if (i <= i2) {
+            if (i == i2) {
+                return null;
+            }
+            document2 = (TLRPC.Document) j94Var.m1.get(i);
+            arrayList = document2.attributes;
+            return D1(document2, arrayList);
+        }
+        TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) o84Var2.y.get((i - i2) - 1);
+        document = botInlineResult2.document;
+        if (document != null) {
+            arrayList2 = document.attributes;
+        } else {
+            TLRPC.WebDocument webDocument3 = botInlineResult2.content;
+            if (webDocument3 != null) {
+                arrayList2 = webDocument3.attributes;
+            } else {
+                TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
+                if (webDocument4 != null) {
+                    arrayList2 = webDocument4.attributes;
+                }
+            }
+        }
+        arrayList = arrayList2;
+        document2 = document;
+        return D1(document2, arrayList);
     }
 
-    @Override // xrc
-    public final boolean c(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.C == yrcVar2.C && yrcVar.e == yrcVar2.e;
+    public final v5b D1(TLRPC.Document document, List list) {
+        TLRPC.PhotoSize y;
+        int i;
+        int i2;
+        v5b v5bVar = this.X;
+        v5bVar.b = 100.0f;
+        v5bVar.a = 100.0f;
+        if (document != null && (y = hk4.y(document.thumbs, 90, false, null, false)) != null && (i = y.w) != 0 && (i2 = y.h) != 0) {
+            v5bVar.a = i;
+            v5bVar.b = i2;
+        }
+        if (list != null) {
+            for (int i3 = 0; i3 < list.size(); i3++) {
+                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    v5bVar.a = documentAttribute.w;
+                    v5bVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return v5bVar;
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        wx4 wx4Var = new wx4(context, z6cVar);
-        wx4Var.setLayoutParams(new ho9(cn.M(64.0f), -1));
-        return wx4Var;
-    }
-
-    @Override // xrc
-    public final boolean e(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.C == yrcVar2.C;
+    @Override // ap9
+    public final int z() {
+        j94 j94Var = this.Y;
+        to9 adapter = j94Var.l0.getAdapter();
+        o84 o84Var = j94Var.n0;
+        if (adapter == o84Var && o84Var.y.isEmpty()) {
+            return 0;
+        }
+        return A() - 1;
     }
 }

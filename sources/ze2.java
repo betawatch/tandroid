@@ -1,36 +1,58 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ze2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ dg2 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ ff2 f;
+public final class ze2 extends FrameLayout implements hrd {
+    public final pga a;
+    public final RadialProgressView b;
+    public final krd c;
+    public final gra d;
+    public float e;
+    public int f;
 
-    public ze2(ff2 ff2Var, dg2 dg2Var, float f, float f2, float f3, float f4) {
-        this.f = ff2Var;
-        this.a = dg2Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public ze2(Context context, krd krdVar) {
+        super(context);
+        this.c = krdVar;
+        this.d = new gra(krdVar);
+        pga pgaVar = new pga(this, context);
+        this.a = pgaVar;
+        pgaVar.setWillNotDraw(false);
+        addView(pgaVar, tzg.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, krdVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(an.M(28.0f));
+        radialProgressView.setProgressColor(ord.u0(ord.h1(krdVar) ? ord.Ea : ord.Tc, krdVar));
+        pgaVar.addView(radialProgressView, tzg.e(32, 32, 17));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        dg2 dg2Var = this.a;
-        dg2Var.getTransitionParams().e();
-        dg2Var.getPhotoImage().h0(this.b, this.c, this.d, this.e);
-        ce2 ce2Var = this.f.P;
-        if (ce2Var != null) {
-            ce2Var.h.setAlpha(1.0f);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(44.0f), TLObject.FLAG_30));
+    }
+
+    public void setProgressVisible(boolean z) {
+        this.a.setVisibility(z ? 0 : 4);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        krd krdVar = this.c;
+        try {
+            this.b.setProgressColor(ord.u0(ord.h1(krdVar) ? ord.Ea : ord.Tc, krdVar));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
-        dg2Var.invalidate();
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

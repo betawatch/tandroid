@@ -1,140 +1,241 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class bs9 extends FrameLayout {
-    public final io a;
-    public float b;
-    private final Path c;
-    public Boolean d;
-    public final /* synthetic */ gs9 e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class bs9 {
+    public final nj0 a;
+    public final int b;
+    public final nj0 c;
+    public byte d = 0;
+    public boolean e = false;
+    public boolean f = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bs9(gs9 gs9Var, Context context) {
-        super(context);
-        this.e = gs9Var;
-        this.a = new io(250L, this, k93.h);
-        this.c = new Path();
+    public bs9(nj0 nj0Var, nj0 nj0Var2, int i) {
+        this.a = nj0Var;
+        this.b = i;
+        this.c = nj0Var2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        jtc jtcVar;
-        View[] viewArr;
-        yrc G;
-        gs9 gs9Var = this.e;
-        View[] viewPages = gs9Var.k1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        int length = viewPages.length;
-        int i = 0;
-        while (i < length) {
-            View view = viewPages[i];
-            if (view == null) {
-                viewArr = viewPages;
-            } else {
-                fs9 fs9Var = (fs9) view;
-                FrameLayout frameLayout = fs9Var.e;
-                ptc ptcVar = fs9Var.f;
-                float i2 = Utilities.i(1.0f - Math.abs(fs9Var.getTranslationX() / fs9Var.getMeasuredWidth()), 1.0f, f);
-                float f2 = this.b;
-                float paddingTop = frameLayout.getPaddingTop();
-                int i3 = 0;
-                while (true) {
-                    int childCount = ptcVar.getChildCount();
-                    jtcVar = ptcVar.j3;
-                    if (i3 >= childCount) {
-                        break;
-                    }
-                    View childAt = ptcVar.getChildAt(i3);
-                    ptcVar.i3.getClass();
-                    int G2 = go9.G(childAt);
-                    View[] viewArr2 = viewPages;
-                    if (G2 >= 0 && G2 < jtcVar.H.size() && (G = jtcVar.G(G2)) != null && G.a == 28) {
-                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
-                    }
-                    i3++;
-                    viewPages = viewArr2;
-                }
-                viewArr = viewPages;
-                this.b = (paddingTop * i2) + f2;
-                if (fs9Var.getVisibility() == 0) {
-                    hr0 hr0Var = fs9Var.h;
-                    float f3 = -hr0Var.getHeight();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= ptcVar.getChildCount()) {
-                            break;
-                        }
-                        View childAt2 = ptcVar.getChildAt(i4);
-                        ptcVar.i3.getClass();
-                        if (jtcVar.G(go9.G(childAt2)).a == 28) {
-                            f3 = childAt2.getY() + frameLayout.getPaddingTop();
-                            break;
-                        }
-                        i4++;
-                    }
-                    hr0Var.setTranslationY(Math.max(cn.m, f3));
-                }
-            }
-            i++;
-            viewPages = viewArr;
-            f = 0.0f;
-        }
-        float f4 = this.a.f(false, this.b <= ((float) cn.m) ? 1.0f : 0.0f);
-        float f5 = cn.m;
-        float f6 = f5 * f4;
-        float max = Math.max(f5, this.b) - (cn.m * f4);
-        this.b = max;
-        RectF rectF = cn.P;
-        rectF.set(gs9Var.v0, max, getWidth() - gs9Var.v0, cn.M(8.0f) + getHeight());
-        float Y1 = cn.Y1(f4, cn.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, Y1, Y1, gs9Var.l1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        boolean z = f6 > ((float) cn.m) / 2.0f;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = cn.B(d7c.u0(d7c.b5, gs9Var.K0)) > 0.721f;
-            boolean z3 = cn.B(d7c.s(d7c.u0(d7c.m8, gs9Var.K0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            cn.r3(gs9Var.getWindow(), z2);
+    public static void b(nj0 nj0Var) {
+        byte b = nj0Var.n;
+        if (b == 2) {
+            i4h.q(b == 2);
+            nj0Var.n = (byte) 1;
+            nj0Var.x();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
+    public static boolean k(nj0 nj0Var) {
+        return nj0Var.n != 0;
+    }
+
+    public static void o(nj0 nj0Var, long j) {
+        nj0Var.H = true;
+        if (nj0Var instanceof lpd) {
+            lpd lpdVar = (lpd) nj0Var;
+            i4h.q(lpdVar.H);
+            lpdVar.f0 = j;
         }
-        this.e.dismiss();
+    }
+
+    public final void a(nj0 nj0Var, rh3 rh3Var) {
+        i4h.q(this.a == nj0Var || this.c == nj0Var);
+        if (k(nj0Var)) {
+            if (nj0Var == ((nj0) rh3Var.e)) {
+                rh3Var.f = null;
+                rh3Var.e = null;
+                rh3Var.a = true;
+            }
+            b(nj0Var);
+            i4h.q(nj0Var.n == 1);
+            nj0Var.c.k();
+            nj0Var.n = (byte) 0;
+            nj0Var.r = null;
+            nj0Var.s = null;
+            nj0Var.H = false;
+            nj0Var.p();
+            nj0Var.K = null;
+            nj0Var.L = -9223372036854775807L;
+        }
+    }
+
+    public final int c() {
+        boolean k = k(this.a);
+        nj0 nj0Var = this.c;
+        return (k ? 1 : 0) + ((nj0Var == null || !k(nj0Var)) ? 0 : 1);
+    }
+
+    public final nj0 d(d77 d77Var) {
+        uaa uaaVar;
+        if (d77Var == null || (uaaVar = d77Var.c[this.b]) == null) {
+            return null;
+        }
+        nj0 nj0Var = this.a;
+        if (nj0Var.r == uaaVar) {
+            return nj0Var;
+        }
+        nj0 nj0Var2 = this.c;
+        if (nj0Var2 == null || nj0Var2.r != uaaVar) {
+            return null;
+        }
+        return nj0Var2;
+    }
+
+    public final boolean e(d77 d77Var, nj0 nj0Var) {
+        if (nj0Var == null) {
+            return true;
+        }
+        uaa[] uaaVarArr = d77Var.c;
+        int i = this.b;
+        uaa uaaVar = uaaVarArr[i];
+        uaa uaaVar2 = nj0Var.r;
+        if (uaaVar2 == null) {
+            return true;
+        }
+        if (uaaVar2 == uaaVar) {
+            if (uaaVar == null || nj0Var.j()) {
+                return true;
+            }
+            d77 d77Var2 = d77Var.m;
+            if (d77Var.g.f && d77Var2 != null && d77Var2.e && ((nj0Var instanceof lpd) || (nj0Var instanceof rt7) || nj0Var.y >= d77Var2.e())) {
+                return true;
+            }
+        }
+        do {
+            d77Var = d77Var.m;
+            if (d77Var == null) {
+                return false;
+            }
+        } while (!Objects.equals(d77Var.c[i], nj0Var.r));
         return true;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
+    public final boolean f() {
+        nj0 nj0Var = this.a;
+        boolean l = k(nj0Var) ? nj0Var.l() : true;
+        nj0 nj0Var2 = this.c;
+        return (nj0Var2 == null || nj0Var2.n == 0) ? l : l & nj0Var2.l();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    public final boolean g() {
+        byte b = this.d;
+        return b == 2 || b == 5 || b == 3 || b == 4;
+    }
+
+    public final boolean h(d77 d77Var) {
+        byte b = this.d;
+        boolean z = (b == 2 || b == 5) && d(d77Var) == this.a;
+        byte b2 = this.d;
+        return z || ((b2 == 3 || b2 == 4) && d(d77Var) == this.c);
+    }
+
+    public final boolean i(d77 d77Var) {
+        return d(d77Var) != null;
+    }
+
+    public final boolean j() {
+        byte b = this.d;
+        if (b == 0 || b == 2 || b == 5) {
+            return k(this.a);
+        }
+        nj0 nj0Var = this.c;
+        nj0Var.getClass();
+        return nj0Var.n != 0;
+    }
+
+    public final void l(boolean z) {
+        if (z) {
+            if (this.e) {
+                nj0 nj0Var = this.a;
+                i4h.q(nj0Var.n == 0);
+                nj0Var.c.k();
+                nj0Var.v();
+                this.e = false;
+                return;
+            }
+            return;
+        }
+        if (this.f) {
+            nj0 nj0Var2 = this.c;
+            nj0Var2.getClass();
+            i4h.q(nj0Var2.n == 0);
+            nj0Var2.c.k();
+            nj0Var2.v();
+            this.f = false;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final int m(nj0 nj0Var, d77 d77Var, wx6 wx6Var, rh3 rh3Var) {
+        nj0 nj0Var2;
+        byte b;
+        byte b2;
+        uaa[] uaaVarArr = d77Var.c;
+        if (nj0Var == null || nj0Var.n == 0 || (nj0Var == (nj0Var2 = this.a) && ((b2 = this.d) == 2 || b2 == 5))) {
+            return 1;
+        }
+        if (nj0Var == this.c && ((b = this.d) == 3 || b == 4)) {
+            return 1;
+        }
+        uaa uaaVar = nj0Var.r;
+        int i = this.b;
+        Object[] objArr = uaaVar != uaaVarArr[i];
+        boolean r = wx6Var.r(i);
+        if (!r || objArr != false) {
+            if (!nj0Var.H) {
+                ge4 ge4Var = ((ge4[]) wx6Var.d)[i];
+                int length = ge4Var != null ? ge4Var.length() : 0;
+                cx4[] cx4VarArr = new cx4[length];
+                for (int i2 = 0; i2 < length; i2++) {
+                    ge4Var.getClass();
+                    cx4VarArr[i2] = ge4Var.i(i2);
+                }
+                uaa uaaVar2 = uaaVarArr[i];
+                uaaVar2.getClass();
+                nj0Var.C(cx4VarArr, uaaVar2, d77Var.e(), d77Var.p, d77Var.g.a);
+                return 3;
+            }
+            if (!nj0Var.l()) {
+                return 0;
+            }
+            a(nj0Var, rh3Var);
+            if (!r || g()) {
+                l(nj0Var == nj0Var2);
+                return 1;
+            }
+        }
+        return 1;
+    }
+
+    public final void n() {
+        if (!k(this.a)) {
+            l(true);
+        }
+        nj0 nj0Var = this.c;
+        if (nj0Var == null || nj0Var.n != 0) {
+            return;
+        }
+        l(false);
+    }
+
+    public final void p() {
+        byte b;
+        nj0 nj0Var = this.a;
+        byte b2 = nj0Var.n;
+        if (b2 == 1 && this.d != 5) {
+            i4h.q(b2 == 1);
+            nj0Var.n = (byte) 2;
+            nj0Var.w();
+            return;
+        }
+        nj0 nj0Var2 = this.c;
+        if (nj0Var2 == null || (b = nj0Var2.n) != 1 || this.d == 4) {
+            return;
+        }
+        i4h.q(b == 1);
+        nj0Var2.n = (byte) 2;
+        nj0Var2.w();
     }
 }

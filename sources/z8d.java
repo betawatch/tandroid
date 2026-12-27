@@ -1,32 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class z8d extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b9d b;
+public final class z8d extends TLMethod {
+    public boolean archived;
+    public TLRPC.InputStickerSet stickerset;
 
-    public /* synthetic */ z8d(b9d b9dVar, byte b) {
-        this.a = b;
-        this.b = b9dVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        mnc mncVar;
+        if (i != 904138920) {
+            mncVar = i != 946083368 ? null : new onc();
+        } else {
+            nnc nncVar = new nnc();
+            nncVar.sets = new ArrayList<>();
+            mncVar = nncVar;
+        }
+        return (mnc) TLObject.TLdeserialize("messages.StickerSetInstallResult", mncVar, inputSerializedData, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        b9d b9dVar = this.b;
-        switch (b) {
-            case 0:
-                b9dVar.r = 0;
-                b9dVar.invalidate();
-                break;
-            default:
-                b9dVar.s = 0;
-                b9dVar.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.installStickerSet";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946871200);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.archived);
     }
 }

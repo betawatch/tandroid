@@ -1,84 +1,116 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class rka implements GestureDetector.OnGestureListener {
-    public final /* synthetic */ nla a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class rka extends na {
+    public TLRPC.User c;
+    public TLRPC.InputPeer d;
+    public TLRPC.TL_help_country e;
+    public String f;
+    public String g;
+    public byte h;
+    public int i;
+    public boolean j;
+    public int k;
+    public tld l;
+    public tld m;
+    public cge n;
+    public cge o;
+    public View p;
 
-    public rka(nla nlaVar) {
-        this.a = nlaVar;
+    public rka(int i, boolean z) {
+        super(i, z);
+        this.k = -1;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        nla nlaVar = this.a;
-        nlaVar.d.abortAnimation();
-        ValueAnimator valueAnimator = nlaVar.Q;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            nlaVar.Q.cancel();
-            nlaVar.Q = null;
+    public static rka b(String str) {
+        rka rkaVar = new rka(8, false);
+        rkaVar.f = str;
+        return rkaVar;
+    }
+
+    public static rka c(TLRPC.User user, boolean z) {
+        rka rkaVar = new rka(3, true);
+        rkaVar.c = user;
+        rkaVar.d = null;
+        rkaVar.j = z;
+        return rkaVar;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this != naVar) {
+            if (rka.class == naVar.getClass()) {
+                rka rkaVar = (rka) naVar;
+                if (this.j == rkaVar.j) {
+                    if (this.a == 8) {
+                        if (TextUtils.equals(this.g, rkaVar.g)) {
+                            if ((this.l == null) != (rkaVar.l == null)) {
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
         }
-        nlaVar.P = false;
-        nlaVar.S.x = false;
         return true;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        nla nlaVar = this.a;
-        nlaVar.d.fling((int) nlaVar.e, 0, (int) (-f), 0, (int) nlaVar.f, (int) nlaVar.h, 0, 0);
-        nlaVar.invalidate();
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        nla nlaVar = this.a;
-        float f3 = nlaVar.e + f;
-        nlaVar.e = f3;
-        float f4 = nlaVar.f;
-        if (f3 < f4) {
-            nlaVar.e = f4;
-            f3 = f4;
+    public final boolean equals(Object obj) {
+        long m;
+        if (this == obj) {
+            return true;
         }
-        float f5 = nlaVar.h;
-        if (f3 > f5) {
-            nlaVar.e = f5;
+        if (obj == null || rka.class != obj.getClass()) {
+            return false;
         }
-        nlaVar.invalidate();
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        nla nlaVar = this.a;
-        ArrayList arrayList = nlaVar.K;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ska skaVar = (ska) arrayList.get(i);
-            if (((ska) arrayList.get(i)).a.T0.contains(motionEvent.getX(), motionEvent.getY())) {
-                int i2 = nlaVar.O;
-                int i3 = skaVar.b;
-                if (i2 != i3) {
-                    nlaVar.c(i3, true, false);
-                } else {
-                    nlaVar.R.k(false);
+        rka rkaVar = (rka) obj;
+        int i = this.a;
+        if (i != rkaVar.a) {
+            return false;
+        }
+        if (i == -1 && this.k != rkaVar.k) {
+            return false;
+        }
+        if (i == 3) {
+            TLRPC.User user = this.c;
+            long j = 0;
+            if (user != null) {
+                m = user.id;
+            } else {
+                TLRPC.InputPeer inputPeer = this.d;
+                m = inputPeer != null ? dm3.m(inputPeer) : 0L;
+            }
+            TLRPC.User user2 = rkaVar.c;
+            if (user2 != null) {
+                j = user2.id;
+            } else {
+                TLRPC.InputPeer inputPeer2 = rkaVar.d;
+                if (inputPeer2 != null) {
+                    j = dm3.m(inputPeer2);
                 }
             }
+            if (m != j) {
+                return false;
+            }
+        }
+        int i2 = this.a;
+        if (i2 == 6 && this.e != rkaVar.e) {
+            return false;
+        }
+        if (i2 == 7 && !TextUtils.equals(this.f, rkaVar.f)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.f, rkaVar.f)) {
+            return false;
+        }
+        if (this.a != 9 || (TextUtils.equals(this.f, rkaVar.f) && this.h == rkaVar.h && this.i == rkaVar.i)) {
+            return this.a != 10 || this.p == rkaVar.p;
         }
         return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

@@ -1,44 +1,37 @@
 // default package
 
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class h02 implements om9, cl {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class h02 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Dialog b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    public /* synthetic */ h02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public /* synthetic */ h02(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
+        this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
-    @Override // cl
-    public final void B(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.L1(z, i, i2, 0L, true);
-        qj7 qj7Var = chatActivityEnterView.P0;
-        if (qj7Var != null) {
-            qj7Var.g();
-            chatActivityEnterView.P0 = null;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.t0.postDelayed(new tq1(dialog, (byte) 15), 100L);
+                break;
+            default:
+                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.t0.postDelayed(new tq1(dialog, (byte) 15), 100L);
+                break;
         }
-    }
-
-    public final void a(boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        wd wdVar = chatActivityEnterView.Z1;
-        l lVar = chatActivityEnterView.G2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (z) {
-            return;
-        }
-        dad dadVar = chatActivityEnterView.V1;
-        if (dadVar != null) {
-            pm9 pm9Var = chatActivityEnterView.l1;
-            dadVar.c(Math.round(Math.max(1.0f, (pm9Var.w - pm9Var.s) * pm9Var.r)));
-        }
-        cn.r(wdVar);
-        cn.h3(wdVar, 300L);
+        return true;
     }
 }

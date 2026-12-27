@@ -1,31 +1,29 @@
 // default package
 
-import android.app.PendingIntent;
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class u53 extends c4 {
-    public static final Parcelable.Creator<u53> CREATOR = new e61((byte) 10);
-    public final PendingIntent a;
-    public final a63 b;
+    public static final Parcelable.Creator<u53> CREATOR = new a61((byte) 12);
+    public final String a;
+    public final Bundle b;
 
-    public u53(PendingIntent pendingIntent, a63 a63Var) {
-        this.a = pendingIntent;
-        this.b = a63Var;
-        if (pendingIntent == null && a63Var == null) {
-            to6.k("pendingIntent or createCredentialResponse must be specified.");
-            throw null;
-        }
+    public u53(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = str;
+        this.b = bundle;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 1, this.a, i);
-        nlf.k(parcel, 2, this.b, i);
-        nlf.s(parcel, r);
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 1, this.a);
+        g6h.b(parcel, 2, this.b);
+        g6h.s(parcel, r);
     }
 }

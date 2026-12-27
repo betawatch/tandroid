@@ -1,23 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class hdc extends g76 {
-    public final StringBuilder e;
+public final class hdc extends x9c {
+    public TLRPC.TL_messages_stickerSet stickerset;
 
-    public hdc() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateNewStickerSet";
     }
 
-    @Override // g76
-    public final g76 s() {
-        g76.t(this.e);
-        return this;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stickerset = TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // g76
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1753886890);
+        this.stickerset.serializeToStream(outputSerializedData);
     }
 }

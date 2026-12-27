@@ -1,55 +1,67 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class a02 extends m22 {
-    public final Rect J;
-    public final /* synthetic */ ChatActivityEnterView K;
+public final class a02 extends bne {
+    public long n0;
+    public final /* synthetic */ ChatActivityEnterView o0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a02(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.K = chatActivityEnterView;
-        this.J = new Rect();
+    public a02(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.o0 = chatActivityEnterView;
+    }
+
+    @Override // bne, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.o0;
+        boolean o3 = chatActivityEnterView.o3();
+        this.a0 = o3;
+        if (o3) {
+            this.b0 = chatActivityEnterView.G2;
+            if (getVideoLength() > 1000) {
+                setMinProgressDiff(1000.0f / getVideoLength());
+            }
+        }
+        if (!this.a0) {
+            this.n0 = 0L;
+            super.onDraw(canvas);
+            return;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (this.n0 == 0 || getAlpha() <= 0.0f) {
+            this.n0 = uptimeMillis;
+        }
+        float interpolation = d93.g.getInterpolation(Utilities.i((uptimeMillis - this.n0) / 180.0f, 1.0f, 0.0f));
+        if (interpolation < 1.0f) {
+            canvas2 = canvas;
+            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
+        } else {
+            canvas2 = canvas;
+            i = -1;
+        }
+        super.onDraw(canvas2);
+        chatActivityEnterView.B0(canvas2, this);
+        if (i >= 0) {
+            canvas2.restoreToCount(i);
+            invalidate();
+        }
     }
 
     @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.K;
-        if (chatActivityEnterView.l0()) {
-            if (chatActivityEnterView.s1 == null) {
-                Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
-                chatActivityEnterView.s1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = cn.M(12.0f);
-            chatActivityEnterView.s1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.s1.draw(canvas);
-            return;
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (i != 0) {
+            this.n0 = 0L;
         }
-        if (!chatActivityEnterView.e1) {
-            super.draw(canvas);
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Rect rect = this.J;
-        rect.set(0, 0, measuredWidth2, measuredHeight2);
-        rect.inset(cn.M(7.5f), cn.M(7.5f));
-        Drawable drawable = getCurrentState() == k22.b ? chatActivityEnterView.F4 : chatActivityEnterView.E4;
-        drawable.setBounds(rect);
-        drawable.draw(canvas);
     }
 }

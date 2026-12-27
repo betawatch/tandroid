@@ -1,35 +1,49 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class sv1 extends e95 {
-    public final /* synthetic */ wx1 l1;
+public final class sv1 extends st8 {
+    public final /* synthetic */ vh7 a;
+    public final /* synthetic */ t17 b;
+    public final /* synthetic */ tv1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sv1(wx1 wx1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.l1 = wx1Var;
+    public sv1(tv1 tv1Var, vh7 vh7Var, t17 t17Var) {
+        this.c = tv1Var;
+        this.a = vh7Var;
+        this.b = t17Var;
     }
 
-    @Override // e95
-    public final void A0() {
-        wx1 wx1Var = this.l1;
-        wx1Var.getMessagesController().Q(wx1Var.getParentActivity(), wx1Var.e, wx1Var, new ye1(this, (byte) 11));
-    }
-
-    @Override // e95
-    public final void z0() {
-        wx1 wx1Var = this.l1;
-        wx1Var.o6();
-        UndoView undoView = wx1Var.R3;
-        if (undoView == null) {
+    @Override // st8, yt8
+    public final void L(int i, sje sjeVar, boolean z, int i2, int i3, boolean z2) {
+        zv1 zv1Var = this.c.a;
+        vh7 vh7Var = this.a;
+        vh7Var.q = true;
+        t17 t17Var = this.b;
+        if (t17Var.h != null || t17Var.b) {
+            rx1 rx1Var = zv1Var.U;
+            rv1 rv1Var = new rv1(vh7Var, (byte) 0);
+            yw5 parentLayout = rx1Var.getParentLayout();
+            int currentAccount = rx1Var.getCurrentAccount();
+            e06 e06Var = new e06(0, true, true);
+            e06Var.a = rx1Var;
+            e06Var.s(t17Var);
+            e06Var.b = new ap(currentAccount, rv1Var, parentLayout, e06Var);
             return;
         }
-        undoView.j(75, 0L, null);
-        wx1Var.getMessagesController().B4(wx1Var.p6, "CONVERT_GIGAGROUP");
+        ehd ehdVar = new ehd();
+        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+        ehdVar.id = tL_inputPhoto;
+        TLRPC.Photo photo = vh7Var.k.action.photo;
+        tL_inputPhoto.id = photo.id;
+        tL_inputPhoto.access_hash = photo.access_hash;
+        tL_inputPhoto.file_reference = photo.file_reference;
+        zv1Var.U.getConnectionsManager().sendRequest(ehdVar, new jn(this, vh7Var, (byte) 17));
+    }
+
+    @Override // st8, yt8
+    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.U.pb.M(this.a, fileLocation, i, z, false);
     }
 }

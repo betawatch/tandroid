@@ -1,38 +1,87 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kka implements View.OnKeyListener {
-    public boolean a;
-    public final /* synthetic */ HashSet b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ nka d;
+public final /* synthetic */ class kka implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ c8 b;
+    public final /* synthetic */ c8 c;
+    public final /* synthetic */ c8 d;
+    public final /* synthetic */ c8 e;
+    public final /* synthetic */ c8 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ c8 n;
+    public final /* synthetic */ c8 r;
+    public final /* synthetic */ Object s;
 
-    public kka(nka nkaVar, HashSet hashSet, Runnable runnable) {
-        this.d = nkaVar;
-        this.b = hashSet;
-        this.c = runnable;
+    public /* synthetic */ kka(c8 c8Var, jgb jgbVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = jgbVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        nka nkaVar = this.d;
-        ArrayList arrayList = nkaVar.e;
-        if (i == 67) {
-            if (keyEvent.getAction() == 0) {
-                this.a = nkaVar.b.length() == 0;
-                return false;
-            }
-            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                nkaVar.a((hp5) y50.g(1, arrayList), this.b, this.c);
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
+        switch (b) {
+            case 0:
+                jgb jgbVar = ((lka) obj).c.S1;
+                c8Var7.k(qo6.M0(jgbVar.e ? 2131750075 : 2131750076, null), jgbVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                c8Var6.setChecked(TLObject.hasFlag(jgbVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(jgbVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(jgbVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(jgbVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(jgbVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(jgbVar.g, 512));
+                    break;
+                }
+                break;
+            default:
+                jgb jgbVar2 = (jgb) obj;
+                if (c8Var7 != null) {
+                    c8Var7.k(qo6.M0(jgbVar2.e ? 2131750075 : 2131750076, null), jgbVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(jgbVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(jgbVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(jgbVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(jgbVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(jgbVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(jgbVar2.g, 512));
+                    break;
+                }
+                break;
         }
-        return false;
+    }
+
+    public /* synthetic */ kka(lka lkaVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = lkaVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

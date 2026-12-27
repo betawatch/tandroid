@@ -1,17 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class w20 {
-    public final o14 a;
-    public final long b;
-    public final gx4 c;
-    public final boolean d;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
 
-    public w20(o14 o14Var, long j, gx4 gx4Var, boolean z) {
-        this.a = o14Var;
-        this.b = j;
-        this.c = gx4Var;
-        this.d = z;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class w20 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
+
+    public static w20 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new rv6(bufferedInputStream);
+            }
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                ta8 ta8Var = new ta8(file);
+                if (ta8Var.s) {
+                    return null;
+                }
+                return ta8Var;
+            }
+            if (file.getAbsolutePath().endsWith("mp3") || (((b = bArr[0]) == 73 && bArr[1] == 68 && bArr[2] == 51) || (b == 84 && bArr[1] == 65 && bArr[2] == 71))) {
+                return new bw6(bufferedInputStream, file.length());
+            }
+            ta8 ta8Var2 = new ta8(file);
+            if (ta8Var2.s) {
+                return null;
+            }
+            return ta8Var2;
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

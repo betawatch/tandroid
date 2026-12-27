@@ -1,16 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class g50 extends Exception {
-    public final d50 a;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 
-    public g50(String str, d50 d50Var) {
-        super(str + " " + d50Var);
-        this.a = d50Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class g50 {
+    public static final AtomicLong d = new AtomicLong(1);
+    public final long a = d.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+    public final t50 c;
+
+    public g50(t50 t50Var) {
+        this.c = t50Var;
     }
 
-    public g50(d50 d50Var) {
-        this("Unhandled input format:", d50Var);
+    public final void a(String str, Throwable th) {
+        this.c.f("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+    }
+
+    public final void b(String str) {
+        this.c.a("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
     }
 }

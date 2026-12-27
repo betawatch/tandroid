@@ -1,34 +1,65 @@
 // default package
 
-import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qw1 implements Runnable {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qw1 implements nhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dg2 b;
-    public final /* synthetic */ RectF c;
+    public final /* synthetic */ lvb b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ d01 d;
 
-    public /* synthetic */ qw1(dg2 dg2Var, RectF rectF, byte b) {
+    public /* synthetic */ qw1(d01 d01Var, lvb lvbVar, View view, byte b) {
         this.a = b;
-        this.b = dg2Var;
-        this.c = rectF;
+        this.d = d01Var;
+        this.b = lvbVar;
+        this.c = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // nhe
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        RectF rectF = this.c;
-        dg2 dg2Var = this.b;
+        fvb fvbVar = null;
+        View view = this.c;
+        lvb lvbVar = this.b;
+        d01 d01Var = this.d;
         switch (b) {
             case 0:
-                cn.h3(new qw1(dg2Var, rectF, (byte) 1), 400L);
+                vw1 vw1Var = (vw1) d01Var;
+                Runnable runnable = (Runnable) obj2;
+                Long l = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    an.h3(new xk1(vw1Var, l, (byte) 24));
+                    vw1Var.dismiss();
+                    lvbVar.Y(null);
+                } else {
+                    if ((view instanceof exa) && view.isAttachedToWindow()) {
+                        fvbVar = hvb.b((exa) view);
+                    }
+                    lvbVar.Y(fvbVar);
+                }
+                an.h3(runnable);
                 break;
             default:
-                if (dg2Var.getScrimBlockBounds() == rectF) {
-                    dg2Var.setScrimBlockBounds(null);
-                    break;
+                geb gebVar = (geb) d01Var;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    an.h3(new jbb(gebVar, l2, (byte) 0));
+                    lvbVar.Y(null);
+                    ecb ecbVar = gebVar.a3;
+                    if (ecbVar != null) {
+                        ecbVar.dismiss();
+                        gebVar.a3 = null;
+                    }
+                } else {
+                    if ((view instanceof exa) && view.isAttachedToWindow()) {
+                        fvbVar = hvb.b((exa) view);
+                    }
+                    lvbVar.Y(fvbVar);
                 }
+                an.h3(runnable2);
                 break;
         }
     }

@@ -1,54 +1,26 @@
 // default package
 
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_videomessage;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n4a {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qs8 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class n4a {
-    public static File a(qh7 qh7Var, File file, AtomicBoolean atomicBoolean, cxc cxcVar) {
-        n6a n6aVar;
-        if (qh7Var != null && qh7Var.s4() && qh7Var.n2() != null && file.exists()) {
-            long[] d = khf.d(file);
-            int i = d != null ? (int) d[0] : 0;
-            if (i > 0) {
-                TL_videomessage.TL_videoMessageDisplayMetadata n2 = qh7Var.n2();
-                if (i <= 0) {
-                    i = 30;
-                }
-                TLRPC.TL_documentAttributeVideo U1 = qh7.U1(qh7Var.I0());
-                n6aVar = (n2 == null || U1 == null) ? null : n6a.c(n2, U1.w, U1.h, i);
-            } else {
-                n6aVar = null;
-            }
-            if (n6aVar != null) {
-                File file2 = new File(cn.F0(), "round_export_" + qh7Var.I0().id + "_" + System.nanoTime() + ".mp4");
-                HandlerThread handlerThread = new HandlerThread("RoundVideoExport");
-                handlerThread.start();
-                Handler handler = new Handler(handlerThread.getLooper());
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                boolean[] zArr = new boolean[1];
-                qmc[] qmcVarArr = new qmc[1];
-                handler.post(new yf5(file, n6aVar, qmcVarArr, handlerThread, zArr, countDownLatch, file2, handler, new l4a(qmcVarArr, countDownLatch, atomicBoolean, cxcVar, new z50(), handler), (byte) 4));
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                    handler.post(new ov9(qmcVarArr, (byte) 11));
-                    Thread.currentThread().interrupt();
-                }
-                handlerThread.quitSafely();
-                if (zArr[0]) {
-                    return file2;
-                }
-                file2.delete();
-                return null;
-            }
+    public /* synthetic */ n4a(qs8 qs8Var, byte b) {
+        this.a = b;
+        this.b = qs8Var;
+    }
+
+    public final void a(Exception exc) {
+        byte b = this.a;
+        qs8 qs8Var = this.b;
+        switch (b) {
+            case 0:
+                ((y6a) qs8Var.b).i.post(new n6a(qs8Var, exc, (byte) 0));
+                break;
+            default:
+                ((y6a) qs8Var.b).i.post(new n6a(qs8Var, exc, (byte) 1));
+                break;
         }
-        return null;
     }
 }

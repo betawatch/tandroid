@@ -1,13 +1,117 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.q;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface jtd {
-    void O(Bundle bundle);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class jtd implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public int b = 0;
+    public final /* synthetic */ jud c;
 
-    void f(tx2 tx2Var);
+    public /* synthetic */ jtd(jud judVar, byte b) {
+        this.a = b;
+        this.c = judVar;
+    }
 
-    void j(int i);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        jud judVar = this.c;
+        switch (b) {
+            case 0:
+                judVar.K0.setRotation(this.b);
+                this.b -= 45;
+                judVar.K0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(d93.g).start();
+                ztd[] ztdVarArr = judVar.B0;
+                ztd ztdVar = ztdVarArr[0];
+                if (ztdVar != null) {
+                    Drawable background = ztdVar.getBackground();
+                    if (background instanceof zu7) {
+                        ((zu7) background).y(false);
+                    } else {
+                        mrd mrdVar = judVar.w;
+                        if (judVar.b == 2) {
+                            judVar.m1 += 45;
+                            while (true) {
+                                int i = judVar.m1;
+                                if (i >= 360) {
+                                    judVar.m1 = i - 360;
+                                } else {
+                                    judVar.n1(judVar.e1, 0, true);
+                                }
+                            }
+                        } else if (mrdVar != null) {
+                            mrdVar.n += 45;
+                            while (true) {
+                                int i2 = mrdVar.n;
+                                if (i2 >= 360) {
+                                    mrdVar.n = i2 - 360;
+                                } else {
+                                    ord.s1(false, false);
+                                }
+                            }
+                        }
+                    }
+                }
+                ztd ztdVar2 = ztdVarArr[1];
+                if (ztdVar2 != null) {
+                    Drawable background2 = ztdVar2.getBackground();
+                    if (background2 instanceof zu7) {
+                        ((zu7) background2).y(false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                crd crdVar = judVar.W;
+                judVar.L0.setRotation(this.b);
+                this.b -= 45;
+                judVar.L0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(d93.g).start();
+                mrd mrdVar2 = judVar.w;
+                if (!mrdVar2.i) {
+                    int i3 = mrdVar2.h;
+                    int i4 = mrdVar2.e;
+                    if (i3 != 0) {
+                        if (i4 == 0) {
+                            i4 = mrdVar2.c;
+                        }
+                        mrdVar2.e = mrdVar2.f;
+                        mrdVar2.f = mrdVar2.g;
+                        mrdVar2.g = i3;
+                        mrdVar2.h = i4;
+                        i3 = i4;
+                    } else {
+                        if (i4 == 0) {
+                            i4 = mrdVar2.c;
+                        }
+                        mrdVar2.e = mrdVar2.f;
+                        mrdVar2.f = mrdVar2.g;
+                        mrdVar2.g = i4;
+                    }
+                    judVar.a0.e(i3, 3);
+                    judVar.a0.e(mrdVar2.g, 2);
+                    judVar.a0.e(mrdVar2.f, 1);
+                    q qVar = judVar.a0;
+                    int i5 = mrdVar2.e;
+                    if (i5 == 0) {
+                        i5 = mrdVar2.c;
+                    }
+                    qVar.e(i5, 0);
+                    judVar.P0[1].b(0, mrdVar2.e);
+                    judVar.P0[1].b(1, mrdVar2.f);
+                    judVar.P0[1].b(2, mrdVar2.g);
+                    judVar.P0[1].b(3, mrdVar2.h);
+                    ord.s1(true, true);
+                    judVar.z0.n1();
+                    break;
+                } else if (crdVar.j() != null) {
+                    crdVar.j().y(false);
+                    break;
+                }
+                break;
+        }
+    }
 }

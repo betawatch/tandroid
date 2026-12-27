@@ -1,80 +1,54 @@
 // default package
 
-import android.net.Uri;
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class g81 extends mi0 {
-    public final f81 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g81(byte[] bArr) {
-        super(false);
-        f81 f81Var = new f81(bArr);
-        this.a = f81Var;
-        tjf.f(bArr.length > 0);
+public abstract class g81 {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
+        }
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
+        }
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
+        }
+        return copyOf;
     }
 
-    @Override // kc3
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
+    public static byte[] b(InputStream inputStream) {
+        inputStream.getClass();
+        ArrayDeque arrayDeque = new ArrayDeque(20);
+        int i = 128;
+        int i2 = 0;
+        while (i2 < 2147483639) {
+            int min = Math.min(i, 2147483639 - i2);
+            byte[] bArr = new byte[min];
+            arrayDeque.add(bArr);
+            int i3 = 0;
+            while (i3 < min) {
+                int read = inputStream.read(bArr, i3, min - i3);
+                if (read == -1) {
+                    return a(arrayDeque, i2);
+                }
+                i3 += read;
+                i2 += read;
+            }
+            i = wxg.e(i * (i < 4096 ? 4 : 2));
         }
-        this.b = null;
-        this.c = null;
-    }
-
-    @Override // kc3
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override // kc3
-    public final long open(qc3 qc3Var) {
-        transferInitializing(qc3Var);
-        Uri uri = qc3Var.a;
-        long j = qc3Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = qc3Var.e;
-        if (j2 > bArr.length) {
-            throw new nc3(2008);
+        if (inputStream.read() == -1) {
+            return a(arrayDeque, 2147483639);
         }
-        int i = (int) j2;
-        this.d = i;
-        int length = bArr.length - i;
-        this.e = length;
-        if (j != -1) {
-            this.e = (int) Math.min(length, j);
-        }
-        this.f = true;
-        transferStarted(qc3Var);
-        return j != -1 ? j : this.e;
-    }
-
-    @Override // cc3
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.e;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
+        throw new OutOfMemoryError("input is too large to fit in a byte array");
     }
 }

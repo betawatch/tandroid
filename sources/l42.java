@@ -1,42 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.os.Build;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l42 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m42 b;
+public final class l42 extends iz4 {
+    public final t42 O;
 
-    public /* synthetic */ l42(m42 m42Var, byte b) {
-        this.a = b;
-        this.b = m42Var;
+    public l42(t42 t42Var, krd krdVar, Context context) {
+        super(context, krdVar);
+        this.O = t42Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
-        byte b = this.a;
-        m42 m42Var = this.b;
-        switch (b) {
-            case 0:
-                m42Var.g(canvas, rectF);
-                break;
-            case 1:
-                un9 un9Var = (un9) m42Var.y;
-                int width = un9Var.getWidth();
-                int height = un9Var.getHeight();
-                if ((un9Var.getParent() instanceof ViewGroup) && ((ViewGroup) un9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
-                }
-                if (un9Var.getClipToPadding()) {
-                    canvas.clipRect(un9Var.getPaddingLeft(), un9Var.getPaddingTop(), width - un9Var.getPaddingRight(), height - un9Var.getPaddingBottom());
-                }
-                un9Var.e(canvas, rectF);
-                break;
-            default:
-                m42Var.f(canvas, rectF);
-                break;
+    public final boolean h() {
+        n7 n7Var = this.r;
+        boolean isFocused = n7Var.isFocused();
+        t42 t42Var = this.O;
+        boolean z = isFocused && t42Var.J;
+        if (n7Var.length() == 0 && !z) {
+            t42Var.getClass();
+            if (!n7Var.hasFocus()) {
+                return false;
+            }
+            if (Build.VERSION.SDK_INT < 28) {
+                t42Var.c.requestFocus();
+                return false;
+            }
+            n7Var.clearFocus();
+            return false;
         }
+        if (n7Var.length() > 0) {
+            n7Var.setText("");
+        }
+        t42Var.j(n7Var);
+        if (!n7Var.hasFocus()) {
+            return true;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            t42Var.c.requestFocus();
+            return true;
+        }
+        n7Var.clearFocus();
+        return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.O.A0(this.r, true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

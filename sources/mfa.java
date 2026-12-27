@@ -1,48 +1,37 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mfa implements a78, we {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mfa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qfa b;
+    public final /* synthetic */ tfa b;
+    public final /* synthetic */ TLRPC.EncryptedChat c;
 
-    public /* synthetic */ mfa(qfa qfaVar, byte b) {
+    public /* synthetic */ mfa(tfa tfaVar, TLRPC.EncryptedChat encryptedChat, byte b) {
         this.a = b;
-        this.b = qfaVar;
+        this.b = tfaVar;
+        this.c = encryptedChat;
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qfa qfaVar = this.b;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        tfa tfaVar = this.b;
         switch (b) {
+            case 0:
+                tfaVar.getNotificationCenter().k(38, encryptedChat);
+                tfaVar.w(encryptedChat, null);
+                break;
             case 1:
-                ef efVar2 = qfaVar.h0;
-                if (efVar2 != null) {
-                    efVar2.dismiss();
-                    break;
-                }
+                tfaVar.getNotificationCenter().k(38, encryptedChat);
+                tfaVar.w(encryptedChat, null);
                 break;
             default:
-                ef efVar3 = qfaVar.h0;
-                if (efVar3 != null) {
-                    efVar3.dismiss();
-                    qfaVar.h0 = null;
-                }
-                qfaVar.dismiss();
+                tfaVar.getNotificationCenter().k(38, encryptedChat);
                 break;
         }
-    }
-
-    @Override // a78
-    public final ipd z1(View view, ipd ipdVar) {
-        x26 J0 = cn.J0(ipdVar, false);
-        qfa qfaVar = this.b;
-        qfaVar.e = J0;
-        qfaVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
-        qfaVar.b.requestLayout();
-        return ipd.b;
     }
 }

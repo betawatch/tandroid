@@ -1,81 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class jl9 extends yg0 {
-    public boolean K;
-    public rn L;
-    public tn M;
-    public boolean N;
-    public final /* synthetic */ ll9 O;
+public final class jl9 extends zo9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vl9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jl9(ll9 ll9Var, Context context) {
-        super(context);
-        this.O = ll9Var;
-        getImageReceiver().R(3);
+    public /* synthetic */ jl9(vl9 vl9Var, byte b) {
+        this.a = b;
+        this.b = vl9Var;
     }
 
-    @Override // yg0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.N = true;
-        rn rnVar = this.L;
-        if (rnVar != null) {
-            rnVar.b(this);
+    @Override // zo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+        byte b = this.a;
+        vl9 vl9Var = this.b;
+        switch (b) {
+            case 0:
+                super.d(rect, view, recyclerView, mp9Var);
+                if (!vl9Var.n()) {
+                    int U = RecyclerView.U(view);
+                    if (U == 0) {
+                        rect.left = an.M(6.0f);
+                    }
+                    rect.right = an.M(4.0f);
+                    if (U == vl9Var.e0.b() - 1) {
+                        if ((!vl9Var.b0.isEmpty() && !kq7.w1(vl9Var.N).T3()) || vl9Var.n()) {
+                            rect.right = an.M(2.0f);
+                            break;
+                        } else {
+                            rect.right = an.M(6.0f);
+                            break;
+                        }
+                    }
+                } else {
+                    rect.left = 0;
+                    rect.right = 0;
+                    break;
+                }
+                break;
+            default:
+                int U2 = RecyclerView.U(view);
+                if (U2 == 0) {
+                    rect.left = an.M(8.0f);
+                }
+                if (U2 == vl9Var.e0.b() - 1) {
+                    rect.right = an.M(8.0f);
+                    break;
+                }
+                break;
         }
-        tn tnVar = this.M;
-        if (tnVar != null) {
-            tnVar.f(this);
-        }
-    }
-
-    @Override // yg0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.N = false;
-        rn rnVar = this.L;
-        if (rnVar != null) {
-            rnVar.o(this);
-        }
-        tn tnVar = this.M;
-        if (tnVar != null) {
-            tnVar.d(this);
-        }
-    }
-
-    @Override // yg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        rn rnVar = this.L;
-        if (rnVar != null) {
-            rnVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.L.setAlpha(v28.d4);
-            this.L.draw(canvas);
-            this.K = true;
-            return;
-        }
-        tn tnVar = this.M;
-        if (tnVar != null) {
-            tnVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.M.b(canvas);
-            this.K = true;
-            return;
-        }
-        if (getImageReceiver().x() != null && getImageReceiver().x().m0) {
-            this.K = true;
-        }
-        if (!this.K && getImageReceiver().x() != null && !getImageReceiver().x().m0) {
-            ll9 ll9Var = this.O;
-            if (ll9Var.a != 2 || ll9Var.z) {
-                getImageReceiver().x().J(0, false, false);
-                getImageReceiver().x().start();
-            } else {
-                getImageReceiver().x().J(getImageReceiver().x().e[0] - 1, false, false);
-            }
-        }
-        super.onDraw(canvas);
     }
 }

@@ -1,76 +1,67 @@
 // default package
 
-import sun.misc.Unsafe;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pac extends i86 {
-    public static final /* synthetic */ long h = ez.a.objectFieldOffset(pac.class.getDeclaredField("_state$volatile"));
-    private volatile /* synthetic */ int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public yv3 f;
+public final class pac extends x9c {
+    public long channel_id;
+    private int flags;
+    public TLRPC.Message last_message;
+    public int last_msg_date;
+    public int last_msg_id;
+    public int pts;
+    public int read_inbox_max_id;
+    public int read_outbox_max_id;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateChannelTooLong";
     }
 
-    @Override // i86
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // i86
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
-                    return;
-                }
-                n(intVolatile);
-                throw null;
-            }
-            pac pacVar = this;
-            if (unsafe.compareAndSwapInt(pacVar, h, intVolatile, 2)) {
-                pacVar.e.interrupt();
-                unsafe.putIntVolatile(pacVar, j, 3);
-                return;
-            }
-            this = pacVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.pts = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.last_msg_id = inputSerializedData.readInt32(z);
+            this.last_msg_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.last_message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.read_inbox_max_id = inputSerializedData.readInt32(z);
+            this.read_outbox_max_id = inputSerializedData.readInt32(z);
         }
     }
 
-    public final void m() {
-        pac pacVar;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == 0) {
-                pacVar = this;
-                if (unsafe.compareAndSwapInt(pacVar, j, intVolatile, 1)) {
-                    yv3 yv3Var = pacVar.f;
-                    if (yv3Var != null) {
-                        yv3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                pacVar = this;
-            }
-            this = pacVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1423884917);
+        int flag = TLObject.setFlag(this.flags, 4, this.last_message != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.channel_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.pts);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.last_msg_id);
+            outputSerializedData.writeInt32(this.last_msg_date);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.last_message.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.read_inbox_max_id);
+            outputSerializedData.writeInt32(this.read_outbox_max_id);
         }
     }
 }

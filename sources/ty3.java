@@ -1,35 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ty3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uy3 b;
+public abstract class ty3 {
+    public static final /* synthetic */ int a = 0;
 
-    public /* synthetic */ ty3(uy3 uy3Var, byte b) {
-        this.a = b;
-        this.b = uy3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uy3 uy3Var = this.b;
-        switch (b) {
-            case 0:
-                if (uy3Var.O > 0) {
-                    uy3Var.dualToggleShape();
-                    try {
-                        uy3Var.performHapticFeedback(0, 1);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            default:
-                uy3Var.focusToPoint((int) uy3Var.M, (int) uy3Var.N);
-                break;
+    static {
+        for (int i = 0; i < 4; i++) {
         }
     }
 }

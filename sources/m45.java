@@ -1,19 +1,9 @@
 // default package
 
-import android.view.MotionEvent;
+import android.view.GestureDetector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public interface m45 {
-    void d();
-
-    boolean onDown(MotionEvent motionEvent);
-
-    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    void onLongPress(MotionEvent motionEvent);
-
-    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    boolean onSingleTapUp(MotionEvent motionEvent);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class m45 extends GestureDetector.SimpleOnGestureListener {
+    public abstract boolean a();
 }

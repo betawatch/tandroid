@@ -1,43 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class nxc {
-    public float a;
-    public float b;
-    public float c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public nxc(float f) {
-        d(f);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class nxc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public byte[] data;
+    public qgc query_type;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zkc) TLObject.TLdeserialize("messages.botWidgetQueryAnswer", -1783156701 != i ? null : new zkc(), inputSerializedData, i, z);
     }
 
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float z = pl4.z(this.c, f2, f, f2);
-        if (this.a == z) {
-            return false;
-        }
-        this.a = z;
-        return true;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.getProfileWidgetQueryAnswer";
     }
 
-    public final boolean b(float f) {
-        return this.c != f;
-    }
-
-    public final void c(boolean z) {
-        if (!z) {
-            this.b = this.a;
-            return;
-        }
-        float f = this.c;
-        this.a = f;
-        this.b = f;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2055962508);
+        this.bot.serializeToStream(outputSerializedData);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

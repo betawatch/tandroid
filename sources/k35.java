@@ -1,13 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class k35 {
-    public s25 a;
-    public final l17 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-    public k35(s25 s25Var, l17 l17Var) {
-        this.a = s25Var;
-        this.b = l17Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class k35 extends c35 {
+    public final /* synthetic */ byte q0 = 0;
+    public final /* synthetic */ Object r0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k35(int i, Context context, ua3 ua3Var, float f, String str) {
+        super(i, context, ua3Var, null, true, f, false, false);
+        this.r0 = str;
+    }
+
+    @Override // c35
+    public final void a() {
+        switch (this.q0) {
+            case 1:
+                lvb lvbVar = (lvb) this.r0;
+                lvbVar.Q0.setTranslationY(lvbVar.n.getMeasuredHeight() - lvbVar.Q0.h());
+                wtb wtbVar = lvbVar.u2;
+                if (wtbVar != null) {
+                    wtbVar.run();
+                    lvbVar.u2 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // c35
+    public final void c(boolean z) {
+        switch (this.q0) {
+            case 1:
+                if (((lvb) this.r0).j0 == 0 && z) {
+                    an.h3(new oub(this, (byte) 0));
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.q0) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                lvb lvbVar = (lvb) this.r0;
+                lvbVar.P0 = true;
+                lvbVar.d(false);
+                return true;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // c35
+    public final String getTitle() {
+        switch (this.q0) {
+            case 0:
+                return (String) this.r0;
+            default:
+                return super.getTitle();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.q0) {
+            case 1:
+                super.setTranslationY(f);
+                lvb lvbVar = (lvb) this.r0;
+                if (lvbVar.o2) {
+                    float i = Utilities.i(1.0f - (f / (lvbVar.n.getMeasuredHeight() - lvbVar.Q0.h())), 1.0f, 0.0f);
+                    lvbVar.r.b(an.M(-32.0f) * i);
+                    lvbVar.r.setAlpha(1.0f - (0.6f * i));
+                    lvbVar.m0.setAlpha(1.0f - i);
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k35(lvb lvbVar, int i, Context context, ua3 ua3Var, j17 j17Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, ua3Var, j17Var, z, 1.39f, z2, z3);
+        this.r0 = lvbVar;
     }
 }

@@ -1,27 +1,65 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yw5 {
-    public static final yw5 a;
-    public static final yw5 b;
-    public static final /* synthetic */ yw5[] c;
+public interface yw5 {
+    e getBackgroundFragment();
 
-    static {
-        yw5 yw5Var = new yw5("BACK", 0);
-        a = yw5Var;
-        yw5 yw5Var2 = new yw5("MENU", 1);
-        b = yw5Var2;
-        c = new yw5[]{yw5Var, yw5Var2};
-    }
+    d01 getBottomSheet();
 
-    public static yw5 valueOf(String str) {
-        return (yw5) Enum.valueOf(yw5.class, str);
-    }
+    List getFragmentStack();
 
-    public static yw5[] values() {
-        return (yw5[]) c.clone();
-    }
+    e getLastFragment();
+
+    vg7 getMessageDrawableOutMediaStart();
+
+    vg7 getMessageDrawableOutStart();
+
+    FrameLayout getOverlayContainerView();
+
+    Activity getParentActivity();
+
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(uw5 uw5Var);
+
+    void setDrawerLayoutContainer(vx3 vx3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

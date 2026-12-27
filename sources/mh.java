@@ -1,36 +1,119 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mh implements r58 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t58 b;
-    public final /* synthetic */ t58 c;
-    public final /* synthetic */ t58 d;
+import android.app.Activity;
+import java.io.IOException;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public /* synthetic */ mh(t58 t58Var, t58 t58Var2, t58 t58Var3, byte b) {
-        this.a = b;
-        this.b = t58Var;
-        this.c = t58Var2;
-        this.d = t58Var3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mh implements ve, fy2 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ mh(jr jrVar, kn6 kn6Var, p67 p67Var, IOException iOException, boolean z) {
+        this.c = jrVar;
+        this.d = kn6Var;
+        this.e = p67Var;
+        this.f = iOException;
+        this.b = z;
     }
 
-    @Override // r58
-    public final void g(t58 t58Var, int i) {
+    @Override // fy2
+    public final void accept(Object obj) {
+        jr jrVar = (jr) this.c;
+        ((bd7) obj).x(jrVar.b, (xc7) jrVar.c, (kn6) this.d, (p67) this.e, (IOException) this.f, this.b);
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        int i2;
         byte b = this.a;
-        t58 t58Var2 = this.d;
-        t58 t58Var3 = this.c;
-        t58 t58Var4 = this.b;
+        boolean z = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
         switch (b) {
             case 0:
-                el.v0(t58Var4, t58Var3, t58Var2);
+                c68 c68Var = (c68) obj4;
+                c68 c68Var2 = (c68) obj3;
+                c68 c68Var3 = (c68) obj2;
+                wg wgVar = (wg) obj;
+                if (z) {
+                    dl.d(c68Var, c68Var2, c68Var3);
+                }
+                int value = c68Var3.getValue();
+                int value2 = c68Var2.getValue();
+                int value3 = c68Var.getValue();
+                rh8 rh8Var = (rh8) wgVar.c;
+                int i3 = wgVar.b;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) wgVar.d;
+                if (i3 == 8) {
+                    int[] iArr = rh8Var.y;
+                    iArr[0] = value;
+                    iArr[1] = value2 + 1;
+                    iArr[2] = value3;
+                }
+                editTextBoldCursor.setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(value3), Integer.valueOf(value2 + 1), Integer.valueOf(value)));
                 break;
             case 1:
-                el.v0(t58Var4, t58Var3, t58Var2);
-                break;
+                bx1 bx1Var = (bx1) obj4;
+                ahc ahcVar = (ahc) obj;
+                rx1 rx1Var = bx1Var.a;
+                x0 x0Var = new x0(bx1Var, (wf2) obj3, (byte) 28);
+                if (!((boolean[]) obj2)[0]) {
+                    x0Var.a(Boolean.FALSE);
+                    break;
+                } else if (!z && (ahcVar == null || !ahcVar.sensitive_can_change)) {
+                    x0Var.a(Boolean.TRUE);
+                    break;
+                } else {
+                    Activity parentActivity = rx1Var.getParentActivity();
+                    i2 = ((e) rx1Var).currentAccount;
+                    ThemeActivity.Q0(i2, rx1Var.getResourceProvider(), new x0(bx1Var, x0Var, (byte) 29), parentActivity);
+                    break;
+                }
             default:
-                el.b(t58Var4, t58Var3, t58Var2);
+                rx1 rx1Var2 = (rx1) obj;
+                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                gy1 gy1Var = new gy1(rx1Var2, (vh7) obj3, (wpa) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
+                twoStepVerificationActivity.c0 = (byte) 0;
+                twoStepVerificationActivity.e0 = gy1Var;
+                rx1Var2.presentFragment(twoStepVerificationActivity);
                 break;
         }
+    }
+
+    public /* synthetic */ mh(bx1 bx1Var, wf2 wf2Var, boolean[] zArr, boolean z, ahc ahcVar) {
+        this.c = bx1Var;
+        this.d = wf2Var;
+        this.e = zArr;
+        this.b = z;
+        this.f = ahcVar;
+    }
+
+    public /* synthetic */ mh(wpa wpaVar, boolean z, vh7 vh7Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, rx1 rx1Var) {
+        this.c = wpaVar;
+        this.b = z;
+        this.d = vh7Var;
+        this.e = keyboardButtonProto;
+        this.f = rx1Var;
+    }
+
+    public /* synthetic */ mh(boolean z, c68 c68Var, c68 c68Var2, c68 c68Var3, wg wgVar) {
+        this.b = z;
+        this.c = c68Var;
+        this.d = c68Var2;
+        this.e = c68Var3;
+        this.f = wgVar;
     }
 }

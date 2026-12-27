@@ -1,54 +1,147 @@
 // default package
 
-import java.io.InputStream;
-import java.util.ArrayDeque;
-import java.util.Arrays;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class k81 {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
-        }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+public class k81 implements Iterable, Serializable {
+    public static final k81 c = new k81(d46.b);
+    public static final j81 d;
+    public int a = 0;
+    public final byte[] b;
+
+    static {
+        d = ql.a() ? new ju7() : new sr5();
     }
 
-    public static byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ArrayDeque arrayDeque = new ArrayDeque(20);
-        int i = 128;
-        int i2 = 0;
-        while (i2 < 2147483639) {
-            int min = Math.min(i, 2147483639 - i2);
-            byte[] bArr = new byte[min];
-            arrayDeque.add(bArr);
-            int i3 = 0;
-            while (i3 < min) {
-                int read = inputStream.read(bArr, i3, min - i3);
-                if (read == -1) {
-                    return a(arrayDeque, i2);
-                }
-                i3 += read;
-                i2 += read;
+    public k81(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int g(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
+        }
+        if (i < 0) {
+            bv3.d(kl4.p(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        if (i2 < i) {
+            bv3.d(w50.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
+        }
+        bv3.d(w50.h(i2, i3, "End index: ", " >= "));
+        return 0;
+    }
+
+    public static k81 h(int i, int i2, byte[] bArr) {
+        g(i, i + i2, bArr.length);
+        return new k81(d.e(i, i2, bArr));
+    }
+
+    public byte c(int i) {
+        return this.b[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof k81) && size() == ((k81) obj).size()) {
+            if (size() == 0) {
+                return true;
             }
-            i = hdf.e(i * (i < 4096 ? 4 : 2));
+            if (!(obj instanceof k81)) {
+                return obj.equals(this);
+            }
+            k81 k81Var = (k81) obj;
+            int i = this.a;
+            int i2 = k81Var.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int size = size();
+                if (size > k81Var.size()) {
+                    yaf.b(size, size());
+                    return false;
+                }
+                if (size > k81Var.size()) {
+                    yaf.g(k81Var.size(), ayb.l(size, "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = k81Var.b;
+                int l = l() + size;
+                int l2 = l();
+                int l3 = k81Var.l();
+                while (l2 < l) {
+                    if (this.b[l2] == bArr[l3]) {
+                        l2++;
+                        l3++;
+                    }
+                }
+                return true;
+            }
         }
-        if (inputStream.read() == -1) {
-            return a(arrayDeque, 2147483639);
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
         }
-        throw new OutOfMemoryError("input is too large to fit in a byte array");
+        int size = size();
+        int l = l();
+        int i2 = size;
+        for (int i3 = l; i3 < l + size; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new h81(this);
+    }
+
+    public void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public int l() {
+        return 0;
+    }
+
+    public byte m(int i) {
+        return this.b[i];
+    }
+
+    public int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int size = size();
+        if (size() <= 50) {
+            concat = z8h.a(this);
+        } else {
+            int g = g(0, 47, size());
+            concat = z8h.a(g == 0 ? c : new i81(this.b, l(), g)).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(size);
+        sb.append(" contents=\"");
+        return w50.k(sb, concat, "\">");
     }
 }

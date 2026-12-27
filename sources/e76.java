@@ -1,291 +1,730 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.TransitionDrawable;
-import android.view.GestureDetector;
+import android.util.Log;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
-import android.view.ViewGroup;
+import android.view.ViewParent;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class e76 implements ko9 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public class e76 extends zo9 implements cp9 {
+    public int I;
+    public int K;
+    public RecyclerView L;
+    public VelocityTracker N;
+    public ArrayList O;
+    public ArrayList P;
+    public hk3 R;
+    public c76 S;
+    public Rect U;
+    public long V;
+    public float d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public final b76 y;
+    public final ArrayList a = new ArrayList();
+    public final float[] b = new float[2];
+    public pp9 c = null;
+    public int x = -1;
+    public byte H = 0;
+    public final ArrayList J = new ArrayList();
+    public final u04 M = new u04(this, 19);
+    public View Q = null;
+    public final z66 T = new z66(this);
 
-    public e76(un9 un9Var, Context context) {
-        this.b = un9Var;
-        mo4 mo4Var = new mo4(context, new nn9(this));
-        un9Var.O1 = mo4Var;
-        ((o45) mo4Var.b).t = false;
+    public e76(b76 b76Var) {
+        this.y = b76Var;
     }
 
-    @Override // ko9
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                j76 j76Var = (j76) this.b;
-                x04 x04Var = j76Var.M;
-                ((GestureDetector) j76Var.R.b).onTouchEvent(motionEvent);
-                VelocityTracker velocityTracker = j76Var.N;
-                if (velocityTracker != null) {
-                    velocityTracker.addMovement(motionEvent);
-                }
-                if (j76Var.x != -1) {
-                    int actionMasked = motionEvent.getActionMasked();
-                    int findPointerIndex = motionEvent.findPointerIndex(j76Var.x);
-                    if (findPointerIndex >= 0) {
-                        j76Var.j(actionMasked, findPointerIndex, motionEvent);
-                    }
-                    vo9 vo9Var = j76Var.c;
-                    if (vo9Var != null) {
-                        if (actionMasked != 1) {
-                            if (actionMasked == 2) {
-                                if (findPointerIndex >= 0) {
-                                    j76Var.t(j76Var.I, findPointerIndex, motionEvent);
-                                    j76Var.p(vo9Var);
-                                    j76Var.L.removeCallbacks(x04Var);
-                                    x04Var.run();
-                                    j76Var.L.invalidate();
-                                    break;
-                                }
-                            } else if (actionMasked == 3) {
-                                VelocityTracker velocityTracker2 = j76Var.N;
-                                if (velocityTracker2 != null) {
-                                    velocityTracker2.clear();
-                                }
-                            } else if (actionMasked == 6) {
-                                int actionIndex = motionEvent.getActionIndex();
-                                if (motionEvent.getPointerId(actionIndex) == j76Var.x) {
-                                    j76Var.x = motionEvent.getPointerId(actionIndex == 0 ? 1 : 0);
-                                    j76Var.t(j76Var.I, actionIndex, motionEvent);
-                                    break;
-                                }
-                            }
-                        }
-                        j76Var.q(null, 0);
-                        j76Var.x = -1;
-                        break;
-                    }
-                }
-                break;
+    public static boolean o(View view, float f, float f2, float f3, float f4) {
+        return f >= f3 && f <= f3 + ((float) view.getWidth()) && f2 >= f4 && f2 <= f4 + ((float) view.getHeight());
+    }
+
+    @Override // cp9
+    public final void b(View view) {
+        if (view == this.Q) {
+            this.Q = null;
+        }
+        pp9 W = this.L.W(view);
+        if (W != null) {
+            pp9 pp9Var = this.c;
+            if (pp9Var != null && W == pp9Var) {
+                q(null, 0);
+                return;
+            }
+            l(W, false);
+            if (this.a.remove(W.a)) {
+                this.y.a(this.L, W);
+            }
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:138:0x027c  */
-    /* JADX WARN: Removed duplicated region for block: B:141:0x0283  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x0285  */
-    @Override // ko9
+    @Override // zo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+        rect.setEmpty();
+    }
+
+    @Override // zo9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        float f;
+        float f2;
+        if (this.c != null) {
+            float[] fArr = this.b;
+            n(fArr);
+            float f3 = fArr[0];
+            f = fArr[1];
+            f2 = f3;
+        } else {
+            f = 0.0f;
+            f2 = 0.0f;
+        }
+        pp9 pp9Var = this.c;
+        byte b = this.H;
+        b76 b76Var = this.y;
+        b76Var.getClass();
+        ArrayList arrayList = this.J;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            a76 a76Var = (a76) arrayList.get(i);
+            pp9 pp9Var2 = a76Var.e;
+            float f4 = a76Var.a;
+            float f5 = a76Var.c;
+            if (f4 == f5) {
+                a76Var.r = pp9Var2.a.getTranslationX();
+            } else {
+                a76Var.r = kl4.z(f5, f4, a76Var.y, f4);
+            }
+            float f6 = a76Var.b;
+            float f7 = a76Var.d;
+            if (f6 == f7) {
+                a76Var.s = pp9Var2.a.getTranslationY();
+            } else {
+                a76Var.s = kl4.z(f7, f6, a76Var.y, f6);
+            }
+            int save = canvas.save();
+            pp9 pp9Var3 = a76Var.e;
+            float f8 = a76Var.r;
+            float f9 = a76Var.s;
+            byte b2 = a76Var.f;
+            b76 b76Var2 = b76Var;
+            b76Var2.n(canvas, recyclerView, pp9Var3, f8, f9, b2, false);
+            canvas.restoreToCount(save);
+            i++;
+            b76Var = b76Var2;
+        }
+        b76 b76Var3 = b76Var;
+        if (pp9Var != null) {
+            int save2 = canvas.save();
+            b76Var3.n(canvas, recyclerView, pp9Var, f2, f, b, true);
+            canvas.restoreToCount(save2);
+        }
+    }
+
+    @Override // zo9
+    public final void g(Canvas canvas, RecyclerView recyclerView) {
+        boolean z = false;
+        if (this.c != null) {
+            float[] fArr = this.b;
+            n(fArr);
+            float f = fArr[0];
+            float f2 = fArr[1];
+        }
+        pp9 pp9Var = this.c;
+        this.y.getClass();
+        ArrayList arrayList = this.J;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            a76 a76Var = (a76) arrayList.get(i);
+            int save = canvas.save();
+            View view = a76Var.e.a;
+            canvas.restoreToCount(save);
+        }
+        if (pp9Var != null) {
+            canvas.restoreToCount(canvas.save());
+        }
+        for (int i2 = size - 1; i2 >= 0; i2--) {
+            a76 a76Var2 = (a76) arrayList.get(i2);
+            if (!a76Var2.x) {
+                z = true;
+            } else if (!a76Var2.n) {
+                arrayList.remove(i2);
+            }
+        }
+        if (z) {
+            recyclerView.invalidate();
+        }
+    }
+
+    public final void h(RecyclerView recyclerView) {
+        RecyclerView recyclerView2 = this.L;
+        if (recyclerView2 != recyclerView) {
+            z66 z66Var = this.T;
+            if (recyclerView2 != null) {
+                recyclerView2.v0(this);
+                RecyclerView recyclerView3 = this.L;
+                recyclerView3.I.remove(z66Var);
+                if (recyclerView3.J == z66Var) {
+                    recyclerView3.J = null;
+                }
+                ArrayList arrayList = this.L.T;
+                if (arrayList != null) {
+                    arrayList.remove(this);
+                }
+                ArrayList arrayList2 = this.J;
+                int size = arrayList2.size();
+                while (true) {
+                    size--;
+                    if (size < 0) {
+                        break;
+                    }
+                    this.y.a(this.L, ((a76) arrayList2.get(0)).e);
+                }
+                arrayList2.clear();
+                this.Q = null;
+                VelocityTracker velocityTracker = this.N;
+                if (velocityTracker != null) {
+                    velocityTracker.recycle();
+                    this.N = null;
+                }
+                c76 c76Var = this.S;
+                if (c76Var != null) {
+                    c76Var.a = false;
+                    this.S = null;
+                }
+                if (this.R != null) {
+                    this.R = null;
+                }
+            }
+            this.L = recyclerView;
+            if (recyclerView != null) {
+                recyclerView.getResources();
+                this.f = an.M(120.0f);
+                this.h = an.M(800.0f);
+                this.K = ViewConfiguration.get(this.L.getContext()).getScaledTouchSlop();
+                this.L.i(this);
+                this.L.k(z66Var);
+                this.L.j(this);
+                this.S = new c76(this);
+                this.R = new hk3(this.L.getContext(), this.S);
+            }
+        }
+    }
+
+    public final int i(pp9 pp9Var, int i) {
+        if ((i & 12) == 0) {
+            return 0;
+        }
+        int i2 = this.n > 0.0f ? 8 : 4;
+        VelocityTracker velocityTracker = this.N;
+        b76 b76Var = this.y;
+        if (velocityTracker != null && this.x > -1) {
+            velocityTracker.computeCurrentVelocity(1000, b76Var.i(this.h));
+            float xVelocity = this.N.getXVelocity(this.x);
+            float yVelocity = this.N.getYVelocity(this.x);
+            int i3 = xVelocity > 0.0f ? 8 : 4;
+            float abs = Math.abs(xVelocity);
+            if ((i3 & i) != 0 && i2 == i3 && abs >= b76Var.g(this.f) && abs > Math.abs(yVelocity)) {
+                return i3;
+            }
+        }
+        float h = b76Var.h() * this.L.getWidth();
+        if ((i & i2) == 0 || Math.abs(this.n) <= h) {
+            return 0;
+        }
+        return i2;
+    }
+
+    public final void j(int i, int i2, MotionEvent motionEvent) {
+        View m;
+        if (this.c == null && i == 2 && this.H != 2) {
+            b76 b76Var = this.y;
+            if (!b76Var.k() || this.L.getScrollState() == 1) {
+                return;
+            }
+            ap9 layoutManager = this.L.getLayoutManager();
+            int i3 = this.x;
+            pp9 pp9Var = null;
+            if (i3 != -1) {
+                int findPointerIndex = motionEvent.findPointerIndex(i3);
+                float x = motionEvent.getX(findPointerIndex) - this.d;
+                float y = motionEvent.getY(findPointerIndex) - this.e;
+                float abs = Math.abs(x);
+                float abs2 = Math.abs(y);
+                float f = this.K;
+                if ((abs >= f || abs2 >= f) && ((abs <= abs2 || !layoutManager.d()) && ((abs2 <= abs || !layoutManager.e()) && (m = m(motionEvent)) != null))) {
+                    pp9Var = this.L.W(m);
+                }
+            }
+            if (pp9Var != null) {
+                RecyclerView recyclerView = this.L;
+                int f2 = b76Var.f(recyclerView, pp9Var);
+                WeakHashMap weakHashMap = sne.a;
+                int b = (b76Var.b(f2, recyclerView.getLayoutDirection()) & 65280) >> 8;
+                if (b != 0) {
+                    float x2 = motionEvent.getX(i2);
+                    float y2 = motionEvent.getY(i2);
+                    float f3 = x2 - this.d;
+                    float f4 = y2 - this.e;
+                    float abs3 = Math.abs(f3);
+                    float abs4 = Math.abs(f4);
+                    float f5 = this.K;
+                    if (abs3 >= f5 || abs4 >= f5) {
+                        if (abs3 > abs4) {
+                            if (f3 < 0.0f && (b & 4) == 0) {
+                                return;
+                            }
+                            if (f3 > 0.0f && (b & 8) == 0) {
+                                return;
+                            }
+                        } else {
+                            if (f4 < 0.0f && (b & 1) == 0) {
+                                return;
+                            }
+                            if (f4 > 0.0f && (b & 2) == 0) {
+                                return;
+                            }
+                        }
+                        this.r = 0.0f;
+                        this.n = 0.0f;
+                        this.x = motionEvent.getPointerId(0);
+                        q(pp9Var, 1);
+                    }
+                }
+            }
+        }
+    }
+
+    public final int k(pp9 pp9Var, int i) {
+        if ((i & 3) == 0) {
+            return 0;
+        }
+        int i2 = this.r > 0.0f ? 2 : 1;
+        VelocityTracker velocityTracker = this.N;
+        b76 b76Var = this.y;
+        if (velocityTracker != null && this.x > -1) {
+            velocityTracker.computeCurrentVelocity(1000, b76Var.i(this.h));
+            float xVelocity = this.N.getXVelocity(this.x);
+            float yVelocity = this.N.getYVelocity(this.x);
+            int i3 = yVelocity > 0.0f ? 2 : 1;
+            float abs = Math.abs(yVelocity);
+            if ((i3 & i) != 0 && i3 == i2 && abs >= b76Var.g(this.f) && abs > Math.abs(xVelocity)) {
+                return i3;
+            }
+        }
+        float h = b76Var.h() * this.L.getHeight();
+        if ((i & i2) == 0 || Math.abs(this.r) <= h) {
+            return 0;
+        }
+        return i2;
+    }
+
+    public final void l(pp9 pp9Var, boolean z) {
+        ArrayList arrayList = this.J;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            a76 a76Var = (a76) arrayList.get(size);
+            if (a76Var.e == pp9Var) {
+                a76Var.w |= z;
+                if (!a76Var.x) {
+                    a76Var.h.cancel();
+                }
+                arrayList.remove(size);
+                return;
+            }
+        }
+    }
+
+    public final View m(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        pp9 pp9Var = this.c;
+        if (pp9Var != null) {
+            View view = pp9Var.a;
+            if (o(view, x, y, this.s + this.n, this.w + this.r)) {
+                return view;
+            }
+        }
+        ArrayList arrayList = this.J;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            a76 a76Var = (a76) arrayList.get(size);
+            View view2 = a76Var.e.a;
+            if (o(view2, x, y, a76Var.r, a76Var.s)) {
+                return view2;
+            }
+        }
+        return this.L.H(x, y);
+    }
+
+    public final void n(float[] fArr) {
+        if ((this.I & 12) != 0) {
+            fArr[0] = (this.s + this.n) - this.c.a.getLeft();
+        } else {
+            fArr[0] = this.c.a.getTranslationX();
+        }
+        if ((this.I & 3) != 0) {
+            fArr[1] = (this.w + this.r) - this.c.a.getTop();
+        } else {
+            fArr[1] = this.c.a.getTranslationY();
+        }
+    }
+
+    public final void p(pp9 pp9Var) {
+        int bottom;
+        int abs;
+        int top;
+        int abs2;
+        int left;
+        int abs3;
+        int right;
+        int abs4;
+        View view;
+        int i;
+        int i2;
+        if (this.L.isLayoutRequested() || this.H != 2) {
+            return;
+        }
+        b76 b76Var = this.y;
+        b76Var.getClass();
+        int i3 = (int) (this.s + this.n);
+        int i4 = (int) (this.w + this.r);
+        View view2 = pp9Var.a;
+        if (Math.abs(i4 - view2.getTop()) >= view2.getHeight() * 0.5f || Math.abs(i3 - view2.getLeft()) >= view2.getWidth() * 0.5f) {
+            ArrayList arrayList = this.O;
+            if (arrayList == null) {
+                this.O = new ArrayList();
+                this.P = new ArrayList();
+            } else {
+                arrayList.clear();
+                this.P.clear();
+            }
+            int round = Math.round(this.s + this.n);
+            int round2 = Math.round(this.w + this.r);
+            int width = view2.getWidth() + round;
+            int height = view2.getHeight() + round2;
+            int i5 = (round + width) / 2;
+            int i6 = (round2 + height) / 2;
+            ap9 layoutManager = this.L.getLayoutManager();
+            int r = layoutManager.r();
+            int i7 = 0;
+            while (i7 < r) {
+                View q = layoutManager.q(i7);
+                int i8 = i7;
+                if (q != view2 && q.getBottom() >= round2 && q.getTop() <= height && q.getRight() >= round && q.getLeft() <= width) {
+                    pp9 W = this.L.W(q);
+                    int abs5 = Math.abs(i5 - ((q.getRight() + q.getLeft()) / 2));
+                    int abs6 = Math.abs(i6 - ((q.getBottom() + q.getTop()) / 2));
+                    int i9 = (abs6 * abs6) + (abs5 * abs5);
+                    view = view2;
+                    int size = this.O.size();
+                    i = i3;
+                    i2 = i4;
+                    int i10 = 0;
+                    int i11 = 0;
+                    while (i10 < size) {
+                        int i12 = size;
+                        if (i9 <= ((Integer) this.P.get(i10)).intValue()) {
+                            break;
+                        }
+                        i11++;
+                        i10++;
+                        size = i12;
+                    }
+                    this.O.add(i11, W);
+                    this.P.add(i11, Integer.valueOf(i9));
+                } else {
+                    view = view2;
+                    i = i3;
+                    i2 = i4;
+                }
+                i7 = i8 + 1;
+                view2 = view;
+                i3 = i;
+                i4 = i2;
+            }
+            View view3 = view2;
+            int i13 = i3;
+            int i14 = i4;
+            ArrayList arrayList2 = this.O;
+            if (arrayList2.size() != 0) {
+                int width2 = view3.getWidth() + i13;
+                int height2 = view3.getHeight() + i14;
+                int left2 = i13 - view3.getLeft();
+                int top2 = i14 - view3.getTop();
+                int size2 = arrayList2.size();
+                pp9 pp9Var2 = null;
+                int i15 = -1;
+                for (int i16 = 0; i16 < size2; i16++) {
+                    pp9 pp9Var3 = (pp9) arrayList2.get(i16);
+                    if (left2 > 0 && (right = pp9Var3.a.getRight() - width2) < 0 && pp9Var3.a.getRight() > view3.getRight() && (abs4 = Math.abs(right)) > i15) {
+                        pp9Var2 = pp9Var3;
+                        i15 = abs4;
+                    }
+                    if (left2 < 0 && (left = pp9Var3.a.getLeft() - i13) > 0 && pp9Var3.a.getLeft() < view3.getLeft() && (abs3 = Math.abs(left)) > i15) {
+                        pp9Var2 = pp9Var3;
+                        i15 = abs3;
+                    }
+                    if (top2 < 0 && (top = pp9Var3.a.getTop() - i14) > 0 && pp9Var3.a.getTop() < view3.getTop() && (abs2 = Math.abs(top)) > i15) {
+                        pp9Var2 = pp9Var3;
+                        i15 = abs2;
+                    }
+                    if (top2 > 0 && (bottom = pp9Var3.a.getBottom() - height2) < 0 && pp9Var3.a.getBottom() > view3.getBottom() && (abs = Math.abs(bottom)) > i15) {
+                        pp9Var2 = pp9Var3;
+                        i15 = abs;
+                    }
+                }
+                if (pp9Var2 == null) {
+                    this.O.clear();
+                    this.P.clear();
+                    return;
+                }
+                int b = pp9Var2.b();
+                pp9Var.b();
+                if (b76Var.o(this.L, pp9Var, pp9Var2)) {
+                    this.y.p(this.L, pp9Var, pp9Var2, b, i13, i14);
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:72:0x009b, code lost:
+    
+        if (r4 > 0) goto L43;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ff  */
+    /* JADX WARN: Type inference failed for: r16v3 */
+    /* JADX WARN: Type inference failed for: r16v4 */
+    /* JADX WARN: Type inference failed for: r16v5 */
+    /* JADX WARN: Type inference failed for: r22v0, types: [byte, int] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+    public final void q(pp9 pp9Var, int i) {
         boolean z;
-        int findPointerIndex;
-        VelocityTracker velocityTracker;
-        View H;
-        ln9 ln9Var;
-        byte b = this.a;
-        Object obj = this.b;
-        f76 f76Var = null;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                j76 j76Var = (j76) obj;
-                ((GestureDetector) j76Var.R.b).onTouchEvent(motionEvent);
-                int actionMasked = motionEvent.getActionMasked();
-                if (actionMasked == 0) {
-                    j76Var.x = motionEvent.getPointerId(0);
-                    j76Var.d = motionEvent.getX();
-                    j76Var.e = motionEvent.getY();
-                    VelocityTracker velocityTracker2 = j76Var.N;
-                    if (velocityTracker2 != null) {
-                        velocityTracker2.recycle();
-                    }
-                    j76Var.N = VelocityTracker.obtain();
-                    if (j76Var.c == null) {
-                        ArrayList arrayList = j76Var.J;
-                        if (!arrayList.isEmpty()) {
-                            View m = j76Var.m(motionEvent);
-                            int size = arrayList.size() - 1;
-                            while (true) {
-                                if (size >= 0) {
-                                    f76 f76Var2 = (f76) arrayList.get(size);
-                                    if (f76Var2.e.a == m) {
-                                        f76Var = f76Var2;
-                                    } else {
-                                        size--;
-                                    }
-                                }
-                            }
-                        }
-                        if (f76Var != null) {
-                            vo9 vo9Var = f76Var.e;
-                            j76Var.d -= f76Var.r;
-                            j76Var.e -= f76Var.s;
-                            j76Var.l(vo9Var, true);
-                            if (j76Var.a.remove(vo9Var.a)) {
-                                j76Var.y.a(j76Var.L, vo9Var);
-                            }
-                            j76Var.q(vo9Var, f76Var.f);
-                            j76Var.t(j76Var.I, 0, motionEvent);
-                        }
-                    }
+        boolean z2;
+        pp9 pp9Var2;
+        int i2;
+        char c;
+        int i3;
+        ?? r16;
+        float f;
+        if (pp9Var == this.c && i == this.H) {
+            return;
+        }
+        this.V = Long.MIN_VALUE;
+        byte b = this.H;
+        l(pp9Var, true);
+        this.H = i;
+        if (i == 2) {
+            if (pp9Var == null) {
+                po6.j("Must pass a ViewHolder when dragging");
+                return;
+            }
+            this.Q = pp9Var.a;
+        }
+        int i4 = (1 << ((i << 3) + 8)) - 1;
+        pp9 pp9Var3 = this.c;
+        b76 b76Var = this.y;
+        if (pp9Var3 != null) {
+            View view = pp9Var3.a;
+            if (view.getParent() != null) {
+                boolean r = r();
+                if (b == 2) {
+                    i3 = 0;
+                    r16 = 0;
                 } else {
-                    if (actionMasked == 3 || actionMasked == 1) {
-                        j76Var.x = -1;
-                        z = false;
-                        j76Var.q(null, 0);
-                        velocityTracker = j76Var.N;
-                        if (velocityTracker != null) {
-                            velocityTracker.addMovement(motionEvent);
-                        }
-                        if (j76Var.c == null) {
-                            return true;
-                        }
-                        return z;
-                    }
-                    int i = j76Var.x;
-                    if (i != -1 && (findPointerIndex = motionEvent.findPointerIndex(i)) >= 0) {
-                        j76Var.j(actionMasked, findPointerIndex, motionEvent);
-                    }
-                }
-                z = false;
-                velocityTracker = j76Var.N;
-                if (velocityTracker != null) {
-                }
-                if (j76Var.c == null) {
-                }
-                break;
-            default:
-                int actionMasked2 = motionEvent.getActionMasked();
-                un9 un9Var = (un9) obj;
-                Rect rect = un9Var.I1;
-                boolean z2 = un9Var.getScrollState() == 0;
-                if ((actionMasked2 == 0 || actionMasked2 == 5) && un9Var.P1 == null && z2) {
-                    float x = motionEvent.getX();
-                    float y = motionEvent.getY();
-                    un9Var.b1 = false;
-                    eo9 itemAnimator = un9Var.getItemAnimator();
-                    if ((un9Var.m1 || itemAnimator == null || !itemAnimator.k()) && un9Var.L0(y) && (H = un9Var.H(x, y)) != null && un9Var.M0(H)) {
-                        un9Var.P1 = H;
-                    }
-                    if (un9Var.P1 instanceof ViewGroup) {
-                        float x2 = motionEvent.getX() - un9Var.P1.getLeft();
-                        float y2 = motionEvent.getY() - un9Var.P1.getTop();
-                        ViewGroup viewGroup = (ViewGroup) un9Var.P1;
-                        int childCount = viewGroup.getChildCount() - 1;
-                        while (true) {
-                            if (childCount >= 0) {
-                                View childAt = viewGroup.getChildAt(childCount);
-                                if (x2 < childAt.getLeft() || x2 > childAt.getRight() || y2 < childAt.getTop() || y2 > childAt.getBottom() || !childAt.isClickable()) {
-                                    childCount--;
-                                } else {
-                                    un9Var.P1 = null;
+                    if (this.H != 2) {
+                        int f2 = b76Var.f(this.L, pp9Var3);
+                        RecyclerView recyclerView = this.L;
+                        WeakHashMap weakHashMap = sne.a;
+                        int b2 = (b76Var.b(f2, recyclerView.getLayoutDirection()) & 65280) >> 8;
+                        if (b2 != 0) {
+                            int i5 = (f2 & 65280) >> 8;
+                            c = 0;
+                            if (Math.abs(this.n) > Math.abs(this.r)) {
+                                i2 = i(pp9Var3, b2);
+                                if (i2 <= 0) {
+                                    i2 = k(pp9Var3, b2);
+                                } else if ((i5 & i2) == 0) {
+                                    i2 = b76.c(i2, this.L.getLayoutDirection());
                                 }
-                            }
-                        }
-                    }
-                    un9Var.Q1 = -1;
-                    View view = un9Var.P1;
-                    if (view != null) {
-                        if (un9Var.j1) {
-                            un9Var.Q1 = RecyclerView.V(view);
-                        } else {
-                            un9Var.Q1 = RecyclerView.U(view);
-                        }
-                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, motionEvent.getActionMasked(), motionEvent.getX() - un9Var.P1.getLeft(), motionEvent.getY() - un9Var.P1.getTop(), 0);
-                        if (un9Var.P1.onTouchEvent(obtain)) {
-                            un9Var.R1 = true;
-                        }
-                        obtain.recycle();
-                    }
-                }
-                if (un9Var.P1 != null && !un9Var.R1) {
-                    try {
-                        un9Var.O1.u(motionEvent);
-                    } catch (Exception e) {
-                        rk4.g(e, true);
-                    }
-                }
-                if (actionMasked2 == 0 || actionMasked2 == 5) {
-                    if (un9Var.R1 || un9Var.P1 == null) {
-                        rect.setEmpty();
-                    } else {
-                        float x3 = motionEvent.getX();
-                        float y3 = motionEvent.getY();
-                        i25 i25Var = new i25(this, x3, y3, b2);
-                        un9Var.g1 = i25Var;
-                        cn.h3(i25Var, ViewConfiguration.getTapTimeout());
-                        if (un9Var.P1.isEnabled()) {
-                            View view2 = un9Var.P1;
-                            if (un9Var.O0(view2, x3 - view2.getX(), y3 - un9Var.P1.getY())) {
-                                un9Var.t1(un9Var.Q1, un9Var.P1);
-                                k3a k3aVar = un9Var.F1;
-                                if (k3aVar != null) {
-                                    Drawable current = k3aVar.getCurrent();
-                                    if (current instanceof TransitionDrawable) {
-                                        if (un9Var.Z0 == null && un9Var.Y0 == null) {
-                                            ((TransitionDrawable) current).resetTransition();
-                                        } else {
-                                            ((TransitionDrawable) current).startTransition(ViewConfiguration.getLongPressTimeout());
+                                i3 = i2;
+                                r16 = c;
+                            } else {
+                                i2 = k(pp9Var3, b2);
+                                if (i2 <= 0) {
+                                    i2 = i(pp9Var3, b2);
+                                    if (i2 > 0) {
+                                        if ((i5 & i2) == 0) {
+                                            i2 = b76.c(i2, this.L.getLayoutDirection());
                                         }
                                     }
-                                    un9Var.F1.setHotspot(motionEvent.getX(), motionEvent.getY());
+                                    i2 = 0;
                                 }
-                                un9Var.H1();
+                                i3 = i2;
+                                r16 = c;
                             }
                         }
-                        rect.setEmpty();
                     }
-                } else if ((actionMasked2 == 1 || actionMasked2 == 6 || actionMasked2 == 3 || !z2) && un9Var.P1 != null) {
-                    i25 i25Var2 = un9Var.g1;
-                    if (i25Var2 != null) {
-                        cn.r(i25Var2);
-                        un9Var.g1 = null;
-                    }
-                    View view3 = un9Var.P1;
-                    un9Var.s1(view3, 0.0f, 0.0f, false);
-                    un9Var.P1 = null;
-                    un9Var.R1 = false;
-                    un9Var.v1(view3, motionEvent);
-                    if ((actionMasked2 == 1 || actionMasked2 == 6 || actionMasked2 == 3) && (ln9Var = un9Var.a1) != null && un9Var.b1) {
-                        ln9Var.e();
-                        un9Var.b1 = false;
-                        return false;
-                    }
+                    i2 = 0;
+                    c = 0;
+                    i3 = i2;
+                    r16 = c;
                 }
-                return false;
+                VelocityTracker velocityTracker = this.N;
+                if (velocityTracker != null) {
+                    velocityTracker.recycle();
+                    this.N = null;
+                }
+                float f3 = 0.0f;
+                if (!r) {
+                    if (i3 == 1 || i3 == 2) {
+                        f = Math.signum(this.r) * this.L.getHeight();
+                    } else if (i3 == 4 || i3 == 8 || i3 == 16 || i3 == 32) {
+                        f3 = Math.signum(this.n) * this.L.getWidth();
+                        f = 0.0f;
+                    }
+                    int i6 = b != 2 ? i3 > 0 ? 2 : 4 : 8;
+                    float[] fArr = this.b;
+                    n(fArr);
+                    float f4 = fArr[r16];
+                    float f5 = fArr[1];
+                    z = r16;
+                    a76 a76Var = new a76(this, pp9Var3, b, f4, f5, f3, f, i3, pp9Var3);
+                    long d = b76Var.d(this.L, i6, f3 - f4, f - f5);
+                    ValueAnimator valueAnimator = a76Var.h;
+                    valueAnimator.setDuration(d);
+                    this.J.add(a76Var);
+                    pp9Var3.q(z);
+                    valueAnimator.start();
+                    z2 = true;
+                    pp9Var2 = null;
+                }
+                f = 0.0f;
+                if (b != 2) {
+                }
+                float[] fArr2 = this.b;
+                n(fArr2);
+                float f42 = fArr2[r16];
+                float f52 = fArr2[1];
+                z = r16;
+                a76 a76Var2 = new a76(this, pp9Var3, b, f42, f52, f3, f, i3, pp9Var3);
+                long d2 = b76Var.d(this.L, i6, f3 - f42, f - f52);
+                ValueAnimator valueAnimator2 = a76Var2.h;
+                valueAnimator2.setDuration(d2);
+                this.J.add(a76Var2);
+                pp9Var3.q(z);
+                valueAnimator2.start();
+                z2 = true;
+                pp9Var2 = null;
+            } else {
+                z = false;
+                if (view == this.Q) {
+                    pp9Var2 = null;
+                    this.Q = null;
+                } else {
+                    pp9Var2 = null;
+                }
+                b76Var.a(this.L, pp9Var3);
+                z2 = false;
+            }
+            this.c = pp9Var2;
+        } else {
+            z = false;
+            z2 = false;
+        }
+        if (pp9Var != null) {
+            View view2 = pp9Var.a;
+            RecyclerView recyclerView2 = this.L;
+            int f6 = b76Var.f(recyclerView2, pp9Var);
+            WeakHashMap weakHashMap2 = sne.a;
+            this.I = (b76Var.b(f6, recyclerView2.getLayoutDirection()) & i4) >> (this.H << 3);
+            this.s = view2.getLeft();
+            this.w = view2.getTop();
+            this.c = pp9Var;
+            if (i == 2) {
+                try {
+                    view2.performHapticFeedback(z ? 1 : 0, 2);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        ViewParent parent = this.L.getParent();
+        if (parent != null) {
+            if (this.c != null) {
+                z = true;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
+        }
+        if (!z2) {
+            this.L.getLayoutManager().f = true;
+        }
+        b76Var.q(this.c, this.H);
+        this.L.invalidate();
+    }
+
+    public boolean r() {
+        return false;
+    }
+
+    public final void s(pp9 pp9Var) {
+        RecyclerView recyclerView = this.L;
+        b76 b76Var = this.y;
+        int f = b76Var.f(recyclerView, pp9Var);
+        WeakHashMap weakHashMap = sne.a;
+        if ((b76Var.b(f, recyclerView.getLayoutDirection()) & 16711680) == 0) {
+            Log.e("ItemTouchHelper", "Start drag has been called but dragging is not enabled");
+            return;
+        }
+        if (pp9Var.a.getParent() != this.L) {
+            Log.e("ItemTouchHelper", "Start drag has been called with a view holder which is not a child of the RecyclerView which is controlled by this ItemTouchHelper.");
+            return;
+        }
+        VelocityTracker velocityTracker = this.N;
+        if (velocityTracker != null) {
+            velocityTracker.recycle();
+        }
+        this.N = VelocityTracker.obtain();
+        this.r = 0.0f;
+        this.n = 0.0f;
+        q(pp9Var, 2);
+    }
+
+    public final void t(int i, int i2, MotionEvent motionEvent) {
+        float x = motionEvent.getX(i2);
+        float y = motionEvent.getY(i2);
+        float f = x - this.d;
+        this.n = f;
+        this.r = y - this.e;
+        if ((i & 4) == 0) {
+            f = Math.max(0.0f, f);
+            this.n = f;
+        }
+        if ((i & 8) == 0) {
+            this.n = Math.min(0.0f, f);
+        }
+        if ((i & 1) == 0) {
+            this.r = Math.max(0.0f, this.r);
+        }
+        if ((i & 2) == 0) {
+            this.r = Math.min(0.0f, this.r);
         }
     }
 
-    @Override // ko9
-    public final void c(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    ((j76) obj).q(null, 0);
-                    break;
-                }
-                break;
-            default:
-                ((un9) obj).P0(true);
-                break;
-        }
-    }
-
-    public e76(j76 j76Var) {
-        this.b = j76Var;
-    }
-
-    private final void d(RecyclerView recyclerView, MotionEvent motionEvent) {
+    @Override // cp9
+    public final void c(View view) {
     }
 }

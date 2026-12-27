@@ -1,16 +1,15 @@
 // default package
 
 import android.app.Activity;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class iub extends zp2 {
-    public final /* synthetic */ uub B0;
+public final class iub extends qsb {
+    public final /* synthetic */ lvb H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iub(uub uubVar, Activity activity, so0 so0Var, FrameLayout frameLayout, ab3 ab3Var) {
-        super(activity, so0Var, frameLayout, ab3Var);
-        this.B0 = uubVar;
+    public iub(lvb lvbVar, Activity activity) {
+        super(activity);
+        this.H = lvbVar;
     }
 }

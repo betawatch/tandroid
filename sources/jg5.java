@@ -1,44 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jg5 implements cxc {
-    public final /* synthetic */ xg5 a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ d81 c;
-    public final /* synthetic */ d81 d;
-    public final /* synthetic */ bh5 e;
-    public final /* synthetic */ jy7 f;
-    public final /* synthetic */ boolean[] g;
-    public final /* synthetic */ z6c h;
+public final /* synthetic */ class jg5 implements qhe {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ z71 b;
+    public final /* synthetic */ z71 c;
+    public final /* synthetic */ uy7 d;
+    public final /* synthetic */ krd e;
+    public final /* synthetic */ tg5 f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ jg5(xg5 xg5Var, boolean[] zArr, d81 d81Var, d81 d81Var2, bh5 bh5Var, jy7 jy7Var, boolean[] zArr2, z6c z6cVar) {
-        this.a = xg5Var;
-        this.b = zArr;
-        this.c = d81Var;
-        this.d = d81Var2;
-        this.e = bh5Var;
-        this.f = jy7Var;
-        this.g = zArr2;
-        this.h = z6cVar;
+    public /* synthetic */ jg5(z71 z71Var, z71 z71Var2, wg5 wg5Var, tg5 tg5Var, uy7 uy7Var, krd krdVar, jn4 jn4Var) {
+        this.b = z71Var;
+        this.c = z71Var2;
+        this.g = wg5Var;
+        this.f = tg5Var;
+        this.d = uy7Var;
+        this.e = krdVar;
+        this.h = jn4Var;
     }
 
-    @Override // cxc
+    @Override // qhe
     public final void a(Object obj) {
-        Boolean bool = (Boolean) obj;
-        xg5 xg5Var = this.a;
-        if (xg5Var.m || xg5Var.n) {
-            return;
+        byte b = this.a;
+        boolean z = false;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        switch (b) {
+            case 0:
+                wg5 wg5Var = (wg5) obj3;
+                jn4 jn4Var = (jn4) obj2;
+                Boolean bool = (Boolean) obj;
+                z71 z71Var = this.b;
+                z71Var.setEnabled(false);
+                z71 z71Var2 = this.c;
+                z71Var2.setEnabled(false);
+                (bool.booleanValue() ? z71Var2 : z71Var).setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                uy7 uy7Var = this.d;
+                krd krdVar = this.e;
+                tg5 tg5Var = this.f;
+                wg5Var.e(tg5Var, booleanValue, new lg5(z71Var, z71Var2, uy7Var, krdVar, jn4Var, tg5Var));
+                break;
+            default:
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                z71 z71Var3 = this.b;
+                z71Var3.setLoading(false);
+                z71 z71Var4 = this.c;
+                z71Var4.setLoading(false);
+                uy7 uy7Var2 = this.d;
+                if (str != null) {
+                    if (!zArr[0]) {
+                        x51.d0(str, uy7Var2.H, this.e);
+                        tg5 tg5Var2 = this.f;
+                        z71Var3.setEnabled(!tg5Var2.n && zArr2[0]);
+                        if (!tg5Var2.n && !tg5Var2.o) {
+                            z = true;
+                        }
+                        z71Var4.setEnabled(z);
+                        break;
+                    } else {
+                        x51.c0(str);
+                        break;
+                    }
+                } else {
+                    uy7Var2.dismiss();
+                    break;
+                }
+                break;
         }
-        boolean booleanValue = bool.booleanValue();
-        boolean[] zArr = this.b;
-        if (booleanValue || zArr[0]) {
-            d81 d81Var = this.c;
-            d81Var.setEnabled(false);
-            d81 d81Var2 = this.d;
-            d81Var2.setEnabled(false);
-            (bool.booleanValue() ? d81Var2 : d81Var).setLoading(true);
-            this.e.e(xg5Var, bool.booleanValue(), new ng5(d81Var, d81Var2, this.f, this.g, this.h, xg5Var, zArr));
-        }
+    }
+
+    public /* synthetic */ jg5(z71 z71Var, z71 z71Var2, uy7 uy7Var, boolean[] zArr, krd krdVar, tg5 tg5Var, boolean[] zArr2) {
+        this.b = z71Var;
+        this.c = z71Var2;
+        this.d = uy7Var;
+        this.g = zArr;
+        this.e = krdVar;
+        this.f = tg5Var;
+        this.h = zArr2;
     }
 }

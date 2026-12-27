@@ -1,70 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class dw3 extends x1 {
-    public final /* synthetic */ byte a;
-    public final hn0 b;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
 
-    public dw3(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class dw3 {
+    public final String a;
+
+    public dw3(String str, byte b) {
         switch (b) {
             case 1:
-                this.b = new n6c();
+                str.getClass();
+                this.a = str;
                 break;
             default:
-                this.b = new cw3();
+                this.a = str;
                 break;
         }
     }
 
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
-    }
-
-    @Override // x1
-    public final boolean b(hn0 hn0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(hn0Var);
-        }
-    }
-
-    @Override // x1
-    public final hn0 e() {
-        byte b = this.a;
-        hn0 hn0Var = this.b;
-        switch (b) {
-            case 0:
-                return (cw3) hn0Var;
-            default:
-                return (n6c) hn0Var;
-        }
-    }
-
-    @Override // x1
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
-        }
-    }
-
-    @Override // x1
-    public final fp2 h(gw3 gw3Var) {
-        switch (this.a) {
-            case 0:
-                return fp2.a(gw3Var.b);
-            default:
+    public static dw3 b(te8 te8Var) {
+        String str;
+        te8Var.O(2);
+        int A = te8Var.A();
+        int i = A >> 1;
+        int A2 = ((A & 1) << 5) | ((te8Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
                 return null;
+            }
+            str = "dav1";
         }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new dw3(sb.toString(), (byte) 0);
     }
 
-    private final void i(CharSequence charSequence) {
+    public static CharSequence c(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(c(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.a);
+                    sb.append(c(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            bt7.j(e);
+        }
     }
 }

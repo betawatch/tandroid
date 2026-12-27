@@ -1,116 +1,122 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xve implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pxe b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class xve extends vqd implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient bve n;
-
-    public static int y(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        to6.k("collection too large");
-        return 0;
+    public /* synthetic */ xve(pxe pxeVar, byte b) {
+        this.a = b;
+        this.b = pxeVar;
     }
 
-    public static xve z(int i, Object... objArr) {
-        if (i == 0) {
-            return lye.J;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            obj.getClass();
-            return new xye(obj);
-        }
-        int y = y(i);
-        Object[] objArr2 = new Object[y];
-        int i2 = y - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                pod.j(bxb.i(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int a = euf.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        me5 me5Var;
+        me5 me5Var2;
+        byte b = this.a;
+        pxe pxeVar = this.b;
+        switch (b) {
+            case 0:
+                pxeVar.presentFragment(new f0f());
+                break;
+            case 1:
+                pxeVar.presentFragment(new ild());
+                break;
+            case 2:
+                pxeVar.I0();
+                break;
+            case 3:
+                pxeVar.J0();
+                break;
+            case 4:
+                pxeVar.U0(false);
+                break;
+            case 5:
+                pxeVar.w1();
+                break;
+            case 6:
+                uze uzeVar = pxeVar.s0;
+                if (uzeVar != null && (me5Var = pxeVar.P0) != null) {
+                    uzeVar.a0(me5Var);
+                }
+                me5 me5Var3 = pxeVar.P0;
+                boolean z = (me5Var3 == null || me5Var3.a.isEmpty()) ? false : true;
+                if (pxeVar.o0 != z) {
+                    pxeVar.b1(z);
+                }
+                if (z && pxeVar.Q0) {
+                    k0f k0fVar = pxeVar.r0;
+                    if (k0fVar != null) {
+                        k0fVar.b(false);
+                    }
+                    if (pxeVar.o0) {
+                        pxeVar.Q0 = false;
+                        pxeVar.n0 = 1;
+                        zt1 zt1Var = pxeVar.A0;
+                        if (zt1Var != null) {
+                            zt1Var.setPosition(1);
+                        }
+                    } else {
+                        pxeVar.Q0 = true;
+                    }
+                }
+                za zaVar = pxeVar.a;
+                if (zaVar != null && zaVar.j3 != null) {
+                    pxeVar.q1(true);
                     break;
                 }
-                if (!obj3.equals(obj2)) {
-                    a++;
+                break;
+            case 7:
+                pxeVar.q0(false);
+                break;
+            case 8:
+                pxeVar.S0();
+                break;
+            case 9:
+                cee ceeVar = pxeVar.C0[1];
+                if (pxeVar.n0 == 1 && ceeVar != null && ceeVar.K && (me5Var2 = pxeVar.P0) != null && !me5Var2.i && !me5Var2.g && me5Var2.m == null && ceeVar.i3.M0() >= ceeVar.j3.H.size() - 3) {
+                    pxeVar.P0.f();
+                    break;
                 }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            obj4.getClass();
-            return new xye(obj4);
-        }
-        if (y(i4) < y / 2) {
-            return z(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new lye(i3, i2, i4, objArr, objArr2);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof xve) && (this instanceof lye) && (((xve) obj) instanceof lye) && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
+                break;
+            case 10:
+                pxeVar.U0(true);
+                break;
+            case 11:
+                pxeVar.U0(false);
+                break;
+            case 12:
+                pxeVar.U0(false);
+                break;
+            case 13:
+                if (pxeVar.V.isAttachedToWindow()) {
+                    if (!pxeVar.a.canScrollVertically(-1)) {
+                        pxeVar.a.i3.g1(0, 0);
+                    }
+                    pxeVar.V.requestLayout();
+                    break;
                 }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
+                break;
+            case 14:
+                pxeVar.Y0 = null;
+                break;
+            case 15:
+                pxeVar.r0();
+                break;
+            case 16:
+                pxeVar.m1();
+                break;
+            case 17:
+                pxeVar.V.post(new xve(pxeVar, (byte) 13));
+                break;
+            case 18:
+                x51.b0(pxeVar).N(qo6.M0(2131745423, null), qo6.M0(2131751028, null)).j();
+                break;
+            default:
+                pxeVar.H0();
+                break;
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
     }
 }

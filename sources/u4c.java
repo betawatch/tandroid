@@ -1,37 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class u4c extends f14 {
-    public final /* synthetic */ w4c l2;
+public final class u4c extends t4c {
+    public TLRPC.InputPeer peer;
+    public long saved_id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u4c(w4c w4cVar, Context context) {
-        super(context);
-        this.l2 = w4cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputSavedStarGiftChat";
     }
 
-    @Override // v04, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        gb4 gb4Var = this.l2.M;
-        if (gb4Var == null || gb4Var.getVisibility() != 0) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.saved_id = inputSerializedData.readInt64(z);
     }
 
-    @Override // v04, android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.l2.m();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.l2.m();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-251549057);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.saved_id);
     }
 }

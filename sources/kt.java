@@ -1,284 +1,250 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Point;
+import android.graphics.Rect;
 import android.view.View;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt implements in9 {
+public final class kt extends zo9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r28 b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final Object b;
 
-    public /* synthetic */ kt(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ kt(Object obj, byte b) {
         this.a = b;
-        this.b = (r28) obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = obj;
     }
 
-    @Override // in9
-    public final void d(int i, View view) {
-        qka qkaVar;
-        TLRPC.User user;
-        TLRPC.WebPage webPage;
+    @Override // zo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+        int U;
         byte b = this.a;
-        byte b2 = 20;
-        byte b3 = 3;
-        byte b4 = 2;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        r28 r28Var = this.b;
-        boolean z = false;
-        z = false;
-        byte b5 = 1;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                qt qtVar = (qt) r28Var;
-                e eVar = (e) obj;
-                Context context = (Context) obj2;
-                pt ptVar = (pt) view;
-                if6 if6Var = (if6) qtVar.i3.get(i);
-                if (!if6Var.e || yuc.n()) {
-                    if (!dff.a(if6Var)) {
-                        nt ntVar = new nt(context);
-                        ntVar.a = i;
-                        qtVar.j3.v0(ntVar);
-                        dff.b(if6Var);
-                        int i2 = pt.h;
-                        ptVar.b(true, true);
-                        for (int i3 = 0; i3 < qtVar.getChildCount(); i3++) {
-                            pt ptVar2 = (pt) qtVar.getChildAt(i3);
-                            if (ptVar2 != ptVar) {
-                                ptVar2.b(false, true);
-                            }
-                        }
-                        v28.e().k(v28.Y4, 5, if6Var);
+                ot otVar = (ot) obj;
+                int b2 = recyclerView.W(view).b();
+                if (b2 == 0) {
+                    rect.left = an.M(18.0f);
+                }
+                if (b2 != otVar.getAdapter().b() - 1) {
+                    int b3 = otVar.getAdapter().b();
+                    if (b3 != 4) {
+                        rect.right = an.M(24.0f);
+                        break;
+                    } else {
+                        rect.right = ((otVar.getWidth() - an.M(36.0f)) - (an.M(58.0f) * b3)) / (b3 - 1);
                         break;
                     }
                 } else {
-                    eVar.showDialog(new a19(eVar, 10, true));
+                    rect.right = an.M(18.0f);
+                    break;
+                }
+            case 1:
+                yt0 yt0Var = (yt0) obj;
+                if (!(view instanceof v1b)) {
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                } else {
+                    yt0Var.a((v1b) view);
+                    int i = yt0Var.f.b;
+                    rect.set(0, 0, i, i);
+                    break;
+                }
+            case 2:
+                rx1 rx1Var = (rx1) obj;
+                rect.bottom = 0;
+                rect.top = 0;
+                if (!(view instanceof zn1) || !pxa.B0) {
+                    if (view instanceof wf2) {
+                        wf2 wf2Var = (wf2) view;
+                        if (pxa.B0 && rx1Var.H0 != null) {
+                            rx1Var.id(wf2Var, RecyclerView.U(view) - rx1Var.H0.N);
+                        }
+                        rect.top = wf2Var.getCompactMessageSpacing();
+                        qh7 currentMessagesGroup = wf2Var.getCurrentMessagesGroup();
+                        if (currentMessagesGroup != null) {
+                            ArrayList arrayList = currentMessagesGroup.e;
+                            nh7 currentPosition = wf2Var.getCurrentPosition();
+                            if (currentPosition != null && currentPosition.m != null) {
+                                Point point = an.q;
+                                float max = Math.max(point.x, point.y) * 0.5f;
+                                int extraInsetHeight = wf2Var.getExtraInsetHeight();
+                                int i2 = 0;
+                                while (true) {
+                                    if (i2 >= currentPosition.m.length) {
+                                        int round = (Math.round(an.p * 7.0f) * (currentPosition.d - currentPosition.c)) + extraInsetHeight;
+                                        int size = arrayList.size();
+                                        while (true) {
+                                            if (r5 < size) {
+                                                nh7 nh7Var = (nh7) arrayList.get(r5);
+                                                byte b4 = nh7Var.c;
+                                                byte b5 = currentPosition.c;
+                                                if (b4 != b5 || ((nh7Var.a == currentPosition.a && nh7Var.b == currentPosition.b && b4 == b5 && nh7Var.d == currentPosition.d) || b4 != b5)) {
+                                                    r5++;
+                                                } else {
+                                                    round = de9.f(4.0f, (int) Math.ceil(max * nh7Var.f), round);
+                                                }
+                                            }
+                                        }
+                                        rect.bottom = -round;
+                                        break;
+                                    } else {
+                                        extraInsetHeight += (int) Math.ceil(r1[i2] * max);
+                                        i2++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    int M = an.M(2.0f);
+                    rect.bottom = M;
+                    rect.top = M;
                     break;
                 }
                 break;
-            case 1:
-                e85 e85Var = (e85) r28Var;
-                LinkedHashMap linkedHashMap = e85Var.Y1;
-                c85 c85Var = (c85) obj;
-                a85 a85Var = (a85) obj2;
-                yz0 yz0Var = e85Var.c;
-                yrc G = e85Var.h2.G(i - 1);
-                if (G != null) {
-                    if (G.d != 1 || G.a != 3) {
-                        if (c85Var != null) {
-                            if (G.J(b85.class)) {
-                                e85Var.e1(G.d);
-                                break;
-                            } else {
-                                Object obj3 = G.H;
-                                if (obj3 instanceof TLRPC.User) {
-                                    e85Var.e1(((TLRPC.User) obj3).id);
-                                    break;
-                                } else if (obj3 instanceof TLRPC.Chat) {
-                                    e85Var.e1(-((TLRPC.Chat) obj3).id);
-                                    break;
-                                }
-                            }
-                        } else {
-                            Object obj4 = G.H;
-                            if (obj4 instanceof TLRPC.User) {
-                                if (a85Var != null) {
-                                    TLRPC.User user2 = (TLRPC.User) obj4;
-                                    un9 un9Var = e85Var.m1;
-                                    if (linkedHashMap.remove(Long.valueOf(user2.id)) == null) {
-                                        int size = linkedHashMap.size();
-                                        e85Var.T1.getClass();
-                                        if (size >= 10) {
-                                            new b61(yz0Var, e85Var.K0).Q(R.raw.chats_infotip, 36, uo6.G(10, "BotMultiContactsSelectorLimit", new Object[0])).k(true);
-                                            try {
-                                                yz0Var.performHapticFeedback(3, 2);
-                                                break;
-                                            } catch (Exception unused) {
-                                                return;
-                                            }
-                                        } else {
-                                            linkedHashMap.put(Long.valueOf(user2.id), user2);
-                                        }
-                                    }
-                                    boolean containsKey = linkedHashMap.containsKey(Long.valueOf(user2.id));
-                                    for (int i4 = 0; i4 < e85Var.h2.H.size(); i4++) {
-                                        yrc G2 = e85Var.h2.G(i4);
-                                        if (G2 != null && (G2.H instanceof TLRPC.User) && G2.y == user2.id) {
-                                            G2.e = containsKey;
-                                        }
-                                    }
-                                    for (int i5 = 0; i5 < un9Var.getChildCount(); i5++) {
-                                        View childAt = un9Var.getChildAt(i5);
-                                        if ((childAt instanceof qka) && (user = (qkaVar = (qka) childAt).getUser()) != null && user.id == user2.id) {
-                                            qkaVar.c(containsKey, true);
-                                        }
-                                    }
-                                    d81 d81Var = e85Var.Z1;
-                                    if (d81Var != null) {
-                                        d81Var.c(linkedHashMap.size(), true);
-                                        d81Var.setEnabled(!linkedHashMap.isEmpty());
-                                        break;
-                                    }
-                                } else {
-                                    TLRPC.User user3 = (TLRPC.User) obj4;
-                                    cn.x1(e85Var.o2);
-                                    if (e85Var.R1) {
-                                        ohb ohbVar = new ohb(e85Var.getContext(), e85Var.K0, user3, new t75(e85Var, b5));
-                                        if (!cn.S1()) {
-                                            ohbVar.U(e85Var.i1);
-                                        }
-                                        ohbVar.show();
-                                        break;
-                                    } else if (lvc.b(user3.id)) {
-                                        y50.w(uo6.a0(null, null, 2131743191, im3.s(user3.id)), new b61(yz0Var, e85Var.K0), R.raw.error, 36);
-                                        break;
-                                    } else {
-                                        b95 b95Var = new b95(e85Var.getContext(), e85Var.a, user3.id, mq0.d(mq0.c(1, e85Var.g2)), new u75(e85Var, false ? (byte) 1 : (byte) 0));
-                                        long j = user3.id;
-                                        im0 im0Var = e85Var.S1;
-                                        if (im0Var != null && im0Var.a(j)) {
-                                            z = true;
-                                        }
-                                        b95Var.W0(z);
-                                        b95Var.show();
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        el.l(e85Var.getContext(), uo6.M0(2131751161, null), uo6.M0(2131751166, null), null, new u75(e85Var, b4), new t75(e85Var, b3), false, false, e85Var.K0).v1();
-                        break;
-                    }
+            case 3:
+                if (RecyclerView.U(view) == ((ArrayList) obj).size() - 1) {
+                    rect.bottom = an.M(4.0f);
+                    break;
                 }
                 break;
-            case 2:
-                yk8 yk8Var = (yk8) r28Var;
-                nm6 nm6Var = (nm6) view;
-                sm6 sm6Var = nm6Var.O;
-                d76 I = d76.I((cvb) obj, new ab3(), view);
-                I.p(15, -1, uo6.a0(null, null, 2131748447, uo6.x(sm6Var.d, true)));
-                I.k();
-                I.b(R.drawable.msg_openprofile, uo6.M0(2131747351, null), new mc6((nvb) obj2, sm6Var, (byte) 19), false);
-                I.l(R.drawable.msg_copy, uo6.M0(2131751690, null), new mc6(yk8Var, nm6Var, (byte) 20), !sm6Var.e);
-                I.l(R.drawable.msg_delete, uo6.M0(2131751521, null), new mc6(yk8Var, sm6Var, (byte) 21), yk8Var.Q == yuc.h(yk8Var.R).e() || yk8Var.e());
-                I.c0();
-                break;
-            case 3:
-                ((sb9) r28Var).w0((Context) obj2, (String) obj, view, i);
-                break;
             case 4:
-                cja cjaVar = (cja) r28Var;
-                cxc cxcVar = (cxc) obj;
-                ab3 ab3Var = (ab3) obj2;
-                if (view instanceof vwa) {
-                    qh7 message = ((vwa) view).getMessage();
-                    if (message != null) {
-                        gx3.q(cjaVar.a).v(cjaVar);
-                        if (cjaVar.a2 != null) {
-                            mk4.I(cjaVar.a).g(cjaVar.a2.I0());
-                            cjaVar.a2 = null;
+                nt3 nt3Var = (nt3) obj;
+                if (nt3Var.J0 > 0.0f && RecyclerView.U(view) == 0) {
+                    rect.bottom += (int) nt3Var.J0;
+                    break;
+                }
+                break;
+            case 5:
+                rect.right = ((h34) obj).e.C1(RecyclerView.U(view)) ? 0 : an.M(4.0f);
+                rect.bottom = an.M(4.0f);
+                break;
+            case 6:
+                boolean z = view instanceof h54;
+                fy fyVar = ((i54) obj).p1;
+                if (!z) {
+                    fyVar.getClass();
+                    if (RecyclerView.U(view) == 1) {
+                        rect.top = an.M(14.0f);
+                        break;
+                    }
+                } else {
+                    rect.left = -fyVar.getPaddingLeft();
+                    rect.right = -fyVar.getPaddingRight();
+                    break;
+                }
+                break;
+            case 7:
+                j94 j94Var = (j94) obj;
+                w74 w74Var = j94Var.T;
+                if (!(view instanceof dnb)) {
+                    if (!(view instanceof oo9) && !(view instanceof b84)) {
+                        if (view instanceof vg0) {
+                            rect.bottom = an.M(12.0f);
+                            break;
                         }
-                        if (!message.y0 && !message.z0) {
-                            String W0 = message.W0();
-                            if (!TextUtils.isEmpty(W0)) {
-                                cjaVar.a2 = message;
-                                gx3.q(cjaVar.a).a(W0, message, cjaVar);
-                                mk4.I(cjaVar.a).a0(message.I0(), message, 1, 0);
-                                break;
-                            }
-                        } else {
-                            cjaVar.Z1.a(message);
-                            cja cjaVar2 = cjaVar.U1;
-                            if (cjaVar2 != null) {
-                                cjaVar2.dismiss();
-                            }
-                            cjaVar.dismiss();
+                    } else {
+                        rect.left = -w74Var.getPaddingLeft();
+                        rect.right = -w74Var.getPaddingRight();
+                        if (view instanceof b84) {
+                            rect.top = an.M(8.0f);
                             break;
                         }
                     }
                 } else {
-                    yrc G3 = cjaVar.i2.G(i - 1);
-                    if (G3 != null) {
-                        int i6 = G3.d;
-                        if (i6 == 1) {
-                            new cja(cjaVar.getContext(), true, cjaVar, cxcVar, ab3Var).show();
-                            break;
-                        } else if (i6 == 2) {
-                            cjaVar.Y1.b();
-                            break;
-                        } else if (i6 == 3) {
-                            cjaVar.Y0();
-                            break;
-                        } else if (i6 == 4) {
-                            cjaVar.X0();
-                            break;
+                    rect.left = an.M(5.0f);
+                    rect.right = an.M(5.0f);
+                    if (RecyclerView.U(view) + 1 > j94Var.V.I && !mfe.h(j94Var.g1).p() && !j94Var.Y0) {
+                        rect.top = an.M(10.0f);
+                        break;
+                    }
+                }
+                break;
+            case 8:
+                p42 p42Var = (p42) obj;
+                rect.set(0, 0, p42Var.b, (!(view.getLayoutParams() instanceof qh5) || ((qh5) view.getLayoutParams()).f == 1) ? p42Var.b : 0);
+                break;
+            case 9:
+                rect.left = 0;
+                rect.right = 0;
+                rect.top = 0;
+                rect.bottom = 0;
+                ap9 layoutManager = recyclerView.getLayoutManager();
+                df7 df7Var = ((cf7) obj).m3;
+                if (layoutManager == df7Var.d && (U = RecyclerView.U(view)) != 0 && !df7Var.f.N()) {
+                    if (df7Var.f.I() == null && df7Var.f.Y == null) {
+                        rect.top = an.M(2.0f);
+                    } else {
+                        U--;
+                        xe7 xe7Var = df7Var.d;
+                        xe7Var.z1();
+                        if (U > xe7Var.U) {
+                            rect.top = an.M(2.0f);
                         }
                     }
+                    rect.right = df7Var.d.C1(U) ? 0 : an.M(2.0f);
+                    break;
+                }
+                break;
+            case 10:
+                if (RecyclerView.U(view) == ((fj7) obj).c.size() - 1) {
+                    rect.bottom = an.M(4.0f);
+                    break;
+                }
+                break;
+            case 11:
+                super.d(rect, view, recyclerView, mp9Var);
+                gw7 gw7Var = (gw7) obj;
+                if (RecyclerView.U(view) == gw7Var.W1.size()) {
+                    rect.bottom = gw7Var.f2;
+                    break;
+                }
+                break;
+            case 12:
+                int U2 = RecyclerView.U(view);
+                rk8 rk8Var = (rk8) obj;
+                int i3 = rk8Var.f0;
+                if (U2 >= i3) {
+                    int i4 = rk8Var.j0;
+                    if (U2 < i3 + i4) {
+                        int i5 = U2 - i3;
+                        int i6 = i5 / 3;
+                        boolean z2 = i6 == 0;
+                        boolean z3 = i6 == (i4 - 1) / 3;
+                        int i7 = i5 % 3;
+                        boolean z4 = i7 == 0;
+                        boolean z5 = i7 == 2;
+                        rect.top = z2 ? an.M(8.0f) : 0;
+                        rect.bottom = z3 ? an.M(8.0f) : 0;
+                        rect.left = z4 ? an.M(10.0f) : 0;
+                        rect.right = z5 ? an.M(10.0f) : 0;
+                        break;
+                    }
+                }
+                break;
+            case 13:
+                super.d(rect, view, recyclerView, mp9Var);
+                yka ykaVar = (yka) obj;
+                if (RecyclerView.U(view) == ykaVar.X1.size()) {
+                    rect.bottom = ykaVar.j2;
+                    break;
                 }
                 break;
             default:
-                srb srbVar = (srb) r28Var;
-                Context context2 = (Context) obj2;
-                jub jubVar = (jub) obj;
-                t04 t04Var = srbVar.T1;
-                t04 t04Var2 = srbVar.S1;
-                yrc G4 = srbVar.R1.G(i - 1);
-                if (G4 != null) {
-                    if (G4.J(qrb.class) && (webPage = srbVar.a2) != null && !srb.X0(webPage)) {
-                        mrb mrbVar = new mrb(context2, srbVar.a);
-                        kj6 kj6Var = new kj6();
-                        kj6Var.c = t04Var2.d.getText().toString();
-                        kj6Var.b = srbVar.g2 ? t04Var.d.getText().toString() : null;
-                        TLRPC.WebPage webPage2 = srbVar.a2;
-                        kj6Var.d = webPage2;
-                        kj6Var.e = srbVar.i2;
-                        kj6Var.f = srbVar.h2;
-                        yw9 yw9Var = new yw9(srbVar, b2);
-                        mrbVar.K = kj6Var;
-                        int i7 = (webPage2 == null || (webPage2.photo == null && !qh7.W4(webPage2.document))) ? 8 : 0;
-                        ri7 ri7Var = mrbVar.y;
-                        ri7Var.setVisibility(i7);
-                        mrbVar.f.b(mrbVar.a, kj6Var, false);
-                        mrbVar.x.a(!kj6Var.f, false);
-                        ri7Var.a(!kj6Var.e, false);
-                        mrbVar.L = yw9Var;
-                        mrbVar.e.setImageDrawable(new rs5(jubVar, (byte) 7));
-                        mrbVar.show();
-                        break;
-                    } else if (G4.d == 2 && (view instanceof a4c)) {
-                        boolean z2 = !srbVar.g2;
-                        srbVar.g2 = z2;
-                        ((a4c) view).setChecked(z2);
-                        srbVar.R1.O(true);
-                        if (srbVar.g2) {
-                            t04Var.requestFocus();
-                            break;
-                        } else {
-                            t04Var2.requestFocus();
-                            break;
-                        }
-                    }
+                super.d(rect, view, recyclerView, mp9Var);
+                gge ggeVar = (gge) obj;
+                if (RecyclerView.U(view) == ggeVar.Z1.size()) {
+                    rect.bottom = ggeVar.j2;
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ kt(r28 r28Var, Context context, Object obj, byte b) {
-        this.a = b;
-        this.b = r28Var;
-        this.d = context;
-        this.c = obj;
     }
 }

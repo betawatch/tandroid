@@ -1,19 +1,45 @@
 // default package
 
-import java.util.function.IntFunction;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hl7 implements IntFunction {
+public final /* synthetic */ class hl7 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Runnable[] c;
 
-    @Override // java.util.function.IntFunction
-    public final Object apply(int i) {
-        switch (this.a) {
+    public /* synthetic */ hl7(boolean[] zArr, Runnable[] runnableArr, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = runnableArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
             case 0:
-                return new int[i][];
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
+                break;
             default:
-                return String.valueOf(i);
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    break;
+                }
+                break;
         }
     }
 }

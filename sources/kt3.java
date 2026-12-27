@@ -1,45 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.e;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ st3 b;
+public final /* synthetic */ class kt3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ qhe c;
 
-    public /* synthetic */ kt3(st3 st3Var, byte b) {
-        this.a = b;
-        this.b = st3Var;
+    public /* synthetic */ kt3(qhe qheVar, String str) {
+        this.c = qheVar;
+        this.b = str;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        st3 st3Var = this.b;
+        qhe qheVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                e eVar = st3Var.f;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = eVar.a;
-                chatActivityEnterView.D1 = floatValue;
-                chatActivityEnterView.E2();
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                st3Var.f0 = floatValue2;
-                st3Var.f.e(floatValue2);
+                qheVar.a(str);
                 break;
             default:
-                st3Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nw1 nw1Var = st3Var.I0;
-                if (nw1Var != null && !nw1Var.g0()) {
-                    st3Var.I0.e0();
-                    break;
-                }
+                an.h3(new wg9(qheVar, gg9.c(str, an.M(240.0f), nb4.c, 0.75f, null), (byte) 7));
                 break;
         }
+    }
+
+    public /* synthetic */ kt3(String str, qhe qheVar) {
+        this.b = str;
+        this.c = qheVar;
     }
 }

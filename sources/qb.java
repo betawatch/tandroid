@@ -11,27 +11,27 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class qb implements kc3 {
-    public final kc3 a;
+public final class qb implements ec3 {
+    public final ec3 a;
     public final byte[] b;
     public final byte[] c;
     public CipherInputStream d;
 
-    public qb(kc3 kc3Var, byte[] bArr, byte[] bArr2) {
-        this.a = kc3Var;
+    public qb(ec3 ec3Var, byte[] bArr, byte[] bArr2) {
+        this.a = ec3Var;
         this.b = bArr;
         this.c = bArr2;
     }
 
-    @Override // kc3
-    public final void addTransferListener(kmc kmcVar) {
-        kmcVar.getClass();
-        this.a.addTransferListener(kmcVar);
+    @Override // ec3
+    public final void addTransferListener(w6e w6eVar) {
+        w6eVar.getClass();
+        this.a.addTransferListener(w6eVar);
     }
 
-    @Override // kc3
+    @Override // ec3
     public final void close() {
         if (this.d != null) {
             this.d = null;
@@ -39,41 +39,41 @@ public final class qb implements kc3 {
         }
     }
 
-    @Override // kc3
+    @Override // ec3
     public final Map getResponseHeaders() {
         return this.a.getResponseHeaders();
     }
 
-    @Override // kc3
+    @Override // ec3
     public final Uri getUri() {
         return this.a.getUri();
     }
 
-    @Override // kc3
-    public final long open(qc3 qc3Var) {
+    @Override // ec3
+    public final long open(kc3 kc3Var) {
         try {
             Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
             try {
                 cipher.init(2, new SecretKeySpec(this.b, "AES"), new IvParameterSpec(this.c));
-                oc3 oc3Var = new oc3(this.a, qc3Var);
-                this.d = new CipherInputStream(oc3Var, cipher);
-                if (oc3Var.d) {
+                ic3 ic3Var = new ic3(this.a, kc3Var);
+                this.d = new CipherInputStream(ic3Var, cipher);
+                if (ic3Var.d) {
                     return -1L;
                 }
-                oc3Var.a.open(oc3Var.b);
-                oc3Var.d = true;
+                ic3Var.a.open(ic3Var.b);
+                ic3Var.d = true;
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                qac.k(e);
+                zwd.j(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            qac.k(e2);
+            zwd.j(e2);
             return 0L;
         }
     }
 
-    @Override // cc3
+    @Override // wb3
     public final int read(byte[] bArr, int i, int i2) {
         this.d.getClass();
         int read = this.d.read(bArr, i, i2);

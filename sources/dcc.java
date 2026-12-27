@@ -1,23 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class dcc extends nba implements Runnable {
-    public final long f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public dcc(long j, v13 v13Var) {
-        super(v13Var, v13Var.getContext());
-        this.f = j;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class dcc extends x9c {
+    public i3c settings;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateForYouSettings";
     }
 
-    @Override // b2, s86
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.settings = i3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        p5f.b(this.d);
-        i(new ccc("Timed out waiting for " + this.f + " ms", this));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1239997010);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

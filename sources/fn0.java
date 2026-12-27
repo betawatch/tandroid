@@ -1,39 +1,13 @@
 // default package
 
-import org.telegram.messenger.video.AudioConversions;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fn0 extends z20 {
-    public final long b;
-    public int c;
+public final class fn0 {
+    public final byte[] a;
+    public final byte[] b;
 
-    public fn0(long j) {
-        this.b = j;
-    }
-
-    @Override // z20
-    public final short a() {
-        if (c()) {
-            this.c--;
-            return (short) 0;
-        }
-        hr4.g("Audio input has no remaining value.");
-        return (short) 0;
-    }
-
-    @Override // z20
-    public final boolean c() {
-        return this.c > 0;
-    }
-
-    @Override // z20
-    public final void d() {
-        this.c = 0;
-    }
-
-    @Override // z20
-    public final void e(int i, int i2) {
-        this.c = AudioConversions.usToShorts(this.b, i, i2);
+    public fn0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

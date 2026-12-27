@@ -1,25 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class w17 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ka7 e;
+public final class w17 {
+    public final vh7 a;
+    public final float b;
+    public final int c;
+    public final int d;
 
-    public w17(Context context, ka7 ka7Var) {
-        this.e = ka7Var;
-        MediaController mediaController = new MediaController(context, ka7Var.b);
-        this.a = mediaController;
-        if (ka7Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new o63(this));
-        }
+    public w17(vh7 vh7Var) {
+        this.a = vh7Var;
+        this.b = vh7Var.b0;
+        this.c = vh7Var.d0;
+        this.d = vh7Var.i0;
     }
 }

@@ -1,45 +1,43 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class yb3 extends a2 {
-    public final /* synthetic */ byte f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yb3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataSettingsActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yb3(String str, byte b) {
-        super(str);
-        this.f = b;
+    public /* synthetic */ yb3(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
-    @Override // a2, m11
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().H(true);
+                break;
             case 1:
-                writableByteChannel.write(e());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                odf.f(0, allocate);
-                odf.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                d(writableByteChannel);
+                dataSettingsActivity.a0 = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.A0(r9 == true ? 1 : 0);
+                    break;
+                }
                 break;
             default:
-                super.getBox(writableByteChannel);
+                x91.n0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                yb3 yb3Var = new yb3(dataSettingsActivity2, b2);
+                an.i3(yb3Var, 100L);
+                x91.l0(new z8e((Object) dataSettingsActivity2, (Object) yb3Var, System.currentTimeMillis(), (byte) 1));
                 break;
-        }
-    }
-
-    @Override // a2, m11
-    public final long getSize() {
-        switch (this.f) {
-            case 1:
-                long b = b();
-                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
-            default:
-                return super.getSize();
         }
     }
 }

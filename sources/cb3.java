@@ -1,138 +1,66 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class cb3 implements bp4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public final x53 i;
-    public final w57 j;
-    public final lc9 k;
-    public final List l;
-    public final x06 m;
+public final class cb3 implements mn6 {
+    public final /* synthetic */ fb3 a;
 
-    public cb3(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, lc9 lc9Var, x53 x53Var, w57 w57Var, ArrayList arrayList, List list) {
-        x06 q;
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = z;
-        this.e = j4;
-        this.f = j5;
-        this.g = j6;
-        this.h = j7;
-        this.k = lc9Var;
-        this.i = x53Var;
-        this.j = w57Var;
-        this.l = arrayList;
-        if (list == null) {
-            zv4 zv4Var = x06.b;
-            q = zp9.e;
-        } else {
-            q = x06.q(list);
-        }
-        this.m = q;
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        Uri uri = ((cp6) sdf.c(list)).a;
+    public /* synthetic */ cb3(fb3 fb3Var) {
+        this.a = fb3Var;
     }
 
-    @Override // bp4
-    public final Object a(List list) {
-        int i;
+    @Override // mn6
+    public final void G(pn6 pn6Var, long j, long j2) {
+        ye8 ye8Var = (ye8) pn6Var;
+        fb3 fb3Var = this.a;
+        jn6 jn6Var = new jn6(ye8Var.a, ye8Var.b, j);
+        jlb jlbVar = ye8Var.d;
+        jn6Var.d = jlbVar.c;
+        jn6Var.e = jlbVar.d;
+        jn6Var.f = j2;
+        jn6Var.g = jlbVar.b;
+        kn6 kn6Var = new kn6(jn6Var);
+        fb3Var.n.getClass();
+        fb3Var.r.q(kn6Var, ye8Var.c);
+        fb3Var.N = ((Long) ye8Var.f).longValue() - j;
+        fb3Var.z(true);
+    }
+
+    @Override // mn6
+    public final nn6 N0(pn6 pn6Var, long j, long j2, IOException iOException, int i) {
+        ye8 ye8Var = (ye8) pn6Var;
+        fb3 fb3Var = this.a;
+        jr jrVar = fb3Var.r;
+        jn6 jn6Var = new jn6(ye8Var.a, ye8Var.b, j);
+        jlb jlbVar = ye8Var.d;
+        jn6Var.d = jlbVar.c;
+        jn6Var.e = jlbVar.d;
+        jn6Var.f = j2;
+        jn6Var.g = jlbVar.b;
+        jrVar.t(new kn6(jn6Var), ye8Var.c, iOException, true);
+        fb3Var.n.getClass();
+        fb3Var.y(iOException);
+        return ta7.y;
+    }
+
+    public final void a() {
         long j;
-        LinkedList linkedList = new LinkedList(list);
-        Collections.sort(linkedList);
-        linkedList.add(new uvb(-1, -1, -1));
-        ArrayList arrayList = new ArrayList();
-        long j2 = 0;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.l.size()) {
-                break;
-            }
-            uvb uvbVar = (uvb) linkedList.peek();
-            uvbVar.getClass();
-            if (uvbVar.a != i2) {
-                long c = c(i2);
-                if (c != -9223372036854775807L) {
-                    j2 += c;
-                }
-            } else {
-                qm8 b = b(i2);
-                List list2 = b.c;
-                uvb uvbVar2 = (uvb) linkedList.poll();
-                uvbVar2.getClass();
-                int i3 = uvbVar2.a;
-                ArrayList arrayList2 = new ArrayList();
-                while (true) {
-                    int i4 = uvbVar2.b;
-                    ia iaVar = (ia) list2.get(i4);
-                    List list3 = iaVar.c;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (true) {
-                        arrayList3.add((ns9) list3.get(uvbVar2.c));
-                        uvbVar2 = (uvb) linkedList.poll();
-                        uvbVar2.getClass();
-                        i = uvbVar2.a;
-                        j = j2;
-                        if (i != i3 || uvbVar2.b != i4) {
-                            break;
-                        }
-                        j2 = j;
-                    }
-                    arrayList2.add(new ia(iaVar.a, iaVar.b, arrayList3, iaVar.d, iaVar.e, iaVar.f));
-                    if (i != i3) {
-                        break;
-                    }
-                    j2 = j;
-                }
-                linkedList.addFirst(uvbVar2);
-                arrayList.add(new qm8(b.a, b.b - j, arrayList2, b.d));
-                j2 = j;
-            }
-            i2++;
+        fb3 fb3Var = this.a;
+        synchronized (jpf.b) {
+            j = jpf.c ? jpf.d : -9223372036854775807L;
         }
-        long j3 = j2;
-        long j4 = this.b;
-        return new cb3(this.a, j4 != -9223372036854775807L ? j4 - j3 : -9223372036854775807L, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
+        fb3Var.N = j;
+        fb3Var.z(true);
     }
 
-    public final qm8 b(int i) {
-        return (qm8) this.l.get(i);
+    @Override // mn6
+    public final void p(pn6 pn6Var, long j, long j2, boolean z) {
+        this.a.x((ye8) pn6Var, j, j2);
     }
 
-    public final long c(int i) {
-        long j;
-        long j2;
-        List list = this.l;
-        if (i == list.size() - 1) {
-            j = this.b;
-            if (j == -9223372036854775807L) {
-                return -9223372036854775807L;
-            }
-            j2 = ((qm8) list.get(i)).b;
-        } else {
-            j = ((qm8) list.get(i + 1)).b;
-            j2 = ((qm8) list.get(i)).b;
-        }
-        return j - j2;
-    }
-
-    public final long d(int i) {
-        return swc.X(c(i));
+    @Override // mn6
+    public final void w0(pn6 pn6Var, long j, long j2, int i) {
     }
 }

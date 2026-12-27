@@ -1,29 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class c30 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
+public final class c30 extends Exception {
+    public final int a;
+    public final boolean b;
 
-    public c30() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
-    }
-
-    public final d30 a() {
-        if (this.a || !(this.b || this.c)) {
-            return new d30(this);
-        }
-        qac.g("Secondary offload attribute fields are true but primary isFormatSupported is false");
-        return null;
-    }
-
-    public /* synthetic */ c30(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public c30(int i, boolean z) {
+        super(ayb.i(i, "AudioOutput write failed: "));
+        this.b = z;
+        this.a = i;
     }
 }

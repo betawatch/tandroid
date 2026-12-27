@@ -1,62 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class w16 implements nga {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final v16 d;
+public final class w16 extends c4 {
+    public static final Parcelable.Creator<w16> CREATOR = new mag((byte) 7);
 
-    public w16(long j, long j2, long j3) {
-        this.d = new v16(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = jhf.a(j3 - j2, j);
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof w16);
     }
 
-    @Override // nga
-    public final long a() {
-        return this.b;
+    public final int hashCode() {
+        return 0;
     }
 
-    @Override // nga
-    public final long b() {
-        return this.a;
-    }
-
-    @Override // iga
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override // nga
-    public final long d(long j) {
-        v16 v16Var = this.d;
-        re reVar = v16Var.b;
-        if (reVar.b == 0) {
-            return -9223372036854775807L;
-        }
-        return reVar.n0(swc.c(v16Var.a, j));
-    }
-
-    @Override // iga
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // iga
-    public final hga f(long j) {
-        return this.d.f(j);
-    }
-
-    @Override // nga
-    public final int g() {
-        return this.c;
-    }
-
-    @Override // iga
-    public final long h() {
-        return this.d.c;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        g6h.s(parcel, g6h.r(parcel, 20293));
     }
 }

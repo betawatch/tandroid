@@ -1,52 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class tr8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class tr8 implements qhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ PhotoViewer c;
+    public final /* synthetic */ yr8 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ tr8(PhotoViewer photoViewer, View view, byte b) {
+    public /* synthetic */ tr8(yr8 yr8Var, boolean z, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = view;
+        this.b = yr8Var;
+        this.c = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // qhe
+    public final void a(Object obj) {
         byte b = this.a;
-        View view = this.b;
-        PhotoViewer photoViewer = this.c;
+        boolean z = this.c;
+        yr8 yr8Var = this.b;
         switch (b) {
             case 0:
-                photoViewer.E3 = false;
-                photoViewer.l4.run();
-                cn.h3(new vk8(this, view, (byte) 9), 100L);
+                x51.F(yr8Var.b.i0, z).j();
                 break;
             default:
-                photoViewer.E3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.A3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                xs8 xs8Var = photoViewer.I2;
-                if (xs8Var != null) {
-                    xs8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.G2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    break;
-                }
+                x51.F(yr8Var.b.i0, z).j();
                 break;
         }
     }

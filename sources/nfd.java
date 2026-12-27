@@ -1,48 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class nfd extends xrc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class nfd extends TLMethod {
+    public TLRPC.InputGroupCall call;
+    public ArrayList<Integer> sources = new ArrayList<>();
 
-    static {
-        xrc.h(new nfd());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserializeInt(inputSerializedData, i, z);
     }
 
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ofd ofdVar = (ofd) view;
-        String charSequence = yrcVar.m.toString();
-        long j = yrcVar.C;
-        int i = yrcVar.A;
-        boolean z2 = yrcVar.r;
-        TextView textView = ofdVar.c;
-        TextView textView2 = ofdVar.b;
-        textView2.setText(hfd.h0(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) uo6.M0(2131748418, null));
-            spannableStringBuilder.setSpan(new do6(cn.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.y(j, false));
-        }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(uo6.V(null, null, 2131742473, spannableStringBuilder, uo6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        textView2.setAlpha(z2 ? 0.5f : 1.0f);
-        textView.setAlpha(z2 ? 0.5f : 1.0f);
-        ofdVar.d.setAlpha(z2 ? 0.5f : 1.0f);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.checkGroupCall";
     }
 
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new ofd(context, z6cVar);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1248003721);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.sources);
     }
 }

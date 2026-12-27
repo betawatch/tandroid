@@ -1,37 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ndb b;
-    public final /* synthetic */ j75 c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public /* synthetic */ kab(ndb ndbVar, j75 j75Var, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kab implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ geb b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ boolean d;
+
+    public /* synthetic */ kab(geb gebVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
         this.a = b;
-        this.b = ndbVar;
-        this.c = j75Var;
+        this.b = gebVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        j75 j75Var = this.c;
-        ndb ndbVar = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                if (j75Var != null) {
-                    j75Var.dismiss();
-                    ndbVar.P0 = true;
-                }
-                ndbVar.dismiss();
+                an.h3(new rab(this.b, tL_error, this.c, tLObject, this.d));
                 break;
             default:
-                if (j75Var != null) {
-                    j75Var.dismiss();
-                    ndbVar.P0 = true;
-                }
-                ndbVar.dismiss();
+                an.h3(new rab(this.b, tLObject, this.c, this.d, tL_error));
                 break;
         }
     }

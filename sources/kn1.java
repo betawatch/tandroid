@@ -1,43 +1,20 @@
 // default package
 
-import java.util.Iterator;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class kn1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+public abstract class kn1 {
+    public static final Charset a;
 
-    public kn1(char c, char c2) {
-        this.a = c2;
-        boolean z = n46.b(c, c2) <= 0;
-        this.b = z;
-        this.c = z ? c : c2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.c;
-        if (i != this.a) {
-            this.c = i + 1;
-        } else {
-            if (!this.b) {
-                bf5.n();
-                return null;
-            }
-            this.b = false;
-        }
-        return Character.valueOf((char) i);
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    static {
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
     }
 }

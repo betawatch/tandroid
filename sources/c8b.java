@@ -1,76 +1,108 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class c8b extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ d8b c;
-    public final /* synthetic */ nn0 d;
+public final class c8b extends Drawable implements Drawable.Callback {
+    public final hp a;
+    public final Paint b;
 
-    public c8b(nn0 nn0Var, View view, ArrayList arrayList, d8b d8bVar) {
-        this.d = nn0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = d8bVar;
+    public c8b() {
+        hp hpVar = new hp(false, true, true);
+        this.a = hpVar;
+        hpVar.setCallback(this);
+        hpVar.n(0.3f, 165L, d93.h);
+        hpVar.b = 1;
+        hpVar.x(an.o());
+        hpVar.w(an.M(10.0f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = hpVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(an.O(0.6f));
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        View view = this.a;
-        int scrollY = view.getScrollY() + y;
-        int paddingLeft = x - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        nn0 nn0Var = this.d;
-        int i = paddingLeft - nn0Var.b;
-        int i2 = paddingTop - nn0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((z7b) obj).getBounds().contains(i, i2)) {
-                nn0Var.a = true;
-                return true;
-            }
-        }
-        return false;
+    public static String a(float f) {
+        float round = Math.round(f * 10.0f) / 10.0f;
+        long j = (long) round;
+        return round == ((float) j) ? String.valueOf(j) : String.valueOf(round);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        nn0 nn0Var = this.d;
-        if (nn0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            nn0Var.a = false;
-            int x = (int) motionEvent.getX();
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int paddingLeft = x - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = paddingLeft - nn0Var.b;
-            int i2 = paddingTop - nn0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                z7b z7bVar = (z7b) obj;
-                if (z7bVar.getBounds().contains(i, i2)) {
-                    this.c.g(z7bVar, i, i2);
-                    return true;
-                }
-            }
+    public final void b(boolean z, float f) {
+        String concat = a(f).concat("X");
+        hp hpVar = this.a;
+        if (z && TextUtils.equals(hpVar.i, concat)) {
+            return;
         }
-        return false;
+        hpVar.a();
+        hpVar.t(concat, z, true);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        hp hpVar = this.a;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setStrokeWidth(an.O(1.6f));
+            RectF rectF = an.P;
+            rectF.set(((an.M(24.0f) - hpVar.c()) / 2.0f) - an.O(3.0f), an.O(0.2f) + ((an.M(24.0f) - hpVar.e) / 2.0f), an.O(3.0f) + ((hpVar.c() + an.M(24.0f)) / 2.0f), (an.M(24.0f) + hpVar.e) / 2.0f);
+            canvas.drawRoundRect(rectF, an.O(3.0f), an.O(3.0f), paint);
+        }
+        hpVar.a.setStrokeWidth(an.O(0.3f));
+        hpVar.setBounds(0, (int) ((an.M(24.0f) - hpVar.e) / 2.0f), an.M(24.0f), (int) ((an.M(24.0f) + hpVar.e) / 2.0f));
+        hpVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.C = i;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setAlpha(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

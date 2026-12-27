@@ -1,56 +1,563 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TableLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class wmd extends xmd {
-    public final Picture e;
-    public boolean f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class wmd extends TableLayout implements hrd {
+    public final krd a;
+    private final Path b;
+    public final float[] c;
+    public final Paint d;
+    public final Paint e;
+    public final float f;
+    public final float h;
+    public float n;
+    public ArrayList r;
+    public ArrayList s;
 
-    public wmd(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+    public wmd(Context context, krd krdVar) {
+        super(context);
+        this.b = new Path();
+        this.c = new float[8];
+        this.d = new Paint(1);
+        this.e = new Paint(1);
+        float max = Math.max(1, an.M(0.66f));
+        this.f = max;
+        this.h = max / 2.0f;
+        this.a = krdVar;
+        setClipToPadding(false);
+        setColumnStretchable(1, true);
     }
 
-    @Override // xmd
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    public final umd b(CharSequence charSequence) {
+        x8b x8bVar = new x8b(getContext());
+        int i = ord.A6;
+        krd krdVar = this.a;
+        qsd.X(x8bVar, i, krdVar);
+        qsd.G(x8bVar, ord.Rc, krdVar);
+        x8bVar.setTextSize(1, 14.0f);
+        x8bVar.setText(p24.m(charSequence, x8bVar.getPaint().getFontMetricsInt(), false, null, 0));
+        e38.i(x8bVar);
+        x8bVar.setPadding(an.M(12.66f), an.M(9.33f), an.M(12.66f), an.M(9.33f));
+        TableRow tableRow = new TableRow(getContext());
+        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -1);
+        layoutParams.span = 2;
+        umd umdVar = new umd(this, x8bVar, true);
+        tableRow.addView(umdVar, layoutParams);
+        addView(tableRow);
+        return umdVar;
     }
 
-    @Override // xmd
-    public final void b() {
-        if (this.f) {
-            d();
+    public final void c(CharSequence charSequence, ArrayList arrayList) {
+        zn znVar = new zn(getContext());
+        qsd.X(znVar, ord.A6, this.a);
+        znVar.setTextSize(1, 14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+        vh7.b(spannableStringBuilder, arrayList, false, false, false, false, 0);
+        znVar.setText(vh7.O5(p24.m(spannableStringBuilder, znVar.getPaint().getFontMetricsInt(), false, null, 0), arrayList, znVar.getPaint().getFontMetricsInt(), false));
+        e38.i(znVar);
+        TableRow tableRow = new TableRow(getContext());
+        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -1);
+        layoutParams.span = 2;
+        tableRow.addView(new umd(this, znVar, false), layoutParams);
+        addView(tableRow);
+    }
+
+    public final TableRow d(TextView textView, String str) {
+        TableRow tableRow = new TableRow(getContext());
+        tableRow.addView(new vmd(this, str), new TableRow.LayoutParams(-2, -1));
+        tableRow.addView(new tmd(this, textView, false), new TableRow.LayoutParams(0, -1, 1.0f));
+        addView(tableRow);
+        return tableRow;
+    }
+
+    public final TableRow e(CharSequence charSequence, String str) {
+        return g(str, charSequence, null, null);
+    }
+
+    public final TableRow f(String str, CharSequence charSequence, String str2, Runnable runnable, Integer num) {
+        v71 v71Var = new v71(getContext());
+        int i = ord.A6;
+        krd krdVar = this.a;
+        qsd.X(v71Var, i, krdVar);
+        v71Var.setTextSize(1, 14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(p24.m(charSequence, v71Var.getPaint().getFontMetricsInt(), false, null, 0));
+        if (str2 != null) {
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) w71.b(str2, runnable, krdVar, num));
         }
+        v71Var.setText(spannableStringBuilder);
+        e38.i(v71Var);
+        TableRow tableRow = new TableRow(getContext());
+        tableRow.addView(new vmd(this, str), new TableRow.LayoutParams(-2, -1));
+        tableRow.addView(new tmd(this, v71Var, false), new TableRow.LayoutParams(0, -1, 1.0f));
+        addView(tableRow);
+        return tableRow;
     }
 
-    @Override // xmd
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (this.f || f <= 0.0f) {
-            return;
+    public final TableRow g(String str, CharSequence charSequence, vmd[] vmdVarArr, v71[] v71VarArr) {
+        v71 v71Var = new v71(getContext());
+        qsd.X(v71Var, ord.A6, this.a);
+        v71Var.setTextSize(1, 14.0f);
+        v71Var.setText(p24.m(charSequence, v71Var.getPaint().getFontMetricsInt(), false, null, 0));
+        e38.i(v71Var);
+        TableRow tableRow = new TableRow(getContext());
+        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -1);
+        vmd vmdVar = new vmd(this, str);
+        if (vmdVarArr != null) {
+            vmdVarArr[0] = vmdVar;
         }
-        int i = this.b;
-        int i2 = this.a;
-        if (f < 1.0f) {
-            canvas2 = canvas;
-            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
+        tableRow.addView(vmdVar, layoutParams);
+        tableRow.addView(new tmd(this, v71Var, false), new TableRow.LayoutParams(0, -1, 1.0f));
+        addView(tableRow);
+        if (v71VarArr != null) {
+            v71VarArr[0] = v71Var;
+        }
+        return tableRow;
+    }
+
+    public final void h(int i, String str) {
+        long j = i * 1000;
+        g(str, qo6.a0(null, null, 2131742129, qo6.D0().r0().format(new Date(j)), qo6.D0().o0().format(new Date(j))), null, null);
+    }
+
+    public final TableRow i(String str, CharSequence charSequence, Runnable runnable, String str2, jwe jweVar) {
+        Context context = getContext();
+        krd krdVar = this.a;
+        v71 v71Var = new v71(context, krdVar);
+        v71Var.setPadding(an.M(12.66f), an.M(9.33f), an.M(12.66f), an.M(9.33f));
+        v71Var.setEllipsize(TextUtils.TruncateAt.END);
+        int i = ord.Rc;
+        qsd.X(v71Var, i, krdVar);
+        qsd.G(v71Var, i, krdVar);
+        v71Var.setTextSize(1, 14.0f);
+        v71Var.setSingleLine(true);
+        v71Var.setDisablePaddingsOffsetY(true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+        spannableStringBuilder.setSpan(new pm(runnable, (byte) 5), 0, spannableStringBuilder.length(), 33);
+        v71Var.setText(spannableStringBuilder);
+        if (str2 != null) {
+            v71Var.S = new w71(str2, jweVar, krdVar);
+        }
+        return m(v71Var, str);
+    }
+
+    public final void j(String str, CharSequence charSequence, Runnable runnable) {
+        i(str, charSequence, runnable, null, null);
+    }
+
+    public final TableRow k(String str, CharSequence charSequence, int i, jbb jbbVar, String str2, iwe iweVar) {
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        pj6 pj6Var = new pj6(getContext(), null);
+        pj6Var.setTypeface(an.r1("fonts/rmono.ttf"));
+        float f = i;
+        byte b = 1;
+        pj6Var.setTextSize(1, f);
+        int i2 = ord.d5;
+        krd krdVar = this.a;
+        qsd.X(pj6Var, i2, krdVar);
+        pj6Var.setMaxLines(4);
+        pj6Var.setSingleLine(false);
+        pj6Var.setText(charSequence);
+        pj6Var.setDisablePaddingsOffsetY(true);
+        pj6Var.setPadding(an.M(12.66f), an.M(9.33f), an.M(10.66f), an.M(9.33f));
+        frameLayout.addView(pj6Var, tzg.d(-1, -1.0f, e38.D1, 0.0f, 0.0f, 34.0f, 0.0f));
+        if (str2 != null) {
+            w71 w71Var = new w71(str2, iweVar, krdVar);
+            v71 v71Var = new v71(getContext(), krdVar);
+            v71Var.setTextSize(1, f);
+            v71Var.setPadding(0, an.M(9.33f), 0, an.M(9.33f));
+            SpannableString spannableString = new SpannableString("btn");
+            spannableString.setSpan(w71Var, 0, spannableString.length(), 33);
+            v71Var.setText(spannableString);
+            float f2 = (jbbVar != null ? 34 : 0) + 12.66f;
+            ((FrameLayout.LayoutParams) pj6Var.getLayoutParams()).rightMargin = an.M(f2) + w71Var.a();
+            frameLayout.addView(v71Var, tzg.d(-2, -2.0f, 53, 0.0f, 0.0f, f2, 0.0f));
+            frameLayout.addOnLayoutChangeListener(new obb(pj6Var, v71Var, b));
+        }
+        if (jbbVar != null) {
+            ImageView imageView = new ImageView(getContext());
+            imageView.setImageResource(R.drawable.msg_copy);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            int i3 = ord.p6;
+            qsd.s(imageView, i3, krdVar, PorterDuff.Mode.SRC_IN);
+            imageView.setOnClickListener(new tld(charSequence, jbbVar, (byte) 2));
+            m6h.a(imageView);
+            e4a d0 = ord.d0(ord.q1(0.1f, ord.u0(i3, krdVar)), 7, -1);
+            msd K = qsd.K(0.1f, i3);
+            imageView.setBackground(d0);
+            qsd.j(imageView, d0, null, K, krdVar);
+            frameLayout.addView(imageView, tzg.e(30, 30, 21));
+        }
+        return m(frameLayout, str);
+    }
+
+    public final void l(String str, CharSequence charSequence, int i, jbb jbbVar) {
+        k(str, charSequence, i, jbbVar, null, null);
+    }
+
+    public final TableRow m(View view, String str) {
+        TableRow tableRow = new TableRow(getContext());
+        tableRow.addView(new vmd(this, str), new TableRow.LayoutParams(-2, -1));
+        tableRow.addView(new tmd(this, view, true), new TableRow.LayoutParams(0, -1, 1.0f));
+        addView(tableRow);
+        return tableRow;
+    }
+
+    public final TableRow n(String str, int i, long j, Runnable runnable, String str2, Runnable runnable2) {
+        String str3;
+        boolean z;
+        String str4;
+        boolean z2;
+        boolean z3;
+        Context context = getContext();
+        krd krdVar = this.a;
+        v71 v71Var = new v71(context, krdVar);
+        v71Var.setPadding(an.M(12.66f), an.M(9.33f), an.M(12.66f), an.M(9.33f));
+        v71Var.setEllipsize(TextUtils.TruncateAt.END);
+        int i2 = ord.xi;
+        qsd.X(v71Var, i2, krdVar);
+        qsd.G(v71Var, i2, krdVar);
+        v71Var.setTextSize(1, 14.0f);
+        v71Var.setSingleLine(true);
+        v71Var.setDisablePaddingsOffsetY(true);
+        ye0 ye0Var = new ye0(24.0f, i, v71Var);
+        ImageReceiver imageReceiver = ye0Var.b;
+        if (j == 2666000) {
+            str4 = qo6.M0(2131744402, null);
+            kr2 a = qib.a(44, "anonymous");
+            int M = an.M(16.0f);
+            int M2 = an.M(16.0f);
+            a.e = M;
+            a.f = M2;
+            imageReceiver.f0(a);
+            z2 = false;
+            z3 = false;
+        } else if (zfe.C(j)) {
+            str4 = qo6.M0(2131744378, null);
+            kr2 a2 = qib.a(44, "fragment");
+            int M3 = an.M(16.0f);
+            int M4 = an.M(16.0f);
+            a2.e = M3;
+            a2.f = M4;
+            imageReceiver.f0(a2);
+            z3 = true;
+            z2 = false;
         } else {
-            canvas2 = canvas;
-            save = canvas2.save();
+            if (j >= 0) {
+                TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(j));
+                z2 = b2 == null;
+                String r = zfe.r(b2);
+                ye0Var.e(b2);
+                str4 = r;
+            } else {
+                TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(-j));
+                if (O0 == null) {
+                    str3 = "";
+                    z = true;
+                } else {
+                    str3 = O0.title;
+                    z = false;
+                }
+                ye0Var.b(O0);
+                str4 = str3;
+                z2 = z;
+            }
+            z3 = true;
         }
-        canvas2.translate(i2, i);
-        canvas2.drawPicture(this.e);
-        canvas2.restoreToCount(save);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  " + ((Object) str4));
+        spannableStringBuilder.setSpan(ye0Var, 0, 1, 33);
+        if (z3) {
+            spannableStringBuilder.setSpan(new pm(runnable, (byte) 4), 3, spannableStringBuilder.length(), 33);
+        }
+        if (str2 != null) {
+            v71Var.S = new w71(str2, runnable2, krdVar);
+        }
+        v71Var.setText(spannableStringBuilder);
+        if (z2) {
+            return null;
+        }
+        return m(v71Var, str);
     }
 
-    @Override // xmd
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+    public final void o(String str, int i, long j, Runnable runnable) {
+        n(str, i, j, runnable, null, null);
+    }
+
+    @Override // android.widget.TableLayout, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        boolean z2;
+        super.onLayout(z, i, i2, i3, i4);
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.e;
+        paint.setStyle(style);
+        paint.setStrokeWidth(this.f);
+        Paint.Style style2 = Paint.Style.FILL;
+        Paint paint2 = this.d;
+        paint2.setStyle(style2);
+        int i5 = ord.Zh;
+        krd krdVar = this.a;
+        paint.setColor(ord.u0(i5, krdVar));
+        paint2.setColor(ord.u0(ord.Yh, krdVar));
+        int childCount = getChildCount();
+        int i6 = 0;
+        while (i6 < childCount) {
+            if (getChildAt(i6) instanceof TableRow) {
+                TableRow tableRow = (TableRow) getChildAt(i6);
+                int childCount2 = tableRow.getChildCount();
+                int i7 = 0;
+                while (i7 < childCount2) {
+                    View childAt = tableRow.getChildAt(i7);
+                    if (childAt instanceof vmd) {
+                        vmd vmdVar = (vmd) childAt;
+                        boolean z3 = i6 == 0;
+                        z2 = i6 == childCount + (-1);
+                        if (vmdVar.b != z3 || vmdVar.c != z2) {
+                            vmdVar.b = z3;
+                            vmdVar.c = z2;
+                            vmdVar.invalidate();
+                        }
+                    } else if (childAt instanceof tmd) {
+                        tmd tmdVar = (tmd) childAt;
+                        boolean z4 = i6 == 0;
+                        boolean z5 = i6 == childCount + (-1);
+                        if (tmdVar.b != z4 || tmdVar.c != z5) {
+                            tmdVar.b = z4;
+                            tmdVar.c = z5;
+                            tmdVar.invalidate();
+                        }
+                        boolean z6 = i7 == 0;
+                        z2 = i7 == childCount2 + (-1);
+                        if (tmdVar.d != z6 || tmdVar.e != z2) {
+                            tmdVar.d = z6;
+                            tmdVar.e = z2;
+                            tmdVar.invalidate();
+                        }
+                    } else if (childAt instanceof umd) {
+                        umd umdVar = (umd) childAt;
+                        boolean z7 = i6 == 0;
+                        z2 = i6 == childCount + (-1);
+                        if (umdVar.c != z7 || umdVar.d != z2) {
+                            umdVar.c = z7;
+                            umdVar.d = z2;
+                            umdVar.invalidate();
+                        }
+                    }
+                    i7++;
+                }
+            }
+            i6++;
+        }
+    }
+
+    @Override // android.widget.TableLayout, android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.n > 0.0f) {
+            int size = (int) (View.MeasureSpec.getSize(i) * this.n);
+            for (int i3 = 0; i3 < getChildCount(); i3++) {
+                View childAt = getChildAt(i3) instanceof TableRow ? ((TableRow) getChildAt(i3)).getChildAt(0) : null;
+                if (childAt instanceof vmd) {
+                    vmd vmdVar = (vmd) childAt;
+                    int i4 = vmd.d;
+                    float f = 0.0f;
+                    for (String str : vmdVar.getText().toString().split("\\s+")) {
+                        f = Math.max(f, vmdVar.getPaint().measureText(str));
+                    }
+                    int max = Math.max(size, vmdVar.getPaddingRight() + vmdVar.getPaddingLeft() + ((int) Math.ceil(f)));
+                    if (vmdVar.getMaxWidth() != max) {
+                        vmdVar.setMaxWidth(max);
+                    }
+                }
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public final TableRow p(String str, final int i, final long j, Runnable runnable) {
+        String str2;
+        boolean z;
+        Context context = getContext();
+        krd krdVar = this.a;
+        final nj6 nj6Var = new nj6(context, krdVar);
+        nj6Var.setPadding(an.M(12.66f), an.M(9.33f), an.M(12.66f), an.M(9.33f));
+        int i2 = ord.xi;
+        qsd.W(nj6Var, i2, krdVar);
+        nj6Var.setLinkTextColor(ord.u0(i2, krdVar));
+        nj6Var.setTextSize(14);
+        ye0 ye0Var = new ye0(24.0f, i, nj6Var);
+        ImageReceiver imageReceiver = ye0Var.b;
+        if (j == 2666000) {
+            str2 = qo6.M0(2131744402, null);
+            kr2 a = qib.a(44, "anonymous");
+            int M = an.M(16.0f);
+            int M2 = an.M(16.0f);
+            a.e = M;
+            a.f = M2;
+            imageReceiver.f0(a);
+            z = false;
+        } else {
+            if (zfe.C(j)) {
+                str2 = qo6.M0(2131744378, null);
+                kr2 a2 = qib.a(44, "fragment");
+                int M3 = an.M(16.0f);
+                int M4 = an.M(16.0f);
+                a2.e = M3;
+                a2.f = M4;
+                imageReceiver.f0(a2);
+            } else if (j >= 0) {
+                TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(j));
+                String r = zfe.r(b2);
+                ye0Var.e(b2);
+                str2 = r;
+            } else {
+                TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(-j));
+                String str3 = O0 == null ? "" : O0.title;
+                ye0Var.b(O0);
+                str2 = str3;
+            }
+            z = true;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  " + ((Object) str2));
+        spannableStringBuilder.setSpan(ye0Var, 0, 1, 33);
+        if (z) {
+            nj6Var.setClickable(true);
+            spannableStringBuilder.setSpan(new pm(runnable, (byte) 3), 3, spannableStringBuilder.length(), 33);
+        }
+        final int u0 = ord.u0(i2, krdVar);
+        final nn nnVar = new nn(an.M(20.0f), nj6Var);
+        nnVar.k(Integer.valueOf(u0));
+        nnVar.M = an.M(12.0f);
+        nnVar.N = 0;
+        if (this.r == null) {
+            this.r = new ArrayList();
+            this.s = new ArrayList();
+        }
+        this.r.add(nj6Var);
+        this.s.add(nnVar);
+        nj6Var.addOnAttachStateChangeListener(new ds1(nnVar, (byte) 2));
+        final Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate();
+        qsd.x(this, mutate, i2, krdVar, PorterDuff.Mode.SRC_IN);
+        qhe qheVar = new qhe() { // from class: smd
+            /* JADX WARN: Removed duplicated region for block: B:16:0x0057  */
+            /* JADX WARN: Removed duplicated region for block: B:20:0x0065  */
+            @Override // qhe
+            /*
+                Code decompiled incorrectly, please refer to instructions dump.
+            */
+            public final void a(Object obj) {
+                TLRPC.EmojiStatus emojiStatus;
+                boolean z2;
+                long f;
+                long j2 = j;
+                if (j2 == 2666000 || zfe.C(j2)) {
+                    return;
+                }
+                int i3 = i;
+                if (j2 > 0) {
+                    TLRPC.User b22 = kq7.w1(i3).b2(Long.valueOf(j2));
+                    emojiStatus = b22 != null ? b22.emoji_status : null;
+                    if (b22 != null && b22.premium) {
+                        z2 = true;
+                        f = dm3.f(emojiStatus);
+                        nn nnVar2 = nnVar;
+                        nj6 nj6Var2 = nj6Var;
+                        if (f == 0) {
+                            nnVar2.j(f, true);
+                            nnVar2.m(dm3.A(emojiStatus), true);
+                            nj6Var2.i(nnVar2);
+                        } else if (z2) {
+                            nnVar2.g(mutate, true);
+                            nnVar2.m(false, true);
+                            nj6Var2.i(nnVar2);
+                        } else {
+                            nj6Var2.i(null);
+                        }
+                        nnVar2.k(Integer.valueOf(u0));
+                    }
+                } else {
+                    TLRPC.Chat O02 = kq7.w1(i3).O0(Long.valueOf(-j2));
+                    emojiStatus = O02 != null ? O02.emoji_status : null;
+                }
+                z2 = false;
+                f = dm3.f(emojiStatus);
+                nn nnVar22 = nnVar;
+                nj6 nj6Var22 = nj6Var;
+                if (f == 0) {
+                }
+                nnVar22.k(Integer.valueOf(u0));
+            }
+        };
+        qheVar.a(null);
+        nj6Var.i(nnVar);
+        e38.f(i).h(nj6Var, 2, qheVar);
+        e38.f(i).h(nj6Var, e38.v5, qheVar);
+        nj6Var.l(spannableStringBuilder, false);
+        return m(nj6Var, str);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        int i = ord.Zh;
+        krd krdVar = this.a;
+        this.e.setColor(ord.u0(i, krdVar));
+        this.d.setColor(ord.u0(ord.Yh, krdVar));
+        try {
+            if (this.r != null && this.s != null) {
+                int u0 = ord.u0(ord.xi, krdVar);
+                for (int i2 = 0; i2 < this.r.size(); i2++) {
+                    nj6 nj6Var = (nj6) this.r.get(i2);
+                    if (nj6Var != null) {
+                        nj6Var.setLinkTextColor(u0);
+                        nj6Var.invalidate();
+                    }
+                }
+                for (int i3 = 0; i3 < this.s.size(); i3++) {
+                    nn nnVar = (nn) this.s.get(i3);
+                    if (nnVar != null) {
+                        nnVar.k(Integer.valueOf(u0));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+        for (int i4 = 0; i4 < getChildCount(); i4++) {
+            View childAt = getChildAt(i4);
+            childAt.invalidate();
+            if (childAt instanceof ViewGroup) {
+                int i5 = 0;
+                while (true) {
+                    ViewGroup viewGroup = (ViewGroup) childAt;
+                    if (i5 < viewGroup.getChildCount()) {
+                        viewGroup.getChildAt(i5).invalidate();
+                        i5++;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

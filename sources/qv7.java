@@ -1,30 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qv7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wv7 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class qv7 implements kt7 {
+    public final int a;
 
-    public /* synthetic */ qv7(wv7 wv7Var, byte b) {
-        this.a = b;
-        this.b = wv7Var;
+    public qv7(int i) {
+        i4h.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wv7 wv7Var = this.b;
-        switch (b) {
-            case 0:
-                wv7Var.dismiss();
-                break;
-            case 1:
-                wv7Var.X0(true, false);
-                break;
-            default:
-                wv7Var.X0(true, false);
-                break;
+    @Override // kt7
+    public final cx4 a() {
+        return null;
+    }
+
+    @Override // kt7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return (obj instanceof qv7) && this.a == ((qv7) obj).a;
+    }
+
+    public final int hashCode() {
+        return 527 + this.a;
+    }
+
+    public final String toString() {
+        return "Orientation= " + this.a;
+    }
+
+    @Override // kt7
+    public final void b(r67 r67Var) {
     }
 }

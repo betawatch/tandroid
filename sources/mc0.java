@@ -1,53 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mc0 {
-    public static final mc0 f = new mc0(10485760, v28.d3, 10000, 81920, 604800000);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+public final class mc0 extends hf4 {
+    public final Integer a;
 
-    public mc0(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
+    public mc0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof mc0) {
-            mc0 mc0Var = (mc0) obj;
-            if (this.a == mc0Var.a && this.b == mc0Var.b && this.c == mc0Var.c && this.d == mc0Var.d && this.e == mc0Var.e) {
-                return true;
-            }
+        if (!(obj instanceof hf4)) {
+            return false;
         }
-        return false;
+        Integer num = this.a;
+        mc0 mc0Var = (mc0) ((hf4) obj);
+        return num == null ? mc0Var.a == null : num.equals(mc0Var.a);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        long j2 = this.d;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
-        sb.append(this.a);
-        sb.append(", loadBatchSize=");
-        sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
-        sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
-        sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return bxb.j(sb, this.e, "}");
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

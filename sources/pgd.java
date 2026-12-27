@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pgd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tgd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ pgd(tgd tgdVar, byte b) {
-        this.a = b;
-        this.b = tgdVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pgd extends TLMethod {
+    public l2c debug;
+    public o4c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tgd tgdVar = this.b;
-        switch (b) {
-            case 0:
-                tgdVar.h0 = null;
-                break;
-            default:
-                tgdVar.getClass();
-                b61.b0(tgdVar).N(uo6.M0(2131745423, null), uo6.M0(2131751028, null)).j();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.saveCallDebug";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(662363518);
+        this.peer.serializeToStream(outputSerializedData);
+        this.debug.serializeToStream(outputSerializedData);
     }
 }

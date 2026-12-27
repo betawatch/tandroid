@@ -1,58 +1,54 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uz0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h01 b;
+public final class uz0 extends b01 {
+    public final /* synthetic */ d01 L;
 
-    public /* synthetic */ uz0(h01 h01Var, byte b) {
-        this.a = b;
-        this.b = h01Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uz0(d01 d01Var, Context context) {
+        super(d01Var, context);
+        this.L = d01Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h01 h01Var = this.b;
-        switch (b) {
-            case 0:
-                yz0 yz0Var = h01Var.c;
-                cn.F2(yz0Var);
-                h01Var.i1.getLayoutContainer().addView(yz0Var);
-                break;
-            case 1:
-                h01Var.dismiss();
-                break;
-            case 2:
-                try {
-                    h01Var.D();
-                    break;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-            case 3:
-                h01Var.dismiss();
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    break;
-                }
-                break;
-            case 4:
-                h01Var.dismiss();
-                v28.f(yuc.w0).k(v28.W2, new Object[0]);
-                cn.h3(new sy6((byte) 17), 220L);
-                break;
-            default:
-                h01Var.e0 = true;
-                h01Var.f0 = true;
-                break;
+    @Override // b01, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.L.T(canvas);
+    }
+
+    @Override // b01, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            mk4.g(e, true);
+            return true;
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new i00(this, (byte) 3));
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        d01 d01Var = this.L;
+        d01Var.f = null;
+        d01Var.c.requestApplyInsets();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
     }
 }

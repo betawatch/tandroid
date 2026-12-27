@@ -1,41 +1,176 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class r32 extends FrameLayout {
-    private final Path a;
-    public final z63 b;
+public final class r32 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public boolean c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    public r32(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new z63((byte) 13);
+    public /* synthetic */ r32(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.d = callback;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float M = cn.M(20.0f);
-        RectF rectF = cn.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, v28.d4, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), cn.M(6.0f) + getPaddingTop());
-        z63 z63Var = this.b;
-        z63Var.l(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - cn.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        z63Var.l(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        byte b = this.a;
+        boolean z2 = false;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                t42 t42Var = (t42) callback;
+                krd krdVar = t42Var.a;
+                ip ipVar = t42Var.E0;
+                q32 q32Var = t42Var.Q1;
+                ip ipVar2 = t42Var.D0;
+                if (this.c != TextUtils.isEmpty(editable)) {
+                    h42 h42Var = t42Var.K1;
+                    if (h42Var != null) {
+                        h42Var.N(h42Var.getSelectedItemsCount());
+                    }
+                    this.c = !this.c;
+                }
+                if (this.b) {
+                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                        editable.removeSpan(imageSpan);
+                    }
+                    p24.l(editable, q32Var.getEditText().getPaint().getFontMetricsInt(), false);
+                    this.b = false;
+                }
+                int codePointCount = Character.codePointCount(editable, 0, editable.length());
+                t42Var.P0 = codePointCount;
+                t42Var.y0.a(codePointCount > 0, true);
+                int i2 = t42Var.O0;
+                if (i2 <= 0 || (i = i2 - t42Var.P0) > 100) {
+                    ipVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new k01(this, (byte) 16));
+                    ipVar.setAlpha(0.0f);
+                    z = true;
+                } else {
+                    if (i < -9999) {
+                        i = -9999;
+                    }
+                    long j = i;
+                    ipVar2.c(qo6.E(j, ','), ipVar2.getVisibility() == 0, true);
+                    if (ipVar2.getVisibility() != 0) {
+                        ipVar2.setVisibility(0);
+                        ipVar2.setAlpha(0.0f);
+                        ipVar2.setScaleX(0.5f);
+                        ipVar2.setScaleY(0.5f);
+                    }
+                    ipVar2.animate().setListener(null).cancel();
+                    ipVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+                    if (i < 0) {
+                        qsd.U(ipVar2, ord.j7, krdVar);
+                        z = false;
+                    } else {
+                        qsd.U(ipVar2, ord.s6, krdVar);
+                        z = true;
+                    }
+                    ipVar.c(qo6.E(j, ','), false, true);
+                    ipVar.setAlpha(1.0f);
+                }
+                if (t42Var.g2 != z) {
+                    t42Var.g2 = z;
+                    t42Var.U1.invalidate();
+                }
+                if (!t42Var.k1) {
+                    if (q32Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(q32Var.getText().toString().trim())) {
+                        z2 = true;
+                    }
+                    t42Var.Z0(z2);
+                }
+                t42Var.N(true);
+                return;
+            default:
+                b1f b1fVar = (b1f) callback;
+                if (!this.b) {
+                    b1fVar.f(editable);
+                    return;
+                }
+                this.b = false;
+                this.c = true;
+                try {
+                    editable.append('.');
+                    this.c = false;
+                    b1fVar.c.setSelection(editable.length());
+                    return;
+                } catch (Throwable th) {
+                    this.c = false;
+                    throw th;
+                }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                b1f b1fVar = (b1f) this.d;
+                x0f x0fVar = b1fVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && x0fVar.getLayout() != null) {
+                    b1fVar.R = x0fVar.getLayout().getLineLeft(0) - x0fVar.getScrollX();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                t42 t42Var = (t42) callback;
+                if (i3 - i2 >= 1) {
+                    this.b = true;
+                }
+                if (t42Var.J4 == null) {
+                    t42Var.T();
+                }
+                if (t42Var.J4.getAdapter() != null) {
+                    t42Var.J4.setReversed(false);
+                    t42Var.J4.getAdapter().U(charSequence, t42Var.Q1.getEditText().getSelectionStart(), null, false, false);
+                    t42Var.l1();
+                    break;
+                }
+                break;
+            default:
+                this.b = i3 > 0 && TextUtils.equals(charSequence, "0");
+                b1f b1fVar = (b1f) callback;
+                if (!b1fVar.V && !this.c) {
+                    if (i2 != 0 || i3 != 0) {
+                        vye vyeVar = b1fVar.d;
+                        boolean z = i3 > 0 && i3 >= i2;
+                        if (vyeVar.y && vyeVar.r && vyeVar.H == -1) {
+                            tj9 tj9Var = vyeVar.h;
+                            if (tj9Var == null) {
+                                vyeVar.h0 = ayb.y(vyeVar.h0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
+                                break;
+                            } else if (!tj9Var.b()) {
+                                vyeVar.h.setProgress(0.0f);
+                                vyeVar.h.d();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

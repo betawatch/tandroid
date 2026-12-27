@@ -1,13 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class dg7 {
-    public final qc7 a;
-    public final u67 b;
+public interface dg7 {
+    void a(lf7 lf7Var);
 
-    public dg7(qc7 qc7Var, u67 u67Var) {
-        this.a = qc7Var;
-        this.b = u67Var;
-    }
+    lf7 getItemData();
 }

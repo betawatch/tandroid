@@ -1,26 +1,39 @@
 // default package
 
+import android.text.style.URLSpan;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class iy extends r52 {
-    public boolean g0;
+public final class iy extends URLSpan {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jy b;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.g0 = true;
-        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
-        this.g0 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - cn.M(56.0f)) - cn.m, TLObject.FLAG_30));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ iy(jy jyVar, String str, byte b) {
+        super(str);
+        this.a = b;
+        this.b = jyVar;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g0) {
-            return;
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        byte b = this.a;
+        jy jyVar = this.b;
+        switch (b) {
+            case 0:
+                o oVar = jyVar.c;
+                String url = getURL();
+                qj6 qj6Var = oVar.b;
+                yx yxVar = oVar.d;
+                HashSet hashSet = o.g1;
+                oVar.O(url, null, qj6Var == null ? null : new sv(oVar, yxVar, qj6Var));
+                break;
+            default:
+                jyVar.c.O(getURL(), null, null);
+                break;
         }
-        super.requestLayout();
     }
 }

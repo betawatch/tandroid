@@ -1,59 +1,153 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Comparator$-CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aa9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ FrameLayout d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class aa9 {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public int e;
+    public long f;
+    public int g;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public /* synthetic */ aa9(FrameLayout frameLayout, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+    public aa9(int i) {
+        this.a = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                dya dyaVar = (dya) frameLayout;
-                if (dyaVar.e.h() && dyaVar.h.getCurrentPosition() != 0) {
-                    dyaVar.a();
-                    break;
-                } else {
-                    int i = this.c;
-                    if (!z) {
-                        e85.c1(false, km0.a(i).b());
-                        break;
-                    } else {
-                        b95 b95Var = new b95(dyaVar.getContext(), i, dyaVar.c, null, null);
-                        b95Var.W0(km0.a(i).c(dyaVar.c));
-                        b95Var.show();
-                        break;
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        arrayList.clear();
+    }
+
+    public final void b(TLRPC.UserFull userFull) {
+        ArrayList arrayList = this.d;
+        if (userFull == null || (userFull.flags2 & 64) == 0) {
+            this.e++;
+            this.c = true;
+            arrayList.clear();
+            a();
+            return;
+        }
+        long j = userFull.personal_channel_id;
+        int i = userFull.personal_channel_message;
+        if (this.c || this.b) {
+            if (this.f == j && this.g == i) {
+                return;
+            }
+            this.c = false;
+            arrayList.clear();
+        }
+        int i2 = this.e + 1;
+        this.e = i2;
+        this.b = true;
+        this.f = j;
+        this.g = i;
+        int i3 = this.a;
+        long e = mfe.h(i3).e();
+        at7 b0 = at7.b0(i3);
+        b0.a.b(new ln7(this, i, b0, j, e, i2));
+    }
+
+    public final /* synthetic */ void c(TLObject tLObject, at7 at7Var, long j, int i, ArrayList arrayList) {
+        if (!(tLObject instanceof TLRPC.messages_Messages)) {
+            if (i != this.e) {
+                return;
+            }
+            a();
+            return;
+        }
+        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        int i2 = this.a;
+        kq7.w1(i2).q4(messages_messages.users, false);
+        kq7.w1(i2).j4(messages_messages.chats, false);
+        at7Var.r1(messages_messages.users, messages_messages.chats, true, true);
+        at7Var.m1(3, 0, 0, -j, 0L, messages_messages, false);
+        if (i != this.e || messages_messages.messages.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        Collections.sort(arrayList, Comparator$-CC.comparingInt(new ho((byte) 10)));
+        TLRPC.Message message = (TLRPC.Message) w50.g(1, messages_messages.messages);
+        long j2 = message.grouped_id;
+        if (j2 != 0) {
+            ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.Message message2 = arrayList3.get(i3);
+                i3++;
+                TLRPC.Message message3 = message2;
+                if (message3.grouped_id == j2) {
+                    arrayList2.add(new vh7(i2, message3, false, true));
+                }
+            }
+        } else {
+            arrayList2.add(new vh7(i2, message, false, true));
+        }
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        a();
+    }
+
+    public final /* synthetic */ void d(int i, int i2, long j, at7 at7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$-CC.comparingInt(new ho((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new vh7(i3, message2, false, true));
                     }
                 }
-                break;
-            default:
-                a1b a1bVar = (a1b) frameLayout;
-                e eVar = a1bVar.k1;
-                if (!z) {
-                    eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
-                    uub.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                    break;
-                } else {
-                    a1bVar.a1(this.c, a1bVar.c1, eVar);
-                    break;
-                }
+            } else {
+                arrayList2.add(new vh7(i3, message, false, true));
+            }
+            if (!arrayList2.isEmpty()) {
+                a();
+                return;
+            }
         }
+        uyc uycVar = new uyc();
+        uycVar.channel = kq7.w1(i3).j1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                uycVar.id.add(kq7.l1(i6));
+            }
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(uycVar, new ap7(this, at7Var, j, i, arrayList));
     }
 }

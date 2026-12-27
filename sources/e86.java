@@ -1,27 +1,24 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface e86 extends g23 {
-    ll2 attachChild(ol2 ol2Var);
+public final class e86 extends td1 {
+    public final n86 r;
 
-    void cancel(CancellationException cancellationException);
+    public e86(p13 p13Var, n86 n86Var) {
+        super(1, p13Var);
+        this.r = n86Var;
+    }
 
-    CancellationException getCancellationException();
+    @Override // td1
+    public final Throwable p(n86 n86Var) {
+        Throwable c;
+        Object v = this.r.v();
+        return (!(v instanceof g86) || (c = ((g86) v).c()) == null) ? v instanceof ju2 ? ((ju2) v).a : n86Var.getCancellationException() : c;
+    }
 
-    tpa getChildren();
-
-    yv3 invokeOnCompletion(a15 a15Var);
-
-    yv3 invokeOnCompletion(boolean z, boolean z2, a15 a15Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(v13 v13Var);
-
-    boolean start();
+    @Override // td1
+    public final String y() {
+        return "AwaitContinuation";
+    }
 }

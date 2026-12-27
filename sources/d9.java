@@ -4,9 +4,9 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class d9 extends mr implements f9 {
+public final class d9 extends kr implements f9 {
     public final /* synthetic */ e9 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -17,7 +17,7 @@ public final class d9 extends mr implements f9 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        yof.a(this, getContentDescription());
+        r9h.a(this, getContentDescription());
         setOnTouchListener(new z8(this, this));
     }
 

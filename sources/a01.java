@@ -3,80 +3,49 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import android.view.WindowManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class a01 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h01 b;
+    public final /* synthetic */ b01 b;
 
-    public /* synthetic */ a01(h01 h01Var, byte b) {
+    public /* synthetic */ a01(b01 b01Var, byte b) {
         this.a = b;
-        this.b = h01Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        h01 h01Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = h01Var.B0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    h01Var.B0 = null;
-                    h01Var.C0 = (byte) 0;
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet2 = h01Var.B0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    h01Var.B0 = null;
-                    h01Var.C0 = (byte) 0;
-                    break;
-                }
-                break;
-        }
+        this.b = b01Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        h01 h01Var = this.b;
+        b01 b01Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = h01Var.B0;
+                AnimatorSet animatorSet = b01Var.h;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    h01Var.B0 = null;
-                    h01Var.C0 = (byte) 0;
-                    h01Var.i0();
-                    c01 c01Var = h01Var.A0;
-                    if (c01Var != null) {
-                        c01Var.a();
-                    }
-                    if (h01Var.M) {
-                        h01Var.c.setLayerType(0, null);
-                    }
-                    if (h01Var.Y) {
-                        WindowManager.LayoutParams attributes = h01Var.getWindow().getAttributes();
-                        attributes.flags &= -1025;
-                        h01Var.getWindow().setAttributes(attributes);
-                    }
+                    b01Var.h = null;
                 }
-                if (h01Var.M0) {
-                    v28.e().k(v28.m1, 512);
-                }
-                h01Var.N0.e();
+                e38.e().k(e38.m1, 512);
+                break;
+            case 1:
+                b01Var.H = 0.0f;
+                d01 d01Var = b01Var.K;
+                d01Var.b.setTranslationX(0.0f);
+                d01Var.c.invalidate();
+                break;
+            case 2:
+                d01 d01Var2 = b01Var.K;
+                d01Var2.P0 = true;
+                d01Var2.b.setTranslationX(b01Var.getMeasuredWidth());
+                d01Var2.dismiss();
+                d01Var2.c.invalidate();
                 break;
             default:
-                AnimatorSet animatorSet2 = h01Var.B0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    h01Var.B0 = null;
-                    h01Var.C0 = (byte) 0;
-                    cn.g3(new pu0(this, (byte) 9));
-                }
-                v28.e().k(v28.m1, 512);
+                d01 d01Var3 = b01Var.K;
+                d01Var3.b.setTranslationY(0.0f);
+                d01Var3.b0();
+                d01Var3.k0(d01Var3.b.getTranslationY());
+                b01Var.invalidate();
                 break;
         }
     }

@@ -1,141 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class o9b extends FrameLayout implements fg4, w6c {
-    public final z6c a;
-    public final FrameLayout b;
-    public final r85 c;
-    public final yg0 d;
-    public final TextView e;
-    public final TextView f;
-    public Integer h;
-    public TLRPC.Document n;
-    public final ep0 r;
-    public boolean s;
-    public m9b w;
-
-    public o9b(Context context, z6c z6cVar) {
-        super(context);
-        this.r = new ep0(0, this, k93.h, 320L, false);
-        this.a = z6cVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        r85 r85Var = new r85(z6cVar, frameLayout, true);
-        this.c = r85Var;
-        frameLayout.setBackground(r85Var);
-        r85Var.x = true;
-        addView(frameLayout, eff.e(-1, -1, v28.D1));
-        yg0 yg0Var = new yg0(context);
-        this.d = yg0Var;
-        yg0Var.getImageReceiver().L(0);
-        addView(yg0Var, eff.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTypeface(cn.o());
-        textView.setTextSize(1, 13.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextColor(-1);
-        addView(textView, eff.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setClickable(false);
-        textView2.setTypeface(cn.o());
-        textView2.setTextSize(1, 11.0f);
-        textView2.setPadding(cn.M(5.0f), cn.M(1.0f), cn.M(5.0f), cn.M(1.0f));
-        textView2.setBackground(d7c.Z(cn.M(10.0f), 285212671));
-        addView(textView2, eff.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
-    }
-
-    public final void a() {
-        int f;
-        r85 r85Var = this.c;
-        r85Var.B = null;
-        Integer num = this.h;
-        ep0 ep0Var = this.r;
-        TextView textView = this.f;
-        if (num != null) {
-            f = d7c.s(d7c.v0(null, d7c.X5, false), d7c.q1(cn.V1(0.15f, 1.0f, ep0Var.e), this.h.intValue()));
-            r85Var.B = this.h;
-            this.b.invalidate();
-            textView.setTextColor(mr2.f(ep0Var.e, this.h.intValue(), -1));
-        } else if (this.s) {
-            int i = d7c.X5;
-            int v0 = d7c.v0(null, i, false);
-            int i2 = d7c.A6;
-            int f2 = mr2.f(ep0Var.e, mr2.f(0.05f, v0, d7c.v0(null, i2, false)), d7c.v0(null, d7c.xi, false));
-            textView.setTextColor(mr2.f(ep0Var.e, mr2.f(0.5f, d7c.v0(null, i, false), d7c.v0(null, i2, false)), -1));
-            f = f2;
-        } else {
-            f = mr2.f(0.5f, mr2.p(this.w.a.center_color, v28.d4), mr2.p(this.w.a.pattern_color, v28.d4));
-            textView.setTextColor(-1);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public class o9b extends nh6 {
+    public o9b(nn1 nn1Var) {
+        super(nn1Var, false, null);
+        this.c.setStyle(Paint.Style.FILL);
+        if (gi0.E1) {
+            this.c.setAntiAlias(false);
         }
-        if (textView.getBackground() instanceof ShapeDrawable) {
-            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
-            textView.invalidate();
-        } else if (d7c.G1(textView.getBackground(), f, false)) {
-            textView.invalidate();
-        }
-    }
-
-    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
-        yg0 yg0Var = this.d;
-        if (document == null) {
-            yg0Var.c();
-            this.n = null;
-            return;
-        }
-        if (this.n == document) {
-            return;
-        }
-        this.n = document;
-        TLRPC.PhotoSize y = mk4.y(document.thumbs, cn.M(100.0f), false, null, false);
-        jzb f = fw3.f(document, d7c.U6, 0.3f, null);
-        StringBuilder sb = new StringBuilder();
-        sb.append(i);
-        sb.append("_");
-        sb.append(i);
-        sb.append(z ? "_nolimit_pcache" : "");
-        String sb2 = sb.toString();
-        yg0Var.setLayoutParams(eff.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
-        yg0Var.k(tz5.b(document), sb2, tz5.c(y, document), sb2, f, obj);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        m9b m9bVar;
-        try {
-            if (this.f == null || this.b == null || this.c == null) {
-                return;
-            }
-            if (this.h == null && !this.s && ((m9bVar = this.w) == null || m9bVar.a == null)) {
-                return;
-            }
-            a();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override // fg4
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        a();
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // fg4
-    public final void u0(float f, int i) {
     }
 }

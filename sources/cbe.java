@@ -1,90 +1,40 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class cbe extends ysf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public final class cbe {
+    public static cbe d;
+    public long a;
+    public long b;
+    public boolean c;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 2));
+    public final void a(double d2, double d3, long j) {
+        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d5 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else {
+            if (sin3 <= -1.0d) {
+                this.c = false;
+                this.a = -1L;
+                this.b = -1L;
+                return;
             }
-            try {
-                c = unsafe.objectFieldOffset(jbe.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(jbe.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(jbe.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(dbe.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(dbe.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                qac.k(e2);
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round >= j || this.a <= j) {
+                this.c = true;
+            } else {
+                this.c = false;
             }
-        } catch (PrivilegedActionException e3) {
-            qac.h("Could not initialize intrinsics", e3.getCause());
         }
-    }
-
-    @Override // ysf
-    public final vae a(age ageVar) {
-        vae vaeVar;
-        vae vaeVar2 = vae.d;
-        do {
-            vaeVar = ageVar.b;
-            if (vaeVar2 == vaeVar) {
-                break;
-            }
-        } while (!e(ageVar, vaeVar, vaeVar2));
-        return vaeVar;
-    }
-
-    @Override // ysf
-    public final dbe b(age ageVar) {
-        dbe dbeVar;
-        dbe dbeVar2 = dbe.c;
-        do {
-            dbeVar = ageVar.c;
-            if (dbeVar2 == dbeVar) {
-                break;
-            }
-        } while (!g(ageVar, dbeVar, dbeVar2));
-        return dbeVar;
-    }
-
-    @Override // ysf
-    public final void c(dbe dbeVar, dbe dbeVar2) {
-        a.putObject(dbeVar, f, dbeVar2);
-    }
-
-    @Override // ysf
-    public final void d(dbe dbeVar, Thread thread) {
-        a.putObject(dbeVar, e, thread);
-    }
-
-    @Override // ysf
-    public final boolean e(age ageVar, vae vaeVar, vae vaeVar2) {
-        return atf.a(a, ageVar, b, vaeVar, vaeVar2);
-    }
-
-    @Override // ysf
-    public final boolean f(jbe jbeVar, Object obj, Object obj2) {
-        return atf.a(a, jbeVar, d, obj, obj2);
-    }
-
-    @Override // ysf
-    public final boolean g(jbe jbeVar, dbe dbeVar, dbe dbeVar2) {
-        return atf.a(a, jbeVar, c, dbeVar, dbeVar2);
     }
 }

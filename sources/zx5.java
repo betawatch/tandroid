@@ -1,206 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zx5 implements at7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
+public abstract class zx5 implements kt7 {
+    public final String a;
 
-    public zx5(int i, String str, String str2, String str3, boolean z, int i2) {
-        tjf.f(i2 == -1 || i2 > 0);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
+    public zx5(String str) {
+        this.a = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0054  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static zx5 d(Map map) {
-        boolean z;
-        int i;
-        List list;
-        String str;
-        List list2;
-        String str2;
-        List list3;
-        String str3;
-        List list4;
-        boolean z2;
-        List list5;
-        int i2;
-        List list6 = (List) map.get("icy-br");
-        boolean z3 = true;
-        int i3 = -1;
-        if (list6 != null) {
-            String str4 = (String) list6.get(0);
-            try {
-                i2 = Integer.parseInt(str4) * 1000;
-                if (i2 > 0) {
-                    z = true;
-                } else {
-                    try {
-                        b2e.g("IcyHeaders", "Invalid bitrate: " + str4);
-                        z = false;
-                        i2 = -1;
-                    } catch (NumberFormatException unused) {
-                        bs1.s("Invalid bitrate header: ", str4, "IcyHeaders");
-                        z = false;
-                        i = i2;
-                        list = (List) map.get("icy-genre");
-                        if (list == null) {
-                        }
-                        list2 = (List) map.get("icy-name");
-                        if (list2 == null) {
-                        }
-                        list3 = (List) map.get("icy-url");
-                        if (list3 == null) {
-                        }
-                        list4 = (List) map.get("icy-pub");
-                        if (list4 == null) {
-                        }
-                        list5 = (List) map.get("icy-metaint");
-                        if (list5 != null) {
-                        }
-                        int i4 = i3;
-                        if (z) {
-                        }
-                    }
-                }
-            } catch (NumberFormatException unused2) {
-                i2 = -1;
-            }
-            i = i2;
-        } else {
-            z = false;
-            i = -1;
-        }
-        list = (List) map.get("icy-genre");
-        if (list == null) {
-            str = (String) list.get(0);
-            z = true;
-        } else {
-            str = null;
-        }
-        list2 = (List) map.get("icy-name");
-        if (list2 == null) {
-            str2 = (String) list2.get(0);
-            z = true;
-        } else {
-            str2 = null;
-        }
-        list3 = (List) map.get("icy-url");
-        if (list3 == null) {
-            str3 = (String) list3.get(0);
-            z = true;
-        } else {
-            str3 = null;
-        }
-        list4 = (List) map.get("icy-pub");
-        if (list4 == null) {
-            z2 = ((String) list4.get(0)).equals("1");
-            z = true;
-        } else {
-            z2 = false;
-        }
-        list5 = (List) map.get("icy-metaint");
-        if (list5 != null) {
-            String str5 = (String) list5.get(0);
-            try {
-                int parseInt = Integer.parseInt(str5);
-                if (parseInt > 0) {
-                    i3 = parseInt;
-                } else {
-                    try {
-                        b2e.g("IcyHeaders", "Invalid metadata interval: " + str5);
-                        z3 = z;
-                    } catch (NumberFormatException unused3) {
-                        i3 = parseInt;
-                        bs1.s("Invalid metadata interval: ", str5, "IcyHeaders");
-                        int i42 = i3;
-                        if (z) {
-                        }
-                    }
-                }
-                z = z3;
-            } catch (NumberFormatException unused4) {
-            }
-        }
-        int i422 = i3;
-        if (z) {
-            return new zx5(i, str, str2, str3, z2, i422);
-        }
+    @Override // kt7
+    public final cx4 a() {
         return null;
     }
 
-    @Override // at7
-    public final gx4 a() {
-        return null;
-    }
-
-    @Override // at7
-    public final void b(j67 j67Var) {
-        String str = this.c;
-        if (str != null) {
-            j67Var.H = str;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            j67Var.F = str2;
-        }
-    }
-
-    @Override // at7
+    @Override // kt7
     public final byte[] c() {
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zx5.class == obj.getClass()) {
-            zx5 zx5Var = (zx5) obj;
-            if (this.a == zx5Var.a && Objects.equals(this.b, zx5Var.b) && Objects.equals(this.c, zx5Var.c) && Objects.equals(this.d, zx5Var.d) && this.e == zx5Var.e && this.f == zx5Var.f) {
-                return true;
-            }
-        }
-        return false;
+    public String toString() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        int i = (527 + this.a) * 31;
-        String str = this.b;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.d;
-        return ((((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
-    }
-
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+    @Override // kt7
+    public void b(r67 r67Var) {
     }
 }

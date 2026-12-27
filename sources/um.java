@@ -1,52 +1,36 @@
 // default package
 
 import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class um extends CharacterStyle {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class um extends ClickableSpan {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ krd c;
+    public final /* synthetic */ Runnable d;
 
-    public um(li9 li9Var) {
-        this.a = (byte) 1;
-        this.b = li9Var;
+    public um(boolean z, int i, krd krdVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = krdVar;
+        this.d = runnable;
     }
 
-    @Override // android.text.style.CharacterStyle
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.d.run();
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                textPaint.setTypeface(cn.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(d7c.u0(d7c.h6, (z6c) obj));
-                textPaint.setAlpha(alpha);
-                break;
-            case 1:
-                textPaint.setColor(d7c.s(d7c.q1(0.55f, textPaint.getColor()), d7c.q1(0.4f, ((li9) obj).M)));
-                break;
-            case 2:
-                textPaint.setColor(d7c.s(d7c.q1(0.55f, textPaint.getColor()), d7c.q1(0.4f, d7c.u0(d7c.xi, ((v2a) obj).a))));
-                break;
-            case 3:
-                textPaint.setColor(((cbd) obj).t0);
-                break;
-            default:
-                float[] fArr = ((kdd) obj).f0;
-                int i = -9577217;
-                if (fArr != null) {
-                    i = mr2.f(fArr[8], red.q(-9577217, 0, fArr), red.q(-9577217, 3, fArr));
-                }
-                textPaint.setColor(i);
-                break;
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(an.o());
         }
-    }
-
-    public /* synthetic */ um(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+        textPaint.setColor(ord.u0(this.b, this.c));
     }
 }

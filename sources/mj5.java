@@ -1,20 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mj5 extends rh3 {
-    public final /* synthetic */ ul5 F;
+import org.telegram.ui.LaunchActivity;
 
-    public mj5(ul5 ul5Var) {
-        this.F = ul5Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class mj5 extends la9 {
+    public final /* synthetic */ pl5 w1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mj5(pl5 pl5Var, LaunchActivity launchActivity, ik5 ik5Var, yk5 yk5Var, lj5 lj5Var) {
+        super(launchActivity, ik5Var, yk5Var, lj5Var);
+        this.w1 = pl5Var;
     }
 
-    @Override // rh3
-    public final void P(vo9 vo9Var) {
-        ul5 ul5Var = this.F;
-        ul5Var.I1.invalidate();
-        ul5Var.S3.invalidate();
-        ul5Var.b.invalidate();
-        ul5Var.B1();
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.w1.b.invalidate();
     }
 }

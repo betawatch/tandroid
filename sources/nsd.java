@@ -1,34 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class nsd extends btd {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nsd(osd osdVar, osd osdVar2) {
-        super(osdVar2);
-        this.c = osdVar;
-    }
-
-    @Override // btd
-    public final void a() {
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((osd) obj).E(1);
-                break;
-            default:
-                ((bj0) obj).a(new tx2(16, null, null));
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nsd(rsd rsdVar, atd atdVar, bj0 bj0Var) {
-        super(atdVar);
-        this.c = bj0Var;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface nsd {
+    int e(View view);
 }

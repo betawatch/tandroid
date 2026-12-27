@@ -1,49 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t0c implements o2b, fg4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x0c b;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-    public /* synthetic */ t0c(x0c x0cVar, byte b) {
-        this.a = b;
-        this.b = x0cVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class t0c extends BroadcastReceiver {
+    public final /* synthetic */ byte a = 0;
+    public Context b;
+    public Object c;
+
+    public t0c(hch hchVar) {
+        this.c = hchVar;
     }
 
-    @Override // o2b
-    public final int b() {
-        return this.b.e0;
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        gu0 gu0Var = (gu0) this.c;
+        if (gu0Var != null) {
+            Context context = ((FirebaseMessaging) gu0Var.d).b;
+            this.b = context;
+            context.registerReceiver(this, intentFilter);
+        }
     }
 
-    @Override // fg4
-    public final void u0(float f, int i) {
-        byte b = this.a;
+    public final synchronized void b() {
+        Context context = this.b;
+        if (context != null) {
+            context.unregisterReceiver(this);
+        }
+        this.b = null;
     }
 
-    @Override // fg4
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        byte b = this.a;
-        x0c x0cVar = this.b;
-        switch (b) {
-            case 1:
-                x0cVar.P0();
-                break;
-            case 2:
-                x0cVar.P0();
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
+            case 0:
+                gu0 gu0Var = (gu0) this.c;
+                if (gu0Var != null && gu0Var.a()) {
+                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                    }
+                    gu0 gu0Var2 = (gu0) this.c;
+                    Object obj = gu0Var2.d;
+                    FirebaseMessaging.b(gu0Var2, 0L);
+                    Context context2 = this.b;
+                    if (context2 != null) {
+                        context2.unregisterReceiver(this);
+                    }
+                    this.c = null;
+                    break;
+                }
                 break;
             default:
-                x0cVar.a0.setAlpha(f);
+                Uri data = intent.getData();
+                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
+                    ((hch) this.c).a();
+                    b();
+                    break;
+                }
                 break;
         }
     }
 
-    private final void a(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+    public /* synthetic */ t0c() {
     }
 }

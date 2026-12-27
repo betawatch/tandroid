@@ -1,119 +1,90 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nza extends tn9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public int e;
-    public final /* synthetic */ a1b f;
+public final class nza extends mea {
+    public final /* synthetic */ s1b M;
 
-    public nza(a1b a1bVar, Context context) {
-        this.f = a1bVar;
-        this.c = context;
-        E(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nza(s1b s1bVar, Context context, e eVar, int i, long j, krd krdVar) {
+        super(context, eVar, i, j, krdVar);
+        this.M = s1bVar;
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
+    @Override // mea
+    public final void b(boolean z) {
+        pza pzaVar = this.M.z0;
+        pzaVar.setAlpha(1.0f - this.I);
+        pzaVar.setPivotX(pzaVar.getWidth() / 2.0f);
+        pzaVar.setScaleX(((1.0f - this.I) * 0.2f) + 0.8f);
+        pzaVar.setPivotY(an.M(48.0f));
+        pzaVar.setScaleY(((1.0f - this.I) * 0.2f) + 0.8f);
+    }
+
+    @Override // mea
+    public final boolean f(jm9 jm9Var) {
+        a0b a0bVar;
+        s1b s1bVar = this.M;
+        t7 t7Var = s1bVar.e0;
+        if (t7Var == null) {
+            return false;
+        }
+        s1bVar.N0 = jm9Var;
+        String obj = t7Var.getSearchField().getText().toString();
+        s1bVar.L0 = (obj.length() == 0 && s1bVar.N0 == null) ? false : true;
+        s1bVar.D1(false);
+        int i = s1bVar.b0[0].y;
+        if (i == 11) {
+            e1b e1bVar = s1bVar.L;
+            if (e1bVar != null) {
+                e1bVar.E(s1bVar.N0, obj);
+            }
+            an.x1(t7Var.getSearchField());
+            return true;
+        }
+        if (i == 12 && (a0bVar = s1bVar.M) != null) {
+            zx1 zx1Var = a0bVar.a;
+            pu1 pu1Var = zx1Var.H1;
+            if (pu1Var != null) {
+                pu1Var.e(jm9Var, true);
+            }
+            boolean z = (TextUtils.isEmpty(zx1Var.M3) && zx1Var.J3 == null) ? false : true;
+            zx1Var.L3 = z;
+            zx1Var.v0 = z;
+            zx1Var.fd(false);
+            zx1Var.Jd();
+        }
         return true;
     }
 
-    public final void E(boolean z) {
-        a1b a1bVar = this.f;
-        long j = a1bVar.c1;
-        e eVar = a1bVar.k1;
-        if (eVar != null) {
-            if (im3.y(j)) {
-                TLRPC.Chat O0 = cq7.w1(eVar.getCurrentAccount()).O0(Long.valueOf(-j));
-                if (O0 == null || !fh2.V(O0)) {
-                    return;
-                }
-            } else if (cq7.w1(eVar.getCurrentAccount()).b2(Long.valueOf(j)) == null) {
-                return;
-            }
-            dp7 N0 = cq7.w1(eVar.getCurrentAccount()).N0(j);
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            int i = 0;
-            if (N0 != null) {
-                ArrayList arrayList2 = N0.b;
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    TLObject tLObject = (TLObject) arrayList2.get(i2);
-                    if ((tLObject instanceof TLRPC.Chat) && fh2.r0((TLRPC.Chat) tLObject)) {
-                        arrayList.add(tLObject);
-                    } else {
-                        arrayList.add(tLObject);
-                    }
+    @Override // mea
+    public final void h(boolean z) {
+        super.h(z);
+        s1b s1bVar = this.M;
+        nza nzaVar = s1bVar.A0;
+        g(s1bVar.M0 && (s1bVar.getSelectedTab() == 11 || s1bVar.getSelectedTab() == 12) && nzaVar.a());
+        t7 t7Var = s1bVar.d0;
+        if (t7Var != null) {
+            int i = (a() && s1bVar.k1.getUserConfig().p()) ? R.drawable.navbar_search_tag : R.drawable.outline_header_search;
+            tj9 tj9Var = t7Var.y;
+            if (tj9Var != null && t7Var.H != i) {
+                if (z) {
+                    t7Var.H = i;
+                    an.Q3(tj9Var, i);
+                } else {
+                    t7Var.H = i;
+                    tj9Var.setImageResource(i);
                 }
             }
-            if (!arrayList.isEmpty() && !yuc.h(eVar.getCurrentAccount()).p()) {
-                i = N0.c;
-            }
-            this.e = i;
-            if (z) {
-                f();
-            }
         }
-    }
-
-    @Override // zn9
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        ub9 ub9Var;
-        int i2 = vo9Var.f;
-        View view = vo9Var.a;
-        if (i2 == 17) {
-            if (!(view instanceof ub9)) {
-                return;
-            } else {
-                ub9Var = (ub9) view;
-            }
-        } else if (i2 != 18) {
-            ub9Var = null;
-        } else if (!(view instanceof yza)) {
-            return;
-        } else {
-            ub9Var = ((yza) view).b;
+        t7 t7Var2 = s1bVar.e0;
+        if (t7Var2 != null) {
+            t7Var2.setSearchFieldHint(qo6.M0((nzaVar != null && nzaVar.a() && s1bVar.getSelectedTab() == 11) ? 2131745430 : 2131745398, null));
         }
-        ub9 ub9Var2 = ub9Var;
-        if (ub9Var2 != null) {
-            ArrayList arrayList = this.d;
-            ub9Var2.v(arrayList.get(i), null, null, null, false, false);
-            ub9Var2.P = i != arrayList.size() - 1;
-        }
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View view;
-        a1b a1bVar = this.f;
-        if (i == 18) {
-            e eVar = a1bVar.k1;
-            view = new yza(eVar == null ? yuc.w0 : eVar.getCurrentAccount(), this.c, a1bVar.c1 > 0, a1bVar.u1, new kia(this, (byte) 20));
-        } else {
-            ub9 ub9Var = new ub9(this.c, a1bVar.u1);
-            ub9Var.I0 = true;
-            view = ub9Var;
-        }
-        view.setLayoutParams(new ho9(-1, -2));
-        return new en9(view);
     }
 }

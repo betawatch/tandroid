@@ -1,34 +1,59 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Comparator$-CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ap6 {
-    public SparseArray a;
+public final /* synthetic */ class ap6 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ wp6 b;
+    public final /* synthetic */ xp6 c;
+    public final /* synthetic */ df d;
 
-    public final void a(HashMap hashMap) {
-        if (this.a != null) {
-            for (Map.Entry entry : hashMap.entrySet()) {
-                this.a.put(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
+    public /* synthetic */ ap6(wp6 wp6Var, df dfVar, xp6 xp6Var) {
+        this.b = wp6Var;
+        this.d = dfVar;
+        this.c = xp6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        df dfVar = this.d;
+        xp6 xp6Var = this.c;
+        wp6 wp6Var = this.b;
+        switch (b) {
+            case 0:
+                dfVar.dismiss();
+                wp6Var.presentFragment(xp6Var);
+                break;
+            default:
+                try {
+                    List<Address> fromLocationName = new Geocoder(wp6Var.getParentActivity(), qo6.D0().y).getFromLocationName(wp6Var.y, 1);
+                    if (!fromLocationName.isEmpty()) {
+                        Address address = fromLocationName.get(0);
+                        b2c b2cVar = new b2c();
+                        b2cVar.address = wp6Var.y;
+                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
+                        b2cVar.geo_point = tL_geoPoint;
+                        tL_geoPoint.lat = address.getLatitude();
+                        b2cVar.geo_point._long = address.getLongitude();
+                        xp6Var.L0 = b2cVar;
+                    }
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
+                an.h3(new ap6(wp6Var, dfVar, xp6Var));
+                break;
         }
-        this.a = new SparseArray(hashMap.size());
-        ArrayList arrayList = new ArrayList(hashMap.entrySet());
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new jo((byte) 6)));
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Map.Entry entry2 = (Map.Entry) obj;
-            this.a.append(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
-        }
+    }
+
+    public /* synthetic */ ap6(wp6 wp6Var, xp6 xp6Var, df dfVar) {
+        this.b = wp6Var;
+        this.c = xp6Var;
+        this.d = dfVar;
     }
 }

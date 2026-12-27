@@ -1,126 +1,72 @@
 // default package
 
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CaptureRequest;
-import android.hardware.camera2.CaptureResult;
-import android.hardware.camera2.TotalCaptureResult;
-import android.os.SystemClock;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class y3a extends CameraCaptureSession.CaptureCallback {
-    public final /* synthetic */ c4a a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class y3a implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final /* synthetic */ z3a e;
 
-    public y3a(c4a c4aVar) {
-        this.a = c4aVar;
+    public y3a(z3a z3aVar) {
+        this.e = z3aVar;
+        this.c = z3aVar.d;
+        this.d = z3aVar.c;
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.CaptureCallback
-    public final void onCaptureCompleted(CameraCaptureSession cameraCaptureSession, CaptureRequest captureRequest, TotalCaptureResult totalCaptureResult) {
-        int i;
-        c4a c4aVar = this.a;
-        f4a f4aVar = c4aVar.j;
-        if (cameraCaptureSession == c4aVar.z) {
-            if (c4aVar.Q) {
-                Object tag = captureRequest.getTag();
-                if ((tag instanceof Integer) && ((Integer) tag).intValue() == c4aVar.U) {
-                    c4aVar.R++;
-                    Integer num = (Integer) totalCaptureResult.get(CaptureResult.FLASH_MODE);
-                    Integer num2 = (Integer) totalCaptureResult.get(CaptureResult.FLASH_STATE);
-                    boolean z = !c4aVar.O ? !(num == null || num.intValue() == 0) : !(num != null && num.intValue() == 2);
-                    boolean z2 = !c4aVar.O || num2 == null || num2.intValue() == 3 || num2.intValue() == 4;
-                    if (z && z2) {
-                        f4aVar.b("torch result confirmed: enabled=" + c4aVar.O + ", resultMode=" + num + ", flashState=" + num2 + ", frames=" + c4aVar.R + ", retries=" + c4aVar.S);
-                        c4aVar.Q = false;
-                    } else {
-                        int i2 = c4aVar.R;
-                        if (i2 == 3 && (i = c4aVar.S) == 0) {
-                            c4aVar.S = i + 1;
-                            c4aVar.R = 0;
-                            f4aVar.b("torch result not applied; rebuilding request: enabled=" + c4aVar.O + ", resultMode=" + num + ", flashState=" + num2);
-                            c4aVar.a();
-                        } else if (i2 >= 6) {
-                            f4aVar.b("torch result failed: enabled=" + c4aVar.O + ", resultMode=" + num + ", flashState=" + num2 + ", retries=" + c4aVar.S);
-                            c4aVar.Q = false;
-                        }
-                    }
-                }
-            }
-            Long l = (Long) totalCaptureResult.get(CaptureResult.SENSOR_TIMESTAMP);
-            if (l == null || l.longValue() <= c4aVar.a1) {
-                return;
-            }
-            long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-            if (c4aVar.Z0 == 0) {
-                c4aVar.Z0 = l.longValue();
-                c4aVar.b1 = 1L;
-            } else {
-                long longValue = l.longValue() - c4aVar.a1;
-                c4aVar.d1++;
-                c4aVar.e1 += longValue;
-                double d = longValue;
-                c4aVar.f1 = (d * d) + c4aVar.f1;
-                long j = c4aVar.g1;
-                if (j == 0 || longValue < j) {
-                    c4aVar.g1 = longValue;
-                }
-                c4aVar.h1 = Math.max(c4aVar.h1, longValue);
-                if (longValue > 50000000) {
-                    c4aVar.i1++;
-                }
-                if (longValue > 100000000) {
-                    c4aVar.j1++;
-                }
-                c4aVar.b1++;
-            }
-            long j2 = c4aVar.c1;
-            if (j2 != 0) {
-                long j3 = elapsedRealtimeNanos - j2;
-                c4aVar.k1++;
-                c4aVar.l1 += j3;
-                c4aVar.m1 = Math.max(c4aVar.m1, j3);
-            }
-            c4aVar.c1 = elapsedRealtimeNanos;
-            c4aVar.a1 = l.longValue();
-            long longValue2 = l.longValue() - c4aVar.Z0;
-            if (longValue2 >= 3000000000L) {
-                float f = ((c4aVar.b1 - 1) * 1.0E9f) / longValue2;
-                a6a a6aVar = c4aVar.I;
-                byte b = a6aVar == null ? (byte) 0 : a6aVar.a;
-                StringBuilder sb = new StringBuilder("camera capture rate: measuredFps=");
-                sb.append(f);
-                sb.append(", requestedFps=");
-                sb.append((int) c4aVar.h.a);
-                sb.append(", activeFps=");
-                sb.append(b == 0 ? "unknown" : Integer.valueOf(b));
-                sb.append(", targetMet=");
-                sb.append(b == 0 || f >= ((float) b) * 0.85f);
-                sb.append(", fpsRange=");
-                sb.append(c4aVar.J);
-                sb.append(", sensorIntervalMs={avg=");
-                sb.append(c4a.d(c4aVar.e1, c4aVar.d1));
-                sb.append(", min=");
-                sb.append(c4aVar.g1 / 1000000.0f);
-                sb.append(", max=");
-                sb.append(c4aVar.h1 / 1000000.0f);
-                sb.append(", jitter=");
-                sb.append(c4a.Y(c4aVar.f1, c4aVar.e1, c4aVar.d1));
-                sb.append("}, sensorGaps={over50ms=");
-                sb.append(c4aVar.i1);
-                sb.append(", over100ms=");
-                sb.append(c4aVar.j1);
-                sb.append("}, callbackIntervalMs={avg=");
-                sb.append(c4a.d(c4aVar.l1, c4aVar.k1));
-                sb.append(", max=");
-                sb.append(c4aVar.m1 / 1000000.0f);
-                sb.append("}");
-                f4aVar.b(sb.toString());
-                c4aVar.S();
-                c4aVar.Z0 = l.longValue();
-                c4aVar.a1 = l.longValue();
-                c4aVar.b1 = 1L;
-                c4aVar.c1 = elapsedRealtimeNanos;
-            }
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
+        z3a z3aVar = this.e;
+        Object[] objArr = z3aVar.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % z3aVar.b;
+        this.c = i - 1;
+        return true;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b == 0) {
+            return a();
+        }
+        if (b == 1) {
+            return true;
+        }
+        if (b == 2) {
+            return false;
+        }
+        po6.j("hasNext called when the iterator is in the FAILED state.");
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        }
+        if (b == 2 || !a()) {
+            ye5.p();
+            return null;
+        }
+        this.a = (byte) 0;
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

@@ -1,25 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+import android.os.Build;
+import j$.util.Objects;
+import java.lang.Thread;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public abstract class a41 {
-    public static final um1 a = new um1(-1, null, null, 0);
-    public static final int b = anf.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = anf.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
-    public static final a36 d = new a36("BUFFERED", (byte) 2);
-    public static final a36 e = new a36("SHOULD_BUFFER", (byte) 2);
-    public static final a36 f = new a36("S_RESUMING_BY_RCV", (byte) 2);
-    public static final a36 g = new a36("RESUMING_BY_EB", (byte) 2);
-    public static final a36 h = new a36("POISONED", (byte) 2);
-    public static final a36 i = new a36("DONE_RCV", (byte) 2);
-    public static final a36 j = new a36("INTERRUPTED_SEND", (byte) 2);
-    public static final a36 k = new a36("INTERRUPTED_RCV", (byte) 2);
-    public static final a36 l = new a36("CHANNEL_CLOSED", (byte) 2);
-    public static final a36 m = new a36("SUSPEND", (byte) 2);
-    public static final a36 n = new a36("SUSPEND_NO_WAITER", (byte) 2);
-    public static final a36 o = new a36("FAILED", (byte) 2);
-    public static final a36 p = new a36("NO_RECEIVE_RESULT", (byte) 2);
-    public static final a36 q = new a36("CLOSE_HANDLER_CLOSED", (byte) 2);
-    public static final a36 r = new a36("CLOSE_HANDLER_INVOKED", (byte) 2);
-    public static final a36 s = new a36("NO_CLOSE_CAUSE", (byte) 2);
+    public static boolean a = true;
+    public static final boolean b;
+    public static final String c;
+    public static final byte d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static String h;
+    public static final boolean i;
+    public static final boolean j;
+    public static Boolean k;
+
+    static {
+        b = Build.VERSION.SDK_INT <= 29;
+        c = "13.5.0";
+        d = (byte) 4;
+        e = "014b35b6184100b085b0d0572f9b5103";
+        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
+        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+        i = true;
+        j = true;
+        if (a.b != null) {
+            a.b.getSharedPreferences("systemConfig", 0);
+            a = true;
+            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() { // from class: z31
+                @Override // java.lang.Thread.UncaughtExceptionHandler
+                public final void uncaughtException(Thread thread, Throwable th) {
+                    mk4.i(th, false);
+                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
+                    if (uncaughtExceptionHandler != null) {
+                        uncaughtExceptionHandler.uncaughtException(thread, th);
+                    }
+                }
+            });
+        }
+    }
+
+    public static boolean a() {
+        Boolean bool = k;
+        if (bool == null) {
+            bool = Boolean.valueOf(a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName()));
+            k = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean b() {
+        w59 w59Var;
+        if (vk0.n) {
+            return true;
+        }
+        a.t();
+        a();
+        a.q();
+        if (vk0.h().j() && (w59Var = vk0.l) != null) {
+            ArrayList arrayList = w59Var.h;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ArrayList arrayList2 = ((v59) obj).b.a;
+                int size2 = arrayList2.size();
+                int i3 = 0;
+                while (i3 < size2) {
+                    Object obj2 = arrayList2.get(i3);
+                    i3++;
+                    u59 u59Var = (u59) obj2;
+                    Iterator it = kq7.w1(mfe.w0).r4.R3.f.iterator();
+                    while (it.hasNext()) {
+                        if (Objects.equals(u59Var.c, (String) it.next())) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
 }

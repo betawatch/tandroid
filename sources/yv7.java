@@ -1,28 +1,17 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class yv7 {
-    public final HashMap a = new HashMap();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class yv7 extends Drawable.ConstantState {
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final int getChangingConfigurations() {
+        return 0;
+    }
 
-    public yv7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            xv7 xv7Var = (xv7) it.next();
-            xv7Var.getClass();
-            if (this.a.containsKey(vy5.class)) {
-                Integer num = (Integer) hashMap.get(vy5.class);
-                rjf.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(vy5.class, xv7Var.a);
-            hashMap.put(vy5.class, 0);
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        return new zv7();
     }
 }

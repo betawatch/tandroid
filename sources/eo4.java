@@ -1,1487 +1,180 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.tlgen.TLMethod_chatlists_exportChatlistInvite;
-import org.telegram.tlgen.TLMethod_chatlists_getExportedInvites;
-import org.telegram.tlgen.TLMethod_messages_updateDialogFilter;
-import org.telegram.tlgen.TLMethod_messages_updateDialogFiltersOrder;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
+import android.opengl.GLES20;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class eo4 extends e {
-    public int H;
-    public int I;
-    public ArrayList J;
-    public ArrayList K;
-    public final LongSparseIntArray L;
-    public un4 M;
-    public vn4 N;
-    public zn4 O;
-    public final ArrayList P;
-    public int Q;
-    public boolean R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public float U;
-    public ss5 V;
-    public boolean W;
-    public zd4 X;
-    public int Y;
-    public int Z;
-    public ew a;
-    public int a0;
-    public bo4 b;
-    public y3b c;
+public final class eo4 {
+    public final String a;
+    public final String b;
+    public int c;
     public int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public final ip7 r;
-    public boolean s;
-    public boolean w;
-    public CharSequence x;
-    public boolean y;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public eo4(ip7 ip7Var, ArrayList arrayList) {
-        super(null);
-        ip7 ip7Var2;
-        this.d = -1;
-        this.y = true;
-        this.P = new ArrayList();
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = -5.0f;
-        this.r = ip7Var;
-        if (ip7Var == null) {
-            ip7 ip7Var3 = new ip7();
-            this.r = ip7Var3;
-            ip7Var3.a = 2;
-            while (true) {
-                Object obj = getMessagesController().O0.get(this.r.a);
-                ip7Var2 = this.r;
-                if (obj == null) {
-                    break;
-                } else {
-                    ip7Var2.a++;
-                }
-            }
-            ip7Var2.b = "";
-            ip7Var2.m = (int) (Math.random() * 8.0d);
-            this.s = true;
-        }
-        TextPaint textPaint = new TextPaint(1);
-        textPaint.setTextSize(cn.M(17.0f));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.r.b);
-        this.x = spannableStringBuilder;
-        CharSequence m = s24.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
-        this.x = m;
-        this.x = qh7.O5(m, this.r.c, textPaint.getFontMetricsInt(), false);
-        boolean z = !this.r.n;
-        this.y = z;
-        rn.r(this.currentAccount, z);
-        ip7 ip7Var4 = this.r;
-        this.H = ip7Var4.g;
-        this.I = ip7Var4.m;
-        ArrayList arrayList2 = new ArrayList(this.r.h);
-        this.J = arrayList2;
-        if (arrayList != null) {
-            arrayList2.addAll(arrayList);
-        }
-        this.K = new ArrayList(this.r.i);
-        this.L = this.r.j.clone();
-    }
-
-    public static void D0(ip7 ip7Var, int i, String str, ArrayList arrayList, boolean z, int i2, ArrayList arrayList2, ArrayList arrayList3, boolean z2, boolean z3, boolean z4, boolean z5, e eVar, Runnable runnable) {
-        if (ip7Var.g != i || z4) {
-            ip7Var.e = -1;
-            if (z5) {
-                ip7Var.d = -1;
-            }
-        }
-        ip7Var.g = i;
-        ip7Var.b = str;
-        ip7Var.c = arrayList;
-        ip7Var.m = i2;
-        ip7Var.i = arrayList3;
-        ip7Var.h = arrayList2;
-        ip7Var.n = z;
-        if (z2) {
-            cq7 messagesController = eVar.getMessagesController();
-            HashSet hashSet = messagesController.u4;
-            ArrayList arrayList4 = messagesController.L0;
-            if (z3) {
-                int size = arrayList4.size();
-                int i3 = v28.c4;
-                for (int i4 = 0; i4 < size; i4++) {
-                    i3 = Math.min(i3, ((ip7) messagesController.L0.get(i4)).f);
-                }
-                ip7Var.f = i3 - 1;
-                boolean d = ((ip7) messagesController.L0.get(0)).d();
-                ArrayList arrayList5 = messagesController.L0;
-                if (d) {
-                    arrayList5.add(1, ip7Var);
-                } else {
-                    arrayList5.add(0, ip7Var);
-                }
+    public eo4(float f, float f2, boolean z) {
+        int i;
+        float f3;
+        int i2;
+        double d;
+        double d2 = 6.283185307179586d;
+        if (z) {
+            f3 = Math.round(f);
+            if (f3 >= 1.0f) {
+                double d3 = f3;
+                int floor = (int) Math.floor(Math.sqrt(Math.log(Math.sqrt(Math.pow(d3, 2.0d) * 6.283185307179586d) * 0.00390625d) * Math.pow(d3, 2.0d) * (-2.0d)));
+                i = (floor % 2) + floor;
             } else {
-                int size2 = arrayList4.size();
-                int i5 = 0;
-                for (int i6 = 0; i6 < size2; i6++) {
-                    i5 = Math.max(i5, ((ip7) messagesController.L0.get(i6)).f);
-                }
-                ip7Var.f = i5 + 1;
-                messagesController.L0.add(ip7Var);
+                i = 0;
             }
-            messagesController.O0.put(ip7Var.a, ip7Var);
-            int i7 = ip7Var.a;
-            if (i7 != 0 && hashSet.remove(Integer.valueOf(i7))) {
-                messagesController.Q4();
-            }
-            if (hashSet.contains(0)) {
-                messagesController.n5(null);
-            }
-            if (messagesController.L0.size() == 1 && xwa.m(messagesController.currentAccount) != 5) {
-                xwa.n1 = 5;
-                a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", xwa.n1).apply();
-            }
-            messagesController.v3();
         } else {
-            eVar.getMessagesController().L3(ip7Var);
+            i = (int) f;
+            f3 = f2;
         }
-        qs7 messagesStorage = eVar.getMessagesStorage();
-        messagesStorage.a.b(new r47((Object) messagesStorage, (Object) ip7Var, z3, (byte) 6));
-        if (z3) {
-            TLMethod_messages_updateDialogFiltersOrder tLMethod_messages_updateDialogFiltersOrder = new TLMethod_messages_updateDialogFiltersOrder();
-            ArrayList V0 = eVar.getMessagesController().V0();
-            int size3 = V0.size();
-            for (int i8 = 0; i8 < size3; i8 = jz6.f(((ip7) V0.get(i8)).a, i8, 1, tLMethod_messages_updateDialogFiltersOrder.order)) {
-            }
-            eVar.getConnectionsManager().sendRequest(tLMethod_messages_updateDialogFiltersOrder, null);
-        }
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public static void F0(TLRPC.TL_error tL_error, e eVar, b61 b61Var) {
-        if (tL_error == null || TextUtils.isEmpty(tL_error.text)) {
-            return;
-        }
-        if ("INVITE_PEERS_TOO_MUCH".equals(tL_error.text)) {
-            new ph6(4, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            return;
-        }
-        if ("PEERS_LIST_EMPTY".equals(tL_error.text)) {
-            bxb.v(null, 2131750571, b61Var, null);
-            return;
-        }
-        if ("USER_CHANNELS_TOO_MUCH".equals(tL_error.text)) {
-            bxb.v(null, 2131750570, b61Var, null);
-            return;
-        }
-        if ("CHANNELS_TOO_MUCH".equals(tL_error.text)) {
-            new ph6(5, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            return;
-        }
-        if ("INVITES_TOO_MUCH".equals(tL_error.text)) {
-            new ph6(12, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            return;
-        }
-        if ("CHATLISTS_TOO_MUCH".equals(tL_error.text)) {
-            new ph6(13, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            return;
-        }
-        if ("INVITE_SLUG_EXPIRED".equals(tL_error.text)) {
-            bxb.v(null, 2131747778, b61Var, null);
-            return;
-        }
-        if ("FILTER_INCLUDE_TOO_MUCH".equals(tL_error.text)) {
-            new ph6(4, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-        } else if (!"DIALOG_FILTERS_TOO_MUCH".equals(tL_error.text)) {
-            bxb.v(null, 2131743328, b61Var, null);
-        } else {
-            new ph6(3, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-        }
-    }
-
-    public static void H0(final ip7 ip7Var, final int i, final String str, final ArrayList arrayList, final boolean z, final int i2, final ArrayList arrayList2, final ArrayList arrayList3, LongSparseIntArray longSparseIntArray, final boolean z2, final boolean z3, final boolean z4, final boolean z5, final boolean z6, final e eVar, final Runnable runnable) {
-        ArrayList<TLRPC.InputPeer> arrayList4;
-        ArrayList arrayList5;
-        if (eVar == null || eVar.getParentActivity() == null) {
-            return;
-        }
-        ef efVar = null;
-        int i3 = 3;
-        int i4 = 0;
-        if (z6) {
-            ef efVar2 = new ef(3, null, eVar.getParentActivity());
-            efVar2.m0 = false;
-            efVar2.show();
-            efVar = efVar2;
-        }
-        TLMethod_messages_updateDialogFilter tLMethod_messages_updateDialogFilter = new TLMethod_messages_updateDialogFilter();
-        tLMethod_messages_updateDialogFilter.id = ip7Var.a;
-        TLRPC.TL_dialogFilter tL_dialogFilter = new TLRPC.TL_dialogFilter();
-        tLMethod_messages_updateDialogFilter.filter = tL_dialogFilter;
-        int i5 = cq7.A5;
-        tL_dialogFilter.contacts = (i & 1) != 0;
-        tL_dialogFilter.non_contacts = (i & 2) != 0;
-        tL_dialogFilter.groups = (i & 4) != 0;
-        tL_dialogFilter.broadcasts = (i & 8) != 0;
-        tL_dialogFilter.bots = (i & 16) != 0;
-        tL_dialogFilter.exclude_muted = (i & 32) != 0;
-        tL_dialogFilter.exclude_read = (i & 64) != 0;
-        tL_dialogFilter.exclude_archived = (i & 128) != 0;
-        tL_dialogFilter.id = ip7Var.a;
-        tL_dialogFilter.title = new TLRPC.TL_textWithEntities();
-        TLRPC.DialogFilter dialogFilter = tLMethod_messages_updateDialogFilter.filter;
-        TLRPC.TL_textWithEntities tL_textWithEntities = dialogFilter.title;
-        tL_textWithEntities.text = str;
-        tL_textWithEntities.entities = arrayList;
-        dialogFilter.title_noanimate = z;
-        int i6 = dialogFilter.flags;
-        if (i2 < 0) {
-            dialogFilter.flags = i6 & (-134217729);
-            dialogFilter.color = 0;
-        } else {
-            dialogFilter.flags = i6 | TLObject.FLAG_27;
-            dialogFilter.color = i2;
-        }
-        cq7 messagesController = eVar.getMessagesController();
-        ArrayList arrayList6 = new ArrayList();
-        if (longSparseIntArray.size() != 0) {
-            int size = longSparseIntArray.size();
-            for (int i7 = 0; i7 < size; i7++) {
-                long keyAt = longSparseIntArray.keyAt(i7);
-                if (!im3.B(keyAt)) {
-                    arrayList6.add(Long.valueOf(keyAt));
-                }
-            }
-            Collections.sort(arrayList6, new dn4(longSparseIntArray, (byte) 0));
-        }
-        int i8 = 0;
-        while (i8 < i3) {
-            TLRPC.DialogFilter dialogFilter2 = tLMethod_messages_updateDialogFilter.filter;
-            if (i8 == 0) {
-                arrayList4 = dialogFilter2.include_peers;
-                arrayList5 = arrayList2;
-            } else if (i8 == 1) {
-                arrayList4 = dialogFilter2.exclude_peers;
-                arrayList5 = arrayList3;
-            } else {
-                arrayList4 = dialogFilter2.pinned_peers;
-                arrayList5 = arrayList6;
-            }
-            int size2 = arrayList5.size();
-            while (i4 < size2) {
-                ArrayList arrayList7 = arrayList5;
-                Long l = (Long) arrayList7.get(i4);
-                ef efVar3 = efVar;
-                int i9 = size2;
-                long longValue = l.longValue();
-                if ((i8 != 0 || longSparseIntArray.indexOfKey(longValue) < 0) && !im3.B(longValue)) {
-                    if (longValue > 0) {
-                        TLRPC.User b2 = messagesController.b2(l);
-                        if (b2 != null) {
-                            TLRPC.TL_inputPeerUser tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
-                            tL_inputPeerUser.user_id = longValue;
-                            tL_inputPeerUser.access_hash = b2.access_hash;
-                            arrayList4.add(tL_inputPeerUser);
-                        }
-                    } else {
-                        long j = -longValue;
-                        TLRPC.Chat O0 = messagesController.O0(Long.valueOf(j));
-                        if (O0 != null) {
-                            if (fh2.T(O0)) {
-                                TLRPC.TL_inputPeerChannel tL_inputPeerChannel = new TLRPC.TL_inputPeerChannel();
-                                tL_inputPeerChannel.channel_id = j;
-                                tL_inputPeerChannel.access_hash = O0.access_hash;
-                                arrayList4.add(tL_inputPeerChannel);
-                            } else {
-                                TLRPC.TL_inputPeerChat tL_inputPeerChat = new TLRPC.TL_inputPeerChat();
-                                tL_inputPeerChat.chat_id = j;
-                                arrayList4.add(tL_inputPeerChat);
-                            }
-                        }
-                    }
-                }
-                i4++;
-                efVar = efVar3;
-                size2 = i9;
-                arrayList5 = arrayList7;
-            }
-            i8++;
-            i3 = 3;
-            i4 = 0;
-        }
-        final ef efVar4 = efVar;
-        eVar.getConnectionsManager().sendRequest(tLMethod_messages_updateDialogFilter, new RequestDelegate() { // from class: en4
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                final boolean z7 = z6;
-                final ef efVar5 = efVar4;
-                final ip7 ip7Var2 = ip7Var;
-                final int i10 = i;
-                final String str2 = str;
-                final ArrayList arrayList8 = arrayList;
-                final boolean z8 = z;
-                final int i11 = i2;
-                final ArrayList arrayList9 = arrayList2;
-                final ArrayList arrayList10 = arrayList3;
-                final boolean z9 = z2;
-                final boolean z10 = z3;
-                final boolean z11 = z4;
-                final boolean z12 = z5;
-                final e eVar2 = eVar;
-                final Runnable runnable2 = runnable;
-                cn.g3(new Runnable() { // from class: in4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z13 = z7;
-                        Runnable runnable3 = runnable2;
-                        if (!z13) {
-                            if (runnable3 != null) {
-                                runnable3.run();
-                            }
-                        } else {
-                            ef efVar6 = efVar5;
-                            if (efVar6 != null) {
-                                try {
-                                    efVar6.dismiss();
-                                } catch (Exception e) {
-                                    rk4.g(e, true);
-                                }
-                            }
-                            eo4.D0(ip7Var2, i10, str2, arrayList8, z8, i11, arrayList9, arrayList10, z9, z10, z11, z12, eVar2, runnable3);
-                        }
-                    }
-                });
-            }
-        });
-        if (z6) {
-            return;
-        }
-        D0(ip7Var, i, str, arrayList, z, i2, arrayList2, arrayList3, z2, z3, z4, z5, eVar, null);
-    }
-
-    public static CharSequence M0(int i, String str, boolean z) {
-        Context context;
-        if (i >= 0) {
-            if (!cq7.g1().getBoolean("n_" + i, false) && (context = a.b) != null) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-                spannableStringBuilder.append((CharSequence) "  ");
-                SpannableString spannableString = new SpannableString("NEW");
-                if (z) {
-                    Drawable e = y50.e(context, R.drawable.msg_other_new_outline);
-                    e.setBounds(0, -cn.M(8.0f), e.getIntrinsicWidth(), e.getIntrinsicHeight() - cn.M(8.0f));
-                    spannableString.setSpan(new mn4(e, 0), 0, spannableString.length(), 33);
-                } else {
-                    Drawable e2 = y50.e(context, R.drawable.msg_other_new_filled);
-                    Drawable e3 = y50.e(context, R.drawable.msg_other_new_filled_text);
-                    int v0 = d7c.v0(null, d7c.Ci, false);
-                    PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                    e2.setColorFilter(new PorterDuffColorFilter(v0, mode));
-                    e3.setColorFilter(new PorterDuffColorFilter(d7c.v0(null, d7c.Bi, false), mode));
-                    qr2 qr2Var = new qr2(e2, e3);
-                    qr2Var.setBounds(0, 0, qr2Var.getIntrinsicWidth(), qr2Var.getIntrinsicHeight());
-                    spannableString.setSpan(new ImageSpan(qr2Var, 0), 0, spannableString.length(), 33);
-                }
-                spannableStringBuilder.append((CharSequence) spannableString);
-                return spannableStringBuilder;
-            }
-        }
-        return str;
-    }
-
-    public static boolean q0(TLRPC.Chat chat) {
-        if (fh2.y(3, chat)) {
-            return true;
-        }
-        return fh2.t0(chat) && !chat.join_request;
-    }
-
-    public static boolean v0(CharSequence charSequence) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            co[] coVarArr = (co[]) spanned.getSpans(0, spanned.length(), co.class);
-            if (coVarArr != null && coVarArr.length > 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void A0(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        ArrayList arrayList;
-        if (tL_exportedChatlistInvite == null) {
-            return;
-        }
-        int i = 0;
+        int i3 = 1;
+        int i4 = (i << 1) + 1;
+        float[] fArr = new float[i4];
+        int i5 = 0;
+        float f4 = 0.0f;
         while (true) {
-            arrayList = this.P;
-            if (i >= arrayList.size()) {
-                i = -1;
+            i2 = i + 1;
+            d = d2;
+            if (i5 >= i2) {
                 break;
-            } else if (TextUtils.equals(((TL_chatlists.TL_exportedChatlistInvite) arrayList.get(i)).url, tL_exportedChatlistInvite.url)) {
-                break;
-            } else {
-                i++;
+            }
+            double d4 = f3;
+            int i6 = i3;
+            float[] fArr2 = fArr;
+            float exp = (float) (Math.exp((-Math.pow(i5, 2.0d)) / (Math.pow(d4, 2.0d) * 2.0d)) * (1.0d / Math.sqrt(Math.pow(d4, 2.0d) * d)));
+            fArr2[i5] = exp;
+            f4 = i5 == 0 ? f4 + exp : (float) ((exp * 2.0d) + f4);
+            i5++;
+            i3 = i6;
+            d2 = d;
+            fArr = fArr2;
+        }
+        int i7 = i3;
+        float[] fArr3 = fArr;
+        for (int i8 = 0; i8 < i2; i8++) {
+            fArr3[i8] = fArr3[i8] / f4;
+        }
+        char c = 2;
+        int i9 = (i % 2) + (i / 2);
+        int min = Math.min(i9, 7);
+        StringBuilder sb = new StringBuilder("uniform sampler2D sTexture;\nuniform highp float texelWidthOffset;\nuniform highp float texelHeightOffset;\n");
+        Locale locale = Locale.US;
+        sb.append("varying highp vec2 blurCoordinates[" + ((min << 1) + 1) + "];\n");
+        sb.append("void main()\n{\nlowp vec4 sum = vec4(0.0);\n");
+        Object[] objArr = new Object[i7];
+        objArr[0] = Float.valueOf(fArr3[0]);
+        sb.append(String.format(locale, "sum += texture2D(sTexture, blurCoordinates[0]) * %f;\n", objArr));
+        for (int i10 = 0; i10 < min; i10++) {
+            int i11 = i10 << 1;
+            int i12 = i11 + 1;
+            int i13 = i11 + 2;
+            float f5 = fArr3[i12] + fArr3[i13];
+            Locale locale2 = Locale.US;
+            sb.append(String.format(locale2, "sum += texture2D(sTexture, blurCoordinates[%d]) * %f;\n", Integer.valueOf(i12), Float.valueOf(f5)));
+            sb.append(String.format(locale2, "sum += texture2D(sTexture, blurCoordinates[%d]) * %f;\n", Integer.valueOf(i13), Float.valueOf(f5)));
+        }
+        if (i9 > min) {
+            sb.append("highp vec2 singleStepOffset = vec2(texelWidthOffset, texelHeightOffset);\n");
+            while (min < i9) {
+                int i14 = min << 1;
+                int i15 = i14 + 1;
+                float f6 = fArr3[i15];
+                int i16 = i14 + 2;
+                float f7 = fArr3[i16];
+                float f8 = f6 + f7;
+                float A = w50.A(f7, i16, f6 * i15, f8);
+                Locale locale3 = Locale.US;
+                sb.append(String.format(locale3, "sum += texture2D(sTexture, blurCoordinates[0] + singleStepOffset * %f) * %f;\n", Float.valueOf(A), Float.valueOf(f8)));
+                sb.append(String.format(locale3, "sum += texture2D(sTexture, blurCoordinates[0] - singleStepOffset * %f) * %f;\n", Float.valueOf(A), Float.valueOf(f8)));
+                min++;
             }
         }
-        if (i < 0) {
-            arrayList.add(tL_exportedChatlistInvite);
-        } else {
-            arrayList.set(i, tL_exportedChatlistInvite);
+        sb.append("gl_FragColor = sum;\n}\n");
+        this.b = sb.toString();
+        float[] fArr4 = new float[i4];
+        int i17 = 0;
+        float f9 = 0.0f;
+        while (i17 < i2) {
+            double d5 = f3;
+            char c2 = c;
+            float f10 = f9;
+            float exp2 = (float) (Math.exp((-Math.pow(i17, 2.0d)) / (Math.pow(d5, 2.0d) * 2.0d)) * (1.0d / Math.sqrt(Math.pow(d5, 2.0d) * d)));
+            fArr4[i17] = exp2;
+            f9 = i17 == 0 ? f10 + exp2 : (float) ((exp2 * 2.0d) + f10);
+            i17++;
+            c = c2;
         }
-        K0();
+        char c3 = c;
+        float f11 = f9;
+        for (int i18 = 0; i18 < i2; i18++) {
+            fArr4[i18] = fArr4[i18] / f11;
+        }
+        int min2 = Math.min(i9, 7);
+        float[] fArr5 = new float[min2];
+        for (int i19 = 0; i19 < min2; i19++) {
+            int i20 = i19 << 1;
+            int i21 = i20 + 1;
+            float f12 = fArr4[i21];
+            int i22 = i20 + 2;
+            float f13 = fArr4[i22];
+            fArr5[i19] = w50.A(f13, i22, f12 * i21, f12 + f13);
+        }
+        StringBuilder sb2 = new StringBuilder("attribute vec4 position;\nattribute vec4 inputTexCoord;\nuniform float texelWidthOffset;\nuniform float texelHeightOffset;\n");
+        Locale locale4 = Locale.US;
+        sb2.append("varying vec2 blurCoordinates[" + ((min2 << 1) + 1) + "];\n");
+        sb2.append("void main()\n{\ngl_Position = position;\nvec2 singleStepOffset = vec2(texelWidthOffset, texelHeightOffset);\nblurCoordinates[0] = inputTexCoord.xy;\n");
+        for (int i23 = 0; i23 < min2; i23++) {
+            Locale locale5 = Locale.US;
+            int i24 = i23 << 1;
+            Integer valueOf = Integer.valueOf(i24 + 1);
+            Float valueOf2 = Float.valueOf(fArr5[i23]);
+            Integer valueOf3 = Integer.valueOf(i24 + 2);
+            Float valueOf4 = Float.valueOf(fArr5[i23]);
+            Object[] objArr2 = new Object[4];
+            objArr2[0] = valueOf;
+            objArr2[1] = valueOf2;
+            objArr2[c3] = valueOf3;
+            objArr2[3] = valueOf4;
+            sb2.append(String.format(locale5, "blurCoordinates[%d] = inputTexCoord.xy + singleStepOffset * %f;\nblurCoordinates[%d] = inputTexCoord.xy - singleStepOffset * %f;\n", objArr2));
+        }
+        sb2.append("}");
+        this.a = sb2.toString();
     }
 
-    public final void B0(int i, boolean z) {
-        ip7 ip7Var;
-        if (this.W || (ip7Var = this.r) == null || !ip7Var.c() || !ip7Var.e()) {
-            return;
-        }
-        this.W = true;
-        this.X = new zd4((Object) this, z, i, (byte) 1);
-        if (getLayoutContainer() != null) {
-            this.X.run();
-            this.X = null;
-        }
-    }
-
-    public final void C0(ArrayList arrayList, ArrayList arrayList2, boolean z) {
-        int size;
-        int i;
-        if (arrayList != null) {
-            i = 0;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (!arrayList2.contains(arrayList.get(i2))) {
-                    i++;
-                }
-            }
-            size = 0;
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                if (!arrayList.contains(arrayList2.get(i3))) {
-                    size++;
-                }
-            }
-        } else {
-            size = arrayList2.size();
-            i = 0;
-        }
-        if (!z) {
-            if (size > 0) {
-                B0(size, false);
-            }
-        } else if (size > 0 && size > i) {
-            B0(size, true);
-        } else if (i > 0) {
-            B0(i, false);
-        }
-    }
-
-    public final void E0() {
-        ss5 ss5Var = this.V;
-        if (ss5Var != null) {
-            ss5Var.f(true);
-            this.V = null;
-        }
-        G0(new gn4(this, (byte) 0), true);
-    }
-
-    public final void G0(Runnable runnable, boolean z) {
-        CharSequence[] charSequenceArr = {this.x};
-        H0(this.r, this.H, charSequenceArr[0].toString(), getMediaDataController().Z(charSequenceArr, false, true), !this.y, this.I, this.J, this.K, this.L, this.s, false, this.h, true, z, this, new jn4(this, runnable, (byte) 1));
-    }
-
-    public final void I0(boolean z) {
-        UsersSelectActivity usersSelectActivity = new UsersSelectActivity(this.H, z ? this.J : this.K, z);
-        usersSelectActivity.J = this.r.c();
-        usersSelectActivity.n = new r71((byte) 6, this, z);
-        presentFragment(usersSelectActivity);
-    }
-
-    public final void J0(wn4 wn4Var, CharSequence charSequence, Object obj, boolean z) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        ef efVar = alertDialog$Builder.a;
-        if (z) {
-            efVar.V = uo6.M0(2131750630, null);
-            if (obj instanceof String) {
-                efVar.X = uo6.a0(null, null, 2131750631, charSequence);
-            } else if (obj instanceof TLRPC.User) {
-                efVar.X = uo6.a0(null, null, 2131750629, charSequence);
-            } else {
-                efVar.X = uo6.a0(null, null, 2131750632, charSequence);
-            }
-        } else {
-            efVar.V = uo6.M0(2131750635, null);
-            if (obj instanceof String) {
-                efVar.X = uo6.a0(null, null, 2131750636, charSequence);
-            } else if (obj instanceof TLRPC.User) {
-                efVar.X = uo6.a0(null, null, 2131750634, charSequence);
-            } else {
-                efVar.X = uo6.a0(null, null, 2131750637, charSequence);
-            }
-        }
-        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-        alertDialog$Builder.j(uo6.M0(2131744308, null), new wi((Object) this, (Object) wn4Var, z, (byte) 8));
-        showDialog(efVar);
-        TextView textView = (TextView) efVar.d(-1);
-        if (textView != null) {
-            f8c.X(textView, d7c.k7, null);
-        }
-    }
-
-    public final void K0() {
-        int i;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ArrayList arrayList3 = this.S;
-        arrayList3.clear();
-        ArrayList arrayList4 = this.T;
-        arrayList3.addAll(arrayList4);
-        arrayList4.clear();
-        String M0 = uo6.M0(2131750656, null);
-        String M02 = v0(this.x) ? uo6.M0(this.y ? 2131750658 : 2131750657, null) : null;
-        final byte b = 0;
-        View.OnClickListener onClickListener = new View.OnClickListener(this) { // from class: kn4
-            public final /* synthetic */ eo4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = b;
-                eo4 eo4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        eo4Var.y0();
-                        break;
-                    case 1:
-                        eo4Var.I0(true);
-                        break;
-                    case 2:
-                        eo4Var.e = true;
-                        eo4Var.K0();
-                        break;
-                    case 3:
-                        eo4Var.I0(false);
-                        break;
-                    case 4:
-                        eo4Var.f = true;
-                        eo4Var.K0();
-                        break;
-                    default:
-                        ip7 ip7Var = eo4Var.r;
-                        if (ip7Var != null && ip7Var.c()) {
-                            lw4.X0(eo4Var, ip7Var.a, new fn4(eo4Var, (byte) 0));
-                            break;
-                        } else {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eo4Var.getParentActivity());
-                            String M03 = uo6.M0(2131750713, null);
-                            ef efVar = alertDialog$Builder.a;
-                            efVar.V = M03;
-                            efVar.X = uo6.M0(2131750712, null);
-                            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                            alertDialog$Builder.j(uo6.M0(2131751521, null), new cn4(eo4Var, (byte) 2));
-                            eo4Var.showDialog(efVar);
-                            TextView textView = (TextView) efVar.d(-1);
-                            if (textView != null) {
-                                f8c.X(textView, d7c.k7, null);
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        };
-        wn4 wn4Var = new wn4(11, false);
-        wn4Var.d = M0;
-        wn4Var.e = M02;
-        wn4Var.c = onClickListener;
-        arrayList4.add(wn4Var);
-        this.d = arrayList4.size();
-        final byte b2 = 2;
-        arrayList4.add(new wn4(2, false));
-        arrayList4.add(wn4.d(null));
-        String M03 = uo6.M0(2131750696, null);
-        wn4 wn4Var2 = new wn4(0, false);
-        wn4Var2.d = M03;
-        arrayList4.add(wn4Var2);
-        wn4 b3 = wn4.b(R.drawable.msg2_chats_add, uo6.M0(2131750736, null), false);
-        final byte b4 = 1;
-        b3.c = new View.OnClickListener(this) { // from class: kn4
-            public final /* synthetic */ eo4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b22 = b4;
-                eo4 eo4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        eo4Var.y0();
-                        break;
-                    case 1:
-                        eo4Var.I0(true);
-                        break;
-                    case 2:
-                        eo4Var.e = true;
-                        eo4Var.K0();
-                        break;
-                    case 3:
-                        eo4Var.I0(false);
-                        break;
-                    case 4:
-                        eo4Var.f = true;
-                        eo4Var.K0();
-                        break;
-                    default:
-                        ip7 ip7Var = eo4Var.r;
-                        if (ip7Var != null && ip7Var.c()) {
-                            lw4.X0(eo4Var, ip7Var.a, new fn4(eo4Var, (byte) 0));
-                            break;
-                        } else {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eo4Var.getParentActivity());
-                            String M032 = uo6.M0(2131750713, null);
-                            ef efVar = alertDialog$Builder.a;
-                            efVar.V = M032;
-                            efVar.X = uo6.M0(2131750712, null);
-                            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                            alertDialog$Builder.j(uo6.M0(2131751521, null), new cn4(eo4Var, (byte) 2));
-                            eo4Var.showDialog(efVar);
-                            TextView textView = (TextView) efVar.d(-1);
-                            if (textView != null) {
-                                f8c.X(textView, d7c.k7, null);
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        };
-        arrayList4.add(b3);
-        int i2 = this.H;
-        int i3 = cq7.A5;
-        if ((i2 & 1) != 0) {
-            arrayList4.add(wn4.c(1, uo6.M0(2131750714, null), "contacts", true));
-        }
-        if ((this.H & 2) != 0) {
-            arrayList4.add(wn4.c(2, uo6.M0(2131750641, null), "non_contacts", true));
-        }
-        final byte b5 = 4;
-        if ((this.H & 4) != 0) {
-            arrayList4.add(wn4.c(4, uo6.M0(2131750697, null), "groups", true));
-        }
-        if ((this.H & 8) != 0) {
-            arrayList4.add(wn4.c(8, uo6.M0(2131750723, null), "channels", true));
-        }
-        if ((this.H & 16) != 0) {
-            arrayList4.add(wn4.c(16, uo6.M0(2131750724, null), "bots", true));
-        }
-        int i4 = 5;
-        if (this.J.isEmpty()) {
-            i = 5;
-        } else {
-            int size = (this.e || this.J.size() < 8) ? this.J.size() : Math.min(5, this.J.size());
-            int i5 = 0;
-            while (true) {
-                arrayList2 = this.J;
-                if (i5 >= size) {
-                    break;
-                }
-                int i6 = i4;
-                long longValue = ((Long) arrayList2.get(i5)).longValue();
-                wn4 wn4Var3 = new wn4(1, false);
-                wn4Var3.g = true;
-                wn4Var3.h = longValue;
-                arrayList4.add(wn4Var3);
-                i5++;
-                i4 = i6;
-            }
-            i = i4;
-            if (size != arrayList2.size()) {
-                wn4 b6 = wn4.b(R.drawable.arrow_more, uo6.G(this.J.size() - 5, "FilterShowMoreChats", new Object[0]), false);
-                b6.c = new View.OnClickListener(this) { // from class: kn4
-                    public final /* synthetic */ eo4 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b22 = b2;
-                        eo4 eo4Var = this.b;
-                        switch (b22) {
-                            case 0:
-                                eo4Var.y0();
-                                break;
-                            case 1:
-                                eo4Var.I0(true);
-                                break;
-                            case 2:
-                                eo4Var.e = true;
-                                eo4Var.K0();
-                                break;
-                            case 3:
-                                eo4Var.I0(false);
-                                break;
-                            case 4:
-                                eo4Var.f = true;
-                                eo4Var.K0();
-                                break;
-                            default:
-                                ip7 ip7Var = eo4Var.r;
-                                if (ip7Var != null && ip7Var.c()) {
-                                    lw4.X0(eo4Var, ip7Var.a, new fn4(eo4Var, (byte) 0));
-                                    break;
-                                } else {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eo4Var.getParentActivity());
-                                    String M032 = uo6.M0(2131750713, null);
-                                    ef efVar = alertDialog$Builder.a;
-                                    efVar.V = M032;
-                                    efVar.X = uo6.M0(2131750712, null);
-                                    alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                                    alertDialog$Builder.j(uo6.M0(2131751521, null), new cn4(eo4Var, (byte) 2));
-                                    eo4Var.showDialog(efVar);
-                                    TextView textView = (TextView) efVar.d(-1);
-                                    if (textView != null) {
-                                        f8c.X(textView, d7c.k7, null);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                };
-                arrayList4.add(b6);
-            }
-        }
-        arrayList4.add(wn4.d(uo6.M0(2131750695, null)));
-        ip7 ip7Var = this.r;
-        if (!ip7Var.c()) {
-            String M04 = uo6.M0(2131750701, null);
-            wn4 wn4Var4 = new wn4(0, false);
-            wn4Var4.d = M04;
-            arrayList4.add(wn4Var4);
-            wn4 b7 = wn4.b(R.drawable.msg2_chats_add, uo6.M0(2131750638, null), false);
-            final byte b8 = 3;
-            b7.c = new View.OnClickListener(this) { // from class: kn4
-                public final /* synthetic */ eo4 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b22 = b8;
-                    eo4 eo4Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            eo4Var.y0();
-                            break;
-                        case 1:
-                            eo4Var.I0(true);
-                            break;
-                        case 2:
-                            eo4Var.e = true;
-                            eo4Var.K0();
-                            break;
-                        case 3:
-                            eo4Var.I0(false);
-                            break;
-                        case 4:
-                            eo4Var.f = true;
-                            eo4Var.K0();
-                            break;
-                        default:
-                            ip7 ip7Var2 = eo4Var.r;
-                            if (ip7Var2 != null && ip7Var2.c()) {
-                                lw4.X0(eo4Var, ip7Var2.a, new fn4(eo4Var, (byte) 0));
-                                break;
-                            } else {
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eo4Var.getParentActivity());
-                                String M032 = uo6.M0(2131750713, null);
-                                ef efVar = alertDialog$Builder.a;
-                                efVar.V = M032;
-                                efVar.X = uo6.M0(2131750712, null);
-                                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                                alertDialog$Builder.j(uo6.M0(2131751521, null), new cn4(eo4Var, (byte) 2));
-                                eo4Var.showDialog(efVar);
-                                TextView textView = (TextView) efVar.d(-1);
-                                if (textView != null) {
-                                    f8c.X(textView, d7c.k7, null);
-                                    break;
-                                }
-                            }
-                            break;
-                    }
-                }
-            };
-            arrayList4.add(b7);
-            int i7 = this.H;
-            int i8 = cq7.A5;
-            if ((i7 & 32) != 0) {
-                arrayList4.add(wn4.c(32, uo6.M0(2131750659, null), "muted", false));
-            }
-            if ((this.H & 64) != 0) {
-                arrayList4.add(wn4.c(64, uo6.M0(2131750640, null), "read", false));
-            }
-            if ((this.H & 128) != 0) {
-                arrayList4.add(wn4.c(128, uo6.M0(2131750727, null), "archived", false));
-            }
-            if (!this.K.isEmpty()) {
-                int size2 = (this.f || this.K.size() < 8) ? this.K.size() : Math.min(i, this.K.size());
-                int i9 = 0;
-                while (true) {
-                    arrayList = this.K;
-                    if (i9 >= size2) {
-                        break;
-                    }
-                    long longValue2 = ((Long) arrayList.get(i9)).longValue();
-                    wn4 wn4Var5 = new wn4(1, false);
-                    wn4Var5.g = false;
-                    wn4Var5.h = longValue2;
-                    arrayList4.add(wn4Var5);
-                    i9++;
-                }
-                if (size2 != arrayList.size()) {
-                    wn4 b9 = wn4.b(R.drawable.arrow_more, uo6.G(this.K.size() - 5, "FilterShowMoreChats", new Object[0]), false);
-                    b9.c = new View.OnClickListener(this) { // from class: kn4
-                        public final /* synthetic */ eo4 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            byte b22 = b5;
-                            eo4 eo4Var = this.b;
-                            switch (b22) {
-                                case 0:
-                                    eo4Var.y0();
-                                    break;
-                                case 1:
-                                    eo4Var.I0(true);
-                                    break;
-                                case 2:
-                                    eo4Var.e = true;
-                                    eo4Var.K0();
-                                    break;
-                                case 3:
-                                    eo4Var.I0(false);
-                                    break;
-                                case 4:
-                                    eo4Var.f = true;
-                                    eo4Var.K0();
-                                    break;
-                                default:
-                                    ip7 ip7Var2 = eo4Var.r;
-                                    if (ip7Var2 != null && ip7Var2.c()) {
-                                        lw4.X0(eo4Var, ip7Var2.a, new fn4(eo4Var, (byte) 0));
-                                        break;
-                                    } else {
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eo4Var.getParentActivity());
-                                        String M032 = uo6.M0(2131750713, null);
-                                        ef efVar = alertDialog$Builder.a;
-                                        efVar.V = M032;
-                                        efVar.X = uo6.M0(2131750712, null);
-                                        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                                        alertDialog$Builder.j(uo6.M0(2131751521, null), new cn4(eo4Var, (byte) 2));
-                                        eo4Var.showDialog(efVar);
-                                        TextView textView = (TextView) efVar.d(-1);
-                                        if (textView != null) {
-                                            f8c.X(textView, d7c.k7, null);
-                                            break;
-                                        }
-                                    }
-                                    break;
-                            }
-                        }
-                    };
-                    arrayList4.add(b9);
-                }
-            }
-            arrayList4.add(wn4.d(uo6.M0(2131750700, null)));
-        }
-        if (getMessagesController().s4 || !getUserConfig().p()) {
-            arrayList4.add(new wn4(9, false));
-            arrayList4.add(new wn4(10, false));
-            arrayList4.add(wn4.d(uo6.M0(2131750539, null)));
-        }
-        ArrayList arrayList5 = this.P;
-        if (arrayList5.isEmpty()) {
-            String M05 = uo6.M0(2131750626, null);
-            wn4 wn4Var6 = new wn4(0, false);
-            wn4Var6.d = M05;
-            wn4Var6.f = true;
-            arrayList4.add(wn4Var6);
-            arrayList4.add(wn4.b(R.drawable.msg2_link2, uo6.M0(2131750625, null), false));
-            arrayList4.add(wn4.d(uo6.M0(2131750666, null)));
-        } else {
-            String M06 = uo6.M0(2131750668, null);
-            wn4 wn4Var7 = new wn4(0, false);
-            wn4Var7.d = M06;
-            wn4Var7.f = true;
-            arrayList4.add(wn4Var7);
-            arrayList4.add(new wn4(8, false));
-            for (int i10 = 0; i10 < arrayList5.size(); i10++) {
-                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = (TL_chatlists.TL_exportedChatlistInvite) arrayList5.get(i10);
-                wn4 wn4Var8 = new wn4(7, false);
-                wn4Var8.m = tL_exportedChatlistInvite;
-                arrayList4.add(wn4Var8);
-            }
-            arrayList4.add(wn4.d(ip7Var.c() ? uo6.M0(2131750666, null) : uo6.M0(2131750667, null)));
-        }
-        if (!this.s) {
-            wn4 b10 = wn4.b(0, uo6.M0(2131750713, null), true);
-            final byte b11 = 5;
-            b10.c = new View.OnClickListener(this) { // from class: kn4
-                public final /* synthetic */ eo4 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b22 = b11;
-                    eo4 eo4Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            eo4Var.y0();
-                            break;
-                        case 1:
-                            eo4Var.I0(true);
-                            break;
-                        case 2:
-                            eo4Var.e = true;
-                            eo4Var.K0();
-                            break;
-                        case 3:
-                            eo4Var.I0(false);
-                            break;
-                        case 4:
-                            eo4Var.f = true;
-                            eo4Var.K0();
-                            break;
-                        default:
-                            ip7 ip7Var2 = eo4Var.r;
-                            if (ip7Var2 != null && ip7Var2.c()) {
-                                lw4.X0(eo4Var, ip7Var2.a, new fn4(eo4Var, (byte) 0));
-                                break;
-                            } else {
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eo4Var.getParentActivity());
-                                String M032 = uo6.M0(2131750713, null);
-                                ef efVar = alertDialog$Builder.a;
-                                efVar.V = M032;
-                                efVar.X = uo6.M0(2131750712, null);
-                                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                                alertDialog$Builder.j(uo6.M0(2131751521, null), new cn4(eo4Var, (byte) 2));
-                                eo4Var.showDialog(efVar);
-                                TextView textView = (TextView) efVar.d(-1);
-                                if (textView != null) {
-                                    f8c.X(textView, d7c.k7, null);
-                                    break;
-                                }
-                            }
-                            break;
-                    }
-                }
-            };
-            arrayList4.add(b10);
-            arrayList4.add(wn4.d(null));
-        }
-        bo4 bo4Var = this.b;
-        if (bo4Var != null) {
-            bo4Var.E(arrayList3, arrayList4);
-        }
-    }
-
-    public final void L0() {
-        int hiddenChildCount;
-        View Z;
-        try {
-            if (this.a != null) {
-                int v0 = d7c.v0(null, d7c.s6, false);
-                int v02 = d7c.v0(null, d7c.Rl, false);
-                if (v0 == this.Z && v02 == this.a0) {
-                    return;
-                }
-                this.Z = v0;
-                this.a0 = v02;
-                int i = 0;
-                while (i < 4) {
-                    if (i == 0) {
-                        hiddenChildCount = this.a.getChildCount();
-                    } else {
-                        ew ewVar = this.a;
-                        hiddenChildCount = i == 1 ? ewVar.getHiddenChildCount() : i == 2 ? ewVar.getCachedChildCount() : ewVar.getAttachedScrapChildCount();
-                    }
-                    for (int i2 = 0; i2 < hiddenChildCount; i2++) {
-                        if (i == 0) {
-                            Z = this.a.getChildAt(i2);
-                        } else {
-                            ew ewVar2 = this.a;
-                            Z = i == 1 ? ewVar2.Z(i2) : i == 2 ? ewVar2.S(i2) : ewVar2.R(i2);
-                        }
-                        if (Z instanceof vuc) {
-                            vuc vucVar = (vuc) Z;
-                            vucVar.e0 = true;
-                            vucVar.U = v0;
-                            vucVar.V = v02;
-                            if (i != 0) {
-                                ((vuc) Z).i(0);
-                            }
-                        }
-                    }
-                    i++;
-                }
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(d7c.O7));
-        hashSet.add(Integer.valueOf(d7c.N7));
-        hashSet.add(Integer.valueOf(d7c.M7));
-        hashSet.add(Integer.valueOf(d7c.L7));
-        hashSet.add(Integer.valueOf(d7c.K7));
-        hashSet.add(Integer.valueOf(d7c.J7));
-        hashSet.add(Integer.valueOf(d7c.I7));
-        hashSet.add(Integer.valueOf(d7c.D7));
-        hashSet.add(Integer.valueOf(d7c.s6));
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.g6));
-        hashSet.add(Integer.valueOf(d7c.di));
-        hashSet.add(Integer.valueOf(d7c.v6));
-        hashSet.add(Integer.valueOf(d7c.F6));
-        hashSet.add(Integer.valueOf(d7c.X6));
-        hashSet.add(Integer.valueOf(d7c.c6));
-        hashSet.add(Integer.valueOf(d7c.n8));
-        hashSet.add(Integer.valueOf(d7c.u8));
-        hashSet.add(Integer.valueOf(d7c.p8));
-        hashSet.add(Integer.valueOf(d7c.m8));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean canBeginSlide() {
-        return r0(true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        boolean z = this.s;
-        v3b v3bVar = this.simpleActionBar;
-        ip7 ip7Var = this.r;
-        byte b2 = 0;
-        if (z) {
-            v3bVar.setTitle(uo6.M0(2131750651, null));
-        } else {
-            Paint.FontMetricsInt titleFontMetricsInt = v3bVar.getTitleFontMetricsInt();
-            this.simpleActionBar.setTitle(qh7.O5(s24.m(ip7Var.b, titleFontMetricsInt, false, null, 0), ip7Var.c, titleFontMetricsInt, false));
-            v3b v3bVar2 = this.simpleActionBar;
-            if (v3bVar2 != null) {
-                if (v3bVar2.getTitleTextView() != null) {
-                    this.simpleActionBar.getTitleTextView().setEmojiCacheType(this.y ? 0 : 26);
-                }
-                if (this.simpleActionBar.getTitleTextView2() != null) {
-                    this.simpleActionBar.getTitleTextView2().setEmojiCacheType(this.y ? 0 : 26);
-                }
-            }
-        }
-        byte b3 = 17;
-        this.simpleActionBar.setActionBarMenuOnItemClick(new zk2(this, b3));
-        this.c = this.simpleActionBar.E(1, uo6.M0(this.s ? 2131751676 : 2131745508, null), null, null);
-        yb1 yb1Var = new yb1((byte) 2, context, this);
-        this.fragmentView = yb1Var;
-        ew ewVar = new ew(b3, context, this);
-        this.a = ewVar;
-        ewVar.z1();
-        this.a.setLayoutManager(new bi6(1, false));
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.setSectionsDrawBackground(true);
-        yb1Var.addView(this.a, eff.c(-1.0f, -1));
-        ew ewVar2 = this.a;
-        bo4 bo4Var = new bo4(this, context);
-        this.b = bo4Var;
-        ewVar2.setAdapter(bo4Var);
-        this.a.setOnItemClickListener(new t(this, (byte) 28));
-        this.a.setOnItemLongClickListener(new cn4(this, b));
-        rh3 rh3Var = new rh3();
-        rh3Var.m = false;
-        rh3Var.C = false;
-        rh3Var.o(k93.h);
-        rh3Var.n(350L);
-        this.a.setItemAnimator(rh3Var);
-        this.a.setOnScrollListener(new zs2(this, (byte) 12));
-        s0(false);
-        if (!this.R && ip7Var != null && ip7Var.c()) {
-            this.R = true;
-            TLMethod_chatlists_getExportedInvites tLMethod_chatlists_getExportedInvites = new TLMethod_chatlists_getExportedInvites();
-            TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
-            tLMethod_chatlists_getExportedInvites.chatlist = tL_inputChatlistDialogFilter;
-            tL_inputChatlistDialogFilter.filter_id = ip7Var.a;
-            this.Q = getConnectionsManager().sendRequest(tLMethod_chatlists_getExportedInvites, new hn4(this, b2));
-        }
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final un9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        ie2 ie2Var = new ie2(this, (byte) 4);
-        arrayList.add(new h8c(this.a, 16, new Class[]{tr5.class, w3c.class, vuc.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.X5));
-        arrayList.add(new h8c(this.a, 262144, new Class[]{w3c.class}, new String[]{"textView"}, (Drawable[]) null, (g8c) null, d7c.j7));
-        arrayList.add(new h8c(this.a, 262144, new Class[]{w3c.class}, new String[]{"textView"}, (Drawable[]) null, (g8c) null, d7c.k6));
-        arrayList.add(new h8c(this.a, 262144, new Class[]{w3c.class}, new String[]{"ImageView"}, (Drawable[]) null, (g8c) null, d7c.H6));
-        arrayList.add(new h8c(this.a, 0, new Class[]{vuc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, ie2Var, d7c.h6));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        f04 f04Var;
-        zn4 zn4Var = this.O;
-        if (zn4Var == null || (f04Var = zn4Var.b) == null || !f04Var.e) {
-            return r0(z);
-        }
-        if (!z) {
+    public final boolean a() {
+        int h = go4.h(35633, this.a);
+        int h2 = go4.h(35632, this.b);
+        if (h == 0 || h2 == 0) {
             return false;
         }
-        f04Var.m(true);
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        K0();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.Q != 0) {
-            getConnectionsManager().cancelRequest(this.Q, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        zn4 zn4Var;
-        View view = this.fragmentView;
-        if (view == null || (zn4Var = this.O) == null || !zn4Var.b.e) {
-            return;
-        }
-        view.requestLayout();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        K0();
-        zd4 zd4Var = this.X;
-        if (zd4Var != null) {
-            zd4Var.run();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        f04 f04Var;
-        int themedColor;
-        try {
-            super.onThemeColorsChanged();
-            L0();
-            try {
-                zn4 zn4Var = this.O;
-                if (zn4Var != null && (f04Var = zn4Var.b) != null && f04Var.getEditText() != null && (themedColor = getThemedColor(d7c.xi)) != this.Y) {
-                    this.Y = themedColor;
-                    this.O.b.getEditText().setEmojiColor(Integer.valueOf(themedColor));
-                }
-            } catch (Exception e) {
-                rk4.g(e, true);
-            }
-        } catch (Exception e2) {
-            rk4.g(e2, true);
-        }
-    }
-
-    public final boolean r0(boolean z) {
-        if (!this.c.x.f) {
+        int glCreateProgram = GLES20.glCreateProgram();
+        this.c = glCreateProgram;
+        GLES20.glAttachShader(glCreateProgram, h);
+        GLES20.glAttachShader(this.c, h2);
+        GLES20.glBindAttribLocation(this.c, 0, "position");
+        GLES20.glBindAttribLocation(this.c, 1, "inputTexCoord");
+        GLES20.glLinkProgram(this.c);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(this.c, 35714, iArr, 0);
+        int i = iArr[0];
+        int i2 = this.c;
+        if (i == 0) {
+            GLES20.glDeleteProgram(i2);
+            this.c = 0;
             return true;
         }
-        byte b = 0;
-        if (z) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            boolean z2 = this.s;
-            ef efVar = alertDialog$Builder.a;
-            if (z2) {
-                efVar.V = uo6.M0(2131750706, null);
-                efVar.X = uo6.M0(2131750708, null);
-                alertDialog$Builder.j(uo6.M0(2131750707, null), new cn4(this, b));
-            } else {
-                efVar.V = uo6.M0(2131750705, null);
-                efVar.X = uo6.M0(2131750709, null);
-                alertDialog$Builder.j(uo6.M0(2131754169, null), new cn4(this, (byte) 3));
-            }
-            alertDialog$Builder.g(uo6.M0(2131747145, null), new cn4(this, (byte) 4));
-            showDialog(efVar);
-        }
-        return false;
-    }
-
-    public final void s0(boolean z) {
-        boolean z2 = true;
-        boolean z3 = !TextUtils.isEmpty(this.x) && this.x.length() <= 12;
-        if (z3) {
-            z3 = ((this.H & cq7.B5) == 0 && this.J.isEmpty()) ? false : true;
-            if (z3 && !this.s) {
-                this.h = false;
-                ip7 ip7Var = this.r;
-                if (ip7Var.h.size() != this.J.size()) {
-                    this.h = true;
-                }
-                if (ip7Var.i.size() != this.K.size()) {
-                    this.h = true;
-                }
-                if (ip7Var.m != this.I) {
-                    this.h = true;
-                }
-                if (!this.h) {
-                    Collections.sort(ip7Var.h);
-                    Collections.sort(this.J);
-                    if (!ip7Var.h.equals(this.J)) {
-                        this.h = true;
-                    }
-                    Collections.sort(ip7Var.i);
-                    Collections.sort(this.K);
-                    if (!ip7Var.i.equals(this.K)) {
-                        this.h = true;
-                    }
-                }
-                if (ip7Var.n == (!this.y) && TextUtils.equals(ip7Var.b, this.x) && ip7Var.g == this.H) {
-                    z2 = this.h;
-                }
-                z3 = z2;
-            }
-        }
-        this.c.a(z3, z);
-    }
-
-    public final void t0() {
-        String M0;
-        if (this.s) {
-            if (TextUtils.isEmpty(this.x) || !this.n) {
-                int i = this.H;
-                int i2 = cq7.B5;
-                int i3 = i & i2;
-                if ((i3 & i2) == i2) {
-                    if ((i & 64) != 0) {
-                        M0 = uo6.M0(2131750653, null);
-                    } else {
-                        if ((i & 32) != 0) {
-                            M0 = uo6.M0(2131750654, null);
-                        }
-                        M0 = "";
-                    }
-                } else if ((i3 & 1) != 0) {
-                    if ((i3 & (-2)) == 0) {
-                        M0 = uo6.M0(2131750714, null);
-                    }
-                    M0 = "";
-                } else if ((i3 & 2) != 0) {
-                    if ((i3 & (-3)) == 0) {
-                        M0 = uo6.M0(2131750641, null);
-                    }
-                    M0 = "";
-                } else if ((i3 & 4) != 0) {
-                    if ((i3 & (-5)) == 0) {
-                        M0 = uo6.M0(2131750697, null);
-                    }
-                    M0 = "";
-                } else if ((i3 & 16) != 0) {
-                    if ((i3 & (-17)) == 0) {
-                        M0 = uo6.M0(2131750724, null);
-                    }
-                    M0 = "";
-                } else {
-                    if ((i3 & 8) != 0 && (i3 & (-9)) == 0) {
-                        M0 = uo6.M0(2131750723, null);
-                    }
-                    M0 = "";
-                }
-                String str = M0.length() <= 12 ? M0 : "";
-                this.x = str;
-                un4 un4Var = this.M;
-                if (un4Var != null) {
-                    un4Var.e(co.cloneSpans(str, -1, un4Var.s.getPaint().getFontMetricsInt(), 0.5f), false);
-                }
-                vo9 N = this.a.N(this.d);
-                if (N != null) {
-                    this.b.y(N);
-                }
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
+        this.d = GLES20.glGetAttribLocation(i2, "position");
+        this.e = GLES20.glGetAttribLocation(this.c, "inputTexCoord");
+        this.f = GLES20.glGetUniformLocation(this.c, "sTexture");
+        this.g = GLES20.glGetUniformLocation(this.c, "texelWidthOffset");
+        this.h = GLES20.glGetUniformLocation(this.c, "texelHeightOffset");
         return true;
-    }
-
-    public final void w0() {
-        cq7 messagesController = getMessagesController();
-        ip7 ip7Var = this.r;
-        messagesController.E5(ip7Var);
-        ArrayList<TLRPC.InputPeer> arrayList = new ArrayList<>();
-        for (int i = 0; i < ip7Var.h.size(); i++) {
-            long longValue = ((Long) ip7Var.h.get(i)).longValue();
-            if (longValue < 0 && q0(getMessagesController().O0(Long.valueOf(-longValue)))) {
-                arrayList.add(getMessagesController().n1(longValue));
-            }
-        }
-        if (arrayList.size() > (getUserConfig().p() ? getMessagesController().r4.r1 : getMessagesController().r4.q1).f()) {
-            showDialog(new ph6(4, this.currentAccount, null, getParentActivity(), this));
-            return;
-        }
-        if (arrayList.isEmpty()) {
-            bn4 bn4Var = new bn4(ip7Var, null);
-            bn4Var.y = new fn4(this, (byte) 3);
-            bn4Var.x = new fn4(this, (byte) 4);
-            presentFragment(bn4Var);
-            return;
-        }
-        TLMethod_chatlists_exportChatlistInvite tLMethod_chatlists_exportChatlistInvite = new TLMethod_chatlists_exportChatlistInvite();
-        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
-        tLMethod_chatlists_exportChatlistInvite.chatlist = tL_inputChatlistDialogFilter;
-        tL_inputChatlistDialogFilter.filter_id = ip7Var.a;
-        tLMethod_chatlists_exportChatlistInvite.peers = arrayList;
-        tLMethod_chatlists_exportChatlistInvite.title = "";
-        getConnectionsManager().sendRequest(tLMethod_chatlists_exportChatlistInvite, new hn4(this, (byte) 1));
-    }
-
-    public final void x0() {
-        if (!this.w) {
-            finishFragment();
-            return;
-        }
-        this.w = false;
-        Paint.FontMetricsInt titleFontMetricsInt = this.simpleActionBar.getTitleFontMetricsInt();
-        ip7 ip7Var = this.r;
-        Spannable O5 = qh7.O5(s24.m(ip7Var.b, titleFontMetricsInt, false, null, 0), ip7Var.c, titleFontMetricsInt, false);
-        v3b v3bVar = this.simpleActionBar;
-        v3bVar.getClass();
-        k93 k93Var = k93.h;
-        if (v3bVar.O()) {
-            v3bVar.c.f(O5, true, 220L, k93Var);
-        } else {
-            v3bVar.setTitle(O5);
-        }
-    }
-
-    public final void y0() {
-        this.y = !this.y;
-        vn4 vn4Var = this.N;
-        if (vn4Var != null) {
-            nk nkVar = vn4Var.r;
-            String str = null;
-            if (v0(this.x)) {
-                str = uo6.M0(this.y ? 2131750658 : 2131750657, null);
-            }
-            nkVar.setText(str);
-        }
-        rn.r(this.currentAccount, this.y);
-        s0(true);
-        v3b v3bVar = this.simpleActionBar;
-        if (v3bVar != null) {
-            if (v3bVar.getTitleTextView() != null) {
-                this.simpleActionBar.getTitleTextView().setEmojiCacheType(this.y ? 0 : 26);
-            }
-            if (this.simpleActionBar.getTitleTextView2() != null) {
-                this.simpleActionBar.getTitleTextView2().setEmojiCacheType(this.y ? 0 : 26);
-            }
-        }
-    }
-
-    public final void z0(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        ArrayList arrayList;
-        if (tL_exportedChatlistInvite != null) {
-            int i = 0;
-            while (true) {
-                arrayList = this.P;
-                if (i >= arrayList.size()) {
-                    i = -1;
-                    break;
-                } else if (TextUtils.equals(((TL_chatlists.TL_exportedChatlistInvite) arrayList.get(i)).url, tL_exportedChatlistInvite.url)) {
-                    break;
-                } else {
-                    i++;
-                }
-            }
-            if (i >= 0) {
-                arrayList.remove(i);
-                if (arrayList.isEmpty()) {
-                    ip7 ip7Var = this.r;
-                    int i2 = ip7Var.g;
-                    int i3 = cq7.A5;
-                    ip7Var.g = i2 & (-513);
-                }
-                K0();
-            }
-        }
     }
 }

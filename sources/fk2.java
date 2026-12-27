@@ -3,28 +3,46 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fk2 implements uo5 {
-    public final /* synthetic */ ap5 a;
-    public final /* synthetic */ ok2 b;
+public final /* synthetic */ class fk2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gk2 b;
+    public final /* synthetic */ String c;
 
-    public fk2(ok2 ok2Var, ap5 ap5Var) {
-        this.b = ok2Var;
-        this.a = ap5Var;
+    public /* synthetic */ fk2(gk2 gk2Var, String str, byte b) {
+        this.a = b;
+        this.b = gk2Var;
+        this.c = str;
     }
 
-    @Override // uo5
-    public final void e(TLRPC.User user) {
-        this.b.F0(user.id, null, null, null, "", true, 0, false);
-    }
-
-    @Override // uo5
-    public final void f(int i, ArrayList arrayList) {
-        if (this.a.getParentActivity() == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        xq1 xq1Var;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                gk2 gk2Var = this.b;
+                gk2Var.getClass();
+                an.h3(new fk2(gk2Var, this.c, b));
+                break;
+            default:
+                gk2 gk2Var2 = this.b;
+                gk2Var2.n = null;
+                hk2 hk2Var = gk2Var2.H;
+                TLRPC.Chat chat = hk2Var.n;
+                int i = hk2Var.h1;
+                ArrayList arrayList = (yg2.T(chat) || hk2Var.r == null) ? null : new ArrayList(hk2Var.r.participants.participants);
+                ArrayList arrayList2 = i == 1 ? new ArrayList(hk2Var.getContactsController().i0) : null;
+                String str = this.c;
+                if (arrayList == null && arrayList2 == null) {
+                    gk2Var2.s = false;
+                    xq1Var = null;
+                } else {
+                    xq1Var = new xq1(gk2Var2, str, arrayList, arrayList2, (byte) 11);
+                }
+                gk2Var2.h.h(str, i != 0, false, true, false, false, yg2.T(hk2Var.n) ? hk2Var.Q : 0L, false, hk2Var.R, 1, 0L, xq1Var);
+                break;
         }
-        ok2 ok2Var = this.b;
-        ok2Var.getMessagesController().l(ok2Var.n, ok2Var, arrayList, i, new gy(this, (byte) 6), new g82((byte) 1), null);
     }
 }

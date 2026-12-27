@@ -1,53 +1,55 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class ecd implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ js5 a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ dcd c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ vwc e;
-    public final /* synthetic */ az7[] f;
-    public final /* synthetic */ String[] h;
-    public final /* synthetic */ boolean[] n;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ecd extends TLMethod {
+    public int flags;
+    public TLRPC.InputPeer peer;
+    public String ref;
+    public String to_lang;
+    public String tone;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<TLRPC.TL_textWithEntities> text = new ArrayList<>();
 
-    public ecd(js5 js5Var, TL_wallet.walletTransaction[] wallettransactionArr, dcd dcdVar, int i, vwc vwcVar, az7[] az7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = js5Var;
-        this.b = wallettransactionArr;
-        this.c = dcdVar;
-        this.d = i;
-        this.e = vwcVar;
-        this.f = az7VarArr;
-        this.h = strArr;
-        this.n = zArr;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_translateResult.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        dcd dcdVar = this.c;
-        if (dcdVar != null) {
-            int i = this.d;
-            v28.f(i).b(dcdVar, v28.i4);
-            v28.f(i).b(dcdVar, v28.j4);
-        }
-        vwc vwcVar = this.e;
-        if (vwcVar != null) {
-            this.f[0].m(new l1d(vwcVar, this.h, this.n, (byte) 12));
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.translateText";
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        dcd dcdVar = this.c;
-        if (dcdVar != null) {
-            int i = this.d;
-            v28.f(i).n(dcdVar, v28.i4);
-            v28.f(i).n(dcdVar, v28.j4);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-164244753);
+        int flag = TLObject.setFlag(this.flags, 4, this.tone != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.ref != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+            Vector.serializeInt(outputSerializedData, this.id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.text);
+        }
+        outputSerializedData.writeString(this.to_lang);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ref);
         }
     }
 }

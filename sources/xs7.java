@@ -1,35 +1,17 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xs7 extends JSONObject {
-    public xs7(p pVar, byte b) {
-        switch (b) {
-            case 4:
-                put(TeXSymbolParser.TYPE_ATTR, "PAYMENT_GATEWAY");
-                Object obj = pVar.Q0;
-                if (obj == null) {
-                    xs7 xs7Var = new xs7();
-                    xs7Var.put("gateway", "stripe");
-                    xs7Var.put("stripe:publishableKey", pVar.n0);
-                    xs7Var.put("stripe:version", "3.5.0");
-                    put("parameters", xs7Var);
-                    break;
-                } else {
-                    put("parameters", obj);
-                    break;
-                }
-            default:
-                put(TeXSymbolParser.TYPE_ATTR, "DIRECT");
-                xs7 xs7Var2 = new xs7();
-                xs7Var2.put("protocolVersion", "ECv2");
-                xs7Var2.put("publicKey", pVar.O0);
-                put("parameters", xs7Var2);
-                break;
-        }
+public final class xs7 {
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
+
+    public xs7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = vh7.X1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

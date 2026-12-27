@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum gfc extends hgc {
-    public gfc() {
-        super("Comment", 46);
+public final class gfc extends x9c {
+    public boolean emojis;
+    private int flags;
+    public boolean masks;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateStickerSets";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hdc hdcVar = rdcVar.n;
-        char i = mn1Var.i();
-        if (i == 0) {
-            rdcVar.m(this);
-            mn1Var.a();
-            hdcVar.e.append((char) 65533);
-        } else if (i == '-') {
-            rdcVar.a(hgc.o0);
-        } else {
-            if (i != 65535) {
-                hdcVar.e.append(mn1Var.g('-', 0));
-                return;
-            }
-            rdcVar.l(this);
-            rdcVar.i();
-            rdcVar.c = hgc.a;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.masks = TLObject.hasFlag(readInt32, 1);
+        this.emojis = TLObject.hasFlag(this.flags, 2);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(834816008);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

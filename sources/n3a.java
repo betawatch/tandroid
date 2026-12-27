@@ -1,39 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class n3a extends c4 {
-    public static final Parcelable.Creator<n3a> CREATOR = new jwd(17);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final int e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class n3a extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public n3a(int i, int i2, int i3, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-        this.d = i2;
-        this.e = i3;
+    static {
+        kce.h(new n3a());
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        nlf.s(parcel, r);
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        ((p3a) view).d((jn0) lceVar.H, (m3a) lceVar.I, lceVar.s);
+    }
+
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        p3a p3aVar = new p3a(context, krdVar);
+        p3aVar.setBackground(new by9(ord.u0(ord.X5, krdVar)));
+        return p3aVar;
+    }
+
+    @Override // kce
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,48 +1,37 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class cxe extends c4 {
-    public static final Parcelable.Creator<cxe> CREATOR = new xpe(19);
-    public final kjf[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class cxe extends cye {
+    public final /* synthetic */ pxe q0;
 
-    public cxe(kjf[] kjfVarArr, String str, boolean z, Account account) {
-        this.a = kjfVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cxe(pxe pxeVar, Context context) {
+        super(context);
+        this.q0 = pxeVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof cxe) {
-            cxe cxeVar = (cxe) obj;
-            if (lif.a(this.b, cxeVar.b) && lif.a(Boolean.valueOf(this.c), Boolean.valueOf(cxeVar.c)) && lif.a(this.d, cxeVar.d) && Arrays.equals(this.a, cxeVar.a)) {
-                return true;
-            }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        pxe pxeVar = this.q0;
+        if (pxeVar.r <= 0 || getMeasuredHeight() <= pxeVar.r) {
+            return;
         }
-        return false;
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, pxeVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.o(parcel, 1, this.a, i);
-        nlf.l(parcel, 2, this.b);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        nlf.k(parcel, 4, this.d, i);
-        nlf.s(parcel, r);
+    @Override // cye
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        pxe pxeVar = this.q0;
+        pxeVar.n1(pxeVar.I0);
+        pxeVar.o1(fArr);
     }
 }

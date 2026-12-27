@@ -1,26 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p1f implements qhe {
+    public final /* synthetic */ r1f a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class p1f extends c4 {
-    public static final Parcelable.Creator<p1f> CREATOR = new xpe((byte) 16);
-    public final int a;
-    public final String b;
-
-    public p1f(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public /* synthetic */ p1f(r1f r1fVar, boolean z, long j) {
+        this.a = r1fVar;
+        this.b = z;
+        this.c = j;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.s(parcel, r);
+    @Override // qhe
+    public final void a(Object obj) {
+        this.a.s0(this.c, (String) obj, this.b);
     }
 }

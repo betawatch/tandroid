@@ -1,40 +1,42 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class bae implements whe {
-    public static final bae b = new bae(0);
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bae {
+    public final /* synthetic */ kae a;
+    public final /* synthetic */ nae b;
 
-    public /* synthetic */ bae(byte b2) {
-        this.a = b2;
+    public bae(nae naeVar, kae kaeVar) {
+        this.b = naeVar;
+        this.a = kaeVar;
     }
 
-    @Override // whe
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return eae.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        nae naeVar = this.b;
+        dae daeVar = naeVar.n;
+        if (z) {
+            to9 adapter = daeVar.getAdapter();
+            iob iobVar = naeVar.w;
+            if (adapter == iobVar) {
+                return;
+            } else {
+                daeVar.setAdapter(iobVar);
+            }
+        } else {
+            to9 adapter2 = daeVar.getAdapter();
+            mae maeVar = naeVar.s;
+            if (adapter2 == maeVar) {
+                return;
+            } else {
+                daeVar.setAdapter(maeVar);
+            }
         }
-    }
-
-    @Override // whe
-    public final nle zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!eae.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (nle) eae.d(cls.asSubclass(eae.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+        if (daeVar.getAdapter().b() > 0) {
+            naeVar.r.h1(0, an.M(58.0f) + (-daeVar.getPaddingTop()) + naeVar.I, false);
         }
     }
 }

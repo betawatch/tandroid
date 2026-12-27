@@ -1,134 +1,79 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class vt implements Application.ActivityLifecycleCallbacks {
-    public static vt f;
-    public int a;
-    public boolean b = true;
-    public long c = 0;
-    public final CopyOnWriteArrayList d = new CopyOnWriteArrayList();
-    public final ArrayList e = new ArrayList();
+public final class vt extends c4 {
+    public static final Parcelable.Creator<vt> CREATOR = new gsf(27);
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final Boolean n;
+    public final Boolean r;
 
-    public vt(a aVar) {
-        f = this;
-        aVar.registerActivityLifecycleCallbacks(this);
+    public vt(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = uri;
+        this.f = str4;
+        this.h = str5;
+        this.n = bool;
+        this.r = bool2;
     }
 
-    public final void a(Activity activity) {
-        int i = this.a + 1;
-        this.a = i;
-        if (i == 1) {
-            if (SystemClock.elapsedRealtime() - this.c < 200) {
-                this.b = false;
-            }
-            if (e41.a) {
-                rk4.b("switch to foreground");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((ex4) it.next()).b();
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-    }
-
-    public final void b(Activity activity) {
-        int i = this.a - 1;
-        this.a = i;
-        if (i == 0) {
-            this.c = SystemClock.elapsedRealtime();
-            this.b = true;
-            if (e41.a) {
-                rk4.b("switch to background");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((ex4) it.next()).a();
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-            }
+        if (!(obj instanceof vt)) {
+            return false;
         }
+        vt vtVar = (vt) obj;
+        return pg1.d(this.a, vtVar.a) && pg1.d(this.b, vtVar.b) && pg1.d(this.c, vtVar.c) && pg1.d(this.d, vtVar.d) && pg1.d(this.e, vtVar.e) && pg1.d(this.f, vtVar.f) && pg1.d(this.h, vtVar.h);
     }
 
-    public final void c(Activity activity) {
-        ArrayList arrayList = this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Activity activity2 = (Activity) ((WeakReference) arrayList.get(size)).get();
-            if (activity2 == null || activity2 == activity) {
-                arrayList.remove(size);
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        c(activity);
+    public final String toString() {
+        ArrayList arrayList = this.c;
+        int size = arrayList == null ? 0 : arrayList.size();
+        String valueOf = String.valueOf(this.e);
+        StringBuilder m = ayb.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        m.append(size);
+        m.append(", senderAppIdentifier: ");
+        m.append(this.d);
+        m.append(", senderAppLaunchUrl: ");
+        qz6.w(m, valueOf, ", iconUrl: ", this.f, ", type: ");
+        m.append(this.h);
+        return m.toString();
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        c(activity);
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        c(activity);
-        this.e.add(new WeakReference(activity));
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        boolean z = this.a == 0;
-        a(activity);
-        if (z) {
-            a.c(true);
-            long j = k3b.b0;
-            int max = j == 0 ? -1 : (int) Math.max(0L, (SystemClock.elapsedRealtime() - j) / 1000);
-            for (int i = 0; i < 4; i++) {
-                if (yuc.h(i).o()) {
-                    Utilities.d.b(new pr7((Object) k3b.n(i), max, (byte) 22));
-                }
-            }
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-        boolean z = this.a == 0;
-        b(activity);
-        if (z || this.a != 0) {
-            return;
-        }
-        k3b.b0 = SystemClock.elapsedRealtime();
-        for (int i = 0; i < 4; i++) {
-            if (yuc.h(i).o()) {
-                Utilities.d.b(new f3b(k3b.n(i), (byte) 9));
-            }
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        g6h.l(parcel, 6, this.d);
+        g6h.k(parcel, 7, this.e, i);
+        g6h.l(parcel, 8, this.f);
+        g6h.l(parcel, 9, this.h);
+        g6h.a(parcel, 10, this.n);
+        g6h.a(parcel, 11, this.r);
+        g6h.s(parcel, r);
     }
 }

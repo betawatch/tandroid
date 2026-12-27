@@ -1,11 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h86 extends a25 implements a15 {
-    @Override // a15
-    public final Object invoke(Object obj) {
-        ((i86) this.receiver).l((Throwable) obj);
-        return etc.a;
+public final class h86 extends d86 {
+    public final /* synthetic */ n86 e;
+
+    public h86(n86 n86Var) {
+        this.e = n86Var;
+    }
+
+    @Override // d86
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // d86
+    public final void l(Throwable th) {
+        this.e.v();
+        throw null;
     }
 }

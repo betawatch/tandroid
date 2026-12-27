@@ -1,39 +1,32 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class v03 implements w03 {
-    public final ContentInfo a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v03 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
 
-    public v03(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
+    public /* synthetic */ v03(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
     }
 
-    @Override // w03
-    public final int a() {
-        return this.a.getFlags();
-    }
-
-    @Override // w03
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override // w03
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override // w03
-    public final int f() {
-        return this.a.getSource();
-    }
-
-    public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                break;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                    break;
+                }
+                break;
+        }
     }
 }

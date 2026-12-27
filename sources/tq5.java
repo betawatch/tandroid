@@ -1,37 +1,52 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class tq5 {
-    private static volatile Choreographer choreographer;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class tq5 extends s1b {
+    public final /* synthetic */ wq5 n2;
 
-    static {
-        Object tu9Var;
-        try {
-            tu9Var = new sq5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            tu9Var = new tu9(th);
-        }
-        if (tu9Var instanceof tu9) {
-            tu9Var = null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tq5(wq5 wq5Var, Context context, k1b k1bVar, wq5 wq5Var2, sq5 sq5Var, krd krdVar) {
+        super(context, 0L, k1bVar, 0, null, null, null, 8, 0, wq5Var2, sq5Var, 0, krdVar, null);
+        this.n2 = wq5Var;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT < 28) {
-            try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
-                return new Handler(looper);
-            }
-        }
-        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-        invoke.getClass();
-        return (Handler) invoke;
+    @Override // s1b
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override // s1b
+    public final String getStoriesHashtag() {
+        return this.n2.b;
+    }
+
+    @Override // s1b
+    public final String getStoriesHashtagUsername() {
+        return this.n2.c;
+    }
+
+    @Override // s1b
+    public final boolean w0() {
+        return true;
+    }
+
+    @Override // s1b
+    public final void P0(SparseArray sparseArray) {
+    }
+
+    @Override // s1b
+    public final void X0(boolean z) {
+    }
+
+    @Override // s1b
+    public final void Z0(float f) {
+    }
+
+    @Override // s1b
+    public final void r1(boolean z) {
     }
 }

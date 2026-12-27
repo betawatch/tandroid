@@ -1,34 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y41 b;
+import android.content.Context;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ i41(y41 y41Var, byte b) {
-        this.a = b;
-        this.b = y41Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class i41 extends FrameLayout {
+    public final /* synthetic */ j41 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i41(j41 j41Var, Context context) {
+        super(context);
+        this.a = j41Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y41 y41Var = this.b;
-        switch (b) {
-            case 0:
-                y41Var.onExitTransitionStart();
-                break;
-            case 1:
-                y41Var.onEnterTransitionStart();
-                break;
-            default:
-                try {
-                    y41Var.performHapticFeedback(3, 2);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
+    @Override // android.view.ViewGroup
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        j41 j41Var = this.a;
+        super.removeView(view);
+        try {
+            j41Var.dismiss();
+        } catch (Exception unused) {
         }
+        q51.h(j41Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        j41 j41Var = this.a;
+        WindowManager.LayoutParams layoutParams = j41Var.b;
+        if (layoutParams == null) {
+            return;
+        }
+        int i = layoutParams.flags;
+        if (z) {
+            layoutParams.flags = i & (-17);
+        } else {
+            layoutParams.flags = i | 16;
+        }
+        j41Var.getWindow().setAttributes(layoutParams);
     }
 }

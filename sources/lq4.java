@@ -1,47 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.io.Serializable;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class lq4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final byte d;
-    public final TLRPC.MessagesFilter e;
-    public TLObject f;
-    public jq4 g;
-    public boolean h;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public lq4(int i, int i2, String str) {
-        this.h = true;
-        this.a = i;
-        this.c = str;
-        this.e = null;
-        this.d = i2;
-    }
-
-    public final boolean a() {
-        byte b = this.d;
-        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
-    }
-
-    public final boolean b(lq4 lq4Var) {
-        if (this.d != lq4Var.d) {
-            return a() && lq4Var.a();
-        }
-        return true;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public lq4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
-        this.h = true;
-        this.a = i;
-        this.b = i2;
-        this.e = messagesFilter;
-        this.d = i3;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class lq4 implements Comparator, Serializable {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return Float.compare(((kq4) obj).c, ((kq4) obj2).c);
     }
 }

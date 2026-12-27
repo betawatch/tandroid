@@ -1,24 +1,60 @@
 // default package
 
-import android.util.Log;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class lrd {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
-                }
-                sb.append(str);
-            }
-            sb.append("] ");
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class lrd extends Drawable {
+    public final float[] b;
+    private Path a = new Path();
+    public boolean c = true;
+
+    public lrd(float f, float f2, float f3, float f4) {
+        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
+        float M = an.M(f);
+        float M2 = an.M(f2);
+        float M3 = an.M(f3);
+        float M4 = an.M(f4);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c) {
+            this.c = false;
+            this.a.reset();
+            RectF rectF = an.P;
+            rectF.set(getBounds());
+            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
         }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
-        }
+        canvas.drawPath(this.a, ord.z);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.c = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public lrd(float f, float f2) {
+        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
+        float M = an.M(f);
+        float M2 = an.M(f2);
     }
 }

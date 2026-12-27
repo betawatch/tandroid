@@ -1,37 +1,13 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_changeAuthorizationSettings;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class bra extends h01 {
-    public TLRPC.TL_authorization k1;
-    public SessionsActivity l1;
-    public yi9 m1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface bra {
+    Object c();
 
-    public final void A0() {
-        TLMethod_account_changeAuthorizationSettings tLMethod_account_changeAuthorizationSettings = new TLMethod_account_changeAuthorizationSettings();
-        TLRPC.TL_authorization tL_authorization = this.k1;
-        tLMethod_account_changeAuthorizationSettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
-        tLMethod_account_changeAuthorizationSettings.call_requests_disabled = tL_authorization.call_requests_disabled;
-        tLMethod_account_changeAuthorizationSettings.flags = 3;
-        tLMethod_account_changeAuthorizationSettings.hash = tL_authorization.hash;
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_changeAuthorizationSettings, new jj2((byte) 0));
-    }
+    void f(Object obj, yce yceVar);
 
-    @Override // h01, android.app.Dialog
-    public final void show() {
-        super.show();
-        this.m1.d();
-    }
-
-    public final void z0(String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        alertDialog$Builder.e(new CharSequence[]{uo6.M0(2131751690, null)}, new jj((Object) this, (Object) str, (byte) 11));
-        alertDialog$Builder.o();
-    }
+    Object g(FileInputStream fileInputStream);
 }

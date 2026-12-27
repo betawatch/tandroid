@@ -1,22 +1,11 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class aw1 extends mr0 {
-    public final /* synthetic */ ew1 f;
+public interface aw1 {
+    void l(boolean z, boolean z2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aw1(ew1 ew1Var, Context context, int i, z6c z6cVar) {
-        super(i, z6cVar, context);
-        this.f = ew1Var;
-    }
+    void m(String str);
 
-    @Override // mr0
-    public final int getSideMenuWidth() {
-        wx1 wx1Var = this.f.U;
-        int i = wx1.Xd;
-        return wx1Var.u7();
-    }
+    void n(int i);
 }

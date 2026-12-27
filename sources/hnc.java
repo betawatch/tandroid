@@ -1,117 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.util.Log;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class hnc extends FrameLayout implements w6c {
-    private Path a;
-    public final Paint b;
-    public Boolean c;
-    public final /* synthetic */ onc d;
+public final class hnc extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public int count;
+    private int flags;
+    public boolean inexact;
+    public ArrayList<TLRPC.Message> messages;
+    public int min_date;
+    public int min_msg_id;
+    public int offset_id_offset;
+    public ArrayList<s7c> periods;
+    public ArrayList<TLRPC.User> users;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hnc(onc oncVar, Context context) {
-        super(context);
-        this.d = oncVar;
-        this.a = new Path();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(d7c.u0(d7c.b5, oncVar.K0));
-        d7c.m(paint);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.searchResultsCalendar";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        onc oncVar = this.d;
-        float C0 = oncVar.C0(true);
-        float Y1 = cn.Y1(igf.a(C0 / cn.O(24.0f), 0.0f, 1.0f), 0, cn.M(12.0f));
-        oncVar.v1.setTranslationY(Math.max(cn.m, C0));
-        boolean z = C0 <= ((float) cn.m) / 2.0f;
-        Boolean bool = this.c;
-        if (bool == null || bool.booleanValue() != z) {
-            this.c = Boolean.valueOf(z);
-            cn.r3(oncVar.getWindow(), cn.B(z ? d7c.u0(d7c.b5, oncVar.K0) : d7c.s(d7c.u0(d7c.m8, oncVar.K0), 855638016)) > 0.721f);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inexact = TLObject.hasFlag(readInt32, 1);
+        this.count = inputSerializedData.readInt32(z);
+        this.min_date = inputSerializedData.readInt32(z);
+        this.min_msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.offset_id_offset = inputSerializedData.readInt32(z);
         }
-        oncVar.H.setTranslationY(Math.max(oncVar.H.getHeight() + cn.M(56.0f) + cn.m, C0) + getTranslationY() + ((-r1.getTop()) - oncVar.H.getHeight()));
-        this.a.rewind();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, C0, getWidth(), getHeight() + Y1);
-        this.a.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.drawPath(this.a, this.b);
-        super.dispatchDraw(canvas);
+        this.periods = Vector.deserialize(inputSerializedData, new fjc((byte) 16), z);
+        this.messages = Vector.deserialize(inputSerializedData, new ald((byte) 14), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        onc oncVar = this.d;
-        q5c q5cVar = oncVar.I1;
-        f5c f5cVar = oncVar.H1;
-        if (f5cVar != null && q5cVar != null) {
-            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 1) {
-                Log.d("TA2", "container dispatch act=" + motionEvent.getAction() + " inSel=" + f5cVar.w());
-            }
-            if (f5cVar.w() && q5cVar.onTouchEvent(motionEvent)) {
-                Log.d("TA2", "overlay consumed (handle)");
-                return true;
-            }
-            boolean b = q5cVar.b(motionEvent);
-            if (motionEvent.getAction() == 1) {
-                Log.d("TA2", "checkOnTap=" + b);
-            }
-            if (b) {
-                motionEvent.setAction(3);
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(343859772);
+        int flag = TLObject.setFlag(this.flags, 1, this.inexact);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt32(this.min_date);
+        outputSerializedData.writeInt32(this.min_msg_id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.offset_id_offset);
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(R.id.bulletin_delegate_tag, new f10((byte) 16));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(R.id.bulletin_delegate_tag, null);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        onc oncVar = this.d;
-        oncVar.H.setTranslationY(Math.max(oncVar.H.getHeight() + cn.M(56.0f) + cn.m, oncVar.C0(true)) + ((-r0.getTop()) - oncVar.H.getHeight()) + f);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        try {
-            this.b.setColor(d7c.u0(d7c.b5, this.d.K0));
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
+        Vector.serialize(outputSerializedData, this.periods);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

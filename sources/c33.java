@@ -1,29 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class c33 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
+public final /* synthetic */ class c33 implements jz4, s78 {
+    public final /* synthetic */ h33 a;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && c33.class == obj.getClass()) {
-            c33 c33Var = (c33) obj;
-            if (Objects.equals(this.a, c33Var.a) && Objects.equals(this.c, c33Var.c)) {
-                return true;
-            }
-        }
-        return false;
+    public /* synthetic */ c33(h33 h33Var) {
+        this.a = h33Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.c);
+    @Override // s78
+    public final w9f D1(View view, w9f w9fVar) {
+        WindowInsets g = w9fVar.g();
+        h33 h33Var = this.a;
+        h33Var.n0(g);
+        h33Var.S1.a(w9fVar.a.f(8).d > 0, true);
+        return w9f.b;
+    }
+
+    @Override // jz4
+    public final void a(int i) {
+        int min = Math.min(i, an.M(144.0f));
+        if (i > 0) {
+            min -= an.M(8.0f);
+        }
+        h33 h33Var = this.a;
+        if (h33Var.f2 != min) {
+            h33Var.f2 = min;
+            h33Var.R1.a(min);
+            h33Var.b2.postOnAnimation(new xc2(h33Var, (byte) 22));
+        }
     }
 }

@@ -1,37 +1,42 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class l7b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final /* synthetic */ m7b g;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class l7b extends o3 {
+    public static final /* synthetic */ zo4 f;
+    public static final /* synthetic */ zo4 h;
+    public float e;
 
-    public l7b(m7b m7bVar) {
-        this.g = m7bVar;
+    static {
+        cg4 cg4Var = new cg4(l7b.class, "SoundMediaHeaderBox.java");
+        f = cg4Var.e(cg4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
+        h = cg4Var.e(cg4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
     }
 
-    public final void a(long j, boolean z) {
-        m7b m7bVar = this.g;
-        RectF rectF = m7bVar.a;
-        jqd jqdVar = Utilities.c;
-        this.e = j + 2000 + jqdVar.nextInt(1000);
-        RectF rectF2 = z ? m7bVar.b : rectF;
-        float abs = Math.abs(((int) jqdVar.nextLong()) % rectF2.width()) + rectF2.left;
-        float abs2 = Math.abs(((int) jqdVar.nextLong()) % rectF2.height()) + rectF2.top;
-        this.a = abs;
-        this.b = abs2;
-        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        jqdVar.nextInt(50);
-        this.f = 0.0f;
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = ayg.e(byteBuffer);
+        ayg.f(byteBuffer);
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        dyg.c(byteBuffer, this.e);
+        dyg.d(0, byteBuffer);
+    }
+
+    public final String toString() {
+        t5f b = cg4.b(h, this, this);
+        lt9.a().getClass();
+        lt9.b(b);
+        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
+        xr1.q(cg4.b(f, this, this));
+        sb.append(this.e);
+        sb.append("]");
+        return sb.toString();
     }
 }

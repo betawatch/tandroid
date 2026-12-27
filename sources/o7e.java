@@ -1,43 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class o7e extends ryd {
-    public final transient Object[] e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o7e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jhe b;
+    public final /* synthetic */ String c;
 
-    public o7e(Object[] objArr) {
-        super((byte) 2);
-        this.e = objArr;
+    public /* synthetic */ o7e(jhe jheVar, String str, byte b) {
+        this.a = b;
+        this.b = jheVar;
+        this.c = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // ryd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        jhe jheVar = this.b;
+        switch (b) {
+            case 0:
+                jheVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                jheVar.a(null, str);
+                break;
+            case 2:
+                jheVar.a(null, str);
+                break;
+            default:
+                jheVar.a(null, str);
+                break;
         }
-        obj2 = null;
-        if (obj2 != null) {
-        }
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
     }
 }

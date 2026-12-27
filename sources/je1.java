@@ -1,127 +1,90 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Shader;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class je1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ re1 b;
+public final class je1 extends df7 {
+    public final /* synthetic */ byte c0;
+    public final /* synthetic */ KeyEvent.Callback d0;
 
-    public /* synthetic */ je1(re1 re1Var, byte b) {
-        this.a = b;
-        this.b = re1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ je1(KeyEvent.Callback callback, Context context, long j, e eVar, krd krdVar, byte b) {
+        super(context, j, 0L, eVar, krdVar);
+        this.c0 = b;
+        this.d0 = callback;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        re1 re1Var = this.b;
-        switch (b) {
+    @Override // df7
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.c0) {
             case 0:
-                re1Var.t();
-                break;
-            default:
-                boolean z = re1Var.p0;
-                FrameLayout frameLayout = re1Var.N;
-                oe1 oe1Var = re1Var.r;
-                le1 le1Var = re1Var.f;
-                if (re1Var.s0 != z) {
-                    re1Var.s0 = z;
-                    ValueAnimator valueAnimator = re1Var.t0;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        re1Var.t0 = null;
-                    }
-                    cxc cxcVar = re1Var.n0;
-                    if (cxcVar != null) {
-                        cxcVar.a(Boolean.valueOf(z));
-                    }
-                    re1Var.d(z);
-                    if (z) {
-                        ne1 ne1Var = re1Var.Q;
-                        if (ne1Var != null) {
-                            ne1Var.setVisibility(0);
-                        }
-                        oe1Var.setVisibility(0);
-                    } else {
-                        le1Var.getEditText().scrollBy(0, -le1Var.getEditText().getScrollY());
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(re1Var.r0, z ? 1.0f : 0.0f);
-                    re1Var.t0 = ofFloat;
-                    ofFloat.addUpdateListener(new f0(re1Var, (byte) 27));
-                    if (!z) {
-                        le1Var.getEditText().setAllowDrawCursor(false);
-                    }
-                    re1Var.t0.addListener(new a8((byte) 10, (Object) re1Var, z));
-                    ValueAnimator valueAnimator2 = re1Var.t0;
-                    if (z) {
-                        valueAnimator2.setInterpolator(kb.w);
-                        re1Var.t0.setDuration(250L);
-                    } else {
-                        valueAnimator2.setInterpolator(new kg4((byte) 1));
-                        re1Var.t0.setDuration(420L);
-                    }
-                    re1Var.t0.start();
-                    r04 editText = le1Var.getEditText();
-                    if (editText != null && editText.getLayout() != null) {
-                        ObjectAnimator objectAnimator = re1Var.j0;
-                        if (objectAnimator != null) {
-                            objectAnimator.cancel();
-                        }
-                        int scrollY = editText.getScrollY();
-                        le1Var.setSelection(z ? le1Var.a.length() : 0);
-                        le1Var.getEditText().setForceCursorEnd(false);
-                        ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", scrollY, z ? editText.getLayout().getLineTop(editText.getLineCount()) - ((editText.getHeight() - editText.getPaddingTop()) - editText.getPaddingBottom()) : 0);
-                        re1Var.j0 = ofInt;
-                        ofInt.setDuration(360L);
-                        re1Var.j0.setInterpolator(k93.h);
-                        re1Var.j0.start();
-                    }
-                    le1Var.setSuggestionsEnabled(z);
-                    if (!z) {
-                        le1Var.getEditText().j(false, true);
+                ne1 ne1Var = (ne1) this.d0;
+                Paint paint = ne1Var.e;
+                RectF rectF = ne1Var.C0;
+                rectF.set(rect);
+                boolean g = ne1Var.g();
+                to0 to0Var = ne1Var.a0;
+                if (!g) {
+                    Paint c = to0Var.c(1.0f);
+                    if (c != null) {
+                        canvas.drawRoundRect(rectF, f, f, c);
+                        paint.setAlpha(80);
+                        canvas.drawRoundRect(rectF, f, f, paint);
                         break;
-                    } else if (xwa.o() >= 1 && !ml6.f()) {
-                        Bitmap bitmap = re1Var.u0;
-                        if (bitmap == null) {
-                            bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);
-                            re1Var.u0 = bitmap;
-                        }
-                        re1Var.B0 = true;
-                        re1Var.i(bitmap);
-                        re1Var.B0 = false;
-                        Bitmap bitmap2 = re1Var.u0;
-                        if (bitmap2 != null && !bitmap2.isRecycled()) {
-                            Bitmap bitmap3 = re1Var.u0;
-                            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                            re1Var.v0 = new BitmapShader(bitmap3, tileMode, tileMode);
-                            Matrix matrix = re1Var.w0;
-                            if (matrix == null) {
-                                re1Var.w0 = new Matrix();
-                            } else {
-                                matrix.reset();
-                            }
-                            re1Var.v0.setLocalMatrix(re1Var.w0);
-                            if (re1Var.x0 == null) {
-                                Paint paint = new Paint(3);
-                                re1Var.x0 = paint;
-                                paint.setColor(-1);
-                            }
-                            re1Var.x0.setShader(re1Var.v0);
-                            break;
-                        } else {
-                            re1Var.u0 = null;
-                            break;
-                        }
+                    } else {
+                        paint.setAlpha(128);
+                        canvas.drawRoundRect(rectF, f, f, paint);
+                        break;
                     }
+                } else {
+                    ne1Var.h(to0Var, canvas, ne1Var.C0, f, false, -ne1Var.Q.getX(), -ne1Var.Q.getY(), false);
+                    break;
+                }
+            default:
+                super.f(canvas, rect, f);
+                break;
+        }
+    }
+
+    @Override // df7
+    public final boolean h() {
+        switch (this.c0) {
+            case 0:
+                return true;
+            default:
+                return super.h();
+        }
+    }
+
+    @Override // df7
+    public final void i() {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((t42) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // df7
+    public final void n(boolean z) {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((t42) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    break;
                 }
                 break;
         }

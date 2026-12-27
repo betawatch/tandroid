@@ -1,37 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class opf implements od9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dpc b;
+public abstract class opf {
+    public static final dy2 a = new dy2("NO_THREAD_ELEMENTS", (byte) 3);
+    public static final ir2 b = new ir2(6);
+    public static final ir2 c = new ir2(7);
+    public static final ir2 d = new ir2(8);
 
-    public /* synthetic */ opf(dpc dpcVar, byte b) {
-        this.a = b;
-        this.b = dpcVar;
+    public static final void a(c23 c23Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof bvd)) {
+                c23Var.fold(null, c).getClass();
+                zwd.f();
+                return;
+            }
+            y13[] y13VarArr = ((bvd) obj).b;
+            int length = y13VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            y13 y13Var = y13VarArr[length];
+            throw null;
+        }
     }
 
-    @Override // od9
-    public final Object get() {
-        byte b = this.a;
-        dpc dpcVar = this.b;
-        switch (b) {
-            case 0:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("json"), twf.y);
-            case 1:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("proto"), mqf.y);
-            case 2:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("json"), fo2.H);
-            case 3:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("proto"), h5g.H);
-            case 4:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("json"), jxe.y);
-            case 5:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("proto"), zt7.y);
-            case 6:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("json"), ntf.I);
-            default:
-                return dpcVar.a("FIREBASE_ML_SDK", new pa4("proto"), mqf.I);
+    public static final Object b(c23 c23Var) {
+        Object fold = c23Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(c23 c23Var, Object obj) {
+        if (obj == null) {
+            obj = b(c23Var);
         }
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return c23Var.fold(new bvd(((Number) obj).intValue(), c23Var), d);
+        }
+        zwd.f();
+        return null;
     }
 }

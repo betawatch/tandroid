@@ -1,28 +1,37 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ko5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ FrameLayout a;
-    public final /* synthetic */ mo5 b;
+public final /* synthetic */ class ko5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vo5 b;
 
-    public ko5(mo5 mo5Var, FrameLayout frameLayout) {
-        this.b = mo5Var;
-        this.a = frameLayout;
+    public /* synthetic */ ko5(vo5 vo5Var, byte b) {
+        this.a = b;
+        this.b = vo5Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        mo5 mo5Var = this.b;
-        rk1 rk1Var = mo5Var.D0;
-        if (rk1Var == null) {
-            rk1Var = (rk1) mo5Var.K0(mo5Var.d0);
-            mo5Var.D0 = rk1Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vo5 vo5Var = this.b;
+        switch (b) {
+            case 0:
+                vo5Var.finishFragment();
+                break;
+            case 1:
+                vo5Var.s0();
+                vo5Var.o0();
+                break;
+            case 2:
+                vo5Var.getClass();
+                vo5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                vo5Var.n.postOnAnimation(new ko5(vo5Var, (byte) 1));
+                break;
         }
-        rk1Var.f.setOnClickListener(new w75(this, (byte) 9));
     }
 }

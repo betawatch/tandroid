@@ -1,14 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class s1c {
-    public final y1c a;
-    public final a2c b;
-    public boolean c = true;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public s1c(y1c y1cVar, a2c a2cVar) {
-        this.a = y1cVar;
-        this.b = a2cVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public abstract class s1c extends TLObject {
+    public static s1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (s1c) TLObject.TLdeserialize("BusinessAwayMessageSchedule", i != -1007487743 ? i != -910564679 ? i != -867328308 ? null : new u1c() : new t1c() : new v1c(), inputSerializedData, i, z);
     }
 }

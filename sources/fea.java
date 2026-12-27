@@ -1,57 +1,41 @@
 // default package
 
-import android.app.Activity;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fea extends plb {
-    public final /* synthetic */ byte O;
-    public final /* synthetic */ lp3 P;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fea(lp3 lp3Var, Activity activity, nt4 nt4Var, byte b) {
-        super(activity, nt4Var, 1, null);
-        this.O = b;
-        this.P = lp3Var;
+public final class fea extends lh3 {
+    @Override // lh3, g5b
+    public final boolean r(pp9 pp9Var, ai9 ai9Var, int i, int i2, int i3, int i4) {
+        lea leaVar;
+        kea keaVar;
+        View view = pp9Var.a;
+        if ((view instanceof lea) && (keaVar = (leaVar = (lea) view).a) != null) {
+            keaVar.h = keaVar.M;
+            keaVar.f = keaVar.N;
+            keaVar.g = keaVar.O;
+            leaVar.b.f(true, 0.0f);
+            leaVar.invalidate();
+        }
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(pp9Var);
+        int i5 = i4 - translationY;
+        if (i3 - translationX != 0) {
+            view.setTranslationX(-r11);
+        } else if (i5 == 0) {
+            v(pp9Var);
+            return false;
+        }
+        if (i5 != 0) {
+            view.setTranslationY(-i5);
+        }
+        this.r.add(new kh3(pp9Var, translationX, translationY, i3, i4));
+        return true;
     }
 
-    @Override // plb, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.O;
-        lp3 lp3Var = this.P;
-        switch (b) {
-            case 0:
-                if (lp3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 1:
-                if (lp3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 2:
-                if (lp3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            default:
-                if (lp3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-        }
+    @Override // g5b
+    public final boolean t(pp9 pp9Var) {
+        return true;
     }
 }

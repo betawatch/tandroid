@@ -6,43 +6,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public class TL_stats {
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class BroadcastRevenueTransaction extends TLObject {
         public static BroadcastRevenueTransaction TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (BroadcastRevenueTransaction) TLObject.TLdeserialize(BroadcastRevenueTransaction.class, i != 1121127726 ? i != 1434332356 ? i != 1515784568 ? null : new TL_broadcastRevenueTransactionWithdrawal() : new TL_broadcastRevenueTransactionProceeds() : new TL_broadcastRevenueTransactionRefund(), inputSerializedData, i, z);
+            return (BroadcastRevenueTransaction) TLObject.TLdeserialize((Class<TLObject>) BroadcastRevenueTransaction.class, i != 1121127726 ? i != 1434332356 ? i != 1515784568 ? null : new TL_broadcastRevenueTransactionWithdrawal() : new TL_broadcastRevenueTransactionProceeds() : new TL_broadcastRevenueTransactionRefund(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static abstract class PostInteractionCounters extends TLObject {
-        public static PostInteractionCounters TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (PostInteractionCounters) TLObject.TLdeserialize(PostInteractionCounters.class, i != -1974989273 ? i != -419066241 ? null : new TL_postInteractionCountersMessage() : new TL_postInteractionCountersStory(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static abstract class PublicForward extends TLObject {
-        public static PublicForward TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (PublicForward) TLObject.TLdeserialize(PublicForward.class, i != -302797360 ? i != 32685898 ? null : new TL_publicForwardMessage() : new TL_stories.TL_publicForwardStory(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static abstract class StatsGraph extends TLObject {
         public float rate;
 
         public static StatsGraph TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (StatsGraph) TLObject.TLdeserialize(StatsGraph.class, i != -1901828938 ? i != -1092839390 ? i != 1244130093 ? null : new TL_statsGraphAsync() : new TL_statsGraphError() : new TL_statsGraph(), inputSerializedData, i, z);
+            return (StatsGraph) TLObject.TLdeserialize((Class<TLObject>) StatsGraph.class, i != -1901828938 ? i != -1092839390 ? i != 1244130093 ? null : new TL_statsGraphAsync() : new TL_statsGraphError() : new TL_statsGraph(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_broadcastRevenueStats extends TLObject {
         public static final int constructor = 1409802903;
         public TLRPC.BroadcastRevenueBalances balances;
@@ -51,7 +36,7 @@ public class TL_stats {
         public double usd_rate;
 
         public static TL_broadcastRevenueStats TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_broadcastRevenueStats) TLObject.TLdeserialize(TL_broadcastRevenueStats.class, 1409802903 != i ? null : new TL_broadcastRevenueStats(), inputSerializedData, i, z);
+            return (TL_broadcastRevenueStats) TLObject.TLdeserialize((Class<TL_broadcastRevenueStats>) TL_broadcastRevenueStats.class, 1409802903 != i ? null : new TL_broadcastRevenueStats(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -72,7 +57,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_broadcastRevenueTransactionProceeds extends BroadcastRevenueTransaction {
         public static final int constructor = 1434332356;
         public long amount;
@@ -95,7 +80,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_broadcastRevenueTransactionRefund extends BroadcastRevenueTransaction {
         public static final int constructor = 1121127726;
         public long amount;
@@ -118,7 +103,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_broadcastRevenueTransactionWithdrawal extends BroadcastRevenueTransaction {
         public static final int constructor = 1515784568;
         public long amount;
@@ -163,20 +148,20 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_broadcastRevenueTransactions extends TLObject {
         public static final int constructor = -2028632986;
         public int count;
         public ArrayList<BroadcastRevenueTransaction> transactions = new ArrayList<>();
 
         public static TL_broadcastRevenueTransactions TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_broadcastRevenueTransactions) TLObject.TLdeserialize(TL_broadcastRevenueTransactions.class, -2028632986 != i ? null : new TL_broadcastRevenueTransactions(), inputSerializedData, i, z);
+            return (TL_broadcastRevenueTransactions) TLObject.TLdeserialize((Class<TL_broadcastRevenueTransactions>) TL_broadcastRevenueTransactions.class, -2028632986 != i ? null : new TL_broadcastRevenueTransactions(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.transactions = Vector.deserialize(inputSerializedData, new r0c((byte) 28), z);
+            this.transactions = Vector.deserialize(inputSerializedData, new dld((byte) 17), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -187,13 +172,13 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_broadcastRevenueWithdrawalUrl extends TLObject {
         public static final int constructor = -328886473;
         public String url;
 
         public static TL_broadcastRevenueWithdrawalUrl TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_broadcastRevenueWithdrawalUrl) TLObject.TLdeserialize(TL_broadcastRevenueWithdrawalUrl.class, -328886473 != i ? null : new TL_broadcastRevenueWithdrawalUrl(), inputSerializedData, i, z);
+            return (TL_broadcastRevenueWithdrawalUrl) TLObject.TLdeserialize((Class<TL_broadcastRevenueWithdrawalUrl>) TL_broadcastRevenueWithdrawalUrl.class, -328886473 != i ? null : new TL_broadcastRevenueWithdrawalUrl(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -208,11 +193,11 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_broadcastStats extends TLObject {
         public static int constructor = 963421692;
-        public TL_statsPercentValue enabled_notifications;
-        public TL_statsAbsValueAndPrev followers;
+        public l9c enabled_notifications;
+        public j9c followers;
         public StatsGraph followers_graph;
         public StatsGraph growth_graph;
         public StatsGraph interactions_graph;
@@ -220,35 +205,37 @@ public class TL_stats {
         public StatsGraph languages_graph;
         public StatsGraph mute_graph;
         public StatsGraph new_followers_by_source_graph;
-        public TL_statsDateRangeDays period;
+        public k9c period;
         public StatsGraph reactions_by_emotion_graph;
-        public TL_statsAbsValueAndPrev reactions_per_post;
-        public TL_statsAbsValueAndPrev reactions_per_story;
-        public ArrayList<PostInteractionCounters> recent_posts_interactions = new ArrayList<>();
-        public TL_statsAbsValueAndPrev shares_per_post;
-        public TL_statsAbsValueAndPrev shares_per_story;
+        public j9c reactions_per_post;
+        public j9c reactions_per_story;
+        public ArrayList<a7c> recent_posts_interactions = new ArrayList<>();
+        public j9c shares_per_post;
+        public j9c shares_per_story;
         public StatsGraph story_interactions_graph;
         public StatsGraph story_reactions_by_emotion_graph;
         public StatsGraph top_hours_graph;
         public StatsGraph views_by_source_graph;
-        public TL_statsAbsValueAndPrev views_per_post;
-        public TL_statsAbsValueAndPrev views_per_story;
+        public j9c views_per_post;
+        public j9c views_per_story;
 
         public static TL_broadcastStats TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_broadcastStats) TLObject.TLdeserialize(TL_broadcastStats.class, constructor != i ? null : new TL_broadcastStats(), inputSerializedData, i, z);
+            return (TL_broadcastStats) TLObject.TLdeserialize((Class<TL_broadcastStats>) TL_broadcastStats.class, constructor != i ? null : new TL_broadcastStats(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.period = TL_statsDateRangeDays.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.followers = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.views_per_post = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.shares_per_post = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.reactions_per_post = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.views_per_story = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.shares_per_story = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.reactions_per_story = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.enabled_notifications = TL_statsPercentValue.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.period = (k9c) TLObject.TLdeserialize("statsDateRangeDays", -1237848657 != readInt32 ? null : new k9c(), inputSerializedData, readInt32, z);
+            this.followers = j9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.views_per_post = j9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.shares_per_post = j9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.reactions_per_post = j9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.views_per_story = j9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.shares_per_story = j9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.reactions_per_story = j9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            int readInt322 = inputSerializedData.readInt32(z);
+            this.enabled_notifications = (l9c) TLObject.TLdeserialize("statsPercentValue", -875679776 == readInt322 ? new l9c() : null, inputSerializedData, readInt322, z);
             this.growth_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.followers_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.mute_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -261,7 +248,7 @@ public class TL_stats {
             this.reactions_by_emotion_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.story_interactions_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.story_reactions_by_emotion_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.recent_posts_interactions = Vector.deserialize(inputSerializedData, new r0c((byte) 29), z);
+            this.recent_posts_interactions = Vector.deserialize(inputSerializedData, new dld((byte) 18), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -292,83 +279,14 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_megagroupStats extends TLObject {
-        public static final int constructor = -276825834;
-        public StatsGraph actions_graph;
-        public StatsGraph growth_graph;
-        public StatsGraph languages_graph;
-        public TL_statsAbsValueAndPrev members;
-        public StatsGraph members_graph;
-        public TL_statsAbsValueAndPrev messages;
-        public StatsGraph messages_graph;
-        public StatsGraph new_members_by_source_graph;
-        public TL_statsDateRangeDays period;
-        public TL_statsAbsValueAndPrev posters;
-        public StatsGraph top_hours_graph;
-        public TL_statsAbsValueAndPrev viewers;
-        public StatsGraph weekdays_graph;
-        public ArrayList<TL_statsGroupTopPoster> top_posters = new ArrayList<>();
-        public ArrayList<TL_statsGroupTopAdmin> top_admins = new ArrayList<>();
-        public ArrayList<TL_statsGroupTopInviter> top_inviters = new ArrayList<>();
-        public ArrayList<TLRPC.User> users = new ArrayList<>();
-
-        public static TL_megagroupStats TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_megagroupStats) TLObject.TLdeserialize(TL_megagroupStats.class, -276825834 != i ? null : new TL_megagroupStats(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.period = TL_statsDateRangeDays.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.members = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.messages = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.viewers = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.posters = TL_statsAbsValueAndPrev.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.growth_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.members_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.new_members_by_source_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.languages_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.messages_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.actions_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.top_hours_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.weekdays_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.top_posters = Vector.deserialize(inputSerializedData, new s0c((byte) 0), z);
-            this.top_admins = Vector.deserialize(inputSerializedData, new s0c((byte) 1), z);
-            this.top_inviters = Vector.deserialize(inputSerializedData, new s0c((byte) 2), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.period.serializeToStream(outputSerializedData);
-            this.members.serializeToStream(outputSerializedData);
-            this.messages.serializeToStream(outputSerializedData);
-            this.viewers.serializeToStream(outputSerializedData);
-            this.posters.serializeToStream(outputSerializedData);
-            this.growth_graph.serializeToStream(outputSerializedData);
-            this.members_graph.serializeToStream(outputSerializedData);
-            this.new_members_by_source_graph.serializeToStream(outputSerializedData);
-            this.languages_graph.serializeToStream(outputSerializedData);
-            this.messages_graph.serializeToStream(outputSerializedData);
-            this.actions_graph.serializeToStream(outputSerializedData);
-            this.top_hours_graph.serializeToStream(outputSerializedData);
-            this.weekdays_graph.serializeToStream(outputSerializedData);
-            Vector.serialize(outputSerializedData, this.top_posters);
-            Vector.serialize(outputSerializedData, this.top_admins);
-            Vector.serialize(outputSerializedData, this.top_inviters);
-            Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_messageStats extends TLObject {
         public static final int constructor = 2145983508;
         public StatsGraph reactions_by_emotion_graph;
         public StatsGraph views_graph;
 
         public static TL_messageStats TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_messageStats) TLObject.TLdeserialize(TL_messageStats.class, 2145983508 != i ? null : new TL_messageStats(), inputSerializedData, i, z);
+            return (TL_messageStats) TLObject.TLdeserialize((Class<TL_messageStats>) TL_messageStats.class, 2145983508 != i ? null : new TL_messageStats(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -385,174 +303,17 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_postInteractionCountersMessage extends PostInteractionCounters {
-        public static final int constructor = -419066241;
-        public int forwards;
-        public int msg_id;
-        public int reactions;
-        public int views;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.msg_id = inputSerializedData.readInt32(z);
-            this.views = inputSerializedData.readInt32(z);
-            this.forwards = inputSerializedData.readInt32(z);
-            this.reactions = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt32(this.views);
-            outputSerializedData.writeInt32(this.forwards);
-            outputSerializedData.writeInt32(this.reactions);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_postInteractionCountersStory extends PostInteractionCounters {
-        public static final int constructor = -1974989273;
-        public int forwards;
-        public int reactions;
-        public int story_id;
-        public int views;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.story_id = inputSerializedData.readInt32(z);
-            this.views = inputSerializedData.readInt32(z);
-            this.forwards = inputSerializedData.readInt32(z);
-            this.reactions = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.story_id);
-            outputSerializedData.writeInt32(this.views);
-            outputSerializedData.writeInt32(this.forwards);
-            outputSerializedData.writeInt32(this.reactions);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_publicForwardMessage extends PublicForward {
-        public static final int constructor = 32685898;
-        public TLRPC.Message message;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.message.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_publicForwards extends TLObject {
-        public static final int constructor = -1828487648;
-        public int count;
-        public int flags;
-        public String next_offset;
-        public ArrayList<PublicForward> forwards = new ArrayList<>();
-        public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-        public ArrayList<TLRPC.User> users = new ArrayList<>();
-
-        public static TL_publicForwards TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_publicForwards) TLObject.TLdeserialize(TL_publicForwards.class, -1828487648 != i ? null : new TL_publicForwards(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.flags = inputSerializedData.readInt32(z);
-            this.count = inputSerializedData.readInt32(z);
-            this.forwards = Vector.deserialize(inputSerializedData, new s0c((byte) 3), z);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.next_offset = inputSerializedData.readString(z);
-            }
-            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeInt32(this.count);
-            Vector.serialize(outputSerializedData, this.forwards);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.next_offset);
-            }
-            Vector.serialize(outputSerializedData, this.chats);
-            Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_statsAbsValueAndPrev extends TLObject {
-        public static final int constructor = -884757282;
-        public double current;
-        public double previous;
-
-        public static TL_statsAbsValueAndPrev TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_statsAbsValueAndPrev) TLObject.TLdeserialize(TL_statsAbsValueAndPrev.class, -884757282 != i ? null : new TL_statsAbsValueAndPrev(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.current = inputSerializedData.readDouble(z);
-            this.previous = inputSerializedData.readDouble(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeDouble(this.current);
-            outputSerializedData.writeDouble(this.previous);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_statsDateRangeDays extends TLObject {
-        public static final int constructor = -1237848657;
-        public int max_date;
-        public int min_date;
-
-        public static TL_statsDateRangeDays TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_statsDateRangeDays) TLObject.TLdeserialize(TL_statsDateRangeDays.class, -1237848657 != i ? null : new TL_statsDateRangeDays(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.min_date = inputSerializedData.readInt32(z);
-            this.max_date = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.min_date);
-            outputSerializedData.writeInt32(this.max_date);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_statsGraph extends StatsGraph {
         public static final int constructor = -1901828938;
         public int flags;
-        public TLRPC.TL_dataJSON json;
+        public l2c json;
         public String zoom_token;
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.json = TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.json = l2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.zoom_token = inputSerializedData.readString(z);
             }
@@ -569,7 +330,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_statsGraphAsync extends StatsGraph {
         public static final int constructor = 1244130093;
         public String token;
@@ -586,7 +347,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_statsGraphError extends StatsGraph {
         public static final int constructor = -1092839390;
         public String error;
@@ -603,7 +364,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_statsGroupTopAdmin extends TLObject {
         public static final int constructor = -682079097;
         public int banned;
@@ -612,7 +373,7 @@ public class TL_stats {
         public long user_id;
 
         public static TL_statsGroupTopAdmin TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_statsGroupTopAdmin) TLObject.TLdeserialize(TL_statsGroupTopAdmin.class, -682079097 != i ? null : new TL_statsGroupTopAdmin(), inputSerializedData, i, z);
+            return (TL_statsGroupTopAdmin) TLObject.TLdeserialize((Class<TL_statsGroupTopAdmin>) TL_statsGroupTopAdmin.class, -682079097 != i ? null : new TL_statsGroupTopAdmin(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -633,14 +394,14 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_statsGroupTopInviter extends TLObject {
         public static final int constructor = 1398765469;
         public int invitations;
         public long user_id;
 
         public static TL_statsGroupTopInviter TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_statsGroupTopInviter) TLObject.TLdeserialize(TL_statsGroupTopInviter.class, 1398765469 != i ? null : new TL_statsGroupTopInviter(), inputSerializedData, i, z);
+            return (TL_statsGroupTopInviter) TLObject.TLdeserialize((Class<TL_statsGroupTopInviter>) TL_statsGroupTopInviter.class, 1398765469 != i ? null : new TL_statsGroupTopInviter(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -657,7 +418,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
     public static class TL_statsGroupTopPoster extends TLObject {
         public static final int constructor = -1660637285;
         public int avg_chars;
@@ -665,7 +426,7 @@ public class TL_stats {
         public long user_id;
 
         public static TL_statsGroupTopPoster TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_statsGroupTopPoster) TLObject.TLdeserialize(TL_statsGroupTopPoster.class, -1660637285 != i ? null : new TL_statsGroupTopPoster(), inputSerializedData, i, z);
+            return (TL_statsGroupTopPoster) TLObject.TLdeserialize((Class<TL_statsGroupTopPoster>) TL_statsGroupTopPoster.class, -1660637285 != i ? null : new TL_statsGroupTopPoster(), inputSerializedData, i, z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -681,51 +442,6 @@ public class TL_stats {
             outputSerializedData.writeInt64(this.user_id);
             outputSerializedData.writeInt32(this.messages);
             outputSerializedData.writeInt32(this.avg_chars);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_statsPercentValue extends TLObject {
-        public static final int constructor = -875679776;
-        public double part;
-        public double total;
-
-        public static TL_statsPercentValue TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_statsPercentValue) TLObject.TLdeserialize(TL_statsPercentValue.class, -875679776 != i ? null : new TL_statsPercentValue(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.part = inputSerializedData.readDouble(z);
-            this.total = inputSerializedData.readDouble(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeDouble(this.part);
-            outputSerializedData.writeDouble(this.total);
-        }
-    }
-
-    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-    public static class TL_statsPollStats extends TLObject {
-        public static int constructor = 697941741;
-        public StatsGraph votes_graph;
-
-        public static TL_statsPollStats TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (TL_statsPollStats) TLObject.TLdeserialize(TL_statsPollStats.class, i != constructor ? null : new TL_statsPollStats(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.votes_graph = StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.votes_graph.serializeToStream(outputSerializedData);
         }
     }
 }

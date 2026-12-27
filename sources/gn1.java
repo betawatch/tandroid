@@ -1,49 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gn1 extends fn1 {
-    public final /* synthetic */ byte a;
-    public final char b;
+public final class gn1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
 
-    public /* synthetic */ gn1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+    public gn1(char c, char c2) {
+        this.a = c2;
+        boolean z = i46.d(c, c2) <= 0;
+        this.b = z;
+        this.c = z ? c : c2;
     }
 
-    @Override // jn1
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                }
-                break;
-            default:
-                if (c != this.b) {
-                }
-                break;
-        }
-        return false;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b;
     }
 
-    @Override // fn1, jn1
-    public final jn1 c() {
-        switch (this.a) {
-            case 0:
-                return new gn1(this.b, (byte) 1);
-            default:
-                return new gn1(this.b, (byte) 0);
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.c;
+        if (i != this.a) {
+            this.c = i + 1;
+        } else {
+            if (!this.b) {
+                ye5.p();
+                return null;
+            }
+            this.b = false;
         }
+        return Character.valueOf((char) i);
     }
 
-    public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + jn1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + jn1.d(c) + "')";
-        }
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

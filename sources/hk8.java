@@ -1,37 +1,33 @@
 // default package
 
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hk8 implements NativeLifecycleLock.NativeRunnable {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hk8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ SdpObserver c;
-    public final /* synthetic */ MediaConstraints d;
+    public final /* synthetic */ rk8 b;
 
-    public /* synthetic */ hk8(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public /* synthetic */ hk8(rk8 rk8Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.b = rk8Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
+        rk8 rk8Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                if (rk8Var.K) {
+                    rk8Var.b.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                rk8Var.h();
                 break;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                int i = rk8.u0;
+                rk8Var.h();
                 break;
         }
     }

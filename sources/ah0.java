@@ -1,127 +1,150 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ah0 extends Drawable implements Drawable.Callback {
-    public static int[] s;
-    public final Context a;
-    public final jp b;
-    public Drawable c;
-    public Drawable d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+public final class ah0 extends LinearLayout implements a38 {
+    public final int a;
+    public final krd b;
+    public final TextView c;
+    public final pj6 d;
+    public il e;
+    public final hr2[] f;
+    public boolean h;
+    public boolean n;
 
-    public ah0(Context context) {
-        this.a = context;
-        jp jpVar = new jp(false, false, false);
-        this.b = jpVar;
-        jpVar.x(cn.r1("fonts/rcondensedbold.ttf"));
-        jpVar.n(0.2f, 160L, k93.h);
-        jpVar.w(cn.M(10.0f));
-        jpVar.b = 17;
-        jpVar.setCallback(this);
-        jpVar.U = true;
-        if (s != null) {
+    public ah0(Context context, int i, il ilVar, krd krdVar) {
+        super(context);
+        this.f = new hr2[1];
+        this.a = i;
+        this.b = krdVar;
+        this.e = ilVar;
+        setOrientation(1);
+        setPadding(an.M(18.0f), an.M(9.0f), an.M(18.0f), an.M(9.0f));
+        int M = an.M(24.0f);
+        int i2 = ord.oj;
+        Drawable Z = ord.Z(M, ord.u0(i2, krdVar));
+        msd M2 = qsd.M(i2);
+        setBackground(Z);
+        qsd.j(this, Z, M2, null, krdVar);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        qsd.X(textView, ord.qj, krdVar);
+        textView.setGravity(17);
+        addView(textView, tzg.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
+        pj6 pj6Var = new pj6(context, krdVar);
+        this.d = pj6Var;
+        pj6Var.setTextSize(1, 12.0f);
+        pj6Var.setText(an.J2(an.S2(qo6.M0(2131749993, null), -1, 0, new zg0(context, krdVar, (byte) 0), null), true, an.M(2.6666667f), an.M(1.0f)));
+        pj6Var.setGravity(17);
+        addView(pj6Var, tzg.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
+        b();
+    }
+
+    public final void a() {
+        this.h = true;
+        this.e = il.b;
+        setPadding(an.M(14.0f), an.M(7.0f), an.M(12.0f), an.M(7.0f));
+        int M = an.M(18.0f);
+        int i = ord.b5;
+        krd krdVar = this.b;
+        ShapeDrawable Z = ord.Z(M, ord.u0(i, krdVar));
+        msd M2 = qsd.M(i);
+        setBackground(Z);
+        qsd.j(this, Z, M2, null, krdVar);
+        setElevation(an.M(2.0f));
+        int i2 = ord.A6;
+        TextView textView = this.c;
+        qsd.X(textView, i2, krdVar);
+        textView.setTextSize(1, 14.0f);
+        this.d.setVisibility(8);
+        int i3 = this.a;
+        if (c.F(i3).C() == 0) {
+            c.F(i3).O();
+        }
+        b();
+    }
+
+    public final void b() {
+        il ilVar = il.b;
+        hl j = (this.h || (this.n && this.e == ilVar)) ? hl.j(c.F(this.a).C(), ilVar) : sgb.u(this.a, this.e).p();
+        if (this.h) {
+            this.c.setText(an.J2(wib.j1(true, qo6.a0(null, null, 2131749471, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, an.M(2.0f), an.M(0.5f)));
             return;
         }
-        s = new int[]{R.drawable.profile_level1_inner, R.drawable.profile_level1_outer, R.drawable.profile_level2_inner, R.drawable.profile_level2_outer, R.drawable.profile_level3_inner, R.drawable.profile_level3_outer, R.drawable.profile_level4_inner, R.drawable.profile_level4_outer, R.drawable.profile_level5_inner, R.drawable.profile_level5_outer, R.drawable.profile_level6_inner, R.drawable.profile_level6_outer, R.drawable.profile_level7_inner, R.drawable.profile_level7_outer, R.drawable.profile_level8_inner, R.drawable.profile_level8_outer, R.drawable.profile_level9_inner, R.drawable.profile_level9_outer, R.drawable.profile_level10_inner, R.drawable.profile_level10_outer, R.drawable.profile_level20_inner, R.drawable.profile_level20_outer, R.drawable.profile_level30_inner, R.drawable.profile_level30_outer, R.drawable.profile_level40_inner, R.drawable.profile_level40_outer, R.drawable.profile_level50_inner, R.drawable.profile_level50_outer, R.drawable.profile_level60_inner, R.drawable.profile_level60_outer, R.drawable.profile_level70_inner, R.drawable.profile_level70_outer, R.drawable.profile_level80_inner, R.drawable.profile_level80_outer, R.drawable.profile_level90_inner, R.drawable.profile_level90_outer, R.drawable.profile_level_minus_inner, R.drawable.profile_level_minus_outer};
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.d;
-        if (drawable == null || this.c == null) {
+        il ilVar2 = this.e;
+        if (ilVar2 == il.a) {
+            this.c.setText(wib.j1(false, qo6.a0(null, null, 2131749994, qo6.E(j.a(), ',')), 0.6f, null));
+            pj6 pj6Var = this.d;
+            int i = ord.pj;
+            qsd.X(pj6Var, i, this.b);
+            qsd.G(this.d, i, this.b);
+            this.d.setText(an.J2(an.S2(qo6.M0(2131749993, null), -1, 0, new f00(this, (byte) 12), null), true, an.M(2.6666667f), an.M(1.0f)));
             return;
         }
-        drawable.draw(canvas);
-        this.c.draw(canvas);
-        canvas.save();
-        canvas.translate(getBounds().exactCenterX(), getBounds().exactCenterY());
-        this.b.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        Drawable drawable = this.c;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-        }
-        Drawable drawable2 = this.d;
-        if (drawable2 != null) {
-            drawable2.setBounds(getBounds());
+        if (ilVar2 == ilVar) {
+            this.c.setText(wib.j1(true, an.X2(qo6.a0(null, null, 2131749992, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
+            this.f[0].a(ord.pj);
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            vk0.h();
+            sb.append(vk0.f("USD", 2, (long) (j.c() * kq7.w1(this.a).r4.k.i * 100.0d), false));
+            pj6 pj6Var2 = this.d;
+            int i2 = ord.qj;
+            int i3 = ord.oj;
+            psd psdVar = qsd.a;
+            qsd.m(pj6Var2, i2, i3, 3, 0.33f, this.b);
+            qsd.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
+            this.d.setText(sb);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        int p = mr2.p(this.e, i);
-        if (this.e != p) {
-            this.e = p;
-            Drawable drawable = this.c;
-            if (drawable != null) {
-                drawable.setColorFilter(p, PorterDuff.Mode.MULTIPLY);
-                invalidateSelf();
+    @Override // a38
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != e38.E3) {
+            if (i != e38.i4) {
+                return;
+            }
+            if (!this.h && !this.n) {
+                return;
             }
         }
-        int p2 = mr2.p(this.f, i);
-        if (this.f != p2) {
-            this.f = p2;
-            if (this.c != null) {
-                this.d.setColorFilter(p2, PorterDuff.Mode.MULTIPLY);
-                invalidateSelf();
-            }
-        }
-        int p3 = mr2.p(this.h, i);
-        if (this.h != p3) {
-            this.h = p3;
-            this.b.v(p3, false);
-            invalidateSelf();
-        }
+        b();
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return isEnabled() && super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b();
+        int i = this.a;
+        e38.f(i).b(this, e38.E3);
+        e38.f(i).b(this, e38.I3);
+        e38.f(i).b(this, e38.i4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        e38.f(i).n(this, e38.E3);
+        e38.f(i).n(this, e38.I3);
+        e38.f(i).n(this, e38.i4);
+    }
+
+    public ah0(int i, krd krdVar, Context context) {
+        this(context, i, il.a, krdVar);
     }
 }

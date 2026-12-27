@@ -1,53 +1,118 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class a99 implements ab5, ja5 {
-    public final jo0 a;
+public final class a99 extends wua {
+    public final /* synthetic */ b99 h;
 
-    public a99(jo0 jo0Var) {
-        this.a = jo0Var;
-    }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a99(b99 b99Var, Context context, krd krdVar) {
+        super(context);
+        this.h = b99Var;
+        this.f = mfe.w0;
+        final byte b = 1;
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        sw2.t(textView, 1, 15.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((qo6.a0 ? 5 : 3) | 16);
+        qsd.X(textView, ord.F6, krdVar);
+        addView(textView, tzg.t(-1, -2, (qo6.a0 ? 5 : 3) | 48, 21, 15, 21, 0));
+        pj6 pj6Var = new pj6(context, krdVar);
+        this.b = pj6Var;
+        qsd.X(pj6Var, ord.A6, krdVar);
+        pj6Var.setTextSize(1, 14.0f);
+        qsd.G(pj6Var, ord.D6, krdVar);
+        qsd.C(pj6Var, ord.E6, krdVar);
+        final byte b2 = 0;
+        pj6Var.setMovementMethod(new wm((byte) 0));
+        pj6Var.setGravity(qo6.a0 ? 5 : 3);
+        addView(pj6Var, tzg.t(-2, -2, qo6.a0 ? 5 : 3, 21, 14, 21, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        addView(linearLayout, tzg.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
+        int i = 0;
+        while (i < 2) {
+            TextView textView2 = new TextView(context);
+            textView2.setBackground(grd.f(ord.xi, 8.0f));
+            m6h.b(textView2, 0.02f, 1.5f);
+            textView2.setLines(1);
+            textView2.setSingleLine(true);
+            textView2.setGravity(1);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setGravity(17);
+            kl4.w(textView2, ord.Bi, krdVar, 1, 14.0f);
+            linearLayout.addView(textView2, tzg.m(0.5f, 0, 44, i == 0 ? 0 : 4, i == 0 ? 4 : 0, 0));
+            if (i == 0) {
+                this.c = textView2;
+                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: vua
+                    public final /* synthetic */ a99 b;
 
-    @Override // ja5
-    public final int a() {
-        return ((ja5) b()).a();
-    }
+                    {
+                        this.b = this;
+                    }
 
-    public final ab5 b() {
-        za5 f = ia5.f();
-        boolean z = f.a;
-        jo0 jo0Var = this.a;
-        return !z ? jo0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? jo0Var.b : jo0Var.a;
-    }
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b2;
+                        a99 a99Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                an.h3(new xr7(a99Var, a99Var.e, (byte) 12));
+                                break;
+                            default:
+                                int i2 = a99Var.e;
+                                ProfileActivity profileActivity = a99Var.h.e;
+                                if (i2 != 0) {
+                                    profileActivity.presentFragment(new ybe(8, null));
+                                    break;
+                                } else {
+                                    profileActivity.presentFragment(new x8(3));
+                                    break;
+                                }
+                        }
+                    }
+                });
+            } else {
+                this.d = textView2;
+                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: vua
+                    public final /* synthetic */ a99 b;
 
-    @Override // ja5
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((ja5) b()).d(f, f2, i, canvas, rectF);
-    }
+                    {
+                        this.b = this;
+                    }
 
-    @Override // ja5
-    public final int e() {
-        return ((ja5) b()).e();
-    }
-
-    @Override // ja5
-    public final int g() {
-        return ((ja5) b()).g();
-    }
-
-    @Override // ab5
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().h(f, f2, f3, f4, canvas);
-    }
-
-    @Override // ja5
-    public final boolean i() {
-        ab5 b = b();
-        return (b instanceof ja5) && ((ja5) b).i();
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b;
+                        a99 a99Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                an.h3(new xr7(a99Var, a99Var.e, (byte) 12));
+                                break;
+                            default:
+                                int i2 = a99Var.e;
+                                ProfileActivity profileActivity = a99Var.h.e;
+                                if (i2 != 0) {
+                                    profileActivity.presentFragment(new ybe(8, null));
+                                    break;
+                                } else {
+                                    profileActivity.presentFragment(new x8(3));
+                                    break;
+                                }
+                        }
+                    }
+                });
+            }
+            i++;
+        }
     }
 }

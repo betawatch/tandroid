@@ -1,185 +1,47 @@
 // default package
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
+import android.os.Build;
+import android.util.Log;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zf7 extends zq implements Menu {
-    public final bf7 c;
+public final class zf7 extends sk6 implements kf7 {
+    public static final Method X;
+    public g4a W;
 
-    public zf7(Context context, bf7 bf7Var) {
-        super(context);
-        if (bf7Var != null) {
-            this.c = bf7Var;
-        } else {
-            to6.k("Wrapped Object can not be null.");
-            throw null;
-        }
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(CharSequence charSequence) {
-        return f(this.c.a(0, 0, 0, charSequence));
-    }
-
-    @Override // android.view.Menu
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        MenuItem[] menuItemArr2 = menuItemArr != null ? new MenuItem[menuItemArr.length] : null;
-        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr2);
-        if (menuItemArr2 != null) {
-            int length = menuItemArr2.length;
-            for (int i5 = 0; i5 < length; i5++) {
-                menuItemArr[i5] = f(menuItemArr2[i5]);
+    static {
+        try {
+            if (Build.VERSION.SDK_INT <= 28) {
+                X = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
             }
+        } catch (NoSuchMethodException unused) {
+            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
         }
-        return addIntentOptions;
     }
 
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return this.c.addSubMenu(0, 0, 0, charSequence);
-    }
-
-    @Override // android.view.Menu
-    public final void clear() {
-        f4b f4bVar = (f4b) this.b;
-        if (f4bVar != null) {
-            f4bVar.clear();
+    @Override // kf7
+    public final void j(hf7 hf7Var, lf7 lf7Var) {
+        g4a g4aVar = this.W;
+        if (g4aVar != null) {
+            g4aVar.j(hf7Var, lf7Var);
         }
-        this.c.clear();
     }
 
-    @Override // android.view.Menu
-    public final void close() {
-        this.c.close();
+    @Override // sk6
+    public final ly3 p(Context context, boolean z) {
+        yf7 yf7Var = new yf7(context, z);
+        yf7Var.setHoverListener(this);
+        return yf7Var;
     }
 
-    @Override // android.view.Menu
-    public final MenuItem findItem(int i) {
-        return f(this.c.findItem(i));
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem getItem(int i) {
-        return f(this.c.getItem(i));
-    }
-
-    @Override // android.view.Menu
-    public final boolean hasVisibleItems() {
-        return this.c.hasVisibleItems();
-    }
-
-    @Override // android.view.Menu
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return this.c.isShortcutKey(i, keyEvent);
-    }
-
-    @Override // android.view.Menu
-    public final boolean performIdentifierAction(int i, int i2) {
-        return this.c.performIdentifierAction(i, i2);
-    }
-
-    @Override // android.view.Menu
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        return this.c.performShortcut(i, keyEvent, i2);
-    }
-
-    @Override // android.view.Menu
-    public final void removeGroup(int i) {
-        if (((f4b) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                f4b f4bVar = (f4b) this.b;
-                if (i2 >= f4bVar.c) {
-                    break;
-                }
-                if (((wyb) f4bVar.f(i2)).getGroupId() == i) {
-                    ((f4b) this.b).g(i2);
-                    i2--;
-                }
-                i2++;
-            }
+    @Override // kf7
+    public final void t(hf7 hf7Var, lf7 lf7Var) {
+        g4a g4aVar = this.W;
+        if (g4aVar != null) {
+            g4aVar.t(hf7Var, lf7Var);
         }
-        this.c.removeGroup(i);
-    }
-
-    @Override // android.view.Menu
-    public final void removeItem(int i) {
-        if (((f4b) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                f4b f4bVar = (f4b) this.b;
-                if (i2 >= f4bVar.c) {
-                    break;
-                }
-                if (((wyb) f4bVar.f(i2)).getItemId() == i) {
-                    ((f4b) this.b).g(i2);
-                    break;
-                }
-                i2++;
-            }
-        }
-        this.c.removeItem(i);
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-        this.c.setGroupCheckable(i, z, z2);
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupEnabled(int i, boolean z) {
-        this.c.setGroupEnabled(i, z);
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupVisible(int i, boolean z) {
-        this.c.setGroupVisible(i, z);
-    }
-
-    @Override // android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.c.setQwertyMode(z);
-    }
-
-    @Override // android.view.Menu
-    public final int size() {
-        return this.c.f.size();
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i) {
-        return this.c.addSubMenu(i);
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        return this.c.addSubMenu(i, i2, i3, charSequence);
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return this.c.addSubMenu(i, i2, i3, i4);
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i) {
-        return f(this.c.add(i));
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        return f(this.c.a(i, i2, i3, charSequence));
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        return f(this.c.add(i, i2, i3, i4));
     }
 }

@@ -5,30 +5,30 @@ import android.util.Log;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public class GcmPushListenerService extends FirebaseMessagingService {
     public static final /* synthetic */ int n = 0;
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
-    public final void c(mq9 mq9Var) {
+    public final void c(gr9 gr9Var) {
         long parseLong;
-        Bundle bundle = mq9Var.a;
+        Bundle bundle = gr9Var.a;
         String string = bundle.getString("from");
-        if (mq9Var.b == null) {
-            ru ruVar = new ru(0);
+        if (gr9Var.b == null) {
+            pu puVar = new pu(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
                 if (obj instanceof String) {
                     String str2 = (String) obj;
                     if (!str.startsWith("google.") && !str.startsWith("gcm.") && !str.equals("from") && !str.equals("message_type") && !str.equals("collapse_key")) {
-                        ruVar.put(str, str2);
+                        puVar.put(str, str2);
                     }
                 }
             }
-            mq9Var.b = ruVar;
+            gr9Var.b = puVar;
         }
-        HashMap hashMap = new HashMap(mq9Var.b);
+        HashMap hashMap = new HashMap(gr9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();
@@ -42,14 +42,14 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             }
             parseLong = 0;
         }
-        if (e41.a) {
-            rk4.b("FCM received data: " + hashMap + " from: " + string);
+        if (a41.a) {
+            mk4.b("FCM received data: " + hashMap + " from: " + string);
         }
         PushListenerController.processRemoteMessage(2, (String) hashMap.get("p"), parseLong);
     }
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
     public final void d(String str) {
-        cn.g3(new nz2(str, (byte) 5));
+        an.h3(new hz2(str, (byte) 5));
     }
 }

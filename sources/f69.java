@@ -1,121 +1,129 @@
 // default package
 
 import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLMethod;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f69 implements cxc {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ r28 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+public final /* synthetic */ class f69 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public /* synthetic */ f69(xia xiaVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = xiaVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
+    public /* synthetic */ f69(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        r28 r28Var = this.d;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = (ProfileActivity) r28Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
                 RectF rectF = ProfileActivity.o7;
-                boolean z = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.B3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z);
-                    break;
-                } else {
-                    profileActivity.B3(num.intValue(), user, chatParticipant, null, null, str, z);
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.u3();
                     break;
                 }
+                break;
             case 1:
-                xia xiaVar = (xia) r28Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = xiaVar.c0;
-                if (this.b) {
-                    ArrayList u0 = i57.e0(i).u0(5);
-                    for (int i2 = 0; i2 < u0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) u0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) u0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String W = qh7.W(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (W != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(W.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList4 = i57.e0(i).w0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String W2 = qh7.W(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (W2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(W2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
-                    }
-                    runnable.run();
-                    break;
-                } else {
-                    i57.e0(i).Y(xia.f2, str2, false, new si(xiaVar, linkedHashSet, hashMap, arrayList3, runnable), true, xiaVar.d0 == 3, false, false, 30);
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.finishPreviewFragment();
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.c4();
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.o7;
+                TLRPC.UserFull userFull = profileActivity.z2;
+                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new gd9(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
                     break;
                 }
+                break;
+            case 4:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.P2();
+                break;
+            case 5:
+                RectF rectF6 = ProfileActivity.o7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.i1);
+                bundle.putLong("user_id", profileActivity.h1);
+                profileActivity.presentFragment(new hh9(bundle));
+                break;
+            case 6:
+                RectF rectF7 = ProfileActivity.o7;
+                profileActivity.f3();
+                break;
+            case 7:
+                RectF rectF8 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 8:
+                RectF rectF9 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 9:
+                RectF rectF10 = ProfileActivity.o7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof zp3) {
+                            zp3 zp3Var = (zp3) eVar;
+                            ro3 ro3Var = zp3Var.K3;
+                            if (ro3Var != null) {
+                                e fragment = ro3Var.getFragment();
+                                if ((fragment instanceof u3e) && (-((u3e) fragment).a) == profileActivity.a()) {
+                                    zp3Var.K3.a();
+                                }
+                            }
+                        } else if (eVar instanceof rx1) {
+                            if (((rx1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof u3e) {
+                            if ((-((u3e) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.M1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.i1);
+                HashSet hashSet = u3e.v1;
+                profileActivity.presentFragment(u3e.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                break;
+            case 10:
+                RectF rectF11 = ProfileActivity.o7;
+                profileActivity.W2();
+                break;
+            case 11:
+                RectF rectF12 = ProfileActivity.o7;
+                profileActivity.a4();
                 break;
             default:
-                ((epa) r28Var).O((TLMethod) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (qoa) obj2, this.b);
+                RectF rectF13 = ProfileActivity.o7;
+                profileActivity.t3(view);
                 break;
         }
-    }
-
-    public /* synthetic */ f69(epa epaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, qoa qoaVar, boolean z) {
-        this.d = epaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = qoaVar;
-        this.b = z;
-    }
-
-    public /* synthetic */ f69(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
     }
 }

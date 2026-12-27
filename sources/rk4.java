@@ -1,224 +1,144 @@
 // default package
 
-import android.graphics.Typeface;
-import android.os.Debug;
-import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.messenger.time.FastDateFormat;
-import org.telegram.messenger.video.MediaCodecVideoConvertor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class rk4 {
-    public static boolean j = false;
-    public static volatile rk4 k;
-    public static long l;
-    public OutputStreamWriter a;
-    public FastDateFormat b;
-    public FastDateFormat c;
-    public nv3 d;
-    public File e;
-    public File f;
-    public boolean g;
-    public OutputStreamWriter h;
-    public File i;
+public final /* synthetic */ class rk4 implements Runnable {
+    public final /* synthetic */ uk4 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ boolean f;
 
-    public static void a() {
-        File[] listFiles;
-        h();
-        File R0 = cn.R0();
-        if (R0 == null || (listFiles = R0.listFiles()) == null) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ rk4(uk4 uk4Var, long j, int i, int i2, String str, int i3) {
+        this.a = uk4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:33:0x013c  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0141  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLitePreparedStatement sQLitePreparedStatement2;
+        File parentFile;
+        boolean z = this.f;
+        uk4 uk4Var = this.a;
+        ConcurrentHashMap concurrentHashMap = uk4Var.f;
+        boolean z2 = a41.a;
+        StringBuilder sb = new StringBuilder("put file path id=");
+        long j = this.b;
+        sb.append(j);
+        sb.append(" dc=");
+        int i = this.c;
+        sb.append(i);
+        sb.append(" type=");
+        byte b = this.d;
+        sb.append((int) b);
+        sb.append(" path=");
+        String str = this.e;
+        sb.append(str);
+        mk4.b(sb.toString());
+        uk4Var.c();
+        SQLiteDatabase sQLiteDatabase = uk4Var.c;
+        if (sQLiteDatabase == null) {
             return;
         }
-        for (File file : listFiles) {
-            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
-                j();
-                file.delete();
-            }
-        }
-    }
-
-    public static void b(String str) {
-        if (e41.a) {
-            h();
-            Log.d("tmessages", str);
-            if (j().a != null) {
-                j().d.b(new nz2(str, (byte) 4));
-            }
-        }
-    }
-
-    public static void c(boolean z) {
-        if (z || System.currentTimeMillis() - l >= 30000) {
-            l = System.currentTimeMillis();
-            try {
-                Debug.dumpHprofData(new File(cn.R0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
-            } catch (Exception e) {
-                g(e, true);
-            }
-        }
-    }
-
-    public static void d(String str) {
-        if (e41.a) {
-            h();
-            Log.e("tmessages", str);
-            if (j().a != null) {
-                j().d.b(new nz2(str, (byte) 3));
-            }
-        }
-    }
-
-    public static void e(String str, Throwable th) {
-        if (e41.a) {
-            h();
-            Log.e("tmessages", str, th);
-            if (j().a != null) {
-                j().d.b(new h34(str, th, (byte) 25));
-            }
-        }
-    }
-
-    public static void f(Throwable th) {
-        g(th, true);
-    }
-
-    public static void g(Throwable th, boolean z) {
-        if (e41.a) {
-            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof qk4) && z) {
-                Typeface typeface = cn.a;
-                a.a(th);
-            }
-            byte b = 0;
-            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
-                b("copy malformed files");
-                j = true;
-                File file = new File(a.h(), "malformed_database/");
-                file.mkdirs();
-                qs7 a0 = qs7.a0(yuc.w0);
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(a0.c);
-                arrayList.add(a0.d);
-                arrayList.add(a0.e);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    try {
-                        cn.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
-                    } catch (IOException e) {
-                        g(e, true);
+        SQLitePreparedStatement sQLitePreparedStatement3 = null;
+        r10 = null;
+        SQLitePreparedStatement sQLitePreparedStatement4 = null;
+        SQLitePreparedStatement sQLitePreparedStatement5 = null;
+        sQLitePreparedStatement3 = null;
+        try {
+            if (str != null) {
+                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("DELETE FROM paths WHERE path = ?");
+                try {
+                    executeFast.bindString(1, str);
+                    executeFast.step();
+                    sQLitePreparedStatement4 = uk4Var.c.executeFast("REPLACE INTO paths VALUES(?, ?, ?, ?, ?)");
+                    sQLitePreparedStatement4.requery();
+                    sQLitePreparedStatement4.bindLong(1, j);
+                    sQLitePreparedStatement4.bindInteger(2, i);
+                    sQLitePreparedStatement4.bindInteger(3, b);
+                    sQLitePreparedStatement4.bindString(4, str);
+                    sQLitePreparedStatement4.bindInteger(5, z ? 1 : 0);
+                    sQLitePreparedStatement4.step();
+                    sQLitePreparedStatement4.dispose();
+                    concurrentHashMap.put(j + "_" + i + "_" + ((int) b), str);
+                    File parentFile2 = new File(str).getParentFile();
+                    if (parentFile2 != null) {
+                        uk4.j.remove(parentFile2.getAbsolutePath());
                     }
+                    sQLitePreparedStatement2 = sQLitePreparedStatement4;
+                    sQLitePreparedStatement5 = executeFast;
+                } catch (SQLiteException e) {
+                    e = e;
+                    sQLitePreparedStatement = sQLitePreparedStatement4;
+                    sQLitePreparedStatement3 = executeFast;
+                    try {
+                        mk4.g(e, true);
+                        if (sQLitePreparedStatement3 != null) {
+                            sQLitePreparedStatement3.dispose();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (sQLitePreparedStatement3 != null) {
+                            sQLitePreparedStatement3.dispose();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLitePreparedStatement = sQLitePreparedStatement4;
+                    sQLitePreparedStatement3 = executeFast;
+                    if (sQLitePreparedStatement3 != null) {
+                    }
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    throw th;
                 }
-            }
-            h();
-            th.printStackTrace();
-            if (j().a != null) {
-                j().d.b(new pk4(th, b));
             } else {
-                th.printStackTrace();
-            }
-        }
-    }
-
-    public static void h() {
-        j().k();
-    }
-
-    public static void i(Throwable th, boolean z) {
-        if (e41.a) {
-            if (th instanceof OutOfMemoryError) {
-                j();
-                c(false);
-            }
-            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof qk4)) {
-                Typeface typeface = cn.a;
-                a.a(th);
-            }
-            h();
-            th.printStackTrace();
-            if (j().a != null) {
-                j().d.b(new pk4(th, (byte) 1));
-            } else {
-                th.printStackTrace();
-            }
-        }
-    }
-
-    public static rk4 j() {
-        rk4 rk4Var;
-        rk4 rk4Var2 = k;
-        if (rk4Var2 != null) {
-            return rk4Var2;
-        }
-        synchronized (rk4.class) {
-            rk4Var = k;
-            if (rk4Var == null) {
-                rk4Var = new rk4();
-                rk4Var.a = null;
-                rk4Var.b = null;
-                rk4Var.c = null;
-                rk4Var.d = null;
-                rk4Var.e = null;
-                rk4Var.f = null;
-                rk4Var.h = null;
-                rk4Var.i = null;
-                k = rk4Var;
-                if (e41.a) {
-                    rk4Var.k();
+                sQLiteDatabase.executeFast("DELETE FROM paths WHERE document_id = " + j + " AND dc_id = " + i + " AND type = " + ((int) b)).stepThis().dispose();
+                String str2 = (String) concurrentHashMap.put(j + "_" + i + "_" + ((int) b), "~null~");
+                if (str2 != null && str2 != "~null~" && (parentFile = new File(str2).getParentFile()) != null) {
+                    uk4.j.remove(parentFile.getAbsolutePath());
                 }
+                sQLitePreparedStatement2 = null;
             }
-        }
-        return rk4Var;
-    }
-
-    public static void l(String str) {
-        if (e41.a) {
-            h();
-            Log.w("tmessages", str);
-            if (j().a != null) {
-                j().d.b(new nz2(str, (byte) 2));
+            if (sQLitePreparedStatement5 != null) {
+                sQLitePreparedStatement5.dispose();
             }
+            if (sQLitePreparedStatement2 != null) {
+                sQLitePreparedStatement2.dispose();
+            }
+        } catch (SQLiteException e2) {
+            e = e2;
+            sQLitePreparedStatement = null;
+        } catch (Throwable th3) {
+            th = th3;
+            sQLitePreparedStatement = null;
         }
-    }
-
-    public final void k() {
-        File R0;
-        if (this.g) {
-            return;
-        }
-        Locale locale = Locale.US;
-        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
-        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
-        this.c = fastDateFormat;
-        String format = fastDateFormat.format(System.currentTimeMillis());
-        try {
-            R0 = cn.R0();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if (R0 == null) {
-            return;
-        }
-        this.e = new File(R0, format + ".txt");
-        this.i = new File(R0, format + "_mtproto.txt");
-        try {
-            this.d = new nv3("logQueue");
-            this.e.createNewFile();
-            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
-            this.a = outputStreamWriter;
-            outputStreamWriter.write("-----start log " + format + "-----\n");
-            this.a.flush();
-            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
-            this.h = outputStreamWriter2;
-            outputStreamWriter2.write("-----start log " + format + "-----\n");
-            this.h.flush();
-        } catch (Exception e2) {
-            e2.printStackTrace();
-        }
-        this.g = true;
     }
 }

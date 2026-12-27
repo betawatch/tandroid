@@ -1,143 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class kub extends bf1 {
-    private final Path U1;
-    public final /* synthetic */ uub V1;
+public final /* synthetic */ class kub implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ lub b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kub(uub uubVar, Activity activity, FrameLayout frameLayout, j5b j5bVar, FrameLayout frameLayout2, ab3 ab3Var, so0 so0Var) {
-        super(activity, frameLayout, j5bVar, frameLayout2, ab3Var, so0Var);
-        this.V1 = uubVar;
-        this.U1 = new Path();
+    public /* synthetic */ kub(lub lubVar, Runnable runnable, boolean z) {
+        this.b = lubVar;
+        this.c = runnable;
+        this.d = z;
     }
 
-    @Override // re1
-    public final boolean e() {
-        u51 u51Var;
-        if (cq7.w1(this.b0).S3() || ((u51Var = u51.x) != null && u51Var.a == 2)) {
-            return false;
-        }
-        int f = cq7.w1(this.b0).r4.y1.f();
-        SpannableStringBuilder W2 = cn.W2(uo6.G(Math.round(f / cq7.w1(this.b0).r4.x1.f()), "CaptionPremiumSubtitle", String.valueOf(f)));
-        int indexOf = W2.toString().indexOf("__");
-        if (indexOf >= 0) {
-            W2.replace(indexOf, indexOf + 2, (CharSequence) "");
-            int indexOf2 = W2.toString().indexOf("__");
-            if (indexOf2 >= 0) {
-                W2.replace(indexOf2, indexOf2 + 2, (CharSequence) "");
-                W2.setSpan(new dx4(d7c.Rc, this.a), indexOf, indexOf2, 33);
-                W2.setSpan(new y51(this, (byte) 11), indexOf, indexOf2, 33);
-            }
-        }
-        u51 I = new b61(this.V1.p0, this.a).I(R.raw.caption_limit, uo6.M0(2131752499, null), W2);
-        I.a = 2;
-        I.j = 5000;
-        I.k(false);
-        return true;
-    }
-
-    @Override // re1
-    public final boolean g() {
-        return this.V1.v0.c();
-    }
-
-    @Override // bf1
-    public final int getTimelineHeight() {
-        acc accVar;
-        uub uubVar = this.V1;
-        if (uubVar.c1 == null || (accVar = uubVar.d1) == null || accVar.getVisibility() != 0) {
-            return 0;
-        }
-        return uubVar.d1.getTimelineHeight();
-    }
-
-    @Override // re1
-    public final void h(wo0 wo0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            this.U1.rewind();
-            this.U1.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.U1);
-            canvas.translate(f2, f3);
-            wo0Var.b(canvas, true);
-            canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        lub lubVar = this.b;
+        switch (b) {
+            case 0:
+                lubVar.g(runnable, z);
+                break;
+            default:
+                runnable.run();
+                lvb lvbVar = lubVar.a;
+                js5 js5Var = lvbVar.X0;
+                js5Var.a.t(qo6.M0(z ? 2131744110 : 2131744111, null), false, true);
+                js5Var.invalidate();
+                lvbVar.f(true, true);
+                lvbVar.d0(true);
+                lvbVar.M0.a(false, true);
+                lvbVar.N0.b(true, true);
+                lvbVar.i0(true, true);
+                break;
         }
     }
 
-    @Override // re1
-    public final void i(Bitmap bitmap) {
-        this.V1.n.R(12.0f, bitmap);
-        Utilities.stackBlurBitmap(bitmap, 12);
-    }
-
-    @Override // re1
-    public final boolean l(float f, float f2) {
-        uub uubVar = this.V1;
-        ytb ytbVar = uubVar.z1;
-        if (ytbVar != null && ytbVar.v0 != null) {
-            kub kubVar = uubVar.g1;
-            if (!kubVar.s0) {
-                float x = kubVar.getX() + f;
-                float y = uubVar.g1.getY() + f2;
-                float x2 = uubVar.p0.getX() + x;
-                float y2 = uubVar.p0.getY() + y;
-                float x3 = x2 - uubVar.l0.getX();
-                float y3 = y2 - uubVar.l0.getY();
-                for (int i = 0; i < uubVar.z1.v0.getChildCount(); i++) {
-                    View childAt = uubVar.z1.v0.getChildAt(i);
-                    if (childAt instanceof hb4) {
-                        sm9 selectionBounds = ((hb4) childAt).getSelectionBounds();
-                        RectF rectF = cn.P;
-                        float f3 = selectionBounds.a;
-                        float f4 = selectionBounds.b;
-                        rectF.set(f3, f4, selectionBounds.c + f3, selectionBounds.d + f4);
-                        if (rectF.contains(x3, y3)) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // re1
-    public final void n() {
-        a79 a79Var = this.V1.x0;
-        if (a79Var != null) {
-            a79Var.invalidate();
-        }
-    }
-
-    @Override // re1
-    public final void q(boolean z) {
-        boolean z2;
-        crb crbVar;
-        uub uubVar = this.V1;
-        n29 n29Var = uubVar.f1;
-        if (!uubVar.R1 && !z) {
-            uob S1 = cq7.w1(this.b0).S1();
-            int A = uubVar.A();
-            zz n = S1.n();
-            if (n == null || !n.a(S1.a, A) || ((crbVar = uubVar.O1) != null && crbVar.g)) {
-                z2 = true;
-                n29Var.setShareEnabled(z2);
-            }
-        }
-        z2 = false;
-        n29Var.setShareEnabled(z2);
+    public /* synthetic */ kub(lub lubVar, boolean z, Runnable runnable) {
+        this.b = lubVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

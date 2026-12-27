@@ -1,69 +1,58 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tu2 extends c4 {
-    public static final Parcelable.Creator<tu2> CREATOR = new q7e(6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+public final /* synthetic */ class tu2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ av2 b;
 
-    public tu2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
+    public /* synthetic */ tu2(av2 av2Var, byte b) {
+        this.a = b;
+        this.b = av2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tu2)) {
-            return false;
+    public final void a() {
+        byte b = this.a;
+        av2 av2Var = this.b;
+        switch (b) {
+            case 0:
+                Bundle c = ((nq) av2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    uu2 uu2Var = av2Var.x;
+                    HashMap hashMap = uu2Var.b;
+                    HashMap hashMap2 = uu2Var.a;
+                    Bundle bundle = uu2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        uu2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            uu2Var.b.put(str2, num2);
+                        }
+                        break;
+                    }
+                }
+                break;
+            default:
+                ay4 ay4Var = (ay4) ((by4) av2Var).N.b;
+                ay4Var.d.b(ay4Var, ay4Var, null);
+                break;
         }
-        tu2 tu2Var = (tu2) obj;
-        return this.a == tu2Var.a && this.b == tu2Var.b && this.c == tu2Var.c && this.d == tu2Var.d;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        nlf.s(parcel, r);
     }
 }

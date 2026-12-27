@@ -1,44 +1,52 @@
 // default package
 
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class epc {
-    public final nd0 a;
-    public final String b;
-    public final pa4 c;
-    public final pmc d;
-    public final fpc e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class epc extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public int count;
+    private int flags;
+    public ArrayList<TL_stars.StarGift> gifts;
+    public String next_offset;
+    public ArrayList<TLRPC.User> users;
 
-    public epc(nd0 nd0Var, String str, pa4 pa4Var, pmc pmcVar, fpc fpcVar) {
-        this.a = nd0Var;
-        this.b = str;
-        this.c = pa4Var;
-        this.d = pmcVar;
-        this.e = fpcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.unlistedStarGifts";
     }
 
-    public final void a(jc0 jc0Var, gpc gpcVar) {
-        pmc pmcVar = this.d;
-        if (pmcVar == null) {
-            pod.j("Null transformer");
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.gifts = Vector.deserialize(inputSerializedData, new dld((byte) 14), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
         }
-        fpc fpcVar = this.e;
-        li3 li3Var = fpcVar.c;
-        nd0 b = this.a.b(jc0Var.c);
-        kc0 kc0Var = new kc0();
-        kc0Var.h = new HashMap();
-        kc0Var.f = Long.valueOf(fpcVar.a.u());
-        kc0Var.g = Long.valueOf(fpcVar.b.u());
-        kc0Var.a = this.b;
-        kc0Var.e = new ia4(this.c, (byte[]) pmcVar.apply(jc0Var.b));
-        kc0Var.c = jc0Var.a;
-        dd0 dd0Var = jc0Var.d;
-        if (dd0Var != null) {
-            kc0Var.d = dd0Var.a;
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-16212822);
+        int flag = TLObject.setFlag(this.flags, 1, this.next_offset != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.gifts);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
         }
-        li3Var.b.execute(new br1(li3Var, b, gpcVar, kc0Var.b(), (byte) 12));
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

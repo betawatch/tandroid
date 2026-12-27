@@ -1,12 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class vhf {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            cq7.w1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            cn.g3(new az0(i, (byte) 6));
-        }
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class vhf extends cth {
+    public final transient gif h;
+    public final transient xhf n;
+
+    public vhf(gif gifVar, xhf xhfVar) {
+        super((byte) 3);
+        this.h = gifVar;
+        this.n = xhfVar;
+    }
+
+    @Override // ykf
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

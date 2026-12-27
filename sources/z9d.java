@@ -1,35 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class z9d extends AnimatorListenerAdapter {
-    public final /* synthetic */ dg2 a;
-    public final /* synthetic */ sg7 b;
-    public final /* synthetic */ aad c;
+public final class z9d extends TLMethod {
+    public TLRPC.InputPeer peer;
 
-    public z9d(aad aadVar, dg2 dg2Var, sg7 sg7Var) {
-        this.c = aadVar;
-        this.a = dg2Var;
-        this.b = sg7Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        sg7 sg7Var = this.b;
-        ArrayList arrayList = sg7Var.a;
-        aad aadVar = this.c;
-        arrayList.remove(aadVar);
-        sg7Var.a();
-        sg7Var.c.invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = aadVar.g;
-        if (recordCircle != null) {
-            recordCircle.R = false;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.reportNotSpam";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-876570693);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

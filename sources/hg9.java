@@ -1,41 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hg9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ng9 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ sg9 b;
 
-    public /* synthetic */ hg9(ng9 ng9Var, byte b) {
-        this.a = b;
-        this.b = ng9Var;
+    public /* synthetic */ hg9(sg9 sg9Var) {
+        this.b = sg9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ng9 ng9Var = this.b;
+        sg9 sg9Var = this.b;
         switch (b) {
             case 0:
-                if (ng9Var.h == null && ng9Var.d != null && !ng9Var.isFinished && ng9Var.getParentActivity() != null) {
-                    ng9Var.n0(ng9Var.d.H0(), 0.0f, true);
-                    ng9Var.h.setVisibility(4);
-                    o54 o54Var = ng9Var.y;
-                    if (o54Var != null) {
-                        o54Var.setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                o54 o54Var2 = ng9Var.y;
-                if (o54Var2 != null) {
-                    o54Var2.invalidate();
-                }
-                ng9Var.v0();
+                sg9Var.e();
                 break;
             default:
-                ng9Var.s0();
+                sg9Var.e();
                 break;
         }
     }

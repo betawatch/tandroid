@@ -1,76 +1,22 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w00 implements ag4, q23 {
+    public final /* synthetic */ i10 a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class w00 implements Iterable, Cloneable {
-    public static final String[] d = new String[0];
-    public int a = 0;
-    public String[] b;
-    public String[] c;
-
-    public w00() {
-        String[] strArr = d;
-        this.b = strArr;
-        this.c = strArr;
+    @Override // ag4
+    public final void P(int i, float f, float f2, bg4 bg4Var) {
+        this.a.a1();
     }
 
-    public final int c(String str) {
-        if (str == null) {
-            to6.k("Object must not be null");
-            return 0;
-        }
-        for (int i = 0; i < this.a; i++) {
-            if (str.equals(this.b[i])) {
-                return i;
-            }
-        }
-        return -1;
+    @Override // q23
+    public final void m(long j) {
+        i10 i10Var = this.a;
+        i10Var.b1(j, i10Var.q2);
     }
 
-    public final Object clone() {
-        try {
-            w00 w00Var = (w00) super.clone();
-            w00Var.a = this.a;
-            String[] strArr = this.b;
-            int i = this.a;
-            String[] strArr2 = new String[i];
-            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
-            this.b = strArr2;
-            String[] strArr3 = this.c;
-            int i2 = this.a;
-            String[] strArr4 = new String[i2];
-            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-            this.c = strArr4;
-            return w00Var;
-        } catch (CloneNotSupportedException e) {
-            qac.k(e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || w00.class != obj.getClass()) {
-            return false;
-        }
-        w00 w00Var = (w00) obj;
-        if (this.a == w00Var.a && Arrays.equals(this.b, w00Var.b)) {
-            return Arrays.equals(this.c, w00Var.c);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new v2(this);
+    @Override // ag4
+    public final void e0(float f, int i) {
     }
 }

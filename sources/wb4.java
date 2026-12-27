@@ -1,29 +1,22 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class wb4 implements ixb, ve9 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+public final class wb4 extends xb4 {
+    public final rwd c;
 
-    public wb4(Executor executor) {
-        this.c = executor;
+    public wb4(long j, rwd rwdVar) {
+        super(j);
+        this.c = rwdVar;
     }
 
-    public final void a(hr4 hr4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(ub3.class)) {
-                this.a.put(ub3.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(ub3.class)).put(hr4Var, executor);
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
+    }
+
+    @Override // xb4
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

@@ -1,35 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class gt1 extends o8 {
-    public final /* synthetic */ wx1 p;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gt1(wx1 wx1Var, et1 et1Var) {
-        super(et1Var, -2, -2);
-        this.p = wx1Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gt1 implements ts7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ gt1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        wx1 wx1Var = this.p;
-        if (wx1Var.o9 == this) {
-            wx1Var.o9 = null;
-            wx1Var.t9 = null;
-            wx1Var.s9 = null;
-            wx1Var.G0.R = true;
-            if (wx1Var.p9) {
-                wx1Var.E6(false, true, 0.0f);
-            } else {
-                wx1Var.p9 = true;
-            }
-            ju1 ju1Var = wx1Var.e0;
-            if (ju1Var == null || ju1Var.getEditField() == null) {
-                return;
-            }
-            wx1Var.e0.getEditField().setAllowDrawCursor(true);
+    @Override // ts7
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                rx1 rx1Var = ((it1) obj).b;
+                if (i > 0 && rx1Var.getParentActivity() != null) {
+                    x51.b0(rx1Var).m(this.b ? w51.K : w51.M, i, 0, 0, rx1Var.Na).j();
+                    break;
+                }
+                break;
+            default:
+                ht1 ht1Var = (ht1) obj;
+                rx1 rx1Var2 = ht1Var.b.b;
+                if (i < 50) {
+                    rx1Var2.Sa(rx1Var2.w4, true);
+                    break;
+                } else {
+                    TLRPC.Chat chat = rx1Var2.e;
+                    TLRPC.User user = rx1Var2.f;
+                    boolean z = this.b;
+                    dl.r(rx1Var2, true, chat, user, false, false, false, z, new ue1(ht1Var, z));
+                    break;
+                }
         }
     }
 }

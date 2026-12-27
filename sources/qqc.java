@@ -1,57 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class qqc extends qv2 {
-    public final /* synthetic */ byte d;
+public final class qqc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public TL_stories.MediaAreaCoordinates coordinates;
+    public TL_wallet.nftItem nft;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qqc(byte b) {
-        super((byte) 3);
-        this.d = b;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.cardSticker";
     }
 
-    @Override // iid
-    public final void t0(Canvas canvas, vhd vhdVar) {
-        byte b = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bitmap a = vhdVar.a();
-                Paint paint = (Paint) this.a;
-                paint.setAlpha(vhdVar.a);
-                canvas.save();
-                canvas.concat(vhdVar.c);
-                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
-                canvas.restore();
-                b(canvas, vhdVar.c(), vhdVar);
-                break;
-            case 1:
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(vhdVar.b());
-                paint2.setAlpha(vhdVar.a);
-                canvas.drawRect(vhdVar.b, paint2);
-                b(canvas, vhdVar.c(), vhdVar);
-                break;
-            default:
-                Paint paint3 = (Paint) obj;
-                paint3.setColor(vhdVar.j);
-                paint3.setAlpha(vhdVar.a);
-                canvas.drawRect(vhdVar.b, paint3);
-                Paint paint4 = (Paint) this.c;
-                paint4.setShader(null);
-                paint4.setColor(vhdVar.e());
-                Bitmap bitmap = vhdVar.k;
-                paint4.setAlpha(vhdVar.a);
-                canvas.save();
-                canvas.concat(vhdVar.d);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
-                canvas.restore();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.coordinates = TL_stories.MediaAreaCoordinates.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.nft = TL_wallet.nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-218035014);
+        this.coordinates.serializeToStream(outputSerializedData);
+        this.nft.serializeToStream(outputSerializedData);
     }
 }

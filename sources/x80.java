@@ -1,23 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class x80 implements k68 {
-    public static final x80 a = new x80();
-    public static final hj4 b = hj4.c("baseAddress");
-    public static final hj4 c = hj4.c("size");
-    public static final hj4 d = hj4.c("name");
-    public static final hj4 e = hj4.c("uuid");
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-    @Override // la4
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class x80 implements t68 {
+    public static final x80 a = new x80();
+    public static final cj4 b = cj4.c(TeXSymbolParser.TYPE_ATTR);
+    public static final cj4 c = cj4.c("reason");
+    public static final cj4 d = cj4.c("frames");
+    public static final cj4 e = cj4.c("causedBy");
+    public static final cj4 f = cj4.c("overflowCount");
+
+    @Override // ha4
     public final void a(Object obj, Object obj2) {
-        h43 h43Var = (h43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.g(b, ((rb0) h43Var).a);
-        rb0 rb0Var = (rb0) h43Var;
-        l68Var.g(c, rb0Var.b);
-        l68Var.a(d, rb0Var.c);
-        String str = rb0Var.d;
-        l68Var.a(e, str != null ? str.getBytes(y43.a) : null);
+        c43 c43Var = (c43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((qb0) c43Var).a);
+        qb0 qb0Var = (qb0) c43Var;
+        u68Var.a(c, qb0Var.b);
+        u68Var.a(d, qb0Var.c);
+        u68Var.a(e, qb0Var.d);
+        u68Var.e(f, qb0Var.e);
     }
 }

@@ -1,38 +1,42 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class cl0 extends TLObject {
-    public int a;
-    public long b;
-    public TLRPC.InputStorePaymentPurpose c;
+public final class cl0 implements aha {
+    public final el0 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
 
-    public static cl0 a(int i, SerializedData serializedData) {
-        return (cl0) TLObject.TLdeserialize(cl0.class, i != 495638674 ? null : new cl0(), serializedData, i, true);
+    public cl0(el0 el0Var, long j, long j2, long j3, long j4, long j5) {
+        this.a = el0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = j5;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt32(z);
-        this.b = inputSerializedData.readInt64(z);
-        if ((this.a & 1) != 0) {
-            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    @Override // aha
+    public final boolean c() {
+        return true;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(495638674);
-        outputSerializedData.writeInt32(this.a);
-        outputSerializedData.writeInt64(this.b);
-        if ((this.a & 1) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    @Override // aha
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // aha
+    public final zga e(long j) {
+        cha chaVar = new cha(j, dl0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
+        return new zga(chaVar, chaVar);
+    }
+
+    @Override // aha
+    public final long h() {
+        return this.b;
     }
 }

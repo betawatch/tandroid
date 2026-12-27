@@ -1,75 +1,36 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class jpc extends lo9 {
-    public final /* synthetic */ byte a = 0;
-    public int b;
-    public final /* synthetic */ Object c;
+public final class jpc extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TLRPC.Peer> peers;
+    public ArrayList<TLRPC.User> users;
 
-    public jpc(zp0 zp0Var, int i) {
-        this.c = zp0Var;
-        this.b = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.joinAsPeers";
     }
 
-    @Override // lo9
-    public final void a(RecyclerView recyclerView, int i) {
-        ufd ufdVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (ufdVar = ((ycd) ((zp0) this.c).c).r0) != null) {
-                    ufdVar.a();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peers = Vector.deserialize(inputSerializedData, new gc7((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                mpc mpcVar = (mpc) obj;
-                aqc aqcVar = mpcVar.m1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > cn.M(96.0f)) {
-                    View findFocus = aqcVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = aqcVar;
-                    }
-                    cn.x1(findFocus);
-                }
-                if (i2 != 0 && aqcVar.c()) {
-                    mpcVar.n1 = aqcVar.getContentTopOffset();
-                    mpcVar.b.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i3 = this.b;
-                ycd ycdVar = (ycd) ((zp0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new gbd(ycdVar, (byte) 9));
-                    break;
-                } else {
-                    ycdVar.S0();
-                    break;
-                }
-        }
-    }
-
-    public jpc(mpc mpcVar) {
-        this.c = mpcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1343921601);
+        Vector.serialize(outputSerializedData, this.peers);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

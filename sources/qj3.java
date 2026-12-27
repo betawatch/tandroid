@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.List;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qj3 implements o95, mzc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rzc b;
+public final class qj3 {
+    public final byte a;
+    public final cx4 b;
+    public final List c;
+    public final long d;
 
-    public /* synthetic */ qj3(rzc rzcVar, byte b) {
-        this.a = b;
-        this.b = rzcVar;
-    }
-
-    @Override // o95
-    public final void c(jzc jzcVar) {
-        byte b = this.a;
-        this.b.c(jzcVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    public qj3(int i, long j, cx4 cx4Var, List list) {
+        this.a = i;
+        this.b = cx4Var;
+        this.c = list;
+        this.d = j;
     }
 }

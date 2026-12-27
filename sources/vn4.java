@@ -1,20 +1,22 @@
 // default package
 
 import android.content.Context;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class vn4 extends tr5 {
-    public final nk r;
+public final class vn4 extends tn4 {
+    public final /* synthetic */ wn4 I;
 
-    public vn4(Context context, z6c z6cVar) {
-        super(context);
-        nk nkVar = new nk(context, true, true, true, (byte) 1);
-        this.r = nkVar;
-        nkVar.setGravity(uo6.a0 ? 3 : 5);
-        f8c.U(nkVar, d7c.F6, z6cVar);
-        nkVar.setTextSize(cn.O(15.0f));
-        addView(nkVar, eff.d(-1, 18.0f, (uo6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        slf.b(nkVar, 0.04f, 1.2f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vn4(wn4 wn4Var, Context context, e eVar, int i, int i2) {
+        super(context, eVar, i, i2);
+        this.I = wn4Var;
+    }
+
+    @Override // tn4
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        this.I.e.z0(tL_exportedChatlistInvite);
     }
 }

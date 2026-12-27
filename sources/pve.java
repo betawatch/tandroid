@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class pve implements k68 {
-    public static final pve a = new pve();
+import android.view.View;
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pve implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tve b;
+
+    public /* synthetic */ pve(tve tveVar, byte b) {
+        this.a = b;
+        this.b = tveVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tve tveVar = this.b;
+        switch (b) {
+            case 0:
+                jk2 jk2Var = tveVar.a;
+                if (jk2Var.getParent() instanceof View) {
+                    ((View) jk2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                tveVar.v();
+                break;
         }
-        throw null;
     }
 }

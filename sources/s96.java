@@ -1,23 +1,11 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+@Retention(RetentionPolicy.RUNTIME)
 /* loaded from: classes.dex */
-public final class s96 implements lxc {
-    public static final SimpleDateFormat a;
-
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-    }
-
-    @Override // la4
-    public final void a(Object obj, Object obj2) {
-        ((mxc) obj2).b(a.format((Date) obj));
-    }
+public @interface s96 {
+    String[] names();
 }

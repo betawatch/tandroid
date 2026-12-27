@@ -1,149 +1,106 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class bs6 extends TextView implements w6c {
-    public final k3a a;
-    public final ao6 b;
-    public int c;
-    public final /* synthetic */ bv6 d;
+public final /* synthetic */ class bs6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ js6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bs6(bv6 bv6Var, Context context) {
-        super(context);
-        this.d = bv6Var;
-        int i = d7c.C6;
-        k3a d0 = d7c.d0(d7c.q1(0.1f, d7c.v0(null, i, false)), 7, -1);
-        this.a = d0;
-        ao6 ao6Var = new ao6();
-        this.b = ao6Var;
-        e8c e8cVar = f8c.a;
-        this.c = d7c.q1(0.1f, d7c.v0(null, i, false));
-        d0.setCallback(this);
-        ao6Var.D = true;
-        ao6Var.u = 0.8f;
+    public /* synthetic */ bs6(js6 js6Var, byte b) {
+        this.a = b;
+        this.b = js6Var;
     }
 
-    public boolean a() {
-        return false;
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.C6));
-        hashSet.add(Integer.valueOf(d7c.we));
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public final void c() {
-        CharSequence text;
-        Layout layout = getLayout();
-        if (layout == null || (text = layout.getText()) == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        int i2 = 0;
+        r4 = false;
+        r4 = false;
+        boolean z = false;
+        js6 js6Var = this.b;
+        switch (b) {
+            case 0:
+                js6Var.o();
+                break;
+            case 1:
+                js6Var.postDelayed(new bs6(js6Var, (byte) 2), 150L);
+                bs6 bs6Var = js6Var.W;
+                js6Var.removeCallbacks(bs6Var);
+                js6Var.postDelayed(bs6Var, 3000L);
+                js6Var.V = true;
+                break;
+            case 2:
+                gs6 gs6Var = js6Var.a;
+                gs6Var.e = false;
+                gs6Var.f[0].requestFocus();
+                while (true) {
+                    wo2[] wo2VarArr = gs6Var.f;
+                    if (i >= wo2VarArr.length) {
+                        break;
+                    } else {
+                        wo2VarArr[i].B(0.0f);
+                        i++;
+                    }
+                }
+            case 3:
+                js6Var.postDelayed(new bs6(js6Var, (byte) 5), 150L);
+                break;
+            case 4:
+                hs6 hs6Var = js6Var.U;
+                js6Var.V = false;
+                int i3 = 0;
+                while (true) {
+                    wo2[] wo2VarArr2 = js6Var.a.f;
+                    if (i3 >= wo2VarArr2.length) {
+                        if (hs6Var.getCurrentView() != js6Var.e) {
+                            hs6Var.showNext();
+                            FrameLayout frameLayout = js6Var.h;
+                            if (js6Var.f.getVisibility() != 0 && js6Var.d0.J != 3 && !js6Var.T) {
+                                z = true;
+                            }
+                            an.Y3(frameLayout, z, 1.0f, true, true);
+                            break;
+                        }
+                    } else {
+                        wo2VarArr2[i3].B(0.0f);
+                        i3++;
+                    }
+                }
+                break;
+            case 5:
+                gs6 gs6Var2 = js6Var.a;
+                gs6Var2.e = false;
+                gs6Var2.f[0].requestFocus();
+                while (true) {
+                    wo2[] wo2VarArr3 = gs6Var2.f;
+                    if (i2 >= wo2VarArr3.length) {
+                        break;
+                    } else {
+                        wo2VarArr3[i2].B(0.0f);
+                        i2++;
+                    }
+                }
+            case 6:
+                js6Var.p(true);
+                break;
+            case 7:
+                js6Var.q();
+                break;
+            default:
+                tj9 tj9Var = js6Var.x;
+                tj9Var.getAnimatedDrawable().J(0, false, false);
+                tj9Var.d();
+                gs6 gs6Var3 = js6Var.a;
+                if (gs6Var3 != null && gs6Var3.f != null) {
+                    gs6Var3.setText("");
+                    gs6Var3.f[0].requestFocus();
+                    break;
+                }
+                break;
         }
-        jj6 jj6Var = new jj6(true);
-        float M = cn.M(3.0f);
-        float M2 = cn.M(6.0f);
-        jj6Var.q = M;
-        jj6Var.r = M2;
-        int length = text.length();
-        jj6Var.d(layout, 0, 0.0f);
-        layout.getSelectionPath(0, length, jj6Var);
-        RectF rectF = cn.P;
-        rectF.set(jj6Var.s, jj6Var.u, jj6Var.t, jj6Var.v);
-        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ao6 ao6Var = this.b;
-        ao6Var.m(jj6Var);
-        ao6Var.k(4.0f);
-        int themedColor = this.d.getThemedColor(d7c.we);
-        ao6Var.h(d7c.q1(0.85f, themedColor), d7c.q1(2.0f, themedColor), d7c.q1(3.5f, themedColor), d7c.q1(6.0f, themedColor));
-        ao6Var.l();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float paddingTop;
-        canvas.save();
-        if ((getGravity() & 16) == 0 || getLayout() == null) {
-            paddingTop = getPaddingTop();
-        } else {
-            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        }
-        canvas.translate(getPaddingLeft(), paddingTop);
-        this.a.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        boolean a = a();
-        ao6 ao6Var = this.b;
-        if (a || ao6Var.d()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), paddingTop);
-            ao6Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean b = b();
-        k3a k3aVar = this.a;
-        if (b && motionEvent.getAction() == 0) {
-            k3aVar.setHotspot(motionEvent.getX(), motionEvent.getY());
-            k3aVar.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
-            k3aVar.setState(new int[0]);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        c();
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        try {
-            int q1 = d7c.q1(0.1f, d7c.v0(null, d7c.C6, false));
-            k3a k3aVar = this.a;
-            if (k3aVar != null && q1 != this.c) {
-                d7c.G1(k3aVar, q1, true);
-            }
-            this.c = q1;
-            ao6 ao6Var = this.b;
-            if (ao6Var != null) {
-                int themedColor = this.d.getThemedColor(d7c.we);
-                ao6Var.h(d7c.q1(0.85f, themedColor), d7c.q1(2.0f, themedColor), d7c.q1(3.5f, themedColor), d7c.q1(6.0f, themedColor));
-            }
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

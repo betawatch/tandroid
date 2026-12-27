@@ -1,19 +1,27 @@
 // default package
 
-import java.io.Closeable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xa3 implements Closeable {
-    public nd9 a;
-    public v9 b;
-    public nd9 c;
-    public ap8 d;
-    public nd9 e;
-    public nd9 f;
+public final class xa3 {
+    public final cx4 a;
+    public final t06 b;
+    public final pha c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        ((d9a) this.e.get()).close();
+    public xa3(cx4 cx4Var, ArrayList arrayList, pha phaVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = cx4Var;
+        this.b = t06.q(arrayList);
+        this.c = phaVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

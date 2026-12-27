@@ -1,49 +1,52 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class wpd {
-    public static final wpd a;
-    public static final wpd b;
-    public static final wpd c;
-    public static final wpd d;
-    public static final wpd e;
-    public static final wpd f;
-    public static final wpd h;
-    public static final wpd n;
-    public static final wpd r;
-    public static final /* synthetic */ wpd[] s;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-    static {
-        wpd wpdVar = new wpd("INT", 0);
-        a = wpdVar;
-        wpd wpdVar2 = new wpd("LONG", 1);
-        b = wpdVar2;
-        wpd wpdVar3 = new wpd("FLOAT", 2);
-        c = wpdVar3;
-        wpd wpdVar4 = new wpd("DOUBLE", 3);
-        d = wpdVar4;
-        wpd wpdVar5 = new wpd("BOOLEAN", 4);
-        e = wpdVar5;
-        wpd wpdVar6 = new wpd("STRING", 5);
-        f = wpdVar6;
-        o81 o81Var = o81.c;
-        wpd wpdVar7 = new wpd("BYTE_STRING", 6);
-        h = wpdVar7;
-        wpd wpdVar8 = new wpd("ENUM", 7);
-        n = wpdVar8;
-        wpd wpdVar9 = new wpd("MESSAGE", 8);
-        r = wpdVar9;
-        s = new wpd[]{wpdVar, wpdVar2, wpdVar3, wpdVar4, wpdVar5, wpdVar6, wpdVar7, wpdVar8, wpdVar9};
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public class wpd extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
+
+    private wpd() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
-    public static wpd valueOf(String str) {
-        return (wpd) Enum.valueOf(wpd.class, str);
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        ArrayList arrayList = d;
+        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
     }
 
-    public static wpd[] values() {
-        return (wpd[]) s.clone();
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public /* synthetic */ wpd(int i) {
+        this();
     }
 }

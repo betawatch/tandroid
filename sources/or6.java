@@ -1,22 +1,32 @@
 // default package
 
-import java.util.logging.Logger;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class or6 implements ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xu6 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class or6 {
-    public static or6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            am amVar = new am((byte) 0);
-            amVar.b = simpleName;
-            return amVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        am amVar2 = new am((byte) 1);
-        amVar2.b = Logger.getLogger(simpleName2);
-        return amVar2;
+    public /* synthetic */ or6(xu6 xu6Var, byte b) {
+        this.a = b;
+        this.b = xu6Var;
     }
 
-    public abstract void b(String str);
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        xu6 xu6Var = this.b;
+        switch (b) {
+            case 0:
+                xu6Var.b[xu6Var.a].d();
+                xu6Var.O1(true, true);
+                break;
+            default:
+                xu6Var.r0 = true;
+                if (xu6Var.a != 0) {
+                    xu6Var.a2(0, true, null, true);
+                    break;
+                }
+                break;
+        }
+    }
 }

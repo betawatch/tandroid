@@ -1,37 +1,70 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kk3 implements ok3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nk3 b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TimeUnit f;
+public final class kk3 extends c5b implements kyb {
+    public final String r;
+    public final uyb s;
 
-    public /* synthetic */ kk3(nk3 nk3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
-        this.a = b;
-        this.b = nk3Var;
-        this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+    public kk3(String str, uyb uybVar) {
+        super(new pyb[2], new qyb[2]);
+        this.r = str;
+        q(1024);
+        this.s = uybVar;
     }
 
-    @Override // ok3
-    public final ScheduledFuture b(bw6 bw6Var) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        nk3 nk3Var = this.b;
-        switch (b) {
-            case 0:
-                return nk3Var.b.scheduleAtFixedRate(new lk3(nk3Var, runnable, bw6Var, (byte) 0), this.d, this.e, this.f);
-            default:
-                return nk3Var.b.scheduleWithFixedDelay(new lk3(nk3Var, runnable, bw6Var, (byte) 2), this.d, this.e, this.f);
+    @Override // c5b
+    public final te3 f() {
+        return new pyb();
+    }
+
+    @Override // c5b
+    public final ve3 g() {
+        return new h5b(this);
+    }
+
+    @Override // oe3
+    public final String getName() {
+        return this.r;
+    }
+
+    @Override // c5b
+    public final re3 h(Throwable th) {
+        return new lyb("Unexpected decode error", th);
+    }
+
+    @Override // c5b
+    public final re3 i(te3 te3Var, ve3 ve3Var, boolean z) {
+        pyb pybVar = (pyb) te3Var;
+        qyb qybVar = (qyb) ve3Var;
+        try {
+            ByteBuffer byteBuffer = pybVar.c;
+            byteBuffer.getClass();
+            byte[] array = byteBuffer.array();
+            int limit = byteBuffer.limit();
+            uyb uybVar = this.s;
+            if (z) {
+                uybVar.reset();
+            }
+            jyb p = uybVar.p(0, limit, array);
+            long j = pybVar.e;
+            long j2 = pybVar.r;
+            qybVar.timeUs = j;
+            qybVar.a = p;
+            if (j2 != Long.MAX_VALUE) {
+                j = j2;
+            }
+            qybVar.b = j;
+            qybVar.shouldBeSkipped = false;
+            return null;
+        } catch (lyb e) {
+            return e;
         }
+    }
+
+    @Override // kyb
+    public final void b(long j) {
     }
 }

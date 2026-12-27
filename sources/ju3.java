@@ -1,282 +1,132 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.text.Layout;
-import java.util.Arrays;
+import java.util.ArrayList;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ju3 {
-    public static final k93 J = new k93(0.42d, 0.0d, 0.22d, 1.0d);
-    public final int[] A;
-    public final float B;
-    public boolean C;
-    public boolean D;
-    public float E;
-    public float F;
-    public int[] G;
-    public Runnable H;
-    public boolean I;
-    public final u02 b;
-    public boolean d;
-    public long e;
-    public float f;
-    public float g;
-    public Bitmap h;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public final Paint p;
-    public final Paint q;
-    public final LinearGradient r;
-    public final LinearGradient s;
-    public final LinearGradient t;
-    public final Matrix u;
-    public int v;
-    public int w;
-    public int x;
-    public float y;
-    public float z;
-    public long a = 900;
-    public final ceb c = new ceb(2600);
-    public float[] i = new float[0];
-    public float[] j = new float[0];
-    public final Paint o = new Paint(2);
+public final /* synthetic */ class ju3 implements yt3, qo5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    public ju3(u02 u02Var) {
-        Paint paint = new Paint();
-        this.p = paint;
-        Paint paint2 = new Paint();
-        this.q = paint2;
-        this.u = new Matrix();
-        this.A = new int[2];
-        this.F = 0.06f;
-        this.b = u02Var;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.r = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 0, -16777216, tileMode);
-        this.s = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -16777216, 0, tileMode);
-        this.t = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 16777215, -1, tileMode);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        this.B = cn.M(22.0f);
+    public /* synthetic */ ju3(int i, Object obj, boolean z) {
+        this.c = obj;
+        this.a = i;
+        this.b = z;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x004b, code lost:
+    @Override // qo5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) this.c;
+        boolean[] zArr = privacyControlActivity.J;
+        int i = privacyControlActivity.Y;
+        int i2 = this.a;
+        boolean z3 = this.b;
+        int i3 = 0;
+        if (i2 == i) {
+            privacyControlActivity.M = arrayList;
+            zArr[privacyControlActivity.N] = z3 && z2;
+            while (i3 < privacyControlActivity.M.size()) {
+                privacyControlActivity.L.remove(privacyControlActivity.M.get(i3));
+                i3++;
+            }
+        } else {
+            boolean[] zArr2 = privacyControlActivity.I;
+            byte b = privacyControlActivity.N;
+            zArr2[b == 2 ? (char) 0 : (char) 1] = z;
+            zArr[b] = z3 && z2;
+            privacyControlActivity.L = arrayList;
+            while (i3 < privacyControlActivity.L.size()) {
+                privacyControlActivity.M.remove(privacyControlActivity.L.get(i3));
+                i3++;
+            }
+        }
+        privacyControlActivity.W0();
+        privacyControlActivity.a.f();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x012a, code lost:
     
-        if (r1 != null) goto L12;
+        if (r10 >= 1000) goto L69;
      */
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x0145, code lost:
+    
+        if (((java.lang.String) r3.c).equals((java.lang.String) r10.c) != false) goto L71;
+     */
+    @Override // yt3
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(long j) {
-        this.a = j;
-        u02 u02Var = this.b;
-        Layout layout = u02Var.getLayout();
-        this.l = 0;
-        if (layout != null && layout.getWidth() > 0 && layout.getHeight() > 0) {
-            Bitmap bitmap = null;
-            try {
-                bitmap = Bitmap.createBitmap(layout.getWidth() + cn.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(bitmap);
-                u02Var.getPaint().setColor(u02Var.getCurrentTextColor());
-                layout.draw(canvas);
-                this.l = f(1100, bitmap, false);
-            } catch (Throwable unused) {
-            }
-            bitmap.recycle();
+    public final void f(int i, long j, float[] fArr) {
+        String str;
+        ru3 ru3Var = (ru3) this.c;
+        int i2 = this.a;
+        boolean z = this.b;
+        if (ru3Var.i || i2 != ru3Var.s) {
+            return;
         }
-        this.n = 0;
-        this.m = 0;
-        this.e = SystemClock.uptimeMillis();
-        this.I = false;
-        this.d = true;
-        u02Var.invalidate();
-    }
-
-    public final boolean b(float f, float f2, int i, boolean z) {
-        c();
-        u02 u02Var = this.b;
-        Layout layout = u02Var.getLayout();
-        if (layout == null || layout.getWidth() <= 0 || layout.getHeight() <= 0) {
-            return false;
+        if (fArr != null && DictationAsr.Y()) {
+            ru3Var.d.f(DictationLid.d, fArr, i);
         }
-        try {
-            this.h = Bitmap.createBitmap(layout.getWidth() + cn.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(this.h);
-            u02Var.getPaint().setColor(u02Var.getCurrentTextColor());
-            layout.draw(canvas);
-            this.w = u02Var.getScrollY();
-            this.x = Math.max(1, (u02Var.getHeight() - u02Var.getTotalPaddingTop()) - u02Var.getTotalPaddingBottom());
-            this.k = f(1200, this.h, true);
-            u02Var.getLocationInWindow(this.A);
-            this.y = (k09.B(u02Var) ? u02Var.getOffsetY() : 0.0f) + ((u02Var.getTotalPaddingTop() + r1[1]) - this.w);
-            this.f = f;
-            this.g = f2;
-            int i2 = this.v;
-            Paint paint = this.q;
-            if (i2 != i || paint.getColorFilter() == null) {
-                this.v = i;
-                paint.setColorFilter(new PorterDuffColorFilter(this.v, PorterDuff.Mode.SRC_IN));
-            }
-            ceb cebVar = this.c;
-            cebVar.a();
-            cebVar.e(z);
-            cebVar.b = wt3.k(z);
-            cebVar.R = cn.M(10.0f);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public final void c() {
-        this.d = false;
-        this.e = 0L;
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        this.c.a();
-    }
-
-    public final float d(float f) {
-        float interpolation = J.getInterpolation(Math.max(0.0f, Math.min(1.0f, (f * 1000.0f) / (this.a - (this.F * 1000.0f)))));
-        float f2 = this.f;
-        return pl4.z(this.g, f2, interpolation, f2);
-    }
-
-    public final void e(LinearGradient linearGradient, float f, float f2) {
-        float f3 = f / 1.3453624f;
-        Matrix matrix = this.u;
-        matrix.reset();
-        matrix.setScale(Math.max(0.01f, (f2 / 1.3453624f) - f3), 1.0f);
-        matrix.postRotate(41.987213f);
-        matrix.postTranslate(0.7432941f * f3, f3 * 0.6689647f);
-        linearGradient.setLocalMatrix(matrix);
-    }
-
-    public final int f(int i, Bitmap bitmap, boolean z) {
-        int i2;
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        int[] iArr = this.G;
-        if (iArr == null || iArr.length < width * height) {
-            iArr = new int[width * height];
-            this.G = iArr;
-        }
-        int[] iArr2 = iArr;
-        bitmap.getPixels(iArr2, 0, width, 0, 0, width, height);
-        int max = Math.max(1, Math.round(cn.p * 0.8f));
-        int i3 = 0;
-        int i4 = 0;
-        while (true) {
-            i2 = 90;
-            if (i3 >= height) {
-                break;
-            }
-            for (int i5 = 0; i5 < width; i5 += max) {
-                if ((iArr2[(i3 * width) + i5] >>> 24) > 90) {
-                    i4++;
+        zt3 n = DictationLid.n(Math.min(0.6f, DictationLid.i(i)), fArr);
+        t63 t63Var = null;
+        boolean z2 = false;
+        if (n != null && n.c) {
+            boolean z3 = ru3Var.u;
+            String str2 = n.a;
+            t63 t63Var2 = ru3Var.m;
+            t63 z0 = z3 ? DictationAsr.z0(str2, t63Var2) : DictationAsr.A0(str2, t63Var2, false);
+            if (z0 != null) {
+                if (n.b >= 0.6f && (str = n.a) != null && !str.equals(kq7.g1().getString("tinylid_lang", null))) {
+                    kq7.g1().edit().putString("tinylid_lang", str).apply();
                 }
+                ru3Var.n(n.a);
             }
-            i3 += max;
+            t63Var = z0;
+        } else if (!z && n != null && (!"other".equals(n.a) || n.b < 0.6f)) {
+            t63 x0 = DictationAsr.x0(ru3Var.m, fArr, DictationLid.d);
+            t63Var = (x0 == null || DictationAsr.P() || ((String) x0.c).indexOf(44) < 0) ? x0 : new t63(x0.b, (Object) x0.o(), x0.d, (byte) 5);
+            if (t63Var != null) {
+                ru3Var.n(t63Var.o());
+            }
         }
-        float f = i4 > i ? i / i4 : 1.0f;
-        float[] fArr = z ? this.i : this.j;
-        int i6 = i + 32;
-        if (fArr.length < Math.min(i4, i6) * 3) {
-            fArr = new float[Math.min(i4, i6) * 3];
+        StringBuilder sb = new StringBuilder("Dictation: tinyasr stop");
+        sb.append(z ? w50.k(new StringBuilder(" (recheck of "), ru3Var.H, ")") : "");
+        sb.append(": tinylid ");
+        sb.append(i);
+        sb.append(" ms speech in ");
+        sb.append(j);
+        sb.append(" ms: ");
+        sb.append(n);
+        sb.append(" → ");
+        sb.append(t63Var != null ? t63Var : "-");
+        mk4.b(sb.toString());
+        if (n != null && "other".equals(n.a) && n.b >= 0.6f) {
+            z2 = true;
         }
-        int i7 = 0;
-        int i8 = 0;
-        while (i7 < height) {
-            int i9 = 0;
-            while (i9 < width) {
-                if ((iArr2[(i7 * width) + i9] >>> 24) > i2) {
-                    if (z) {
-                        int i10 = this.w;
-                        if (i7 >= i10 - max) {
-                            if (i7 > i10 + this.x + max) {
-                            }
-                        }
-                    }
-                    ceb cebVar = this.c;
-                    if (cebVar.d() <= f) {
-                        int i11 = i8 + 1;
-                        if (i11 * 3 <= fArr.length) {
-                            float f2 = max;
-                            float d = ((cebVar.d() - 0.5f) * f2) + i9;
-                            float d2 = ((cebVar.d() - 0.5f) * f2) + i7;
-                            int i12 = i8 * 3;
-                            fArr[i12] = d;
-                            fArr[i12 + 1] = d2;
-                            fArr[i12 + 2] = (d2 * 0.9f) + d;
-                            i8 = i11;
-                        }
-                    }
+        if (t63Var != null) {
+            if (ru3Var.u) {
+                ys3 ys3Var = (ys3) t63Var.b;
+                t63 t63Var3 = ru3Var.m;
+                if (ys3Var == ((ys3) t63Var3.b)) {
                 }
-                i9 += max;
-                i2 = 90;
-            }
-            i7 += max;
-            i2 = 90;
-        }
-        Integer[] numArr = new Integer[i8];
-        for (int i13 = 0; i13 < i8; i13++) {
-            numArr[i13] = Integer.valueOf(i13);
-        }
-        Arrays.sort(numArr, new qs3(fArr, (byte) 2));
-        float[] copyOf = Arrays.copyOf(fArr, i8 * 3);
-        for (int i14 = 0; i14 < i8; i14++) {
-            int i15 = i14 * 3;
-            int intValue = numArr[i14].intValue() * 3;
-            fArr[i15] = copyOf[intValue];
-            fArr[i15 + 1] = copyOf[intValue + 1];
-            fArr[i15 + 2] = copyOf[intValue + 2];
-        }
-        if (z) {
-            this.i = fArr;
-            return i8;
-        }
-        this.j = fArr;
-        return i8;
-    }
-
-    public final float g() {
-        if (!this.d) {
-            return -1.0f;
-        }
-        if (this.e == 0) {
-            return 0.0f;
-        }
-        return J.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.e) / this.a));
-    }
-
-    public final long h(float f) {
-        if (this.g <= this.f) {
-            return 0L;
-        }
-        float f2 = this.a / 1000.0f;
-        float f3 = 0.0f;
-        for (int i = 0; i < 24; i++) {
-            float f4 = (f3 + f2) / 2.0f;
-            if (d(f4) < f) {
-                f3 = f4;
-            } else {
-                f2 = f4;
+                ru3Var.j(t63Var);
+                return;
             }
         }
-        return (long) (f2 * 1000.0f);
+        if (ru3Var.u || z2) {
+            ru3Var.e();
+            return;
+        }
+        t63 h = ru3Var.h();
+        if (h == null) {
+            ru3Var.e();
+        } else {
+            ru3Var.n(h.o());
+            ru3Var.j(h);
+        }
     }
 }

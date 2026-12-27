@@ -1,12 +1,158 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.app.Activity;
+import android.content.Context;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class z61 extends ce2 {
-    @Override // ce2, android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setPivotX(getMeasuredWidth() / 2.0f);
-        setPivotY(getMeasuredHeight());
+public final class z61 extends t42 {
+    public final /* synthetic */ byte Q4;
+    public final /* synthetic */ Object R4;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z61(Context context, e eVar, krd krdVar, tq1 tq1Var) {
+        super(context, eVar, false, false, true, krdVar);
+        this.Q4 = (byte) 2;
+        this.R4 = tq1Var;
+    }
+
+    @Override // t42, m00
+    public final void d() {
+        int i;
+        int i2;
+        byte b = this.Q4;
+        Object obj = this.R4;
+        switch (b) {
+            case 0:
+                a71 a71Var = (a71) obj;
+                z61 z61Var = a71Var.P;
+                if (z61Var != null && z61Var.isShowing()) {
+                    Activity parentActivity = a71Var.getParentActivity();
+                    i = ((e) a71Var).classGuid;
+                    an.a3(parentActivity, i);
+                }
+                super.d();
+                break;
+            case 1:
+                rx1 rx1Var = (rx1) obj;
+                z61 z61Var2 = rx1Var.c2;
+                if (z61Var2 != null && (z61Var2.isShowing() || this.G1)) {
+                    Activity parentActivity2 = rx1Var.getParentActivity();
+                    i2 = ((e) rx1Var).classGuid;
+                    an.a3(parentActivity2, i2);
+                }
+                super.d();
+                rx1Var.ta(false, true);
+                ew1 ew1Var = rx1Var.q1;
+                if (ew1Var != null) {
+                    WeakHashMap weakHashMap = sne.a;
+                    ine.c(ew1Var);
+                    break;
+                }
+                break;
+            case 2:
+                super.d();
+                tq1 tq1Var = (tq1) obj;
+                if (tq1Var != null) {
+                    tq1Var.run();
+                    break;
+                }
+                break;
+            default:
+                super.d();
+                break;
+        }
+    }
+
+    @Override // m00
+    public final void p() {
+        int i;
+        int i2;
+        eu1 eu1Var;
+        byte b = this.Q4;
+        Object obj = this.R4;
+        switch (b) {
+            case 0:
+                a71 a71Var = (a71) obj;
+                z61 z61Var = a71Var.P;
+                if (z61Var != null) {
+                    z61Var.u(false, false);
+                }
+                z61 z61Var2 = a71Var.P;
+                if (z61Var2 != null && z61Var2.isShowing()) {
+                    Activity parentActivity = a71Var.getParentActivity();
+                    i = ((e) a71Var).classGuid;
+                    an.a3(parentActivity, i);
+                    break;
+                }
+                break;
+            case 1:
+                rx1 rx1Var = (rx1) obj;
+                boolean z = this.G1;
+                boolean Y = this.K1.Y();
+                if (!Y) {
+                    rx1Var.W3 = false;
+                    eu1 eu1Var2 = rx1Var.e0;
+                    if (eu1Var2 != null) {
+                        if (!z) {
+                            eu1Var2.W();
+                        }
+                        if (rx1Var.e0.getEditField() != null) {
+                            rx1Var.e0.getEditField().clearFocus();
+                        }
+                    }
+                }
+                if (!z) {
+                    z61 z61Var3 = rx1Var.c2;
+                    if (z61Var3 != null) {
+                        z61Var3.u(false, false);
+                    }
+                    if (Y && (eu1Var = rx1Var.e0) != null && eu1Var.getEditField() != null) {
+                        rx1Var.e0.getEditField().requestFocus();
+                    }
+                    z61 z61Var4 = rx1Var.c2;
+                    if (z61Var4 != null && z61Var4.isShowing()) {
+                        Activity parentActivity2 = rx1Var.getParentActivity();
+                        i2 = ((e) rx1Var).classGuid;
+                        an.a3(parentActivity2, i2);
+                    }
+                    rx1Var.ta(false, false);
+                    ew1 ew1Var = rx1Var.q1;
+                    if (ew1Var != null) {
+                        WeakHashMap weakHashMap = sne.a;
+                        ine.c(ew1Var);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                fn8 fn8Var = (fn8) obj;
+                z61 z61Var5 = fn8Var.m2;
+                if (z61Var5 != null) {
+                    z61Var5.u(false, false);
+                }
+                yl8 yl8Var = fn8Var.F1;
+                if (yl8Var != null && yl8Var.getEditField() != null) {
+                    fn8Var.F1.getEditField().requestFocus();
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z61(e eVar, Activity activity, e eVar2, krd krdVar, byte b) {
+        super(activity, eVar2, false, false, true, krdVar);
+        this.Q4 = b;
+        this.R4 = eVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z61(fn8 fn8Var, Context context, ua3 ua3Var) {
+        super(context, null, false, false, true, ua3Var);
+        this.Q4 = (byte) 3;
+        this.R4 = fn8Var;
     }
 }

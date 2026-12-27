@@ -1,67 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class bt1 extends j31 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ dg2 f;
-    public final /* synthetic */ wx1 g;
+public final class bt1 extends i54 {
+    public final /* synthetic */ rx1 P1;
 
-    public /* synthetic */ bt1(wx1 wx1Var, int i, dg2 dg2Var, byte b) {
-        this.d = b;
-        this.g = wx1Var;
-        this.e = i;
-        this.f = dg2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bt1(rx1 rx1Var, e eVar, Activity activity, krd krdVar, ArrayList arrayList) {
+        super(eVar, activity, krdVar, arrayList);
+        this.P1 = rx1Var;
     }
 
-    @Override // j31
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    cn.h3(new cf((Object) this, this.e, (byte) 16), 240L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    cn.h3(new cf((Object) this, this.e, (byte) 19), 240L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    cn.h3(new cf((Object) this, this.e, (byte) 20), 240L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // j31
-    public final void d() {
-        byte b = this.d;
-        dg2 dg2Var = this.f;
-        int i = this.e;
-        wx1 wx1Var = this.g;
-        switch (b) {
-            case 0:
-                wx1Var.Fc = i;
-                wx1Var.Gc = 6;
-                dg2Var.invalidate();
-                break;
-            case 1:
-                wx1Var.Fc = i;
-                wx1Var.Gc = 5;
-                wx1Var.Ic = null;
-                dg2Var.invalidate();
-                break;
-            default:
-                wx1Var.Fc = i;
-                wx1Var.Gc = 7;
-                dg2Var.invalidate();
-                break;
-        }
+    @Override // i54, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        rx1 rx1Var = this.P1;
+        rx1Var.getClass();
+        rx1Var.F6(false, true, 0.0f);
     }
 }

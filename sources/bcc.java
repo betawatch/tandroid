@@ -1,21 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bcc extends tx4 {
-    public final d67 f;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public bcc(lbc lbcVar, d67 d67Var) {
-        super(lbcVar);
-        this.f = d67Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class bcc extends x9c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateFavedStickers";
     }
 
-    @Override // tx4, lbc
-    public final kbc m(int i, kbc kbcVar, long j) {
-        super.m(i, kbcVar, j);
-        d67 d67Var = this.f;
-        kbcVar.b = d67Var;
-        y57 y57Var = d67Var.b;
-        return kbcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-451831443);
     }
 }

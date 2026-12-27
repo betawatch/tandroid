@@ -1,25 +1,42 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class znf {
-    public static final Object a(Task task, y26 y26Var) {
-        if (!task.isComplete()) {
-            xd1 xd1Var = new xd1(1, fdf.a(y26Var));
-            xd1Var.s();
-            task.addOnCompleteListener(hv3.b, new r29(xd1Var, (byte) 19));
-            return xd1Var.q();
+public final class znf implements mj1 {
+    public final s8f a;
+
+    public znf(s8f s8fVar) {
+        this.a = s8fVar;
+    }
+
+    @Override // mj1
+    public final void a(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    @Override // mj1
+    public final void b(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    @Override // mj1
+    public final void c(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    @Override // mj1
+    public final void d(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Exception exception = task.getException();
-        if (exception != null) {
-            throw exception;
-        }
-        if (!task.isCanceled()) {
-            return task.getResult();
-        }
-        throw new CancellationException("Task " + task + " was cancelled normally.");
+        return obj != null && znf.class == obj.getClass() && this.a == ((znf) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

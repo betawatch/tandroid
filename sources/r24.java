@@ -1,86 +1,43 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class r24 extends o24 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public n24 c;
-    public boolean d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class r24 implements tz5 {
+    public final /* synthetic */ s24 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ vh7 c;
+    public final /* synthetic */ t24 d;
 
-    @Override // o24
-    public final boolean a() {
-        Bitmap[][] bitmapArr = s24.f;
-        n24 n24Var = this.c;
-        return bitmapArr[n24Var.a][n24Var.b] != null;
+    public r24(t24 t24Var, s24 s24Var, boolean z, vh7 vh7Var) {
+        this.d = t24Var;
+        this.a = s24Var;
+        this.b = z;
+        this.c = vh7Var;
     }
 
-    @Override // o24
-    public final void b() {
-        if (a()) {
-            return;
-        }
-        n24 n24Var = this.c;
-        s24.i(n24Var.a, n24Var.b);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        boolean z = this.d;
-        n24 n24Var = this.c;
-        if (!a()) {
-            s24.i(n24Var.a, n24Var.b);
-            Paint paint = s24.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            int i = z2 ? s24.c : s24.b;
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            bounds.right = ((z2 ? s24.c : s24.b) / 2) + centerX;
-            bounds.top = centerY - ((z2 ? s24.c : s24.b) / 2);
-            bounds.bottom = ((z2 ? s24.c : s24.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        if (z) {
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-        }
-        canvas.drawBitmap(s24.f[n24Var.a][n24Var.b], (Rect) null, bounds, e);
-        if (z) {
-            canvas.restore();
+    @Override // tz5
+    public final void v(ImageReceiver imageReceiver) {
+        vh7 vh7Var;
+        if (this.b && (vh7Var = this.c) != null && vh7Var.P2() && imageReceiver.x() != null && imageReceiver.x().y == null) {
+            try {
+                this.d.K.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // tz5
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.x() != null) {
+            imageReceiver2.x().J(0, false, true);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // tz5
+    public final void N(int i, Drawable drawable) {
     }
 }

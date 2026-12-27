@@ -1,68 +1,38 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class gcc {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+public final class gcc extends x9c {
+    public ArrayList<byte[]> blocks;
+    public TLRPC.InputGroupCall call;
+    public int next_offset;
+    public int sub_chain_id;
 
-    public gcc(String str) {
-        this.b = str;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateGroupCallChainBlocks";
     }
 
-    public static void a(fcc fccVar) {
-        if (fccVar != null) {
-            if (fccVar.b < 0) {
-                gcc gccVar = fccVar.e;
-                int i = gccVar.a;
-                gccVar.a = i - 1;
-                fccVar.d = i;
-            }
-            fccVar.b = System.currentTimeMillis();
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.call = TLRPC.InputGroupCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.sub_chain_id = inputSerializedData.readInt32(z);
+        this.blocks = Vector.deserializeByteArray(inputSerializedData, z);
+        this.next_offset = inputSerializedData.readInt32(z);
     }
 
-    public static void b(gcc gccVar) {
-        if (gccVar != null) {
-            ArrayList arrayList = gccVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - gccVar.c;
-            StringBuilder sb = new StringBuilder(gccVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((fcc) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            rk4.b(sb.toString());
-        }
-    }
-
-    public static void c(gcc gccVar, String str) {
-        if (gccVar != null) {
-            gccVar.d.add(new ecc(gccVar, str));
-        }
-    }
-
-    public static fcc d(gcc gccVar, String str) {
-        if (gccVar == null) {
-            return null;
-        }
-        fcc fccVar = new fcc(gccVar, str);
-        gccVar.d.add(fccVar);
-        return fccVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1535694705);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.sub_chain_id);
+        Vector.serializeByteArray(outputSerializedData, this.blocks);
+        outputSerializedData.writeInt32(this.next_offset);
     }
 }

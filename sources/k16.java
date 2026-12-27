@@ -1,25 +1,16 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class k16 extends c4 {
-    public static final Parcelable.Creator<k16> CREATOR = new e61((byte) 22);
-    public final Bundle a;
-
-    public k16(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = nlf.r(parcel, 20293);
-        nlf.b(parcel, 1, this.a);
-        nlf.s(parcel, r);
+public final class k16 {
+    public final tq9 a(int i) {
+        if (i == 2) {
+            return pv7.h;
+        }
+        if (i == 1) {
+            return pv7.n;
+        }
+        vv4 vv4Var = t06.b;
+        return tq9.e;
     }
 }

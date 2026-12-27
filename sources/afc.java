@@ -1,35 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public enum afc extends hgc {
-    public afc() {
-        super("AfterAttributeValue_quoted", 40);
+public final class afc extends x9c {
+    public TL_account.simBindState state;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateSimBindState";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        sec secVar = hgc.a0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            rdcVar.c = secVar;
-            return;
-        }
-        if (d == '/') {
-            rdcVar.c = hgc.i0;
-            return;
-        }
-        cec cecVar = hgc.a;
-        if (d == '>') {
-            rdcVar.k();
-            rdcVar.c = cecVar;
-        } else if (d == 65535) {
-            rdcVar.l(this);
-            rdcVar.c = cecVar;
-        } else {
-            rdcVar.m(this);
-            mn1Var.q();
-            rdcVar.c = secVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.state = TL_account.simBindState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-978470203);
+        this.state.serializeToStream(outputSerializedData);
     }
 }

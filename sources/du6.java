@@ -1,80 +1,48 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class du6 extends bs6 {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ p5b f;
+public final /* synthetic */ class du6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hu6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public du6(fu6 fu6Var, Context context, byte b) {
-        super(fu6Var.y0, context);
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = fu6Var;
-                super(fu6Var.y0, context);
-                break;
-            default:
-                this.f = fu6Var;
-                break;
-        }
+    public /* synthetic */ du6(hu6 hu6Var, byte b) {
+        this.a = b;
+        this.b = hu6Var;
     }
 
-    @Override // bs6
-    public final boolean a() {
-        byte b = this.e;
-        p5b p5bVar = this.f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        hu6 hu6Var = this.b;
         switch (b) {
             case 0:
-                return ((fu6) p5bVar).o0;
-            case 1:
-                return ((fu6) p5bVar).o0;
-            default:
-                return ((ct6) p5bVar).Q;
-        }
-    }
-
-    @Override // bs6
-    public final boolean b() {
-        byte b = this.e;
-        p5b p5bVar = this.f;
-        switch (b) {
-            case 0:
-                if (getVisibility() == 0) {
-                    fu6 fu6Var = (fu6) p5bVar;
-                    if (fu6Var.e0 <= 0 || fu6Var.a0 == null) {
-                        break;
-                    }
-                }
+                hu6Var.o();
                 break;
             case 1:
-                fu6 fu6Var2 = (fu6) p5bVar;
-                if (isClickable() && getVisibility() == 0 && !fu6Var2.j0) {
-                    du6 du6Var = fu6Var2.w;
-                    if ((du6Var == null || du6Var.getVisibility() == 8) && !fu6Var2.o0) {
-                        break;
-                    }
-                }
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
+                xu6 xu6Var = hu6Var.w;
+                i = ((e) xu6Var).currentAccount;
+                premiumPreviewFragment.setCurrentAccount(i);
+                xu6Var.presentFragment(premiumPreviewFragment);
+                break;
+            case 2:
+                xu6 xu6Var2 = hu6Var.w;
+                xu6Var2.a2(0, true, null, true);
+                xu6Var2.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, null));
+                break;
+            case 3:
+                xu6 xu6Var3 = hu6Var.w;
+                xu6Var3.a2(0, true, null, true);
+                xu6Var3.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, null));
                 break;
             default:
-                if (getVisibility() == 0) {
-                    ct6 ct6Var = (ct6) p5bVar;
-                    if (ct6Var.T <= 0 || ct6Var.R == null) {
-                        break;
-                    }
-                }
+                hu6Var.b.setLoading(false);
                 break;
         }
-        return true;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public du6(ct6 ct6Var, Context context) {
-        super(ct6Var.e0, context);
-        this.e = (byte) 2;
-        this.f = ct6Var;
     }
 }

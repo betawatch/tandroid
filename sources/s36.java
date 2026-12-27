@@ -1,10 +1,12 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class s36 extends a6f {
+    public final int b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class s36 extends FrameLayout {
-    public abstract void setImageReceiver(ImageReceiver imageReceiver);
+    public s36(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
+    }
 }

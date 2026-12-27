@@ -1,545 +1,361 @@
 // default package
 
-import android.media.AudioTimestamp;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.media.AudioAttributes;
+import android.media.AudioDeviceInfo;
+import android.media.AudioFormat;
 import android.media.AudioTrack;
-import android.media.metrics.LogSessionId;
 import android.os.Build;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.HashSet;
-import java.util.concurrent.ScheduledExecutorService;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Pair;
+import j$.util.Objects;
+import java.math.RoundingMode;
+import java.util.List;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class e70 {
-    public static final Object s = new Object();
-    public static ScheduledExecutorService t;
-    public static int u;
-    public final AudioTrack a;
-    public final k30 b;
-    public final bw6 c;
-    public z60 d;
-    public final h70 e;
-    public final boolean f;
-    public final int g;
-    public final d70 h;
-    public final il6 i = new il6(Thread.currentThread());
-    public boolean j;
-    public long k;
-    public long l;
-    public long m;
-    public ByteBuffer n;
-    public int o;
-    public int p;
-    public int q;
-    public boolean r;
+public final class e70 implements j30 {
+    public static final ozb k = q7h.a(new d70(0));
+    public final Context a;
+    public final yhg b;
+    public final kf3 c;
+    public final xv6 d;
+    public el6 e;
+    public y0c f;
+    public f20 g;
+    public i20 h;
+    public Looper i;
+    public Context j;
 
-    public e70(AudioTrack audioTrack, k30 k30Var, bw6 bw6Var, yzb yzbVar) {
-        int i;
-        this.a = audioTrack;
-        this.b = k30Var;
-        this.c = bw6Var;
-        int i2 = k30Var.a;
-        boolean P = swc.P(i2);
-        this.f = P;
-        if (P) {
-            i = swc.w(i2) * Integer.bitCount(k30Var.c);
-            this.g = i;
-        } else {
-            i = -1;
-            this.g = -1;
-        }
-        this.e = new h70(new ob5(this), yzbVar, audioTrack, k30Var.a, i, k30Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && bw6Var != null) {
-            this.d = new z60(audioTrack, bw6Var);
-        }
-        this.h = c() ? new d70(this) : null;
+    public e70(t5f t5fVar) {
+        Context context = (Context) t5fVar.b;
+        this.a = context;
+        kf3 kf3Var = (kf3) t5fVar.c;
+        kf3Var.getClass();
+        this.c = kf3Var;
+        this.b = (yhg) t5fVar.d;
+        this.g = (f20) t5fVar.e;
+        this.d = context == null ? null : new xv6(this);
+        this.f = y0c.a;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x02fe  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x02bd  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x0233  */
-    /* JADX WARN: Removed duplicated region for block: B:135:0x0157  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0305  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0331  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0339  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0324  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0300  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00e9  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0122  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x015d  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0240  */
+    public final c70 a(i30 i30Var) {
+        Context context;
+        Context context2;
+        try {
+            int i = i30Var.h;
+            int i2 = i30Var.i;
+            if (i2 == -1 || (context2 = this.a) == null || Build.VERSION.SDK_INT < 34) {
+                context = null;
+            } else {
+                Context context3 = this.j;
+                if (context3 == null || context3.getDeviceId() != i2) {
+                    this.j = context2.createDeviceContext(i2);
+                }
+                context = this.j;
+                i = 0;
+            }
+            AudioTrack.Builder sessionId = new AudioTrack.Builder().setAudioAttributes(i30Var.d ? new AudioAttributes.Builder().setContentType(3).setFlags(16).setUsage(1).build() : i30Var.g.b()).setAudioFormat(new AudioFormat.Builder().setSampleRate(i30Var.b).setChannelMask(i30Var.c).setEncoding(i30Var.a).build()).setTransferMode(1).setBufferSizeInBytes(i30Var.f).setSessionId(i);
+            int i3 = Build.VERSION.SDK_INT;
+            if (i3 >= 29) {
+                sessionId.setOffloadedPlayback(i30Var.e);
+            }
+            if (i3 >= 34 && context != null) {
+                sessionId.setContext(context);
+            }
+            AudioTrack build = sessionId.build();
+            if (build.getState() == 1) {
+                return new c70(build, i30Var, this.d, this.f);
+            }
+            try {
+                build.release();
+            } catch (Exception unused) {
+            }
+            throw new g30();
+        } catch (IllegalArgumentException | UnsupportedOperationException e) {
+            throw new g30(e);
+        }
+    }
+
+    public final f30 b(e30 e30Var) {
+        e(e30Var);
+        cx4 cx4Var = (cx4) e30Var.a;
+        c20 c20Var = (c20) e30Var.b;
+        b30 a = this.c.a(c20Var, cx4Var);
+        f30 f30Var = new f30();
+        byte b = 0;
+        f30Var.d = (byte) 0;
+        String str = cx4Var.t;
+        int i = cx4Var.Q;
+        if (!Objects.equals(str, "audio/raw") ? this.g.c(c20Var, cx4Var) != null : i == 2) {
+            b = 2;
+        }
+        f30Var.d = b;
+        boolean z = a.a;
+        f30Var.a = z;
+        boolean z2 = a.b;
+        f30Var.b = z2;
+        boolean z3 = a.c;
+        f30Var.c = z3;
+        if (!z && (z2 || z3)) {
+            dld.b("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
+            return null;
+        }
+        f30 f30Var2 = new f30();
+        f30Var2.a = f30Var.a;
+        f30Var2.b = f30Var.b;
+        f30Var2.c = f30Var.c;
+        f30Var2.d = f30Var.d;
+        return f30Var2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x00b9  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00c1  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00c4  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00d3  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x016b  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0133  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00c7  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x00bb  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long a() {
-        long j;
-        h70 h70Var;
-        yzb yzbVar;
+    public final i30 c(e30 e30Var) {
+        char c;
         int i;
-        AudioTrack audioTrack;
-        long j2;
         boolean z;
-        long b;
-        long j3;
-        long e0;
-        byte b2;
-        String str;
-        long j4;
         boolean z2;
-        u60 u60Var;
-        u60 u60Var2;
-        boolean timestamp;
+        int i2;
         boolean z3;
-        long j5;
-        AudioTimestamp audioTimestamp;
-        u60 u60Var3;
-        byte b3;
-        byte b4;
-        Method method;
-        Method method2;
-        long intValue;
-        long b5 = b();
-        h70 h70Var2 = this.e;
-        yzb yzbVar2 = h70Var2.b;
-        int i2 = h70Var2.e;
-        v60 v60Var = h70Var2.h;
-        AudioTrack audioTrack2 = h70Var2.d;
-        if (audioTrack2.getPlayState() == 3) {
-            long[] jArr = h70Var2.c;
-            yzbVar2.getClass();
-            j2 = 1000;
-            long nanoTime = System.nanoTime() / 1000;
-            if (nanoTime - h70Var2.l >= 30000) {
-                long e02 = swc.e0(i2, h70Var2.a());
-                if (e02 != 0) {
-                    jArr[h70Var2.s] = swc.J(e02, h70Var2.i) - nanoTime;
-                    h70Var2.s = (h70Var2.s + 1) % 10;
-                    int i3 = h70Var2.t;
-                    if (i3 < 10) {
-                        h70Var2.t = i3 + 1;
-                    }
-                    h70Var2.l = nanoTime;
-                    h70Var2.k = 0L;
-                    int i4 = 0;
-                    while (true) {
-                        int i5 = h70Var2.t;
-                        if (i4 >= i5) {
-                            break;
-                        }
-                        h70Var2.k = (jArr[i4] / i5) + h70Var2.k;
-                        i4++;
-                    }
-                } else {
-                    j = b5;
-                    h70Var = h70Var2;
-                    yzbVar = yzbVar2;
-                    i = i2;
-                    audioTrack = audioTrack2;
-                }
+        int b;
+        int i3;
+        cx4 cx4Var = (cx4) e30Var.a;
+        boolean z4 = e30Var.d;
+        c20 c20Var = (c20) e30Var.b;
+        e(e30Var);
+        String str = cx4Var.t;
+        int i4 = cx4Var.O;
+        int i5 = cx4Var.N;
+        int i6 = cx4Var.P;
+        int i7 = cx4Var.Q;
+        if (Objects.equals(str, "audio/raw")) {
+            i4h.f(ghe.P(i7));
+            if (i4 == -1) {
+                i4 = ghe.v(i5);
             }
-            long j6 = h70Var2.n;
-            if (!h70Var2.g || (method = h70Var2.m) == null) {
-                str = "AudioTrackAudioOutput";
-                j4 = 500000;
-            } else {
-                j4 = 500000;
-                if (nanoTime - h70Var2.o >= 500000) {
-                    try {
-                        Integer num = (Integer) method.invoke(audioTrack2, null);
-                        String str2 = swc.a;
-                        try {
-                            intValue = (num.intValue() * 1000) - h70Var2.f;
-                            h70Var2.n = intValue;
-                            str = "AudioTrackAudioOutput";
-                        } catch (Exception unused) {
-                            str = "AudioTrackAudioOutput";
-                        }
-                    } catch (Exception unused2) {
-                        str = "AudioTrackAudioOutput";
-                        method2 = null;
-                    }
-                    try {
-                        long max = Math.max(intValue, 0L);
-                        h70Var2.n = max;
-                        if (max > 10000000) {
-                            b2e.g(str, "Ignoring impossibly large audio latency: " + max);
-                            h70Var2.n = 0L;
-                        }
-                    } catch (Exception unused3) {
-                        method2 = null;
-                        h70Var2.m = method2;
-                        h70Var2.o = nanoTime;
-                        if (j6 == h70Var2.n) {
-                        }
-                        float f = h70Var2.i;
-                        long b6 = h70Var2.b(nanoTime);
-                        u60Var = v60Var.a;
-                        u60Var2 = v60Var.a;
-                        yzbVar = yzbVar2;
-                        int i6 = v60Var.b;
-                        audioTrack = audioTrack2;
-                        if (z2) {
-                        }
-                        v60Var.g = nanoTime;
-                        AudioTrack audioTrack3 = u60Var.a;
-                        AudioTimestamp audioTimestamp2 = u60Var.b;
-                        timestamp = audioTrack3.getTimestamp(audioTimestamp2);
-                        j = b5;
-                        if (timestamp) {
-                        }
-                        if (z3) {
-                        }
-                        u60Var3 = u60Var2;
-                        b3 = 4;
-                        b4 = v60Var.d;
-                        if (b4 == 0) {
-                        }
-                        yzbVar.getClass();
-                        long nanoTime2 = System.nanoTime() / j2;
-                        if (v60Var.d != 2) {
-                        }
-                        h70 h70Var3 = h70Var;
-                        if (z) {
-                        }
-                        j3 = b;
-                        e0 = swc.e0(i, j);
-                        if (j3 < e0) {
-                        }
-                    }
-                    h70Var2.o = nanoTime;
-                } else {
-                    str = "AudioTrackAudioOutput";
+            i = ghe.w(i7) * i5;
+            z = false;
+            c = 0;
+        } else {
+            b30 a = z4 ? this.c.a(c20Var, cx4Var) : b30.d;
+            if (z4 && a.a) {
+                str.getClass();
+                int c2 = vt7.c(str, cx4Var.l);
+                if (i4 == -1) {
+                    i4 = ghe.v(i5);
                 }
+                if ((c2 == 11 || c2 == 12) && i6 >= 16000 && !((Boolean) k.get()).booleanValue()) {
+                    if (c2 == 12 && i5 == 2) {
+                        i4 = 4;
+                    }
+                    i6 /= 2;
+                    c2 = 10;
+                }
+                z = a.b;
+                i7 = c2;
+                i = -1;
+                c = 1;
+                z2 = true;
+                i2 = cx4Var.k;
+                if (Objects.equals(str, "audio/vnd.dts.hd;profile=lbr") && i2 == -1) {
+                    i2 = 768000;
+                }
+                i4h.q(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
+                if (i == -1) {
+                    i = 1;
+                }
+                double d = !z2 ? 8.0d : 1.0d;
+                this.b.getClass();
+                if (c != 0) {
+                    z3 = true;
+                    b = wxg.b(((500000 * i6) * i) / 1000000);
+                } else if (c == 1) {
+                    z3 = true;
+                    int b2 = etg.b(i7);
+                    i4h.q(b2 != -2147483647);
+                    b = wxg.b((50000000 * b2) / 1000000);
+                } else {
+                    if (c != 2) {
+                        lf8.d();
+                        return null;
+                    }
+                    int i8 = i7 == 5 ? 500000 : i7 == 8 ? 1000000 : 250000;
+                    if (i2 != -1) {
+                        RoundingMode roundingMode = RoundingMode.CEILING;
+                        i3 = pxg.b(i2, 8);
+                    } else {
+                        int b3 = etg.b(i7);
+                        i4h.q(b3 != -2147483647);
+                        i3 = b3;
+                    }
+                    z3 = true;
+                    b = wxg.b((i8 * i3) / 1000000);
+                }
+                int max = (((Math.max(r5, (int) (b * d)) + i) - 1) / i) * i;
+                h30 h30Var = new h30();
+                c20 c20Var2 = c20.i;
+                h30Var.i = -1;
+                h30Var.b = i6;
+                h30Var.c = i4;
+                h30Var.a = i7;
+                h30Var.f = max;
+                h30Var.h = e30Var.e;
+                h30Var.g = c20Var;
+                boolean z5 = z3;
+                h30Var.e = c != z5 ? z5 : false;
+                h30Var.d = e30Var.g;
+                h30Var.j = z2;
+                h30Var.k = z;
+                h30Var.i = e30Var.f;
+                return new i30(h30Var);
             }
-            z2 = j6 == h70Var2.n;
-            float f2 = h70Var2.i;
-            long b62 = h70Var2.b(nanoTime);
-            u60Var = v60Var.a;
-            u60Var2 = v60Var.a;
-            yzbVar = yzbVar2;
-            int i62 = v60Var.b;
-            audioTrack = audioTrack2;
-            if (!z2 || nanoTime - v60Var.g >= v60Var.f) {
-                v60Var.g = nanoTime;
-                AudioTrack audioTrack32 = u60Var.a;
-                AudioTimestamp audioTimestamp22 = u60Var.b;
-                timestamp = audioTrack32.getTimestamp(audioTimestamp22);
-                j = b5;
-                if (timestamp) {
-                    z3 = timestamp;
-                    j5 = b62;
+            Pair c3 = this.g.c(c20Var, cx4Var);
+            if (c3 == null) {
+                throw new d30("Unable to configure passthrough for: " + cx4Var);
+            }
+            i7 = ((Integer) c3.first).intValue();
+            i4 = ((Integer) c3.second).intValue();
+            c = 2;
+            i = -1;
+            z = false;
+        }
+        z2 = false;
+        i2 = cx4Var.k;
+        if (Objects.equals(str, "audio/vnd.dts.hd;profile=lbr")) {
+            i2 = 768000;
+        }
+        i4h.q(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
+        if (i == -1) {
+        }
+        if (!z2) {
+        }
+        this.b.getClass();
+        if (c != 0) {
+        }
+        int max2 = (((Math.max(r5, (int) (b * d)) + i) - 1) / i) * i;
+        h30 h30Var2 = new h30();
+        c20 c20Var22 = c20.i;
+        h30Var2.i = -1;
+        h30Var2.b = i6;
+        h30Var2.c = i4;
+        h30Var2.a = i7;
+        h30Var2.f = max2;
+        h30Var2.h = e30Var.e;
+        h30Var2.g = c20Var;
+        boolean z52 = z3;
+        h30Var2.e = c != z52 ? z52 : false;
+        h30Var2.d = e30Var.g;
+        h30Var2.j = z2;
+        h30Var2.k = z;
+        h30Var2.i = e30Var.f;
+        return new i30(h30Var2);
+    }
+
+    public final void d() {
+        q7b q7bVar;
+        el6 el6Var = this.e;
+        if (el6Var != null) {
+            el6Var.d();
+        }
+        i20 i20Var = this.h;
+        if (i20Var != null) {
+            Context context = (Context) i20Var.b;
+            if (i20Var.a) {
+                i20Var.r = null;
+                z20.e(context).unregisterAudioDeviceCallback((g20) i20Var.e);
+                if (Build.VERSION.SDK_INT >= 32 && (q7bVar = (q7b) i20Var.n) != null) {
+                    q7bVar.e();
+                    i20Var.n = null;
+                }
+                context.unregisterReceiver((tl) i20Var.f);
+                h20 h20Var = (h20) i20Var.h;
+                if (h20Var != null) {
+                    h20Var.a.unregisterContentObserver(h20Var);
+                }
+                i20Var.a = false;
+            }
+        }
+    }
+
+    public final void e(e30 e30Var) {
+        f20 b;
+        AudioDeviceInfo audioDeviceInfo = (AudioDeviceInfo) e30Var.c;
+        c20 c20Var = (c20) e30Var.b;
+        f();
+        i20 i20Var = this.h;
+        if (i20Var == null) {
+            Context context = this.a;
+            if (context != null) {
+                i20 i20Var2 = new i20(context, new l0(this, (byte) 26), c20Var, audioDeviceInfo);
+                this.h = i20Var2;
+                Handler handler = (Handler) i20Var2.d;
+                Context context2 = (Context) i20Var2.b;
+                if (i20Var2.a) {
+                    b = (f20) i20Var2.r;
+                    b.getClass();
                 } else {
-                    long j7 = audioTimestamp22.framePosition;
-                    j5 = b62;
-                    long j8 = u60Var.d;
-                    if (j8 > j7) {
-                        z3 = timestamp;
-                        if (u60Var.f) {
-                            u60Var.g += j8;
-                            u60Var.f = false;
-                        } else {
-                            u60Var.c++;
-                        }
-                    } else {
-                        z3 = timestamp;
+                    i20Var2.a = true;
+                    h20 h20Var = (h20) i20Var2.h;
+                    if (h20Var != null) {
+                        h20Var.a.registerContentObserver(h20Var.b, false, h20Var);
                     }
-                    u60Var.d = j7;
-                    u60Var.e = j7 + u60Var.g + (u60Var.c << 32);
-                }
-                if (z3) {
-                    h70Var = h70Var2;
-                    i = i2;
-                    audioTimestamp = audioTimestamp22;
-                } else {
-                    ob5 ob5Var = v60Var.c;
-                    long j9 = audioTimestamp22.nanoTime / 1000;
-                    audioTimestamp = audioTimestamp22;
-                    long e03 = swc.e0(i62, u60Var2.e) + swc.F(nanoTime - (u60Var2.b.nanoTime / 1000), f2);
-                    if (Math.abs(j9 - nanoTime) > 5000000) {
-                        long j10 = u60Var.e;
-                        ob5Var.getClass();
-                        i = i2;
-                        String str3 = "Spurious audio timestamp (system clock mismatch): " + j10 + ", " + j9 + ", " + nanoTime + ", " + j5 + ", " + ((e70) ob5Var.a).b();
-                        HashSet hashSet = e67.a;
-                        b2e.g(str, str3);
-                        v60Var.a(4);
-                        h70Var = h70Var2;
-                    } else {
-                        long j11 = j5;
-                        i = i2;
-                        if (Math.abs(e03 - j11) > 5000000) {
-                            long j12 = u60Var.e;
-                            ob5Var.getClass();
-                            h70Var = h70Var2;
-                            u60Var3 = u60Var2;
-                            String str4 = "Spurious audio timestamp (frame position mismatch): " + j12 + ", " + j9 + ", " + nanoTime + ", " + j11 + ", " + ((e70) ob5Var.a).b();
-                            HashSet hashSet2 = e67.a;
-                            b2e.g(str, str4);
-                            b3 = 4;
-                            v60Var.a(4);
-                        } else {
-                            h70Var = h70Var2;
-                            u60Var3 = u60Var2;
-                            b3 = 4;
-                            if (v60Var.d == 4) {
-                                v60Var.a(0);
-                            }
-                        }
-                        b4 = v60Var.d;
-                        if (b4 == 0) {
-                            AudioTimestamp audioTimestamp3 = audioTimestamp;
-                            if (z3) {
-                                long j13 = audioTimestamp3.nanoTime;
-                                if (j13 / 1000 >= v60Var.e) {
-                                    v60Var.h = u60Var.e;
-                                    v60Var.i = j13 / 1000;
-                                    v60Var.a(1);
-                                }
-                            } else if (nanoTime - v60Var.e > j4) {
-                                v60Var.a(3);
-                            }
-                        } else if (b4 != 1) {
-                            if (b4 != 2) {
-                                if (b4 != 3) {
-                                    if (b4 != b3) {
-                                        qac.e();
-                                        return 0L;
-                                    }
-                                } else if (z3) {
-                                    v60Var.a(0);
-                                }
-                            } else if (!z3) {
-                                v60Var.a(0);
-                            }
-                        } else if (z3) {
-                            long j14 = u60Var.e;
-                            long j15 = v60Var.h;
-                            if (j14 > j15) {
-                                u60 u60Var4 = u60Var3;
-                                if (Math.abs((swc.F(nanoTime - (u60Var4.b.nanoTime / 1000), f2) + swc.e0(i62, u60Var4.e)) - (swc.F(nanoTime - v60Var.i, f2) + swc.e0(i62, j15))) < 1000) {
-                                    v60Var.a(2);
-                                }
-                            }
-                            if (nanoTime - v60Var.e > 2000000) {
-                                v60Var.a(3);
-                            } else {
-                                v60Var.h = u60Var.e;
-                                v60Var.i = audioTimestamp.nanoTime / 1000;
-                            }
-                        } else {
-                            v60Var.a(0);
-                        }
+                    z20.e(context2).registerAudioDeviceCallback((g20) i20Var2.e, handler);
+                    if (Build.VERSION.SDK_INT >= 32 && ((q7b) i20Var2.n) == null) {
+                        i20Var2.n = new q7b(context2, new f00(i20Var2, (byte) 6), Boolean.valueOf(ghe.T(context2)));
                     }
+                    b = f20.b(context2, context2.registerReceiver((tl) i20Var2.f, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG"), null, handler), (c20) i20Var2.w, (AudioDeviceInfo) i20Var2.s, i20Var2.o());
+                    i20Var2.r = b;
                 }
-                u60Var3 = u60Var2;
-                b3 = 4;
-                b4 = v60Var.d;
-                if (b4 == 0) {
-                }
-            } else {
-                j = b5;
-                h70Var = h70Var2;
-                i = i2;
+                this.g = b;
             }
         } else {
-            j = b5;
-            h70Var = h70Var2;
-            yzbVar = yzbVar2;
-            i = i2;
-            audioTrack = audioTrack2;
-            j2 = 1000;
-        }
-        yzbVar.getClass();
-        long nanoTime22 = System.nanoTime() / j2;
-        z = v60Var.d != 2;
-        h70 h70Var32 = h70Var;
-        if (z) {
-            b = h70Var32.b(nanoTime22);
-        } else {
-            float f3 = h70Var32.i;
-            u60 u60Var5 = v60Var.a;
-            b = swc.F(nanoTime22 - (u60Var5.b.nanoTime / j2), f3) + swc.e0(v60Var.b, u60Var5.e);
-        }
-        j3 = b;
-        e0 = swc.e0(i, j);
-        if (j3 < e0) {
-            h70Var32.e();
-            v60Var.a(0);
-            return e0;
-        }
-        int playState = audioTrack.getPlayState();
-        if (playState == 3) {
-            if (z || ((b2 = v60Var.d) != 0 && b2 != 1)) {
-                h70Var32.d(j3);
+            if (audioDeviceInfo != null && !audioDeviceInfo.equals((AudioDeviceInfo) i20Var.s)) {
+                i20Var.s = audioDeviceInfo;
+                Context context3 = (Context) i20Var.b;
+                c20 c20Var2 = (c20) i20Var.w;
+                List o = i20Var.o();
+                tq9 tq9Var = f20.e;
+                i20Var.p(f20.b(context3, context3.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), c20Var2, audioDeviceInfo, o));
             }
-            long j16 = h70Var32.z;
-            if (j16 != -9223372036854775807L) {
-                long j17 = j3 - h70Var32.y;
-                long F = swc.F(nanoTime22 - j16, h70Var32.i);
-                long j18 = h70Var32.y + F;
-                long abs = Math.abs(j18 - j3);
-                if (j17 != 0 && abs < 1000000) {
-                    long j19 = (F * 10) / 100;
-                    j3 = swc.k(j3, j18 - j19, j18 + j19);
-                }
+            i20 i20Var3 = this.h;
+            if (!Objects.equals(c20Var, (c20) i20Var3.w)) {
+                i20Var3.w = c20Var;
+                Context context4 = (Context) i20Var3.b;
+                AudioDeviceInfo audioDeviceInfo2 = (AudioDeviceInfo) i20Var3.s;
+                List o2 = i20Var3.o();
+                tq9 tq9Var2 = f20.e;
+                i20Var3.p(f20.b(context4, context4.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), c20Var, audioDeviceInfo2, o2));
             }
-            h70Var32.z = nanoTime22;
-            h70Var32.y = j3;
-        } else if (playState == 1) {
-            h70Var32.d(j3);
         }
-        return j3;
+        this.g.getClass();
     }
 
-    public final long b() {
-        if (!this.f) {
-            return this.l;
-        }
-        long j = this.k;
-        long j2 = this.g;
-        String str = swc.a;
-        return ((j + j2) - 1) / j2;
-    }
-
-    public final boolean c() {
-        return Build.VERSION.SDK_INT >= 29 && this.a.isOffloadedPlayback();
-    }
-
-    public final void d(int i, int i2) {
-        if (Build.VERSION.SDK_INT < 29) {
+    public final void f() {
+        if (this.a == null) {
             return;
         }
-        this.a.setOffloadDelayPadding(i, i2);
-    }
-
-    public final void e() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            AudioTrack audioTrack = this.a;
-            if (audioTrack.getPlayState() != 3) {
-                return;
-            }
-            audioTrack.setOffloadEndOfStream();
-            h70 h70Var = this.e;
-            h70Var.A = true;
-            h70Var.h.a.f = true;
-        }
-    }
-
-    public final void f(jw8 jw8Var) {
-        LogSessionId logSessionId;
-        if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = jw8Var.a();
-            logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-            if (a.equals(logSessionId)) {
-                return;
-            }
-            this.a.setLogSessionId(a);
-        }
-    }
-
-    public final boolean g(long j, int i, ByteBuffer byteBuffer) {
-        AudioTrack audioTrack;
-        int write;
-        boolean z;
-        bw6 bw6Var;
-        g70 g70Var;
-        k20 k20Var;
-        int i2;
-        long j2 = j;
-        k30 k30Var = this.b;
-        boolean z2 = this.f;
-        if (!z2 && this.p == 0) {
-            this.p = uf3.k(k30Var.a, byteBuffer);
-        }
-        il6 il6Var = this.i;
-        il6Var.getClass();
-        Thread currentThread = Thread.currentThread();
-        Thread thread = il6Var.b;
-        AudioTrack audioTrack2 = this.a;
-        if (currentThread == thread) {
-            long b = b();
-            if (Build.VERSION.SDK_INT >= 24) {
-                i2 = audioTrack2.getUnderrunCount();
-                audioTrack = audioTrack2;
-            } else {
-                boolean z3 = this.r;
-                audioTrack = audioTrack2;
-                boolean z4 = b > swc.s(audioTrack.getSampleRate(), a());
-                this.r = z4;
-                i2 = (!z3 || z4 || audioTrack.getPlayState() == 1) ? this.q : this.q + 1;
-            }
-            boolean z5 = i2 > this.q;
-            this.q = i2;
-            if (z5) {
-                il6Var.e(-1, new a00((byte) 4));
-            }
+        Looper myLooper = Looper.myLooper();
+        Looper looper = this.i;
+        boolean z = looper == null || looper == myLooper;
+        String name = looper == null ? "null" : looper.getThread().getName();
+        String name2 = myLooper != null ? myLooper.getThread().getName() : "null";
+        if (z) {
+            this.i = myLooper;
         } else {
-            audioTrack = audioTrack2;
+            dld.b(h7h.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, name2));
         }
-        int remaining = byteBuffer.remaining();
-        if (k30Var.d) {
-            if (j2 == Long.MIN_VALUE) {
-                j2 = this.m;
-            } else {
-                this.m = j2;
-            }
-            int remaining2 = byteBuffer.remaining();
-            if (Build.VERSION.SDK_INT >= 26) {
-                write = audioTrack.write(byteBuffer, remaining2, 1, j2 * 1000);
-            } else {
-                AudioTrack audioTrack3 = audioTrack;
-                if (this.n == null) {
-                    ByteBuffer allocate = ByteBuffer.allocate(16);
-                    this.n = allocate;
-                    allocate.order(ByteOrder.BIG_ENDIAN);
-                    this.n.putInt(1431633921);
-                }
-                if (this.o == 0) {
-                    this.n.putInt(4, remaining2);
-                    this.n.putLong(8, j2 * 1000);
-                    this.n.position(0);
-                    this.o = remaining2;
-                }
-                int remaining3 = this.n.remaining();
-                if (remaining3 > 0) {
-                    int write2 = audioTrack3.write(this.n, remaining3, 1);
-                    if (write2 < 0) {
-                        this.o = 0;
-                        write = write2;
-                    } else if (write2 < remaining3) {
-                        write = 0;
-                    }
-                }
-                write = audioTrack3.write(byteBuffer, remaining2, 1);
-                if (write < 0) {
-                    this.o = 0;
-                } else {
-                    this.o -= write;
-                }
-            }
-        } else {
-            write = audioTrack.write(byteBuffer, byteBuffer.remaining(), 1);
-        }
-        if (write >= 0) {
-            z = write == remaining;
-            if (z2) {
-                this.k += write;
-                return z;
-            }
-            if (z) {
-                this.l = (this.p * i) + this.l;
-            }
-            return z;
-        }
-        z = (Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32;
-        if (z && (bw6Var = this.c) != null && (k20Var = (g70Var = (g70) bw6Var.a).h) != null) {
-            h20 h20Var = h20.f;
-            g70Var.g = h20Var;
-            k20Var.p(h20Var);
-        }
-        throw new e30(write, z);
     }
 }

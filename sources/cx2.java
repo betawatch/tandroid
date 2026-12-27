@@ -1,30 +1,71 @@
 // default package
 
-import java.util.function.LongSupplier;
+import android.content.SharedPreferences;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class cx2 extends sw2 {
-    public long d;
-    public long e;
-    public long f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class cx2 extends pw2 {
+    public final Set d;
+    public final int e;
+    public volatile Set f;
 
-    public final dx2 u(gx2 gx2Var) {
-        long j = this.d;
-        r(j >= this.e && j <= this.f, Long.valueOf(j));
-        final long j2 = this.d;
-        dx2 dx2Var = new dx2(s(), new LongSupplier() { // from class: bx2
-            @Override // java.util.function.LongSupplier
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(gx2Var, dx2Var);
-        return dx2Var;
+    public cx2(String str, Set set, int i) {
+        super(str);
+        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
+        this.d = unmodifiableSet;
+        this.e = i;
+        this.f = unmodifiableSet;
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    @Override // pw2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        String str;
+        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
+            return false;
+        }
+        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
+        HashSet hashSet = new HashSet();
+        int size = tL_jsonArray.value.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
+            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
+                hashSet.add(str);
+            }
+        }
+        if (hashSet.equals(this.f)) {
+            return false;
+        }
+        this.f = DesugarCollections.unmodifiableSet(hashSet);
+        editor.putStringSet(e(), new HashSet(hashSet));
+        return true;
+    }
+
+    @Override // pw2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2 || this.f.equals(this.d)) {
+            return false;
+        }
+        this.f = this.d;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // pw2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
+            this.f = stringSet == null ? this.d : DesugarCollections.unmodifiableSet(new HashSet(stringSet));
+        } catch (ClassCastException e) {
+            mk4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

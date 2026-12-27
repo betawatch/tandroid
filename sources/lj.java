@@ -1,25 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class lj extends FrameLayout {
-    public final /* synthetic */ hl2[] a;
+public final class lj extends vg0 {
+    final Path K;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lj(Activity activity, hl2[] hl2VarArr) {
-        super(activity);
-        this.a = hl2VarArr;
+    public lj(Context context) {
+        super(context);
+        this.K = new Path();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        hl2[] hl2VarArr = this.a;
-        if (hl2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), cn.M(7.0f) + hl2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+    @Override // vg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.K.rewind();
+        this.K.addCircle(an.M(54.0f), an.M(53.0f), an.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.K, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

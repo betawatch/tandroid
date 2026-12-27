@@ -1,39 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class jn1 implements rz8 {
-    public static jn1 a(String str) {
-        int length = str.length();
-        if (length != 0) {
-            return length != 1 ? length != 2 ? new en1(str) : new hn1(str.charAt(0), str.charAt(1)) : new gn1(str.charAt(0), (byte) 0);
+public enum jn1 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(new int[]{2, 0}, (Charset) null, "IBM437"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF40(new int[]{1, 3}, StandardCharsets.ISO_8859_1, "ISO-8859-1"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF54(4, "ISO-8859-2"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF68(5, "ISO-8859-3"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF82(6, "ISO-8859-4"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(7, "ISO-8859-5"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF115(8, "ISO-8859-6"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF134(9, "ISO-8859-7"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF153(10, "ISO-8859-8"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF172(11, "ISO-8859-9"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF189(12, "ISO-8859-10"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF208(13, "ISO-8859-11", "x-iso-8859-11"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF229(15, "ISO-8859-13"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF248(16, "ISO-8859-14"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF267(17, "ISO-8859-15"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF288(18, "ISO-8859-16"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF307(20, "Shift_JIS"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF326(21, "windows-1250"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF347(22, "windows-1251"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF368(23, "windows-1252"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF387(24, "windows-1256"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF408(25, StandardCharsets.UTF_16BE, "UTF-16BE", "UnicodeBig"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF427(26, StandardCharsets.UTF_8, "UTF-8"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF452(new int[]{27, e38.z2}, StandardCharsets.US_ASCII, "US-ASCII"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF474(new int[]{28}, (Charset) null, new String[0]),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF497(29, "GB2312", "EUC_CN", "GBK"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF516(30, "EUC-KR");
+
+    public static final HashMap d = new HashMap();
+    public static final HashMap e = new HashMap();
+    public final int[] a;
+    public final Charset b;
+    public final String[] c;
+
+    static {
+        for (jn1 jn1Var : values()) {
+            for (int i : jn1Var.a) {
+                d.put(Integer.valueOf(i), jn1Var);
+            }
+            e.put(jn1Var.name(), jn1Var);
+            for (String str : jn1Var.c) {
+                e.put(str, jn1Var);
+            }
         }
-        return dn1.f;
     }
 
-    public static String d(char c) {
-        char[] cArr = new char[6];
-        cArr[0] = '\\';
-        cArr[1] = 'u';
-        cArr[2] = 0;
-        cArr[3] = 0;
-        cArr[4] = 0;
-        cArr[5] = 0;
-        for (int i = 0; i < 4; i++) {
-            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
-            c = (char) (c >> 4);
+    jn1(int i, String... strArr) {
+        this(new int[]{i}, (Charset) null, strArr);
+    }
+
+    public static jn1 a(Charset charset) {
+        jn1 jn1Var = (jn1) e.get(charset.name());
+        if (jn1Var == null || jn1Var.b != null || Charset.isSupported(jn1Var.name())) {
+            return jn1Var;
         }
-        return String.copyValueOf(cArr);
+        return null;
     }
 
-    @Override // rz8
-    public final boolean apply(Object obj) {
-        return b(((Character) obj).charValue());
+    jn1(int i, Charset charset, String... strArr) {
+        this(new int[]{i}, charset, strArr);
     }
 
-    public abstract boolean b(char c);
-
-    public jn1 c() {
-        return new en1(this);
+    jn1(int[] iArr, Charset charset, String... strArr) {
+        this.a = iArr;
+        this.b = charset;
+        this.c = strArr;
     }
 }

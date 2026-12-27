@@ -1,42 +1,62 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class c04 extends do9 {
-    public final b04[] a = new b04[4];
-    public final ArrayList b = new ArrayList();
+public final class c04 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ o04 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ e04 d;
 
-    @Override // do9
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        b04[] b04VarArr = this.a;
-        b04 b04Var = b04VarArr[i];
-        byte b = 0;
-        if (b04Var != null) {
-            b04Var.c.removeCallbacks(b04Var.d);
-            if (b04Var.e) {
-                b04Var.e = false;
-                a04 a04Var = b04Var.b;
-                if (a04Var != null) {
-                    a04Var.a(b04Var.a, false);
-                }
-            }
-            b04Var.f = true;
-        }
-        b04 b04Var2 = new b04(recyclerView, i, new a04(this, b));
-        b04VarArr[i] = b04Var2;
-        return b04Var2;
+    public c04(e04 e04Var, int i, o04 o04Var, boolean z) {
+        this.d = e04Var;
+        this.a = i;
+        this.b = o04Var;
+        this.c = z;
     }
 
-    public final float b(int i) {
-        b04 b04Var = this.a[i];
-        if (Build.VERSION.SDK_INT < 31 || b04Var == null || b04Var.isFinished()) {
-            return 0.0f;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        e04 e04Var = this.d;
+        boolean z = e04Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                e04Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                o04 o04Var = this.b;
+                o04Var.setText(subSequence);
+                o04Var.setSelection(o04Var.length());
+                e04Var.a = false;
+            }
+            e04Var.b(editable);
         }
-        return b04Var.getDistance();
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
+                    break;
+                } else {
+                    editable.delete(indexOf, indexOf + 1);
+                }
+            }
+        }
+        hp hpVar = e04Var.y;
+        if (hpVar == null || i <= 0) {
+            return;
+        }
+        hpVar.a();
+        e04Var.c();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

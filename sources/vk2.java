@@ -1,176 +1,499 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.Serializable;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.widget.RemoteViews;
+import android.widget.RemoteViewsService;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tlgen.TLMethod_messages_editMessage;
-import org.telegram.tlgen.TLMethod_messages_hideChatJoinRequest;
-import org.telegram.tlgen.TLMethod_messages_requestUrlAuth;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vk2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class vk2 implements RemoteViewsService.RemoteViewsFactory {
+    public ArrayList a;
+    public Context b;
+    public int c;
+    public k5 d;
+    public Paint e;
+    public RectF f;
+    public fv6 g;
+    public fv6 h;
+    public boolean i;
 
-    public /* synthetic */ vk2(h03 h03Var, ArrayList arrayList, ArrayList arrayList2, boolean z, String str) {
-        this.a = (byte) 1;
-        this.d = h03Var;
-        this.b = arrayList;
-        this.e = arrayList2;
-        this.c = z;
-        this.f = str;
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final int getCount() {
+        if (this.i) {
+            return 1;
+        }
+        return this.a.size() + 1;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int indexOf;
-        TL_iv.TL_inputRichMessage tL_inputRichMessage;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                bl2 bl2Var = (bl2) this.d;
-                int[] iArr = (int[]) this.e;
-                ArrayList arrayList = (ArrayList) this.b;
-                boolean z = this.c;
-                TLRPC.User user = (TLRPC.User) this.f;
-                bl2Var.getClass();
-                cn.g3(new pna(bl2Var, tL_error, tLObject, iArr, arrayList, z, user));
-                break;
-            case 1:
-                h03 h03Var = (h03) this.d;
-                ArrayList arrayList2 = (ArrayList) this.b;
-                ArrayList arrayList3 = (ArrayList) this.e;
-                boolean z2 = this.c;
-                String str = (String) this.f;
-                if (tL_error == null) {
-                    h03Var.getMessagesController().e4((TLRPC.Updates) tLObject, false);
-                    qs7 messagesStorage = h03Var.getMessagesStorage();
-                    messagesStorage.getClass();
-                    if (!arrayList2.isEmpty()) {
-                        messagesStorage.a.b(new o71(messagesStorage, arrayList2, (byte) 22));
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final RemoteViews getLoadingView() {
+        return null;
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(9:117|(1:119)(2:128|(1:130)(9:131|(1:133)(1:135)|134|121|122|123|124|99|100))|120|121|122|123|124|99|100) */
+    /* JADX WARN: Code restructure failed: missing block: B:126:0x03dc, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:127:0x03dd, code lost:
+    
+        mk4.g(r0, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x028e, code lost:
+    
+        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_messageActionChannelMigrateFrom) == false) goto L110;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:194:0x0533  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x023f  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0556  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x05a5  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x05d2  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x05d4  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x05af  */
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final RemoteViews getViewAt(int i) {
+        TLRPC.Chat chat;
+        TLRPC.User user;
+        TLRPC.FileLocation fileLocation;
+        String str;
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        boolean z;
+        Bitmap decodeFile;
+        vh7 vh7Var;
+        TLRPC.Dialog dialog;
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.Chat O0;
+        TLRPC.User user2;
+        CharSequence charSequence;
+        SpannableStringBuilder valueOf;
+        char c;
+        char c2;
+        String charSequence2;
+        char c3;
+        char c4;
+        SpannableStringBuilder spannableStringBuilder;
+        CharSequence charSequence3;
+        CharSequence charSequence4;
+        je0 je0Var;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        ArrayList arrayList = this.a;
+        Context context = this.b;
+        k5 k5Var = this.d;
+        if (this.i) {
+            RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
+            remoteViews.setTextViewText(R.id.widget_deleted_text, qo6.M0(2131742220, null));
+            return remoteViews;
+        }
+        if (i >= arrayList.size()) {
+            RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
+            remoteViews2.setTextViewText(R.id.widget_edititem_text, qo6.M0(2131743706, null));
+            Bundle bundle = new Bundle();
+            bundle.putInt("appWidgetId", this.c);
+            bundle.putInt("appWidgetType", 0);
+            bundle.putInt("currentAccount", k5Var.a);
+            Intent intent = new Intent();
+            intent.putExtras(bundle);
+            remoteViews2.setOnClickFillInIntent(R.id.widget_edititem, intent);
+            return remoteViews2;
+        }
+        Long l = (Long) arrayList.get(i);
+        CharSequence charSequence5 = "";
+        if (dm3.D(l.longValue())) {
+            user = kq7.w1(k5Var.a).b2(l);
+            if (user != null) {
+                str = zfe.D(user) ? qo6.M0(2131745463, null) : zfe.B(user) ? qo6.M0(2131745828, null) : zfe.z(user) ? qo6.M0(2131748970, null) : b03.m(0, user.first_name, user.last_name);
+                if (zfe.B(user) || zfe.D(user) || (userProfilePhoto = user.photo) == null || (fileLocation = userProfilePhoto.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
+                    chat = null;
+                    fileLocation = null;
+                } else {
+                    chat = null;
+                }
+            } else {
+                chat = null;
+                fileLocation = null;
+                str = "";
+            }
+        } else {
+            int i5 = k5Var.a;
+            int i6 = k5Var.a;
+            TLRPC.Chat O02 = kq7.w1(i5).O0(Long.valueOf(-l.longValue()));
+            if (O02 != null) {
+                if (yg2.p0(O02)) {
+                    String i7 = jx4.i(i6, O02, false);
+                    TLRPC.Chat O03 = kq7.w1(i6).O0(Long.valueOf(O02.linked_monoforum_id));
+                    if (O03 == null || (chatPhoto = O03.photo) == null || (fileLocation2 = chatPhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
+                        fileLocation2 = null;
                     }
-                    Utilities.h.b(new wz2(h03Var, arrayList3, b));
-                    for (int i = 0; i < arrayList3.size(); i++) {
-                        TLRPC.User user2 = (TLRPC.User) arrayList3.get(i);
-                        if (!TextUtils.isEmpty(user2.phone)) {
-                            h03Var.getMessagesStorage().e(user2.phone, "");
-                            e03 e03Var = (e03) h03Var.d0.get(user2.phone);
-                            if (e03Var != null && (indexOf = e03Var.g.indexOf(user2.phone)) != -1) {
-                                e03Var.h.set(indexOf, 1);
+                    fileLocation = fileLocation2;
+                    str = i7;
+                } else {
+                    str = O02.title;
+                    TLRPC.ChatPhoto chatPhoto2 = O02.photo;
+                    if (chatPhoto2 == null || (fileLocation = chatPhoto2.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
+                        chat = O02;
+                        user = null;
+                        fileLocation = null;
+                    }
+                }
+                chat = O02;
+                user = null;
+            } else {
+                chat = O02;
+                user = null;
+                fileLocation = null;
+                str = "";
+            }
+        }
+        RemoteViews remoteViews3 = new RemoteViews(context.getPackageName(), R.layout.shortcut_widget_item);
+        remoteViews3.setTextViewText(R.id.shortcut_widget_item_text, str);
+        if (fileLocation != null) {
+            try {
+                hk4.I(mfe.w0);
+                decodeFile = BitmapFactory.decodeFile(hk4.M(fileLocation, null, true, true).toString());
+            } catch (Throwable th) {
+                th = th;
+                z = true;
+                mk4.g(th, z);
+                vh7Var = (vh7) this.h.f(l.longValue());
+                dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+                if (vh7Var != null) {
+                }
+                if (dialog != null) {
+                }
+                i3 = 0;
+                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+                Bundle bundle2 = new Bundle();
+                if (dm3.D(l.longValue())) {
+                }
+                bundle2.putInt("currentAccount", k5Var.a);
+                Intent intent2 = new Intent();
+                intent2.putExtras(bundle2);
+                remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent2);
+                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+                return remoteViews3;
+            }
+        } else {
+            decodeFile = null;
+        }
+        try {
+            int M = an.M(48.0f);
+            Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+            createBitmap.eraseColor(0);
+            Canvas canvas = new Canvas(createBitmap);
+            if (decodeFile == null) {
+                if (user != null) {
+                    je0Var = new je0(0, user);
+                    if (zfe.B(user)) {
+                        je0Var.f(12);
+                    } else if (zfe.D(user)) {
+                        je0Var.f(1);
+                    }
+                } else {
+                    je0Var = new je0((krd) null);
+                    int i8 = k5Var.a;
+                    je0Var.p(chat);
+                }
+                je0Var.setBounds(0, 0, M, M);
+                je0Var.draw(canvas);
+            } else {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
+                if (this.e == null) {
+                    this.e = new Paint(1);
+                    this.f = new RectF();
+                }
+                float width = M / decodeFile.getWidth();
+                canvas.save();
+                canvas.scale(width, width);
+                this.e.setShader(bitmapShader);
+                this.f.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
+                canvas.drawRoundRect(this.f, decodeFile.getWidth(), decodeFile.getHeight(), this.e);
+                canvas.restore();
+            }
+            canvas.setBitmap(null);
+            remoteViews3.setImageViewBitmap(R.id.shortcut_widget_item_avatar, createBitmap);
+        } catch (Throwable th2) {
+            th = th2;
+            z = true;
+            mk4.g(th, z);
+            vh7Var = (vh7) this.h.f(l.longValue());
+            dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+            if (vh7Var != null) {
+            }
+            if (dialog != null) {
+            }
+            i3 = 0;
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+            Bundle bundle22 = new Bundle();
+            if (dm3.D(l.longValue())) {
+            }
+            bundle22.putInt("currentAccount", k5Var.a);
+            Intent intent22 = new Intent();
+            intent22.putExtras(bundle22);
+            remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent22);
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+            return remoteViews3;
+        }
+        vh7Var = (vh7) this.h.f(l.longValue());
+        dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+        if (vh7Var != null) {
+            long d1 = vh7Var.d1();
+            if (dm3.D(d1)) {
+                user2 = kq7.w1(k5Var.a).b2(Long.valueOf(d1));
+                O0 = null;
+            } else {
+                O0 = kq7.w1(k5Var.a).O0(Long.valueOf(-d1));
+                user2 = null;
+            }
+            int color = context.getResources().getColor(R.color.widget_text);
+            if (vh7Var.k instanceof TLRPC.TL_messageService) {
+                if (yg2.T(chat)) {
+                    TLRPC.MessageAction messageAction = vh7Var.k.action;
+                    charSequence4 = charSequence5;
+                    if (!(messageAction instanceof TLRPC.TL_messageActionHistoryClear)) {
+                        charSequence4 = charSequence5;
+                    }
+                    color = context.getResources().getColor(R.color.widget_action_text);
+                    charSequence3 = charSequence4;
+                }
+                charSequence4 = vh7Var.v;
+                color = context.getResources().getColor(R.color.widget_action_text);
+                charSequence3 = charSequence4;
+            } else {
+                String str2 = "🎧 ";
+                if (chat == null || O0 != null || (yg2.T(chat) && !yg2.n0(chat))) {
+                    TLRPC.Message message = vh7Var.k;
+                    TLRPC.MessageMedia messageMedia = message.media;
+                    if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && (messageMedia.photo instanceof TLRPC.TL_photoEmpty) && messageMedia.ttl_seconds != 0) {
+                        charSequence3 = qo6.M0(2131753900, null);
+                    } else if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && (messageMedia.document instanceof TLRPC.TL_documentEmpty) && messageMedia.ttl_seconds != 0) {
+                        charSequence3 = qo6.M0(2131753885, null);
+                    } else if (vh7Var.z != null) {
+                        if (vh7.X4(message)) {
+                            str2 = "📹 ";
+                        } else if (vh7.d5(vh7Var.k)) {
+                            str2 = "🎤 ";
+                        } else if (!vh7Var.U3()) {
+                            str2 = vh7.d4(vh7Var.k) ? "🖼 " : "📎 ";
+                        }
+                        charSequence3 = str2 + ((Object) vh7Var.z);
+                    } else {
+                        if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
+                            charSequence = "📊 " + ((TLRPC.TL_messageMediaPoll) messageMedia).poll.question.text;
+                        } else if (messageMedia instanceof TLRPC.TL_messageMediaGame) {
+                            charSequence = "🎮 " + vh7Var.k.media.game.title;
+                        } else if (vh7Var.D == 14) {
+                            charSequence = qz6.o("🎧 ", vh7Var.A1(true), " - ", vh7Var.C1(true));
+                        } else {
+                            charSequence = vh7Var.v;
+                            an.z1(charSequence, vh7Var.b2, null);
+                        }
+                        CharSequence charSequence6 = charSequence;
+                        charSequence3 = charSequence6;
+                        if (vh7Var.k.media != null) {
+                            charSequence3 = charSequence6;
+                            if (!vh7Var.R3()) {
+                                color = context.getResources().getColor(R.color.widget_action_text);
+                                charSequence3 = charSequence6;
                             }
                         }
                     }
-                    cn.g3(new gi((Object) h03Var, (Object) arrayList3, z2, (Object) str, (byte) 14));
-                    break;
-                }
-                break;
-            case 2:
-                be7 be7Var = (be7) this.d;
-                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.e;
-                boolean z3 = this.c;
-                TLRPC.User user3 = (TLRPC.User) this.f;
-                TLMethod_messages_hideChatJoinRequest tLMethod_messages_hideChatJoinRequest = (TLMethod_messages_hideChatJoinRequest) this.b;
-                if (tL_error == null) {
-                    cq7.w1(be7Var.k).e4((TLRPC.TL_updates) tLObject, false);
-                }
-                cn.g3(new pna(be7Var, tL_error, tLObject, tL_chatInviteImporter, z3, user3, tLMethod_messages_hideChatJoinRequest));
-                break;
-            case 3:
-                cn.g3(new zna(this.d, (Object) tLObject, this.e, this.b, (Serializable) this.f, this.c, (byte) 0));
-                break;
-            case 4:
-                epa epaVar = (epa) this.d;
-                boolean z4 = this.c;
-                qh7 qh7Var = (qh7) this.e;
-                TLMethod_messages_editMessage tLMethod_messages_editMessage = (TLMethod_messages_editMessage) this.b;
-                e eVar = (e) this.f;
-                if (tL_error == null) {
-                    if (z4 && qh7Var != null) {
-                        qh7Var.B2 = true;
-                    }
-                    epaVar.getMessagesController().e4((TLRPC.Updates) tLObject, false);
-                    cn.g3(new wv1(epaVar, qh7Var));
-                    break;
                 } else {
-                    byte b2 = 2;
-                    if (ol4.r(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        bo7 bo7Var = new bo7(epaVar, tLMethod_messages_editMessage, qh7Var, eVar, z4);
-                        if (qh7Var != null && (tL_inputRichMessage = tLMethod_messages_editMessage.rich_message) != null) {
-                            ArrayList arrayList4 = new ArrayList(tL_inputRichMessage.documents.size() + tL_inputRichMessage.photos.size());
-                            arrayList4.addAll(tL_inputRichMessage.photos);
-                            arrayList4.addAll(tL_inputRichMessage.documents);
-                            if (!arrayList4.isEmpty()) {
-                                int c = ol4.c(str2);
-                                if (c < 0 || c >= arrayList4.size()) {
+                    String M0 = vh7Var.a4() ? qo6.M0(2131750383, null) : user2 != null ? zfe.k(user2, true).replace("\n", "") : "DELETED";
+                    CharSequence charSequence7 = vh7Var.z;
+                    try {
+                        if (charSequence7 != null) {
+                            String charSequence8 = charSequence7.toString();
+                            if (charSequence8.length() > 150) {
+                                charSequence8 = charSequence8.substring(0, e38.f2);
+                            }
+                            if (vh7.X4(vh7Var.k)) {
+                                str2 = "📹 ";
+                            } else if (vh7.d5(vh7Var.k)) {
+                                str2 = "🎤 ";
+                            } else if (!vh7Var.U3()) {
+                                str2 = vh7.d4(vh7Var.k) ? "🖼 " : "📎 ";
+                            }
+                            valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", str2 + charSequence8.replace('\n', ' '), M0));
+                        } else if (vh7Var.k.media == null || vh7Var.R3()) {
+                            String str3 = vh7Var.k.message;
+                            if (str3 != null) {
+                                if (str3.length() > 150) {
+                                    c = 0;
+                                    str3 = str3.substring(0, e38.f2);
+                                } else {
                                     c = 0;
                                 }
-                                epaVar.getFileRefController().u(new Object[]{arrayList4.get(c), bo7Var}, qh7Var);
-                                break;
+                                Object[] objArr = new Object[2];
+                                objArr[c] = str3.replace('\n', ' ').trim();
+                                objArr[1] = M0;
+                                valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr));
+                            } else {
+                                valueOf = SpannableStringBuilder.valueOf("");
                             }
+                        } else {
+                            color = context.getResources().getColor(R.color.widget_action_text);
+                            TLRPC.MessageMedia messageMedia2 = vh7Var.k.media;
+                            if (messageMedia2 instanceof TLRPC.TL_messageMediaPoll) {
+                                charSequence2 = qz6.n("📊 \u2068", ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.question.text, "\u2069");
+                            } else if (messageMedia2 instanceof TLRPC.TL_messageMediaGame) {
+                                charSequence2 = qz6.n("🎮 \u2068", messageMedia2.game.title, "\u2069");
+                            } else {
+                                if (vh7Var.D == 14) {
+                                    c2 = 1;
+                                    charSequence2 = w50.j("🎧 \u2068", vh7Var.A1(true), " - ", vh7Var.C1(true), "\u2069");
+                                } else {
+                                    c2 = 1;
+                                    charSequence2 = vh7Var.v.toString();
+                                }
+                                c3 = ' ';
+                                c4 = '\n';
+                                String replace = charSequence2.replace(c4, c3);
+                                Object[] objArr2 = new Object[2];
+                                objArr2[0] = replace;
+                                objArr2[c2] = M0;
+                                SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr2));
+                                valueOf2.setSpan(new zw4(ord.i9, null), M0.length() + 2, valueOf2.length(), 33);
+                                spannableStringBuilder = valueOf2;
+                                spannableStringBuilder.setSpan(new zw4(ord.e9, null), 0, M0.length() + 1, 33);
+                                charSequence3 = spannableStringBuilder;
+                            }
+                            c3 = ' ';
+                            c4 = '\n';
+                            c2 = 1;
+                            String replace2 = charSequence2.replace(c4, c3);
+                            Object[] objArr22 = new Object[2];
+                            objArr22[0] = replace2;
+                            objArr22[c2] = M0;
+                            SpannableStringBuilder valueOf22 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr22));
+                            valueOf22.setSpan(new zw4(ord.i9, null), M0.length() + 2, valueOf22.length(), 33);
+                            spannableStringBuilder = valueOf22;
+                            spannableStringBuilder.setSpan(new zw4(ord.e9, null), 0, M0.length() + 1, 33);
+                            charSequence3 = spannableStringBuilder;
                         }
+                        spannableStringBuilder.setSpan(new zw4(ord.e9, null), 0, M0.length() + 1, 33);
+                        charSequence3 = spannableStringBuilder;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        charSequence3 = spannableStringBuilder;
                     }
-                    cn.g3(new yka(epaVar, qh7Var, b2));
-                    if (eVar != null) {
-                        cn.g3(new loa(epaVar, tL_error, eVar, tLMethod_messages_editMessage, (byte) 0));
-                        break;
-                    }
+                    spannableStringBuilder = valueOf;
                 }
-                break;
-            case 5:
-                Utilities.d.b(new pna((k3b) this.d, tLObject, (TL_account.inputSimStatus) this.e, (yw9) this.b, tL_error, this.c, (String) this.f));
-                break;
-            default:
-                cn.g3(new pna((lrc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
-                break;
+            }
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, qo6.e1(vh7Var.k.date));
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, charSequence3.toString());
+            remoteViews3.setTextColor(R.id.shortcut_widget_item_message, color);
+        } else {
+            if (dialog == null || (i2 = dialog.last_message_date) == 0) {
+                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, "");
+            } else {
+                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, qo6.e1(i2));
+            }
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, "");
+        }
+        if (dialog != null || (i4 = dialog.unread_count) <= 0) {
+            i3 = 0;
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+        } else {
+            i3 = 0;
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_badge, String.format("%d", Integer.valueOf(i4)));
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 0);
+            if (kq7.w1(k5Var.a).t2(dialog.id, 0L, null)) {
+                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_muted_background);
+            } else {
+                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_background);
+            }
+        }
+        Bundle bundle222 = new Bundle();
+        if (dm3.D(l.longValue())) {
+            bundle222.putLong("userId", l.longValue());
+        } else {
+            bundle222.putLong("chatId", -l.longValue());
+        }
+        bundle222.putInt("currentAccount", k5Var.a);
+        Intent intent222 = new Intent();
+        intent222.putExtras(bundle222);
+        remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent222);
+        remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+        return remoteViews3;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final int getViewTypeCount() {
+        return 2;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final boolean hasStableIds() {
+        return true;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onCreate() {
+        a.v();
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onDataSetChanged() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        fv6 fv6Var = this.h;
+        fv6Var.b();
+        k5 k5Var = this.d;
+        if (k5Var != null) {
+            int i = k5Var.a;
+            if (mfe.h(i).o()) {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                fv6 fv6Var2 = new fv6();
+                at7 b0 = at7.b0(i);
+                int i2 = this.c;
+                fv6 fv6Var3 = this.g;
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                b0.a.b(new js7(b0, i2, arrayList, 0, fv6Var3, fv6Var2, arrayList3, arrayList2, countDownLatch));
+                try {
+                    countDownLatch.await();
+                } catch (Exception e) {
+                    b0.p(e, true);
+                }
+                kq7.w1(i).q4(arrayList2, true);
+                kq7.w1(i).j4(arrayList3, true);
+                fv6Var.b();
+                int m = fv6Var2.m();
+                for (int i3 = 0; i3 < m; i3++) {
+                    fv6Var.k(fv6Var2.j(i3), new vh7(k5Var.a, (TLRPC.Message) fv6Var2.n(i3), (fv6) null, (fv6) null, false, true));
+                }
+            }
         }
     }
 
-    public /* synthetic */ vk2(be7 be7Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLMethod_messages_hideChatJoinRequest tLMethod_messages_hideChatJoinRequest) {
-        this.a = (byte) 2;
-        this.d = be7Var;
-        this.e = tL_chatInviteImporter;
-        this.c = z;
-        this.f = user;
-        this.b = tLMethod_messages_hideChatJoinRequest;
-    }
-
-    public /* synthetic */ vk2(epa epaVar, TLMethod_messages_requestUrlAuth tLMethod_messages_requestUrlAuth, wx1 wx1Var, String str, boolean z) {
-        this.a = (byte) 3;
-        this.d = epaVar;
-        this.e = tLMethod_messages_requestUrlAuth;
-        this.b = wx1Var;
-        this.f = str;
-        this.c = z;
-    }
-
-    public /* synthetic */ vk2(Object obj, Object obj2, Object obj3, boolean z, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = obj3;
-        this.c = z;
-        this.f = obj4;
-    }
-
-    public /* synthetic */ vk2(Object obj, boolean z, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.e = obj2;
-        this.b = obj3;
-        this.f = obj4;
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onDestroy() {
     }
 }

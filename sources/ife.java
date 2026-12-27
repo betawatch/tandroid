@@ -1,121 +1,221 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class ife {
-    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
-        java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.SSAVar.use(jadx.core.dex.instructions.args.RegisterArg)" because "ssaVar" is null
-        	at jadx.core.dex.nodes.InsnNode.rebindArgs(InsnNode.java:493)
-        	at jadx.core.dex.instructions.mods.TernaryInsn.rebindArgs(TernaryInsn.java:92)
-        	at jadx.core.dex.visitors.regions.TernaryMod.replaceWithTernary(TernaryMod.java:340)
-        	at jadx.core.dex.visitors.regions.TernaryMod.processOneBranchTernary(TernaryMod.java:272)
-        	at jadx.core.dex.visitors.regions.TernaryMod.makeTernaryInsn(TernaryMod.java:77)
-        	at jadx.core.dex.visitors.regions.TernaryMod.processRegion(TernaryMod.java:62)
-        	at jadx.core.dex.visitors.regions.TernaryMod.enterRegion(TernaryMod.java:45)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:67)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
-        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
-        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:19)
-        	at jadx.core.dex.visitors.regions.TernaryMod.process(TernaryMod.java:35)
-        	at jadx.core.dex.visitors.regions.IfRegionVisitor.process(IfRegionVisitor.java:34)
-        	at jadx.core.dex.visitors.regions.LoopRegionVisitor.visit(LoopRegionVisitor.java:57)
-        */
-    public static boolean a(java.lang.String r6, java.lang.String r7) {
-        /*
-            int r0 = r6.length()
-            if (r6 == r7) goto L2e
-            int r1 = r7.length()
-            r2 = 0
-            if (r0 != r1) goto L2d
-            r1 = r2
-        Le:
-            if (r1 >= r0) goto L2e
-            char r3 = r6.charAt(r1)
-            char r4 = r7.charAt(r1)
-            if (r3 == r4) goto L2a
-            r3 = r3 | 32
-            int r3 = r3 + (-97)
-            char r3 = (char) r3
-            r5 = 26
-            if (r3 >= r5) goto L2d
-            r4 = r4 | 32
-            int r4 = r4 + (-97)
-            char r4 = (char) r4
-            if (r3 != r4) goto L2d
-        L2a:
-            int r1 = r1 + 1
-            goto Le
-        L2d:
-            return r2
-        L2e:
-            r6 = 1
-            return r6
-        */
-        throw new UnsupportedOperationException("Method not decompiled: ife.a(java.lang.String, java.lang.String):boolean");
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ife extends FrameLayout implements hrd {
+    public final krd a;
+    public final vg0 b;
+    public final xh0 c;
+    public final i5b d;
+    public final ImageView e;
+    public final je0 f;
+    public String h;
+    public int n;
+    public final int r;
+    public int s;
+    public int w;
+    public final boolean x;
+
+    public ife(Context context, krd krdVar) {
+        super(context);
+        this.r = mfe.w0;
+        this.x = true;
+        this.a = krdVar;
+        this.s = ord.u0(ord.s6, krdVar);
+        this.w = ord.u0(ord.h6, krdVar);
+        this.f = new je0((krd) null);
+        vg0 vg0Var = new vg0(context);
+        this.b = vg0Var;
+        vg0Var.setRoundRadius(an.M(24.0f));
+        boolean z = qo6.a0;
+        addView(vg0Var, tzg.d(48, 48.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 11.0f, z ? 11.0f : 0.0f, 0.0f));
+        xh0 xh0Var = new xh0(context, (byte) 5);
+        this.c = xh0Var;
+        e38.i(xh0Var);
+        qsd.W(xh0Var, ord.A6, krdVar);
+        xh0Var.setTextSize(17);
+        xh0Var.setGravity((qo6.a0 ? 5 : 3) | 48);
+        boolean z2 = qo6.a0;
+        addView(xh0Var, tzg.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 14.5f, z2 ? 72.0f : 28.0f, 0.0f));
+        i5b i5bVar = new i5b(context);
+        this.d = i5bVar;
+        i5bVar.setTextSize(14);
+        i5bVar.setGravity((qo6.a0 ? 5 : 3) | 48);
+        boolean z3 = qo6.a0;
+        addView(i5bVar, tzg.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 37.5f, z3 ? 72.0f : 28.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        qsd.s(imageView, ord.g6, krdVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setVisibility(8);
+        boolean z4 = qo6.a0;
+        addView(imageView, tzg.d(-2, -2.0f, (z4 ? 5 : 3) | 16, z4 ? 0.0f : 16.0f, 0.0f, z4 ? 16.0f : 0.0f, 0.0f));
     }
 
-    public static boolean b(char c) {
-        return c >= 'A' && c <= 'Z';
-    }
-
-    public static String c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            if (b(str.charAt(i))) {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (b(c)) {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
+    public final void a(String str, TLObject tLObject) {
+        TLRPC.Chat chat;
+        TLRPC.User user;
+        TLRPC.UserStatus userStatus;
+        vg0 vg0Var = this.b;
+        i5b i5bVar = this.d;
+        xh0 xh0Var = this.c;
+        if (tLObject == null && str == null) {
+            this.h = null;
+            xh0Var.k("");
+            i5bVar.l("", false);
+            vg0Var.setImageDrawable(null);
+            return;
         }
-        return str;
+        this.h = str;
+        if (tLObject instanceof TLRPC.User) {
+            user = (TLRPC.User) tLObject;
+            chat = null;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            chat = (TLRPC.Chat) tLObject;
+            user = null;
+        } else {
+            chat = null;
+            user = null;
+        }
+        je0 je0Var = this.f;
+        if (user != null) {
+            je0Var.q(user);
+        } else if (chat != null) {
+            je0Var.p(chat);
+        } else {
+            je0Var.j(this.n, "#", null, null);
+        }
+        xh0Var.k(user != null ? zfe.r(user) : chat.title);
+        if (this.h != null) {
+            i5bVar.setTextColor(this.s);
+            i5bVar.l(this.h, false);
+            if (vg0Var != null) {
+                vg0Var.g(user, je0Var);
+            }
+        } else if (user != null) {
+            if (user.bot) {
+                i5bVar.setTextColor(this.s);
+                if (user.bot_chat_history) {
+                    i5bVar.l(qo6.M0(2131752889, null), false);
+                } else {
+                    i5bVar.l(qo6.M0(2131752890, null), false);
+                }
+            } else {
+                long j = user.id;
+                int i = this.r;
+                if (j == mfe.h(i).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i).getCurrentTime()) || kq7.w1(i).f0.containsKey(Long.valueOf(user.id)))) {
+                    i5bVar.setTextColor(this.w);
+                    i5bVar.l(qo6.M0(2131747391, null), false);
+                } else {
+                    i5bVar.setTextColor(this.s);
+                    i5bVar.l(qo6.d0(i, user, null, null), false);
+                }
+            }
+            vg0Var.g(user, je0Var);
+        } else if (chat != null) {
+            i5bVar.setTextColor(this.s);
+            if (!yg2.T(chat) || chat.megagroup) {
+                int i2 = chat.participants_count;
+                if (i2 != 0) {
+                    i5bVar.l(qo6.G(i2, "Members", new Object[0]), false);
+                } else if (chat.has_geo) {
+                    i5bVar.l(qo6.M0(2131748281, null), false);
+                } else if (yg2.t0(chat)) {
+                    i5bVar.l(qo6.M0(2131748277, null), false);
+                } else {
+                    i5bVar.l(qo6.M0(2131748280, null), false);
+                }
+            } else {
+                int i3 = chat.participants_count;
+                if (i3 != 0) {
+                    i5bVar.l(qo6.G(i3, "Subscribers", new Object[0]), false);
+                } else if (yg2.t0(chat)) {
+                    i5bVar.l(qo6.M0(2131752247, null), false);
+                } else {
+                    i5bVar.l(qo6.M0(2131752258, null), false);
+                }
+            }
+            vg0Var.g(chat, je0Var);
+        } else {
+            vg0Var.setImageDrawable(je0Var);
+        }
+        vg0Var.setRoundRadius(an.M((chat == null || !chat.forum) ? 24.0f : 14.0f));
+        ImageView imageView = this.e;
+        if (imageView.getVisibility() != 0) {
+            imageView.getVisibility();
+        } else {
+            imageView.setVisibility(8);
+            imageView.setImageResource(0);
+        }
     }
 
-    public static String d(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(70.0f), TLObject.FLAG_30));
+    }
+
+    public void setCurrentId(int i) {
+        this.n = i;
+    }
+
+    public void setNameTypeface(Typeface typeface) {
+        this.c.setTypeface(typeface);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        int i;
+        int i2;
+        try {
+            int i3 = this.s;
+            int i4 = this.w;
+            krd krdVar = this.a;
+            if (this.x) {
+                this.s = ord.u0(ord.s6, krdVar);
+                this.w = ord.u0(ord.h6, krdVar);
             }
-            i++;
+            i5b i5bVar = this.d;
+            if (i5bVar != null) {
+                int textColor = i5bVar.getTextColor();
+                if (textColor == i4 && i4 != (i2 = this.w)) {
+                    i5bVar.setTextColor(i2);
+                } else {
+                    if (textColor != i3 || i3 == (i = this.s)) {
+                        return;
+                    }
+                    i5bVar.setTextColor(i);
+                }
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
-        return str;
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void setCheckDisabled(boolean z) {
     }
 }

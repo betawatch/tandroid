@@ -1,69 +1,36 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class y06 extends ej0 implements Serializable {
-    public final transient eq9 e;
-    public final transient int f;
+public final class y06 extends jee {
+    public final jee b;
+    public Object c;
+    public jee d;
 
-    public y06(eq9 eq9Var, int i) {
-        this.e = eq9Var;
-        this.f = i;
+    public y06(u06 u06Var) {
+        super((byte) 0);
+        this.b = u06Var.e.entrySet().iterator();
+        this.c = null;
+        this.d = i76.e;
     }
 
-    @Override // r3
-    public final boolean c(Object obj) {
-        return obj != null && super.c(obj);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.d.hasNext() || this.b.hasNext();
     }
 
-    @Override // r3
-    public final Collection e() {
-        return new d16(this);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return (s06) super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new c16(this);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        x06 x06Var = (x06) this.e.get(obj);
-        if (x06Var != null) {
-            return x06Var;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((o06) entry.getValue()).iterator();
         }
-        zv4 zv4Var = x06.b;
-        return zp9.e;
-    }
-
-    @Override // r3
-    public final Set j() {
-        return this.e.keySet();
-    }
-
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    @Override // r3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public b16 a() {
-        return this.e;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new p06(obj, this.d.next());
     }
 }

@@ -1,72 +1,168 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nj8 implements cxc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oj8 b;
+public final class nj8 implements TextWatcher {
+    public final String[] a = {"34", "37"};
+    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
+    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
+    public int d = -1;
+    public int e;
+    public final /* synthetic */ p f;
 
-    public /* synthetic */ nj8(oj8 oj8Var, byte b) {
-        this.a = b;
-        this.b = oj8Var;
+    public nj8(p pVar) {
+        this.f = pVar;
     }
 
-    @Override // cxc
-    public final void a(Object obj) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         int i;
-        ak8 ak8Var;
-        vj8 vj8Var;
-        byte b = this.a;
-        oj8 oj8Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                vj8 vj8Var2 = oj8Var.e;
-                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) vj8Var2.Q.get(num);
-                vj8Var2.O = starGift;
-                ck8 ck8Var = vj8Var2.t0;
-                ot9 ot9Var = vj8Var2.N;
-                if (starGift == null) {
-                    if (ot9Var != null) {
-                        ot9Var.i();
-                        vj8Var2.N = null;
-                    }
-                } else if (ot9Var == null || !ot9Var.k(starGift.id)) {
-                    i = ((e) ck8Var).currentAccount;
-                    ot9 ot9Var2 = new ot9(i, vj8Var2.O.id, new nj8(oj8Var, (byte) 2));
-                    ot9Var2.x = true;
-                    vj8Var2.N = ot9Var2;
-                    ot9Var2.q(false);
-                }
-                vj8Var2.e();
-                (ck8Var.M.getCurrentPosition() == 1 ? ck8Var.n : ck8Var.h).d();
-                break;
-            case 1:
-                vj8 vj8Var3 = oj8Var.e;
-                vj8Var3.h = ((Integer) obj).intValue();
-                vj8Var3.r = null;
-                vj8Var3.s = null;
-                vj8Var3.M = null;
-                vj8Var3.j(true);
-                vj8Var3.i();
-                vj8Var3.f(true);
-                uj8 uj8Var = vj8Var3.H;
-                if (uj8Var != null) {
-                    uj8Var.invalidate();
-                }
-                ck8 ck8Var2 = vj8Var3.t0;
-                vj8 vj8Var4 = ck8Var2.n;
-                if (vj8Var4 != null && (ak8Var = vj8Var4.a) != null && (vj8Var = ck8Var2.h) != null) {
-                    ak8Var.a(vj8Var.h);
+        boolean z;
+        int i2;
+        int i3;
+        String[] strArr;
+        int i4;
+        String str;
+        p pVar = this.f;
+        if (pVar.s0) {
+            return;
+        }
+        int i5 = 0;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        int i6 = 3;
+        int i7 = 1;
+        if (this.d == 3) {
+            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i8 = 0;
+        while (i8 < obj.length()) {
+            int i9 = i8 + 1;
+            String substring = obj.substring(i8, i9);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
+            }
+            i8 = i9;
+        }
+        pVar.s0 = true;
+        String str2 = null;
+        int i10 = 100;
+        if (sb.length() > 0) {
+            String sb2 = sb.toString();
+            int i11 = 0;
+            while (true) {
+                if (i11 >= i6) {
+                    i = i7;
                     break;
                 }
-                break;
-            default:
-                oj8Var.e.d();
-                break;
+                if (i11 == 0) {
+                    strArr = this.c;
+                    i4 = 16;
+                    str = "xxxx xxxx xxxx xxxx";
+                } else if (i11 != i7) {
+                    strArr = this.b;
+                    i4 = 14;
+                    str = "xxxx xxxx xxxx xx";
+                } else {
+                    strArr = this.a;
+                    i4 = 15;
+                    str = "xxxx xxxx xxxx xxx";
+                }
+                i = i7;
+                for (int i12 = i5; i12 < strArr.length; i12++) {
+                    String str3 = strArr[i12];
+                    if (sb2.length() <= str3.length()) {
+                        if (str3.startsWith(sb2)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    } else {
+                        if (sb2.startsWith(str3)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    }
+                }
+                if (str2 != null) {
+                    break;
+                }
+                i11++;
+                i7 = i;
+                i5 = 0;
+                i6 = 3;
+            }
+            if (sb.length() > i10) {
+                sb.setLength(i10);
+            }
+        } else {
+            i = 1;
         }
+        if (str2 != null) {
+            if (sb.length() == i10) {
+                pVar.f[i].requestFocus();
+            }
+            qsd.X(editTextBoldCursor, ord.A6, pVar.c1);
+            int i13 = 0;
+            while (true) {
+                if (i13 >= sb.length()) {
+                    break;
+                }
+                if (i13 < str2.length()) {
+                    if (str2.charAt(i13) == ' ') {
+                        sb.insert(i13, ' ');
+                        i13++;
+                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
+                            selectionStart++;
+                        }
+                    }
+                    i13++;
+                } else {
+                    sb.insert(i13, ' ');
+                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
+                        selectionStart++;
+                    }
+                }
+            }
+        }
+        if (sb.toString().equals(editable.toString())) {
+            z = false;
+        } else {
+            z = false;
+            editable.replace(0, editable.length(), sb);
+        }
+        if (selectionStart >= 0) {
+            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+        }
+        pVar.s0 = z;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.d = 1;
+            return;
+        }
+        if (i2 != 1 || i3 != 0) {
+            this.d = -1;
+        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
+            this.d = 2;
+        } else {
+            this.d = 3;
+            this.e = i - 1;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

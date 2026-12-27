@@ -1,21 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
 public final class mp7 {
-    public final int a;
-    public final int b;
-
-    public mp7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mp7)) {
-            return false;
-        }
-        mp7 mp7Var = (mp7) obj;
-        return this.a == mp7Var.a && this.b == mp7Var.b;
-    }
+    public boolean a;
+    public long b;
+    public vic c;
 }

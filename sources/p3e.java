@@ -1,72 +1,108 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p3e implements iq9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i6e b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class p3e extends no9 {
+    public final /* synthetic */ q3e c;
 
-    public /* synthetic */ p3e(i6e i6eVar, String str, String str2, byte b) {
-        this.a = b;
-        this.b = i6eVar;
-        this.c = str;
-        this.d = str2;
+    public p3e(q3e q3eVar) {
+        this.c = q3eVar;
     }
 
-    @Override // iq9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                i6e i6eVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                o8g o8gVar = (o8g) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                rjf.j("Not connected to device", i6eVar.G == 2);
-                jyd jydVar = (jyd) o8gVar.k();
-                Parcel R = jydVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = r7e.a;
-                R.writeInt(0);
-                jydVar.W(R, 14);
-                synchronized (i6eVar.s) {
-                    if (i6eVar.p != null) {
-                        i6eVar.i(2477);
-                    }
-                    i6eVar.p = taskCompletionSource;
-                }
-                return;
-            default:
-                i6e i6eVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                o8g o8gVar2 = (o8g) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = i6eVar2.C;
-                long incrementAndGet = i6eVar2.r.incrementAndGet();
-                rjf.j("Not connected to device", i6eVar2.G == 2);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    jyd jydVar2 = (jyd) o8gVar2.k();
-                    Parcel R2 = jydVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    jydVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
+    @Override // no9
+    public final boolean D(pp9 pp9Var) {
+        int i = pp9Var.f;
+        return i == 3 || i == 2;
+    }
+
+    @Override // to9
+    public final int b() {
+        q3e q3eVar = this.c;
+        if (q3eVar.r0) {
+            return 0;
         }
+        return q3eVar.q0;
+    }
+
+    @Override // to9
+    public final int d(int i) {
+        q3e q3eVar = this.c;
+        if (i == q3eVar.n0 || i == q3eVar.k0) {
+            return 1;
+        }
+        if (i < q3eVar.l0 || i >= q3eVar.m0) {
+            return (i < q3eVar.o0 || i >= q3eVar.p0) ? 0 : 3;
+        }
+        return 2;
+    }
+
+    @Override // to9
+    public final void t(pp9 pp9Var, int i) {
+        int i2;
+        View view = pp9Var.a;
+        q3e q3eVar = this.c;
+        u3e u3eVar = q3eVar.z0;
+        if (d(i) == 1) {
+            mh5 mh5Var = (mh5) view;
+            if (i == q3eVar.k0) {
+                mh5Var.setText(qo6.M0(2131743445, null));
+            }
+            if (i == q3eVar.n0) {
+                mh5Var.setText(qo6.M0(2131745318, null));
+            }
+        }
+        if (d(i) == 2) {
+            d2e d2eVar = (d2e) view;
+            d2eVar.setTopic((TLRPC.TL_forumTopic) q3eVar.i0.get(i - q3eVar.l0));
+            d2eVar.d = i != q3eVar.m0 - 1;
+        }
+        if (d(i) == 3) {
+            vh7 vh7Var = (vh7) q3eVar.j0.get(i - q3eVar.o0);
+            r3e r3eVar = (r3e) view;
+            r3eVar.e5 = i != q3eVar.p0 - 1;
+            i2 = ((e) u3eVar).currentAccount;
+            long i22 = vh7.i2(i2, vh7Var.k, true, false);
+            if (i22 == 0) {
+                i22 = 1;
+            }
+            TLRPC.TL_forumTopic g = u3eVar.s.g(u3eVar.a, i22);
+            if (g != null) {
+                r3eVar.d0(g, vh7.E0(vh7Var.k), vh7Var, false, false);
+                r3eVar.setTopicIcon(g);
+            } else {
+                mk4.b("cant find topic " + i22);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v4, types: [r3e, vl3] */
+    @Override // to9
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        boolean z;
+        u3e u3eVar = this.c.z0;
+        if (i == 1) {
+            frameLayout = new mh5(viewGroup.getContext(), null);
+        } else if (i == 2) {
+            frameLayout = new d2e(viewGroup.getContext());
+        } else {
+            if (i != 3) {
+                ar4.i("unsupported view type");
+                return null;
+            }
+            ?? r3eVar = new r3e(u3eVar, viewGroup.getContext(), true);
+            z = ((e) u3eVar).inPreviewMode;
+            r3eVar.n0 = z;
+            frameLayout = r3eVar;
+        }
+        frameLayout.setLayoutParams(new bp9(-1, -2));
+        return new yn9(frameLayout);
     }
 }

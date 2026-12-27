@@ -1,46 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class fw9 extends View implements w6c {
-    public final z6c a;
-    public final Paint b;
-    public mn0 c;
+public abstract class fw9 extends FrameLayout {
+    public jn0 a;
+    public final qg1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public fw9(Context context, z6c z6cVar) {
+    public fw9(Context context) {
         super(context);
-        this.b = new Paint();
-        this.a = z6cVar;
-        updateColors();
+        qg1 qg1Var = new qg1();
+        qg1Var.b = Long.MIN_VALUE;
+        qg1Var.a = -1;
+        this.b = qg1Var;
     }
 
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.ol));
+    public final void c(jn0 jn0Var) {
+        this.b.a(jn0Var, new ui9((Object) this, (byte) 6));
     }
 
-    public mn0 getRow() {
-        return this.c;
+    public int d() {
+        return 0;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, cn.M(6.0f), getMeasuredWidth(), cn.M(6.0f) + 1, this.b);
+    public void e(int i) {
+        int i2;
+        int d = r5h.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        jn0 jn0Var = this.a;
+        if (jn0Var == null || !jn0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = jn0Var.l <= 0 ? 0 : an.M(((r3 - 1) << 4) + 10);
+        }
+        jn0 jn0Var2 = this.a;
+        if (jn0Var2 == null || !jn0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (jn0Var2.m > 0) {
+                i3 = an.M(((r4 - 1) << 4) + 10);
+            }
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (qo6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(6.0f) + 1);
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        this.b.setColor(d7c.u0(d7c.ol, this.a));
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (qo6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

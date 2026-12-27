@@ -1,22 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.support.v4.media.session.MediaSessionCompat$Token;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class t11 {
-    public final int a;
+    public final boolean a;
     public final int b;
-    public final short c;
-    public final boolean d;
-    public final int e;
-    public final int f;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t11(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-        this.e = i4;
-        this.f = i5;
+    public t11(fod fodVar, int i, t11 t11Var, vk3 vk3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = fodVar;
+        this.b = i;
+        this.a = z;
+        this.f = t11Var;
+        this.g = vk3Var;
+    }
+
+    public t11(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

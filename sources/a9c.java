@@ -1,36 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class a9c extends FrameLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ Rect b;
-    public final /* synthetic */ y9c c;
+public final class a9c extends z8c {
+    public int permille;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a9c(y9c y9cVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = y9cVar;
-        this.a = i;
-        this.b = rect;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starGiftAttributeRarity";
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        y9c y9cVar = this.c;
-        Drawable drawable = y9cVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(y9cVar.a0.getLeft() - rect.left, 0, y9cVar.a0.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
-        }
-        y9cVar.r.draw(canvas);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.permille = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(910391095);
+        outputSerializedData.writeInt32(this.permille);
     }
 }

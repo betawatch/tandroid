@@ -1,50 +1,89 @@
 // default package
 
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.view.LayoutInflater;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class o13 implements yqe {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public volatile Object c;
+public final class o13 extends ContextWrapper {
+    public int a;
+    public Resources.Theme b;
+    public LayoutInflater c;
+    public Resources d;
 
-    public o13() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
+    public o13(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (yqe) this.c;
-                if (obj == zt7.e) {
-                    obj = jz6.n("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return jz6.n("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override // yqe
-    public final Object zza() {
-        yqe yqeVar = (yqe) this.c;
-        zt7 zt7Var = zt7.e;
-        if (yqeVar != zt7Var) {
-            synchronized (this) {
-                if (((yqe) this.c) != zt7Var) {
-                    Object zza = ((yqe) this.c).zza();
-                    this.b = zza;
-                    this.c = zt7Var;
-                    return zza;
-                }
+    public final void a() {
+        if (this.b == null) {
+            this.b = getResources().newTheme();
+            Resources.Theme theme = getBaseContext().getTheme();
+            if (theme != null) {
+                this.b.setTo(theme);
             }
         }
+        this.b.applyStyle(this.a, true);
+    }
+
+    @Override // android.content.ContextWrapper
+    public final void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final AssetManager getAssets() {
+        return getResources().getAssets();
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources getResources() {
+        Resources resources = this.d;
+        if (resources != null) {
+            return resources;
+        }
+        Resources resources2 = super.getResources();
+        this.d = resources2;
+        return resources2;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Object getSystemService(String str) {
+        if (!"layout_inflater".equals(str)) {
+            return getBaseContext().getSystemService(str);
+        }
+        LayoutInflater layoutInflater = this.c;
+        if (layoutInflater != null) {
+            return layoutInflater;
+        }
+        LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
+        this.c = cloneInContext;
+        return cloneInContext;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources.Theme getTheme() {
+        Resources.Theme theme = this.b;
+        if (theme != null) {
+            return theme;
+        }
+        if (this.a == 0) {
+            this.a = R.style.Theme_AppCompat_Light;
+        }
+        a();
         return this.b;
     }
 
-    public /* synthetic */ o13(byte b) {
-        this.a = b;
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void setTheme(int i) {
+        if (this.a != i) {
+            this.a = i;
+            a();
+        }
     }
 }

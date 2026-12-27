@@ -1,33 +1,57 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kwa extends le0 {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ FrameLayout N;
+public final class kwa implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final Rect b;
+    public final /* synthetic */ bxa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kwa(FrameLayout frameLayout, z6c z6cVar, byte b) {
-        super(z6cVar);
-        this.M = b;
-        this.N = frameLayout;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.M;
-        FrameLayout frameLayout = this.N;
+    public kwa(bxa bxaVar, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                super.invalidateSelf();
-                ((mwa) frameLayout).a.invalidate();
+            case 1:
+                this.c = bxaVar;
+                this.b = new Rect();
                 break;
             default:
-                super.invalidateSelf();
-                ((twa) frameLayout).a.invalidate();
+                this.c = bxaVar;
+                this.b = new Rect();
                 break;
         }
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        bxa bxaVar = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0 && (o8Var = bxaVar.D2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        bxaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = bxaVar.D2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        bxaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
+        }
+        return false;
     }
 }

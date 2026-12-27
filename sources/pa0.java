@@ -1,27 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class pa0 implements k68 {
-    public static final pa0 a = new pa0();
-    public static final hj4 b = hj4.c("sessionId");
-    public static final hj4 c = hj4.c("firstSessionId");
-    public static final hj4 d = hj4.c("sessionIndex");
-    public static final hj4 e = hj4.c("eventTimestampUs");
-    public static final hj4 f = hj4.c("dataCollectionStatus");
-    public static final hj4 g = hj4.c("firebaseInstallationId");
-    public static final hj4 h = hj4.c("firebaseAuthenticationToken");
+public final class pa0 {
+    public final int a;
+    public final long b;
 
-    @Override // la4
-    public final void a(Object obj, Object obj2) {
-        wra wraVar = (wra) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, wraVar.a);
-        l68Var.a(c, wraVar.b);
-        l68Var.e(d, wraVar.c);
-        l68Var.g(e, wraVar.d);
-        l68Var.a(f, wraVar.e);
-        l68Var.a(g, wraVar.f);
-        l68Var.a(h, wraVar.g);
+    public pa0(int i, long j) {
+        if (i == 0) {
+            yaf.i("Null status");
+            throw null;
+        }
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof pa0)) {
+            return false;
+        }
+        pa0 pa0Var = (pa0) obj;
+        return g19.c(this.a, pa0Var.a) && this.b == pa0Var.b;
+    }
+
+    public final int hashCode() {
+        int F = (g19.F(this.a) ^ 1000003) * 1000003;
+        long j = this.b;
+        return F ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
+        sb.append(", nextRequestWaitMillis=");
+        return qz6.q(sb, this.b, "}");
     }
 }

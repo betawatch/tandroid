@@ -1,48 +1,31 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_getOldFeaturedStickers;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class tpc extends lo9 {
-    public final /* synthetic */ aqc a;
+public final class tpc extends TLObject {
+    public TL_stats.StatsGraph reactions_by_emotion_graph;
+    public TL_stats.StatsGraph views_graph;
 
-    public tpc(aqc aqcVar) {
-        this.a = aqcVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stats.storyStats";
     }
 
-    @Override // lo9
-    public final void a(RecyclerView recyclerView, int i) {
-        lo9 lo9Var = this.a.H;
-        if (lo9Var != null) {
-            lo9Var.a(recyclerView, i);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.views_graph = TL_stats.StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reactions_by_emotion_graph = TL_stats.StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        aqc aqcVar = this.a;
-        zpc zpcVar = aqcVar.s;
-        qpc qpcVar = aqcVar.n;
-        lo9 lo9Var = aqcVar.H;
-        if (lo9Var != null) {
-            lo9Var.b(qpcVar, i, i2);
-        }
-        if (i2 <= 0 || qpcVar.getAdapter() != zpcVar || !aqcVar.N || zpcVar.r || zpcVar.s) {
-            return;
-        }
-        if (aqcVar.r.M0() >= ((zpcVar.x + 1) - ((zpcVar.w + 1) * 10)) - 1) {
-            aqc aqcVar2 = zpcVar.y;
-            if (!aqcVar2.N || zpcVar.r || zpcVar.s) {
-                return;
-            }
-            zpcVar.r = true;
-            TLMethod_messages_getOldFeaturedStickers tLMethod_messages_getOldFeaturedStickers = new TLMethod_messages_getOldFeaturedStickers();
-            tLMethod_messages_getOldFeaturedStickers.offset = zpcVar.n.size();
-            tLMethod_messages_getOldFeaturedStickers.limit = 40;
-            ConnectionsManager.getInstance(aqcVar2.a).sendRequest(tLMethod_messages_getOldFeaturedStickers, new aja(zpcVar, (byte) 17));
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1355613820);
+        this.views_graph.serializeToStream(outputSerializedData);
+        this.reactions_by_emotion_graph.serializeToStream(outputSerializedData);
     }
 }

@@ -1,31 +1,30 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class a3c {
-    public final ng4[] a;
-    public final boolean b;
-    public final char c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class a3c extends TLObject {
+    public int expires;
+    public String url;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a3c(ng4[] ng4VarArr, boolean z, int i) {
-        this.a = ng4VarArr;
-        boolean z2 = false;
-        if (ng4VarArr != null && z) {
-            z2 = true;
-        }
-        this.b = z2;
-        this.c = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "exportedContactToken";
     }
 
-    public static z2c b() {
-        z2c z2cVar = new z2c();
-        z2cVar.b = true;
-        z2cVar.d = (char) 0;
-        return z2cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
-    public abstract void c(vb5 vb5Var, TaskCompletionSource taskCompletionSource);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1103040667);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.expires);
+    }
 }

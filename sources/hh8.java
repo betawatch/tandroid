@@ -1,12 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.SystemClock;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class hh8 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
+public final class hh8 implements RequestDelegate {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ byte[] b;
+    public final /* synthetic */ qsc c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ rh8 e;
+
+    public hh8(rh8 rh8Var, boolean z, byte[] bArr, qsc qscVar, String str) {
+        this.e = rh8Var;
+        this.a = z;
+        this.b = bArr;
+        this.c = qscVar;
+        this.d = str;
+    }
+
+    public final void a() {
+        int i;
+        yw5 yw5Var;
+        yw5 yw5Var2;
+        int i2;
+        rh8 rh8Var = this.e;
+        if (rh8Var.c0 == null) {
+            return;
+        }
+        if (!this.a) {
+            i2 = ((e) rh8Var).currentAccount;
+            mfe h = mfe.h(i2);
+            byte[] bArr = this.b;
+            byte[] bArr2 = this.e.i1;
+            h.p0 = SystemClock.elapsedRealtime();
+            h.n0 = bArr;
+            h.o0 = bArr2;
+        }
+        an.x1(this.e.c0[0]);
+        rh8 rh8Var2 = this.e;
+        rh8Var2.j1 = true;
+        long j = rh8Var2.c;
+        rh8 rh8Var3 = new rh8(j == 0 ? 8 : 0, j, rh8Var2.h, rh8Var2.r, rh8Var2.d, rh8Var2.e, rh8Var2.n, rh8Var2.H, rh8Var2.N);
+        rh8 rh8Var4 = this.e;
+        rh8Var3.h1 = rh8Var4.h1;
+        i = ((e) rh8Var4).currentAccount;
+        ((e) rh8Var3).currentAccount = i;
+        rh8 rh8Var5 = this.e;
+        rh8Var3.i1 = rh8Var5.i1;
+        rh8Var3.g1 = rh8Var5.g1;
+        rh8Var3.f1 = rh8Var5.f1;
+        rh8Var3.G1 = rh8Var5.G1;
+        yw5Var = ((e) rh8Var5).parentLayout;
+        if (yw5Var != null) {
+            yw5Var2 = ((e) this.e).parentLayout;
+            if (((ActionBarLayout) yw5Var2).i()) {
+                this.e.l1 = rh8Var3;
+                return;
+            }
+        }
+        this.e.presentFragment(rh8Var3, true);
+    }
+
+    public final void b() {
+        int i;
+        dvc dvcVar = new dvc();
+        rh8 rh8Var = this.e;
+        TL_account.Password password = rh8Var.N;
+        n6c n6cVar = password.current_algo;
+        if (n6cVar instanceof o6c) {
+            dvcVar.password = c6h.d(this.b, password.srp_id, password.srp_B, (o6c) n6cVar);
+        }
+        TL_account.passwordInputSettings passwordinputsettings = new TL_account.passwordInputSettings();
+        dvcVar.new_settings = passwordinputsettings;
+        passwordinputsettings.new_secure_settings = new g8c();
+        g8c g8cVar = dvcVar.new_settings.new_secure_settings;
+        g8cVar.secure_secret = new byte[0];
+        g8cVar.secure_algo = new z7c();
+        TL_account.passwordInputSettings passwordinputsettings2 = dvcVar.new_settings;
+        passwordinputsettings2.new_secure_settings.secure_secret_id = 0L;
+        passwordinputsettings2.flags |= 4;
+        i = ((e) rh8Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(this.c, new eh8(this, (byte) 2));
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        if (tL_error == null) {
+            Utilities.e.b(new np7((Object) this, tLObject, (Object) this.d, this.a, (byte) 9));
+            return;
+        }
+        if (!"SRP_ID_INVALID".equals(tL_error.text)) {
+            an.h3(new y47((Object) this, this.a, (Object) tL_error, (byte) 10));
+            return;
+        }
+        psc pscVar = new psc();
+        i = ((e) this.e).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(pscVar, new pb1((byte) 7, this, this.a), 8);
+    }
 }

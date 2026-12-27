@@ -1,82 +1,54 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.DrawableWrapper;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g01 extends DrawableWrapper {
-    public final /* synthetic */ byte a = 0;
-    public Object b;
+public final class g01 extends View implements hrd {
+    public final /* synthetic */ i01 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g01(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, k3a k3aVar) {
-        super(k3aVar);
-        this.b = scrollSlidingTextTabStrip;
+    public g01(i01 i01Var, Context context) {
+        super(context);
+        this.a = i01Var;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        switch (this.a) {
-            case 0:
-                return (ColorFilter) this.b;
-            default:
-                return super.getColorFilter();
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                if (((ScrollSlidingTextTabStrip) this.b).p0) {
-                    rect.set(0, 0, 0, 0);
-                    return false;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.n);
+        setTranslationY(an.n);
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        i01 i01Var = this.a;
+        Paint paint = i01Var.d;
+        try {
+            u01 u01Var = i01Var.a;
+            if (u01Var != null) {
+                int e = u01Var.e(ord.v0(null, ord.U6, false));
+                if (paint.getColor() != e) {
+                    paint.setColor(e);
+                    invalidate();
+                    an.t3(i01Var, e, true, null);
+                    an.n3(i01Var, an.B(e) >= 0.721f);
                 }
-                rect.set(cn.M(4.0f), cn.M(4.0f), cn.M(4.0f), cn.M(4.0f));
-                return true;
-            default:
-                return super.getPadding(rect);
+            }
+        } catch (Exception e2) {
+            mk4.g(e2, true);
         }
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = getDrawable();
-                if (drawable != null) {
-                    ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) this.b;
-                    int height = rect.height();
-                    int i = ScrollSlidingTextTabStrip.t0;
-                    int d = scrollSlidingTextTabStrip.d(height);
-                    drawable.setBounds(cn.M(4.0f) + rect.left, rect.top + d, rect.right - cn.M(4.0f), rect.bottom - d);
-                    break;
-                }
-                break;
-            default:
-                super.onBoundsChange(rect);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                this.b = colorFilter;
-                super.setColorFilter(colorFilter);
-                break;
-            default:
-                super.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    public /* synthetic */ g01(Drawable drawable) {
-        super(drawable);
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

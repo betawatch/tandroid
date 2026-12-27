@@ -1,44 +1,29 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class o3d implements View.OnAttachStateChangeListener {
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        n3d a;
-        p3d p3dVar = (p3d) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (p3dVar == null || (a = dqf.a(view, p3dVar)) == null) {
-            return;
-        }
-        ArrayList arrayList = p3dVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((hp9) a.a.c).add((aa5) obj);
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class o3d extends TLMethod {
+    public String hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.ChatInvite.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        n3d n3dVar;
-        p3d p3dVar = (p3d) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (p3dVar == null || (n3dVar = p3dVar.b) == null) {
-            return;
-        }
-        ArrayList arrayList = p3dVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((hp9) n3dVar.a.c).remove((aa5) obj);
-        }
-        p3dVar.b = null;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.checkChatInvite";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1051570619);
+        outputSerializedData.writeString(this.hash);
     }
 }

@@ -1,74 +1,91 @@
 // default package
 
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qw9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kx9 b;
-    public final /* synthetic */ mn0 c;
+public final class qw9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public /* synthetic */ qw9(kx9 kx9Var, mn0 mn0Var, byte b) {
-        this.a = b;
-        this.b = kx9Var;
-        this.c = mn0Var;
+    public qw9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mn0 mn0Var = this.c;
-        kx9 kx9Var = this.b;
-        switch (b) {
-            case 0:
-                View L1 = kx9Var.T.L1(mn0Var);
-                boolean z = L1 instanceof rz9;
-                az9 az9Var = kx9Var.T;
-                if (!z) {
-                    az9Var.j3.O(false);
-                    break;
-                } else {
-                    ((rz9) L1).h(mn0Var, az9Var.getMapDelegate());
-                    break;
-                }
-            case 1:
-                az9 az9Var2 = kx9Var.T;
-                ArrayList arrayList = az9.D4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                az9Var2.g5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 2:
-                kx9Var.T.h5(mn0Var, new TL_iv.pageBlockPreformatted());
-                break;
-            case 3:
-                kx9Var.T.h5(mn0Var, new TL_iv.pageBlockFooter());
-                break;
-            case 4:
-                kx9Var.T.h5(mn0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 5:
-                az9 az9Var3 = kx9Var.T;
-                ArrayList arrayList2 = az9.D4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                az9Var3.g5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 6:
-                kx9Var.T.i5(mn0Var, 0);
-                break;
-            case 7:
-                kx9Var.T.i5(mn0Var, 1);
-                break;
-            case 8:
-                kx9Var.T.i5(mn0Var, 2);
-                break;
-            default:
-                kx9Var.T.i5(mn0Var, 3);
-                break;
+    public static ArrayList a(String str) {
+        String trim = str == null ? "" : str.trim();
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new qw9(R.drawable.iv_h1, qo6.M0(2131753983, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new qw9(R.drawable.iv_h2, qo6.M0(2131753982, null), "##", "/h2"));
+            d.add(new qw9(R.drawable.iv_h3, qo6.M0(2131753981, null), "###", "/h3"));
+            d.add(new qw9(R.drawable.iv_h4, qo6.M0(2131753980, null), "####", "/h4"));
+            d.add(new qw9(R.drawable.iv_h5, qo6.M0(2131753979, null), "#####", "/h5"));
+            d.add(new qw9(R.drawable.iv_h6, qo6.M0(2131753978, null), "######", "/h6"));
+            d.add(new qw9(R.drawable.iv_quote, qo6.M0(2131753949, null), "|", "/quote"));
+            d.add(new qw9(R.drawable.iv_pullquote, qo6.M0(2131753950, null), "/pullquote"));
+            d.add(new qw9(R.drawable.iv_code, qo6.M0(2131754008, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new qw9(R.drawable.iv_footer, qo6.M0(2131753985, null), "/footer"));
+            d.add(new qw9(R.drawable.iv_list, qo6.M0(2131754004, null), "-", "/list"));
+            d.add(new qw9(R.drawable.iv_ordered_list, qo6.M0(2131754001, null), "1."));
+            d.add(new qw9(R.drawable.iv_todo, qo6.M0(2131753957, null), "[]", "/todo", "/checklist"));
+            d.add(new qw9(R.drawable.iv_details, qo6.M0(2131753999, null), ">", "/toggle", "/details"));
+            d.add(new qw9(R.drawable.iv_button, qo6.M0(2131745572, null), "/button"));
+            d.add(new qw9(R.drawable.iv_table, qo6.M0(2131754000, null), "/table"));
+            d.add(new qw9(R.drawable.iv_math, qo6.M0(2131754002, null), "/math", "/latex", "/expression"));
+            d.add(new qw9(R.drawable.iv_divider, qo6.M0(2131754006, null), "---"));
+            d.add(new qw9(R.drawable.iv_media, qo6.M0(2131754005, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new qw9(R.drawable.iv_media, qo6.M0(2131753998, null), "/video", "/vid", "/media"));
+            d.add(new qw9(R.drawable.iv_audio, qo6.M0(2131754007, null), "/audio", "/music", "/media"));
+            d.add(new qw9(R.drawable.iv_location, qo6.M0(2131754003, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
+        }
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            qw9 qw9Var = (qw9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = qw9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length) {
+                        Iterator it = qw9Var.c.iterator();
+                        while (it.hasNext()) {
+                            String lowerCase2 = ((String) it.next()).toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    } else {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+            }
+            arrayList.add(qw9Var);
+        }
+        return arrayList;
     }
 }

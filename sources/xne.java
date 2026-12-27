@@ -1,26 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xne extends c4 {
-    public static final Parcelable.Creator<xne> CREATOR = new yge((byte) 27);
-    public final int a;
-    public final f0f b;
+public abstract class xne {
+    public final yne a = new yne();
 
-    public xne(int i, f0f f0fVar) {
-        this.a = i;
-        this.b = f0fVar;
+    public final void a() {
+        yne yneVar = this.a;
+        if (!yneVar.d) {
+            yneVar.d = true;
+            synchronized (yneVar.a) {
+                Iterator it = yneVar.b.values().iterator();
+                while (it.hasNext()) {
+                    yne.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = yneVar.c.iterator();
+                while (it2.hasNext()) {
+                    yne.a((AutoCloseable) it2.next());
+                }
+                yneVar.c.clear();
+            }
+        }
+        b();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.k(parcel, 3, this.b, i);
-        nlf.s(parcel, r);
+    public void b() {
     }
 }

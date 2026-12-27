@@ -1,38 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class eaa {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class eaa extends faa implements Iterator {
+    public daa a;
+    public boolean b = true;
+    public final /* synthetic */ gaa c;
 
-    public eaa(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public eaa(gaa gaaVar) {
+        this.c = gaaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // faa
+    public final void a(daa daaVar) {
+        daa daaVar2 = this.a;
+        if (daaVar == daaVar2) {
+            daa daaVar3 = daaVar2.d;
+            this.a = daaVar3;
+            this.b = daaVar3 == null;
         }
-        if (obj == null || eaa.class != obj.getClass()) {
-            return false;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        if (this.b) {
+            return this.c.a != null;
         }
-        eaa eaaVar = (eaa) obj;
-        return this.a == eaaVar.a && this.c == eaaVar.c && this.b == eaaVar.b;
+        daa daaVar = this.a;
+        return (daaVar == null || daaVar.c == null) ? false : true;
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            this.b = false;
+            daa daaVar = this.c.a;
+            this.a = daaVar;
+            return daaVar;
+        }
+        daa daaVar2 = this.a;
+        daa daaVar3 = daaVar2 != null ? daaVar2.c : null;
+        this.a = daaVar3;
+        return daaVar3;
     }
 }

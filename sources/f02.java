@@ -1,67 +1,121 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class f02 extends k2d {
-    public long n0;
-    public final /* synthetic */ ChatActivityEnterView o0;
+public final class f02 extends gqa {
+    public final /* synthetic */ ChatActivityEnterView I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f02(ChatActivityEnterView chatActivityEnterView, Context context) {
+    public f02(ChatActivityEnterView chatActivityEnterView, final Context context, final rx1 rx1Var, kq7 kq7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final dg dgVar, krd krdVar) {
         super(context);
-        this.o0 = chatActivityEnterView;
+        this.I = chatActivityEnterView;
+        this.b = true;
+        this.c = (short) 150;
+        this.f = -1L;
+        this.j = new pp((int[]) null);
+        e();
+        this.A = new ArrayList();
+        this.H = new ArrayList();
+        this.s = peer;
+        this.t = tL_channels_sendAsPeers;
+        af6 af6Var = new af6((byte) 22, context, this);
+        this.u = af6Var;
+        af6Var.setLayoutParams(tzg.c(-2.0f, -2));
+        setContentView(af6Var);
+        setWidth(-2);
+        setHeight(-2);
+        setBackgroundDrawable(null);
+        Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
+        qsd.x(af6Var, mutate, ord.A8, krdVar, PorterDuff.Mode.MULTIPLY);
+        af6Var.setBackground(mutate);
+        Rect rect = new Rect();
+        mutate.getPadding(rect);
+        af6Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        int width = (int) ((rx1Var == null ? an.q.x : rx1Var.q1.getWidth()) * 0.75f);
+        aqa aqaVar = new aqa(context, width, an.M(450.0f));
+        this.p = aqaVar;
+        aqaVar.setOrientation(1);
+        TextView textView = new TextView(context);
+        this.q = textView;
+        qsd.X(textView, ord.g5, krdVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setText(qo6.M0(2131745156, null));
+        textView.setTypeface(an.o(), 1);
+        int M = an.M(18.0f);
+        textView.setPadding(M, an.M(12.0f), M, an.M(12.0f));
+        aqaVar.addView(textView);
+        FrameLayout frameLayout = new FrameLayout(context);
+        final ArrayList<s8c> arrayList = tL_channels_sendAsPeers.peers;
+        oo9 oo9Var = new oo9(context, null);
+        this.w = oo9Var;
+        xh6 xh6Var = new xh6();
+        this.x = xh6Var;
+        oo9Var.setLayoutManager(xh6Var);
+        oo9Var.setAdapter(new bqa(krdVar, arrayList, kq7Var, width, peer));
+        oo9Var.l(new cqa(this));
+        oo9Var.setOnItemClickListener(new co9(arrayList, context, rx1Var, z, dgVar) { // from class: zpa
+            public final /* synthetic */ List b;
+            public final /* synthetic */ Context c;
+            public final /* synthetic */ rx1 d;
+            public final /* synthetic */ dg e;
+
+            {
+                this.e = dgVar;
+            }
+
+            @Override // co9
+            public final void e(int i, View view) {
+                f02.this.k(this.b, this.c, this.d, this.e, view, i);
+            }
+        });
+        oo9Var.setOverScrollMode(2);
+        frameLayout.addView(oo9Var);
+        View view = new View(context);
+        this.v = view;
+        Drawable drawable = context.getDrawable(R.drawable.header_shadow);
+        drawable.setAlpha(e38.i2);
+        view.setBackground(drawable);
+        view.setAlpha(0.0f);
+        frameLayout.addView(view, tzg.c(4.0f, -1));
+        aqaVar.addView(frameLayout, tzg.c(-2.0f, -1));
+        af6Var.addView(aqaVar);
     }
 
-    @Override // k2d, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        ChatActivityEnterView chatActivityEnterView = this.o0;
-        boolean p3 = chatActivityEnterView.p3();
-        this.a0 = p3;
-        if (p3) {
-            this.b0 = chatActivityEnterView.G2;
-            if (getVideoLength() > 1000) {
-                setMinProgressDiff(1000.0f / getVideoLength());
-            }
-        }
-        if (!this.a0) {
-            this.n0 = 0L;
-            super.onDraw(canvas);
+    @Override // gqa, o8, android.widget.PopupWindow
+    public final void dismiss() {
+        ArrayList arrayList = this.A;
+        ChatActivityEnterView chatActivityEnterView = this.I;
+        if (chatActivityEnterView.u0 != this) {
+            super.dismiss();
             return;
         }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (this.n0 == 0 || getAlpha() <= 0.0f) {
-            this.n0 = uptimeMillis;
+        chatActivityEnterView.u0 = null;
+        int i = 0;
+        if (!this.r) {
+            l(new z8b[0]);
+            chatActivityEnterView.t0.a(true, true, 0.0f);
+            return;
         }
-        float interpolation = k93.g.getInterpolation(Utilities.i((uptimeMillis - this.n0) / 180.0f, 1.0f, 0.0f));
-        if (interpolation < 1.0f) {
-            canvas2 = canvas;
-            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
-        } else {
-            canvas2 = canvas;
-            i = -1;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((z8b) obj).d();
         }
-        super.onDraw(canvas2);
-        chatActivityEnterView.B0(canvas2, this);
-        if (i >= 0) {
-            canvas2.restoreToCount(i);
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        if (i != 0) {
-            this.n0 = 0L;
-        }
+        arrayList.clear();
+        super.dismiss();
     }
 }

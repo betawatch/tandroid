@@ -1,39 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class l74 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ n94 c;
+public final class l74 extends rh5 {
+    public final /* synthetic */ j94 Q;
 
-    public /* synthetic */ l74(n94 n94Var, boolean z, byte b) {
-        this.a = b;
-        this.c = n94Var;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l74(j94 j94Var) {
+        super(8);
+        this.Q = j94Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        n94 n94Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    n94Var.y.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    n94Var.H.setVisibility(4);
-                    break;
-                }
-                break;
+    @Override // ap9
+    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
+        try {
+            a34 a34Var = new a34((byte) 2, recyclerView.getContext(), this);
+            a34Var.a = i;
+            v0(a34Var);
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 }

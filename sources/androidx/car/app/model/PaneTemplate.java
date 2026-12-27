@@ -2,9 +2,9 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class PaneTemplate implements m3c {
+public final class PaneTemplate implements xnd {
     private final ActionStrip mActionStrip;
     private final Action mHeaderAction;
     private final Pane mPane;
@@ -54,7 +54,7 @@ public final class PaneTemplate implements m3c {
         return "PaneTemplate";
     }
 
-    public PaneTemplate(td8 td8Var) {
+    public PaneTemplate(oe8 oe8Var) {
         throw null;
     }
 }

@@ -1,77 +1,53 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class oh3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ph3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ rh3 e;
+public final class oh3 {
+    public final long a;
+    public final long b;
+    public long c = -9223372036854775807L;
+    public long d = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public float j = 0.97f;
+    public float i = 1.03f;
+    public float k = 1.0f;
+    public long l = -9223372036854775807L;
+    public long e = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public long m = -9223372036854775807L;
+    public long n = -9223372036854775807L;
 
-    public /* synthetic */ oh3(rh3 rh3Var, ph3 ph3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = rh3Var;
-        this.b = ph3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+    public oh3(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rh3 rh3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        ph3 ph3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (rh3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+    public final void a() {
+        long j;
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            j = this.d;
+            if (j == -9223372036854775807L) {
+                long j3 = this.f;
+                if (j3 != -9223372036854775807L && j2 < j3) {
+                    j2 = j3;
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                vo9 vo9Var = ph3Var.a;
-                rh3Var.O();
-                rh3Var.d(ph3Var.a);
-                rh3Var.B.remove(ph3Var.a);
-                rh3Var.G();
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (rh3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+                j = this.g;
+                if (j == -9223372036854775807L || j2 <= j) {
+                    j = j2;
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                vo9 vo9Var2 = ph3Var.b;
-                rh3Var.O();
-                rh3Var.d(ph3Var.b);
-                rh3Var.B.remove(ph3Var.b);
-                rh3Var.G();
-                break;
+            }
+        } else {
+            j = -9223372036854775807L;
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                vo9 vo9Var = this.b.a;
-                break;
-            default:
-                vo9 vo9Var2 = this.b.b;
-                break;
+        if (this.e == j) {
+            return;
         }
+        this.e = j;
+        this.h = j;
+        this.m = -9223372036854775807L;
+        this.n = -9223372036854775807L;
+        this.l = -9223372036854775807L;
     }
 }

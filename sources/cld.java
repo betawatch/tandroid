@@ -1,61 +1,153 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cld implements Runnable {
+public final /* synthetic */ class cld implements Vector.TLDeserializer {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fld b;
-    public final /* synthetic */ eld c;
 
-    public /* synthetic */ cld(fld fldVar, eld eldVar, byte b) {
+    public /* synthetic */ cld(byte b) {
         this.a = b;
-        this.b = fldVar;
-        this.c = eldVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        eld eldVar = this.c;
-        fld fldVar = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        s5c s5cVar = null;
+        d3c d3cVar = null;
+        dic dicVar = null;
+        TLObject tLObject = null;
+        t8c t8cVar = null;
+        switch (this.a) {
             case 0:
-                if (((eld) fldVar.c) == eldVar) {
-                    fldVar.d = null;
-                    fldVar.j(eldVar);
-                    break;
-                }
-                break;
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
             case 1:
-                if (((eld) fldVar.c) == eldVar) {
-                    cld cldVar = (cld) fldVar.d;
-                    if (cldVar != null) {
-                        cn.r(cldVar);
-                        fldVar.d = null;
-                    }
-                    int i = eldVar.d;
-                    if (i != 0) {
-                        cld cldVar2 = new cld(fldVar, eldVar, (byte) 2);
-                        fldVar.e = cldVar2;
-                        cn.h3(cldVar2, 20000L);
-                        uq2 uq2Var = eldVar.a;
-                        ((ConnectionsManager) uq2Var.b).checkWebProxyInternal(eldVar.b, i, new dld(fldVar, eldVar));
-                        break;
-                    } else {
-                        fldVar.j(eldVar);
-                        break;
-                    }
+                if (2002815875 != i) {
+                    int i2 = s5c.a;
+                } else {
+                    s5cVar = new s5c();
+                    s5cVar.buttons = new ArrayList<>();
                 }
-                break;
+                return (s5c) TLObject.TLdeserialize("keyboardButtonRow", s5cVar, inputSerializedData, i, z);
+            case 2:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                if (1170331218 != i) {
+                    int i3 = t8c.a;
+                } else {
+                    t8cVar = new t8c();
+                }
+                return (t8c) TLObject.TLdeserialize("shareThemeBackdropOption", t8cVar, inputSerializedData, i, z);
+            case 4:
+                return TLRPC.Reaction.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return x9c.a(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return d8c.a(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                int i4 = h8c.a;
+                switch (i) {
+                    case -2037765467:
+                        tLObject = new n8c();
+                        break;
+                    case -2036501105:
+                        tLObject = new i8c();
+                        break;
+                    case -1592506512:
+                        tLObject = new p8c();
+                        break;
+                    case -449327402:
+                        tLObject = new o8c();
+                        break;
+                    case -391902247:
+                        tLObject = new j8c();
+                        break;
+                    case 12467706:
+                        tLObject = new m8c();
+                        break;
+                    case 878931416:
+                        q8c q8cVar = new q8c();
+                        q8cVar.file_hash = new ArrayList<>();
+                        tLObject = q8cVar;
+                        break;
+                    case 1717706985:
+                        l8c l8cVar = new l8c();
+                        l8cVar.file_hash = new ArrayList<>();
+                        tLObject = l8cVar;
+                        break;
+                    case 2054162547:
+                        tLObject = new k8c();
+                        break;
+                }
+                return (h8c) TLObject.TLdeserialize("SecureValueError", tLObject, inputSerializedData, i, z);
+            case 15:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_account.inputSimBindDiagnosticSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_account.inputSimSlot.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.PrivacyRule.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                if (2018344464 != i) {
+                    int i5 = dic.a;
+                } else {
+                    dicVar = new dic();
+                }
+                return (dic) TLObject.TLdeserialize("agent.providerKey", dicVar, inputSerializedData, i, z);
+            case 20:
+                return TL_aicompose.AiComposeTone.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.BotCommand.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                int i6 = d3c.a;
+                if (i == 1697598577) {
+                    g3c g3cVar = new g3c();
+                    g3cVar.messages = new ArrayList<>();
+                    d3cVar = g3cVar;
+                } else if (i == 1810307195) {
+                    d3cVar = new e3c();
+                } else if (i == 2121511845) {
+                    d3cVar = new f3c();
+                }
+                return (d3c) TLObject.TLdeserialize("FeedItem", d3cVar, inputSerializedData, i, z);
+            case 23:
+                return TL_feed.InterestCategory.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_iv.PageBlock.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.InputPhoto.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_iv.PageListItem.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_iv.PageListOrderedItem.TLdeserialize(inputSerializedData, i, z);
             default:
-                if (((eld) fldVar.c) == eldVar) {
-                    fldVar.e = null;
-                    fldVar.j(eldVar);
-                    break;
-                }
-                break;
+                return TL_iv.pageRelatedArticle.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

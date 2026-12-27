@@ -1,29 +1,44 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kea extends lo9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lp3 b;
+public final class kea extends hm9 {
+    public final /* synthetic */ lea g0;
 
-    public /* synthetic */ kea(lp3 lp3Var, byte b) {
-        this.a = b;
-        this.b = lp3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kea(lea leaVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, krd krdVar) {
+        super(null, i, view, tL_reactionCount, true, krdVar);
+        this.g0 = leaVar;
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        lp3 lp3Var = this.b;
-        switch (b) {
-            case 0:
-                lp3Var.T();
-                break;
-            default:
-                lp3Var.T();
-                break;
-        }
+    @Override // hm9
+    public final boolean e() {
+        return this.v > 0 || this.t || this.E.k != 1.0f;
+    }
+
+    @Override // hm9
+    public final boolean h() {
+        return !e();
+    }
+
+    @Override // hm9
+    public final int i() {
+        return 18;
+    }
+
+    @Override // hm9
+    public final void s(float f) {
+        int i = this.h;
+        lea leaVar = this.g0;
+        boolean z = leaVar.e;
+        mea meaVar = leaVar.s;
+        this.M = gr2.f(f, i, ord.u0(z ? ord.ok : ord.gb, meaVar.c));
+        int f2 = gr2.f(f, this.f, leaVar.e ? ord.u0(ord.lk, meaVar.c) : 0);
+        this.N = f2;
+        this.M = ord.s(f2, this.M);
+        this.O = gr2.f(f, this.g, leaVar.e ? 1526726655 : ord.u0(ord.hb, meaVar.c));
     }
 }

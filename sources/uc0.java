@@ -1,40 +1,114 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class uc0 {
-    public final String a;
-    public final String b;
+import java.util.Arrays;
 
-    public uc0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            pod.j("Null version");
-            throw null;
-        }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class uc0 extends er6 {
+    public final long a;
+    public final Integer b;
+    public final sa0 c;
+    public final long d;
+    public final byte[] e;
+    public final String f;
+    public final long g;
+    public final xc0 h;
+    public final lc0 i;
+
+    public uc0(long j, Integer num, sa0 sa0Var, long j2, byte[] bArr, String str, long j3, xc0 xc0Var, lc0 lc0Var) {
+        this.a = j;
+        this.b = num;
+        this.c = sa0Var;
+        this.d = j2;
+        this.e = bArr;
+        this.f = str;
+        this.g = j3;
+        this.h = xc0Var;
+        this.i = lc0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof uc0)) {
+        if (!(obj instanceof er6)) {
             return false;
         }
-        uc0 uc0Var = (uc0) obj;
-        return this.a.equals(uc0Var.a) && this.b.equals(uc0Var.b);
+        er6 er6Var = (er6) obj;
+        uc0 uc0Var = (uc0) er6Var;
+        if (this.a != uc0Var.a) {
+            return false;
+        }
+        Integer num = uc0Var.b;
+        Integer num2 = this.b;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
+        }
+        sa0 sa0Var = uc0Var.c;
+        sa0 sa0Var2 = this.c;
+        if (sa0Var2 == null) {
+            if (sa0Var != null) {
+                return false;
+            }
+        } else if (!sa0Var2.equals(sa0Var)) {
+            return false;
+        }
+        if (this.d != uc0Var.d) {
+            return false;
+        }
+        if (!Arrays.equals(this.e, (er6Var instanceof uc0 ? (uc0) er6Var : uc0Var).e)) {
+            return false;
+        }
+        String str = uc0Var.f;
+        String str2 = this.f;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        if (this.g != uc0Var.g) {
+            return false;
+        }
+        xc0 xc0Var = uc0Var.h;
+        xc0 xc0Var2 = this.h;
+        if (xc0Var2 == null) {
+            if (xc0Var != null) {
+                return false;
+            }
+        } else if (!xc0Var2.equals(xc0Var)) {
+            return false;
+        }
+        lc0 lc0Var = uc0Var.i;
+        lc0 lc0Var2 = this.i;
+        return lc0Var2 == null ? lc0Var == null : lc0Var2.equals(lc0Var);
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.a;
+        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
+        Integer num = this.b;
+        int hashCode = (i ^ (num == null ? 0 : num.hashCode())) * 1000003;
+        sa0 sa0Var = this.c;
+        int hashCode2 = (hashCode ^ (sa0Var == null ? 0 : sa0Var.hashCode())) * 1000003;
+        long j2 = this.d;
+        int hashCode3 = (((hashCode2 ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ Arrays.hashCode(this.e)) * 1000003;
+        String str = this.f;
+        int hashCode4 = (hashCode3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        long j3 = this.g;
+        int i2 = (hashCode4 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
+        xc0 xc0Var = this.h;
+        int hashCode5 = (i2 ^ (xc0Var == null ? 0 : xc0Var.hashCode())) * 1000003;
+        lc0 lc0Var = this.i;
+        return hashCode5 ^ (lc0Var != null ? lc0Var.hashCode() : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return y50.k(sb, this.b, "}");
+        return "LogEvent{eventTimeMs=" + this.a + ", eventCode=" + this.b + ", complianceData=" + this.c + ", eventUptimeMs=" + this.d + ", sourceExtension=" + Arrays.toString(this.e) + ", sourceExtensionJsonProto3=" + this.f + ", timezoneOffsetSeconds=" + this.g + ", networkConnectionInfo=" + this.h + ", experimentIds=" + this.i + "}";
     }
 }

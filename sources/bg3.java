@@ -1,129 +1,172 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Choreographer;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.EglBase;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
+import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bg3 {
-    public final wn6 a;
-    public final qqa b;
-    public final int[] c;
-    public final int d;
-    public final kc3 e;
-    public final long f;
-    public final gw8 g;
-    public final zf3[] h;
-    public le4 i;
-    public cb3 j;
-    public int k;
-    public fk0 l;
-    public boolean m;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bg3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public bg3(l61 l61Var, wn6 wn6Var, cb3 cb3Var, qqa qqaVar, int i, int[] iArr, le4 le4Var, int i2, kc3 kc3Var, long j, boolean z, zp9 zp9Var, gw8 gw8Var) {
-        ns9 ns9Var;
-        zf3[] zf3VarArr;
-        rf4 l05Var;
-        gx4 gx4Var;
-        m61 m61Var;
-        this.a = wn6Var;
-        this.j = cb3Var;
-        this.b = qqaVar;
-        this.c = iArr;
-        this.i = le4Var;
-        this.d = i2;
-        this.e = kc3Var;
-        this.k = i;
-        this.f = j;
-        gw8 gw8Var2 = gw8Var;
-        this.g = gw8Var2;
-        long d = cb3Var.d(i);
-        ArrayList a = a();
-        this.h = new zf3[le4Var.length()];
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < this.h.length) {
-            ns9 ns9Var2 = (ns9) a.get(le4Var.j(i4));
-            sj0 b0 = qqaVar.b0(ns9Var2.b);
-            zf3[] zf3VarArr2 = this.h;
-            sj0 sj0Var = b0 == null ? (sj0) ns9Var2.b.get(i3) : b0;
-            gx4 gx4Var2 = ns9Var2.a;
-            String str = gx4Var2.s;
-            if (!lt7.l(str)) {
-                if (str != null && (str.startsWith("video/webm") || str.startsWith("audio/webm") || str.startsWith("application/webm") || str.startsWith("video/x-matroska") || str.startsWith("audio/x-matroska") || str.startsWith("application/x-matroska"))) {
-                    ns9Var = ns9Var2;
-                    gx4Var = gx4Var2;
-                    zf3VarArr = zf3VarArr2;
-                    l05Var = new hz6((ntf) l61Var.c, !l61Var.b ? 3 : 1);
-                } else if (Objects.equals(str, "image/jpeg")) {
-                    l05Var = new es5(1, (byte) 1);
-                } else if (Objects.equals(str, "image/png")) {
-                    l05Var = new yo0((byte) 1);
-                } else {
-                    int i5 = z ? 4 : 0;
-                    ns9Var = ns9Var2;
-                    zf3VarArr = zf3VarArr2;
-                    l05Var = new l05((ntf) l61Var.c, (l61Var.b ? i5 : i5 | 32) | l05.g(3), null, zp9Var, gw8Var2);
-                    gx4Var = gx4Var2;
+    public /* synthetic */ bg3(rj3 rj3Var, qj3 qj3Var) {
+        this.a = (byte) 3;
+        this.b = rj3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        q7b q7bVar;
+        de4 de4Var;
+        int i;
+        byte b = this.a;
+        byte b2 = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cg3 cg3Var = (cg3) obj;
+                if (!cg3Var.c) {
+                    zx3 zx3Var = cg3Var.b;
+                    if (zx3Var != null) {
+                        zx3Var.c(cg3Var.a);
+                    }
+                    cg3Var.d.y.remove(cg3Var);
+                    cg3Var.c = true;
+                    break;
                 }
-                m61Var = new m61(l05Var, i2, gx4Var);
-                m61 m61Var2 = m61Var;
-                long j2 = d;
-                int i6 = i4;
-                zf3VarArr[i6] = new zf3(j2, ns9Var, sj0Var, m61Var2, 0L, ns9Var.b());
-                i4 = i6 + 1;
-                gw8Var2 = gw8Var;
-                d = j2;
-                i3 = 0;
-            } else if (l61Var.b) {
-                l05Var = new pxb(((ntf) l61Var.c).M(gx4Var2), gx4Var2);
-            } else {
-                m61Var = null;
-                ns9Var = ns9Var2;
-                zf3VarArr = zf3VarArr2;
-                m61 m61Var22 = m61Var;
-                long j22 = d;
-                int i62 = i4;
-                zf3VarArr[i62] = new zf3(j22, ns9Var, sj0Var, m61Var22, 0L, ns9Var.b());
-                i4 = i62 + 1;
-                gw8Var2 = gw8Var;
-                d = j22;
-                i3 = 0;
-            }
-            ns9Var = ns9Var2;
-            gx4Var = gx4Var2;
-            zf3VarArr = zf3VarArr2;
-            m61Var = new m61(l05Var, i2, gx4Var);
-            m61 m61Var222 = m61Var;
-            long j222 = d;
-            int i622 = i4;
-            zf3VarArr[i622] = new zf3(j222, ns9Var, sj0Var, m61Var222, 0L, ns9Var.b());
-            i4 = i622 + 1;
-            gw8Var2 = gw8Var;
-            d = j222;
-            i3 = 0;
+                break;
+            case 1:
+                ((zf3) obj).c(null);
+                break;
+            case 2:
+                bj3 bj3Var = (bj3) obj;
+                if (bj3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (q7bVar = bj3Var.i) != null && q7bVar.b && (de4Var = bj3Var.a) != null) {
+                    de4Var.h.c(10, null).b();
+                    break;
+                }
+                break;
+            case 3:
+                ((rj3) obj).h.i0();
+                break;
+            case 4:
+                ((ike) obj).q0();
+                break;
+            case 5:
+                ((vj3) obj).i.u0();
+                break;
+            case 6:
+                d01[] d01VarArr = (d01[]) obj;
+                d01 d01Var = d01VarArr[0];
+                if (d01Var != null) {
+                    d01Var.dismiss();
+                    d01VarArr[0] = null;
+                    break;
+                }
+                break;
+            case 7:
+                cx3 q = cx3.q(((k5) obj).a);
+                q.getMessagesStorage().a.b(new yw3(q, b2));
+                break;
+            case 8:
+                ((yq3) obj).updateColors();
+                break;
+            case 9:
+                ((hde) obj).updateColors();
+                break;
+            case 10:
+                ((o9) obj).updateColors();
+                break;
+            case 11:
+                ((zp3) ((sk2) obj).b).j0.setAlpha(1.0f);
+                break;
+            case 12:
+                Bundle bundle = new Bundle();
+                zp3 zp3Var = ((kp3) obj).a;
+                i = ((e) zp3Var).currentAccount;
+                bundle.putLong("user_id", mfe.h(i).e());
+                bundle.putBoolean("my_profile", true);
+                zp3Var.presentFragment(new ProfileActivity(bundle, null));
+                break;
+            case 13:
+                zp3 zp3Var2 = ((np3) obj).L0;
+                zp3Var2.showDialog(new w19((e) zp3Var2, 9, true));
+                zp3Var2.D0.setIsEditing(false);
+                zp3Var2.l5(false);
+                break;
+            case 14:
+                zp3 zp3Var3 = ((qp3) obj).b;
+                zp3Var3.D0.setIsEditing(true);
+                zp3Var3.l5(true);
+                break;
+            case 15:
+                aq3 aq3Var = (aq3) obj;
+                aq3Var.a.a(!r0.f, true);
+                an.i3(aq3Var.f, 3000L);
+                break;
+            case 16:
+                ((ffa) obj).W(false);
+                break;
+            case 17:
+                es3 es3Var = ((cs3) obj).d;
+                es3Var.s = false;
+                es3Var.w = null;
+                Choreographer.getInstance().removeFrameCallback(es3Var);
+                es3Var.J = 0L;
+                uye uyeVar = (uye) es3Var;
+                vye vyeVar = uyeVar.P;
+                if (vyeVar.d == uyeVar) {
+                    vyeVar.h();
+                    break;
+                }
+                break;
+            case 18:
+                ((gs3) obj).d(null, null);
+                break;
+            case 19:
+                an.J3((p02) obj);
+                break;
+            case 20:
+                ((mx3) obj).a(false);
+                break;
+            case 21:
+                ((xz3) obj).a();
+                break;
+            case 22:
+                an.x1(((ana) obj).b.getEditText());
+                break;
+            case 23:
+                ((b14) obj).e();
+                break;
+            case 24:
+                ((j14) obj).removeSelfFromStack();
+                break;
+            case 25:
+                ((EglBase10Impl.EglConnection) obj).lambda$new$0();
+                break;
+            case 26:
+                ((EglBase14Impl.EglConnection) obj).lambda$new$0();
+                break;
+            case 27:
+                ((EglRenderer) obj).renderFrameOnRenderThread();
+                break;
+            case 28:
+                ((EglBase.EglConnection) obj).release();
+                break;
+            default:
+                g31.u(((i24) ((pw) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                break;
         }
     }
 
-    public final ArrayList a() {
-        List list = this.j.b(this.k).c;
-        ArrayList arrayList = new ArrayList();
-        for (int i : this.c) {
-            arrayList.addAll(((ia) list.get(i)).c);
-        }
-        return arrayList;
-    }
-
-    public final zf3 b(int i) {
-        zf3[] zf3VarArr = this.h;
-        zf3 zf3Var = zf3VarArr[i];
-        sj0 b0 = this.b.b0(zf3Var.b.b);
-        if (b0 == null || b0.equals(zf3Var.c)) {
-            return zf3Var;
-        }
-        zf3 zf3Var2 = new zf3(zf3Var.e, zf3Var.b, b0, zf3Var.a, zf3Var.f, zf3Var.d);
-        zf3VarArr[i] = zf3Var2;
-        return zf3Var2;
+    public /* synthetic */ bg3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

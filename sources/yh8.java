@@ -1,66 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yh8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class yh8 extends TwoStepVerificationActivity {
+    public final /* synthetic */ x94 g0;
 
-    public /* synthetic */ yh8(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = pVar;
-        this.c = tL_error;
-        this.d = tLObject;
+    public yh8(x94 x94Var) {
+        this.g0 = x94Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.i0 = false;
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    pVar.e0 = password;
-                    byte b2 = 1;
-                    if (!TwoStepVerificationActivity.i0(password, false)) {
-                        el.u0(pVar.getParentActivity(), uo6.M0(2131743269, null), true);
-                        break;
-                    } else {
-                        TLRPC.PaymentForm paymentForm = pVar.G0;
-                        if (paymentForm != null && pVar.e0.has_password) {
-                            paymentForm.password_missing = false;
-                            paymentForm.can_save_credentials = true;
-                            pVar.Y0();
-                        }
-                        TwoStepVerificationActivity.m0(pVar.e0);
-                        p pVar2 = pVar.j0;
-                        if (pVar2 != null) {
-                            pVar2.Q0(pVar.e0);
-                        }
-                        if (!pVar.e0.has_password && pVar.h0 == null) {
-                            th8 th8Var = new th8(pVar, b2);
-                            pVar.h0 = th8Var;
-                            cn.h3(th8Var, 5000L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                pVar.E0(tLObject, tL_error);
-                break;
+    @Override // org.telegram.ui.TwoStepVerificationActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        x94 x94Var = this.g0;
+        if ((((lb5) x94Var.d) != null || ((ud5) x94Var.e) != null) && !x94Var.c) {
+            x94Var.f();
         }
+        super.onFragmentDestroy();
     }
 }

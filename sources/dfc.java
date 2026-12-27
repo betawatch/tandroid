@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public enum dfc extends hgc {
-    public dfc() {
-        super("MarkupDeclarationOpen", 43);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class dfc extends x9c {
+    public long gift_id;
+    public TL_stars.TL_StarGiftAuctionUserState user_state;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateStarGiftAuctionUserState";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        if (mn1Var.k("--")) {
-            rdcVar.n.s();
-            rdcVar.c = hgc.l0;
-        } else if (mn1Var.l("DOCTYPE")) {
-            rdcVar.c = hgc.r0;
-        } else if (mn1Var.k("[CDATA[")) {
-            rdcVar.e();
-            rdcVar.c = hgc.H0;
-        } else {
-            rdcVar.m(this);
-            rdcVar.a(hgc.j0);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.gift_id = inputSerializedData.readInt64(z);
+        this.user_state = TL_stars.TL_StarGiftAuctionUserState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-598150370);
+        outputSerializedData.writeInt64(this.gift_id);
+        this.user_state.serializeToStream(outputSerializedData);
     }
 }

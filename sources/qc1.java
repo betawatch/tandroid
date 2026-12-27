@@ -1,147 +1,118 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class qc1 extends ViewGroup {
-    public final pc1 H;
-    public final FrameLayout a;
-    public final f8d b;
-    public final int c;
-    public final int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public volatile long r;
-    public volatile int s;
-    public volatile int w;
-    public volatile boolean x;
-    public final oc1 y;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public abstract class qc1 implements w96, Serializable {
+    public static final Object NO_RECEIVER = pc1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient w96 reflected;
+    private final String signature;
 
-    public qc1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.c = cn.M(6.0f);
-        this.d = cn.M(6.0f);
-        this.h = true;
-        this.y = new oc1(this, (byte) 0);
-        this.H = new pc1(this, (byte) 0);
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        frameLayout.setBackgroundColor(-14999773);
-        frameLayout.setOutlineProvider(new bo0(this, (byte) 2));
-        frameLayout.setClipToOutline(true);
-        frameLayout.setElevation(cn.M(2.0f));
-        f8d f8dVar = new f8d(launchActivity, false, true, false, false);
-        this.b = f8dVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        d8d d8dVar = f8dVar.d;
-        d8dVar.setScalingType(scalingType);
-        d8dVar.setEnableHardwareScaler(true);
-        d8dVar.setMirror(true);
-        f8dVar.e0 = (byte) 0;
-        View view = f8dVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        frameLayout.addView(f8dVar);
-        frameLayout.setAlpha(0.0f);
-        frameLayout.setScaleX(0.6f);
-        frameLayout.setScaleY(0.6f);
-        frameLayout.setVisibility(4);
-        addView(frameLayout);
+    public qc1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        this.e = true;
-        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.addExtraLocalSink(this.H);
-        }
-        c();
+    @Override // w96
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
     }
 
-    public final void b() {
-        if (this.e) {
-            this.e = false;
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null) {
-                sharedInstance.removeExtraLocalSink(this.H);
-            }
-            cn.r(this.y);
-            this.x = false;
-            this.b.d.e();
-        }
+    @Override // w96
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
     }
 
-    public final void c() {
-        if (this.e) {
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            boolean z = (sharedInstance == null || sharedInstance.getVideoState(false) != 2 || sharedInstance.isScreencast()) ? false : true;
-            boolean z2 = SystemClock.elapsedRealtime() - this.r < 1000;
-            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
-                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
-                this.h = isFrontFaceCamera;
-                this.b.d.setMirror(isFrontFaceCamera);
-            }
-            int i = this.s;
-            int i2 = this.w;
-            float f = (i <= 0 || i2 <= 0) ? 0.0f : i / i2;
-            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
-                this.n = f;
-                requestLayout();
-            }
-            boolean z3 = z && z2;
-            FrameLayout frameLayout = this.a;
-            if (this.f == z3) {
-                return;
-            }
-            this.f = z3;
-            frameLayout.animate().cancel();
-            if (!z3) {
-                frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(k93.g).withEndAction(new oc1(this, (byte) 1)).start();
-            } else {
-                frameLayout.setVisibility(0);
-                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(k93.h).withEndAction(null).start();
-            }
+    public w96 compute() {
+        w96 w96Var = this.reflected;
+        if (w96Var != null) {
+            return w96Var;
         }
+        w96 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        int i6 = (i3 - i) - i5;
-        FrameLayout frameLayout = this.a;
-        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
-        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
-        frameLayout.setPivotY(0.0f);
+    public w96 computeReflected() {
+        cq9.a.getClass();
+        return this;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f = this.n;
-        if (f <= 0.0f) {
-            f = 0.75f;
+    @Override // v96
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public x96 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
         }
-        float sqrt = (float) Math.sqrt(((0.1f * r6) * r7) / f);
-        float f2 = f * sqrt;
-        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f2), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f2 * min)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), TLObject.FLAG_30));
+        if (!this.isTopLevel) {
+            return cq9.a(cls);
+        }
+        cq9.a.getClass();
+        return new db8(cls);
+    }
+
+    @Override // w96
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract w96 getReflected();
+
+    @Override // w96
+    public ba6 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // w96
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // w96
+    public ca6 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // w96
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // w96
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // w96
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

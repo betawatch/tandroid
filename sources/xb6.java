@@ -1,49 +1,73 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class xb6 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class xb6 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public no6 e;
+    public final byte f;
 
-    static {
-        String str = swc.a;
-        c = "0";
-        d = "1";
-    }
-
-    public xb6(String str, String str2) {
-        this.a = swc.Y(str);
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public xb6(Context context) {
+        super(context);
+        this.f = (byte) 62;
+        if (ord.h0 == null) {
+            ord.O(context);
         }
-        if (obj != null && xb6.class == obj.getClass()) {
-            xb6 xb6Var = (xb6) obj;
-            if (Objects.equals(this.a, xb6Var.a) && Objects.equals(this.b, xb6Var.b)) {
-                return true;
-            }
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(an.M(20.0f));
+        qsd.O(radioButton, ord.x5, ord.y5, null);
+        boolean z = qo6.a0;
+        addView(radioButton, tzg.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        qsd.X(textView, ord.d5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((qo6.a0 ? 5 : 3) | 16);
+        boolean z2 = qo6.a0;
+        addView(textView, tzg.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        qsd.X(textView2, ord.l5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((qo6.a0 ? 5 : 3) | 16);
+        boolean z3 = qo6.a0;
+        addView(textView2, tzg.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
+    }
+
+    public no6 getCurrentLocale() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            boolean z = qo6.a0;
+            byte b = this.f;
+            canvas.drawLine(z ? 0.0f : an.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(b - 3) : 0), getMeasuredHeight() - 1, ord.h0);
         }
-        return false;
     }
 
-    public final int hashCode() {
-        int hashCode = this.b.hashCode() * 31;
-        String str = this.a;
-        return hashCode + (str != null ? str.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{ lang=");
-        sb.append(this.a);
-        sb.append(", '");
-        return y50.k(sb, this.b, "' }");
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 }

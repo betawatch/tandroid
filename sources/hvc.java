@@ -1,32 +1,59 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_stories_getPeerMaxIDs;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class hvc implements Runnable {
-    public final /* synthetic */ ivc a;
+public final class hvc extends TLMethod {
+    public TLRPC.InputDocument document;
+    private int flags;
+    public String format;
+    public ArrayList<TLRPC.TL_inputThemeSettings> settings;
+    public String slug;
+    public h5c theme;
+    public String title;
 
-    public hvc(ivc ivcVar) {
-        this.a = ivcVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ivc ivcVar = this.a;
-        int i = ivcVar.a;
-        ArrayList arrayList = ivcVar.d;
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.updateTheme";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(737414348);
+        int flag = TLObject.setFlag(this.flags, 1, this.slug != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.title != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.document != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.settings != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.format);
+        this.theme.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.slug);
         }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        arrayList.clear();
-        TLMethod_stories_getPeerMaxIDs tLMethod_stories_getPeerMaxIDs = new TLMethod_stories_getPeerMaxIDs();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            tLMethod_stories_getPeerMaxIDs.id.add(cq7.w1(i).n1(((Long) arrayList2.get(i2)).longValue()));
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
         }
-        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_stories_getPeerMaxIDs, new oc((byte) 0), new ym7(this, arrayList2, (byte) 20));
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.document.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.settings);
+        }
     }
 }

@@ -1,24 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bl0 {
-    public int a;
-    public int b;
-    public String c;
+import java.util.Arrays;
 
-    public static g1 a() {
-        g1 g1Var = new g1();
-        g1Var.b = 0;
-        g1Var.c = "";
-        return g1Var;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class bl0 extends zx5 {
+    public final byte[] b;
+
+    public bl0(String str, byte[] bArr) {
+        super(str);
+        this.b = bArr;
     }
 
-    public final String toString() {
-        int i = this.a;
-        int i2 = f8e.a;
-        z9e z9eVar = q2e.c;
-        Integer valueOf = Integer.valueOf(i);
-        return jz6.o("Response Code: ", (!z9eVar.containsKey(valueOf) ? q2e.b : (q2e) z9eVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || bl0.class != obj.getClass()) {
+            return false;
+        }
+        bl0 bl0Var = (bl0) obj;
+        return this.a.equals(bl0Var.a) && Arrays.equals(this.b, bl0Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + sw2.k(527, 31, this.a);
     }
 }

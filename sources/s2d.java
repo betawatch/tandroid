@@ -1,40 +1,29 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class s2d implements View.OnApplyWindowInsetsListener {
-    public ipd a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ a78 c;
+public final class s2d extends TLMethod {
+    public String source;
 
-    public s2d(View view, a78 a78Var) {
-        this.b = view;
-        this.c = a78Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.help_AppUpdate.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        ipd h = ipd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        a78 a78Var = this.c;
-        if (i < 30) {
-            t2d.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return a78Var.z1(view, h).g();
-            }
-        }
-        this.a = h;
-        ipd z1 = a78Var.z1(view, h);
-        if (i >= 30) {
-            return z1.g();
-        }
-        WeakHashMap weakHashMap = b3d.a;
-        r2d.c(view);
-        return z1.g();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.getAppUpdate";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1378703997);
+        outputSerializedData.writeString(this.source);
     }
 }

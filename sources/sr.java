@@ -1,48 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.widget.SeekBar;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public class sr extends SeekBar {
-    public final tr a;
+public final class sr extends mx4 {
+    public final /* synthetic */ bs s;
+    public final /* synthetic */ es w;
 
-    public sr(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.seekBarStyle);
-        lac.a(getContext(), this);
-        tr trVar = new tr(this);
-        this.a = trVar;
-        trVar.V(attributeSet, R.attr.seekBarStyle);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sr(es esVar, es esVar2, bs bsVar) {
+        super(esVar2);
+        this.w = esVar;
+        this.s = bsVar;
     }
 
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public void drawableStateChanged() {
-        super.drawableStateChanged();
-        tr trVar = this.a;
-        sr srVar = trVar.r;
-        Drawable drawable = trVar.s;
-        if (drawable != null && drawable.isStateful() && drawable.setState(srVar.getDrawableState())) {
-            srVar.invalidateDrawable(drawable);
+    @Override // mx4
+    public final a3b b() {
+        return this.s;
+    }
+
+    @Override // mx4
+    public final boolean c() {
+        es esVar = this.w;
+        if (esVar.getInternalPopup().a()) {
+            return true;
         }
-    }
-
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.a.s;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.j0(canvas);
+        esVar.f.m(vr.b(esVar), vr.a(esVar));
+        return true;
     }
 }

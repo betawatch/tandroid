@@ -1,390 +1,218 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.util.Pair;
-import android.view.View;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.webkit.JsPromptResult;
 import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tlgen.TLMethod_account_updateProfile;
-import org.telegram.tlgen.TLMethod_bots_setCustomVerification;
-import org.telegram.tlgen.TLMethod_messages_toggleBotInAttachMenu;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bh implements we, yp3, tac, ResultCallback {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class bh implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ bh(int i, long j, TLRPC.TL_attachMenuBot tL_attachMenuBot, Runnable runnable) {
-        this.b = i;
-        this.c = j;
-        this.d = tL_attachMenuBot;
-        this.e = runnable;
+    public /* synthetic */ bh(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // yp3
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        jac jacVar = (jac) this.d;
-        zi2 zi2Var = (zi2) this.e;
-        Pair pair = (Pair) obj;
-        if (pair == null || ((Long) pair.first).longValue() != this.c) {
-            return;
-        }
-        Drawable drawable = zi2Var.b;
-        if (drawable instanceof pu7) {
-            pu7 pu7Var = (pu7) drawable;
-            pu7Var.v(this.b >= 0 ? 100 : -100, jac.f((Bitmap) pair.second));
-            pu7Var.w(jacVar.P);
-        }
-        jacVar.invalidate();
-    }
-
-    @Override // tac
-    public final void run() {
-        wz6 wz6Var = (wz6) this.d;
-        wz6Var.h1.set(((uf3) wz6Var.f1).m(this.c, this.b, (ByteBuffer) this.e));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yp3
-    public final boolean t(eq3 eq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, gjc gjcVar) {
-        boolean z3;
-        Activity activity;
-        String str;
-        TLRPC.Chat chat;
-        TLRPC.User user;
-        TLRPC.Chat chat2;
-        eq3 eq3Var2 = (eq3) this.d;
-        final TL_bots.BotVerifierSettings botVerifierSettings = (TL_bots.BotVerifierSettings) this.e;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        final long j = ((ps7) arrayList.get(0)).a;
-        Activity parentActivity = eq3Var2.getParentActivity();
-        final int i3 = this.b;
-        final lw0 lw0Var = new lw0(gjcVar, eq3Var2, j, i3);
-        if (parentActivity == null) {
-            return true;
-        }
-        cq7 w1 = cq7.w1(i3);
-        final long j2 = this.c;
-        w1.b2(Long.valueOf(j2));
-        if (j >= 0) {
-            TLRPC.User b2 = cq7.w1(i3).b2(Long.valueOf(j));
-            str = lvc.l(b2);
-            z3 = true;
-            if (b2.bot_verification_icon == botVerifierSettings.icon) {
-                qw0.a(parentActivity, i3, j2, j, botVerifierSettings, lw0Var);
-                return true;
-            }
-            activity = parentActivity;
-            user = b2;
-            chat = null;
-            chat2 = b2;
-        } else {
-            z3 = true;
-            activity = parentActivity;
-            TLRPC.Chat O0 = cq7.w1(i3).O0(Long.valueOf(-j));
-            str = O0 == null ? "" : O0.title;
-            if (O0.bot_verification_icon == botVerifierSettings.icon) {
-                qw0.a(activity, i3, j2, j, botVerifierSettings, lw0Var);
-                return true;
-            }
-            i3 = i3;
-            chat = O0;
-            user = null;
-            chat2 = O0;
-        }
-        boolean z4 = z3;
-        final h01 j3 = k09.j(activity, z4, z4 ? 1 : 0, null);
-        LinearLayout m = pl4.m(activity, z4 ? 1 : 0);
-        TLRPC.User user2 = user;
-        TLRPC.Chat chat3 = chat;
-        m.setPadding(cn.M(16.0f), cn.M(20.0f), cn.M(16.0f), cn.M(8.0f));
-        m.setClipChildren(false);
-        m.setClipToPadding(false);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        int M = cn.M(28.0f);
-        int M2 = cn.M(28.0f);
-        int i4 = d7c.Li;
-        ShapeDrawable a0 = d7c.a0(M, M2, d7c.v0(null, i4, false));
-        b8c M3 = f8c.M(i4);
-        frameLayout.setBackground(a0);
-        f8c.j(frameLayout, a0, M3, null, null);
-        yg0 yg0Var = new yg0(activity);
-        yg0Var.setRoundRadius(cn.M(28.0f));
-        le0 le0Var = new le0((z6c) null);
-        le0Var.k(chat2);
-        yg0Var.g(chat2, le0Var);
-        frameLayout.addView(yg0Var, eff.e(28, 28, 51));
-        yg0 yg0Var2 = new yg0(activity);
-        yg0Var2.setEmojiColorFilter(new PorterDuffColorFilter(d7c.v0(null, d7c.t9, false), PorterDuff.Mode.SRC_IN));
-        yg0Var2.setAnimatedEmojiDrawable(rn.m(i3, botVerifierSettings.icon, null, 3));
-        frameLayout.addView(yg0Var2, eff.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
-        q4b q4bVar = new q4b(activity);
-        f8c.W(q4bVar, d7c.d5, null);
-        q4bVar.setTextSize(13);
-        q4bVar.setEllipsizeByGradient(true);
-        q4bVar.l(str, false);
-        q4bVar.setWidthWrapContent(true);
-        frameLayout.addView(q4bVar, eff.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        m.addView(frameLayout, eff.t(-2, -2, 1, 16, 0, 16, 0));
-        TextView textView = new TextView(activity);
-        int i5 = d7c.A6;
-        f8c.X(textView, i5, null);
-        textView.setTextSize(1, 20.0f);
-        textView.setGravity(17);
-        if (lvc.v(user2)) {
-            textView.setText(uo6.M0(2131752871, null));
-        } else if (user2 != null) {
-            textView.setText(uo6.M0(2131752864, null));
-        } else if (fh2.V(chat3)) {
-            textView.setText(uo6.M0(2131752870, null));
-        } else {
-            textView.setText(uo6.M0(2131752866, null));
-        }
-        textView.setTypeface(cn.o());
-        m.addView(textView, eff.k(24.0f, 21.0f, 24.0f, 8.33f, -1, -2));
-        TextView textView2 = new TextView(activity);
-        f8c.X(textView2, i5, null);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(17);
-        v28.i(textView2);
-        textView2.setText(s24.m(cn.W2(uo6.a0(null, null, 2131752865, str)), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-        m.addView(textView2, eff.k(24.0f, 0.0f, 24.0f, 22.0f, -1, -2));
-        final int f = cq7.w1(i3).r4.U2.f();
-        final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
-        final da8 da8Var = new da8(activity, null);
-        da8Var.setForceForceUseCenter(true);
-        da8Var.setText(uo6.M0(2131752869, null));
-        da8Var.setLeftPadding(cn.M(2.0f));
-        f8c.X(editTextBoldCursor, i5, null);
-        editTextBoldCursor.setCursorSize(cn.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setTextSize(1, 18.0f);
-        editTextBoldCursor.setMaxLines(15);
-        editTextBoldCursor.setInputType(180225);
-        editTextBoldCursor.setTypeface(Typeface.DEFAULT);
-        editTextBoldCursor.setSelectAllOnFocus(true);
-        f8c.C(editTextBoldCursor, d7c.fg, null);
-        f8c.l(editTextBoldCursor, 36, d7c.gg, null);
-        editTextBoldCursor.setGravity(uo6.a0 ? 5 : 3);
-        editTextBoldCursor.setOnFocusChangeListener(new mw0(da8Var, editTextBoldCursor, (byte) 0));
-        da8Var.e(editTextBoldCursor);
-        da8Var.addView(editTextBoldCursor, eff.d(-1, -2.0f, 48, 12.0f, 4.0f, 12.0f, 4.0f));
-        m.addView(da8Var, eff.o(-1, -2));
-        editTextBoldCursor.addTextChangedListener(new bk());
-        editTextBoldCursor.addTextChangedListener(new pw0(editTextBoldCursor, f, da8Var));
-        TLRPC.TL_textWithEntities tL_textWithEntities = botVerifierSettings.custom_description;
-        if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-            editTextBoldCursor.setText(botVerifierSettings.custom_description.text);
-            if (!botVerifierSettings.can_modify_custom_description) {
-                editTextBoldCursor.setEnabled(false);
-                editTextBoldCursor.setFocusable(false);
-                editTextBoldCursor.setFocusableInTouchMode(false);
-            }
-        } else if (!botVerifierSettings.can_modify_custom_description) {
-            da8Var.setVisibility(8);
-        }
-        if (botVerifierSettings.can_modify_custom_description) {
-            TextView textView3 = new TextView(activity);
-            f8c.X(textView3, d7c.v6, null);
-            textView3.setTextSize(1, 12.0f);
-            textView3.setText(uo6.M0(j >= 0 ? 2131752868 : 2131752867, null));
-            textView3.setPadding(cn.M(14.0f), cn.M(7.0f), cn.M(14.0f), cn.M(27.0f));
-            m.addView(textView3, eff.c(-2.0f, -1));
-        } else {
-            m.addView(new View(activity), eff.c(12.0f, -1));
-        }
-        final d81 d81Var = new d81(null, activity, true);
-        d81Var.i(textView.getText(), false, true);
-        m.addView(d81Var, eff.o(-1, 48));
-        j3.Q = m;
-        d81Var.setOnClickListener(new View.OnClickListener() { // from class: nw0
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                d81 d81Var2 = d81.this;
-                if (d81Var2.U) {
-                    return;
-                }
-                TL_bots.BotVerifierSettings botVerifierSettings2 = botVerifierSettings;
-                boolean z5 = botVerifierSettings2.can_modify_custom_description;
-                EditTextBoldCursor editTextBoldCursor2 = editTextBoldCursor;
-                if (z5 && editTextBoldCursor2.getText().length() > f) {
-                    da8 da8Var2 = da8Var;
-                    da8Var2.a(1.0f);
-                    cn.E3(-6.0f, da8Var2, null);
-                    return;
-                }
-                d81Var2.setLoading(true);
-                TLMethod_bots_setCustomVerification tLMethod_bots_setCustomVerification = new TLMethod_bots_setCustomVerification();
-                tLMethod_bots_setCustomVerification.enabled = true;
-                int i6 = i3;
-                tLMethod_bots_setCustomVerification.bot = cq7.w1(i6).s1(j2);
-                tLMethod_bots_setCustomVerification.peer = cq7.w1(i6).n1(j);
-                if (botVerifierSettings2.can_modify_custom_description) {
-                    String obj = editTextBoldCursor2.getText().toString();
-                    if (!TextUtils.isEmpty(obj)) {
-                        TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                        tLMethod_bots_setCustomVerification.custom_description = tL_textWithEntities2;
-                        tL_textWithEntities2.text = obj;
-                    }
-                } else {
-                    tLMethod_bots_setCustomVerification.custom_description = botVerifierSettings2.custom_description;
-                }
-                ConnectionsManager.getInstance(i6).sendRequest(tLMethod_bots_setCustomVerification, new dq0(d81Var2, j3, lw0Var, (byte) 6));
-            }
-        });
-        j3.R0 = true;
-        j3.S0 = true;
-        j3.show();
-        return true;
-    }
-
-    @Override // yp3
-    public final boolean v(eq3 eq3Var) {
-        return false;
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        Runnable runnable;
+        c1f c1fVar;
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        long j = this.c;
-        int i2 = this.b;
-        byte b2 = 0;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                EditText editText = (EditText) obj2;
-                EditText editText2 = (EditText) obj;
-                if (editText.getText() != null) {
-                    if (j <= 0) {
-                        long j2 = -j;
-                        TLRPC.Chat O0 = cq7.w1(i2).O0(Long.valueOf(j2));
-                        String obj3 = editText.getText().toString();
-                        String str = O0.title;
-                        if (str != null && str.equals(obj3)) {
-                            efVar.dismiss();
-                            break;
-                        } else {
-                            O0.title = obj3;
-                            v28.f(i2).k(2, 16);
-                            cq7.w1(i2).A(j2, obj3, null);
-                            v28.e().k(v28.Y4, 3, Long.valueOf(j));
-                        }
-                    } else {
-                        TLRPC.User b22 = cq7.w1(i2).b2(Long.valueOf(j));
-                        String obj4 = editText.getText().toString();
-                        String obj5 = editText2.getText().toString();
-                        String str2 = b22.first_name;
-                        String str3 = b22.last_name;
-                        if (str2 == null) {
-                            str2 = "";
-                        }
-                        if (str3 == null) {
-                            str3 = "";
-                        }
-                        if (str2.equals(obj4) && str3.equals(obj5)) {
-                            efVar.dismiss();
-                            break;
-                        } else {
-                            TLMethod_account_updateProfile tLMethod_account_updateProfile = new TLMethod_account_updateProfile();
-                            tLMethod_account_updateProfile.first_name = obj4;
-                            b22.first_name = obj4;
-                            tLMethod_account_updateProfile.last_name = obj5;
-                            b22.last_name = obj5;
-                            TLRPC.User b23 = cq7.w1(i2).b2(Long.valueOf(yuc.h(i2).e()));
-                            if (b23 != null) {
-                                b23.first_name = tLMethod_account_updateProfile.first_name;
-                                b23.last_name = tLMethod_account_updateProfile.last_name;
-                            }
-                            yuc.h(i2).u(true);
-                            v28.f(i2).k(49, new Object[0]);
-                            v28.f(i2).k(2, 1);
-                            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_updateProfile, new jj2(b2));
-                            v28.e().k(v28.Y4, 3, Long.valueOf(j));
-                        }
-                    }
-                    efVar.dismiss();
+                an.x1((EditText) obj2);
+                an.x1((EditText) obj);
+                break;
+            case 1:
+                gy2 gy2Var = (gy2) obj;
+                if (!((AtomicBoolean) obj2).get()) {
+                    gy2Var.accept(Boolean.FALSE);
                     break;
                 }
                 break;
-            default:
-                Runnable runnable = (Runnable) obj;
-                TLMethod_messages_toggleBotInAttachMenu tLMethod_messages_toggleBotInAttachMenu = new TLMethod_messages_toggleBotInAttachMenu();
-                tLMethod_messages_toggleBotInAttachMenu.bot = cq7.w1(i2).s1(j);
-                tLMethod_messages_toggleBotInAttachMenu.enabled = false;
-                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_messages_toggleBotInAttachMenu, new zy0(i2, b2), 66);
-                ((TLRPC.TL_attachMenuBot) obj2).show_in_side_menu = false;
-                v28.f(i2).k(v28.f5, new Object[0]);
-                i57.e0(i2).m2(i57.i2 ? 1 : 0, j);
-                if (runnable != null) {
+            case 2:
+                e eVar = (e) obj2;
+                DialogInterface.OnDismissListener onDismissListener = (DialogInterface.OnDismissListener) obj;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(dialogInterface);
+                }
+                eVar.onDialogDismiss((Dialog) dialogInterface);
+                if (dialogInterface == eVar.visibleDialog) {
+                    eVar.visibleDialog = null;
+                    break;
+                }
+                break;
+            case 3:
+                e eVar2 = (e) obj2;
+                ti0 ti0Var = (ti0) obj;
+                eVar2.onPause();
+                eVar2.onFragmentDestroy();
+                if (ti0Var != null && (runnable = ti0Var.b) != null) {
                     runnable.run();
                     break;
                 }
                 break;
+            case 4:
+                l6a l6aVar = (l6a) obj;
+                if (!((AtomicBoolean) obj2).get()) {
+                    l6aVar.run();
+                    break;
+                }
+                break;
+            case 5:
+                boolean[] zArr = (boolean[]) obj2;
+                bx0 bx0Var = (bx0) obj;
+                if (!zArr[0]) {
+                    bx0Var.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    break;
+                }
+                break;
+            case 6:
+                boolean[] zArr2 = (boolean[]) obj2;
+                yw0 yw0Var = (yw0) obj;
+                if (!zArr2[0]) {
+                    zArr2[0] = true;
+                    yw0Var.a(null);
+                    break;
+                }
+                break;
+            case 7:
+                ((Runnable) obj).run();
+                ((hy0) obj2).g0 = null;
+                break;
+            case 8:
+                boolean[] zArr3 = (boolean[]) obj2;
+                JsPromptResult jsPromptResult = (JsPromptResult) obj;
+                if (!zArr3[0]) {
+                    zArr3[0] = true;
+                    jsPromptResult.cancel();
+                    break;
+                }
+                break;
+            case 9:
+                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj2;
+                ArrayList arrayList = ExternalActionActivity.y;
+                externalActionActivity.setResult(1, new Intent().putExtra("error", ((TLRPC.TL_error) obj).text));
+                externalActionActivity.finish();
+                break;
+            case 10:
+                LaunchActivity launchActivity = (LaunchActivity) obj2;
+                df dfVar = (df) obj;
+                String str = LaunchActivity.I1;
+                if (dfVar == launchActivity.J0) {
+                    ActionBarLayout actionBarLayout = launchActivity.s0;
+                    e lastFragment = actionBarLayout == null ? null : actionBarLayout.getLastFragment();
+                    try {
+                        String str2 = qo6.D0().B.c;
+                        if (lastFragment != null) {
+                            q51 Q = x51.b0(lastFragment).Q(R.raw.msg_translate, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", str2.equals("en") ? launchActivity.M0 : launchActivity.L0));
+                            Q.j = 5000;
+                            Q.j();
+                        } else {
+                            q51 Q2 = new x51(j41.a(launchActivity), null).Q(R.raw.msg_translate, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", str2.equals("en") ? launchActivity.M0 : launchActivity.L0));
+                            Q2.j = 5000;
+                            Q2.j();
+                        }
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                    }
+                    launchActivity.J0 = null;
+                } else if (dfVar == launchActivity.H0) {
+                    kq7.g1();
+                    SharedPreferences.Editor edit = kq7.g1().edit();
+                    edit.putBoolean("proxy_enabled", false);
+                    edit.commit();
+                    ConnectionsManager.setProxySettings(false, null);
+                    e38.e().k(e38.J4, new Object[0]);
+                    launchActivity.H0 = null;
+                }
+                launchActivity.G0.remove(dfVar);
+                break;
+            case 11:
+                ue7 ue7Var = (ue7) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    ue7Var.Q();
+                    break;
+                }
+                break;
+            case 12:
+                ro1 ro1Var = (ro1) obj;
+                if (!((boolean[]) obj2)[0]) {
+                    ro1Var.run();
+                    break;
+                }
+                break;
+            case 13:
+                wj8 wj8Var = (wj8) obj;
+                if (!((boolean[]) obj2)[0]) {
+                    wj8Var.a(Boolean.FALSE);
+                    break;
+                }
+                break;
+            case 14:
+                fia fiaVar = (fia) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    fiaVar.a(true);
+                }
+                fiaVar.x = null;
+                break;
+            case 15:
+                ((boolean[]) obj2)[0] = true;
+                Runnable runnable2 = ((Runnable[]) obj)[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    break;
+                }
+                break;
+            case 16:
+                uma umaVar = (uma) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    umaVar.a(Boolean.FALSE, null);
+                    break;
+                }
+                break;
+            case 17:
+                yqe yqeVar = (yqe) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    yqeVar.x0.b();
+                    break;
+                }
+                break;
+            default:
+                TLRPC.User user = (TLRPC.User) obj2;
+                TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = (TL_wallet.walletTransactionPeerUser) obj;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (user != null) {
+                        c1fVar = new c1f(user);
+                    } else {
+                        c1fVar = new c1f(wallettransactionpeeruser.address);
+                        c1fVar.I0(wallettransactionpeeruser.domain);
+                    }
+                    T.presentFragment(c1fVar);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-    }
-
-    public /* synthetic */ bh(eq3 eq3Var, int i, long j, TL_bots.BotVerifierSettings botVerifierSettings) {
-        this.d = eq3Var;
-        this.b = i;
-        this.c = j;
-        this.e = botVerifierSettings;
-    }
-
-    public /* synthetic */ bh(wz6 wz6Var, ByteBuffer byteBuffer, long j, int i) {
-        this.d = wz6Var;
-        this.e = byteBuffer;
-        this.c = j;
-        this.b = i;
-    }
-
-    public /* synthetic */ bh(jac jacVar, long j, zi2 zi2Var, int i) {
-        this.d = jacVar;
-        this.c = j;
-        this.e = zi2Var;
-        this.b = i;
-    }
-
-    public /* synthetic */ bh(EditText editText, long j, int i, EditText editText2) {
-        this.d = editText;
-        this.c = j;
-        this.b = i;
-        this.e = editText2;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
     }
 }

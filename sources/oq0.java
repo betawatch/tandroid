@@ -1,45 +1,57 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class oq0 extends nq0 {
-    @Override // nq0, ci0
-    public final void d() {
-        this.c.setLayoutParams(eff.d(40, 40.0f, (uo6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean z = uo6.a0;
-        this.d.setLayoutParams(eff.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 69.0f, 0.0f, z ? 69.0f : 20.0f, 0.0f));
-        boolean z2 = uo6.a0;
-        this.e.setLayoutParams(eff.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 69.0f, 0.0f, z2 ? 69.0f : 20.0f, 0.0f));
+public final /* synthetic */ class oq0 implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vq0 b;
+
+    public /* synthetic */ oq0(vq0 vq0Var, byte b) {
+        this.a = b;
+        this.b = vq0Var;
     }
 
-    public void setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        f8c.W(this.e, d7c.l5, this.a);
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        ai0 ai0Var = this.d;
-        le0 le0Var = this.b;
-        if (z) {
-            TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-            le0Var.f(26);
-            ai0Var.k(uo6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
-            setSubtitle(uo6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            ai0Var.k(uo6.M0(2131753283, null));
-            le0Var.f(16);
-            TL_stories.TL_prepaidGiveaway tL_prepaidGiveaway = (TL_stories.TL_prepaidGiveaway) prepaidGiveaway;
-            int i = tL_prepaidGiveaway.months;
-            if (i == 12) {
-                le0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                le0Var.h(-10703110, -12481584);
-            } else {
-                le0Var.h(-6631068, -11945404);
-            }
-            setSubtitle(uo6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", uo6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
+    @Override // qhe
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        vq0 vq0Var = this.b;
+        switch (b) {
+            case 0:
+                vq0Var.dismiss();
+                an.i3(new mq0(vq0Var, (byte) 2), 220L);
+                break;
+            case 1:
+                vq0Var.k2.b(false);
+                tp0.j(vq0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 2:
+                vq0Var.h2 = vq0Var.S1.indexOf(Integer.valueOf(((TLRPC.TL_premiumGiftCodeOption) obj).users));
+                vq0Var.b1(true, true);
+                vq0Var.a1(true);
+                break;
+            case 3:
+                vq0Var.dismiss();
+                an.i3(new mq0(vq0Var, b2), 220L);
+                break;
+            case 4:
+                vq0Var.k2.b(false);
+                tp0.j(vq0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 5:
+                ArrayList arrayList = vq0Var.Z1;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                vq0Var.b1(true, true);
+                break;
+            default:
+                vq0Var.k2.b(false);
+                tp0.j(vq0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
         }
-        yg0 yg0Var = this.c;
-        yg0Var.setImageDrawable(le0Var);
-        yg0Var.setRoundRadius(cn.M(20.0f));
     }
 }

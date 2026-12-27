@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class sye implements k68 {
-    public static final sye a = new sye();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sye implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vye b;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+    public /* synthetic */ sye(vye vyeVar, byte b) {
+        this.a = b;
+        this.b = vyeVar;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vye vyeVar = this.b;
+        switch (b) {
+            case 0:
+                vyeVar.i();
+                break;
+            default:
+                Runnable runnable = vyeVar.g0;
+                vyeVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        throw null;
     }
 }

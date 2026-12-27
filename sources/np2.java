@@ -1,28 +1,64 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public abstract class np2 implements InputFilter {
-    public final short a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class np2 extends FrameLayout {
+    public final fy a;
+    public jp2 b;
+    public qhe c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public np2(int i) {
-        this.a = i;
+    public np2(Activity activity, gt4 gt4Var) {
+        super(activity);
+        fy fyVar = new fy(this, activity);
+        this.a = fyVar;
+        fyVar.setAdapter(new lp2(this, activity, gt4Var, (byte) 0));
+        fyVar.setLayoutManager(new xh6(0, false));
+        fyVar.setClipToPadding(false);
+        fyVar.setVisibility(8);
+        fyVar.setWillNotDraw(false);
+        fyVar.setOnItemClickListener(new t(this, (byte) 15));
+        addView(fyVar, tzg.c(56.0f, -1));
     }
 
-    @Override // android.text.InputFilter
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
-        if (codePointCount <= 0) {
-            return "";
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
-            return null;
+        if (this.e == z) {
+            return;
         }
-        int i5 = codePointCount + i;
-        return (Character.isHighSurrogate(charSequence.charAt(i5 + (-1))) && (i5 = i5 + (-1)) == i) ? "" : charSequence.subSequence(i, i5);
+        this.e = z;
+        fy fyVar = this.a;
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            fyVar.invalidate();
+            fyVar.setVisibility(z ? 0 : 8);
+            return;
+        }
+        fyVar.setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new vu1(this, (byte) 17));
+        this.f.addListener(new a8((byte) 20, (Object) this, z));
+        this.f.setInterpolator(d93.h);
+        this.f.setDuration(340L);
+        this.f.start();
+    }
+
+    public void setOnLayoutClick(qhe qheVar) {
+        this.c = qheVar;
+    }
+
+    public void setSelected(jp2 jp2Var) {
+        this.b = jp2Var;
+        an.a4(this.a);
     }
 }

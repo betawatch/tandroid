@@ -1,47 +1,30 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qc9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tc9 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qc9 extends ux4 {
-    public final aaa b;
-    public final jv3 c;
-    public final AtomicBoolean d;
-
-    public qc9(aaa aaaVar) {
-        super(aaaVar);
-        this.b = aaaVar;
-        this.c = new jv3();
-        this.d = new AtomicBoolean(false);
+    public /* synthetic */ qc9(tc9 tc9Var, int i, byte b) {
+        this.a = b;
+        this.b = tc9Var;
+        this.c = i;
     }
 
-    @Override // ux4, llc
-    public final void a(long j, int i, int i2, int i3, klc klcVar) {
-        h().a(j, i, i2, i3, klcVar);
-    }
-
-    @Override // ux4, llc
-    public final void b(yd8 yd8Var, int i, int i2) {
-        h().b(yd8Var, i, i2);
-    }
-
-    @Override // ux4, llc
-    public final int c(cc3 cc3Var, int i, boolean z) {
-        return h().c(cc3Var, i, z);
-    }
-
-    @Override // ux4, llc
-    public final void e(int i, yd8 yd8Var) {
-        h().e(i, yd8Var);
-    }
-
-    @Override // ux4, llc
-    public final int f(cc3 cc3Var, int i, boolean z) {
-        return h().f(cc3Var, i, z);
-    }
-
-    public final llc h() {
-        return this.d.get() ? this.c : this.b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        tc9 tc9Var = this.b;
+        switch (b) {
+            case 0:
+                tc9Var.b.f(i, tc9Var.d.i(i));
+                break;
+            default:
+                tc9Var.b.f(i, tc9Var.d.i(i));
+                break;
+        }
     }
 }

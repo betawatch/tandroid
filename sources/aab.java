@@ -1,51 +1,27 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import android.os.Build;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class aab implements xwc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ndb b;
+public final /* synthetic */ class aab implements aa5, ba5 {
+    public final /* synthetic */ iab a;
 
-    public /* synthetic */ aab(ndb ndbVar, byte b) {
-        this.a = b;
-        this.b = ndbVar;
+    @Override // ba5
+    public final int c() {
+        return this.a.U0();
     }
 
-    @Override // xwc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                ndb ndbVar = this.b;
-                fx0 fx0Var = new fx0((Object) ndbVar, obj3, (Object) arrayList, obj2, (byte) 23);
-                ArrayList arrayList2 = new ArrayList();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !ndbVar.V2.contains(starGift.slug) && (ndbVar.W2.contains(starGift.slug) || ndbVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(ndbVar.a).D().c(starGift.gift_address)))) {
-                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
-                    }
-                }
-                if (!arrayList2.isEmpty()) {
-                    ndbVar.g2(arrayList2, 0, new z08((Object) new boolean[]{false}, (Object) fx0Var, (Object) new int[]{arrayList2.size()}, (byte) 10));
-                    break;
-                } else {
-                    fx0Var.a(Boolean.TRUE);
-                    break;
-                }
-                break;
+    @Override // aa5
+    public final void r(int i) {
+        iab iabVar = this.a;
+        kx3 kx3Var = iabVar.l2;
+        if (Build.VERSION.SDK_INT < 31 || kx3Var == null) {
+            return;
         }
+        if (e1g.a(i, 4)) {
+            kx3Var.h(iabVar.Y0.e());
+        }
+        kx3Var.e(iabVar.q2, iabVar.b.getWidth(), iabVar.b.getHeight());
     }
 }

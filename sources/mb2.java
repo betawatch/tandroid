@@ -1,53 +1,45 @@
 // default package
 
-import android.content.Intent;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class mb2 implements u62 {
-    public final /* synthetic */ y42 a;
-    public final /* synthetic */ ob2 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class mb2 {
+    public final View a;
+    public final String b;
+    public jrb c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
 
-    public mb2(ob2 ob2Var, y42 y42Var) {
-        this.b = ob2Var;
-        this.a = y42Var;
+    public mb2(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
     }
 
-    @Override // u62
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.d.n1.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            rk4.g(e, true);
+    public final void a() {
+        jrb jrbVar = this.c;
+        if (jrbVar != null) {
+            jrbVar.e();
+            this.c = null;
         }
-    }
-
-    @Override // u62
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        az9 az9Var = this.b.N;
-        if (!arrayList.isEmpty()) {
-            az9Var.g2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            qh7 qh7Var = (qh7) arrayList3.get(0);
-            az9Var.getClass();
-            if (qh7Var != null && qh7Var.I0() != null) {
-                TLRPC.Document I0 = qh7Var.I0();
-                TLRPC.Message message = qh7Var.k;
-                az9Var.h2(I0, message != null ? message.attachPath : null);
-            }
-        }
-        this.a.V(true);
-    }
-
-    @Override // u62
-    public final void Y() {
-    }
-
-    @Override // u62
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
     }
 }

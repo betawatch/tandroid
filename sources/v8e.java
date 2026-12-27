@@ -1,57 +1,27 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class v8e extends m6e {
-    public static final v8e e = new v8e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final /* synthetic */ class v8e implements zb6, yb6 {
+    public final /* synthetic */ l9e a;
+    public final /* synthetic */ vh7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public v8e(int i, Object[] objArr) {
-        this.c = objArr;
+    public /* synthetic */ v8e(l9e l9eVar, vh7 vh7Var, long j, int i) {
+        this.a = l9eVar;
+        this.b = vh7Var;
+        this.c = j;
         this.d = i;
     }
 
-    @Override // m6e, v5e
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // zb6
+    public final void a(String str) {
+        an.h3(new r8e(this.a, str, this.b, this.c, this.d, (byte) 1));
     }
 
-    @Override // v5e
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        hsf.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // v5e
-    public final int h() {
-        return 0;
-    }
-
-    @Override // v5e
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // v5e
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // yb6
+    public final void n(Exception exc) {
+        an.h3(new zk7(this.a, this.b, this.c, this.d, (byte) 20));
     }
 }

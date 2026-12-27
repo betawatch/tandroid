@@ -1,34 +1,17 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v01 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c11 b;
+public interface v01 {
+    Context getContext();
 
-    public /* synthetic */ v01(c11 c11Var, byte b) {
-        this.a = b;
-        this.b = c11Var;
-    }
+    RectF getRect();
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        c11 c11Var = this.b;
-        switch (b) {
-            case 0:
-                c11Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c11Var.invalidate();
-                break;
-            case 1:
-                c11Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            default:
-                c11Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c11Var.invalidate();
-                break;
-        }
-    }
+    void setDrawingFromOverlay(boolean z);
+
+    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
 }

@@ -1,18 +1,24 @@
 // default package
 
-import android.widget.PopupWindow;
+import android.view.ActionProvider;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class mf7 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ of7 a;
+public final class mf7 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public kc5 b;
 
-    public mf7(of7 of7Var) {
-        this.a = of7Var;
+    public mf7(pf7 pf7Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.a.c();
+    @Override // android.view.ActionProvider.VisibilityListener
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        kc5 kc5Var = this.b;
+        if (kc5Var != null) {
+            hf7 hf7Var = ((lf7) kc5Var.b).n;
+            hf7Var.h = true;
+            hf7Var.p(true);
+        }
     }
 }

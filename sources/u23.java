@@ -1,6 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class u23 extends Error {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class u23 extends View {
+    public final t23 a;
+
+    public u23(Context context, krd krdVar) {
+        super(context);
+        setVisibility(8);
+        t23 t23Var = new t23(krdVar, this, true);
+        this.a = t23Var;
+        t23Var.E = true;
+    }
+
+    public float getEnterProgress() {
+        int i;
+        t23 t23Var = this.a;
+        float f = t23Var.k;
+        return (f == 1.0f || !((i = t23Var.c) == 0 || i == 1)) ? t23Var.g == 0 ? 0.0f : 1.0f : i == 0 ? f : 1.0f - f;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.a(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.d(getMeasuredHeight(), getMeasuredWidth());
+    }
+
+    public void setGravity(int i) {
+        this.a.y = i;
+    }
+
+    public void setReverse(boolean z) {
+        this.a.B = z;
+    }
 }

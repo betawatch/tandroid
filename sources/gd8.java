@@ -1,31 +1,96 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class gd8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd8 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class gd8 implements ul9 {
+    public to0 a;
+    private final Path b = new Path();
+    public final /* synthetic */ to0 c;
+    public final /* synthetic */ Paint d;
+    public final /* synthetic */ sd8 e;
 
-    public /* synthetic */ gd8(hd8 hd8Var, byte b) {
-        this.a = b;
-        this.b = hd8Var;
+    public gd8(sd8 sd8Var, to0 to0Var, Paint paint) {
+        this.e = sd8Var;
+        this.c = to0Var;
+        this.d = paint;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        hd8 hd8Var = this.b;
-        switch (b) {
-            case 0:
-                hd8Var.K = null;
-                hd8Var.f.f(new p18(this, (byte) 11));
-                break;
-            default:
-                hd8Var.f.f(new p18(this, (byte) 12));
-                break;
+    @Override // ul9
+    public final boolean F0() {
+        return true;
+    }
+
+    @Override // ul9
+    public final boolean S() {
+        return false;
+    }
+
+    @Override // ul9
+    public final void o(View view, jm9 jm9Var, boolean z, boolean z2) {
+        sd8 sd8Var = this.e;
+        hl9 hl9Var = sd8Var.G1;
+        if (hl9Var == null) {
+            return;
         }
+        hl9Var.s(jm9Var, true);
+        sd8Var.I0(false);
+    }
+
+    @Override // ul9
+    public final void s0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint;
+        po0 po0Var;
+        to0 to0Var = this.c;
+        Paint paint2 = this.d;
+        sd8 sd8Var = this.e;
+        if (!z && (po0Var = sd8Var.K1) != null && po0Var.c()) {
+            if (z) {
+                to0Var = this.a;
+            }
+            this.b.rewind();
+            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            to0Var.b(canvas, true);
+            paint2.setAlpha((int) (i * 0.4f));
+            canvas.drawPaint(paint2);
+            canvas.restore();
+            return;
+        }
+        if (z) {
+            to0 to0Var2 = this.a;
+            if (to0Var2 == null) {
+                to0Var2 = new to0(sd8Var.K1, sd8Var.F1.getReactionsWindow().c, 0, false);
+                this.a = to0Var2;
+            }
+            float f4 = -f2;
+            float f5 = -f3;
+            to0Var2.e(f4, f5, sd8Var.getMeasuredWidth() + f4, sd8Var.getMeasuredHeight() + f5);
+            paint = this.a.h;
+        } else {
+            float f6 = -f2;
+            float f7 = -f3;
+            to0Var.e(f6, f7, sd8Var.getMeasuredWidth() + f6, sd8Var.getMeasuredHeight() + f7);
+            paint = to0Var.h;
+        }
+        paint.setAlpha(i);
+        paint2.setAlpha((int) (i * 0.4f));
+        canvas.drawRoundRect(rectF, f, f, paint);
+        canvas.drawRoundRect(rectF, f, f, paint2);
+    }
+
+    @Override // ul9
+    public final boolean v() {
+        return true;
+    }
+
+    @Override // ul9
+    public final void x0() {
     }
 }

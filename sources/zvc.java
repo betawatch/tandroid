@@ -1,40 +1,29 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zvc implements vwc {
-    public final /* synthetic */ Activity a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ z6c c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
+public final class zvc extends TLMethod {
+    public TL_aicompose.InputAiComposeTone tone;
 
-    public /* synthetic */ zvc(Activity activity, String str, z6c z6cVar, boolean z, int i) {
-        this.a = activity;
-        this.b = str;
-        this.c = z6cVar;
-        this.d = z;
-        this.e = i;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_aicompose.Tones.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        TL_fragment.TL_collectibleInfo tL_collectibleInfo = (TL_fragment.TL_collectibleInfo) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        if (tL_collectibleInfo == null) {
-            fwc.j(b61.Y(), tL_error == null ? null : tL_error.text);
-            return;
-        }
-        Activity activity = this.a;
-        String str = this.b;
-        z6c z6cVar = this.c;
-        a05 b = f05.b(activity, str, tL_collectibleInfo, z6cVar);
-        if (this.d) {
-            fwc.g(activity, this.e, b, str, tL_collectibleInfo, z6cVar);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "aicompose.getTone";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1293370877);
+        this.tone.serializeToStream(outputSerializedData);
     }
 }

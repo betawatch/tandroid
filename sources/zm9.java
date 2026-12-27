@@ -1,85 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class zm9 {
-    public final un9 a;
-    public boolean d;
-    public final boolean e;
-    public final SparseArray b = new SparseArray();
-    public final HashSet c = new HashSet();
-    public final boolean f = true;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
+public final class zm9 extends cee {
+    public final /* synthetic */ int q3;
 
-    public zm9(un9 un9Var, boolean z) {
-        this.a = un9Var;
-        this.e = z;
-        un9Var.setItemsEnterAnimator(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zm9(e eVar, ym9 ym9Var, int i) {
+        super(eVar, ym9Var, null, null);
+        this.q3 = i;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.g;
-        int i = 0;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ((AnimatorSet) arrayList2.get(i2)).end();
-                ((AnimatorSet) arrayList2.get(i2)).cancel();
-            }
-        }
-        arrayList.clear();
-        while (true) {
-            ArrayList arrayList3 = this.h;
-            int size = arrayList3.size();
-            un9 un9Var = this.a;
-            if (i >= size) {
-                arrayList3.clear();
-                this.b.clear();
-                un9Var.invalidate();
-                this.d = true;
-                return;
-            }
-            un9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
-            i++;
-        }
-    }
-
-    public final void b(int i) {
-        un9 un9Var = this.a;
-        int childCount = un9Var.getChildCount();
-        View view = null;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = un9Var.getChildAt(i2);
-            if (RecyclerView.U(childAt) >= 0 && (childAt instanceof nt4)) {
-                view = childAt;
-            }
-        }
-        go9 layoutManager = un9Var.getLayoutManager();
-        if (view != null && layoutManager != null) {
-            un9Var.removeView(view);
-            this.c.add(view);
-            un9Var.addView(view);
-            layoutManager.L(view);
-            Animator ofFloat = this.f ? ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f) : ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addListener(new fg8(this, (nt4) view, layoutManager));
-            ofFloat.start();
-            i--;
-        }
-        b72 b72Var = new b72(this, (nt4) view, i, (byte) 3);
-        this.h.add(b72Var);
-        un9Var.getViewTreeObserver().addOnPreDrawListener(b72Var);
+    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(an.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(x0h.b(this.q3, 1, 5) * 48), TLObject.FLAG_30));
     }
 }

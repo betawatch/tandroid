@@ -1,32 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m28 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v28 b;
+public final class m28 extends om9 {
+    public static final m28 c;
 
-    public /* synthetic */ m28(v28 v28Var, byte b) {
-        this.a = b;
-        this.b = v28Var;
+    static {
+        m28 m28Var = new m28();
+        c = m28Var;
+        m28Var.setStackTrace(om9.b);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        v28 v28Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                v28Var.c();
-                break;
-            case 1:
-                v28Var.getClass();
-                v28Var.i = new m28(v28Var, (byte) 2);
-                break;
-            default:
-                v28Var.o();
-                break;
-        }
+    public static m28 a() {
+        return om9.a ? new m28() : c;
     }
 }

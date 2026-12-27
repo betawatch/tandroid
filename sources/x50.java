@@ -1,18 +1,19 @@
 // default package
 
-import java.io.File;
+import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class x50 {
-    public final long a;
-    public final File b;
-    public long c;
-    public boolean d = true;
-    public boolean e;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class x50 implements jz3 {
+    public int a;
 
-    public x50(long j, File file) {
-        this.a = j;
-        this.b = file;
+    @Override // jz3
+    public final int a(Context context, String str, boolean z) {
+        return 0;
+    }
+
+    @Override // jz3
+    public final int b(Context context, String str) {
+        return this.a;
     }
 }

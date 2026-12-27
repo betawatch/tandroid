@@ -1,42 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nk5 extends a {
-    public final /* synthetic */ vl2 L1;
-    public final /* synthetic */ ul5 M1;
+public final class nk5 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pl5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nk5(ul5 ul5Var, LaunchActivity launchActivity, vl2 vl2Var) {
-        super(launchActivity, null);
-        this.M1 = ul5Var;
-        this.L1 = vl2Var;
+    public /* synthetic */ nk5(pl5 pl5Var, byte b) {
+        this.a = b;
+        this.b = pl5Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - cn.M(1.0f));
-            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            vl2 vl2Var = this.L1;
-            vl2Var.f = alpha;
-            vl2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        pl5 pl5Var = this.b;
+        switch (b) {
+            case 0:
+                pl5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
+                pl5Var.S3.h(null);
+                an.a4(pl5Var.d4);
+                pl5Var.b.requestLayout();
+                break;
+            default:
+                pl5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
+                pl5Var.S3.h(null);
+                an.a4(pl5Var.d4);
+                pl5Var.b.requestLayout();
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.M1.b.invalidate();
-        }
+        return false;
     }
 }

@@ -1,98 +1,130 @@
 // default package
 
-import java.util.List;
+import android.widget.LinearLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestTimeDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ose extends sef {
-    private static final ose zzl;
-    private static volatile hnf zzm;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
-    private pgf zzf;
-    private int zzg;
-    private String zzh;
-    private long zzi;
-    private long zzj;
-    private pgf zzk;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ose implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    static {
-        ose oseVar = new ose();
-        zzl = oseVar;
-        sef.g(ose.class, oseVar);
+    public /* synthetic */ ose(nfd nfdVar, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = voIPService;
+        this.d = tL_error;
+        this.c = tLObject;
+        this.e = nfdVar;
     }
 
-    public ose() {
-        ynf ynfVar = ynf.d;
-        this.zzf = ynfVar;
-        this.zzh = "";
-        this.zzk = ynfVar;
-    }
-
-    public static nse m() {
-        return (nse) ((oef) zzl.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
-    @Override // sef
-    public final Object d(int i) {
-        hnf hnfVar;
-        switch (ste.a[i - 1]) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        f2f g;
+        Object putIfAbsent;
+        TLRPC.TL_wallPaper tL_wallPaper;
+        TLRPC.Document document;
+        switch (this.a) {
+            case 0:
+                ((VoIPService) this.b).lambda$startConferenceGroupCall$47((TLObject) this.c, (TL_phone.PhoneCall) this.d, (zfd) this.e);
+                return;
             case 1:
-                return new ose();
+                ((VoIPService) this.b).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) this.d, (TLObject) this.c, (nfd) this.e);
+                return;
             case 2:
-                return new nse(zzl);
+                ((pxe) this.b).O0((LinearLayout) this.c, (c) this.d, (y66) this.e);
+                return;
             case 3:
-                return new wnf(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0002\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003\u001a\u0004ဌ\u0002\u0005ဈ\u0003\u0006ဂ\u0004\u0007ဂ\u0005\b\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", iue.c, "zzh", "zzi", "zzj", "zzk", cte.class});
-            case 4:
-                return zzl;
-            case 5:
-                hnf hnfVar2 = zzm;
-                if (hnfVar2 != null) {
-                    return hnfVar2;
+                c cVar = (c) this.b;
+                boolean[] zArr = (boolean[]) this.c;
+                c8 c8Var = (c8) this.d;
+                ose oseVar = (ose) this.e;
+                l93 l93Var = cVar.h;
+                if (l93Var.f() == null || zArr[0]) {
+                    return;
                 }
-                synchronized (ose.class) {
-                    hnf hnfVar3 = zzm;
-                    hnfVar = hnfVar3;
-                    if (hnfVar3 == null) {
-                        ?? nefVar = new nef();
-                        zzm = nefVar;
-                        hnfVar = nefVar;
+                c8Var.setSubtext(l93Var.i());
+                oseVar.run();
+                zArr[0] = true;
+                return;
+            case 4:
+                ((WalletEngine2) this.b).lambda$signMessage$13((jhe) this.c, (String) this.d, (String) this.e);
+                return;
+            case 5:
+                ((WalletEngine2) this.b).lambda$decryptTransactionComment$48((String) this.c, (byte[]) this.d, (jhe) this.e);
+                return;
+            case 6:
+                ((WalletEngine2) this.b).lambda$prepareRotateKey$38((byte[]) this.c, (String) this.d, (nhe) this.e);
+                return;
+            case 7:
+                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.b, (jhe) this.c, (TL_wallet.walletTransaction) this.d, (String) this.e);
+                return;
+            case 8:
+                r2f r2fVar = (r2f) this.b;
+                String str = (String) this.c;
+                ru5 ru5Var = (ru5) this.d;
+                q2f q2fVar = (q2f) this.e;
+                ConcurrentHashMap concurrentHashMap = t2f.a;
+                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+                    g = t2f.c();
+                } else {
+                    String a = ru5Var.a();
+                    ConcurrentHashMap concurrentHashMap2 = t2f.a;
+                    Object obj = concurrentHashMap2.get(a);
+                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
+                        obj = putIfAbsent;
+                    }
+                    synchronized (obj) {
+                        g = t2f.g(t2f.b(ru5Var));
                     }
                 }
-                return hnfVar;
-            case 6:
-                return (byte) 1;
+                an.h3(new p2f(r2fVar, g, q2fVar));
+                return;
+            case 9:
+                r2f r2fVar2 = (r2f) this.b;
+                TLObject tLObject = (TLObject) this.c;
+                q2f q2fVar2 = (q2f) this.d;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+                if ((tLObject instanceof TLRPC.TL_wallPaper) && (document = (tL_wallPaper = (TLRPC.TL_wallPaper) tLObject).document) != null) {
+                    q2fVar2.e = document;
+                    q2fVar2.f = tL_wallPaper;
+                    r2fVar2.c(q2fVar2);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        String str2 = q2fVar2.b;
+                        a.b.getSharedPreferences(ConnectionsManager.getInstance(r2fVar2.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).edit().putLong(w50.i("rejected_", str2), System.currentTimeMillis()).apply();
+                    }
+                    r2fVar2.a(q2fVar2, null);
+                    return;
+                }
             default:
-                pod.b();
-            case 7:
-                return null;
+                t5f t5fVar = (t5f) this.b;
+                ((ArrayDeque) t5fVar.b).addLast(new s5f((oq2) this.c, (ye9) this.d, (RequestTimeDelegate) this.e));
+                t5fVar.L();
+                return;
         }
     }
 
-    public final void j(long j) {
-        this.zzc |= 16;
-        this.zzi = j;
-    }
-
-    public final void k(List list) {
-        pgf pgfVar = this.zzk;
-        if (!pgfVar.zza()) {
-            int size = pgfVar.size();
-            this.zzk = pgfVar.zza(size == 0 ? 10 : size << 1);
-        }
-        v4f.a(list, this.zzk);
-    }
-
-    public final void l(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
-    }
-
-    public final void n(long j) {
-        this.zzc |= 32;
-        this.zzj = j;
+    public /* synthetic */ ose(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 }

@@ -1,89 +1,79 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class hm8 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final fr g = new fr((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final vi9 t;
-    public final vi9 u;
+public final class hm8 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fn8 b;
 
-    public hm8(Context context) {
-        this.m = context.getDrawable(R.drawable.media_share);
-        this.o = context.getDrawable(R.drawable.media_like);
-        this.n = context.getDrawable(R.drawable.media_repost);
-        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(R.drawable.media_more);
-        this.r = context.getDrawable(R.drawable.menu_stream_pip);
-        this.s = context.getDrawable(R.drawable.msg_delete);
-        this.u = new vi9(R.raw.media_mute_unmute, cn.M(28.0f), cn.M(28.0f), true, null);
-        vi9 vi9Var = new vi9(R.raw.media_mute_unmute, cn.M(28.0f), cn.M(28.0f), true, null);
-        this.t = vi9Var;
-        vi9Var.J(20, false, true);
-        vi9Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int p = mr2.p(-16777216, v28.m1);
-        this.d = context.getDrawable(R.drawable.shadow_story_top);
-        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(p);
-        this.f = new ColorDrawable(mr2.f(0.1f, -16777216, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hm8(fn8 fn8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = fn8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        vi9 vi9Var = this.u;
-        if (!z2) {
-            vi9Var.J(z ? 20 : 0, false, false);
-            vi9Var.L(z ? 20 : 0);
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
+        byte b = this.a;
+        fn8 fn8Var = this.b;
+        switch (b) {
+            case 0:
+                if (fn8Var.j2.getVisibility() == 0 && fn8Var.j2.getLayoutParams().width != (x = (int) (((fn8Var.e2.getX() + fn8Var.e2.getMeasuredWidth()) - fn8Var.j2.getX()) + an.M(10.0f)))) {
+                    fn8Var.j2.getLayoutParams().width = x;
+                    fn8Var.j2.invalidate();
+                    fn8Var.j2.requestLayout();
+                }
+                super.dispatchDraw(canvas);
+                break;
+            case 1:
+                super.dispatchDraw(canvas);
+                if (fn8Var.h1 && fn8Var.v0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - fn8Var.v0.c()) - an.M(6.0f), 0.0f);
+                    float f = fn8Var.x0.f(false, fn8Var.z0 ? 1.0f : 0.0f);
+                    canvas.scale(f, f, fn8Var.v0.c() / 2.0f, an.M(20.0f));
+                    hp hpVar = fn8Var.v0;
+                    hpVar.C = e38.d4;
+                    hpVar.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                if (fn8Var.h1 && fn8Var.u0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - fn8Var.u0.c()) - an.M(6.0f), 0.0f);
+                    float f2 = fn8Var.w0.f(false, fn8Var.y0 ? 1.0f : 0.0f);
+                    canvas.scale(f2, f2, fn8Var.u0.c() / 2.0f, an.M(20.0f));
+                    hp hpVar2 = fn8Var.u0;
+                    hpVar2.C = e38.d4;
+                    hpVar2.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
         }
-        if (z) {
-            if (vi9Var.e0 > 20) {
-                vi9Var.J(0, false, false);
-            }
-            vi9Var.L(20);
-            vi9Var.start();
-            return;
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        fn8 fn8Var = this.b;
+        switch (b) {
+            case 1:
+                return drawable == fn8Var.v0 || super.verifyDrawable(drawable);
+            case 2:
+                return drawable == fn8Var.u0 || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
-        int i = vi9Var.e0;
-        if (i == 0 || i >= 43) {
-            return;
-        }
-        vi9Var.L(43);
-        vi9Var.start();
     }
 }

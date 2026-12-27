@@ -1,71 +1,101 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PrivacyControlActivity;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class xy2 extends w3c {
-    public final /* synthetic */ byte e0 = 1;
-    public final /* synthetic */ Object f0;
+public final /* synthetic */ class xy2 implements eo9, s78, ve {
+    public final /* synthetic */ ContactsActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xy2(zy2 zy2Var, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.f0 = zy2Var;
+    public /* synthetic */ xy2(ContactsActivity contactsActivity) {
+        this.a = contactsActivity;
     }
 
-    @Override // w3c, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.e0;
-        Object obj = this.f0;
-        switch (b) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                int M = cn.M(21.0f);
-                zy2 zy2Var = (zy2) obj;
-                int measuredHeight = (getMeasuredHeight() - zy2Var.Y.getMeasuredHeight()) / 2;
-                yg0 yg0Var = zy2Var.Y;
-                yg0Var.layout(M, measuredHeight, yg0Var.getMeasuredWidth() + M, zy2Var.Y.getMeasuredHeight() + measuredHeight);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                int M2 = cn.M(21.0f);
-                int measuredHeight2 = getMeasuredHeight();
-                PrivacyControlActivity privacyControlActivity = ((r39) obj).d;
-                int measuredHeight3 = (measuredHeight2 - privacyControlActivity.A0.getMeasuredHeight()) / 2;
-                yg0 yg0Var2 = privacyControlActivity.A0;
-                yg0Var2.layout(M2, measuredHeight3, yg0Var2.getMeasuredWidth() + M2, privacyControlActivity.A0.getMeasuredHeight() + measuredHeight3);
-                break;
+    @Override // s78
+    public final w9f D1(View view, w9f w9fVar) {
+        t26 J0 = an.J0(w9fVar, false);
+        int i = J0.d;
+        ContactsActivity contactsActivity = this.a;
+        contactsActivity.o0 = i;
+        wi0.i(contactsActivity.d, J0.b, i, a.getCurrentActionBarHeight(), contactsActivity.l0);
+        contactsActivity.l0();
+        contactsActivity.k0();
+        return w9f.b;
+    }
+
+    @Override // eo9
+    public final boolean e(int i, View view) {
+        ContactsActivity contactsActivity = this.a;
+        to9 adapter = contactsActivity.d.getAdapter();
+        zy2 zy2Var = contactsActivity.b;
+        if (adapter == zy2Var) {
+            int S = zy2Var.S(i);
+            int Q = contactsActivity.b.Q(i);
+            q51 q51Var = q51.x;
+            if (q51Var != null) {
+                q51Var.b();
+            }
+            if (Q < 0 || S < 0) {
+                return false;
+            }
         }
-    }
-
-    @Override // w3c, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.e0;
-        Object obj = this.f0;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                zy2 zy2Var = (zy2) obj;
-                zy2Var.Y.measure(View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), TLObject.FLAG_30));
-                zy2Var.Y.setRoundRadius(cn.M(30.0f));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                PrivacyControlActivity privacyControlActivity = ((r39) obj).d;
-                privacyControlActivity.A0.measure(View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), TLObject.FLAG_30));
-                privacyControlActivity.A0.setRoundRadius(cn.M(30.0f));
-                break;
+        boolean z = contactsActivity.M;
+        if (!z && !contactsActivity.N && (view instanceof jfe)) {
+            contactsActivity.u0((jfe) view);
+            return true;
         }
+        if (z || contactsActivity.N || !(view instanceof pc9)) {
+            return false;
+        }
+        pc9 pc9Var = (pc9) view;
+        if (pc9Var.getUser() != null && pc9Var.getUser().contact) {
+            contactsActivity.u0(pc9Var);
+        }
+        return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xy2(r39 r39Var, Activity activity) {
-        super(activity);
-        this.f0 = r39Var;
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        ContactsActivity contactsActivity = this.a;
+        fv6 fv6Var = contactsActivity.d0;
+        ArrayList arrayList = new ArrayList(fv6Var.m());
+        for (int i2 = 0; i2 < fv6Var.m(); i2++) {
+            arrayList.add((TLRPC.User) fv6Var.f(fv6Var.j(i2)));
+        }
+        b03 contactsController = contactsActivity.getContactsController();
+        Activity parentActivity = contactsActivity.getParentActivity();
+        contactsController.getClass();
+        if (!arrayList.isEmpty()) {
+            HashMap hashMap = new HashMap();
+            int size = arrayList.size();
+            for (int i3 = 0; i3 < size; i3++) {
+                TLRPC.User user = (TLRPC.User) arrayList.get(i3);
+                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) contactsController.j0.get(Long.valueOf(user.id));
+                user.contact = false;
+                contactsController.i0.remove(tL_contact);
+                contactsController.j0.remove(Long.valueOf(user.id));
+                hashMap.put(user, tL_contact);
+            }
+            contactsController.d(false);
+            e38 notificationCenter = contactsController.getNotificationCenter();
+            int i4 = kq7.A5;
+            notificationCenter.k(2, 1);
+            contactsController.getNotificationCenter().k(e38.N, new Object[0]);
+            i51 i51Var = new i51(parentActivity, contactsActivity.getResourceProvider());
+            i51Var.setTimer();
+            i51Var.b.setText(qo6.G(hashMap.size(), "ContactsDeletedUndo", new Object[0]));
+            o51 o51Var = new o51(contactsActivity.getResourceProvider(), parentActivity, true, true);
+            o51Var.b = new ce2(contactsController, hashMap, (byte) 28);
+            o51Var.c = new qz2(contactsController, arrayList, (byte) 2);
+            i51Var.setButton(o51Var);
+            q51.g(contactsActivity, i51Var, 5000).j();
+        }
+        contactsActivity.p0();
     }
 }

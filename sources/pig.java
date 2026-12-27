@@ -1,0 +1,33 @@
+// default package
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class pig extends gjg {
+    public final char[] e;
+
+    public pig(jig jigVar) {
+        super(jigVar, (Character) null);
+        this.e = new char[512];
+        if (jigVar.b.length != 16) {
+            lf8.d();
+            throw null;
+        }
+        for (int i = 0; i < 256; i++) {
+            char[] cArr = this.e;
+            char[] cArr2 = jigVar.b;
+            cArr[i] = cArr2[i >>> 4];
+            cArr[i | 256] = cArr2[i & 15];
+        }
+    }
+
+    @Override // gjg
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        gdh.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
+        }
+    }
+}

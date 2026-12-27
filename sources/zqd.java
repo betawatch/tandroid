@@ -1,39 +1,45 @@
 // default package
 
-import j$.util.Objects;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zqd implements qhe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ String c;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class zqd extends yqd {
-    public static final zqd s = new zqd(new Object[0]);
-    public final transient Object[] r;
-
-    public zqd(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    public /* synthetic */ zqd(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    @Override // yqd, vqd
-    public final int c(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        zqf.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // vqd
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return 0;
+    @Override // qhe
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        boolean z = this.b;
+        f2f f2fVar = (f2f) obj;
+        switch (b) {
+            case 0:
+                if (f2fVar != null && z && ord.vm.add(str)) {
+                    nrd nrdVar = ord.I;
+                    mrd i = nrdVar != null ? nrdVar.i(false) : null;
+                    if (i != null && str.equals(i.o)) {
+                        ord.t1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (f2fVar != null && z && ord.vm.add(str)) {
+                    nrd nrdVar2 = ord.I;
+                    jrd jrdVar = nrdVar2 != null ? nrdVar2.m0 : null;
+                    if (jrdVar != null && str.equals(jrdVar.c)) {
+                        ord.t1(true);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

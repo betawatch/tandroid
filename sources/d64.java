@@ -1,78 +1,69 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Pair;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d64 implements cxc {
+public final /* synthetic */ class d64 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ j94 b;
 
-    public /* synthetic */ d64(Object obj, long j, byte b) {
+    public /* synthetic */ d64(j94 j94Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
+        this.b = j94Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // cxc
-    public final void a(Object obj) {
-        int i;
-        long j;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object[] objArr = 0;
-        long j2 = this.b;
-        Object obj2 = this.c;
+        j94 j94Var = this.b;
         switch (b) {
             case 0:
-                ResultCallback resultCallback = (ResultCallback) obj2;
-                ohd ohdVar = (ohd) obj;
-                if (resultCallback != null) {
-                    resultCallback.onComplete(new Pair(Long.valueOf(j2), ohdVar));
-                    break;
-                }
+                j94Var.X(false);
+                j94Var.B();
                 break;
             case 1:
-                jlb jlbVar = (jlb) obj2;
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null) {
-                    v28.f(yuc.w0).d(new wxa((Object) jlbVar, (Object) tL_messages_emojiGroups, this.b, (byte) 4));
+                u74 u74Var = j94Var.V;
+                if (u74Var != null) {
+                    u74Var.F(true);
                     break;
                 }
                 break;
             case 2:
-                ssb ssbVar = (ssb) obj2;
-                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
-                ef efVar = ssbVar.K;
-                if (efVar != null) {
-                    efVar.b(350L);
-                    ssbVar.K = null;
+                k84 k84Var = j94Var.x1;
+                if (k84Var != null) {
+                    k84Var.s(j94Var.V.h);
+                    break;
                 }
-                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
-                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
-                    while (i < tL_channels_channelParticipants.participants.size()) {
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                        TLRPC.Peer peer = channelParticipant.peer;
-                        if (peer != null) {
-                            j = im3.n(peer);
-                            i = j < 0 ? i + 1 : 0;
-                        } else {
-                            j = channelParticipant.user_id;
-                        }
-                        tL_chatParticipant.user_id = j;
-                        tL_chatParticipants.participants.add(tL_chatParticipant);
+                break;
+            case 3:
+                ArrayList<x74> emojipacks = j94Var.getEmojipacks();
+                for (int i = 0; i < emojipacks.size(); i++) {
+                    if (emojipacks.get(i).i) {
+                        SparseIntArray sparseIntArray = j94Var.V.s;
+                        char[] cArr = i44.a;
+                        int i2 = sparseIntArray.get(i + 8);
+                        j94Var.T.I0();
+                        j94Var.U(i2);
+                        j94Var.D(i2, an.M(-9.0f));
+                        j94Var.j(0, null);
                     }
-                    ssbVar.e(j2, tL_chatParticipants);
+                }
+                break;
+            case 4:
+                k84 k84Var2 = j94Var.x1;
+                if (k84Var2 != null) {
+                    k84Var2.p();
                     break;
                 }
                 break;
             default:
-                cn.h3(new l9d((u9d) obj2, (String) obj, objArr == true ? 1 : 0), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
+                j94Var.getClass();
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", mfe.h(j94Var.g1).e());
+                j94Var.c2.presentFragment(new j74(bundle));
                 break;
         }
     }

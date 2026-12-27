@@ -1,60 +1,54 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import androidx.datastore.core.NativeSharedCounter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class nw7 extends r3 {
-    public final r3 e;
-    public final sp4 f;
+public final class nw7 extends b0c implements k15 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rw7 b;
 
-    public nw7(r3 r3Var, sp4 sp4Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = sp4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nw7(rw7 rw7Var, p13 p13Var, byte b) {
+        super(2, p13Var);
+        this.a = b;
+        this.b = rw7Var;
     }
 
-    @Override // r3
-    public final void b() {
-        this.e.b();
+    @Override // hi0
+    public final p13 create(Object obj, p13 p13Var) {
+        byte b = this.a;
+        rw7 rw7Var = this.b;
+        switch (b) {
+            case 0:
+                return new nw7(rw7Var, p13Var, (byte) 0);
+            default:
+                return new nw7(rw7Var, p13Var, (byte) 1);
+        }
     }
 
-    @Override // r3
-    public final Map d() {
-        return new dy6(this.e.a(), new gs6(this, (byte) 18));
+    @Override // k15
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        rde rdeVar = rde.a;
+        k23 k23Var = (k23) obj;
+        p13 p13Var = (p13) obj2;
+        switch (b) {
+        }
+        return ((nw7) create(k23Var, p13Var)).invokeSuspend(rdeVar);
     }
 
-    @Override // r3
-    public final Collection e() {
-        return new q3(this, (byte) 0);
-    }
-
-    @Override // r3
-    public final Set f() {
-        return this.e.j();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new m76(this.e.g().iterator(), new ay6(this.f));
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        return uff.b((List) this.e.i(obj), new yx6(this.f, obj));
-    }
-
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.e.l();
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = qxa.b;
+        rw7 rw7Var = this.b;
+        q5h.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((qxa) rw7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((qxa) rw7Var.i.getValue()).a));
+        }
     }
 }

@@ -1,36 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class s49 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-    public s49(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s49 implements g45, eo9, qo5 {
+    public final /* synthetic */ u49 a;
+
+    public /* synthetic */ s49(u49 u49Var) {
+        this.a = u49Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // qo5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
         }
-        if (!(obj instanceof s49)) {
+        this.a.i0();
+    }
+
+    @Override // eo9
+    public final boolean e(int i, View view) {
+        u49 u49Var = this.a;
+        if (i < u49Var.r || i >= u49Var.s) {
             return false;
         }
-        s49 s49Var = (s49) obj;
-        return this.a.equals(s49Var.a) && this.b == s49Var.b && this.c == s49Var.c && this.d == s49Var.d;
+        if (!u49Var.H) {
+            throw null;
+        }
+        u49Var.h0(Long.valueOf(u49Var.getMessagesController().C0.keyAt(i - u49Var.r)), view);
+        return true;
     }
 
-    public final int hashCode() {
-        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+    @Override // g45
+    public final Object k(Object obj) {
+        if (((Integer) obj).intValue() == this.a.x) {
+            return Integer.valueOf(ord.q1(0.12f, ord.v0(null, ord.j7, false)));
+        }
+        return null;
     }
 }

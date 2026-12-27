@@ -1,290 +1,85 @@
 // default package
 
-import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fo1 implements we, hs7, q36, u36, gk9, p4d, ea5, s22, x71, y71, uo5, yy2, ResultCallback, kn9, cy1 {
+public final /* synthetic */ class fo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ rx1 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ fo1(wx1 wx1Var, byte b) {
-        this.a = b;
-        this.b = wx1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ fo1(rx1 rx1Var, int i) {
+        this.a = (byte) 3;
+        this.b = rx1Var;
+        this.c = i;
     }
 
-    @Override // p4d
-    public final void a(View view, RectF rectF) {
-        wx1 wx1Var = this.b;
-        wx1Var.m1.e0(rectF.top - wx1Var.q1.getBackgroundTranslationY(), rectF.left, 0.0f, wx1Var.q1.getBackgroundSizeY());
-    }
-
-    @Override // yy2
-    public final void b() {
-        wx1 wx1Var = this.b;
-        if (wx1Var.R3 != null || wx1Var.getParentActivity() == null) {
-            return;
-        }
-        wx1Var.o6();
-        wx1Var.R3.m(wx1Var.p6, wx1Var.f, 8);
-    }
-
-    @Override // gk9
-    public final void c(ArrayList arrayList) {
-        switch (this.a) {
-            case 9:
-                wx1 wx1Var = this.b;
-                if (wx1Var.getParentActivity() != null && wx1Var.getParentActivity() != null) {
-                    ft1 ft1Var = new ft1(wx1Var, wx1Var, wx1Var.getParentActivity(), wx1Var.Ma, arrayList);
-                    boolean d8 = wx1Var.d8();
-                    ft1Var.j0 = d8;
-                    ft1Var.h = d8;
-                    ft1Var.q0 = false;
-                    wx1Var.S5(false);
-                    wx1Var.showDialog(ft1Var);
-                    break;
-                }
-                break;
-            default:
-                wx1 wx1Var2 = this.b;
-                if (wx1Var2.getParentActivity() != null && wx1Var2.getParentActivity() != null) {
-                    os1 os1Var = new os1(wx1Var2, wx1Var2, wx1Var2.getParentActivity(), wx1Var2.Ma, arrayList);
-                    boolean d82 = wx1Var2.d8();
-                    os1Var.j0 = d82;
-                    os1Var.h = d82;
-                    os1Var.q0 = false;
-                    wx1Var2.S5(false);
-                    wx1Var2.showDialog(os1Var);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // kn9
-    public final boolean d(int i, View view) {
-        wx1 wx1Var = this.b;
-        boolean z = false;
-        if (wx1Var.getParentActivity() != null) {
-            ne7 adapter = wx1Var.b2.getAdapter();
-            if ((adapter.M != null || adapter.N != null) && i != 0) {
-                ne7 adapter2 = wx1Var.b2.getAdapter();
-                if (adapter2.A0 != null && !adapter2.l0) {
-                    return false;
-                }
-                Object J = wx1Var.b2.getAdapter().J(i - 1);
-                if (J instanceof ke7) {
-                    ke7 ke7Var = (ke7) J;
-                    if (wx1Var.b2.getAdapter().N != null && zrc.h) {
-                        wx1Var.e0.setFieldText("");
-                        ju1 ju1Var = wx1Var.e0;
-                        String str = ke7Var.a;
-                        TLRPC.Chat chat = wx1Var.e;
-                        if (chat != null && chat.megagroup) {
-                            z = true;
-                        }
-                        ju1Var.R1(null, str, true, z);
-                        return true;
-                    }
-                } else if (J instanceof String) {
-                    if (wx1Var.b2.getAdapter().N == null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wx1Var.Ma, wx1Var.getParentActivity());
-                        String M0 = uo6.M0(R.string.AppName, null);
-                        ef efVar = alertDialog$Builder.a;
-                        efVar.V = M0;
-                        efVar.X = uo6.M0(2131751985, null);
-                        alertDialog$Builder.j(uo6.M0(2131752022, null), new fo1(wx1Var, (byte) 25));
-                        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                        wx1Var.showDialog(efVar);
-                        return true;
-                    }
-                    if (zrc.h) {
-                        wx1Var.e0.setFieldText("");
-                        ju1 ju1Var2 = wx1Var.e0;
-                        String str2 = (String) J;
-                        TLRPC.Chat chat2 = wx1Var.e;
-                        if (chat2 != null && chat2.megagroup) {
-                            z = true;
-                        }
-                        ju1Var2.R1(null, str2, true, z);
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // uo5
-    public final void f(int i, ArrayList arrayList) {
-        wx1 wx1Var = this.b;
-        wx1Var.getMessagesController().l(wx1Var.e, wx1Var, arrayList, i, null, null, null);
-        wx1Var.getMessagesController().j2(wx1Var.p6, wx1Var.f, wx1Var.e);
-        wx1Var.Od(true);
-        wx1Var.ld(true);
-    }
-
-    @Override // s22
-    public final void g(boolean z, boolean z2) {
-        wx1 wx1Var = this.b;
-        wx1Var.f1.j(wx1Var.Na.b(), z, z2);
-    }
-
-    @Override // x71
-    public final void h(int i) {
-        wx1 wx1Var = this.b;
-        byte b = 1;
-        if (i == 1) {
-            wx1Var.ra();
-            return;
-        }
-        if (i == 2) {
-            wx1Var.ea();
-            return;
-        }
-        byte b2 = 0;
-        if (i == 3) {
-            wx1Var.V4 = true;
-            wx1Var.getMessagesController().z1(wx1Var.p6, wx1Var.c(), wx1Var.E1, true, new rp1(wx1Var, b2));
-            return;
-        }
-        if (i == 4) {
-            wx1Var.V4 = true;
-            wx1Var.getMessagesController().z1(wx1Var.p6, wx1Var.c(), wx1Var.F1, false, new rp1(wx1Var, b));
-            return;
-        }
-        if (i == 6) {
-            wx1Var.D7(true);
-            return;
-        }
-        if (i == 5) {
-            wx1Var.D7(false);
-        } else if (i == 0) {
-            d71 d71Var = wx1Var.c2;
-            if (d71Var != null) {
-                d71Var.U0(0, null);
-            }
-            wx1Var.ua();
-        }
-    }
-
-    @Override // ea5
-    public final void l(int i) {
-        this.b.S7(i);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        f64 f64Var = (f64) obj;
-        wx1 wx1Var = this.b;
-        ux1 ux1Var = wx1Var.Ma;
-        ux1Var.s(f64Var, ux1Var.g, wx1Var.l6 != 0, null, false);
-    }
-
-    @Override // hs7
-    public final void p(boolean z) {
-        wx1 wx1Var = this.b;
-        v28 notificationCenter = wx1Var.getNotificationCenter();
-        int i = v28.s;
-        notificationCenter.n(wx1Var, i);
-        wx1Var.getNotificationCenter().k(i, new Object[0]);
-        wx1Var.finishFragment();
-        wx1Var.getNotificationCenter().k(v28.L2, Long.valueOf(wx1Var.p6), wx1Var.f, wx1Var.e, Boolean.valueOf(z));
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        wf2 wf2Var;
+        vh7 messageObject;
         byte b = this.a;
-        wx1 wx1Var = this.b;
+        boolean z = this.c;
+        rx1 rx1Var = this.b;
         switch (b) {
             case 0:
-                uh7 uh7Var = wx1Var.B5;
-                if (uh7Var != null) {
-                    uh7Var.d(null, wx1Var.p6);
+                rx1Var.e = rx1Var.getMessagesController().O0(Long.valueOf(rx1Var.e.id));
+                if (rx1Var.h8()) {
+                    TLRPC.Chat chat = rx1Var.e;
+                    if (chat.in_news || !yg2.r0(chat)) {
+                        rx1Var.Eb = false;
+                        if (z && !rx1Var.e.in_news) {
+                            rx1Var.W4(true, false, true);
+                            break;
+                        } else {
+                            rx1Var.nc(rx1Var.e.in_news ? 2131752458 : 2131752460);
+                            if (z && rx1Var.e.in_news) {
+                                ro1 ro1Var = rx1Var.Jb;
+                                if (rx1Var.h8() && !rx1Var.isFinishing()) {
+                                    rx1Var.Fb = true;
+                                    an.r(ro1Var);
+                                    an.i3(ro1Var, 3000L);
+                                }
+                            }
+                        }
+                    }
                 }
-                wx1Var.K6();
+                rx1Var.fd(rx1Var.Fb);
                 break;
             case 1:
-                wx1Var.za(1);
+                rx1Var.getNotificationsController().G(rx1Var.q6, 0L, !z);
+                rx1Var.fd(false);
+                rx1Var.nc(z ? 2131752269 : 2131752347);
                 break;
             case 2:
-                wx1Var.getMessagesController().z5(null, wx1Var.f.id);
+                rx1Var.getMessagesController().b(!z ? 1 : 0, 0, rx1Var.q6);
+                rx1Var.nc(z ? 2131752199 : 2131752395);
                 break;
-            case 4:
-                wx1Var.finishFragment();
-                break;
-            case 5:
-                ou1 ou1Var = wx1Var.I0;
-                if (ou1Var != null) {
-                    ou1Var.callOnClick();
-                    break;
+            case 3:
+                pt1 pt1Var = rx1Var.E0;
+                if (pt1Var != null) {
+                    int childCount = pt1Var.getChildCount();
+                    for (int i = 0; i < childCount; i++) {
+                        View childAt = rx1Var.E0.getChildAt(i);
+                        if ((childAt instanceof wf2) && (messageObject = (wf2Var = (wf2) childAt).getMessageObject()) != null && messageObject.U(rx1Var.Z3)) {
+                            wf2Var.a4(z ? 1 : 0, true, true);
+                        }
+                    }
                 }
-                break;
-            case 6:
-                wx1Var.finishFragment();
-                break;
-            case 11:
-                wx1Var.getLocationController().k(wx1Var.p6);
-                break;
-            case 13:
-                wx1Var.getClass();
-                wx1Var.showDialog(new sv1(wx1Var, wx1Var.getParentActivity(), wx1Var));
-                break;
-            case 14:
-                wx1Var.o6();
-                UndoView undoView = wx1Var.R3;
-                if (undoView != null) {
-                    undoView.j(75, 0L, null);
-                    break;
-                }
-                break;
-            case 15:
-                uh7 uh7Var2 = wx1Var.B5;
-                if (uh7Var2 != null && uh7Var2.d != null) {
-                    wx1Var.za(0);
-                    break;
-                }
-                break;
-            case 16:
-                wx1Var.J7(true);
-                break;
-            case 24:
-                qh7 qh7Var = (qh7) wx1Var.b5.get(Integer.valueOf(wx1Var.d5));
-                if (qh7Var == null) {
-                    qh7Var = (qh7) wx1Var.K6[0].get(wx1Var.d5);
-                }
-                wx1Var.Wc(qh7Var);
+                rx1Var.Z3 = null;
                 break;
             default:
-                ne7 adapter = wx1Var.b2.getAdapter();
-                adapter.x.c();
-                adapter.M.clear();
-                adapter.f();
-                se7 se7Var = adapter.Z;
-                if (se7Var != null) {
-                    se7Var.a(false);
-                    break;
-                }
+                rx1Var.zd(0, z);
                 break;
         }
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-    }
-
-    @Override // uo5
-    public final void e(TLRPC.User user) {
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    public /* synthetic */ fo1(rx1 rx1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = rx1Var;
+        this.c = z;
     }
 }

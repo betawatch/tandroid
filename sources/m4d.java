@@ -1,21 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface m4d {
-    void I();
+public final class m4d extends TLMethod {
+    public TLRPC.InputUser admin_id;
+    public TLRPC.InputPeer peer;
 
-    void a(float f);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
 
-    boolean b();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteRevokedExportedChatInvites";
+    }
 
-    void d(int i, boolean z);
-
-    void e();
-
-    boolean j(int i);
-
-    void x(ArrayList arrayList);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1452833749);
+        this.peer.serializeToStream(outputSerializedData);
+        this.admin_id.serializeToStream(outputSerializedData);
+    }
 }

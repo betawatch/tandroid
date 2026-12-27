@@ -1,120 +1,110 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.content.res.Configuration;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class yp0 extends o4d {
-    private final Path c0;
-    public final Paint d0;
-    public boolean e0;
-    public boolean f0;
-    public final boolean g0;
-    public final /* synthetic */ fka h0;
-    public final /* synthetic */ z6c i0;
-    public final /* synthetic */ yq0 j0;
-    public final /* synthetic */ bq0 k0;
+public final class yp0 extends d01 {
+    public static yp0 n1;
+    public final vp0 k1;
+    public final yka l1;
+    public boolean m1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yp0(bq0 bq0Var, Context context, fka fkaVar, z6c z6cVar, yq0 yq0Var) {
-        super(context, null);
-        this.k0 = bq0Var;
-        this.h0 = fkaVar;
-        this.i0 = z6cVar;
-        this.j0 = yq0Var;
-        this.c0 = new Path();
-        this.d0 = new Paint(1);
-        this.g0 = cn.S1();
+    public yp0(Activity activity, vq0 vq0Var, yka ykaVar, krd krdVar, boolean z) {
+        super(1, krdVar, (Context) activity, true);
+        byte b = 1;
+        this.l1 = ykaVar;
+        byte b2 = 0;
+        this.x0 = false;
+        this.w0 = false;
+        this.U0 = false;
+        p0(0);
+        D();
+        an.q3(this, gr2.h(ord.u0(ord.b5, this.K0)) > 0.699999988079071d);
+        this.m1 = getContext().getResources().getConfiguration().orientation == 2;
+        vp0 vp0Var = new vp0(this, getContext(), ykaVar, krdVar, vq0Var);
+        this.k1 = vp0Var;
+        vp0Var.setOverScrollMode(2);
+        vp0Var.setClipToPadding(false);
+        vp0Var.setAdapter(new wp0(vq0Var, ykaVar));
+        vp0Var.setPosition(0);
+        this.Q = vp0Var;
+        vq0Var.n2 = new up0(this, b2);
+        vq0Var.l2 = new sl2(this, ykaVar, (byte) 9);
+        ykaVar.o2 = new xp0(this, vq0Var, krdVar);
+        ykaVar.m2 = new up0(this, b);
+        if (!z) {
+            kq7.w1(this.a).S1().T();
+        }
+        q51.a(this.c, new d10(b));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        bq0 bq0Var = this.k0;
-        yp0 yp0Var = bq0Var.k1;
-        int u0 = d7c.u0(d7c.b5, this.i0);
-        Paint paint = this.d0;
-        paint.setColor(u0);
-        if (!this.e0) {
-            if (this.g0 || bq0Var.m1) {
-                canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            }
-            super.dispatchDraw(canvas);
+    public static void z0(e eVar, krd krdVar, long j, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        if (n1 != null) {
             return;
         }
-        int i = -cn.M(16.0f);
-        yq0 yq0Var = this.j0;
-        int M = cn.M(10.0f) + Math.max(i, yq0Var.m2 - (yq0Var.n1.getVisibility() == 0 ? cn.M(16.0f) + cn.m : 0));
-        fka fkaVar = this.h0;
-        int max = Math.max(0, fkaVar.n2 - (fkaVar.g2.c == 1.0f ? cn.m : 0));
-        float abs = Math.abs(M - max);
-        if (yp0Var.getCurrentPosition() == 0) {
-            float positionAnimated = yp0Var.getPositionAnimated() * abs;
-            f = M < max ? M + positionAnimated : M - positionAnimated;
-        } else {
-            float positionAnimated2 = (1.0f - yp0Var.getPositionAnimated()) * abs;
-            f = max < M ? max + positionAnimated2 : max - positionAnimated2;
+        boolean z = krdVar instanceof ua3;
+        e hx0Var = z ? new hx0(eVar) : eVar;
+        yp0 yp0Var = new yp0(eVar.getParentActivity(), new vq0(hx0Var, j, prepaidGiveaway), new yka(hx0Var, j), hx0Var.getResourceProvider(), z);
+        yp0Var.show();
+        n1 = yp0Var;
+    }
+
+    @Override // d01
+    public final void C() {
+        super.C();
+        n1 = null;
+    }
+
+    @Override // d01
+    public final void W(Configuration configuration) {
+        this.l1.W(configuration);
+        this.m1 = getContext().getResources().getConfiguration().orientation == 2;
+    }
+
+    @Override // d01, android.app.Dialog
+    public final void onBackPressed() {
+        vp0 vp0Var = this.k1;
+        if (vp0Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
         }
-        int i2 = (int) f;
-        float M2 = cn.M(14.0f);
-        RectF rectF = cn.P;
-        rectF.set(0.0f, i2, getWidth(), cn.M(8.0f) + getHeight());
-        canvas.drawRoundRect(rectF, M2, M2, paint);
-        canvas.save();
-        this.c0.rewind();
-        this.c0.addRoundRect(rectF, M2, M2, Path.Direction.CW);
-        canvas.clipPath(this.c0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // o4d
-    public final boolean f(MotionEvent motionEvent) {
-        return this.k0.k1.getCurrentPosition() == 1;
-    }
-
-    @Override // o4d
-    public final float getAvailableTranslationX() {
-        return (this.g0 || this.k0.m1) ? getMeasuredWidth() : super.getAvailableTranslationX();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = this.f0;
-        boolean z3 = this.k0.d;
-        if (z2 != z3) {
-            this.f0 = z3;
-            if (z3) {
-                this.h0.a1(true);
+        yka ykaVar = this.l1;
+        HashSet hashSet = ykaVar.Y1;
+        int size = hashSet.size();
+        HashSet hashSet2 = ykaVar.Z1;
+        if (size == hashSet2.size() && hashSet2.containsAll(hashSet) && hashSet.containsAll(hashSet2)) {
+            if (this.d) {
+                an.x1(ykaVar.b);
             }
+            vp0Var.E(0);
+            return;
         }
+        byte b = ykaVar.l2;
+        Context context = ykaVar.getContext();
+        krd krdVar = ykaVar.K0;
+        tka tkaVar = new tka(ykaVar, (byte) 0);
+        byte b2 = 6;
+        tka tkaVar2 = new tka(ykaVar, (byte) 6);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, krdVar, context);
+        String M0 = qo6.M0(2131743284, "UnsavedChanges");
+        df dfVar = alertDialog$Builder.a;
+        dfVar.V = M0;
+        dfVar.X = b != 1 ? b != 2 ? b != 3 ? "" : qo6.M0(2131753551, "BoostingApplyChangesCountries") : qo6.M0(2131753552, "BoostingApplyChangesChannels") : qo6.M0(2131753550, "BoostingApplyChangesUsers");
+        alertDialog$Builder.j(qo6.M0(2131754169, "ApplyTheme"), new tg0(tkaVar, b2));
+        alertDialog$Builder.g(qo6.M0(2131751329, "Discard"), new tg0(tkaVar2, (byte) 7));
+        alertDialog$Builder.o();
     }
 
-    @Override // o4d
-    public final void u() {
-        this.e0 = false;
-        this.k0.k1.invalidate();
-    }
-
-    @Override // o4d
-    public final void w(boolean z) {
-        bq0 bq0Var = this.k0;
-        yp0 yp0Var = bq0Var.k1;
-        float positionAnimated = yp0Var.getPositionAnimated();
-        if (positionAnimated <= 0.0f || positionAnimated >= 1.0f) {
-            this.e0 = false;
-        } else if (!this.e0) {
-            this.e0 = true;
-            if (bq0Var.d) {
-                cn.x1(bq0Var.l1.b);
-            }
-        }
-        yp0Var.invalidate();
+    @Override // d01
+    public final boolean z() {
+        return false;
     }
 }

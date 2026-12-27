@@ -1,54 +1,43 @@
 // default package
 
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class ma8 implements ke9 {
+    public static final bt7 c = new bt7(14);
+    public static final gv2 d = new gv2(6);
+    public wj3 a;
+    public volatile ke9 b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ma8 extends tn9 {
-    public ne7 c;
-    public Integer d;
-    public wb e;
-    public boolean f;
-    public int h;
+    public ma8(bt7 bt7Var, ke9 ke9Var) {
+        this.a = bt7Var;
+        this.b = ke9Var;
+    }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        if (vo9Var.b() == 0) {
-            return false;
+    public final void a(wj3 wj3Var) {
+        ke9 ke9Var;
+        ke9 ke9Var2;
+        ke9 ke9Var3 = this.b;
+        gv2 gv2Var = d;
+        if (ke9Var3 != gv2Var) {
+            wj3Var.g(ke9Var3);
+            return;
         }
-        return this.c.D(vo9Var);
-    }
-
-    @Override // zn9
-    public final int b() {
-        ne7 ne7Var = this.c;
-        int K = ne7Var.K();
-        ne7Var.Q0 = K;
-        return K + 1;
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+        synchronized (this) {
+            ke9Var = this.b;
+            if (ke9Var != gv2Var) {
+                ke9Var2 = ke9Var;
+            } else {
+                this.a = new tt6(this.a, wj3Var, (byte) 16);
+                ke9Var2 = null;
+            }
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override // zn9
-    public final void t(vo9 vo9Var, int i) {
-        if (i > 0) {
-            this.c.t(vo9Var, i - 1);
+        if (ke9Var2 != null) {
+            wj3Var.g(ke9Var);
         }
     }
 
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        if (i != -983904) {
-            return this.c.x(viewGroup, i);
-        }
-        wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
-        this.e = wbVar;
-        return new en9(wbVar);
+    @Override // ke9
+    public final Object get() {
+        return this.b.get();
     }
 }

@@ -1,24 +1,20 @@
 // default package
 
-import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class ac6 implements y15, Serializable {
-    public final byte a;
+public final class ac6 {
+    public static final ac6 a = new ac6();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ac6(int i) {
-        this.a = i;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof ac6) && a3h.a(null, null) && a3h.a(null, null);
+        }
+        return true;
     }
 
-    @Override // y15
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        ip9.a.getClass();
-        return jp9.a(this);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

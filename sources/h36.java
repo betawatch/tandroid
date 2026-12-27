@@ -1,40 +1,33 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h36 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s b;
-    public final /* synthetic */ int c;
+public final class h36 extends vg0 {
+    public final /* synthetic */ Paint K;
+    public final /* synthetic */ s L;
 
-    public /* synthetic */ h36(s sVar, int i, byte b) {
-        this.a = b;
-        this.b = sVar;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h36(s sVar, Context context, Paint paint) {
+        super(context);
+        this.L = sVar;
+        this.K = paint;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        q36 q36Var;
-        byte b = this.a;
-        int i = this.c;
-        s sVar = this.b;
-        switch (b) {
-            case 0:
-                if (i == sVar.J1 && (q36Var = sVar.a) != null) {
-                    ((fo1) q36Var).b.Ld.a(false, true);
-                    break;
-                }
-                break;
-            default:
-                if (i == sVar.J1) {
-                    sVar.v();
-                    sVar.setVisibility(4);
-                    break;
-                }
-                break;
+    @Override // vg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        s sVar = this.L;
+        if (sVar.r0) {
+            float min = sVar.Y1 != null ? 0.0f : Math.min(getWidth(), getHeight()) * 0.5f;
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, min, min, this.K);
         }
     }
 }

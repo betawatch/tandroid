@@ -1,35 +1,17 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class nkc extends lo9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ykc b;
-
-    public /* synthetic */ nkc(ykc ykcVar, byte b) {
-        this.a = b;
-        this.b = ykcVar;
+public final class nkc extends lkc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.peerColorsNotModified";
     }
 
-    @Override // lo9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        ykc ykcVar = this.b;
-        switch (b) {
-            case 0:
-                if (ykcVar.i()) {
-                    ykcVar.j();
-                    break;
-                }
-                break;
-            default:
-                if (ykcVar.i()) {
-                    ykcVar.j();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(732034510);
     }
 }

@@ -1,111 +1,145 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ik1 extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Canvas b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ Paint f;
-    public final /* synthetic */ Bitmap h;
-    public final /* synthetic */ Paint n;
-    public final /* synthetic */ float r;
-    public final /* synthetic */ float s;
-    public final /* synthetic */ e w;
+public final class ik1 extends FrameLayout implements hrd {
+    public i5b a;
+    public eod b;
+    public nn c;
+    public krd d;
+    public boolean e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ik1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
-        super(activity);
-        this.a = b;
-        this.w = eVar;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+    public final void a(int i, int i2, boolean z) {
+        if (i2 < 0) {
+            b(null);
+        } else if (i2 < 7) {
+            this.f = ord.u0(ord.l8[i2], this.d);
+        } else {
+            kq7 w1 = kq7.w1(i);
+            bq7 bq7Var = z ? w1.K3 : w1.L3;
+            b(bq7Var != null ? bq7Var.d(i2) : null);
+        }
+        invalidate();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        float f = this.s;
-        float f2 = this.r;
-        Bitmap bitmap = this.h;
-        Paint paint = this.f;
-        Canvas canvas2 = this.b;
-        e eVar = this.w;
-        float f3 = this.c;
-        float f4 = this.d;
-        float f5 = this.e;
-        Paint paint2 = this.n;
-        switch (b) {
-            case 0:
-                super.onDraw(canvas);
-                yk1 yk1Var = (yk1) eVar;
-                boolean z = yk1Var.N;
-                float f6 = yk1Var.r0;
-                if (z) {
-                    if (f6 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                yk1Var.P.draw(canvas);
-                canvas.restore();
-                break;
-            case 1:
-                super.onDraw(canvas);
-                ck8 ck8Var = (ck8) eVar;
-                boolean z2 = ck8Var.W;
-                float f7 = ck8Var.c0;
-                if (z2) {
-                    if (f7 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                ck8Var.O.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                y9c y9cVar = (y9c) eVar;
-                boolean a = y9cVar.a.a();
-                float f8 = y9cVar.n2;
-                if (a) {
-                    if (f8 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                y9cVar.T1.draw(canvas);
-                canvas.restore();
-                break;
+    public final void b(aq7 aq7Var) {
+        krd krdVar = this.d;
+        if (aq7Var != null) {
+            this.f = aq7Var.e(0, krdVar);
+            return;
         }
+        int i = ord.m8;
+        if (an.B(ord.u0(i, krdVar)) > 0.8f) {
+            this.f = ord.u0(ord.h6, krdVar);
+        } else if (an.B(ord.u0(i, krdVar)) < 0.2f) {
+            this.f = ord.q1(0.5f, ord.u0(ord.u8, krdVar));
+        } else {
+            this.f = ord.s(ord.u0(ord.X5, krdVar), ord.q1(0.7f, yk8.H0(ord.u0(i, krdVar))));
+        }
+    }
+
+    public final void c(long j, boolean z, boolean z2) {
+        nn nnVar = this.c;
+        if (j == 0) {
+            nnVar.g(null, z2);
+            if (this.b == null) {
+                this.b = new eod(qo6.M0(2131752236, null), 16.0f, null);
+            }
+        } else {
+            nnVar.j(j, z2);
+            this.b = null;
+        }
+        nnVar.m(z, z2);
+    }
+
+    public final void d(TLRPC.Document document) {
+        nn nnVar = this.c;
+        if (document == null) {
+            nnVar.g(null, false);
+            if (this.b == null) {
+                this.b = new eod(qo6.M0(2131752236, null), 16.0f, null);
+            }
+        } else {
+            nnVar.i(document, false);
+            this.b = null;
+        }
+        nnVar.m(false, false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        krd krdVar = this.d;
+        super.dispatchDraw(canvas);
+        f();
+        nn nnVar = this.c;
+        nnVar.k(Integer.valueOf(this.f));
+        eod eodVar = this.b;
+        if (eodVar != null) {
+            canvas2 = canvas;
+            eodVar.c((getMeasuredWidth() - this.b.j()) - an.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, ord.u0(ord.k6, krdVar), canvas2);
+        } else {
+            canvas2 = canvas;
+            nnVar.draw(canvas2);
+        }
+        if (this.e) {
+            Paint c = krdVar != null ? krdVar.c("paintDivider") : ord.h0;
+            if (c != null) {
+                canvas2.drawLine(qo6.a0 ? 0.0f : an.M(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(23.0f) : 0), getMeasuredHeight() - 1, c);
+            }
+        }
+    }
+
+    public final void e(int i) {
+        i5b i5bVar = this.a;
+        if (i <= 0) {
+            i5bVar.i(null);
+            return;
+        }
+        i5bVar.i(new ud(i, this.d, getContext(), false));
+        i5bVar.setDrawablePadding(an.M(6.0f));
+    }
+
+    public final void f() {
+        nn nnVar = this.c;
+        nnVar.setBounds((getWidth() - nnVar.s) - an.M(21.0f), (getHeight() - nnVar.s) / 2, getWidth() - an.M(21.0f), (getHeight() + nnVar.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // hrd
+    public final void updateColors() {
+        i5b i5bVar = this.a;
+        if (i5bVar != null) {
+            i5bVar.setTextColor(ord.u0(ord.A6, this.d));
+        }
+    }
+
+    @Override // hrd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

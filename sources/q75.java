@@ -1,34 +1,51 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class q75 implements TextWatcher {
-    public final /* synthetic */ r75 a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q75 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b85 b;
 
-    public q75(r75 r75Var) {
-        this.a = r75Var;
+    public /* synthetic */ q75(b85 b85Var, byte b) {
+        this.a = b;
+        this.b = b85Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        int indexOf;
-        boolean z = editable == null || editable.toString().isEmpty() || ".".equals(editable.toString());
-        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b85 b85Var = this.b;
+        switch (b) {
+            case 0:
+                String str = b85Var.j2;
+                if (!TextUtils.isEmpty(str)) {
+                    o1d o1dVar = new o1d();
+                    o1dVar.q = str;
+                    o1dVar.limit = 50;
+                    b85Var.k2 = ConnectionsManager.getInstance(b85Var.a).sendRequest(o1dVar, new l34(b85Var, str, (byte) 9));
+                    break;
+                }
+                break;
+            case 1:
+                b85Var.dismiss();
+                break;
+            case 2:
+                b85Var.h2.O(false);
+                break;
+            default:
+                e eVar = b85Var.q1;
+                if (eVar != null) {
+                    ti0 ti0Var = new ti0();
+                    ti0Var.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), ti0Var);
+                    break;
+                }
+                break;
         }
-        r75 r75Var = this.a;
-        r75Var.A0(!z ? jl.i(editable.toString(), r75Var.z1.a) : jl.j(0L, r75Var.z1.a), false, false, true);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

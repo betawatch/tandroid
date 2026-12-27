@@ -1,63 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class jr2 extends LinearLayout {
-    public final hr2 a;
-    public final hr2 b;
-    public final hr2 c;
-    public final EditTextBoldCursor d;
-    public boolean e;
-    public final /* synthetic */ kr2 f;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class jr2 implements c23, Serializable {
+    public final c23 a;
+    public final a23 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jr2(kr2 kr2Var, Context context) {
-        super(context);
-        this.f = kr2Var;
-        setOrientation(1);
-        setPadding(cn.M(14.0f), 0, cn.M(14.0f), 0);
-        hr2 hr2Var = new hr2(kr2Var, context);
-        this.a = hr2Var;
-        hr2Var.a(0);
-        addView(hr2Var, eff.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        hr2 hr2Var2 = new hr2(kr2Var, context);
-        this.b = hr2Var2;
-        hr2Var2.a(1);
-        addView(hr2Var2, eff.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        hr2 hr2Var3 = new hr2(kr2Var, context);
-        this.c = hr2Var3;
-        hr2Var3.a(2);
-        addView(hr2Var3, eff.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(21);
-        addView(linearLayout, eff.c(64.0f, -1));
-        TextView textView = new TextView(context);
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(uo6.M0(2131747230, null).toUpperCase());
-        textView.setTypeface(cn.o());
-        linearLayout.addView(textView, eff.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.d = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(d7c.Z(cn.M(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(uo6.M0(2131751277, null), 6);
-        editTextBoldCursor.setTypeface(cn.o());
-        editTextBoldCursor.addTextChangedListener(new ir2(this));
-        byte b = 3;
-        editTextBoldCursor.setOnFocusChangeListener(new pv0(this, b));
-        editTextBoldCursor.setOnEditorActionListener(new hj(b));
-        linearLayout.addView(editTextBoldCursor, eff.o(72, 36));
+    public jr2(a23 a23Var, c23 c23Var) {
+        c23Var.getClass();
+        this.a = c23Var;
+        this.b = a23Var;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof jr2) {
+            jr2 jr2Var = (jr2) obj;
+            int i = 2;
+            jr2 jr2Var2 = jr2Var;
+            int i2 = 2;
+            while (true) {
+                c23 c23Var = jr2Var2.a;
+                jr2Var2 = c23Var instanceof jr2 ? (jr2) c23Var : null;
+                if (jr2Var2 == null) {
+                    break;
+                }
+                i2++;
+            }
+            jr2 jr2Var3 = this;
+            while (true) {
+                c23 c23Var2 = jr2Var3.a;
+                jr2Var3 = c23Var2 instanceof jr2 ? (jr2) c23Var2 : null;
+                if (jr2Var3 == null) {
+                    break;
+                }
+                i++;
+            }
+            if (i2 == i) {
+                while (true) {
+                    a23 a23Var = this.b;
+                    if (!i46.a(jr2Var.get(a23Var.getKey()), a23Var)) {
+                        z = false;
+                        break;
+                    }
+                    c23 c23Var3 = this.a;
+                    if (!(c23Var3 instanceof jr2)) {
+                        c23Var3.getClass();
+                        a23 a23Var2 = (a23) c23Var3;
+                        z = i46.a(jr2Var.get(a23Var2.getKey()), a23Var2);
+                        break;
+                    }
+                    this = (jr2) c23Var3;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // c23
+    public final Object fold(Object obj, k15 k15Var) {
+        return k15Var.invoke(this.a.fold(obj, k15Var), this.b);
+    }
+
+    @Override // c23
+    public final a23 get(b23 b23Var) {
+        b23Var.getClass();
+        while (true) {
+            a23 a23Var = this.b.get(b23Var);
+            if (a23Var != null) {
+                return a23Var;
+            }
+            c23 c23Var = this.a;
+            if (!(c23Var instanceof jr2)) {
+                return c23Var.get(b23Var);
+            }
+            this = (jr2) c23Var;
+        }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override // c23
+    public final c23 minusKey(b23 b23Var) {
+        b23Var.getClass();
+        a23 a23Var = this.b;
+        a23 a23Var2 = a23Var.get(b23Var);
+        c23 c23Var = this.a;
+        if (a23Var2 != null) {
+            return c23Var;
+        }
+        c23 minusKey = c23Var.minusKey(b23Var);
+        return minusKey == c23Var ? this : minusKey == p94.a ? a23Var : new jr2(a23Var, minusKey);
+    }
+
+    @Override // c23
+    public final c23 plus(c23 c23Var) {
+        c23Var.getClass();
+        return c23Var == p94.a ? this : (c23) c23Var.fold(this, new ir2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new ir2((byte) 0))) + ']';
     }
 }

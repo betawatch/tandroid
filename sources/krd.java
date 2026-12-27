@@ -1,37 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class krd {
-    public final byte a;
-    public final long b;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public krd(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface krd {
+    boolean a();
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof krd)) {
-            return false;
-        }
-        krd krdVar = (krd) obj;
-        return this.a == krdVar.a && this.b == krdVar.b;
-    }
+    ColorFilter b();
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
+    Paint c(String str);
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return jz6.q(sb, this.b, "}");
-    }
+    era d();
+
+    boolean e();
+
+    int f(int i);
+
+    boolean g();
+
+    Drawable getDrawable(String str);
+
+    int h(int i);
+
+    void i(int i, int i2);
+
+    int j(int i);
 }

@@ -1,62 +1,146 @@
 // default package
 
-import android.view.KeyEvent;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class h04 implements View.OnFocusChangeListener {
+public final class h04 extends ActionMode.Callback2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final ActionMode.Callback b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ h04(KeyEvent.Callback callback, byte b) {
-        this.a = b;
+    public h04(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
         this.b = callback;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        ActionMode.Callback callback = this.b;
         switch (b) {
             case 0:
-                i04 i04Var = (i04) callback;
-                i04Var.n = z;
-                if (i04Var.h) {
-                    i04Var.c();
-                    break;
-                }
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((l04) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((l04) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((l04) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((l04) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.I1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.c1 = null;
                 break;
             case 1:
-                t04 t04Var = (t04) callback;
-                t04Var.s = z;
-                if (t04Var.n) {
-                    t04Var.c();
-                }
-                t04Var.a(z);
+                ((l04) obj).onDestroyActionMode(actionMode);
                 break;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback2
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
+                    break;
+                } else {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
                     break;
                 }
-                break;
+            case 1:
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
+                    break;
+                } else {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    break;
+                }
             default:
-                if (z) {
-                    cja cjaVar = (cja) callback;
-                    cjaVar.c2 = true;
-                    bi6 bi6Var = (bi6) cjaVar.m1.getLayoutManager();
-                    di6 di6Var = new di6(cjaVar.getContext(), 2);
-                    di6Var.a = 1;
-                    di6Var.p = (a.getCurrentActionBarHeight() + cn.m) - cn.M(1.0f);
-                    bi6Var.v0(di6Var);
+                cqd cqdVar = (cqd) this.c;
+                if (cqdVar.w()) {
+                    cqdVar.N();
+                    int[] k = cqdVar.k();
+                    int i2 = 1;
+                    if (cqdVar.W != null) {
+                        int i3 = -cqdVar.l();
+                        int[] A = cqdVar.A(cqdVar.u);
+                        i = A[0] + cqdVar.a;
+                        int M = ((i3 / 2) + ((A[1] + cqdVar.b) + k[1])) - an.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = cqdVar.F.getWidth();
+                    cqdVar.M();
+                    if (cqdVar.W != null) {
+                        width = cqdVar.A(cqdVar.v)[0] + cqdVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((l04) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((l04) callback).onPrepareActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    public /* synthetic */ h04(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

@@ -1,26 +1,24 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class pu8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
-    public ou8[] f;
-    public ou8[] g;
-    public ou8[] h;
-    public ou8[] i;
-    public Bitmap j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public Bitmap o;
-    public int p;
-    public Bitmap q;
-    public String r;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class pu8 extends nf6 {
+    public TextView Q;
+    public TextView R;
+
+    @Override // nf6
+    public final void b() {
+        TextView textView = this.Q;
+        if (textView == null) {
+            return;
+        }
+        super.b();
+        qsd.X(textView, ord.d5, null);
+    }
+
+    @Override // nf6
+    public void setSize(int i) {
+    }
 }

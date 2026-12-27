@@ -1,23 +1,15 @@
 // default package
 
-import java.util.UUID;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public interface dy3 {
-    UUID a();
+    void J(int i, xc7 xc7Var);
 
-    boolean b();
+    void a(int i, xc7 xc7Var, Exception exc);
 
-    void c(gy3 gy3Var);
+    void m(int i, xc7 xc7Var, vqh vqhVar);
 
-    void d(gy3 gy3Var);
+    void o(int i, xc7 xc7Var, int i2);
 
-    int e();
-
-    boolean f(String str);
-
-    cy3 g();
-
-    t05 h();
+    void z(int i, xc7 xc7Var);
 }

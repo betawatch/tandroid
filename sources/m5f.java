@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class m5f implements k68 {
-    public static final m5f a = new m5f();
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface m5f {
+    void a(boolean z, i5f i5fVar, float f, boolean z2);
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    TextureView b(View view, boolean z, float f, int i, boolean z2);
+
+    void c();
+
+    void d(float f);
+
+    void e();
+
+    TextureView f(View view, boolean z, int i, int i2, boolean z2);
+
+    void g(p5f p5fVar, boolean z);
+
+    ViewGroup h();
+
+    boolean i();
 }

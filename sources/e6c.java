@@ -1,22 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class e6c extends OrientationHelper {
-    public final /* synthetic */ g6c a;
+public final class e6c extends c6c {
+    public String data;
+    public String title;
 
-    public e6c(g6c g6cVar) {
-        this.a = g6cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "notificationSoundLocal";
     }
 
-    @Override // org.telegram.messenger.voip.OrientationHelper
-    public final void onOrientationUpdate(int i) {
-        g6c g6cVar = this.a;
-        if (g6cVar.x) {
-            return;
-        }
-        g6cVar.f();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.title = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2096391452);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.data);
     }
 }

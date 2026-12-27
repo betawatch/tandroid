@@ -1,62 +1,30 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class xda implements TextWatcher {
-    public final j40 a;
-    public final n7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+public final class xda implements View.OnClickListener {
+    public final /* synthetic */ zc a;
 
-    public xda(n7 n7Var, j40 j40Var) {
-        this.a = j40Var;
-        this.b = n7Var;
+    public xda(zc zcVar) {
+        this.a = zcVar;
     }
 
-    public final void a() {
-        this.e = true;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (isEmpty || !isEmpty2 || this.e) {
-            return;
-        }
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            j40 j40Var = this.a;
-            if (j40Var.c()) {
-                if (z) {
-                    j40Var.i();
-                } else {
-                    j40Var.h();
-                }
-                this.d = z;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        yda ydaVar = (yda) this.a.d;
+        for (int i = 0; i < ydaVar.e.size(); i++) {
+            vh7 vh7Var = (vh7) ydaVar.e.get(i);
+            boolean z = ydaVar.L;
+            int i2 = mfe.w0;
+            if (z) {
+                hk4.I(k5.a(i2).a).g(vh7Var.I0());
+            } else {
+                hk4.I(k5.a(i2).a).a0(vh7Var.I0(), vh7Var, 0, 0);
+                cx3.q(ydaVar.d).y();
             }
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ydaVar.d(true);
     }
 }

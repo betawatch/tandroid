@@ -1,42 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ra0 {
-    public final int a;
-    public final long b;
+public final class ra0 extends pn2 {
+    public final oa0 a;
 
-    public ra0(int i, long j) {
-        if (i == 0) {
-            pod.j("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
+    public ra0(oa0 oa0Var) {
+        this.a = oa0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ra0)) {
+        if (!(obj instanceof pn2)) {
             return false;
         }
-        ra0 ra0Var = (ra0) obj;
-        return k09.c(this.a, ra0Var.a) && this.b == ra0Var.b;
+        pn2 pn2Var = (pn2) obj;
+        Object obj2 = on2.a;
+        if (obj2.equals(obj2)) {
+            return this.a.equals(((ra0) pn2Var).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int F = (k09.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
+        return ((on2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return jz6.q(sb, this.b, "}");
+        return "ClientInfo{clientType=" + on2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

@@ -1,9 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class q24 {
-    public int a;
-    public int b;
-    public CharSequence c;
+import android.view.View;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class q24 implements Runnable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ t24 c;
+
+    public q24(t24 t24Var, int i, int i2) {
+        this.c = t24Var;
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        wf2 wf2Var;
+        rx1 rx1Var;
+        t24 t24Var = this.c;
+        pt1 pt1Var = t24Var.L;
+        if (t24Var.n) {
+            int i = 0;
+            while (true) {
+                if (i >= pt1Var.getChildCount()) {
+                    wf2Var = null;
+                    break;
+                }
+                View childAt = pt1Var.getChildAt(i);
+                if (childAt instanceof wf2) {
+                    wf2Var = (wf2) childAt;
+                    String c2 = wf2Var.getMessageObject().c2();
+                    if (c2 == null) {
+                        c2 = wf2Var.getMessageObject().k.message;
+                    }
+                    if (wf2Var.getPhotoImage().D() && c2 != null && wf2Var.getMessageObject().i1() == this.a) {
+                        break;
+                    }
+                }
+                i++;
+            }
+            if (wf2Var == null || (rx1Var = t24Var.a) == null) {
+                return;
+            }
+            rx1Var.tb(wf2Var);
+            String c22 = wf2Var.getMessageObject().c2();
+            if (!i44.a(c22) && !"🍑".equals(c22) && !"⚰".equals(c22) && !wf2Var.getMessageObject().h4() && !wf2Var.getMessageObject().P2()) {
+                try {
+                    wf2Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            t24Var.n(wf2Var, this.b, false, true);
+        }
+    }
 }

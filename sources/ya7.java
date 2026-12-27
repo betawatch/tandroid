@@ -1,135 +1,203 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ya7 implements kb7 {
-    public final /* synthetic */ lb7 a;
-    public final /* synthetic */ l57 b;
-    public final /* synthetic */ int c;
+public final class ya7 extends Handler {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ ab7 c;
 
-    public /* synthetic */ ya7(lb7 lb7Var, l57 l57Var, int i) {
-        this.a = lb7Var;
-        this.b = l57Var;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ya7(ab7 ab7Var, Looper looper) {
+        super(looper);
+        this.c = ab7Var;
+        this.a = true;
+        this.b = true;
     }
 
-    @Override // kb7
-    public final void a(s97 s97Var) {
-        byte[] bArr;
-        int i;
-        l57 l57Var = this.b;
-        if (TextUtils.isEmpty(l57Var.a)) {
-            b2e.g("MediaSessionLegacyStub", "onAddQueueItem(): Media ID shouldn't be empty");
+    public final void a(boolean z, boolean z2) {
+        boolean z3 = false;
+        this.a = this.a && z;
+        if (this.b && z2) {
+            z3 = true;
+        }
+        this.b = z3;
+        if (hasMessages(1)) {
             return;
         }
-        int i2 = pf6.a;
-        String str = l57Var.a;
-        r57 r57Var = new r57();
-        u57 u57Var = new u57();
-        List list = Collections.EMPTY_LIST;
-        zv4 zv4Var = x06.b;
-        zp9 zp9Var = zp9.e;
-        w57 w57Var = new w57();
-        z57 z57Var = z57.d;
-        if (str == null) {
-            str = "";
+        sendEmptyMessage(1);
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        ab7 ab7Var;
+        boolean z;
+        t06 t06Var;
+        pu puVar;
+        int i;
+        z97 z97Var;
+        g6e g6eVar;
+        boolean z2;
+        int i2;
+        ab7 ab7Var2 = this.c;
+        uc7 uc7Var = ab7Var2.g;
+        boolean z3 = true;
+        if (message.what != 1) {
+            yaf.f(message.what, "Invalid message what=");
+            return;
         }
-        String str2 = str;
-        z63 z63Var = new z63((byte) 22, false);
-        z63Var.b = l57Var.r;
-        z57 z57Var2 = new z57(z63Var);
-        CharSequence charSequence = l57Var.b;
-        j67 j67Var = new j67();
-        j67Var.f = l57Var.c;
-        j67Var.g = l57Var.d;
-        j67Var.n = l57Var.h;
-        j67Var.i = pf6.c(null);
-        Bitmap bitmap = l57Var.e;
-        if (bitmap == null) {
-            bArr = null;
-        } else {
-            if (l57Var.f == null) {
-                try {
-                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
-                        bitmap.compress(Bitmap.CompressFormat.PNG, 0, byteArrayOutputStream);
-                        l57Var.f = byteArrayOutputStream.toByteArray();
-                        byteArrayOutputStream.close();
-                    } finally {
+        gx8 gx8Var = ab7Var2.s;
+        ab7Var2.t();
+        awd T0 = ab7Var2.t.T0();
+        ab7Var2.t();
+        gx8 c = gx8Var.c(T0, ab7Var2.t.R0(), ab7Var2.s.k);
+        ab7Var2.s = c;
+        boolean z4 = this.a;
+        boolean z5 = this.b;
+        gx8 b0 = uc7Var.b0(c);
+        ta7 ta7Var = uc7Var.b;
+        gx8 a0 = uc7Var.a0(b0);
+        g6e g6eVar2 = a0.F;
+        awd awdVar = a0.j;
+        t06 K = ta7Var.K();
+        pu puVar2 = (pu) ta7Var.c;
+        int i3 = 0;
+        while (i3 < K.size()) {
+            z97 z97Var2 = (z97) K.get(i3);
+            try {
+                if (ta7Var.a0(z97Var2)) {
+                    ta7Var.L0();
+                    lx2 lx2Var = (lx2) puVar2.get(z97Var2);
+                    lx2Var.getClass();
+                    awd awdVar2 = lx2Var.h;
+                    ta7Var.L0();
+                    lx2 lx2Var2 = (lx2) puVar2.get(z97Var2);
+                    lx2Var2.getClass();
+                    g6e g6eVar3 = lx2Var2.i;
+                    boolean z6 = (z4 && awdVar.equals(awdVar2)) ? z3 : false;
+                    if (z5 && g6eVar2.equals(g6eVar3)) {
+                        g6eVar = g6eVar3;
+                        z2 = z3;
+                    } else {
+                        g6eVar = g6eVar3;
+                        z2 = false;
                     }
-                } catch (IOException e) {
-                    b2e.h("MediaDescriptionCompat", "Failed to compress MediaDescriptionCompat artwork", e);
+                    m11 T = ta7Var.T(z97Var2);
+                    if (T == null) {
+                        if (!ab7Var2.g(z97Var2)) {
+                            break;
+                        } else {
+                            i2 = 0;
+                        }
+                    } else {
+                        i2 = T.d();
+                    }
+                    ta7Var.L0();
+                    ta7Var.L0();
+                    ta7Var.L0();
+                    lx2 lx2Var3 = (lx2) puVar2.get(z97Var2);
+                    vw8 vw8Var = lx2Var3 != null ? lx2Var3.e : null;
+                    ab7Var2.t();
+                    vw8 a = l1h.a(vw8Var, ab7Var2.t.q());
+                    t06Var = K;
+                    try {
+                        y97 y97Var = z97Var2.e;
+                        y97Var.getClass();
+                        z = z4;
+                        z97Var = z97Var2;
+                        boolean z7 = z6;
+                        ab7Var = ab7Var2;
+                        puVar = puVar2;
+                        int i4 = i2;
+                        i = i3;
+                        try {
+                            y97Var.i(i4, a0, a, z7, z2);
+                            awd awdVar3 = z7 ? awdVar2 : awdVar;
+                            g6e g6eVar4 = z2 ? g6eVar : g6eVar2;
+                            ta7Var.L0();
+                            lx2 lx2Var4 = (lx2) puVar.get(z97Var);
+                            if (lx2Var4 != null) {
+                                lx2Var4.h = awdVar3;
+                                lx2Var4.i = g6eVar4;
+                            }
+                        } catch (DeadObjectException unused) {
+                            uc7Var.b.k0(z97Var);
+                            i3 = i + 1;
+                            z4 = z;
+                            puVar2 = puVar;
+                            K = t06Var;
+                            ab7Var2 = ab7Var;
+                            z3 = true;
+                        } catch (RemoteException e) {
+                            e = e;
+                            rmf.h("MediaSessionImpl", "Exception in " + z97Var, e);
+                            i3 = i + 1;
+                            z4 = z;
+                            puVar2 = puVar;
+                            K = t06Var;
+                            ab7Var2 = ab7Var;
+                            z3 = true;
+                        }
+                    } catch (DeadObjectException unused2) {
+                        ab7Var = ab7Var2;
+                        z = z4;
+                        puVar = puVar2;
+                        i = i3;
+                        z97Var = z97Var2;
+                        uc7Var.b.k0(z97Var);
+                        i3 = i + 1;
+                        z4 = z;
+                        puVar2 = puVar;
+                        K = t06Var;
+                        ab7Var2 = ab7Var;
+                        z3 = true;
+                    } catch (RemoteException e2) {
+                        e = e2;
+                        ab7Var = ab7Var2;
+                        z = z4;
+                        puVar = puVar2;
+                        i = i3;
+                        z97Var = z97Var2;
+                        rmf.h("MediaSessionImpl", "Exception in " + z97Var, e);
+                        i3 = i + 1;
+                        z4 = z;
+                        puVar2 = puVar;
+                        K = t06Var;
+                        ab7Var2 = ab7Var;
+                        z3 = true;
+                    }
+                } else {
+                    ab7Var = ab7Var2;
+                    z = z4;
+                    t06Var = K;
+                    puVar = puVar2;
+                    i = i3;
                 }
+            } catch (DeadObjectException unused3) {
+                ab7Var = ab7Var2;
+                z = z4;
+                t06Var = K;
+            } catch (RemoteException e3) {
+                e = e3;
+                ab7Var = ab7Var2;
+                z = z4;
+                t06Var = K;
             }
-            bArr = l57Var.f;
+            i3 = i + 1;
+            z4 = z;
+            puVar2 = puVar;
+            K = t06Var;
+            ab7Var2 = ab7Var;
+            z3 = true;
         }
-        if (bArr != null) {
-            j67Var.b(bArr, 3);
-        }
-        Bundle bundle = l57Var.n;
-        Bundle bundle2 = bundle != null ? new Bundle(bundle) : null;
-        boolean z = true;
-        if (bundle2 != null && bundle2.containsKey("android.media.extra.BT_FOLDER_TYPE")) {
-            long j = bundle2.getLong("android.media.extra.BT_FOLDER_TYPE");
-            if (j != 0) {
-                if (j == 1) {
-                    i = 1;
-                } else if (j == 2) {
-                    i = 2;
-                } else if (j == 3) {
-                    i = 3;
-                } else if (j == 4) {
-                    i = 4;
-                } else if (j == 5) {
-                    i = 5;
-                } else if (j == 6) {
-                    i = 6;
-                }
-                j67Var.q = Integer.valueOf(i);
-                bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
-            }
-            i = 0;
-            j67Var.q = Integer.valueOf(i);
-            bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
-        }
-        j67Var.r = Boolean.FALSE;
-        if (bundle2 != null && bundle2.containsKey("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT")) {
-            j67Var.I = Integer.valueOf((int) bundle2.getLong("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT"));
-            bundle2.remove("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
-        }
-        if (bundle2 != null && bundle2.containsKey("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST")) {
-            ArrayList<String> stringArrayList = bundle2.getStringArrayList("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST");
-            stringArrayList.getClass();
-            j67Var.K = x06.q(x06.q(stringArrayList));
-        }
-        if (bundle2 == null || !bundle2.containsKey("androidx.media3.mediadescriptioncompat.title")) {
-            j67Var.a = charSequence;
-        } else {
-            j67Var.a = bundle2.getCharSequence("androidx.media3.mediadescriptioncompat.title");
-            j67Var.e = charSequence;
-            bundle2.remove("androidx.media3.mediadescriptioncompat.title");
-        }
-        if (bundle2 != null && !bundle2.isEmpty()) {
-            j67Var.J = bundle2;
-        }
-        j67Var.s = Boolean.TRUE;
-        l67 l67Var = new l67(j67Var);
-        if (u57Var.b != null && u57Var.a == null) {
-            z = false;
-        }
-        tjf.q(z);
-        d67 d67Var = new d67(str2, new t57(r57Var), null, new x57(w57Var), l67Var, z57Var2);
-        lb7 lb7Var = this.a;
-        bl6 k = lb7Var.j.k(s97Var, x06.u(d67Var));
-        k.b(new d25(k, new lr(lb7Var, s97Var, this.c), (byte) 0), new bj2(lb7Var, (byte) 3));
+        boolean z8 = z3;
+        this.a = z8;
+        this.b = z8;
     }
 }

@@ -1,27 +1,36 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class xpf implements tof {
-    public final kf6 a;
-    public final lnf b;
+public final class xpf extends ppf {
+    public final mf9 a;
 
-    public xpf(Context context, lnf lnfVar) {
-        this.b = lnfVar;
-        r81 r81Var = r81.e;
-        fpc.b(context);
-        dpc c = fpc.a().c(r81Var);
-        if (r81.d.contains(new pa4("json"))) {
-            new kf6(new opf(c, (byte) 0));
-        }
-        this.a = new kf6(new opf(c, (byte) 1));
+    public xpf(mf9 mf9Var) {
+        this.a = mf9Var;
     }
 
-    @Override // tof
-    public final void a(tz tzVar) {
-        this.b.getClass();
-        ((epc) this.a.get()).a(tzVar.b ? jc0.a(tzVar.l()) : new jc0(null, tzVar.l(), v29.b, null), new qac((byte) 10));
+    @Override // ppf
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override // ppf
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof xpf) {
+            return this.a.equals(((xpf) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return qz6.n("Optional.of(", this.a.toString(), ")");
     }
 }

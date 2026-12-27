@@ -1,22 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class i9c extends y9c {
-    public final /* synthetic */ wx1 p2;
-    public final /* synthetic */ boolean q2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i9c(Object obj, wx1 wx1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = wx1Var;
-        this.q2 = z;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class i9c extends TLObject {
+    public long amount;
+    public int period;
+
+    public static i9c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (i9c) TLObject.TLdeserialize("starsSubscriptionPricing", 88173912 != i ? null : new i9c(), inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        ux1 ux1Var = this.p2.Ma;
-        ux1Var.s(ux1Var.f, ux1Var.g, false, Boolean.valueOf(this.q2), false);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starsSubscriptionPricing";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.period = inputSerializedData.readInt32(z);
+        this.amount = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(88173912);
+        outputSerializedData.writeInt32(this.period);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

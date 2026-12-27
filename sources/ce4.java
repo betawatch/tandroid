@@ -1,23 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class ce4 {
-    public final /* synthetic */ ie4 a;
+    public final awd a;
+    public final int b;
+    public final long c;
 
-    public ce4(ie4 ie4Var) {
-        this.a = ie4Var;
-    }
-
-    public final void a() {
-        ie4 ie4Var = this.a;
-        if (!ie4Var.P) {
-            if (ie4Var.X) {
-                ie4Var.W.getClass();
-            } else if (!ie4Var.n0) {
-                return;
-            }
-        }
-        ie4Var.h.j(2);
+    public ce4(awd awdVar, int i, long j) {
+        this.a = awdVar;
+        this.b = i;
+        this.c = j;
     }
 }

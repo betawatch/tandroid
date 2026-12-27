@@ -1,61 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i3e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j3e b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i3e implements iq9 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ i6e b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ lq9 d;
-
-    public /* synthetic */ i3e(i6e i6eVar, lq9 lq9Var, String str) {
-        this.b = i6eVar;
-        this.d = lq9Var;
-        this.c = str;
+    public /* synthetic */ i3e(j3e j3eVar, byte b) {
+        this.a = b;
+        this.b = j3eVar;
     }
 
-    @Override // iq9
-    public final void accept(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        lq9 lq9Var = this.d;
-        String str = this.c;
-        i6e i6eVar = this.b;
-        o8g o8gVar = (o8g) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        j3e j3eVar = this.b;
         switch (b) {
             case 0:
-                rjf.j("Not active connection", i6eVar.G != 1);
-                if (lq9Var != null) {
-                    jyd jydVar = (jyd) o8gVar.k();
-                    Parcel R = jydVar.R();
-                    R.writeString(str);
-                    jydVar.W(R, 12);
+                j3eVar.F = null;
+                if (j3eVar.G != -1) {
+                    j3eVar.H.getNotificationCenter().j(j3eVar.G);
+                    j3eVar.G = -1;
+                    break;
                 }
-                taskCompletionSource.setResult(null);
                 break;
             default:
-                rjf.j("Not active connection", i6eVar.G != 1);
-                jyd jydVar2 = (jyd) o8gVar.k();
-                Parcel R2 = jydVar2.R();
-                R2.writeString(str);
-                jydVar2.W(R2, 12);
-                if (lq9Var != null) {
-                    jyd jydVar3 = (jyd) o8gVar.k();
-                    Parcel R3 = jydVar3.R();
-                    R3.writeString(str);
-                    jydVar3.W(R3, 11);
+                j3eVar.F = null;
+                if (j3eVar.G != -1) {
+                    j3eVar.H.getNotificationCenter().j(j3eVar.G);
+                    j3eVar.G = -1;
+                    break;
                 }
-                taskCompletionSource.setResult(null);
                 break;
         }
-    }
-
-    public /* synthetic */ i3e(i6e i6eVar, String str, lq9 lq9Var) {
-        this.b = i6eVar;
-        this.c = str;
-        this.d = lq9Var;
     }
 }

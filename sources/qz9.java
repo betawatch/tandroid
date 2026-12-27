@@ -1,29 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class qz9 extends xrc {
-    public static final /* synthetic */ int b = 0;
+public final class qz9 implements j0a {
+    public final /* synthetic */ uz9 a;
 
-    static {
-        xrc.h(new qz9());
-    }
-
-    @Override // xrc
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ((rz9) view).h((mn0) yrcVar.H, (pz9) yrcVar.I);
-    }
-
-    @Override // xrc
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new rz9(i, z6cVar, context);
-    }
-
-    @Override // xrc
-    public final boolean f() {
-        return false;
+    public qz9(uz9 uz9Var) {
+        this.a = uz9Var;
     }
 }

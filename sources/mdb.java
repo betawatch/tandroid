@@ -1,103 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sdb b;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class mdb extends View implements w6c {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
-
-    public mdb(Context context, TLObject tLObject, TLObject tLObject2) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        e8c e8cVar = f8c.a;
-        le0 le0Var = new le0((z6c) null);
-        le0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        imageReceiver.p0(cn.M(30.0f));
-        imageReceiver.T(tLObject, le0Var, null);
-        le0 le0Var2 = new le0((z6c) null);
-        le0Var2.k(tLObject2);
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.b = imageReceiver2;
-        imageReceiver2.p0(cn.M(30.0f));
-        imageReceiver2.T(tLObject2, le0Var2, null);
-        paint.setColor(d7c.v0(null, d7c.y6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(cn.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -cn.M(8.0f));
-        path.lineTo(cn.M(6.166f), 0.0f);
-        path.lineTo(0.0f, cn.M(8.0f));
+    public /* synthetic */ mdb(sdb sdbVar, byte b) {
+        this.a = b;
+        this.b = sdbVar;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-        this.b.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-        this.b.J();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (cn.M(156.0f) / 2);
-        float height = (getHeight() / 2) - cn.M(30.0f);
-        float M = cn.M(60.0f);
-        float M2 = cn.M(60.0f);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(width, height, M, M2);
-        imageReceiver.g(canvas);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (cn.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        float M3 = cn.M(96.0f) + width;
-        float M4 = cn.M(60.0f);
-        float M5 = cn.M(60.0f);
-        ImageReceiver imageReceiver2 = this.b;
-        imageReceiver2.h0(M3, height, M4, M5);
-        imageReceiver2.g(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), TLObject.FLAG_30));
-    }
-
-    @Override // w6c
-    public final void updateColors() {
-        try {
-            this.d.setColor(d7c.v0(null, d7c.y6, false));
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sdb sdbVar = this.b;
+        switch (b) {
+            case 0:
+                sdbVar.b();
+                break;
+            case 1:
+                ceb cebVar = sdbVar.a;
+                if (!sdbVar.u) {
+                    sdbVar.v = false;
+                    if (sdbVar.o) {
+                        sdbVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min((currentTimeMillis - sdbVar.m) / 1000.0f, 0.25f);
+                        float f = sdbVar.n + min;
+                        sdbVar.n = f;
+                        float f2 = sdbVar.j.f(f > an.V1(0.1f, 1.0f, sdbVar.t), min);
+                        float f3 = sdbVar.k.f(sdbVar.n > an.V1(0.1f, 1.0f, sdbVar.t), min);
+                        float f4 = sdbVar.i.f(sdbVar.j.b(0.5f), min);
+                        float f5 = sdbVar.h.f(sdbVar.j.b(0.5f) && sdbVar.i.b(0.5f), min);
+                        sdbVar.m = currentTimeMillis;
+                        if (sdbVar.j.c() && sdbVar.i.c() && sdbVar.h.c() && !sdbVar.p) {
+                            sdbVar.p = true;
+                            an.h3(new mdb(sdbVar, (byte) 2));
+                        }
+                        if (sdbVar.j.c() && sdbVar.i.c() && sdbVar.h.b(0.25f) && !sdbVar.q) {
+                            sdbVar.q = true;
+                            an.h3(new mdb(sdbVar, (byte) 3));
+                        }
+                        xdb xdbVar = sdbVar.b;
+                        if (xdbVar != null) {
+                            odb odbVar = sdbVar.h;
+                            ndb ndbVar = odbVar.b;
+                            float f6 = odbVar.e - f5;
+                            float f7 = f6 - 1.0f;
+                            ndb ndbVar2 = odbVar.i;
+                            boolean z = ndbVar == ndbVar2;
+                            ndb ndbVar3 = odbVar.c;
+                            boolean z2 = ndbVar3 == ndbVar2;
+                            ndb ndbVar4 = odbVar.d;
+                            xdbVar.a(ndbVar, f7, z, ndbVar3, f6, z2, ndbVar4, f6 + 1.0f, ndbVar4 == ndbVar2);
+                        }
+                        xdb xdbVar2 = sdbVar.c;
+                        if (xdbVar2 != null) {
+                            odb odbVar2 = sdbVar.i;
+                            ndb ndbVar5 = odbVar2.b;
+                            float f8 = odbVar2.e - f4;
+                            float f9 = f8 - 1.0f;
+                            ndb ndbVar6 = odbVar2.i;
+                            boolean z3 = ndbVar5 == ndbVar6;
+                            ndb ndbVar7 = odbVar2.c;
+                            boolean z4 = ndbVar7 == ndbVar6;
+                            ndb ndbVar8 = odbVar2.d;
+                            xdbVar2.a(ndbVar5, f9, z3, ndbVar7, f8, z4, ndbVar8, f8 + 1.0f, ndbVar8 == ndbVar6);
+                        }
+                        xdb xdbVar3 = sdbVar.d;
+                        if (xdbVar3 != null) {
+                            odb odbVar3 = sdbVar.k;
+                            ndb ndbVar9 = odbVar3.b;
+                            float f10 = odbVar3.e - f3;
+                            float f11 = f10 - 1.0f;
+                            ndb ndbVar10 = odbVar3.i;
+                            boolean z5 = ndbVar9 == ndbVar10;
+                            ndb ndbVar11 = odbVar3.c;
+                            boolean z6 = ndbVar11 == ndbVar10;
+                            ndb ndbVar12 = odbVar3.d;
+                            xdbVar3.a(ndbVar9, f11, z5, ndbVar11, f10, z6, ndbVar12, f10 + 1.0f, ndbVar12 == ndbVar10);
+                        }
+                        cebVar.g(0, ((rdb) sdbVar.i.c).c, true);
+                        vdb vdbVar = cebVar.c;
+                        odb odbVar4 = sdbVar.h;
+                        ndb ndbVar13 = odbVar4.b;
+                        qdb qdbVar = (qdb) ndbVar13;
+                        float f12 = odbVar4.e - f5;
+                        float f13 = f12 - 1.0f;
+                        ndb ndbVar14 = odbVar4.i;
+                        boolean z7 = ndbVar13 == ndbVar14;
+                        ndb ndbVar15 = odbVar4.c;
+                        qdb qdbVar2 = (qdb) ndbVar15;
+                        boolean z8 = ndbVar15 == ndbVar14;
+                        ndb ndbVar16 = odbVar4.d;
+                        qdb qdbVar3 = (qdb) ndbVar16;
+                        float f14 = f12 + 1.0f;
+                        boolean z9 = ndbVar16 == ndbVar14;
+                        odb odbVar5 = sdbVar.j;
+                        pdb pdbVar = (pdb) odbVar5.b;
+                        float f15 = odbVar5.e - f2;
+                        pdb pdbVar2 = (pdb) odbVar5.c;
+                        pdb pdbVar3 = (pdb) odbVar5.d;
+                        vdbVar.a = qdbVar;
+                        vdbVar.b = qdbVar2;
+                        vdbVar.c = qdbVar3;
+                        vdbVar.d = f13;
+                        vdbVar.e = f12;
+                        vdbVar.f = f14;
+                        vdbVar.h = z7;
+                        vdbVar.n = z8;
+                        vdbVar.r = z9;
+                        vdbVar.s = pdbVar;
+                        vdbVar.w = pdbVar2;
+                        vdbVar.x = pdbVar3;
+                        vdbVar.y = f15 - 1.0f;
+                        vdbVar.H = f15;
+                        vdbVar.I = f15 + 1.0f;
+                        vdbVar.invalidate();
+                        sdbVar.u = false;
+                        sdbVar.b();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                sdbVar.o = false;
+                sdbVar.a.c.c();
+                mab mabVar = sdbVar.r;
+                if (mabVar != null) {
+                    mabVar.run();
+                    break;
+                }
+                break;
+            default:
+                mab mabVar2 = sdbVar.s;
+                if (mabVar2 != null) {
+                    mabVar2.run();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // w6c
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

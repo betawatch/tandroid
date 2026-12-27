@@ -1,113 +1,230 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class esb extends h01 implements r28 {
-    public final int k1;
-    public ArrayList l1;
-    public final TLRPC.InputPeer m1;
-    public final un9 n1;
-    public final dsb o1;
-    public final TextView p1;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class esb extends Dialog {
+    public float H;
+    public ValueAnimator I;
+    public boolean J;
+    public gj6 K;
+    public rx9 L;
+    public final int a;
+    public final asb b;
+    public final t1 c;
+    public final za1 d;
+    public final ImageView e;
+    public final csb f;
+    public final Rect h;
+    public Bitmap n;
+    public BitmapShader r;
+    public Paint s;
+    public Matrix w;
+    public final wi7 x;
+    public final wi7 y;
 
-    public esb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final cxc cxcVar, final z6c z6cVar) {
-        super(1, z6cVar, context, false);
-        E();
-        cq7.w1(i).S1().T();
-        this.k1 = i;
-        this.l1 = cq7.w1(i).S1().T;
-        this.m1 = inputPeer;
-        this.b = new bsb(this, context, z6cVar);
-        un9 un9Var = new un9(context, z6cVar);
-        this.n1 = un9Var;
-        int i2 = this.v0;
-        un9Var.setPadding(i2, 0, i2, 0);
-        dsb dsbVar = new dsb(this);
-        this.o1 = dsbVar;
-        un9Var.setAdapter(dsbVar);
-        un9Var.setLayoutManager(new bi6());
-        this.b.addView(un9Var, eff.e(-1, -1, v28.D1));
-        un9Var.setOnItemClickListener(new in9() { // from class: asb
-            @Override // in9
-            public final void d(int i3, View view) {
-                if (i3 <= 1) {
-                    return;
+    /* JADX WARN: Multi-variable type inference failed */
+    public esb(Context context, final int i) {
+        super(context, R.style.TransparentDialog);
+        ua3 ua3Var = new ua3();
+        this.h = new Rect();
+        this.J = false;
+        this.a = i;
+        asb asbVar = new asb((byte) 0, context, this);
+        this.b = asbVar;
+        asbVar.setOnClickListener(new nta(this, (byte) 20));
+        t1 t1Var = new t1((byte) 11, context, 0 == true ? 1 : 0);
+        this.c = t1Var;
+        final byte b = 1;
+        t1Var.setOrientation(1);
+        asbVar.addView(t1Var, tzg.d(-2, -2.0f, 17, 8.0f, 8.0f, 8.0f, 8.0f));
+        bsb bsbVar = new bsb(this, context);
+        bsbVar.setWillNotDraw(false);
+        t1Var.addView(bsbVar, tzg.q(-1, -2, 1.0f, 49, 0, 0, 0, 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setBackgroundColor(-14737633);
+        bsbVar.addView(frameLayout, tzg.e(-1, 56, 55));
+        TextView textView = new TextView(context);
+        textView.setText(qo6.M0(2131744083, null));
+        textView.setTextColor(-1);
+        sw2.t(textView, 1, 18.0f);
+        TextView m = g19.m(frameLayout, textView, tzg.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
+        m.setText(qo6.M0(2131744084, null));
+        m.setTextColor(-8421505);
+        m.setTextSize(1, 14.0f);
+        frameLayout.addView(m, tzg.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
+        za1 za1Var = new za1(this, context);
+        this.d = za1Var;
+        bsbVar.addView(za1Var, tzg.d(-1, -1.0f, e38.D1, 0.0f, 56.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        za1Var.addView(imageView, tzg.e(-1, -1, e38.D1));
+        csb csbVar = new csb(this, context, an.p);
+        this.f = csbVar;
+        za1Var.addView(csbVar, tzg.e(-2, -2, 17));
+        y66 I = y66.I(asbVar, ua3Var, asbVar);
+        wi7 wi7Var = new wi7(getContext(), R.raw.position_below, qo6.M0(2131744094, null), R.raw.position_above, qo6.M0(2131744093, null), ua3Var);
+        this.x = wi7Var;
+        final Object[] objArr = 0 == true ? 1 : 0;
+        wi7Var.setOnClickListener(new View.OnClickListener(this) { // from class: zrb
+            public final /* synthetic */ esb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = objArr;
+                int i2 = i;
+                esb esbVar = this.b;
+                switch (b2) {
+                    case 0:
+                        gj6 gj6Var = esbVar.K;
+                        boolean z = gj6Var.f;
+                        gj6Var.f = !z;
+                        esbVar.x.a(z, true);
+                        esbVar.f.b(i2, esbVar.K, true);
+                        break;
+                    default:
+                        gj6 gj6Var2 = esbVar.K;
+                        boolean z2 = gj6Var2.e;
+                        gj6Var2.e = !z2;
+                        esbVar.y.a(z2, true);
+                        esbVar.f.b(i2, esbVar.K, true);
+                        break;
                 }
-                esb esbVar = esb.this;
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) esbVar.l1.get(i3 - 2);
-                long j = inputPeer2.channel_id;
-                cxc cxcVar2 = cxcVar;
-                if (j == 0 && inputPeer2.chat_id == 0) {
-                    cxcVar2.a(inputPeer2);
-                    esbVar.dismiss();
-                    return;
-                }
-                Context context2 = esbVar.getContext();
-                z6c z6cVar2 = z6cVar;
-                ef efVar = new ef(3, z6cVar2, context2);
-                efVar.r(200L);
-                cq7.w1(i).S1().j(im3.m(inputPeer2), new z08((Object) efVar, (Object) cxcVar2, (Object) inputPeer2, (byte) 16), true, z6cVar2);
-                esbVar.dismiss();
             }
         });
-        un9Var.setOnScrollListener(new csb(this));
-        TextView textView = new TextView(getContext());
-        this.p1 = textView;
-        f8c.X(textView, d7c.A6, z6cVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(cn.M(22.0f) + this.v0, cn.M(2.0f), cn.M(22.0f) + this.v0, cn.M(14.0f));
-        f8c.h(d7c.b5, z6cVar, textView);
-        textView.setTypeface(cn.o());
-        textView.setText(uo6.M0(z ? 2131743967 : 2131743968, null));
-        this.b.addView(textView, eff.c(-2.0f, -1));
+        I.q(wi7Var);
+        wi7 wi7Var2 = new wi7(context, R.raw.media_shrink, qo6.M0(2131748538, null), R.raw.media_enlarge, qo6.M0(2131748537, null), ua3Var);
+        this.y = wi7Var2;
+        wi7Var2.setOnClickListener(new View.OnClickListener(this) { // from class: zrb
+            public final /* synthetic */ esb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                int i2 = i;
+                esb esbVar = this.b;
+                switch (b2) {
+                    case 0:
+                        gj6 gj6Var = esbVar.K;
+                        boolean z = gj6Var.f;
+                        gj6Var.f = !z;
+                        esbVar.x.a(z, true);
+                        esbVar.f.b(i2, esbVar.K, true);
+                        break;
+                    default:
+                        gj6 gj6Var2 = esbVar.K;
+                        boolean z2 = gj6Var2.e;
+                        gj6Var2.e = !z2;
+                        esbVar.y.a(z2, true);
+                        esbVar.f.b(i2, esbVar.K, true);
+                        break;
+                }
+            }
+        });
+        I.q(wi7Var2);
+        I.k();
+        I.b(R.drawable.msg_select, qo6.M0(2131754171, null), new xrb(this, (byte) 2), false);
+        I.b(R.drawable.msg_delete, qo6.M0(2131751284, null), new xrb(this, (byte) 3), true);
+        t1Var.addView(I.H, tzg.p(-2, -2, 0.0f, 85));
+        asbVar.setFitsSystemWindows(true);
+        asbVar.setOnApplyWindowInsetsListener(new dsb(this));
     }
 
-    @Override // h01
-    public final boolean A() {
-        return z0() > ((float) ((int) (((float) cn.q.y) * 0.5f)));
-    }
-
-    @Override // r28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.f3) {
-            this.l1 = cq7.w1(this.k1).S1().T;
-            this.o1.f();
+    public final void a(boolean z, xrb xrbVar) {
+        ValueAnimator valueAnimator = this.I;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 1.0f : 0.0f);
+        this.I = ofFloat;
+        ofFloat.addUpdateListener(new yrb(this, (byte) 0));
+        this.I.addListener(new oy((Object) this, z, (Object) xrbVar, (byte) 13));
+        this.I.setInterpolator(d93.h);
+        this.I.setDuration(z ? 420L : 320L);
+        this.I.start();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v28.f(this.k1).b(this, v28.f3);
+    public final /* synthetic */ void b() {
+        super.dismiss();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v28.f(this.k1).n(this, v28.f3);
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.J) {
+            return;
+        }
+        rx9 rx9Var = this.L;
+        if (rx9Var != null) {
+            rx9Var.a(this.K);
+            this.L = null;
+        }
+        this.J = true;
+        a(false, new xrb(this, (byte) 1));
+        this.b.invalidate();
     }
 
-    public final float z0() {
-        int U;
-        float measuredHeight = this.b.getMeasuredHeight();
-        int i = 0;
-        while (true) {
-            un9 un9Var = this.n1;
-            if (i >= un9Var.getChildCount()) {
-                return measuredHeight;
-            }
-            View childAt = un9Var.getChildAt(i);
-            if (childAt != null && (U = RecyclerView.U(childAt)) != -1 && U > 0) {
-                measuredHeight = Math.min(cn.V1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
-            }
-            i++;
+    @Override // android.app.Dialog
+    public final boolean isShowing() {
+        return !this.J;
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        asb asbVar = this.b;
+        setContentView(asbVar, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = e38.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 16;
+        attributes.flags = i | (-1945959040);
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+        asbVar.setSystemUiVisibility(256);
+        an.o3(asbVar, !ord.I.o());
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (an.O1(getContext())) {
+            super.show();
+            an.n2(new rx9(this, (byte) 19), 14.0f);
+            a(true, null);
         }
     }
 }

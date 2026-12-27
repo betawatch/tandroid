@@ -1,17 +1,16 @@
 // default package
 
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public interface up4 {
-    boolean b(mp4 mp4Var);
+public final class up4 extends FrameLayout {
+    public tj9 a;
 
-    void c();
-
-    void g(qh7 qh7Var, View view, int i);
-
-    void k(qh7 qh7Var);
-
-    boolean r();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
 }

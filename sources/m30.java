@@ -1,244 +1,36 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.Components.q;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ThemeActivity;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m30 implements g8c {
+public final /* synthetic */ class m30 implements jhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ y40 b;
 
-    public /* synthetic */ m30(Object obj, byte b) {
+    public /* synthetic */ m30(y40 y40Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = y40Var;
     }
 
-    @Override // g8c
-    public final void a(float f) {
+    @Override // jhe
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-    }
-
-    @Override // g8c
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
+        y40 y40Var = this.b;
         switch (b) {
             case 0:
-                ((a50) obj).A0();
-                break;
-            case 1:
-                pl3 pl3Var = ((ba1) obj).d0;
-                if (pl3Var != null) {
-                    pl3Var.o0(d7c.v0(null, d7c.b5, false));
-                    break;
-                }
-                break;
-            case 2:
-                ((wx1) obj).Fb();
-                break;
-            case 3:
-                ((f82) obj).e0();
-                break;
-            case 4:
-                ((ph2) obj).h.f();
-                break;
-            case 5:
-                q qVar = (q) obj;
-                t7 t7Var = qVar.M;
-                t7Var.setIconColor(d7c.u0(d7c.A6, qVar.h0));
-                d7c.B1(d7c.u0(d7c.C5, qVar.h0), t7Var.getBackground());
-                t7Var.O(d7c.u0(d7c.y8, qVar.h0), false);
-                t7Var.O(d7c.u0(d7c.z8, qVar.h0), true);
-                t7Var.I(d7c.u0(d7c.A8, qVar.h0));
-                break;
-            case 6:
-                eq3 eq3Var = (eq3) obj;
-                lp3 lp3Var = eq3Var.G0;
-                if (lp3Var != null) {
-                    s6 actionMode = lp3Var.getActionMode();
-                    if (actionMode != null) {
-                        f8c.h(d7c.q8, eq3Var.getResourceProvider(), actionMode);
-                    }
-                    t7 speedItem = eq3Var.G0.getSpeedItem();
-                    if (speedItem != null) {
-                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(eq3Var.getThemedColor(d7c.s8), PorterDuff.Mode.SRC_IN));
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                ((ed5) obj).F0();
-                break;
-            case 8:
-                ((t46) obj).h0(true);
-                break;
-            case 9:
-                ((bv6) obj).g2();
-                break;
-            case 10:
-                ((nx6) obj).k0();
-                break;
-            case 11:
-                ((bk7) obj).j0();
-                break;
-            case 12:
-                ((ck8) obj).R0();
-                break;
-            case 13:
-                ((xy8) obj).D0();
-                break;
-            case 14:
-                ((PremiumPreviewFragment) obj).H0();
-                break;
-            case 15:
-                RectF rectF = ProfileActivity.o7;
-                ((ProfileActivity) obj).d4();
-                break;
-            case 16:
-                ((gl9) obj).b.f();
-                break;
-            case 17:
-                pea peaVar = ((lp3) obj).D0;
-                if (peaVar != null) {
-                    peaVar.setTextColor(d7c.v0(null, d7c.s8, false));
-                    break;
-                }
-                break;
-            case 18:
-                ((Runnable) obj).run();
-                break;
-            case 19:
-                ((mkb) obj).A0();
-                break;
-            case 20:
-                ((jnb) obj).N0(false);
-                break;
-            case 21:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                for (int i = 0; i < themeActivity.b.getChildCount(); i++) {
-                    View childAt = themeActivity.b.getChildAt(i);
-                    if (childAt instanceof qt) {
-                        ((qt) childAt).getAdapter().f();
-                    } else if (childAt instanceof fj8) {
-                        ((fj8) childAt).updateColors();
-                    }
-                }
-                for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
-                    View S = themeActivity.b.S(i2);
-                    if (S instanceof qt) {
-                        ((qt) S).getAdapter().f();
-                    } else if (S instanceof fj8) {
-                        ((fj8) S).updateColors();
-                    }
-                }
-                for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
-                    View Z = themeActivity.b.Z(i3);
-                    if (Z instanceof qt) {
-                        ((qt) Z).getAdapter().f();
-                    } else if (Z instanceof fj8) {
-                        ((fj8) Z).updateColors();
-                    }
-                }
-                for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
-                    View R = themeActivity.b.R(i4);
-                    if (R instanceof qt) {
-                        ((qt) R).getAdapter().f();
-                    } else if (R instanceof fj8) {
-                        ((fj8) R).updateColors();
-                    }
-                }
-                break;
-            case 22:
-                ((y9c) obj).a1();
-                break;
-            case 23:
-                ((qgc) obj).g0();
+                y40Var.Q1 = !((Boolean) obj2).booleanValue();
+                MediaController x = MediaController.x();
+                x7 x7Var = y40Var.P1;
+                float floatValue = ((Float) obj).floatValue();
+                x7Var.getClass();
+                x.k0(true, (floatValue * 2.8f) + 0.2f);
                 break;
             default:
-                ((aqc) obj).d();
+                y40Var.a2.setBackground(new BitmapDrawable((Bitmap) obj));
                 break;
         }
-    }
-
-    private final void A(float f) {
-    }
-
-    private final void c(float f) {
-    }
-
-    private final void d(float f) {
-    }
-
-    private final void e(float f) {
-    }
-
-    private final void f(float f) {
-    }
-
-    private final void g(float f) {
-    }
-
-    private final void h(float f) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(float f) {
     }
 }

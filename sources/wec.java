@@ -1,48 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public enum wec extends hgc {
-    public wec() {
-        super("AttributeValue_doubleQuoted", 37);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class wec extends x9c {
+    public TLRPC.auth_SentCode sent_code;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateSentPhoneCode";
     }
 
-    @Override // hgc
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        String g = mn1Var.g(hgc.J0);
-        int length = g.length();
-        mdc mdcVar = rdcVar.i;
-        if (length > 0) {
-            mdcVar.w(g);
-        } else {
-            mdcVar.j = true;
-        }
-        char d = mn1Var.d();
-        if (d == 0) {
-            rdcVar.m(this);
-            rdcVar.i.v((char) 65533);
-            return;
-        }
-        if (d == '\"') {
-            rdcVar.c = hgc.h0;
-            return;
-        }
-        if (d != '&') {
-            if (d != 65535) {
-                rdcVar.i.v(d);
-                return;
-            } else {
-                rdcVar.l(this);
-                rdcVar.c = hgc.a;
-                return;
-            }
-        }
-        int[] c = rdcVar.c('\"', true);
-        mdc mdcVar2 = rdcVar.i;
-        if (c != null) {
-            mdcVar2.x(c);
-        } else {
-            mdcVar2.v('&');
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sent_code = TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1347068303);
+        this.sent_code.serializeToStream(outputSerializedData);
     }
 }

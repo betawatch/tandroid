@@ -1,22 +1,36 @@
 // default package
 
-import java.util.Iterator;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class bw4 implements Iterable {
-    public final String toString() {
-        Iterator it = iterator();
-        StringBuilder sb = new StringBuilder("[");
-        boolean z = true;
-        while (it.hasNext()) {
-            if (!z) {
-                sb.append(", ");
-            }
-            sb.append(it.next());
-            z = false;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bw4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dw4 b;
+
+    public /* synthetic */ bw4(dw4 dw4Var, byte b) {
+        this.a = b;
+        this.b = dw4Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dw4 dw4Var = this.b;
+        switch (b) {
+            case 0:
+                dw4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dw4Var.invalidate();
+                break;
+            case 1:
+                dw4Var.getClass();
+                dw4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                dw4Var.invalidate();
+                break;
+            default:
+                dw4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dw4Var.invalidate();
+                break;
         }
-        sb.append(']');
-        return sb.toString();
     }
 }

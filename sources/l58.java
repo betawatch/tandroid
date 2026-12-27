@@ -1,39 +1,72 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class l58 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public dl2 c;
-    public boolean d;
-    public k58 e;
+public final class l58 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public q58 g;
+    public int h;
+    public boolean i;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(cn.M(uo6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - cn.M(uo6.a0 ? 60.0f : 0.0f), getHeight() - 1, d7c.h0);
+    public static l58 b(int i, String str, boolean z) {
+        l58 l58Var = new l58(1, true);
+        l58Var.c = i;
+        l58Var.e = str;
+        l58Var.i = z;
+        return l58Var;
+    }
+
+    public static l58 c(int i, String str, String str2) {
+        l58 l58Var = new l58(5, true);
+        l58Var.c = i;
+        l58Var.e = str;
+        l58Var.f = str2;
+        return l58Var;
+    }
+
+    public static l58 d(int i, String str) {
+        l58 l58Var = new l58(4, true);
+        l58Var.c = i;
+        l58Var.e = str;
+        return l58Var;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this == naVar) {
+            return true;
         }
+        if (l58.class != naVar.getClass()) {
+            return false;
+        }
+        l58 l58Var = (l58) naVar;
+        return this.c == l58Var.c && this.d == l58Var.d && this.h == l58Var.h && this.i == l58Var.i && Objects.equals(this.e, l58Var.e) && Objects.equals(this.f, l58Var.f) && this.g == l58Var.g;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), TLObject.FLAG_30));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || l58.class != obj.getClass()) {
+            return false;
+        }
+        l58 l58Var = (l58) obj;
+        if (this.c != l58Var.c || this.h != l58Var.h) {
+            return false;
+        }
+        if (this.a != 8) {
+            if (this.d != l58Var.d || !Objects.equals(this.e, l58Var.e)) {
+                return false;
+            }
+            if (this.a != 6 && !Objects.equals(this.f, l58Var.f)) {
+                return false;
+            }
+        }
+        return this.g == l58Var.g;
     }
 }

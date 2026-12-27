@@ -1,97 +1,253 @@
 // default package
 
+import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
-import java.util.ArrayList;
+import android.os.BatteryManager;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.CallReceiver;
+import org.telegram.messenger.KeepAliveJob;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.support.JobIntentService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class xt3 {
-    public static boolean d;
-    public static int e;
-    public static final String[] a = {"hue", "chroma", "light", "haloW", "haloS", "lift", "rimW", "rimB", "speed", "spread", "buttonLean", "iconTint"};
-    public static final float[] b = {150.0f, 0.26f, 0.82f, 1.0f, 1.1f, 0.6f, 1.0f, 1.15f, 1.0f, 40.0f, 0.0f, 0.25f};
-    public static int c = 1;
-    public static final float[] f = new float[12];
-    public static final ArrayList g = new ArrayList();
+public final /* synthetic */ class xt3 implements Runnable {
+    public final /* synthetic */ byte a;
 
-    public static int a(float f2, float f3, float f4) {
-        float f5 = ((f4 % 360.0f) + 360.0f) % 360.0f;
-        float f6 = (f5 < 70.0f || f5 > 135.0f) ? 0.0f : f5 < 85.0f ? (f5 - 70.0f) / 15.0f : f5 > 120.0f ? (135.0f - f5) / 15.0f : 1.0f;
-        return f6 <= 0.0f ? g(f2, f3, f4) : g(f2 - (0.04f * f6), bxb.B(f6, 0.4f, 1.0f, f3), (f6 * 12.0f) + f4);
+    public /* synthetic */ xt3(byte b) {
+        this.a = b;
     }
 
-    public static int b(double d2) {
-        double max = Math.max(0.0d, Math.min(1.0d, d2));
-        return (int) Math.round((max <= 0.0031308d ? max * 12.92d : (Math.pow(max, 0.4166666666666667d) * 1.055d) - 0.055d) * 255.0d);
-    }
-
-    public static float c(int i) {
-        f();
-        return f[i];
-    }
-
-    public static float d(float f2) {
-        float f3 = ((f2 % 360.0f) + 360.0f) % 360.0f;
-        return f2 - (((f3 < 145.0f || f3 > 205.0f) ? 0.0f : f3 < 160.0f ? (f3 - 145.0f) / 15.0f : f3 > 190.0f ? (205.0f - f3) / 15.0f : 1.0f) * 14.0f);
-    }
-
-    public static double e(double d2) {
-        return d2 <= 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
-    }
-
-    public static void f() {
-        if (d) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x01c9  */
+    /* JADX WARN: Removed duplicated region for block: B:143:0x01ce  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Object[] objArr = 0;
+        switch (this.a) {
+            case 0:
+                DictationLid.c();
+                return;
+            case 1:
+                return;
+            case 2:
+                EglBase10Impl.EglConnection.lambda$new$1();
+                return;
+            case 3:
+                EglBase14Impl.EglConnection.lambda$new$1();
+                return;
+            case 4:
+                e38.e().k(e38.r4, new Object[0]);
+                return;
+            case 5:
+                pxa.z1 = !pxa.z1;
+                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", pxa.z1);
+                an.d0(LaunchActivity.N1.B0.getRootView(), new wo0((byte) 12));
+                return;
+            case 6:
+                String str = "Dark Blue";
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                String str2 = "Blue";
+                String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                if (ord.Q0(string) == null || ord.Q0(string).o()) {
+                    string = "Blue";
+                }
+                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                if (ord.Q0(string2) == null || !ord.Q0(string2).o()) {
+                    string2 = "Dark Blue";
+                }
+                nrd nrdVar = ord.I;
+                if (!string.equals(string2)) {
+                    str = string2;
+                } else if (nrdVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    str = string2;
+                    an.i3(new ut4(ord.I.o() ? ord.Q0(str) : ord.Q0(str2), objArr == true ? 1 : 0), 200L);
+                    return;
+                }
+                str2 = string;
+                an.i3(new ut4(ord.I.o() ? ord.Q0(str) : ord.Q0(str2), objArr == true ? 1 : 0), 200L);
+                return;
+            case 7:
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    ti0 ti0Var = new ti0();
+                    ti0Var.a = true;
+                    R.showAsSheet(new PremiumPreviewFragment(0, "gifts"), ti0Var);
+                    return;
+                }
+                return;
+            case 8:
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    q51 I = x51.b0(T).I(R.raw.contact_check, qo6.M0(2131742635, null), qo6.M0(2131742633, null));
+                    I.j = 5000;
+                    I.j();
+                    return;
+                }
+                return;
+            case 9:
+                CopyOnWriteArrayList copyOnWriteArrayList = hf5.j;
+                Iterator it = copyOnWriteArrayList.iterator();
+                while (it.hasNext()) {
+                    WeakReference weakReference = (WeakReference) it.next();
+                    Runnable runnable = (Runnable) weakReference.get();
+                    if (runnable == null) {
+                        copyOnWriteArrayList.remove(weakReference);
+                    } else {
+                        runnable.run();
+                    }
+                }
+                return;
+            case 10:
+                pl5 pl5Var = pl5.r5;
+                if (pl5Var != null) {
+                    pl5Var.show();
+                    return;
+                }
+                return;
+            case 11:
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(false, true, false);
+                    return;
+                }
+                return;
+            case 12:
+                e38.e().k(e38.G2, new Object[0]);
+                return;
+            case 13:
+                if (VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute()) {
+                    return;
+                }
+                VoIPService.getSharedInstance().setMicMute(false, true, false);
+                return;
+            case 14:
+                gn5.f();
+                return;
+            case 15:
+                return;
+            case 16:
+                KeepAliveJob.a();
+                return;
+            case 17:
+                if (KeepAliveJob.b || KeepAliveJob.a != null) {
+                    return;
+                }
+                try {
+                    if (a41.a) {
+                        mk4.b("starting keep-alive job");
+                    }
+                    synchronized (KeepAliveJob.c) {
+                        KeepAliveJob.b = true;
+                    }
+                    JobIntentService.enqueueWork(a.b, KeepAliveJob.class, 1000, new Intent());
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 18:
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
+                return;
+            case 19:
+                String str3 = LaunchActivity.I1;
+                a.I = false;
+                a.K = System.currentTimeMillis();
+                return;
+            case 20:
+                return;
+            case 21:
+                int i = -1;
+                try {
+                    BatteryManager batteryManager = (BatteryManager) a.b.getSystemService("batterymanager");
+                    if (batteryManager != null) {
+                        i = batteryManager.getIntProperty(4);
+                    }
+                } catch (Throwable th) {
+                    mk4.g(th, true);
+                }
+                il6.l = SystemClock.elapsedRealtime();
+                il6.m = false;
+                if (i < 0 || i > 100) {
+                    return;
+                }
+                il6.l = SystemClock.elapsedRealtime();
+                if (il6.k != i) {
+                    il6.k = i;
+                    an.h3(new xt3((byte) 22));
+                    return;
+                }
+                return;
+            case 22:
+                il6.d(false);
+                return;
+            case 23:
+                e38.e().k(e38.G4, new Object[0]);
+                return;
+            case 24:
+                e38.e().k(e38.N4, new Object[0]);
+                return;
+            case 25:
+                int i2 = LocationSharingService.d;
+                for (int i3 = 0; i3 < 4; i3++) {
+                    lq6.f(i3).t();
+                }
+                return;
+            case 26:
+                return;
+            case 27:
+                CallReceiver.a();
+                return;
+            case 28:
+                CallReceiver.a();
+                return;
+            default:
+                Looper myLooper2 = Looper.myLooper();
+                if (myLooper2 != null) {
+                    myLooper2.quit();
+                    return;
+                }
+                return;
         }
-        d = true;
-        SharedPreferences g1 = cq7.g1();
-        e = g1.getInt("dict_glow_day2_preset", 0);
-        g1.getBoolean("dict_glow_day2_contrast", true);
-        c = g1.getInt("dict_glow_day2_rimMode", 1);
-        for (int i = 0; i < 12; i++) {
-            f[i] = g1.getFloat("dict_glow_day2_" + a[i], b[i]);
-        }
     }
 
-    public static int g(float f2, float f3, float f4) {
-        double radians = Math.toRadians(((f4 % 360.0f) + 360.0f) % 360.0f);
-        double d2 = f3;
-        for (int i = 0; i < 24; i++) {
-            double cos = Math.cos(radians) * d2;
-            double sin = Math.sin(radians) * d2;
-            double d3 = f2;
-            double d4 = (0.2158037573d * sin) + (0.3963377774d * cos) + d3;
-            double d5 = (d3 - (0.1055613458d * cos)) - (0.0638541728d * sin);
-            double d6 = (d3 - (cos * 0.0894841775d)) - (sin * 1.291485548d);
-            double d7 = d4 * d4 * d4;
-            double d8 = d5 * d5 * d5;
-            double d9 = d6 * d6 * d6;
-            double d10 = (0.2309699292d * d9) + ((4.0767416621d * d7) - (3.3077115913d * d8));
-            double d11 = ((2.6097574011d * d8) + ((-1.2684380046d) * d7)) - (0.3413193965d * d9);
-            double d12 = (d9 * 1.707614701d) + ((d7 * (-0.0041960863d)) - (d8 * 0.7034186147d));
-            if (d10 >= -0.001d && d10 <= 1.001d && d11 >= -0.001d && d11 <= 1.001d && d12 >= -0.001d && d12 <= 1.001d) {
-                return Color.rgb(b(d10), b(d11), b(d12));
-            }
-            d2 *= 0.9d;
-        }
-        int b2 = b(f2 * f2 * f2);
-        return Color.rgb(b2, b2, b2);
+    public /* synthetic */ xt3(View view, qj6 qj6Var, ClickableSpan clickableSpan, byte b) {
+        this.a = b;
     }
 
-    public static float h(int i) {
-        float[] i2 = i(i);
-        float degrees = (float) Math.toDegrees(Math.atan2(i2[2], i2[1]));
-        return degrees < 0.0f ? degrees + 360.0f : degrees;
+    public /* synthetic */ xt3(Object obj, byte b) {
+        this.a = b;
     }
 
-    public static float[] i(int i) {
-        double e2 = e(Color.red(i) / 255.0d);
-        double e3 = e(Color.green(i) / 255.0d);
-        double e4 = e(Color.blue(i) / 255.0d);
-        double cbrt = Math.cbrt((0.0514459929d * e4) + (0.5363325363d * e3) + (0.4122214708d * e2));
-        double cbrt2 = Math.cbrt((0.1073969566d * e4) + (0.6806995451d * e3) + (0.2119034982d * e2));
-        double cbrt3 = Math.cbrt((e4 * 0.6299787005d) + (e3 * 0.2817188376d) + (e2 * 0.0883024619d));
-        return new float[]{(float) (((0.793617785d * cbrt2) + (0.2104542553d * cbrt)) - (0.0040720468d * cbrt3)), (float) ((0.4505937099d * cbrt3) + ((1.9779984951d * cbrt) - (2.428592205d * cbrt2))), (float) (((cbrt2 * 0.7827717662d) + (cbrt * 0.0259040371d)) - (cbrt3 * 0.808675766d))};
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

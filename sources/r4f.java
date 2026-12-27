@@ -1,91 +1,74 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class r4f {
-    public static void a(ArrayList arrayList) {
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            wu2 wu2Var = (wu2) obj;
-            ua3 ua3Var = new ua3(wu2Var);
-            for (eh9 eh9Var : wu2Var.b) {
-                boolean z = wu2Var.e;
-                va3 va3Var = new va3(eh9Var, z);
-                if (!hashMap.containsKey(va3Var)) {
-                    hashMap.put(va3Var, new HashSet());
-                }
-                Set set = (Set) hashMap.get(va3Var);
-                if (!set.isEmpty() && !z) {
-                    throw new IllegalArgumentException("Multiple components provide " + eh9Var + ".");
-                }
-                set.add(ua3Var);
-            }
+public final class r4f extends TLObject {
+    public static final /* synthetic */ int i = 0;
+    public String a;
+    public TLRPC.InputWebFileLocation b;
+    public ArrayList c;
+    public int d;
+    public String e;
+    public boolean f;
+
+    public static r4f a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
+        r4f r4fVar = new r4f();
+        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
+        r4fVar.b = tL_inputWebFileGeoPointLocation;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
+        tL_inputWebFileGeoPointLocation.access_hash = j;
+        tL_inputGeoPoint.lat = d;
+        tL_inputGeoPoint._long = d2;
+        tL_inputWebFileGeoPointLocation.w = i2;
+        tL_inputWebFileGeoPointLocation.h = i3;
+        tL_inputWebFileGeoPointLocation.zoom = i4;
+        tL_inputWebFileGeoPointLocation.scale = i5;
+        r4fVar.e = "image/png";
+        r4fVar.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
+        r4fVar.c = new ArrayList();
+        return r4fVar;
+    }
+
+    public static r4f b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
+        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
+    }
+
+    public static r4f c(TLRPC.WebDocument webDocument) {
+        if (webDocument instanceof TLRPC.TL_webDocument) {
+            r4f r4fVar = new r4f();
+            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
+            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
+            r4fVar.b = tL_inputWebFileLocation;
+            String str = webDocument.url;
+            r4fVar.a = str;
+            tL_inputWebFileLocation.url = str;
+            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
+            r4fVar.d = tL_webDocument.size;
+            r4fVar.e = tL_webDocument.mime_type;
+            r4fVar.c = tL_webDocument.attributes;
+            return r4fVar;
         }
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            for (ua3 ua3Var2 : (Set) it.next()) {
-                for (dl3 dl3Var : ua3Var2.a.c) {
-                    if (dl3Var.c == 0) {
-                        Set<ua3> set2 = (Set) hashMap.get(new va3(dl3Var.a, dl3Var.b == 2));
-                        if (set2 != null) {
-                            for (ua3 ua3Var3 : set2) {
-                                ua3Var2.b.add(ua3Var3);
-                                ua3Var3.c.add(ua3Var2);
-                            }
-                        }
-                    }
-                }
-            }
+        if (!(webDocument instanceof TLRPC.TL_webDocumentNoProxy)) {
+            return null;
         }
-        HashSet hashSet = new HashSet();
-        Iterator it2 = hashMap.values().iterator();
-        while (it2.hasNext()) {
-            hashSet.addAll((Set) it2.next());
-        }
-        HashSet hashSet2 = new HashSet();
-        Iterator it3 = hashSet.iterator();
-        while (it3.hasNext()) {
-            ua3 ua3Var4 = (ua3) it3.next();
-            if (ua3Var4.c.isEmpty()) {
-                hashSet2.add(ua3Var4);
-            }
-        }
-        while (!hashSet2.isEmpty()) {
-            ua3 ua3Var5 = (ua3) hashSet2.iterator().next();
-            hashSet2.remove(ua3Var5);
-            i++;
-            Iterator it4 = ua3Var5.b.iterator();
-            while (it4.hasNext()) {
-                ua3 ua3Var6 = (ua3) it4.next();
-                ua3Var6.c.remove(ua3Var5);
-                if (ua3Var6.c.isEmpty()) {
-                    hashSet2.add(ua3Var6);
-                }
-            }
-        }
-        if (i == arrayList.size()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        Iterator it5 = hashSet.iterator();
-        while (it5.hasNext()) {
-            ua3 ua3Var7 = (ua3) it5.next();
-            if (!ua3Var7.c.isEmpty() && !ua3Var7.b.isEmpty()) {
-                arrayList2.add(ua3Var7.a);
-            }
-        }
-        throw new el3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
+        r4f r4fVar2 = new r4f();
+        TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
+        TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
+        r4fVar2.b = tL_inputWebFileLocation2;
+        String str2 = webDocument.url;
+        r4fVar2.a = str2;
+        tL_inputWebFileLocation2.url = str2;
+        tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
+        r4fVar2.d = tL_webDocumentNoProxy.size;
+        r4fVar2.e = tL_webDocumentNoProxy.mime_type;
+        r4fVar2.c = tL_webDocumentNoProxy.attributes;
+        r4fVar2.f = true;
+        return r4fVar2;
     }
 }

@@ -1,26 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public enum wx5 {
-    c(-15431455, "BLUE"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(-15497247, "BLUE_ALT"),
-    d(-13276952, "BLUE_DEEP"),
-    e(-15431455, "BLUE_LIGHT"),
-    f(-1996271, "ORANGE"),
-    h(-1940716, "ORANGE_DEEP"),
-    n(-14175180, "GREEN"),
-    r(-2148011, "RED"),
-    s(-14836538, "CYAN"),
-    w(-6335009, "PURPLE"),
-    x(-9534569, "GRAY");
-
-    public final int a;
-    public final int b;
-
-    wx5(int i, String str) {
-        this.a = r2;
-        this.b = i;
-    }
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public interface wx5 {
+    boolean d(int i, int i2, int i3, int i4, int i5);
 }

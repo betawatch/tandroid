@@ -1,73 +1,44 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fs1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ yg0 c;
-    public final /* synthetic */ vx1 d;
-    public final /* synthetic */ q4b e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ kx1 h;
-    public final /* synthetic */ wx1 n;
+public final class fs1 implements r90 {
+    public final /* synthetic */ rx1 a;
 
-    public fs1(wx1 wx1Var, boolean z, boolean z2, yg0 yg0Var, vx1 vx1Var, q4b q4bVar, boolean z3, kx1 kx1Var) {
-        this.n = wx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = yg0Var;
-        this.d = vx1Var;
-        this.e = q4bVar;
-        this.f = z3;
-        this.h = kx1Var;
+    public fs1(rx1 rx1Var) {
+        this.a = rx1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        wx1 wx1Var = this.n;
-        wx1Var.a3[1] = null;
-        wx1Var.U2[1].setTranslationY(0.0f);
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        AnimatorSet[] animatorSetArr = this.n.a3;
-        if (animator.equals(animatorSetArr[1])) {
-            yg0 yg0Var = this.c;
-            boolean z = this.b;
-            boolean z2 = this.a;
-            if (!z2 && !z && yg0Var == null) {
-                animatorSetArr[1] = null;
-                return;
-            }
-            animatorSetArr[1] = new AnimatorSet();
-            animatorSetArr[1].setInterpolator(k93.h);
-            animatorSetArr[1].setDuration(360L);
-            ArrayList arrayList = new ArrayList();
-            if (z2) {
-                arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<vx1, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<q4b, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            if (this.f) {
-                arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<kx1, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            if (yg0Var != null) {
-                arrayList.add(ObjectAnimator.ofFloat(yg0Var, (Property<yg0, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            animatorSetArr[1].addListener(new p01(this, (byte) 9));
-            animatorSetArr[1].playTogether(arrayList);
-            animatorSetArr[1].start();
+    @Override // r90
+    public final void dismiss() {
+        o8 o8Var = this.a.p9;
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
+    }
+
+    @Override // r90
+    public final void o(int i, int i2) {
+        rx1 rx1Var = this.a;
+        rx1Var.getMessagesController().c5(i, rx1Var.q6);
+        if (rx1Var.z8 == null && rx1Var.y8 == null) {
+            return;
+        }
+        rx1Var.o6();
+        UndoView undoView = rx1Var.R3;
+        if (undoView == null) {
+            return;
+        }
+        long j = rx1Var.q6;
+        TLRPC.User user = rx1Var.f;
+        TLRPC.UserFull userFull = rx1Var.z8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : rx1Var.y8.ttl_period), null, null);
+    }
+
+    @Override // r90
+    public final void r() {
     }
 }

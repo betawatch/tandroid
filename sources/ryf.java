@@ -1,15 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ryf {
-    public final String a;
-    public long b;
-    public int c;
-    public long d;
-    public long e;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-    public ryf(String str) {
-        this.a = str;
+/* loaded from: classes.dex */
+public abstract class ryf {
+    public static final tzf a = new tzf();
+    public static final uzf b = new uzf();
+
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) qbg.l(j, obj);
+        if (list instanceof myf) {
+            unmodifiableList = ((myf) list).j();
+        } else if (tzf.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        qbg.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(uuf uufVar, uuf uufVar2, long j);
 }

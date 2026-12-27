@@ -1,30 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class scc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ adc b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public /* synthetic */ scc(adc adcVar, byte b) {
-        this.a = b;
-        this.b = adcVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class scc extends x9c {
+    public int id;
+    public long random_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateMessageID";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        adc adcVar = this.b;
-        switch (b) {
-            case 0:
-                adcVar.b(false);
-                break;
-            case 1:
-                adcVar.c();
-                break;
-            default:
-                adcVar.b(false);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1318109142);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

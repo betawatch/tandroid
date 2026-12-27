@@ -1,32 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class qra {
-    public final wra a;
-    public final tt b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-    public qra(wra wraVar, tt ttVar) {
-        this.a = wraVar;
-        this.b = ttVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class qra implements View.OnClickListener {
+    public final /* synthetic */ a22 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ tra c;
+
+    public qra(tra traVar, a22 a22Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = traVar;
+        this.a = a22Var;
+        this.b = tL_authorization;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qra)) {
-            return false;
-        }
-        qra qraVar = (qra) obj;
-        return this.a.equals(qraVar.a) && this.b.equals(qraVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (jc4.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + jc4.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.A0();
     }
 }

@@ -1,13 +1,23 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface jx7 extends AutoCloseable {
-    void g(at7 at7Var);
+public final class jx7 extends x63 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jx7(x63 x63Var) {
+        super((byte) 0);
+        x63Var.getClass();
+        ((LinkedHashMap) this.a).putAll((LinkedHashMap) x63Var.a);
+    }
 
-    void h(int i, ByteBuffer byteBuffer, v31 v31Var);
+    @Override // x63
+    public final Object b(w63 w63Var) {
+        return ((LinkedHashMap) this.a).get(w63Var);
+    }
 
-    int k(gx4 gx4Var);
+    public jx7() {
+        this(v63.b);
+    }
 }

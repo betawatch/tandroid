@@ -1,27 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ki implements p58 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 
-    public /* synthetic */ ki(int[] iArr, byte b) {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ki implements ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+
+    public /* synthetic */ ki(Context context, byte b) {
         this.a = b;
-        this.b = iArr;
+        this.b = context;
     }
 
-    @Override // p58
-    public final String c(int i) {
+    @Override // ve
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        int[] iArr = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                int i2 = iArr[i];
-                return i2 == 0 ? uo6.M0(2131753803, null) : i2 < 10080 ? uo6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? uo6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? uo6.G(i2 / 44640, "Months", new Object[0]) : uo6.G(i2 / 525600, "Years", new Object[0]);
+                try {
+                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
+                    break;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
+            case 1:
+                g31.u(context, a41.g);
+                break;
+            case 2:
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
             default:
-                int i3 = iArr[i];
-                return i3 == 0 ? uo6.M0(2131747941, null) : i3 < 60 ? uo6.G(i3, "Minutes", new Object[0]) : i3 < 1440 ? uo6.G(i3 / 60, "Hours", new Object[0]) : i3 < 10080 ? uo6.G(i3 / 1440, "Days", new Object[0]) : i3 < 44640 ? uo6.G(i3 / 10080, "Weeks", new Object[0]) : i3 < 525600 ? uo6.G(i3 / 44640, "Months", new Object[0]) : uo6.G(i3 / 525600, "Years", new Object[0]);
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    break;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
     }
 }

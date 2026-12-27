@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class o6e implements k68 {
-    public static final o6e a = new o6e();
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o6e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vh7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ String d;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+    public /* synthetic */ o6e(vh7 vh7Var, long j, String str, byte b) {
+        this.a = b;
+        this.b = vh7Var;
+        this.c = j;
+        this.d = str;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        long j = this.c;
+        vh7 vh7Var = this.b;
+        switch (b) {
+            case 0:
+                e38 f = e38.f(vh7Var.K1);
+                Long valueOf = Long.valueOf(j);
+                Boolean bool = Boolean.TRUE;
+                f.k(e38.C1, vh7Var, valueOf, str, bool, bool);
+                break;
+            default:
+                v6e.h(vh7Var, j, str);
+                break;
         }
-        throw null;
     }
 }

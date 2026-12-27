@@ -1,46 +1,29 @@
 // default package
 
-import java.util.Calendar;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class op0 implements p58 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Calendar c;
-    public final /* synthetic */ int d;
+public final /* synthetic */ class op0 implements ve, s78, ba5 {
+    public final /* synthetic */ d01 a;
 
-    public /* synthetic */ op0(long j, Calendar calendar, int i, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = calendar;
-        this.d = i;
+    public /* synthetic */ op0(d01 d01Var) {
+        this.a = d01Var;
     }
 
-    @Override // p58
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.d;
-        Calendar calendar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                if (i == 0) {
-                    return uo6.M0(2131748170, "MessageScheduleToday");
-                }
-                long j2 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j2);
-                return calendar.get(1) == i2 ? uo6.D0().v0().format(j2) : uo6.D0().x0().format(j2);
-            default:
-                if (i == 0) {
-                    return uo6.M0(2131748170, null);
-                }
-                long j3 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j3);
-                if (calendar.get(1) != i2) {
-                    return uo6.D0().x0().format(j3);
-                }
-                return uo6.D0().z0().format(j3) + " " + uo6.D0().v0().format(j3);
-        }
+    @Override // s78
+    public final w9f D1(View view, w9f w9fVar) {
+        return this.a.V(w9fVar);
+    }
+
+    @Override // ba5
+    public final int c() {
+        return ord.u0(ord.b5, this.a.K0);
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        this.a.dismiss();
+        b85.c1(false, null);
     }
 }

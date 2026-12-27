@@ -1,324 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ae7 extends Dialog {
-    public final zd7 H;
-    public final /* synthetic */ be7 I;
-    public final int a;
-    public final int b;
-    public final Drawable c;
-    public final TextView d;
-    public final TextView e;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final q99 h;
-    public final xd7 n;
-    public TLRPC.TL_chatInviteImporter r;
-    public ValueAnimator s;
-    public yg0 w;
-    public BitmapDrawable x;
-    public float y;
+public final /* synthetic */ class ae7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ae7(be7 be7Var, Activity activity, un9 un9Var, z6c z6cVar, boolean z) {
-        super(activity, R.style.TransparentDialog2);
-        this.I = be7Var;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.popup_fixed_alert2).mutate();
-        this.c = mutate;
-        TextView textView = new TextView(getContext());
-        this.d = textView;
-        TextView textView2 = new TextView(getContext());
-        this.e = textView2;
-        zd7 zd7Var = new zd7(this, getContext());
-        this.H = zd7Var;
-        final byte b = 1;
-        setCancelable(true);
-        zd7Var.setVisibility(4);
-        int i = d7c.A8;
-        e eVar = be7Var.g;
-        d7c.u0(i, eVar.getResourceProvider());
-        f8c.x(zd7Var, mutate, i, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-        mutate.setCallback(zd7Var);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        this.a = rect.top;
-        this.b = rect.left;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, z6cVar);
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        f8c.h(i, eVar.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
-        zd7Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout);
-        xd7 xd7Var = new xd7(getContext());
-        this.n = xd7Var;
-        q99 q99Var = new q99(activity, eVar.getActionBar(), un9Var, xd7Var);
-        this.h = q99Var;
-        q99Var.setCreateThumbFromParent(true);
-        zd7Var.addView(q99Var);
-        xd7Var.setProfileGalleryView(q99Var);
-        zd7Var.addView(xd7Var);
-        textView.setMaxLines(1);
-        f8c.X(textView, d7c.A6, eVar.getResourceProvider());
-        textView.setTextSize(16.0f);
-        textView.setTypeface(cn.o());
-        zd7Var.addView(textView);
-        f8c.X(textView2, d7c.s6, eVar.getResourceProvider());
-        textView2.setTextSize(14.0f);
-        zd7Var.addView(textView2);
-        c8 c8Var = new c8(0, z6cVar, activity, true, false);
-        int i2 = d7c.y8;
-        int i3 = d7c.z8;
-        c8Var.c(i2, i3);
-        int i4 = d7c.C5;
-        c8Var.i(1.0f, i4);
-        c8Var.k(uo6.M0(z ? 2131754371 : 2131754366, null), R.drawable.msg_requests, null);
-        final byte b2 = 0;
-        c8Var.setOnClickListener(new View.OnClickListener(this) { // from class: wd7
-            public final /* synthetic */ ae7 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                ae7 ae7Var = this.b;
-                switch (b3) {
-                    case 0:
-                        be7 be7Var2 = ae7Var.I;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = ae7Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            be7Var2.d(tL_chatInviteImporter, true);
-                        }
-                        be7Var2.s.e(false);
-                        be7Var2.r = null;
-                        break;
-                    case 1:
-                        ae7Var.d();
-                        break;
-                    default:
-                        be7 be7Var3 = ae7Var.I;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = ae7Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            be7Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        be7Var3.s.e(false);
-                        be7Var3.r = null;
-                        break;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-        c8 c8Var2 = new c8(0, z6cVar, activity, false, false);
-        c8Var2.c(i2, i3);
-        c8Var2.i(1.0f, i4);
-        c8Var2.k(uo6.M0(2131745157, null), R.drawable.msg_msgbubble3, null);
-        c8Var2.setOnClickListener(new View.OnClickListener(this) { // from class: wd7
-            public final /* synthetic */ ae7 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                ae7 ae7Var = this.b;
-                switch (b3) {
-                    case 0:
-                        be7 be7Var2 = ae7Var.I;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = ae7Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            be7Var2.d(tL_chatInviteImporter, true);
-                        }
-                        be7Var2.s.e(false);
-                        be7Var2.r = null;
-                        break;
-                    case 1:
-                        ae7Var.d();
-                        break;
-                    default:
-                        be7 be7Var3 = ae7Var.I;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = ae7Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            be7Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        be7Var3.s.e(false);
-                        be7Var3.r = null;
-                        break;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var2);
-        c8 c8Var3 = new c8(0, z6cVar, activity, false, true);
-        c8Var3.c(d7c.k7, d7c.j7);
-        c8Var3.i(1.0f, i4);
-        c8Var3.k(uo6.M0(2131751291, null), R.drawable.msg_remove, null);
-        final byte b3 = 2;
-        c8Var3.setOnClickListener(new View.OnClickListener(this) { // from class: wd7
-            public final /* synthetic */ ae7 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                ae7 ae7Var = this.b;
-                switch (b32) {
-                    case 0:
-                        be7 be7Var2 = ae7Var.I;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = ae7Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            be7Var2.d(tL_chatInviteImporter, true);
-                        }
-                        be7Var2.s.e(false);
-                        be7Var2.r = null;
-                        break;
-                    case 1:
-                        ae7Var.d();
-                        break;
-                    default:
-                        be7 be7Var3 = ae7Var.I;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = ae7Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            be7Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        be7Var3.s.e(false);
-                        be7Var3.r = null;
-                        break;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var3);
+    public /* synthetic */ ae7(ie7 ie7Var, boolean z, zd7 zd7Var, String str, boolean z2) {
+        this.d = ie7Var;
+        this.b = z;
+        this.e = zd7Var;
+        this.f = str;
+        this.c = z2;
     }
 
-    public final int c() {
-        int measuredHeight = this.d.getMeasuredHeight() + cn.M(12.0f) + this.h.getMeasuredHeight();
-        TextView textView = this.e;
-        if (textView.getVisibility() != 8) {
-            measuredHeight += textView.getMeasuredHeight() + cn.M(4.0f);
-        }
-        return this.f.getMeasuredHeight() + cn.M(12.0f) + measuredHeight;
-    }
-
-    public final /* synthetic */ void d() {
-        be7 be7Var = this.I;
-        e eVar = be7Var.g;
-        if (this.r != null) {
-            be7Var.b = true;
-            super.dismiss();
-            eVar.dismissCurrentDialog();
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", this.r.user_id);
-            eVar.presentFragment(new wx1(bundle));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                ie7 ie7Var = (ie7) obj3;
+                ie7Var.getClass();
+                an.h3(new g47(ie7Var, this.b, (zd7) obj2, (String) obj, tL_error, tLObject, this.c));
+                break;
+            default:
+                geb gebVar = (geb) obj3;
+                gebVar.getClass();
+                an.h3(new g47(gebVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (xed) obj));
+                break;
         }
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        e(false);
-    }
-
-    public final void e(boolean z) {
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        int[] iArr = new int[2];
-        this.w.getLocationOnScreen(iArr);
-        float f = 1.0f;
-        q99 q99Var = this.h;
-        float width = (this.w.getWidth() * 1.0f) / q99Var.getMeasuredWidth();
-        float width2 = (this.w.getWidth() / 2.0f) / width;
-        byte b = 0;
-        float f2 = 1.0f - width;
-        float left = iArr[0] - (q99Var.getLeft() + ((int) ((q99Var.getMeasuredWidth() * f2) / 2.0f)));
-        float top = iArr[1] - (q99Var.getTop() + ((int) ((c() * f2) / 2.0f)));
-        int i = (-this.f.getTop()) / 2;
-        float f3 = 0.0f;
-        if (!z) {
-            f3 = 1.0f;
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new vd7(this, width, left, top, width2, i, (byte) 0));
-        this.s.addListener(new yd7(this, z, width, b));
-        this.s.setDuration(220L);
-        this.s.setInterpolator(k93.f);
-        this.s.start();
-    }
-
-    public final void f() {
-        BitmapDrawable bitmapDrawable = this.x;
-        int alpha = bitmapDrawable != null ? bitmapDrawable.getAlpha() : v28.d4;
-        Resources resources = getContext().getResources();
-        zd7 zd7Var = this.H;
-        int measuredWidth = (int) (zd7Var.getMeasuredWidth() / 6.0f);
-        int measuredHeight = (int) (zd7Var.getMeasuredHeight() / 6.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.scale(0.16666667f, 0.16666667f);
-        canvas.save();
-        e eVar = this.I.g;
-        ((LaunchActivity) eVar.getParentActivity()).O().getView().draw(canvas);
-        canvas.drawColor(mr2.p(-16777216, 76));
-        Dialog visibleDialog = eVar.getVisibleDialog();
-        if (visibleDialog != null) {
-            visibleDialog.getWindow().getDecorView().draw(canvas);
-        }
-        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / v28.J2));
-        BitmapDrawable bitmapDrawable2 = new BitmapDrawable(resources, createBitmap);
-        this.x = bitmapDrawable2;
-        bitmapDrawable2.setAlpha(alpha);
-        getWindow().setBackgroundDrawable(this.x);
-    }
-
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        getWindow().setWindowAnimations(R.style.DialogNoAnimation);
-        setContentView(this.H, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.gravity = 51;
-        attributes.flags = i | (-2147417856);
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        getWindow().setAttributes(attributes);
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        super.show();
-        cn.h3(new r17(this, (byte) 5), 80L);
+    public /* synthetic */ ae7(geb gebVar, boolean z, TLRPC.Document document, boolean z2, xed xedVar) {
+        this.d = gebVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = xedVar;
     }
 }

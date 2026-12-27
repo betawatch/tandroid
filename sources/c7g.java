@@ -1,209 +1,62 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class c7g extends o4g implements RandomAccess, e6g, s7g {
-    public static final c7g d = new c7g(new long[0], 0, false);
-    public long[] b;
-    public int c;
+public abstract class c7g {
+    public static final Class a;
+    public static final fag b;
+    public static final fag c;
+    public static final fag d;
 
-    public c7g(long[] jArr, int i, boolean z) {
-        super(z);
-        this.b = jArr;
-        this.c = i;
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new fag();
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        long longValue = ((Long) obj).longValue();
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            fv3.g(y50.h(i, this.c, "Index:", ", Size:"));
-            return;
+    public static void a(fag fagVar, uuf uufVar, uuf uufVar2) {
+        fagVar.getClass();
+        z9g z9gVar = uufVar.zzjp;
+        z9g z9gVar2 = uufVar2.zzjp;
+        if (!z9gVar2.equals(z9g.e)) {
+            int i = z9gVar.a + z9gVar2.a;
+            int[] copyOf = Arrays.copyOf(z9gVar.b, i);
+            System.arraycopy(z9gVar2.b, 0, copyOf, z9gVar.a, z9gVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(z9gVar.c, i);
+            System.arraycopy(z9gVar2.c, 0, copyOf2, z9gVar.a, z9gVar2.a);
+            z9gVar = new z9g(i, copyOf, copyOf2, true);
         }
-        int i3 = i + 1;
-        long[] jArr = this.b;
-        if (i2 < jArr.length) {
-            System.arraycopy(jArr, i, jArr, i3, i2 - i);
-        } else {
-            long[] jArr2 = new long[hd9.g(i2, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            System.arraycopy(this.b, i, jArr2, i3, this.c - i);
-            this.b = jArr2;
-        }
-        this.b[i] = longValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
+        uufVar.zzjp = z9gVar;
     }
 
-    @Override // o4g, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        c();
-        Charset charset = h6g.a;
-        collection.getClass();
-        if (!(collection instanceof c7g)) {
-            return super.addAll(collection);
+    public static fag b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        c7g c7gVar = (c7g) collection;
-        int i = c7gVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        long[] jArr = this.b;
-        if (i3 > jArr.length) {
-            jArr = Arrays.copyOf(jArr, i3);
-            this.b = jArr;
-        }
-        System.arraycopy(c7gVar.b, 0, jArr, this.c, c7gVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
-    @Override // o4g, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof c7g)) {
-            return super.equals(obj);
-        }
-        c7g c7gVar = (c7g) obj;
-        if (this.c != c7gVar.c) {
-            return false;
-        }
-        long[] jArr = c7gVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != jArr[i]) {
-                return false;
+        if (cls != null) {
+            try {
+                return (fag) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
             }
         }
-        return true;
-    }
-
-    public final void g(int i) {
-        if (i < 0 || i >= this.c) {
-            fv3.g(y50.h(i, this.c, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        g(i);
-        return Long.valueOf(this.b[i]);
-    }
-
-    @Override // o4g, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            long j = this.b[i2];
-            Charset charset = h6g.a;
-            i = (i * 31) + ((int) (j ^ (j >>> 32)));
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Long)) {
-            return -1;
-        }
-        long longValue = ((Long) obj).longValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == longValue) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    @Override // o4g, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        c();
-        g(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (r3 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Long.valueOf(j);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        c();
-        if (i2 < i) {
-            fv3.g("toIndex < fromIndex");
-            return;
-        }
-        long[] jArr = this.b;
-        System.arraycopy(jArr, i2, jArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        g(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        jArr[i] = longValue;
-        return Long.valueOf(j);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // g6g
-    public final /* bridge */ /* synthetic */ g6g zzg(int i) {
-        if (i >= this.c) {
-            return new c7g(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        qe8.d();
         return null;
     }
 
-    @Override // o4g, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        int i = this.c;
-        long[] jArr = this.b;
-        if (i == jArr.length) {
-            long[] jArr2 = new long[hd9.g(i, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            this.b = jArr2;
-            jArr = jArr2;
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
         }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        jArr[i2] = longValue;
         return true;
     }
 }

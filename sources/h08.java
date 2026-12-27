@@ -1,55 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class h08 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final float c;
-    public float d;
-    public final float e;
+public final /* synthetic */ class h08 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y08 b;
+    public final /* synthetic */ z08 c;
 
-    public h08(float f, float f2, int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new RectF();
-        paint.setColor(i);
-        this.c = f;
-        this.e = f2;
+    public /* synthetic */ h08(y08 y08Var, z08 z08Var, byte b) {
+        this.a = b;
+        this.b = y08Var;
+        this.c = z08Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float M = cn.M(4.0f) / this.e;
-        int q1 = d7c.q1(this.d, 318767104);
-        Paint paint = this.a;
-        paint.setShadowLayer(M, 0.0f, 0.0f, q1);
-        float f = this.d;
-        float f2 = this.c;
-        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z08 z08Var = this.c;
+        y08 y08Var = this.b;
+        switch (b) {
+            case 0:
+                y08Var.F0(z08Var.g);
+                break;
+            case 1:
+                y08Var.F0(z08Var.h);
+                break;
+            case 2:
+                y08Var.F0(z08Var.d);
+                break;
+            default:
+                y08Var.getClass();
+                if (!z08Var.j) {
+                    z08Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        t08 t08Var = y08Var.b[i].h;
+                        if (t08Var != null) {
+                            t08Var.j3.O(true);
+                        }
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

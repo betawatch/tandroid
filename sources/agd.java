@@ -1,73 +1,32 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class agd implements vwc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kgd b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class agd extends TLMethod {
+    public TLRPC.InputGroupCall call;
+    public int limit;
 
-    public /* synthetic */ agd(kgd kgdVar, byte b) {
-        this.a = b;
-        this.b = kgdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_phone.groupCall.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // vwc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        kgd kgdVar = this.b;
-        switch (b) {
-            case 0:
-                kgdVar.y0((TL_wallet.walletUserAddress) obj);
-                break;
-            case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction != null) {
-                    kgdVar.i0 = wallettransaction.fee;
-                    kgdVar.L0();
-                    break;
-                }
-                break;
-            case 2:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                kgdVar.r = false;
-                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    kgdVar.e = walletuseraddress;
-                    if (walletuseraddress != null) {
-                        kgdVar.h = walletuseraddress.address;
-                    }
-                    za zaVar = kgdVar.a;
-                    if (zaVar != null) {
-                        zaVar.j3.O(true);
-                    }
-                    kgdVar.K0();
-                    kgdVar.A0();
-                    tfd tfdVar = kgdVar.w;
-                    if (tfdVar != null) {
-                        tfdVar.a(kgdVar.h, kgdVar.f);
-                        break;
-                    }
-                } else {
-                    kgdVar.finishFragment();
-                    break;
-                }
-                break;
-            case 3:
-                kgdVar.k0 = (String) obj;
-                kgdVar.l0 = ((Boolean) obj2).booleanValue();
-                kgdVar.T.setText(kgdVar.k0);
-                kgdVar.T.setVisibility(TextUtils.isEmpty(kgdVar.k0) ? 8 : 0);
-                kgdVar.M0();
-                break;
-            default:
-                kgdVar.k0 = (String) obj;
-                kgdVar.l0 = ((Boolean) obj2).booleanValue();
-                kgdVar.T.setText(kgdVar.k0);
-                kgdVar.T.setVisibility(TextUtils.isEmpty(kgdVar.k0) ? 8 : 0);
-                kgdVar.M0();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.getGroupCall";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(68699611);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

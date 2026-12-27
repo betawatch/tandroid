@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class al implements crd {
-    private final grd a;
-    private final grd b;
-    private final grd c;
+public final class al implements rbf {
+    private final vbf a;
+    private final vbf b;
+    private final vbf c;
 
-    public al(grd grdVar, grd grdVar2, grd grdVar3, grd grdVar4) {
-        this.a = grdVar;
-        this.b = grdVar2;
-        this.c = grdVar3;
+    public al(vbf vbfVar, vbf vbfVar2, vbf vbfVar3, vbf vbfVar4) {
+        this.a = vbfVar;
+        this.b = vbfVar2;
+        this.c = vbfVar3;
     }
 
-    @Override // grd
+    @Override // vbf
     public final /* bridge */ /* synthetic */ Object a() {
-        return new aj((Context) this.a.a(), (bsd) this.b.a(), ((au) this.c).a(), new i());
+        return new aj((Context) this.a.a(), (qcf) this.b.a(), ((au) this.c).a(), new i());
     }
 }

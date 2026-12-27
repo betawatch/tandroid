@@ -1,47 +1,134 @@
 // default package
 
-import android.os.Build;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.os.SystemClock;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class tt {
-    public final String a;
-    public final tl b;
+public final class tt implements Application.ActivityLifecycleCallbacks {
+    public static tt f;
+    public int a;
+    public boolean b = true;
+    public long c = 0;
+    public final CopyOnWriteArrayList d = new CopyOnWriteArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public tt(String str, tl tlVar) {
-        String str2 = Build.MODEL;
-        String str3 = Build.VERSION.RELEASE;
-        str.getClass();
-        str2.getClass();
-        str3.getClass();
-        this.a = str;
-        this.b = tlVar;
+    public tt(a aVar) {
+        f = this;
+        aVar.registerActivityLifecycleCallbacks(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(Activity activity) {
+        int i = this.a + 1;
+        this.a = i;
+        if (i == 1) {
+            if (SystemClock.elapsedRealtime() - this.c < 200) {
+                this.b = false;
+            }
+            if (a41.a) {
+                mk4.b("switch to foreground");
+            }
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                try {
+                    ((ax4) it.next()).b();
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
+            }
         }
-        if (!(obj instanceof tt)) {
-            return false;
-        }
-        tt ttVar = (tt) obj;
-        if (!n46.a(this.a, ttVar.a)) {
-            return false;
-        }
-        String str = Build.MODEL;
-        if (!n46.a(str, str)) {
-            return false;
-        }
-        String str2 = Build.VERSION.RELEASE;
-        return n46.a(str2, str2) && this.b.equals(ttVar.b);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((hr6.b.hashCode() + yw2.k((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE)) * 31);
+    public final void b(Activity activity) {
+        int i = this.a - 1;
+        this.a = i;
+        if (i == 0) {
+            this.c = SystemClock.elapsedRealtime();
+            this.b = true;
+            if (a41.a) {
+                mk4.b("switch to background");
+            }
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                try {
+                    ((ax4) it.next()).a();
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
+            }
+        }
     }
 
-    public final String toString() {
-        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + hr6.b + ", androidAppInfo=" + this.b + ')';
+    public final void c(Activity activity) {
+        ArrayList arrayList = this.e;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Activity activity2 = (Activity) ((WeakReference) arrayList.get(size)).get();
+            if (activity2 == null || activity2 == activity) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        c(activity);
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        c(activity);
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        c(activity);
+        this.e.add(new WeakReference(activity));
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        boolean z = this.a == 0;
+        a(activity);
+        if (z) {
+            a.c(true);
+            long j = c4b.b0;
+            int max = j == 0 ? -1 : (int) Math.max(0L, (SystemClock.elapsedRealtime() - j) / 1000);
+            for (int i = 0; i < 4; i++) {
+                if (mfe.h(i).o()) {
+                    Utilities.d.b(new xr7((Object) c4b.n(i), max, (byte) 22));
+                }
+            }
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+        boolean z = this.a == 0;
+        b(activity);
+        if (z || this.a != 0) {
+            return;
+        }
+        c4b.b0 = SystemClock.elapsedRealtime();
+        for (int i = 0; i < 4; i++) {
+            if (mfe.h(i).o()) {
+                Utilities.d.b(new y3b(c4b.n(i), (byte) 9));
+            }
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

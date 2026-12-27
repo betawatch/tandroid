@@ -1,85 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getConnectedBots;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class w61 {
-    public static volatile w61[] g = new w61[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public TL_account.connectedBots c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+public final class w61 extends FrameLayout {
+    public int a;
+    public final Rect b;
+    public final go c;
+    public final /* synthetic */ a71 d;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w61(a71 a71Var, Context context) {
+        super(context);
+        this.d = a71Var;
+        this.a = -1;
+        this.b = new Rect();
+        this.c = new go(220L, this, d93.h);
     }
 
-    public w61(int i) {
-        this.a = i;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float width = getWidth() / 2.0f;
+        a71 a71Var = this.d;
+        float f = this.c.f(false, a71Var.n.getWidth()) / 2.0f;
+        int scaleX = (int) (width - (a71Var.n.getScaleX() * f));
+        int scaleY = (int) (((1.0f - a71Var.n.getScaleY()) * a71Var.n.getHeight()) + a71Var.n.getY());
+        int scaleX2 = (int) ((a71Var.n.getScaleX() * f) + width);
+        int y = (int) (a71Var.n.getY() + a71Var.n.getHeight());
+        Rect rect = this.b;
+        rect.set(scaleX, scaleY, scaleX2, y);
+        a71Var.r.setBounds(rect);
+        a71Var.r.draw(canvas);
+        return super.drawChild(canvas, view, j);
     }
 
-    public static w61 a(int i) {
-        w61 w61Var;
-        w61 w61Var2 = g[i];
-        if (w61Var2 != null) {
-            return w61Var2;
-        }
-        synchronized (h[i]) {
-            w61Var = g[i];
-            if (w61Var == null) {
-                w61[] w61VarArr = g;
-                w61 w61Var3 = new w61(i);
-                w61VarArr[i] = w61Var3;
-                w61Var = w61Var3;
-            }
-        }
-        return w61Var;
-    }
-
-    public final void b() {
-        this.f = false;
-        c(null);
-    }
-
-    public final void c(cxc cxcVar) {
-        boolean z;
-        if (cxcVar != null) {
-            this.d.add(cxcVar);
-        }
-        if (this.e) {
-            return;
-        }
-        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_account_getConnectedBots(), new ug(this, (byte) 8));
-        } else if (z) {
-            d();
-        }
-    }
-
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                v28.f(this.a).k(v28.h4, new Object[0]);
-                return;
-            } else {
-                if (arrayList.get(i) != null) {
-                    ((cxc) arrayList.get(i)).a(this.c);
-                }
-                i++;
-            }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a71 a71Var = this.d;
+        a71Var.n.measure(i, i2);
+        invalidate();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, an.M(36.0f) + a71Var.n.getMeasuredHeight()), TLObject.FLAG_30));
+        if (this.a < 0) {
+            this.a = getMeasuredHeight();
         }
     }
 }

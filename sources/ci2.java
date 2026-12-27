@@ -1,35 +1,39 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ci2 implements hz8 {
+public final /* synthetic */ class ci2 implements qhe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+    public final /* synthetic */ ti2 b;
 
-    public /* synthetic */ ci2(ViewGroup viewGroup, byte b) {
+    public /* synthetic */ ci2(ti2 ti2Var, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = ti2Var;
     }
 
-    @Override // hz8
-    public final void a(float f, float f2) {
+    @Override // qhe
+    public final void a(Object obj) {
         byte b = this.a;
-        ViewGroup viewGroup = this.b;
+        ti2 ti2Var = this.b;
         switch (b) {
             case 0:
-                di2 di2Var = (di2) viewGroup;
-                FrameLayout frameLayout = di2Var.c;
-                if (frameLayout != null) {
-                    frameLayout.setAlpha(1.0f - f2);
-                }
-                di2Var.f = f2;
-                di2Var.b();
+                ti2Var.X1 = (opc) obj;
+                ti2Var.W1 = true;
+                ti2Var.Q0(true);
+                ti2Var.V1 = false;
                 break;
             default:
-                ((e4b) viewGroup).invalidate();
+                uj1 uj1Var = (uj1) obj;
+                if (ti2Var.getContext() != null) {
+                    rx1 rx1Var = ti2Var.t1;
+                    kh6 kh6Var = new kh6(22, ti2Var.a, ti2Var.K0, ti2Var.getContext(), rx1Var);
+                    kh6Var.n1(uj1Var);
+                    kh6Var.m1(ti2Var.X1, true);
+                    kh6Var.o1(ti2Var.t1.a());
+                    kh6Var.K2 = new bi2(ti2Var, (byte) 2);
+                    kh6Var.show();
+                    break;
+                }
                 break;
         }
     }

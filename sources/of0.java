@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class of0 implements jf0 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+public final class of0 extends d86 {
+    public static final /* synthetic */ long n = cz.a.objectFieldOffset(of0.class.getDeclaredField("_disposer$volatile"));
+    private volatile /* synthetic */ Object _disposer$volatile;
+    public final td1 e;
+    public uv3 f;
+    public final /* synthetic */ qf0 h;
 
-    public of0(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    public of0(qf0 qf0Var, td1 td1Var) {
+        this.h = qf0Var;
+        this.e = td1Var;
     }
 
-    public final int a() {
-        int i = this.a;
-        if (i == 1935960438) {
-            return 2;
+    @Override // d86
+    public final void l(Throwable th) {
+        td1 td1Var = this.e;
+        if (th != null) {
+            dy2 E = td1Var.E(new ju2(th, false), null);
+            if (E != null) {
+                td1Var.e(E);
+                pf0 pf0Var = (pf0) cz.a.getObjectVolatile(this, n);
+                if (pf0Var != null) {
+                    pf0Var.b();
+                    return;
+                }
+                return;
+            }
+            return;
         }
-        if (i == 1935963489) {
-            return 1;
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = qf0.b;
+        qf0 qf0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(qf0Var) == 0) {
+            xj3[] xj3VarArr = qf0Var.a;
+            ArrayList arrayList = new ArrayList(xj3VarArr.length);
+            for (xj3 xj3Var : xj3VarArr) {
+                arrayList.add(xj3Var.getCompleted());
+            }
+            td1Var.resumeWith(arrayList);
         }
-        if (i == 1937012852) {
-            return 3;
-        }
-        b2e.g("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
-        return -1;
-    }
-
-    @Override // jf0
-    public final int getType() {
-        return 1752331379;
     }
 }

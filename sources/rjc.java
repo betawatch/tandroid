@@ -1,42 +1,27 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class rjc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zjc b;
-
-    public /* synthetic */ rjc(zjc zjcVar, byte b) {
-        this.a = b;
-        this.b = zjcVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class rjc extends qjc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "ephemeral.welcomeMessages";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zjc zjcVar = this.b;
-        switch (b) {
-            case 0:
-                if (zjcVar.e0 == animator) {
-                    zjcVar.e0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                if (zjcVar.n0 == animator) {
-                    zjcVar.n0 = null;
-                }
-                zjcVar.b(1.0f);
-                break;
-            default:
-                if (zjcVar.N == animator) {
-                    zjcVar.N = null;
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.messages = Vector.deserialize(inputSerializedData, new gc7((byte) 29), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(273664114);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.messages);
     }
 }

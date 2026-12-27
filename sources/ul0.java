@@ -1,56 +1,26 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
+import android.content.Context;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ul0 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Handler b;
-
-    public ul0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Handler(Looper.getMainLooper());
-                break;
-            default:
-                this.b = new Handler(Looper.getMainLooper());
-                break;
-        }
+public abstract class ul0 {
+    public static int a(BiometricManager biometricManager) {
+        return biometricManager.canAuthenticate();
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Handler handler = this.b;
-        switch (b) {
-            case 0:
-                handler.post(runnable);
-                return;
-            case 1:
-                handler.post(runnable);
-                return;
-            case 2:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-            default:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-        }
+    public static BiometricManager b(Context context) {
+        return (BiometricManager) context.getSystemService(BiometricManager.class);
     }
 
-    public /* synthetic */ ul0(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
+    public static Method c() {
+        try {
+            return BiometricManager.class.getMethod("canAuthenticate", BiometricPrompt.CryptoObject.class);
+        } catch (NoSuchMethodException unused) {
+            return null;
+        }
     }
 }

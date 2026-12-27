@@ -1,23 +1,16 @@
 // default package
 
-import android.content.Context;
+import android.transition.Transition;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface vf7 {
-    boolean b(cxb cxbVar);
+public abstract class vf7 {
+    public static void a(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setEnterTransition(transition);
+    }
 
-    boolean c();
-
-    boolean e(ff7 ff7Var);
-
-    void f(bf7 bf7Var, boolean z);
-
-    void h(uf7 uf7Var);
-
-    boolean i(ff7 ff7Var);
-
-    void j();
-
-    void k(Context context, bf7 bf7Var);
+    public static void b(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setExitTransition(transition);
+    }
 }

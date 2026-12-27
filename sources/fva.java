@@ -1,40 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fva implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jwa b;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
 
-    public /* synthetic */ fva(jwa jwaVar, byte b) {
-        this.a = b;
-        this.b = jwaVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class fva {
+    public int a;
+    public HashMap b;
+
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                jwaVar.u2 = true;
-                mz4 mz4Var = jwaVar.s2;
-                mz4Var.r.setText("");
-                cn.I3(mz4Var.r);
-                break;
-            default:
-                sy6 sy6Var = new sy6((byte) 23);
-                if (!jwaVar.d) {
-                    sy6Var.run();
-                    break;
-                } else {
-                    mz4 mz4Var2 = jwaVar.s2;
-                    if (mz4Var2 != null) {
-                        cn.x1(mz4Var2.r);
-                    }
-                    cn.h3(sy6Var, 300L);
-                    break;
-                }
+    public static ai9 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && a41.a) {
+            mk4.d(GLES20.glGetShaderInfoLog(glCreateShader));
         }
+        int i2 = iArr[0];
+        ai9 ai9Var = new ai9((byte) 5);
+        ai9Var.b = glCreateShader;
+        ai9Var.c = i2;
+        return ai9Var;
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
+        }
+    }
+
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

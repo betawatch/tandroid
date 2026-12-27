@@ -1,53 +1,48 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public interface vz6 {
-    void c(int i, g93 g93Var, long j, int i2);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vz6 implements i0b {
+    public final /* synthetic */ xz6 a;
 
-    void e(int i, int i2, int i3, long j);
+    public vz6(xz6 xz6Var) {
+        this.a = xz6Var;
+    }
 
-    void f(int i);
+    @Override // i0b
+    public final void c0() {
+        this.a.n0();
+    }
 
-    void flush();
+    @Override // i0b
+    public final oo9 d() {
+        return null;
+    }
 
-    void g();
+    @Override // i0b
+    public final TLRPC.Chat e() {
+        return null;
+    }
 
-    ByteBuffer getInputBuffer(int i);
+    @Override // i0b
+    public final boolean f0() {
+        return false;
+    }
 
-    ByteBuffer getOutputBuffer(int i);
+    @Override // i0b
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
 
-    MediaFormat getOutputFormat();
+    @Override // i0b
+    public final boolean v() {
+        return true;
+    }
 
-    boolean h(mo4 mo4Var);
-
-    void i(int i, long j);
-
-    int j();
-
-    int k(MediaCodec.BufferInfo bufferInfo);
-
-    void l(tac tacVar);
-
-    void m(int i);
-
-    void n(Surface surface);
-
-    void o(ArrayList arrayList);
-
-    void p(m07 m07Var, Handler handler);
-
-    void q(ArrayList arrayList);
-
-    void release();
-
-    void setParameters(Bundle bundle);
+    @Override // i0b
+    public final void M() {
+    }
 }

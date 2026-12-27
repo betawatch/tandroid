@@ -1,62 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nv2 implements od9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class nv2 extends kv2 {
+    public final gva d;
+    public final gva e;
 
-    public /* synthetic */ nv2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public nv2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new gva(tileMode);
+        this.e = new gva(tileMode);
     }
 
-    @Override // od9
-    public final Object get() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                wu2 wu2Var = (wu2) obj;
-                return wu2Var.f.w(new pq2(wu2Var, (ov2) obj2));
-            case 1:
-                return new bs5((Context) obj2, (String) obj);
-            default:
-                fr4 fr4Var = (fr4) obj2;
-                Context context = (Context) obj;
-                String d = fr4Var.d();
-                tb3 tb3Var = new tb3();
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 24) {
-                    context = i >= 24 ? gk0.d(context) : null;
-                }
-                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
-                boolean z = true;
-                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
-                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
-                } else {
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
-                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
-                }
-                tb3Var.a = z;
-                return tb3Var;
+    @Override // y2f
+    public final void j0(Canvas canvas, m2f m2fVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(m2fVar.k, m2fVar);
+        Bitmap bitmap = m2fVar.h;
+        gva gvaVar = this.d;
+        boolean c = r | gvaVar.c(bitmap);
+        Bitmap d = m2fVar.d();
+        gva gvaVar2 = this.e;
+        boolean c2 = c | gvaVar2.c(d);
+        BitmapShader bitmapShader = gvaVar.d;
+        Matrix matrix = m2fVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        gvaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(gvaVar.d, new ComposeShader(gvaVar2.d, ((gva) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
+        c(canvas, m2fVar);
     }
 }

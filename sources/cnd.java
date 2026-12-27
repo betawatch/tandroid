@@ -1,78 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class cnd implements Continuation, dl6, kv2, t8f {
-    public static final /* synthetic */ cnd b = new cnd(1);
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class cnd extends ReplacementSpan {
+    public float a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Paint d;
 
-    public /* synthetic */ cnd(byte b2) {
-        this.a = b2;
+    public cnd(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
-    public static void b(mnd mndVar, boolean z) {
-        nu0 nu0Var;
-        y2a y2aVar;
-        dnd g = gnd.g(mndVar);
-        StringBuilder sb = new StringBuilder("widget ");
-        sb.append(mndVar.a);
-        sb.append(": engine process died");
-        hd9.r(z ? ", restarting" : "", sb);
-        if (z && g != null && (y2aVar = g.y) != null) {
-            if (!y2aVar.k0 || y2aVar.d0 == null) {
-                return;
-            }
-            y2aVar.t0();
-            y2aVar.s0();
-            return;
-        }
-        if (!z || g == null || (nu0Var = g.p) == null || !nu0Var.J) {
-            return;
-        }
-        nu0Var.g();
-        nu0Var.f();
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        float M = an.M(19.0f);
+        paint.setColor(this.c);
+        float f3 = M / 2.0f;
+        canvas.drawRoundRect(f, f2 - f3, f + this.a + an.M(11.33f), f2 + f3, f3, f3, this.d);
+        canvas.drawText(this.b, an.O(5.66f) + f, i5 - an.M(6.0f), paint);
     }
 
-    @Override // t8f
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override // dl6
-    public final void c(Object obj) {
-        ((ic5) obj).getClass();
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
-    }
-
-    @Override // kv2
-    public final Object w(pq2 pq2Var) {
-        switch (this.a) {
-            case 3:
-                synchronized (c5g.class) {
-                    c5g.a(new n3g());
-                }
-                return new jxe();
-            default:
-                return new f1b((Context) pq2Var.a(Context.class));
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = an.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

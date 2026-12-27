@@ -1,186 +1,79 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.util.SparseIntArray;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class t32 extends un9 {
-    public final ep0 i3;
-    public final ep0 j3;
-    public final Paint k3;
-    public final Paint l3;
-    public boolean m3;
-    public boolean n3;
-    public final /* synthetic */ y42 o3;
+public final class t32 extends b14 {
+    public final /* synthetic */ t42 g0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t32(y42 y42Var, Context context) {
-        super(context, null);
-        this.o3 = y42Var;
-        k93 k93Var = k93.h;
-        this.i3 = new ep0(320L, this, k93Var);
-        this.j3 = new ep0(320L, this, k93Var);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, cn.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, cn.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode);
-        Paint paint = new Paint(1);
-        this.k3 = paint;
-        Paint paint2 = new Paint(1);
-        this.l3 = paint2;
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
+    public t32(t42 t42Var, Context context, c42 c42Var, krd krdVar) {
+        super(context, c42Var, null, 1, true, krdVar);
+        this.g0 = t42Var;
     }
 
-    @Override // un9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        this.n3 = false;
-        this.m3 = false;
-        super.dispatchDraw(canvas);
-        this.i3.a(this.m3, true);
-        this.j3.a(this.n3, true);
+    @Override // b14
+    public final void g() {
+        super.g();
+        j94 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.A0 = false;
+            emojiView.z2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.g0.W.e);
+        }
     }
 
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float x = view.getX();
-        float width = view.getWidth() + x;
-        boolean z = true;
-        boolean z2 = x < ((float) cn.M(10.0f));
-        boolean z3 = width > ((float) (getMeasuredWidth() - cn.M(10.0f)));
-        if (!z2 && !z3) {
-            z = false;
+    @Override // b14
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.g0.n1;
+        if (eVar instanceof rx1) {
+            rx1.M6(menu, ((rx1) eVar).h, true, true, true, true);
         }
-        this.m3 |= z2;
-        this.n3 |= z3;
-        canvas.save();
-        if (z) {
-            canvas.clipRect(cn.M(19.0f), 0, getMeasuredWidth() - cn.M(19.0f), getMeasuredHeight());
-        }
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        if (z2) {
-            float M = cn.M(11.0f);
-            canvas.saveLayer(M, getPaddingTop(), cn.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
-            super.drawChild(canvas, view, j);
-            canvas.save();
-            canvas.translate(hd9.d(1.0f, this.i3.e, cn.M(8.0f), M), 0.0f);
-            canvas.drawPaint(this.k3);
-            canvas.restore();
-            canvas.restore();
-        }
-        if (z3) {
-            float measuredWidth = getMeasuredWidth() - cn.M(19.0f);
-            canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - cn.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
-            super.drawChild(canvas, view, j);
-            canvas.save();
-            canvas.translate(pl4.z(1.0f, this.j3.e, cn.M(8.0f), measuredWidth), 0.0f);
-            canvas.drawPaint(this.l3);
-            canvas.restore();
-            canvas.restore();
-        }
-        return drawChild;
     }
 
-    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-        r42 r42Var = this.o3.H2;
-        if (r42Var != null) {
-            int b = r42Var.b();
-            int i3 = 0;
-            for (int i4 = 0; i4 < b; i4++) {
-                y42 y42Var = r42Var.T;
-                int i5 = y42Var.Q2;
-                SparseIntArray sparseIntArray = r42Var.O;
-                int i6 = sparseIntArray.get(i4, -1);
-                if (i6 < 0) {
-                    o42 o42Var = r42Var.P;
-                    if (o42Var == null) {
-                        o42Var = new o42(y42Var, r42Var.c);
-                        r42Var.P = o42Var;
-                    }
-                    mb5 mb5Var = o42Var.a;
-                    String str = "";
-                    TLRPC.User user = null;
-                    if (r42Var.d(i4) == 1) {
-                        int i7 = r42Var.e;
-                        if (i4 < i7 || i4 >= r42Var.f) {
-                            int i8 = i4 - r42Var.N;
-                            ArrayList arrayList = i57.e0(i5).n1;
-                            if (i8 >= 0 && i8 < arrayList.size()) {
-                                user = cq7.w1(i5).b2(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
-                            }
-                            if (user != null) {
-                                str = h03.m(0, user.first_name, user.last_name);
-                            }
-                        } else {
-                            str = ((TLRPC.TL_attachMenuBot) r42Var.h.get(i4 - i7)).short_name;
-                        }
-                    } else if (i4 == r42Var.d) {
-                        str = uo6.M0(2131752162, null);
-                    } else if (i4 == r42Var.r) {
-                        str = uo6.M0(2131742638, null);
-                    } else if (i4 == r42Var.n) {
-                        str = uo6.M0(2131752164, null);
-                    } else if (i4 == r42Var.I) {
-                        str = uo6.M0(2131752144, null);
-                    } else if (i4 == r42Var.s) {
-                        str = uo6.M0(2131753905, null);
-                    } else if (i4 == r42Var.w) {
-                        str = uo6.M0(2131746749, null);
-                    } else if (i4 == r42Var.y) {
-                        str = uo6.M0(2131753932, null);
-                    } else if (i4 == r42Var.H) {
-                        str = uo6.M0(2131753895, null);
-                    } else if (i4 == r42Var.x) {
-                        str = uo6.M0(2131743556, null);
-                    } else if (i4 == r42Var.J) {
-                        str = uo6.M0(2131752132, null);
-                    } else if (i4 == r42Var.L) {
-                        str = uo6.M0(2131752150, null);
-                    } else if (i4 == r42Var.K) {
-                        str = uo6.M0(2131752163, null);
-                    } else if (i4 == r42Var.M) {
-                        str = uo6.M0(2131753936, null);
-                    }
-                    mb5Var.setText(str);
-                    i6 = (int) r42Var.P.a.d();
-                    sparseIntArray.put(i4, i6);
-                }
-                i3 += i6;
-            }
-            r42Var.S = b;
-            if (b <= 0 || i3 >= size) {
-                r42Var.Q = 0;
-                r42Var.R = 0;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        t42 t42Var = this.g0;
+        t32 t32Var = t42Var.b2;
+        if (!t42Var.D2) {
+            if (motionEvent.getX() <= t32Var.getEditText().getLeft() || motionEvent.getX() >= t32Var.getEditText().getRight() || motionEvent.getY() <= t32Var.getEditText().getTop() || motionEvent.getY() >= t32Var.getEditText().getBottom()) {
+                t42Var.A0(t32Var.getEditText(), false);
             } else {
-                int i9 = size - i3;
-                int i10 = i9 / b;
-                r42Var.Q = i10;
-                r42Var.R = i9 - (i10 * b);
-            }
-            int childCount = getChildCount();
-            for (int i11 = 0; i11 < childCount; i11++) {
-                View childAt = getChildAt(i11);
-                if (childAt instanceof p42) {
-                    ((p42) childAt).a.setAdditionalWidth(r42Var.E(RecyclerView.U(childAt)));
-                }
+                t42Var.A0(t32Var.getEditText(), true);
             }
         }
-        super.onMeasure(i, i2);
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.g0.w1();
+    }
+
+    @Override // b14
+    public final void r() {
+        this.g0.i1();
+    }
+
+    @Override // b14
+    public final void t(int i, int i2) {
+        t42 t42Var = this.g0;
+        t42Var.w1();
+        if (t42Var.k1) {
+            t42Var.Z0(i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim()));
+        }
+    }
+
+    @Override // b14
+    public final void x() {
+        this.g0.t3 = true;
     }
 }

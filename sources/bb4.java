@@ -1,23 +1,33 @@
 // default package
 
-import java.util.regex.Pattern;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public interface bb4 {
+    void A(db4 db4Var);
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class bb4 extends g26 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    void B(boolean z);
 
-    @Override // g26
-    public final iw6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(ku5.a(a));
-        }
-        return null;
-    }
+    void C();
 
-    @Override // g26
-    public final char c() {
-        return '&';
-    }
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(db4 db4Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(db4 db4Var);
+
+    void x();
 }

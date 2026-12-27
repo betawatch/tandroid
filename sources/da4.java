@@ -1,82 +1,68 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import java.io.Serializable;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class da4 {
+    public static final da4 H;
+    public static final /* synthetic */ da4[] I;
+    public static final da4 a;
+    public static final da4 b;
+    public static final da4 c;
+    public static final da4 d;
+    public static final da4 e;
+    public static final da4 f;
+    public static final da4 h;
+    public static final da4 n;
+    public static final da4 r;
+    public static final da4 s;
+    public static final da4 w;
+    public static final da4 x;
+    public static final da4 y;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class da4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ da4(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    static {
+        da4 da4Var = new da4("ERROR_CORRECTION", 0);
+        a = da4Var;
+        da4 da4Var2 = new da4("CHARACTER_SET", 1);
+        b = da4Var2;
+        da4 da4Var3 = new da4("DATA_MATRIX_SHAPE", 2);
+        da4 da4Var4 = new da4("DATA_MATRIX_COMPACT", 3);
+        da4 da4Var5 = new da4("MIN_SIZE", 4);
+        da4 da4Var6 = new da4("MAX_SIZE", 5);
+        da4 da4Var7 = new da4("MARGIN", 6);
+        c = da4Var7;
+        da4 da4Var8 = new da4("PDF417_COMPACT", 7);
+        d = da4Var8;
+        da4 da4Var9 = new da4("PDF417_COMPACTION", 8);
+        e = da4Var9;
+        da4 da4Var10 = new da4("PDF417_DIMENSIONS", 9);
+        f = da4Var10;
+        da4 da4Var11 = new da4("PDF417_AUTO_ECI", 10);
+        h = da4Var11;
+        da4 da4Var12 = new da4("AZTEC_LAYERS", 11);
+        n = da4Var12;
+        da4 da4Var13 = new da4("QR_VERSION", 12);
+        r = da4Var13;
+        da4 da4Var14 = new da4("QR_MASK_PATTERN", 13);
+        s = da4Var14;
+        da4 da4Var15 = new da4("QR_COMPACT", 14);
+        w = da4Var15;
+        da4 da4Var16 = new da4("GS1_FORMAT", 15);
+        x = da4Var16;
+        da4 da4Var17 = new da4("FORCE_CODE_SET", 16);
+        y = da4Var17;
+        da4 da4Var18 = new da4("FORCE_C40", 17);
+        da4 da4Var19 = new da4("CODE128_COMPACT", 18);
+        H = da4Var19;
+        I = new da4[]{da4Var, da4Var2, da4Var3, da4Var4, da4Var5, da4Var6, da4Var7, da4Var8, da4Var9, da4Var10, da4Var11, da4Var12, da4Var13, da4Var14, da4Var15, da4Var16, da4Var17, da4Var18, da4Var19};
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.d;
-        int i2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                fa4 fa4Var = (fa4) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                while (i < 3) {
-                    fa4Var.f[i] = cn.V1(fArr[i], i == i2 ? 1.0f : 0.0f, floatValue);
-                    i++;
-                }
-                fa4Var.a();
-                break;
-            case 1:
-                g65 g65Var = (g65) obj2;
-                int[] iArr = (int[]) obj;
-                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
-                int i3 = iArr[0];
-                if (round != i3) {
-                    g65Var.s1.scrollBy(0, round - i3);
-                    iArr[0] = round;
-                    break;
-                }
-                break;
-            case 2:
-                wb6 wb6Var = (wb6) obj2;
-                wb6Var.p1.a = mr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                sb6 sb6Var = wb6Var.G0;
-                if (sb6Var != null) {
-                    sb6Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                xc8 xc8Var = (xc8) obj2;
-                xc8Var.g1.a = mr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                gc8 gc8Var = xc8Var.x0;
-                if (gc8Var != null) {
-                    gc8Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((cza) obj2).e.F1.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ((kya) obj).invalidate();
-                break;
-        }
+    public static da4 valueOf(String str) {
+        return (da4) Enum.valueOf(da4.class, str);
     }
 
-    public /* synthetic */ da4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public static da4[] values() {
+        return (da4[]) I.clone();
     }
 }

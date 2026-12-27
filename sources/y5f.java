@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class y5f implements k68 {
-    public static final y5f a = new y5f();
+import android.media.AudioRecordingConfiguration;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y5f {
+    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration a(Object obj) {
+        return (AudioRecordingConfiguration) obj;
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static /* synthetic */ void c(String str) {
+        throw new UnsupportedOperationException(str);
     }
 }

@@ -1,63 +1,30 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class s3g extends wtf implements ScheduledFuture, bl6, Future {
-    public final y2g b;
-    public final ScheduledFuture c;
-
-    public s3g(y2g y2gVar, ScheduledFuture scheduledFuture) {
-        this.b = y2gVar;
-        this.c = scheduledFuture;
-    }
-
-    @Override // bl6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
+public abstract class s3g {
+    public static u31 a(int i, s31 s31Var, int i2) {
+        int i3 = i2 & 2;
+        s31 s31Var2 = s31.a;
+        if (i3 != 0) {
+            s31Var = s31Var2;
         }
-        return cancel;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof q2g;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        if (i == -2) {
+            if (s31Var != s31Var2) {
+                return new gx2(1, s31Var);
+            }
+            wh1.p.getClass();
+            return new u31(vh1.b);
+        }
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? s31Var == s31Var2 ? new u31(i) : new gx2(i, s31Var) : new u31(ConnectionsManager.DEFAULT_DATACENTER_ID) : s31Var == s31Var2 ? new u31(0) : new gx2(1, s31Var);
+        }
+        if (s31Var == s31Var2) {
+            return new gx2(1, s31.b);
+        }
+        po6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 }

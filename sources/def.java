@@ -1,16 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.view.View;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class def {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ iv2 b;
 
-    public /* synthetic */ def(Object obj, byte b) {
+    public def(iv2 iv2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        switch (b) {
+            case 1:
+                Objects.requireNonNull(iv2Var);
+                this.b = iv2Var;
+                break;
+            default:
+                Objects.requireNonNull(iv2Var);
+                this.b = iv2Var;
+                break;
+        }
     }
 
-    private final void a(int i) {
+    public final int a() {
+        switch (this.a) {
+            case 0:
+                return 1;
+            default:
+                return 5;
+        }
+    }
+
+    public final void b() {
+        byte b = this.a;
+        iv2 iv2Var = this.b;
+        switch (b) {
+            case 0:
+                sh8 sh8Var = (sh8) iv2Var.a;
+                pga pgaVar = (pga) sh8Var.b;
+                e8h e8hVar = (e8h) sh8Var.c;
+                try {
+                    Bundle bundle = new Bundle();
+                    Parcel R = e8hVar.R();
+                    qsf.b(R, bundle);
+                    e8hVar.V(R, 2);
+                    mtf.b(bundle, null);
+                    Parcel Q = e8hVar.Q(e8hVar.R(), 8);
+                    cx5 T = v68.T(Q.readStrongBinder());
+                    Q.recycle();
+                    sh8Var.d = (View) v68.U(T);
+                    pgaVar.removeAllViews();
+                    pgaVar.addView((View) sh8Var.d);
+                    break;
+                } catch (RemoteException e) {
+                    yaf.j(e);
+                    return;
+                }
+            default:
+                sh8 sh8Var2 = (sh8) iv2Var.a;
+                sh8Var2.getClass();
+                try {
+                    e8h e8hVar2 = (e8h) sh8Var2.c;
+                    e8hVar2.V(e8hVar2.R(), 3);
+                    break;
+                } catch (RemoteException e2) {
+                    yaf.j(e2);
+                }
+        }
     }
 }

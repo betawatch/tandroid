@@ -1,38 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gl5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hl5 b;
-
-    public /* synthetic */ gl5(hl5 hl5Var, byte b) {
-        this.a = b;
-        this.b = hl5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hl5 hl5Var = this.b;
-        switch (b) {
-            case 0:
-                wb wbVar = hl5Var.b;
-                if (wbVar != null) {
-                    wbVar.setVisibility(0);
-                }
-                cn.h3(new gl5(hl5Var, (byte) 2), 16L);
-                break;
-            case 1:
-                wb wbVar2 = hl5Var.b;
-                if (wbVar2 != null) {
-                    wbVar2.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                hl5Var.b();
-                break;
+public final class gl5 extends xn5 {
+    @Override // xn5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (an.S1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(an.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

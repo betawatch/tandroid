@@ -1,29 +1,66 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class es1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ wx1 d;
+public final class es1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public es1(wx1 wx1Var, boolean z, boolean z2, boolean z3) {
-        this.d = wx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public es1(pl5 pl5Var, xg2 xg2Var, boolean z) {
+        this.d = pl5Var;
+        this.c = xg2Var;
+        this.b = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        wx1 wx1Var = this.d;
-        wx1Var.f3 = null;
-        wx1Var.c3.setVisibility(this.a ? 0 : 4);
-        wx1Var.e3.setVisibility(this.b ? 0 : 4);
-        wx1Var.d3.setVisibility(this.c ? 0 : 4);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                rx1 rx1Var = (rx1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                kt1 kt1Var = rx1Var.t1;
+                if (kt1Var != null) {
+                    kt1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return rx1Var.Y6();
+            default:
+                pl5 pl5Var = (pl5) obj2;
+                yk5 yk5Var = pl5Var.I1;
+                yk5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                pl5Var.h4 = null;
+                xg2 xg2Var = (xg2) obj;
+                pl5Var.S3.h(xg2Var);
+                if (pl5Var.k2) {
+                    pl5Var.k2 = false;
+                    pl5Var.z0(true);
+                    if (this.b && xg2Var != null) {
+                        yk5Var.B0(0);
+                    }
+                    pl5Var.k2 = true;
+                } else {
+                    pl5Var.z0(true);
+                }
+                pl5Var.b.requestLayout();
+                return false;
+        }
+    }
+
+    public es1(rx1 rx1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = rx1Var;
+        this.c = viewTreeObserver;
     }
 }

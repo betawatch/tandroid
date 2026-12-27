@@ -1,104 +1,21 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes.dex */
+public final class fod extends ew6 {
+    public String g;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public class fod {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public ipd a;
-    public final FrameLayout b;
-    public int c;
-    public final hp9 d = new hp9(0, false);
-
-    public fod(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = b3d.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            rod.g(frameLayout, this);
-            return;
-        }
-        PathInterpolator pathInterpolator = ood.e;
-        View.OnApplyWindowInsetsListener nodVar = new nod(frameLayout, this);
-        frameLayout.setTag(R.id.tag_window_insets_animation_callback, nodVar);
-        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(nodVar);
-        }
+    public fod(String str) {
+        this.g = str;
     }
 
-    public static ipd a(ipd ipdVar, View view, View view2) {
-        if (view == null || view2 == null || ipdVar == null) {
-            return null;
-        }
-        RectF rectF = e;
-        if (!r4d.c(view, view2, rectF)) {
-            return null;
-        }
-        Rect rect = f;
-        rectF.round(rect);
-        int i = rect.left;
-        int i2 = rect.top;
-        int width = view2.getWidth() - rect.right;
-        int height = view2.getHeight() - rect.bottom;
-        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-            return ipdVar;
-        }
-        return ipdVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+    @Override // ew6
+    public final void a(wxf wxfVar) {
+        wxfVar.o(this);
     }
 
-    public void b(tod todVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((eod) it.next()).V();
-                }
-            }
-        }
-    }
-
-    public final void d(ipd ipdVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((tod) it.next()).a.c();
-        }
-        if (pge.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                eod eodVar = (eod) it2.next();
-                ipd a = a(ipdVar, eodVar.X(), this.b);
-                if (a != null) {
-                    eodVar.q(a);
-                }
-            }
-        }
-    }
-
-    public f5b e(tod todVar, f5b f5bVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((eod) it.next()).z();
-            }
-        }
-        this.c++;
-        return f5bVar;
-    }
-
-    public void c(tod todVar) {
+    @Override // ew6
+    public final String f() {
+        return "literal=" + this.g;
     }
 }

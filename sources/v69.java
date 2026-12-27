@@ -1,66 +1,41 @@
 // default package
 
-import android.content.Context;
 import android.graphics.RectF;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class v69 extends fn {
-    public final /* synthetic */ ProfileActivity Z0;
+public final /* synthetic */ class v69 implements rs7, sy2 {
+    public final /* synthetic */ ProfileActivity a;
+    public final /* synthetic */ TLRPC.User b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v69(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Z0 = profileActivity;
+    public /* synthetic */ v69(ProfileActivity profileActivity, TLRPC.User user) {
+        this.a = profileActivity;
+        this.b = user;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
+    @Override // sy2
+    public final void b() {
         RectF rectF = ProfileActivity.o7;
-        this.Z0.V1();
+        this.a.d3(this.b);
     }
 
-    @Override // q4b
-    public final void setTextColor(int i) {
-        int q1;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.V5 = i;
-        int f = mr2.f(profileActivity.R5, i, d7c.u0(d7c.s6, profileActivity.D0));
-        super.setTextColor(f);
-        s89 s89Var = profileActivity.U6;
-        if (s89Var == null || s89Var.c == (q1 = d7c.q1(1.4f, d7c.a(-0.02f, 0.15f, f)))) {
-            return;
-        }
-        s89Var.c = q1;
-        s89Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
+    @Override // rs7
+    public final void p(boolean z) {
         RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.B2();
-        zdb zdbVar = profileActivity.W;
-        if (zdbVar != null) {
-            zdbVar.setTranslationX(f - profileActivity.B2());
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) xr1.n(2, fragmentStack)) instanceof rx1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        if (profileActivity.W != null) {
-            cn.M(3.0f);
-            profileActivity.W.getVisibilityFactor();
-        }
-        zdb zdbVar = profileActivity.W;
-        if (zdbVar != null) {
-            zdbVar.setTranslationY(f - cn.M(7.0f));
-        }
+        profileActivity.Q1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(e38.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
     }
 }

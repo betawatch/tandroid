@@ -1,16 +1,29 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public abstract class zsf {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, jbe jbeVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(jbeVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(jbeVar) != obj && atomicReferenceFieldUpdater.get(jbeVar) != obj) {
-                return false;
-            }
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        zsf.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return true;
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(ayb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
     }
 }

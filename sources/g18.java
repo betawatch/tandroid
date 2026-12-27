@@ -1,405 +1,157 @@
 // default package
 
-import android.os.Build;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
+import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
-import org.telegram.tlgen.TLMethod_feed_getFeed;
-import org.telegram.tlgen.TLMethod_feed_setChannelHidden;
-import org.telegram.tlgen.TLMethod_feed_setForYouSettings;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g18 {
-    public static final g18[] j = new g18[4];
-    public static final String[] k = {"ai", "psychology", "politics", "crypto", "biotech", "games", "sport", "health", "inspiration"};
-    public boolean c;
-    public boolean d;
-    public String e;
-    public HashSet f;
-    public TL_feed.TL_interestCategories h;
-    public boolean i;
-    public boolean a = true;
-    public final HashSet b = new HashSet();
-    public final ArrayList g = new ArrayList();
+public final class g18 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ LinearLayout a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ ValueAnimator[] e;
+    public final /* synthetic */ float[] f;
+    public final /* synthetic */ y66 h;
 
-    public static void a(int i, TL_feed.FeedSettings feedSettings) {
-        if (feedSettings != null) {
-            if (Looper.myLooper() != Looper.getMainLooper()) {
-                cn.g3(new pr7(i, (Object) feedSettings, (byte) 3));
-                return;
-            }
-            if (feedSettings.exclude_archive && !cq7.w1(i).d4.getBoolean("news_src_archive_answered", false)) {
-                cq7.w1(i).d4.edit().putBoolean("news_src_archive_answered", true).apply();
-            }
-            if (!feedSettings.filter_ids.isEmpty() && !cq7.w1(i).d4.getBoolean("news_src_folders_answered", false)) {
-                cq7.w1(i).d4.edit().putBoolean("news_src_folders_answered", true).apply();
-            }
-            if (!TextUtils.isEmpty(feedSettings.for_you_translate_to_lang) && !cq7.w1(i).d4.getBoolean("news_tr_answered", false)) {
-                cq7.w1(i).d4.edit().putBoolean("news_tr_answered", true).apply();
-            }
-            g18 e = e(i);
-            boolean z = !feedSettings.exclude_archive;
-            HashSet hashSet = new HashSet(feedSettings.filter_ids);
-            String str = feedSettings.for_you_translate_to_lang;
-            boolean isEmpty = TextUtils.isEmpty(str);
-            boolean z2 = !isEmpty;
-            HashSet hashSet2 = feedSettings.for_you_do_not_translate_langs == null ? null : new HashSet(feedSettings.for_you_do_not_translate_langs);
-            boolean z3 = e.a;
-            HashSet hashSet3 = e.b;
-            if (z == z3 && hashSet.equals(hashSet3) && feedSettings.open_added == e.c && z2 == e.d && (isEmpty || str.equals(e.e))) {
-                HashSet hashSet4 = e.f;
-                if (hashSet2 == null) {
-                    if (hashSet4 == null) {
-                        return;
-                    }
-                } else if (hashSet2.equals(hashSet4)) {
-                    return;
-                }
-            }
-            e.a = z;
-            hashSet3.clear();
-            hashSet3.addAll(hashSet);
-            e.c = feedSettings.open_added;
-            e.d = z2;
-            if (!isEmpty) {
-                e.e = str;
-            }
-            e.f = hashSet2;
-            e.q(i);
-            v28.f(i).k(v28.R, new Object[0]);
-        }
+    public g18(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, y66 y66Var) {
+        this.a = linearLayout;
+        this.b = iArr;
+        this.c = i;
+        this.d = i2;
+        this.e = valueAnimatorArr;
+        this.f = fArr;
+        this.h = y66Var;
     }
 
-    public static int b(int i) {
-        cq7 w1 = cq7.w1(i);
-        ArrayList Y0 = w1.Y0(1);
-        int size = Y0.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = Y0.get(i3);
-            i3++;
-            TLRPC.Dialog dialog = (TLRPC.Dialog) obj;
-            if (dialog != null) {
-                long j2 = dialog.id;
-                if (j2 < 0) {
-                    TLRPC.Chat O0 = w1.O0(Long.valueOf(-j2));
-                    if (fh2.V(O0) && !fh2.r0(O0)) {
-                        i2++;
-                    }
-                }
-            }
-        }
-        return i2;
-    }
-
-    public static HashSet c(int i) {
-        HashSet hashSet = new HashSet();
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
-            Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
-            while (it.hasNext()) {
-                for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
-                    if ("keyboard".equals(inputMethodSubtype.getMode())) {
-                        String i2 = w18.i((Build.VERSION.SDK_INT < 24 || TextUtils.isEmpty(inputMethodSubtype.getLanguageTag())) ? inputMethodSubtype.getLocale() : inputMethodSubtype.getLanguageTag());
-                        if (!i2.isEmpty() && onc.G0(i2, null, null) != null) {
-                            hashSet.add(i2);
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-        if (hashSet.isEmpty()) {
-            String language = Locale.getDefault().getLanguage();
-            hashSet.add(TextUtils.isEmpty(language) ? "en" : language.toLowerCase());
-        }
-        hashSet.remove(w18.l(i));
-        return hashSet;
-    }
-
-    public static ArrayList d(int i) {
-        cq7 w1 = cq7.w1(i);
-        k5 a = k5.a(i);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList(w1.y);
-        ArrayList V0 = w1.V0();
-        int size = V0.size();
-        int i2 = 0;
-        while (i2 < size) {
-            int i3 = i2 + 1;
-            ip7 ip7Var = (ip7) V0.get(i2);
-            if (i(ip7Var)) {
-                int size2 = arrayList2.size();
-                int i4 = 0;
-                while (true) {
-                    if (i4 < size2) {
-                        int i5 = i4 + 1;
-                        TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i4);
-                        if (dialog != null) {
-                            long j2 = dialog.id;
-                            if (j2 < 0 && fh2.V(w1.O0(Long.valueOf(-j2))) && ip7Var.b(a, dialog.id, dialog, true)) {
-                                arrayList.add(ip7Var);
-                                break;
-                            }
-                        }
-                        i4 = i5;
-                    }
-                }
-            }
-            i2 = i3;
-        }
-        return arrayList;
-    }
-
-    public static g18 e(int i) {
-        g18[] g18VarArr = j;
-        if (g18VarArr[i] == null) {
-            g18 g18Var = new g18();
-            g18VarArr[i] = g18Var;
-            String string = cq7.w1(i).d4.getString("news_settings_cache", null);
-            if (string != null) {
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    g18Var.a = serializedData.readBool(false);
-                    int readInt32 = serializedData.readInt32(false);
-                    for (int i2 = 0; i2 < readInt32; i2++) {
-                        g18Var.b.add(Integer.valueOf(serializedData.readInt32(false)));
-                    }
-                    g18Var.c = serializedData.readBool(false);
-                    g18Var.d = serializedData.readBool(false);
-                    String readString = serializedData.readString(false);
-                    g18Var.e = readString.isEmpty() ? null : readString;
-                    if (serializedData.readBool(false)) {
-                        g18Var.f = new HashSet();
-                        int readInt322 = serializedData.readInt32(false);
-                        for (int i3 = 0; i3 < readInt322; i3++) {
-                            g18Var.f.add(serializedData.readString(false));
-                        }
-                    }
-                    serializedData.cleanup();
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-            }
-        }
-        return g18VarArr[i];
-    }
-
-    public static TL_feed.TL_interestCategories f(int i) {
-        g18 e = e(i);
-        if (!e.i) {
-            e.i = true;
-            String string = cq7.w1(i).d4.getString("news_interests_cache", null);
-            if (string != null) {
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    TL_feed.InterestCategories TLdeserialize = TL_feed.InterestCategories.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                    if (TLdeserialize instanceof TL_feed.TL_interestCategories) {
-                        e.h = (TL_feed.TL_interestCategories) TLdeserialize;
-                    }
-                    serializedData.cleanup();
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                }
-            }
-        }
-        return e.h;
-    }
-
-    public static HashSet g(int i) {
-        HashSet hashSet = e(i).f;
-        if (hashSet == null) {
-            return null;
-        }
-        return new HashSet(hashSet);
-    }
-
-    public static boolean h(int i, long j2) {
-        TLRPC.Dialog dialog;
-        cq7 w1 = cq7.w1(i);
-        TLRPC.Chat O0 = w1.O0(Long.valueOf(-j2));
-        if (O0 != null && !O0.in_news && (dialog = (TLRPC.Dialog) w1.W.f(j2)) != null) {
-            if (dialog.folder_id != 1 || e(i).a) {
-                HashSet hashSet = e(i).b;
-                if (!hashSet.isEmpty()) {
-                    k5 a = k5.a(i);
-                    ArrayList V0 = w1.V0();
-                    int size = V0.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        int i3 = i2 + 1;
-                        ip7 ip7Var = (ip7) V0.get(i2);
-                        if (ip7Var != null && hashSet.contains(Integer.valueOf(ip7Var.a))) {
-                            long j3 = j2;
-                            if (!ip7Var.b(a, j3, dialog, true)) {
-                                j2 = j3;
-                            }
-                        }
-                        i2 = i3;
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean i(ip7 ip7Var) {
-        if (ip7Var == null || ip7Var.d() || ip7Var.p) {
-            return false;
-        }
-        return (ip7Var.g & (cq7.B5 | 96)) == 0;
-    }
-
-    public static ArrayList j(List list) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList(list);
-        for (int i = 0; i < 9; i++) {
-            String str = k[i];
-            int i2 = 0;
-            while (true) {
-                if (i2 >= arrayList2.size()) {
-                    break;
-                }
-                TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) arrayList2.get(i2);
-                String str2 = interestCategory.title;
-                if (str2 != null && str2.trim().equalsIgnoreCase(str)) {
-                    arrayList.add(interestCategory);
-                    arrayList2.remove(i2);
-                    break;
-                }
-                i2++;
-            }
-        }
-        arrayList.addAll(arrayList2);
-        return arrayList;
-    }
-
-    public static void k(int i, cxc cxcVar) {
-        g18 e = e(i);
-        TLMethod_feed_setForYouSettings tLMethod_feed_setForYouSettings = new TLMethod_feed_setForYouSettings();
-        if (e.d) {
-            tLMethod_feed_setForYouSettings.translate_to_lang = w18.l(i);
-        }
-        tLMethod_feed_setForYouSettings.do_not_translate_langs = e.f == null ? new ArrayList<>() : new ArrayList<>(e.f);
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_feed_setForYouSettings, new e18(i, cxcVar, (byte) 1));
-    }
-
-    public static void l(int i, cxc cxcVar) {
-        g18 e = e(i);
-        TLMethod_feed_getFeed tLMethod_feed_getFeed = new TLMethod_feed_getFeed();
-        tLMethod_feed_getFeed.filter_id = 0;
-        tLMethod_feed_getFeed.limit = 1;
-        TL_feed.FeedSourcesSettings feedSourcesSettings = new TL_feed.FeedSourcesSettings();
-        tLMethod_feed_getFeed.settings = feedSourcesSettings;
-        feedSourcesSettings.exclude_archive = !e.a;
-        feedSourcesSettings.filter_ids = new ArrayList<>(e.b);
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_feed_getFeed, new e18(i, cxcVar, (byte) 0));
-    }
-
-    public static void m(int i, long j2, cxc cxcVar, boolean z) {
-        TLRPC.Chat Q;
-        if (z) {
-            ArrayList arrayList = e(i).g;
-            arrayList.remove(Long.valueOf(j2));
-            arrayList.add(0, Long.valueOf(j2));
-        } else {
-            e(i).g.remove(Long.valueOf(j2));
-        }
-        cq7 w1 = cq7.w1(i);
-        if (w1.O0(Long.valueOf(j2)) == null && (Q = qs7.a0(i).Q(j2)) != null) {
-            w1.g4(Q, true);
-        }
-        TLRPC.InputChannel j1 = w1.j1(j2);
-        if (j1 instanceof TLRPC.TL_inputChannelEmpty) {
-            cxcVar.a(null);
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00a9  */
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onGlobalLayout() {
+        final float f;
+        ValueAnimator valueAnimator;
+        final float f2;
+        final float f3;
+        int i;
+        int z;
+        int i2;
+        final LinearLayout linearLayout = this.a;
+        if (!linearLayout.isAttachedToWindow()) {
+            linearLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
             return;
         }
-        TLMethod_feed_setChannelHidden tLMethod_feed_setChannelHidden = new TLMethod_feed_setChannelHidden();
-        tLMethod_feed_setChannelHidden.channel = j1;
-        tLMethod_feed_setChannelHidden.hidden = z;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_feed_setChannelHidden, new ke6(i, j2, cxcVar, z));
-    }
-
-    public static void n(int i, HashSet hashSet, HashSet hashSet2) {
-        if (!cq7.w1(i).d4.getBoolean("news_src_folders_answered", false)) {
-            cq7.w1(i).d4.edit().putBoolean("news_src_folders_answered", true).apply();
+        int[] iArr = this.b;
+        if (iArr[1] == 0) {
+            int[] iArr2 = new int[2];
+            linearLayout.getLocationOnScreen(iArr2);
+            iArr[1] = iArr2[1];
         }
-        HashSet hashSet3 = new HashSet(hashSet2);
-        if (hashSet3.containsAll(hashSet)) {
-            hashSet3.clear();
-        }
-        g18 e = e(i);
-        e.b.clear();
-        e.b.addAll(hashSet3);
-        e.q(i);
-    }
-
-    public static void o(int i, HashSet hashSet) {
-        g18 e = e(i);
-        e.f = new HashSet(hashSet);
-        e.q(i);
-    }
-
-    public static TL_feed.FeedSettings p(TL_feed.FeedMessages feedMessages) {
-        if (feedMessages instanceof TL_feed.TL_feedMessages) {
-            return ((TL_feed.TL_feedMessages) feedMessages).settings;
-        }
-        if (feedMessages instanceof TL_feed.TL_feedMessagesNotModified) {
-            return ((TL_feed.TL_feedMessagesNotModified) feedMessages).settings;
-        }
-        return null;
-    }
-
-    public final void q(int i) {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeBool(this.a);
-        HashSet hashSet = this.b;
-        serializedData.writeInt32(hashSet.size());
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            serializedData.writeInt32(((Integer) it.next()).intValue());
-        }
-        serializedData.writeBool(this.c);
-        serializedData.writeBool(this.d);
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        serializedData.writeString(str);
-        serializedData.writeBool(this.f != null);
-        HashSet hashSet2 = this.f;
-        if (hashSet2 != null) {
-            serializedData.writeInt32(hashSet2.size());
-            Iterator it2 = this.f.iterator();
-            while (it2.hasNext()) {
-                serializedData.writeString((String) it2.next());
+        WeakHashMap weakHashMap = sne.a;
+        w9f a = lne.a(linearLayout);
+        boolean z2 = a != null && a.a.p(8);
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (z2) {
+            int i4 = iArr[0];
+            if ((i4 != Integer.MAX_VALUE && i4 != Integer.MIN_VALUE) || (i2 = a.a.f(8).d) <= 0) {
+                return;
             }
+            View rootView = linearLayout.getRootView();
+            int[] iArr3 = new int[2];
+            rootView.getLocationOnScreen(iArr3);
+            i3 = (rootView.getHeight() + iArr3[1]) - i2;
         }
-        cq7.w1(i).d4.edit().putString("news_settings_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-        serializedData.cleanup();
-    }
-
-    public final void r(int i) {
-        SerializedData serializedData = new SerializedData();
-        this.h.serializeToStream(serializedData);
-        cq7.w1(i).d4.edit().putString("news_interests_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-        serializedData.cleanup();
+        if (i3 != iArr[0]) {
+            iArr[0] = i3;
+            int i5 = this.c;
+            final float f4 = i5;
+            float f5 = 0.0f;
+            if (z2 && (z = qz6.z(8.0f, i3, (i = iArr[1]))) < i5) {
+                int i6 = this.d;
+                float max = Math.max(z, i6);
+                if (z >= i6) {
+                    f = 0.0f;
+                    f4 = max;
+                    ValueAnimator[] valueAnimatorArr = this.e;
+                    valueAnimator = valueAnimatorArr[0];
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    final float[] fArr = this.f;
+                    f2 = fArr[0];
+                    f3 = fArr[1];
+                    if (f2 == f || f3 != f4) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        valueAnimatorArr[0] = ofFloat;
+                        final y66 y66Var = this.h;
+                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: f18
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                float f6 = f;
+                                float f7 = f2;
+                                float z3 = kl4.z(f6, f7, floatValue, f7);
+                                float[] fArr2 = fArr;
+                                fArr2[0] = z3;
+                                float f8 = f4;
+                                float f9 = f3;
+                                fArr2[1] = kl4.z(f8, f9, floatValue, f9);
+                                y66Var.a0(z3);
+                                LinearLayout linearLayout2 = linearLayout;
+                                linearLayout2.getLayoutParams().height = Math.round(fArr2[1]);
+                                linearLayout2.requestLayout();
+                            }
+                        });
+                        valueAnimatorArr[0].setDuration(250L);
+                        valueAnimatorArr[0].setInterpolator(new d93(0.2d, 0.0d, 0.0d, 1.0d));
+                        valueAnimatorArr[0].start();
+                    }
+                    return;
+                }
+                int max2 = Math.max(0, Math.min(i6 - z, i - (an.M(8.0f) + (a.getCurrentActionBarHeight() + an.m))));
+                f5 = -max2;
+                f4 = Math.min(i5, z + max2);
+            }
+            f = f5;
+            ValueAnimator[] valueAnimatorArr2 = this.e;
+            valueAnimator = valueAnimatorArr2[0];
+            if (valueAnimator != null) {
+            }
+            final float[] fArr2 = this.f;
+            f2 = fArr2[0];
+            f3 = fArr2[1];
+            if (f2 == f) {
+            }
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            valueAnimatorArr2[0] = ofFloat2;
+            final y66 y66Var2 = this.h;
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: f18
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                    float f6 = f;
+                    float f7 = f2;
+                    float z3 = kl4.z(f6, f7, floatValue, f7);
+                    float[] fArr22 = fArr2;
+                    fArr22[0] = z3;
+                    float f8 = f4;
+                    float f9 = f3;
+                    fArr22[1] = kl4.z(f8, f9, floatValue, f9);
+                    y66Var2.a0(z3);
+                    LinearLayout linearLayout2 = linearLayout;
+                    linearLayout2.getLayoutParams().height = Math.round(fArr22[1]);
+                    linearLayout2.requestLayout();
+                }
+            });
+            valueAnimatorArr2[0].setDuration(250L);
+            valueAnimatorArr2[0].setInterpolator(new d93(0.2d, 0.0d, 0.0d, 1.0d));
+            valueAnimatorArr2[0].start();
+        }
     }
 }

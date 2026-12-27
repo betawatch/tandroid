@@ -1,90 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.animation.AnimationUtils;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ty1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ty1 implements Runnable {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ ty1(l26 l26Var, ww8 ww8Var, t31 t31Var, float f) {
-        this.c = l26Var;
-        this.d = ww8Var;
-        this.e = t31Var;
-        this.b = f;
+    public /* synthetic */ ty1(int i, int i2, long j, String str, boolean z) {
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = j;
+        this.e = i2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                d22 d22Var = (d22) obj2;
-                ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
-                float f2 = ChatActivityEnterView.s9;
-                float f3 = chatActivityEnterView.P5;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (f3 != 0.0f) {
-                    floatValue = Math.max(floatValue, ((chatActivityEnterView.P5 != 0.0f ? AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.Q5 : chatActivityEnterView.W5) / 1000.0f) * 1000.0f);
-                }
-                chatActivityEnterView.W5 = floatValue;
-                float interpolation = k93.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
-                float f4 = chatActivityEnterView.X5;
-                float i = Utilities.i((floatValue - f4) / Math.max(60.0f, chatActivityEnterView.Y5 - f4), 1.0f, 0.0f);
-                d22Var.w = interpolation;
-                d22Var.x = i;
-                d22Var.invalidate();
-                double radians = Math.toRadians(d22Var.g());
-                chatActivityEnterView.O5.S = ((float) Math.sin(radians)) * f;
-                chatActivityEnterView.O5.T = (1.0f - ((float) Math.cos(radians))) * f;
-                float f5 = chatActivityEnterView.Z5;
-                if (floatValue >= f5) {
-                    float min = Math.min(1.0f, (floatValue - f5) / 260.0f);
-                    d22Var.y = min;
-                    d22Var.invalidate();
-                    chatActivityEnterView.u(min);
-                    if (!chatActivityEnterView.b6) {
-                        chatActivityEnterView.b6 = true;
-                        chatActivityEnterView.P2(true);
-                    }
-                }
-                recordCircle.invalidate();
+                float f = ChatActivityEnterView.s9;
+                ((ChatActivityEnterView) obj).L1(this.c, this.b, this.e, this.d, false);
                 break;
             default:
-                t31 t31Var = (t31) obj;
-                fr9 fr9Var = ((l26) obj3).a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fh8 fh8Var = new fh8(new ww8[]{(ww8) obj2});
-                t31Var.getClass();
-                fh8Var.c = t31Var instanceof p31 ? -1 : fr9Var.getCurrentColor();
-                fh8Var.d = floatValue2 * f;
-                fh8Var.e = t31Var;
-                hd8 painting = fr9Var.getPainting();
-                if (painting.L == null) {
-                    boolean z = true;
-                    painting.f.f(new hb7(painting, fh8Var, z, z, null, (byte) 1));
-                    break;
-                }
+                final String str = (String) obj;
+                red redVar = new red();
+                redVar.slug = str;
+                final int i = this.b;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                final int i2 = this.e;
+                final long j = this.d;
+                final boolean z = this.c;
+                connectionsManager.sendRequest(redVar, new RequestDelegate() { // from class: r98
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        an.h3(new uy1(tLObject, i, z, j, i2, str));
+                    }
+                });
                 break;
         }
     }
 
-    public /* synthetic */ ty1(ChatActivityEnterView chatActivityEnterView, d22 d22Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
-        this.c = chatActivityEnterView;
-        this.d = d22Var;
-        this.b = f;
-        this.e = recordCircle;
+    public /* synthetic */ ty1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
+        this.f = chatActivityEnterView;
+        this.c = z;
+        this.b = i;
+        this.e = i2;
+        this.d = j;
     }
 }

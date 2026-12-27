@@ -1,73 +1,35 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class a0c {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a0c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SurfaceTextureHelper b;
 
-    public a0c(Handler handler) {
-        this.a = handler;
+    public /* synthetic */ a0c(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
-    public static zzb e() {
-        zzb zzbVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            zzbVar = arrayList.isEmpty() ? new zzb() : (zzb) arrayList.remove(arrayList.size() - 1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                surfaceTextureHelper.lambda$stopListening$1();
+                break;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                break;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                break;
+            default:
+                surfaceTextureHelper.lambda$forceFrame$3();
+                break;
         }
-        return zzbVar;
-    }
-
-    public final zzb a(int i) {
-        zzb e = e();
-        e.a = this.a.obtainMessage(i);
-        return e;
-    }
-
-    public final zzb b(int i, int i2, int i3) {
-        zzb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3);
-        return e;
-    }
-
-    public final zzb c(int i, Object obj) {
-        zzb e = e();
-        e.a = this.a.obtainMessage(i, obj);
-        return e;
-    }
-
-    public final zzb d(Object obj, int i, int i2, int i3) {
-        zzb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3, obj);
-        return e;
-    }
-
-    public final void f(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void g(Runnable runnable, long j) {
-        this.a.postDelayed(runnable, j);
-    }
-
-    public final void h() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void i(int i) {
-        tjf.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void j(int i) {
-        this.a.sendEmptyMessage(i);
-    }
-
-    public final void k(int i, int i2) {
-        this.a.sendEmptyMessageDelayed(i, i2);
     }
 }

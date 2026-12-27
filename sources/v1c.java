@@ -1,41 +1,17 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public class v1c {
-    public int a;
-    public int b;
-    public int c;
-
-    public v1c() {
-        c();
+public final class v1c extends s1c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "businessAwayMessageScheduleOutsideWorkHours";
     }
 
-    public int a(e2c e2cVar, x1c x1cVar, q1c q1cVar, int i, boolean z) {
-        return this.a - q1cVar.a(x1cVar, i);
-    }
-
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            q1c q1cVar = e2c.a0;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
-        }
-        return this.a + this.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1007487743);
     }
 }

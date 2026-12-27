@@ -1,401 +1,297 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class im3 {
-    public static boolean A(TLRPC.EmojiStatus emojiStatus) {
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return false;
+public final class im3 extends e {
+    public static final fm3 y = new fm3((byte) 0);
+    public zp3 a;
+    public ContactsActivity b;
+    public t7 c;
+    public Paint d;
+    public ScrollSlidingTextTabStrip e;
+    public hm3[] f;
+    public AnimatorSet h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public int w;
+    public boolean x;
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ord.n8));
+        hashSet.add(Integer.valueOf(ord.u8));
+        hashSet.add(Integer.valueOf(ord.p8));
+        hashSet.add(Integer.valueOf(ord.m8));
+        hashSet.add(Integer.valueOf(ord.X5));
+        zp3 zp3Var = this.a;
+        if (zp3Var != null) {
+            zp3Var.addThemeColorKeys(hashSet);
         }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        return (tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000));
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.addThemeColorKeys(hashSet);
+        }
     }
 
-    public static boolean B(long j) {
-        return (4611686018427387904L & j) != 0 && (j & Long.MIN_VALUE) == 0;
-    }
-
-    public static boolean C(long j) {
-        return (2305843009213693952L & j) != 0 && (j & Long.MIN_VALUE) == 0;
-    }
-
-    public static boolean D(long j) {
-        return (B(j) || C(j) || j <= 0) ? false : true;
-    }
-
-    public static long E(long j) {
-        return (j & 4294967295L) | 4611686018427387904L;
-    }
-
-    public static long F(int i) {
-        return i | 2305843009213693952L;
-    }
-
-    public static String G(ImageReceiver imageReceiver, le0 le0Var, TLObject tLObject) {
-        if (!(tLObject instanceof TLRPC.User)) {
-            if (!(tLObject instanceof TLRPC.Chat)) {
-                return "";
-            }
-            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-            String str = chat.title;
-            if (le0Var != null) {
-                le0Var.p(chat);
-            }
-            if (imageReceiver != null) {
-                imageReceiver.T(tLObject, le0Var, null);
-            }
-            return str;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        float f;
+        ContactsActivity contactsActivity = this.b;
+        zp3 zp3Var = this.a;
+        hm3[] hm3VarArr = this.f;
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setTitle(qo6.M0(2131753641, null));
+        yw5 yw5Var = this.parentLayout;
+        if (yw5Var != null && ((ActionBarLayout) yw5Var).W0) {
+            this.actionBar.setOccupyStatusBar(false);
         }
-        TLRPC.User user = (TLRPC.User) tLObject;
-        if (lvc.B(user)) {
-            String M0 = uo6.M0(2131745828, null);
-            if (le0Var != null) {
-                le0Var.f(12);
-            }
-            if (imageReceiver != null) {
-                imageReceiver.T(null, le0Var, null);
-            }
-            return M0;
-        }
-        if (lvc.D(user)) {
-            String M02 = uo6.M0(2131745463, null);
-            if (le0Var != null) {
-                le0Var.f(1);
-            }
-            if (imageReceiver != null) {
-                imageReceiver.T(null, le0Var, null);
-            }
-            return M02;
-        }
-        String r = lvc.r(user);
-        if (le0Var != null) {
-            le0Var.q(user);
-        }
-        if (imageReceiver != null) {
-            imageReceiver.T(tLObject, le0Var, null);
-        }
-        return r;
-    }
-
-    public static double H(String str, String str2) {
-        if (str.length() < str2.length()) {
-            str2 = str;
-            str = str2;
-        }
-        int length = str.length();
-        if (length == 0) {
-            return 1.0d;
-        }
-        String lowerCase = str.toLowerCase();
-        String lowerCase2 = str2.toLowerCase();
-        int[] iArr = new int[lowerCase2.length() + 1];
-        for (int i = 0; i <= lowerCase.length(); i++) {
-            int i2 = i;
-            for (int i3 = 0; i3 <= lowerCase2.length(); i3++) {
-                if (i == 0) {
-                    iArr[i3] = i3;
-                } else if (i3 > 0) {
-                    int i4 = i3 - 1;
-                    int i5 = iArr[i4];
-                    if (lowerCase.charAt(i - 1) != lowerCase2.charAt(i4)) {
-                        i5 = Math.min(Math.min(i5, i2), iArr[i3]) + 1;
-                    }
-                    iArr[i4] = i2;
-                    i2 = i5;
-                }
-            }
-            if (i > 0) {
-                iArr[lowerCase2.length()] = i2;
-            }
-        }
-        return (length - iArr[lowerCase2.length()]) / length;
-    }
-
-    public static boolean a(TLRPC.EmojiStatus emojiStatus, TLRPC.EmojiStatus emojiStatus2) {
-        return f(emojiStatus) == f(emojiStatus2) && e(emojiStatus) == e(emojiStatus2) && g(emojiStatus) == g(emojiStatus2);
-    }
-
-    public static TLRPC.TL_username b(String str, ArrayList arrayList) {
-        if (arrayList == null) {
-            return null;
-        }
-        int size = arrayList.size();
+        float f2 = 44.0f;
+        this.actionBar.setExtraHeight(an.M(44.0f));
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setClipContent(true);
+        this.actionBar.setActionBarMenuOnItemClick(new sk2(this, (byte) 12));
+        this.hasOwnBackground = true;
+        t7 a = this.actionBar.y().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.L = new h40(this, (byte) 9);
+        this.c = a;
+        a.setSearchFieldHint(qo6.M0(2131745398, null));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
+        this.e = scrollSlidingTextTabStrip;
+        scrollSlidingTextTabStrip.setUseSameWidth(true);
+        this.actionBar.addView(this.e, tzg.e(-1, 44, 83));
+        this.e.setDelegate(new hk3((Object) this, (byte) 1));
+        this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
+        gm3 gm3Var = new gm3(this, context);
+        this.fragmentView = gm3Var;
+        gm3Var.setWillNotDraw(false);
+        zp3Var.setParentFragment(this);
+        contactsActivity.setParentFragment(this);
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
+        while (i < hm3VarArr.length) {
+            hm3 hm3Var = new hm3(this, context);
+            hm3VarArr[i] = hm3Var;
+            gm3Var.addView(hm3Var, tzg.c(-1.0f, -1));
+            if (i == 0) {
+                hm3 hm3Var2 = hm3VarArr[i];
+                hm3Var2.a = zp3Var;
+                f = f2;
+                hm3Var2.d = zp3Var.i0[0].a;
+                zp3Var.p3();
+                gp3 gp3Var = zp3Var.G0;
+                hm3Var2.e = gp3Var != null ? gp3Var.e0 : null;
+            } else {
+                f = f2;
+                if (i == 1) {
+                    hm3 hm3Var3 = hm3VarArr[i];
+                    hm3Var3.a = contactsActivity;
+                    hm3Var3.d = contactsActivity.d;
+                    hm3Var3.setVisibility(8);
+                }
+            }
+            hm3VarArr[i].d.setScrollingTouchSlop(1);
+            hm3 hm3Var4 = hm3VarArr[i];
+            hm3Var4.b = (FrameLayout) hm3Var4.a.getFragmentView();
+            hm3 hm3Var5 = hm3VarArr[i];
+            hm3Var5.c = hm3Var5.a.getActionBar() != null ? hm3VarArr[i].a.getActionBar() : hm3VarArr[i].a.getSimpleActionBar();
+            hm3 hm3Var6 = hm3VarArr[i];
+            hm3Var6.addView(hm3Var6.b, tzg.c(-1.0f, -1));
+            an.F2(hm3VarArr[i].c);
+            hm3 hm3Var7 = hm3VarArr[i];
+            hm3Var7.addView(hm3Var7.c, tzg.c(-2.0f, -1));
+            hm3VarArr[i].c.setVisibility(8);
+            int i2 = 0;
+            while (i2 < 2) {
+                oo9 oo9Var = i2 == 0 ? hm3VarArr[i].d : hm3VarArr[i].e;
+                if (oo9Var != null) {
+                    oo9Var.setClipToPadding(false);
+                    oo9Var.setOnScrollListener(new cm1(this, oo9Var.getOnScrollListener(), (byte) 3));
+                }
+                i2++;
+            }
             i++;
-            TLRPC.TL_username tL_username = (TLRPC.TL_username) obj;
-            if (tL_username != null && TextUtils.equals(tL_username.username, str)) {
-                return tL_username;
+            f2 = f;
+        }
+        float f3 = f2;
+        gm3Var.addView(this.actionBar, tzg.c(-2.0f, -1));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
+        if (scrollSlidingTextTabStrip2 != null) {
+            scrollSlidingTextTabStrip2.a(0, qo6.M0(2131753644, null), null);
+            this.e.a(1, qo6.M0(2131753643, null), null);
+            this.e.setVisibility(0);
+            this.actionBar.setExtraHeight(an.M(f3));
+            int currentTabId = this.e.getCurrentTabId();
+            if (currentTabId >= 0) {
+                hm3VarArr[0].f = currentTabId;
             }
+            this.e.c();
         }
-        return null;
+        z0(false);
+        this.x = this.e.getCurrentTabId() == this.e.getFirstTabId();
+        return this.fragmentView;
     }
 
-    public static long c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            return ((TLRPC.User) tLObject).bot_verification_icon;
-        }
-        if (tLObject instanceof TLRPC.Chat) {
-            return ((TLRPC.Chat) tLObject).bot_verification_icon;
-        }
-        return 0L;
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new ssd(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.C8));
+        arrayList.add(new ssd(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.D8));
+        arrayList.add(new ssd(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.E8));
+        arrayList.add(new ssd((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (rsd) null, ord.F8));
+        arrayList.addAll(this.a.getThemeDescriptions());
+        arrayList.addAll(this.b.getThemeDescriptions());
+        return arrayList;
     }
 
-    public static long d(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            return ((TLRPC.User) tLObject).id;
-        }
-        if (tLObject instanceof TLRPC.Chat) {
-            return -((TLRPC.Chat) tLObject).id;
-        }
-        return 0L;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return this.x;
     }
 
-    public static long e(TLRPC.EmojiStatus emojiStatus) {
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return 0L;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        zp3 zp3Var = this.a;
+        if (zp3Var != null) {
+            zp3Var.onFragmentDestroy();
         }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        if ((tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000))) {
-            return tL_emojiStatusCollectible.collectible_id;
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onFragmentDestroy();
         }
-        return 0L;
+        super.onFragmentDestroy();
     }
 
-    public static long f(TLRPC.EmojiStatus emojiStatus) {
-        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
-            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
-            if ((tL_emojiStatus.flags & 1) == 0 || tL_emojiStatus.until > ((int) (System.currentTimeMillis() / 1000))) {
-                return tL_emojiStatus.document_id;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        zp3 zp3Var = this.a;
+        if (zp3Var != null) {
+            zp3Var.onPause();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onPause();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        zp3 zp3Var = this.a;
+        if (zp3Var != null) {
+            zp3Var.onResume();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onResume();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            zp3 zp3Var = this.a;
+            if (zp3Var != null && zp3Var.fragmentView != null) {
+                zp3Var.onThemeColorsChanged();
             }
-            return 0L;
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return 0L;
-        }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        if ((tL_emojiStatusCollectible.flags & 1) == 0 || tL_emojiStatusCollectible.until > ((int) (System.currentTimeMillis() / 1000))) {
-            return tL_emojiStatusCollectible.document_id;
-        }
-        return 0L;
-    }
-
-    public static int g(TLRPC.EmojiStatus emojiStatus) {
-        if (emojiStatus instanceof TLRPC.TL_emojiStatus) {
-            TLRPC.TL_emojiStatus tL_emojiStatus = (TLRPC.TL_emojiStatus) emojiStatus;
-            if ((tL_emojiStatus.flags & 1) != 0) {
-                return tL_emojiStatus.until;
-            }
-            return 0;
-        }
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return 0;
-        }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        if ((tL_emojiStatusCollectible.flags & 1) != 0) {
-            return tL_emojiStatusCollectible.until;
-        }
-        return 0;
-    }
-
-    public static int h(long j) {
-        return (int) (j & 4294967295L);
-    }
-
-    public static long i(TLRPC.Dialog dialog, TLRPC.DraftMessage draftMessage) {
-        int i;
-        return (draftMessage == null || (i = draftMessage.date) < dialog.last_message_date) ? dialog.last_message_date : i;
-    }
-
-    public static long j(TL_account.RequirementToContact requirementToContact) {
-        if (requirementToContact instanceof TL_account.requirementToContactPaidMessages) {
-            return ((TL_account.requirementToContactPaidMessages) requirementToContact).stars_amount;
-        }
-        return 0L;
-    }
-
-    public static String k(int i, long j) {
-        return l(cq7.w1(i).f2(j));
-    }
-
-    public static String l(TLObject tLObject) {
-        return tLObject instanceof TLRPC.User ? cn.G2(cn.E2(lvc.r((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-    }
-
-    public static long m(TLRPC.InputPeer inputPeer) {
-        if (inputPeer == null) {
-            return 0L;
-        }
-        long j = inputPeer.user_id;
-        if (j != 0) {
-            return j;
-        }
-        long j2 = inputPeer.chat_id;
-        return j2 != 0 ? -j2 : -inputPeer.channel_id;
-    }
-
-    public static long n(TLRPC.Peer peer) {
-        if (peer == null) {
-            return 0L;
-        }
-        long j = peer.user_id;
-        if (j != 0) {
-            return j;
-        }
-        long j2 = peer.chat_id;
-        return j2 != 0 ? -j2 : -peer.channel_id;
-    }
-
-    public static String o(String str, ArrayList arrayList) {
-        if (!TextUtils.isEmpty(str)) {
-            return str;
-        }
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                TLRPC.TL_username tL_username = (TLRPC.TL_username) arrayList.get(i);
-                if (tL_username != null && ((tL_username.active || tL_username.editable) && !TextUtils.isEmpty(tL_username.username))) {
-                    return tL_username.username;
-                }
-            }
-        }
-        TextUtils.isEmpty(str);
-        return null;
-    }
-
-    public static String p(String str, TLObject tLObject) {
-        if (tLObject instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-            String str2 = chat.username;
-            ArrayList<TLRPC.TL_username> arrayList = chat.usernames;
-            return str == null ? o(str2, arrayList) : u(str2, arrayList, str);
-        }
-        if (!(tLObject instanceof TLRPC.User)) {
-            return null;
-        }
-        TLRPC.User user = (TLRPC.User) tLObject;
-        String str3 = user.username;
-        ArrayList<TLRPC.TL_username> arrayList2 = user.usernames;
-        return str == null ? o(str3, arrayList2) : u(str3, arrayList2, str);
-    }
-
-    public static String q(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-            return o(chat.username, chat.usernames);
-        }
-        if (!(tLObject instanceof TLRPC.User)) {
-            return null;
-        }
-        TLRPC.User user = (TLRPC.User) tLObject;
-        return o(user.username, user.usernames);
-    }
-
-    public static String r(int i, long j) {
-        return t(cq7.w1(i).f2(j));
-    }
-
-    public static String s(long j) {
-        return t(cq7.w1(yuc.w0).f2(j));
-    }
-
-    public static String t(TLObject tLObject) {
-        return tLObject instanceof TLRPC.User ? cn.G2(cn.E2(lvc.l((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? cn.G2(cn.E2(((TLRPC.Chat) tLObject).title)) : "";
-    }
-
-    public static String u(String str, ArrayList arrayList, String str2) {
-        double d = -1.0d;
-        String str3 = null;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                TLRPC.TL_username tL_username = (TLRPC.TL_username) arrayList.get(i);
-                if (tL_username != null && tL_username.active && !TextUtils.isEmpty(tL_username.username)) {
-                    double H = d < 0.0d ? 0.0d : H(tL_username.username, str2);
-                    if (H > d) {
-                        str3 = tL_username.username;
-                        d = H;
-                    }
-                }
-            }
-        }
-        if (!TextUtils.isEmpty(str)) {
-            if ((d >= 0.0d ? H(str, str2) : 0.0d) > d) {
-                return str;
-            }
-        }
-        return str3;
-    }
-
-    public static String v(long j) {
-        int i = yuc.w0;
-        TLObject f2 = cq7.w1(i).f2(j);
-        if (f2 instanceof TLRPC.User) {
-            return uo6.d0(i, (TLRPC.User) f2, null, null);
-        }
-        if (!(f2 instanceof TLRPC.Chat)) {
-            return "";
-        }
-        TLRPC.Chat chat = (TLRPC.Chat) f2;
-        if (chat.participants_count <= 1) {
-            return fh2.V(chat) ? uo6.M0(2131751313, null) : uo6.M0(2131754872, null);
-        }
-        boolean V = fh2.V(chat);
-        int i2 = chat.participants_count;
-        return V ? uo6.H(',', "Subscribers", i2) : uo6.H(',', "Members", i2);
-    }
-
-    public static void w(TLRPC.Dialog dialog) {
-        if (dialog == null || dialog.id != 0) {
-            return;
-        }
-        if (!(dialog instanceof TLRPC.TL_dialog)) {
-            if (dialog instanceof TLRPC.TL_dialogFolder) {
-                dialog.id = ((TLRPC.TL_dialogFolder) dialog).folder.id | 2305843009213693952L;
-                return;
-            } else {
-                if (dialog instanceof TLRPC.TL_dialogCommunity) {
-                    dialog.id = -dialog.community_id;
-                    return;
-                }
+        try {
+            ContactsActivity contactsActivity = this.b;
+            if (contactsActivity == null || contactsActivity.fragmentView == null) {
                 return;
             }
+            contactsActivity.onThemeColorsChanged();
+        } catch (Exception e2) {
+            mk4.g(e2, true);
         }
-        TLRPC.Peer peer = dialog.peer;
-        if (peer != null) {
-            long j = peer.user_id;
-            if (j != 0) {
-                dialog.id = j;
-                return;
+    }
+
+    public final void w0(TLRPC.User user) {
+        if (kq7.O2(user)) {
+            dl.t0(qo6.M0(2131751028, null), this);
+        } else {
+            kq7.w1(this.currentAccount).u(user.id);
+            dl.t0(qo6.M0(2131743210, null), this);
+        }
+        finishFragment();
+    }
+
+    public final void x0(float f) {
+        hm3[] hm3VarArr = this.f;
+        this.actionBar.setTranslationY(f);
+        for (int i = 0; i < hm3VarArr.length; i++) {
+            int i2 = (int) f;
+            hm3VarArr[i].d.setPinnedSectionOffsetY(i2);
+            tda tdaVar = hm3VarArr[i].e;
+            if (tdaVar != null) {
+                tdaVar.setPinnedSectionOffsetY(i2);
             }
-            long j2 = peer.chat_id;
-            if (j2 != 0) {
-                dialog.id = -j2;
-            } else {
-                dialog.id = -peer.channel_id;
+        }
+        this.fragmentView.invalidate();
+    }
+
+    public final void y0(TLRPC.User user) {
+        if (user != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = qo6.M0(2131753646, null);
+            df dfVar = alertDialog$Builder.a;
+            dfVar.V = M0;
+            dfVar.X = an.X2(qo6.a0("AreYouSureBlockContact2", null, 2131754072, b03.m(0, user.first_name, user.last_name)));
+            alertDialog$Builder.j(qo6.M0(2131753647, null), new eb2((Object) this, (Object) user, (byte) 25));
+            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+            showDialog(dfVar);
+            TextView textView = (TextView) dfVar.d(-1);
+            if (textView != null) {
+                qsd.X(textView, ord.k7, null);
             }
         }
     }
 
-    public static boolean x(TLRPC.Dialog dialog) {
-        return (dialog == null || (dialog.flags & 1) == 0) ? false : true;
-    }
-
-    public static boolean y(long j) {
-        return (B(j) || C(j) || j >= 0) ? false : true;
-    }
-
-    public static boolean z() {
-        TLRPC.User b2 = cq7.w1(yuc.w0).b2(0L);
-        if (b2 == null) {
-            return false;
+    public final void z0(boolean z) {
+        hm3[] hm3VarArr = this.f;
+        for (int i = 0; i < hm3VarArr.length; i++) {
+            hm3VarArr[i].d.I0();
+            tda tdaVar = hm3VarArr[i].e;
+            if (tdaVar != null) {
+                tdaVar.I0();
+            }
         }
-        return A(b2.emoji_status);
+        int i2 = 0;
+        while (i2 < 2) {
+            oo9 oo9Var = i2 == 0 ? hm3VarArr[z ? 1 : 0].d : hm3VarArr[z ? 1 : 0].e;
+            if (oo9Var != null) {
+                oo9Var.getAdapter();
+                oo9Var.setPinnedHeaderShadowDrawable(null);
+                if (this.actionBar.getTranslationY() != 0.0f) {
+                    ((xh6) oo9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
+                }
+            }
+            i2++;
+        }
     }
 }

@@ -1,6 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class n0e extends pqd implements y0e {
+public enum n0e extends u0e {
+    public n0e() {
+        super("AfterDoctypeSystemIdentifier", 64);
+    }
+
+    @Override // u0e
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        pyd pydVar = u0e.a;
+        if (d == '>') {
+            eydVar.j();
+            eydVar.c = pydVar;
+        } else if (d != 65535) {
+            eydVar.m(this);
+            eydVar.c = u0e.G0;
+        } else {
+            eydVar.l(this);
+            eydVar.j();
+            eydVar.c = pydVar;
+        }
+    }
 }

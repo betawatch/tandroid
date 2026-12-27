@@ -1,46 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vr6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ bv6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jt6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ vr6(bv6 bv6Var, int i, boolean z, boolean z2) {
-        this.b = bv6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+    public /* synthetic */ vr6(jt6 jt6Var, byte b) {
+        this.a = b;
+        this.b = jt6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        bv6 bv6Var = this.b;
+        jt6 jt6Var = this.b;
         switch (b) {
             case 0:
-                bv6Var.c2(z3, z2, z);
+                jt6Var.R.m();
+                break;
+            case 1:
+                jt6Var.S = null;
+                jt6Var.T = null;
+                jt6Var.o(true);
+                jt6Var.e.m(null, null, jt6Var.f, null);
+                bl1 bl1Var = jt6Var.n;
+                qj9 qj9Var = jt6Var.O;
+                bl1Var.setAnimation(qj9Var);
+                qj9Var.I(0);
+                jt6Var.Q = true;
+                break;
+            case 2:
+                jt6Var.Q = true;
                 break;
             default:
-                boolean z4 = bv6Var.N;
-                bv6Var.N = z3;
-                bv6Var.c2(z2, z, true);
-                bv6Var.N = z4;
+                EditTextBoldCursor editTextBoldCursor = jt6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    an.J3(editTextBoldCursor);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ vr6(bv6 bv6Var, boolean z, boolean z2, boolean z3) {
-        this.b = bv6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
     }
 }

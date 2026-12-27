@@ -1,60 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ij6 b;
-    public final /* synthetic */ String c;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ bj6(ij6 ij6Var, String str, byte b) {
-        this.a = b;
-        this.b = ij6Var;
-        this.c = str;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class bj6 extends vo5 {
+    public bj6(ej6 ej6Var, Bundle bundle) {
+        super(bundle);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ij6 ij6Var = this.b;
-        switch (b) {
-            case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    ij6Var.y("disablePasscodeRow");
+    public final void H0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (!(tLObject instanceof TLRPC.Updates)) {
+            if (!(tLObject instanceof TL_phone.groupCall)) {
+                if (tL_error != null) {
+                    ej6.d().g0(tL_error, false);
+                    return;
                 }
-                if ("change".equalsIgnoreCase(str)) {
-                    ij6Var.y("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    ij6Var.y("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    ij6Var.y("fingerprintRow");
-                    break;
-                }
-                break;
-            case 1:
-                if (ij6Var.a()) {
-                    ij6Var.x(str);
-                    break;
-                }
-                break;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    ij6Var.y("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    ij6Var.y("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    ij6Var.y("emailRow");
-                    break;
-                }
-                break;
-            default:
-                ij6Var.x(str);
-                break;
+                return;
+            }
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            kq7.w1(this.currentAccount).q4(groupcall.users, false);
+            kq7.w1(this.currentAccount).j4(groupcall.chats, false);
+            if (LaunchActivity.N1 != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                TLRPC.GroupCall groupCall = groupcall.call;
+                tL_inputGroupCall.id = groupCall.id;
+                tL_inputGroupCall.access_hash = groupCall.access_hash;
+                lre.g(LaunchActivity.N1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
+                return;
+            }
+            return;
         }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        kq7.w1(this.currentAccount).q4(updates.users, false);
+        kq7.w1(this.currentAccount).j4(updates.chats, false);
+        ArrayList A0 = kq7.A0(updates, fcc.class);
+        int size = A0.size();
+        TLRPC.GroupCall groupCall2 = null;
+        while (i < size) {
+            Object obj = A0.get(i);
+            i++;
+            groupCall2 = ((fcc) obj).call;
+        }
+        if (LaunchActivity.N1 == null || groupCall2 == null) {
+            return;
+        }
+        TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+        tL_inputGroupCall2.id = groupCall2.id;
+        tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+        lre.g(LaunchActivity.N1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
+    }
+
+    @Override // vo5
+    public final void z0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            TLRPC.User b2 = getMessagesController().b2((Long) hashSet.iterator().next());
+            TLRPC.UserFull c2 = getMessagesController().c2(b2.id);
+            if (c2 == null) {
+                rjd rjdVar = new rjd();
+                rjdVar.id = getMessagesController().s1(b2.id);
+                getConnectionsManager().sendRequest(rjdVar, new l34(this, b2, (byte) 18));
+                return;
+            }
+            lre.m(b2, false, c2.video_calls_available, getParentActivity(), c2, getAccountInstance());
+        } else {
+            pfd pfdVar = new pfd();
+            pfdVar.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(pfdVar, new l34(this, hashSet, (byte) 19));
+        }
+        finishFragment();
     }
 }

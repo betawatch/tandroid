@@ -1,78 +1,69 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.b0;
+import android.text.SpannableStringBuilder;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class m19 extends b19 {
-    public final /* synthetic */ byte r = 0;
-    public final /* synthetic */ tn9 s;
+public final class m19 extends FrameLayout {
+    public final /* synthetic */ byte a = 1;
+    public final n19 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m19(b0 b0Var, Context context) {
-        super(context, null);
-        this.s = b0Var;
+    public m19(Context context, krd krdVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        addView(linearLayout, tzg.e(-1, -2, 80));
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(context);
+        qsd.Y(textView, qsd.g(ord.A6, 100), krdVar);
+        textView.setTextSize(1, 13.0f);
+        de9.p(textView, 17, null, 2131743305);
+        linearLayout.addView(textView, tzg.t(-1, -2, 0, 16, 17, 17, 16));
+        n19 n19Var = new n19(krdVar, context, false);
+        this.b = n19Var;
+        String M0 = qo6.M0(2131743306, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "d ").setSpan(new hr2(0, context.getDrawable(R.drawable.msg_premium_normal)), 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) M0);
+        n19Var.n.setText(spannableStringBuilder);
+        linearLayout.addView(n19Var, tzg.t(-1, 48, 0, 16, 0, 16, 16));
     }
 
-    @Override // b19, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        z6c z6cVar;
-        boolean o;
-        z6c z6cVar2;
-        byte b = this.r;
-        tn9 tn9Var = this.s;
-        ImageView imageView = this.c;
-        switch (b) {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        l19 l19Var;
+        l19 l19Var2;
+        switch (this.a) {
             case 0:
-                RectF rectF = cn.P;
-                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                n19 n19Var = (n19) ((i01) tn9Var).d;
-                n19Var.j2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, n19Var.Y1);
-                canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), n19Var.j2.f);
-                super.dispatchDraw(canvas);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.Button");
+                n19 n19Var = this.b;
+                CharSequence text = (!n19Var.w || (l19Var2 = n19Var.r) == null) ? null : l19Var2.getText();
+                if (text == null && (l19Var = n19Var.n) != null) {
+                    text = l19Var.getText();
+                }
+                if (text != null) {
+                    accessibilityNodeInfo.setText(text);
+                    if (getContentDescription() == null) {
+                        accessibilityNodeInfo.setContentDescription(text);
+                        break;
+                    }
+                }
                 break;
             default:
-                float M = cn.M(10.0f);
-                RectF rectF2 = cn.P;
-                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) tn9Var).c;
-                premiumPreviewFragment.W.reset();
-                premiumPreviewFragment.W.postScale(1.0f, premiumPreviewFragment.R / 100.0f, 0.0f, 0.0f);
-                premiumPreviewFragment.W.postTranslate(0.0f, -this.f.e);
-                premiumPreviewFragment.V.setLocalMatrix(premiumPreviewFragment.W);
-                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.X);
-                z6cVar = ((e) premiumPreviewFragment).resourceProvider;
-                if (z6cVar != null) {
-                    z6cVar2 = ((e) premiumPreviewFragment).resourceProvider;
-                    o = z6cVar2.a();
-                } else {
-                    o = d7c.I.o();
-                }
-                if (o) {
-                    float M2 = cn.M(1.0f);
-                    premiumPreviewFragment.U.setStrokeWidth(M2);
-                    canvas.save();
-                    canvas.translate(rectF2.left, rectF2.top);
-                    rectF2.offset(-rectF2.left, -rectF2.top);
-                    float f = M2 / 2.0f;
-                    rectF2.inset(f, f);
-                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m19(i01 i01Var, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.s = i01Var;
+    public m19(n19 n19Var, Context context) {
+        super(context);
+        this.b = n19Var;
     }
 }

@@ -1,192 +1,400 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class x4b implements g46 {
-    public final ix7 a = new ix7();
-    public final wvd b = new wvd((byte) 7);
-    public final r29 c = new r29((Object) new w4b(2, null), (byte) 10);
+public class x4b {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public x4b(String str) {
+    public x4b(int i) {
+        this.a = i == 0 ? i46.a : new int[i];
+        this.b = i == 0 ? i46.c : new Object[i << 1];
     }
 
-    @Override // g46
-    public final Object a(qd3 qd3Var) {
-        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
-    }
-
-    @Override // g46
-    public final Object b(v13 v13Var) {
-        return new Integer(((AtomicInteger) this.b.b).get());
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005a, code lost:
-    
-        if (r8 != r5) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x005c, code lost:
-    
-        return r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004e, code lost:
-    
-        if (r8 != r5) goto L20;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
-    /* JADX WARN: Type inference failed for: r6v0, types: [x4b] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v6, types: [ix7] */
-    @Override // g46
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(a15 a15Var, v13 v13Var) {
-        u4b u4bVar;
-        int i;
-        Object obj;
-        Object obj2;
-        try {
-            if (v13Var instanceof u4b) {
-                u4bVar = (u4b) v13Var;
-                int i2 = u4bVar.e;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    u4bVar.e = i2 - TLObject.FLAG_31;
-                    Object obj3 = u4bVar.c;
-                    i = u4bVar.e;
-                    r23 r23Var = r23.a;
-                    if (i != 0) {
-                        blf.b(obj3);
-                        u4bVar.a = a15Var;
-                        ix7 ix7Var = this.a;
-                        u4bVar.b = ix7Var;
-                        u4bVar.e = 1;
-                        Object d = ix7Var.d(u4bVar);
-                        obj = ix7Var;
-                    } else {
-                        if (i != 1) {
-                            if (i != 2) {
-                                qac.g("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            Object obj4 = (gx7) u4bVar.a;
-                            blf.b(obj3);
-                            obj2 = obj4;
-                            return obj3;
-                        }
-                        Object obj5 = u4bVar.b;
-                        a15Var = (a15) u4bVar.a;
-                        blf.b(obj3);
-                        obj = obj5;
-                    }
-                    u4bVar.a = obj;
-                    u4bVar.b = null;
-                    u4bVar.e = 2;
-                    obj3 = a15Var.invoke(u4bVar);
-                    obj2 = obj;
+    public final int b(Object obj) {
+        int i = this.c << 1;
+        Object[] objArr = this.b;
+        if (obj == null) {
+            for (int i2 = 1; i2 < i; i2 += 2) {
+                if (objArr[i2] == null) {
+                    return i2 >> 1;
                 }
             }
-            if (i != 0) {
-            }
-            u4bVar.a = obj;
-            u4bVar.b = null;
-            u4bVar.e = 2;
-            obj3 = a15Var.invoke(u4bVar);
-            obj2 = obj;
-        } finally {
-            ((ix7) this).f(null);
+            return -1;
         }
-        u4bVar = new u4b(this, v13Var);
-        Object obj32 = u4bVar.c;
-        i = u4bVar.e;
-        r23 r23Var2 = r23.a;
+        for (int i3 = 1; i3 < i; i3 += 2) {
+            if (obj.equals(objArr[i3])) {
+                return i3 >> 1;
+            }
+        }
+        return -1;
     }
 
-    @Override // g46
-    public final gv4 d() {
+    public final int c(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        int b = i46.b(i2, i, this.a);
+        if (b < 0 || i46.a(obj, this.b[b << 1])) {
+            return b;
+        }
+        int i3 = b + 1;
+        while (i3 < i2 && this.a[i3] == i) {
+            if (i46.a(obj, this.b[i3 << 1])) {
+                return i3;
+            }
+            i3++;
+        }
+        for (int i4 = b - 1; i4 >= 0 && this.a[i4] == i; i4--) {
+            if (i46.a(obj, this.b[i4 << 1])) {
+                return i4;
+            }
+        }
+        return ~i3;
+    }
+
+    public final void clear() {
+        int i = this.c;
+        if (i > 0) {
+            this.a = i46.a;
+            this.b = i46.c;
+            i = 0;
+            this.c = 0;
+        }
+        if (i <= 0) {
+            return;
+        }
+        vh.b();
+    }
+
+    public final boolean containsKey(Object obj) {
+        return d(obj) >= 0;
+    }
+
+    public final boolean containsValue(Object obj) {
+        return b(obj) >= 0;
+    }
+
+    public final int d(Object obj) {
+        return obj == null ? e() : c(obj.hashCode(), obj);
+    }
+
+    public final int e() {
+        int i = this.c;
+        if (i == 0) {
+            return -1;
+        }
+        int b = i46.b(i, 0, this.a);
+        if (b < 0 || this.b[b << 1] == null) {
+            return b;
+        }
+        int i2 = b + 1;
+        while (i2 < i && this.a[i2] == 0) {
+            if (this.b[i2 << 1] == null) {
+                return i2;
+            }
+            i2++;
+        }
+        for (int i3 = b - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
+            if (this.b[i3 << 1] == null) {
+                return i3;
+            }
+        }
+        return ~i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        try {
+            if (obj instanceof x4b) {
+                int i = this.c;
+                if (i != ((x4b) obj).c) {
+                    return false;
+                }
+                x4b x4bVar = (x4b) obj;
+                for (int i2 = 0; i2 < i; i2++) {
+                    Object f = f(i2);
+                    Object i3 = i(i2);
+                    Object obj2 = x4bVar.get(f);
+                    if (i3 == null) {
+                        if (obj2 != null || !x4bVar.containsKey(f)) {
+                            return false;
+                        }
+                    } else if (!i3.equals(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
+                return false;
+            }
+            int i4 = this.c;
+            for (int i5 = 0; i5 < i4; i5++) {
+                Object f2 = f(i5);
+                Object i6 = i(i5);
+                Object obj3 = ((Map) obj).get(f2);
+                if (i6 == null) {
+                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
+                        return false;
+                    }
+                } else if (!i6.equals(obj3)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (ClassCastException | NullPointerException unused) {
+        }
+        return false;
+    }
+
+    public final Object f(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[i << 1];
+        }
+        oga.p(ayb.i(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final Object g(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.c)) {
+            oga.p(ayb.i(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        Object[] objArr = this.b;
+        int i3 = i << 1;
+        Object obj = objArr[i3 + 1];
+        if (i2 <= 1) {
+            clear();
+            return obj;
+        }
+        int i4 = i2 - 1;
+        int[] iArr = this.a;
+        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
+            if (i < i4) {
+                int i5 = i + 1;
+                su.b(i, i5, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                su.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
+            }
+            Object[] objArr3 = this.b;
+            int i6 = i4 << 1;
+            objArr3[i6] = null;
+            objArr3[i6 + 1] = null;
+        } else {
+            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
+            this.a = Arrays.copyOf(iArr, i7);
+            this.b = Arrays.copyOf(this.b, i7 << 1);
+            if (i2 != this.c) {
+                vh.b();
+                return null;
+            }
+            if (i > 0) {
+                su.b(0, 0, i, iArr, this.a);
+                su.c(0, 0, i3, objArr, this.b);
+            }
+            if (i < i4) {
+                int i8 = i + 1;
+                su.b(i, i8, i2, iArr, this.a);
+                su.c(i3, i8 << 1, i2 << 1, objArr, this.b);
+            }
+        }
+        if (i2 == this.c) {
+            this.c = i4;
+            return obj;
+        }
+        vh.b();
+        return null;
+    }
+
+    public final Object get(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
+        }
+        return null;
+    }
+
+    public final Object getOrDefault(Object obj, Object obj2) {
+        int d = d(obj);
+        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
+    }
+
+    public final Object h(int i, Object obj) {
+        if (i < 0 || i >= this.c) {
+            oga.p(ayb.i(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        int i2 = (i << 1) + 1;
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i2];
+        objArr[i2] = obj;
+        return obj2;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        Object[] objArr = this.b;
+        int i = this.c;
+        int i2 = 1;
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < i) {
+            Object obj = objArr[i2];
+            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
+            i3++;
+            i2 += 2;
+        }
+        return i4;
+    }
+
+    public final Object i(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[(i << 1) + 1];
+        }
+        oga.p(ayb.i(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final boolean isEmpty() {
+        return this.c <= 0;
+    }
+
+    public final Object put(Object obj, Object obj2) {
+        int e;
+        int i;
+        int i2 = this.c;
+        if (obj != null) {
+            i = obj.hashCode();
+            e = c(i, obj);
+        } else {
+            e = e();
+            i = 0;
+        }
+        if (e >= 0) {
+            int i3 = (e << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj3 = objArr[i3];
+            objArr[i3] = obj2;
+            return obj3;
+        }
+        int i4 = ~e;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i5 = 8;
+            if (i2 >= 8) {
+                i5 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i5 = 4;
+            }
+            this.a = Arrays.copyOf(iArr, i5);
+            this.b = Arrays.copyOf(this.b, i5 << 1);
+            if (i2 != this.c) {
+                vh.b();
+                return null;
+            }
+        }
+        if (i4 < i2) {
+            int[] iArr2 = this.a;
+            int i6 = i4 + 1;
+            su.b(i6, i4, i2, iArr2, iArr2);
+            Object[] objArr2 = this.b;
+            su.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
+        }
+        int i7 = this.c;
+        if (i2 == i7) {
+            int[] iArr3 = this.a;
+            if (i4 < iArr3.length) {
+                iArr3[i4] = i;
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = obj;
+                objArr3[i8 + 1] = obj2;
+                this.c = i7 + 1;
+                return null;
+            }
+        }
+        vh.b();
+        return null;
+    }
+
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 == null ? put(obj, obj2) : obj3;
+    }
+
+    public final boolean remove(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d < 0 || !i46.a(obj2, i(d))) {
+            return false;
+        }
+        g(d);
+        return true;
+    }
+
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        int d = d(obj);
+        if (d < 0 || !i46.a(obj2, i(d))) {
+            return false;
+        }
+        h(d, obj3);
+        return true;
+    }
+
+    public final int size() {
         return this.c;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0054  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    @Override // g46
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(o15 o15Var, v13 v13Var) {
-        v4b v4bVar;
-        int i;
-        ix7 ix7Var;
-        boolean z;
-        Throwable th;
-        if (v13Var instanceof v4b) {
-            v4bVar = (v4b) v13Var;
-            int i2 = v4bVar.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                v4bVar.e = i2 - TLObject.FLAG_31;
-                Object obj = v4bVar.c;
-                i = v4bVar.e;
-                if (i != 0) {
-                    blf.b(obj);
-                    ix7 ix7Var2 = this.a;
-                    boolean e = ix7Var2.e();
-                    try {
-                        Object valueOf = Boolean.valueOf(e);
-                        v4bVar.a = ix7Var2;
-                        v4bVar.b = e;
-                        v4bVar.e = 1;
-                        Object invoke = o15Var.invoke(valueOf, v4bVar);
-                        Object obj2 = r23.a;
-                        if (invoke == obj2) {
-                            return obj2;
-                        }
-                        ix7Var = ix7Var2;
-                        z = e;
-                        obj = invoke;
-                    } catch (Throwable th2) {
-                        ix7Var = ix7Var2;
-                        z = e;
-                        th = th2;
-                        if (z) {
-                            ix7Var.f(null);
-                        }
-                        throw th;
-                    }
-                } else {
-                    if (i != 1) {
-                        qac.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    z = v4bVar.b;
-                    ix7Var = v4bVar.a;
-                    try {
-                        blf.b(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
-                        if (z) {
-                        }
-                        throw th;
-                    }
-                }
-                if (z) {
-                    ix7Var.f(null);
-                }
-                return obj;
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 28);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object f = f(i2);
+            if (f != sb) {
+                sb.append(f);
+            } else {
+                sb.append("(this Map)");
+            }
+            sb.append('=');
+            Object i3 = i(i2);
+            if (i3 != sb) {
+                sb.append(i3);
+            } else {
+                sb.append("(this Map)");
             }
         }
-        v4bVar = new v4b(this, v13Var);
-        Object obj3 = v4bVar.c;
-        i = v4bVar.e;
-        if (i != 0) {
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public final Object remove(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return g(d);
         }
-        if (z) {
+        return null;
+    }
+
+    public final Object replace(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return h(d, obj2);
         }
-        return obj3;
+        return null;
     }
 }

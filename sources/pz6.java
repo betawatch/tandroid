@@ -1,129 +1,111 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class pz6 extends a1b {
-    public final /* synthetic */ qz6 n2;
+public abstract class pz6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public u11 c;
+    public long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pz6(qz6 qz6Var, Context context, long j, s0b s0bVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, qz6 qz6Var2, oz6 oz6Var, z6c z6cVar, jo0 jo0Var) {
-        super(context, j, s0bVar, 0, null, chatFull, userFull, i, 0, qz6Var2, oz6Var, 0, z6cVar, jo0Var);
-        this.n2 = qz6Var;
-    }
-
-    @Override // a1b
-    public final boolean I() {
-        qz6 qz6Var = this.n2;
-        return qz6Var.k0() || qz6Var.a == 3;
-    }
-
-    @Override // a1b
-    public final void P0(SparseArray sparseArray) {
-        int size = sparseArray.size();
-        qz6 qz6Var = this.n2;
-        qz6Var.w = sparseArray;
-        d81 d81Var = qz6Var.R;
-        if (d81Var != null) {
-            d81Var.setEnabled(size > 0);
-            qz6Var.R.c(size, true);
-            if (qz6Var.V.getClosestTab() == 8) {
-                qz6Var.R.i(uo6.G(size, "ArchiveStories", new Object[0]), true, true);
-            }
+    public final void a(ArrayList arrayList, boolean z) {
+        TextView textView = this.b;
+        u11 u11Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(u11Var, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
+        } else {
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            u11Var.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
         }
     }
 
-    @Override // a1b
-    public final void X0(boolean z) {
-        int i;
-        qz6 qz6Var = this.n2;
-        Activity parentActivity = qz6Var.getParentActivity();
-        i = ((e) qz6Var).classGuid;
-        cn.C2(parentActivity, i);
-    }
-
-    @Override // a1b
-    public final void Y0() {
-        super.Y0();
-        this.n2.m0();
-    }
-
-    @Override // a1b
-    public final void Z0(float f) {
-        qz6 qz6Var = this.n2;
-        if (qz6Var.a != 1) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        int i = Math.round(f - 8.0f) > 0 ? 1 : 0;
-        rw6 rw6Var = qz6Var.N;
-        if (rw6Var != null && qz6Var.P != i) {
-            qz6Var.P = i;
-            rw6Var.r(qz6Var.O[i], true);
+        return true;
+    }
+
+    public long getSize() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(qo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, ord.h0);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onInterceptTouchEvent(motionEvent);
         }
-        qz6Var.n0(true);
+        return true;
     }
 
-    @Override // a1b
-    public final int getInitialTab() {
-        return this.n2.W;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(80.0f), TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - an.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(w50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), an.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
+        this.c.measure(g19.g(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
     }
 
-    @Override // a1b
-    public final String getStoriesHashtag() {
-        return this.n2.h;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return true;
     }
 
-    @Override // a1b
-    public final String getStoriesHashtagUsername() {
-        return this.n2.n;
-    }
-
-    @Override // a1b
-    public final boolean k0() {
-        qz6 qz6Var = this.n2;
-        return qz6Var.a == 0 && qz6Var.e == qz6Var.getUserConfig().e() && qz6Var.f == 0;
-    }
-
-    @Override // a1b
-    public final boolean l0() {
-        return this.n2.k0();
-    }
-
-    @Override // a1b
-    public final boolean n0() {
-        return this.n2.a == 2;
-    }
-
-    @Override // a1b
-    public final boolean q() {
-        return !this.n2.k0();
-    }
-
-    @Override // a1b
-    public final void r1(boolean z) {
-        if (this.r1 != z) {
-            super.r1(z);
-            qz6 qz6Var = this.n2;
-            if (qz6Var.k0()) {
-                if (z) {
-                    x1(null);
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(qo6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, an.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
                 }
-                this.C1 = z;
-            }
-            ep0 ep0Var = qz6Var.S;
-            if (ep0Var != null) {
-                ep0Var.a(z, true);
+                f2 = max + f;
             }
         }
+        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    @Override // a1b
-    public final boolean y0() {
-        return this.n2.k0();
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

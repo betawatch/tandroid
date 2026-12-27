@@ -1,53 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class an9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final /* synthetic */ View b;
-    final /* synthetic */ Path c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ un9 e;
+public final class an9 extends kce {
+    public static final /* synthetic */ int b = 0;
 
-    public an9(un9 un9Var, View view, Path path, RectF rectF) {
-        this.e = un9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    static {
+        kce.h(new an9());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int u0 = d7c.u0(d7c.X5, this.e.r2);
-        Paint paint = this.a;
-        paint.setColor(mr2.p(u0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
+    @Override // kce
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        ej7 ej7Var = (ej7) view;
+        ej7Var.a((TLObject) lceVar.H, lceVar.A, true);
+        ej7Var.setOnClickListener(lceVar.E);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // kce
+    public final boolean c(lce lceVar, lce lceVar2) {
+        return lceVar.C == lceVar2.C;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    @Override // kce
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        ej7 ej7Var = new ej7(context);
+        ej7Var.setBackground(ord.L0(false));
+        return ej7Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // kce
+    public final boolean e(lce lceVar, lce lceVar2) {
+        return lceVar.C == lceVar2.C;
     }
 }

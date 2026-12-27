@@ -1,150 +1,85 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class cwa extends tn9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public final jv6 e = new jv6();
-    public final /* synthetic */ jwa f;
+public final class cwa extends oo9 {
+    public final /* synthetic */ byte i3;
+    public final /* synthetic */ bxa j3;
 
-    public cwa(jwa jwaVar, Context context) {
-        this.f = jwaVar;
-        this.c = context;
-        E();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cwa(bxa bxaVar, Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.i3 = b;
+        this.j3 = bxaVar;
     }
 
-    @Override // tn9
-    public final boolean D(vo9 vo9Var) {
-        return vo9Var.f != 1;
+    @Override // oo9
+    public final boolean L0(float f) {
+        byte b = this.i3;
+        float f2 = 58.0f;
+        bxa bxaVar = this.j3;
+        switch (b) {
+            case 0:
+                if (bxaVar.b2 && bxaVar.i2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f >= an.M(f2) + bxaVar.A2.b) {
+                    break;
+                }
+                break;
+            default:
+                if (bxaVar.b2 && bxaVar.i2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f >= an.M(f2) + bxaVar.A2.b) {
+                    break;
+                }
+                break;
+        }
+        return true;
     }
 
-    public final void E() {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        ArrayList arrayList = this.d;
-        arrayList.clear();
-        jv6 jv6Var = this.e;
-        jv6Var.b();
-        jwa jwaVar = this.f;
-        long j = yuc.h(jwaVar.a).n;
-        if (jwaVar.T1) {
-            bwa bwaVar = new bwa();
-            bwaVar.id = Long.MAX_VALUE;
-            arrayList.add(bwaVar);
-            jv6Var.k(bwaVar.id, bwaVar);
-        }
-        if (!cq7.w1(jwaVar.a).H.isEmpty()) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) cq7.w1(jwaVar.a).H.get(0);
-            arrayList.add(dialog);
-            jv6Var.k(dialog.id, dialog);
-        }
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = cq7.w1(jwaVar.a).y;
-        for (int i = 0; i < arrayList3.size(); i++) {
-            TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList3.get(i);
-            if (dialog2 instanceof TLRPC.TL_dialog) {
-                long j2 = dialog2.id;
-                if (j2 != j && !im3.B(j2)) {
-                    if (im3.D(dialog2.id)) {
-                        if (dialog2.folder_id == 1) {
-                            arrayList2.add(dialog2);
-                        } else {
-                            arrayList.add(dialog2);
-                        }
-                        jv6Var.k(dialog2.id, dialog2);
-                    } else {
-                        TLRPC.Chat O0 = cq7.w1(jwaVar.a).O0(Long.valueOf(-dialog2.id));
-                        if (O0 != null && !fh2.r0(O0) && ((!O0.gigagroup || fh2.N(O0)) && (!fh2.T(O0) || O0.creator || (((tL_chatAdminRights = O0.admin_rights) != null && tL_chatAdminRights.post_messages) || O0.megagroup)))) {
-                            if (dialog2.folder_id == 1) {
-                                arrayList2.add(dialog2);
-                            } else {
-                                arrayList.add(dialog2);
-                            }
-                            jv6Var.k(dialog2.id, dialog2);
-                        }
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        byte b = this.i3;
+        float f = 58.0f;
+        bxa bxaVar = this.j3;
+        switch (b) {
+            case 0:
+                oo9 oo9Var = bxaVar.y1;
+                if (oo9Var.getVisibility() != 8) {
+                    canvas.save();
+                    int i = bxaVar.j2;
+                    if (bxaVar.b2 && bxaVar.i2[1] != null) {
+                        f = 111.0f;
                     }
+                    canvas.clipRect(0, an.M(f) + i, getWidth(), getHeight());
                 }
-            }
-        }
-        arrayList.addAll(arrayList2);
-        wx1 wx1Var = jwaVar.Z1;
-        if (wx1Var != null) {
-            int i2 = wx1Var.a;
-            if (i2 == 1) {
-                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
-                arrayList.clear();
-                arrayList.addAll(arrayList4);
-            } else if (i2 == 2) {
-                while (!arrayList.isEmpty() && arrayList.size() < 80) {
-                    arrayList.add((TLRPC.Dialog) y50.g(1, arrayList));
+                super.draw(canvas);
+                if (oo9Var.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
                 }
-            }
-        }
-        f();
-    }
-
-    @Override // zn9
-    public final int b() {
-        int size = this.d.size();
-        return size != 0 ? size + 1 : size;
-    }
-
-    @Override // zn9
-    public final int d(int i) {
-        return i == 0 ? 1 : 0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
-    @Override // zn9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(vo9 vo9Var, int i) {
-        TLRPC.Dialog dialog;
-        if (vo9Var.f != 0) {
-            return;
-        }
-        mwa mwaVar = (mwa) vo9Var.a;
-        int i2 = i - 1;
-        if (i2 >= 0) {
-            ArrayList arrayList = this.d;
-            if (i2 < arrayList.size()) {
-                dialog = (TLRPC.Dialog) arrayList.get(i2);
-                if (dialog == null) {
-                    jwa jwaVar = this.f;
-                    mwaVar.d((TLRPC.TL_forumTopic) jwaVar.P1.get(dialog), cq7.w1(jwaVar.a).F2(dialog.id), false);
-                    long j = dialog.id;
-                    mwaVar.c(j, jwaVar.O1.h(j) >= 0, null);
-                    return;
+                break;
+            default:
+                oo9 oo9Var2 = bxaVar.y1;
+                if (oo9Var2.getVisibility() != 8) {
+                    canvas.save();
+                    int i2 = bxaVar.j2;
+                    if (bxaVar.b2 && bxaVar.i2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, an.M(f) + i2, getWidth(), getHeight());
                 }
-                return;
-            }
+                super.draw(canvas);
+                if (oo9Var2.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
         }
-        dialog = null;
-        if (dialog == null) {
-        }
-    }
-
-    @Override // zn9
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View view;
-        jwa jwaVar = this.f;
-        Context context = this.c;
-        if (i != 0) {
-            view = new View(context);
-            view.setLayoutParams(new ho9(-1, cn.M((!jwaVar.b2 || jwaVar.i2[1] == null) ? 56.0f : 109.0f)));
-        } else {
-            awa awaVar = new awa(this, context, jwaVar.K0);
-            awaVar.setLayoutParams(new ho9(-1, cn.M(100.0f)));
-            view = awaVar;
-        }
-        return new en9(view);
     }
 }

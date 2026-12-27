@@ -1,38 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
 public final class k21 {
-    public final long a;
-    public int b;
-    public i21 c;
-    public i21 d;
-    public int e;
-    public long f;
-    public boolean g;
-    public byte[] h;
-    public int i;
-    public int j;
-    public final LinkedHashMap k = new LinkedHashMap();
-    public long l;
+    public long a;
+    public long b;
+    public int c;
+    public int d;
+    public Object e;
 
-    public k21(long j) {
-        this.a = j;
-    }
-
-    public final boolean a() {
-        if (this.h == null) {
-            return false;
-        }
-        Iterator it = this.k.values().iterator();
-        while (it.hasNext()) {
-            if (((s21) it.next()).i == null) {
-                return false;
-            }
-        }
-        return true;
+    public k21(m21 m21Var, long j, int i) {
+        this.a = m21Var.a;
+        this.b = j;
+        this.c = i;
+        this.d = m21Var.e;
+        this.e = m21Var;
     }
 }

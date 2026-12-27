@@ -1,48 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class yhd implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ aid b;
-    public final /* synthetic */ zhd c;
-    public final /* synthetic */ ohd d;
+public final class yhd extends TLMethod {
+    public TLRPC.InputStickerSet stickerset;
+    public String title;
 
-    public /* synthetic */ yhd(aid aidVar, ohd ohdVar, zhd zhdVar) {
-        this.b = aidVar;
-        this.d = ohdVar;
-        this.c = zhdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ohd ohdVar = this.d;
-        zhd zhdVar = this.c;
-        aid aidVar = this.b;
-        switch (b) {
-            case 0:
-                if (ohdVar == null) {
-                    if (zhdVar.e == null) {
-                        aidVar.e(zhdVar);
-                        break;
-                    } else {
-                        aidVar.c(zhdVar);
-                        break;
-                    }
-                } else {
-                    aidVar.a(zhdVar, ohdVar);
-                    break;
-                }
-            default:
-                aidVar.a(zhdVar, ohdVar);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stickers.renameStickerSet";
     }
 
-    public /* synthetic */ yhd(aid aidVar, zhd zhdVar, ohd ohdVar) {
-        this.b = aidVar;
-        this.c = zhdVar;
-        this.d = ohdVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(306912256);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
     }
 }

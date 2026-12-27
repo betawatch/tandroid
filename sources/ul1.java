@@ -1,35 +1,31 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ul1 implements arc {
+public final /* synthetic */ class ul1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nm1 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ TLRPC.TL_error b;
 
-    public /* synthetic */ ul1(nm1 nm1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public /* synthetic */ ul1(TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = nm1Var;
-        this.c = twoStepVerificationActivity;
+        this.b = tL_error;
     }
 
-    @Override // arc
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        nm1 nm1Var = this.b;
+        TLRPC.TL_error tL_error = this.b;
         switch (b) {
             case 0:
-                nm1Var.G(false, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
-                break;
-            case 1:
-                nm1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                x51.e0(tL_error);
                 break;
             default:
-                nm1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                if (tL_error != null) {
+                    x51.e0(tL_error);
+                    break;
+                }
                 break;
         }
     }

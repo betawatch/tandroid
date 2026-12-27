@@ -1,39 +1,28 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class w45 {
-    public final List a;
-    public final boolean b;
+public final class w45 implements vjb {
+    public final TaskCompletionSource a;
 
-    public w45(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (list.isEmpty()) {
-            to6.k("credentialOptions should not be empty");
-            throw null;
+    public w45(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override // vjb
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override // vjb
+    public final boolean b(ad0 ad0Var) {
+        int i = ad0Var.b;
+        if (i != 3 && i != 4 && i != 5) {
+            return false;
         }
-        if (list.size() > 1) {
-            List list2 = list;
-            int i = 0;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator it = list2.iterator();
-                while (it.hasNext()) {
-                    if ((((j73) it.next()) instanceof y45) && (i = i + 1) < 0) {
-                        throw new ArithmeticException("Count overflow has happened.");
-                    }
-                }
-            }
-            if (i > 0 && i != this.a.size()) {
-                to6.k("Digital Credential Option cannot be used with other credential option.");
-                throw null;
-            }
-            for (j73 j73Var : this.a) {
-            }
-        }
+        this.a.trySetResult(ad0Var.a);
+        return true;
     }
 }

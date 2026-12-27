@@ -1,71 +1,61 @@
 // default package
 
-import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final class i4b extends h4b {
-    public final e4b H;
-    public final si0 I;
-    public float J;
-    public float K;
-    public float L;
-    public View M;
-    public boolean N;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i4b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n4b b;
 
-    public i4b(e4b e4bVar, zi0 zi0Var, z6c z6cVar, si0 si0Var) {
-        super(e4bVar, zi0Var, z6cVar);
-        this.H = e4bVar;
-        this.I = si0Var;
+    public /* synthetic */ i4b(n4b n4bVar, byte b) {
+        this.a = b;
+        this.b = n4bVar;
     }
 
-    @Override // h4b, kf7
-    public final boolean c(t7 t7Var, RectF rectF) {
-        float width = this.M.getWidth() / 2.0f;
-        float M = cn.M(40.0f) / 2.0f;
-        float height = this.N ? 0.0f : this.M.getHeight() - cn.M(40.0f);
-        rectF.set(width - M, height, width + M, cn.M(40.0f) + height);
-        return true;
-    }
-
-    @Override // h4b, kf7
-    public final int getMenuExtraBelow() {
-        return -cn.M(46.0f);
-    }
-
-    @Override // h4b, kf7
-    public final int getMenuLiftedClipTop() {
-        return ((ycd) this.I.b).Q0().intValue();
-    }
-
-    @Override // h4b, kf7
-    public final View getMenuLiftedView() {
-        return this.M;
-    }
-
-    @Override // h4b, kf7
-    public final int getMenuShiftY() {
-        return cn.M(46.0f);
-    }
-
-    @Override // h4b, kf7
-    public final View getMenuView() {
-        return null;
-    }
-
-    @Override // h4b, kf7
-    public final float j(RectF rectF) {
-        rectF.set(this.J, this.K, this.M.getWidth() - this.J, this.M.getHeight() - this.K);
-        return this.L;
-    }
-
-    @Override // h4b, kf7
-    public final boolean k() {
-        return this.N;
-    }
-
-    @Override // h4b
-    public final void e(View view, boolean z) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        n4b n4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (!n4bVar.R && n4bVar.Q) {
+                    n4bVar.y(true);
+                    break;
+                } else {
+                    d6 d6Var = n4bVar.n0;
+                    if (d6Var != null) {
+                        d6Var.b(-1);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                if (n4bVar.s.length() != 0) {
+                    n4bVar.s.setText("");
+                } else if (n4bVar.K()) {
+                    while (n4bVar.K()) {
+                        n4bVar.W();
+                    }
+                } else if (n4bVar.Q()) {
+                    n4bVar.v();
+                }
+                n4bVar.s.requestFocus();
+                an.J3(n4bVar.s);
+                break;
+            default:
+                if (n4bVar.s.length() == 0) {
+                    if (!n4bVar.Q()) {
+                        n4bVar.y(true);
+                        break;
+                    } else {
+                        n4bVar.v();
+                        break;
+                    }
+                } else {
+                    n4bVar.s.setText("");
+                    break;
+                }
+        }
     }
 }

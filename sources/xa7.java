@@ -1,118 +1,17 @@
 // default package
 
-import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xa7 implements kb7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lb7 b;
+public final class xa7 extends Handler {
+    public rt6 a;
+    public final /* synthetic */ ab7 b;
 
-    public /* synthetic */ xa7(lb7 lb7Var, nj9 nj9Var) {
-        this.a = (byte) 1;
-        this.b = lb7Var;
-    }
-
-    @Override // kb7
-    public final void a(s97 s97Var) {
-        byte b = this.a;
-        lb7 lb7Var = this.b;
-        switch (b) {
-            case 0:
-                lb7Var.j.m(s97Var);
-                break;
-            case 1:
-                ta7 ta7Var = lb7Var.j;
-                ta7Var.t();
-                if (ta7Var.t.S0() != null) {
-                    h5g h5gVar = ta7Var.e;
-                    ta7Var.q(s97Var);
-                    h5gVar.getClass();
-                    vaf.c(new csa(-6));
-                    break;
-                }
-                break;
-            case 2:
-                ta7 ta7Var2 = lb7Var.j;
-                ta7Var2.t();
-                ta7Var2.t.S();
-                break;
-            case 3:
-                ta7 ta7Var3 = lb7Var.j;
-                ta7Var3.t();
-                ta7Var3.t.C();
-                break;
-            case 4:
-                ta7 ta7Var4 = lb7Var.j;
-                ta7Var4.t();
-                ta7Var4.t.L0();
-                break;
-            case 5:
-                ta7 ta7Var5 = lb7Var.j;
-                ta7Var5.t();
-                ta7Var5.t.K0();
-                break;
-            case 6:
-                ta7 ta7Var6 = lb7Var.j;
-                ta7Var6.getClass();
-                m06 c = vaf.c(Boolean.TRUE);
-                pa7 pa7Var = new pa7(ta7Var6, s97Var, true);
-                c.b(new d25((Object) c, (Object) pa7Var, (byte) 0), new bj2(ta7Var6, (byte) 2));
-                break;
-            case 7:
-                ta7 ta7Var7 = lb7Var.j;
-                ta7Var7.t();
-                ta7Var7.t.d();
-                break;
-            case 8:
-                ta7 ta7Var8 = lb7Var.j;
-                ta7Var8.t();
-                ta7Var8.t.stop();
-                break;
-            case 9:
-                ta7 ta7Var9 = lb7Var.j;
-                ta7Var9.t();
-                pw8 pw8Var = ta7Var9.t;
-                if (!swc.i0(pw8Var, ta7Var9.p)) {
-                    if (pw8Var != null && pw8Var.m0(1)) {
-                        pw8Var.a();
-                        break;
-                    }
-                } else {
-                    swc.N(pw8Var);
-                    break;
-                }
-                break;
-            case 10:
-                ta7 ta7Var10 = lb7Var.j;
-                ta7Var10.t();
-                ta7Var10.t.J0();
-                break;
-            case 11:
-                ta7 ta7Var11 = lb7Var.j;
-                ta7Var11.t();
-                ta7Var11.t.d0();
-                break;
-            default:
-                ta7 ta7Var12 = lb7Var.j;
-                ta7Var12.t();
-                pw8 pw8Var2 = ta7Var12.t;
-                String str = swc.a;
-                if (pw8Var2 != null && pw8Var2.m0(1)) {
-                    pw8Var2.a();
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ xa7(lb7 lb7Var, byte b) {
-        this.a = b;
-        this.b = lb7Var;
-    }
-
-    public /* synthetic */ xa7(lb7 lb7Var, dra draVar, Bundle bundle) {
-        this.a = (byte) 0;
-        this.b = lb7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xa7(ab7 ab7Var, Looper looper) {
+        super(looper);
+        this.b = ab7Var;
     }
 }

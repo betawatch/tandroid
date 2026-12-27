@@ -1,37 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fu1 extends fy1 {
-    public final /* synthetic */ byte f;
-    public boolean h;
+public final class fu1 extends ey1 {
+    public final /* synthetic */ rx1 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fu1(Context context, dx5 dx5Var, Bundle bundle, byte b) {
-        super(context, dx5Var, bundle);
-        this.f = b;
+    public fu1(rx1 rx1Var, Context context) {
+        super(context);
+        this.d = rx1Var;
     }
 
-    @Override // fy1
-    public final void a() {
-        switch (this.f) {
-            case 0:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    break;
-                }
-                break;
-            default:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        rx1 rx1Var = this.d;
+        eu1 eu1Var = rx1Var.e0;
+        if (eu1Var != null) {
+            eu1Var.invalidate();
         }
+        if (getVisibility() != 8) {
+            rx1Var.P7(true);
+            FrameLayout frameLayout = rx1Var.V;
+            if (frameLayout != null) {
+                frameLayout.setTranslationY(f);
+            }
+            rx1Var.W7();
+            rx1Var.Y7();
+            View view = rx1Var.fragmentView;
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        FrameLayout frameLayout;
+        super.setVisibility(i);
+        if (i != 8 || (frameLayout = this.d.V) == null) {
+            return;
+        }
+        frameLayout.setTranslationY(0.0f);
     }
 }

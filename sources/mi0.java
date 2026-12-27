@@ -1,79 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class mi0 implements kc3 {
-    private qc3 dataSpec;
-    private final boolean isNetwork;
-    private int listenerCount;
-    private final ArrayList<kmc> listeners = new ArrayList<>(1);
+public final class mi0 extends oi0 {
+    public final char[] e;
 
-    public mi0(boolean z) {
-        this.isNetwork = z;
-    }
-
-    @Override // kc3
-    public final void addTransferListener(kmc kmcVar) {
-        kmcVar.getClass();
-        if (this.listeners.contains(kmcVar)) {
-            return;
-        }
-        this.listeners.add(kmcVar);
-        this.listenerCount++;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
-    
-        if ((r0.h & 8) != 8) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void bytesTransferred(int i) {
-        qc3 qc3Var = this.dataSpec;
-        String str = swc.a;
-        for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            kmc kmcVar = this.listeners.get(i2);
-            boolean z = this.isNetwork;
-            wf3 wf3Var = (wf3) kmcVar;
-            synchronized (wf3Var) {
-                if (z) {
-                    if (qc3Var != null) {
-                    }
-                    wf3Var.i += i;
-                }
-            }
+    public mi0(li0 li0Var) {
+        super(li0Var, (Character) null);
+        this.e = new char[512];
+        char[] cArr = li0Var.b;
+        i4h.f(cArr.length == 16);
+        for (int i = 0; i < 256; i++) {
+            char[] cArr2 = this.e;
+            cArr2[i] = cArr[i >>> 4];
+            cArr2[i | 256] = cArr[i & 15];
         }
     }
 
-    @Override // kc3
-    public Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
-    }
-
-    public final void transferEnded() {
-        qc3 qc3Var = this.dataSpec;
-        String str = swc.a;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((wf3) this.listeners.get(i)).g(qc3Var, this.isNetwork);
-        }
-        this.dataSpec = null;
-    }
-
-    public final void transferInitializing(qc3 qc3Var) {
-        for (int i = 0; i < this.listenerCount; i++) {
-            this.listeners.get(i).getClass();
-        }
-    }
-
-    public final void transferStarted(qc3 qc3Var) {
-        this.dataSpec = qc3Var;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((wf3) this.listeners.get(i)).h(qc3Var, this.isNetwork);
+    @Override // oi0
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        i4h.n(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
     }
 }

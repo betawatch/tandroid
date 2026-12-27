@@ -1,74 +1,83 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ns1 implements w3d {
-    public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ HorizontalScrollView d;
-    public final /* synthetic */ SparseIntArray e;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final /* synthetic */ int[] g;
+public final class ns1 implements fo9 {
+    public final /* synthetic */ rx1 a;
 
-    public ns1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.a = atomicBoolean;
-        this.b = linearLayout;
-        this.c = i;
-        this.d = horizontalScrollView;
-        this.e = sparseIntArray;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.g = iArr;
+    public ns1(rx1 rx1Var) {
+        this.a = rx1Var;
     }
 
-    @Override // w3d
-    public final void a(int i) {
-        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
+    @Override // fo9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(float f, float f2, int i, View view) {
+        boolean z;
+        boolean z2;
+        a aVar;
+        View view2;
+        boolean z3;
+        rx1 rx1Var = this.a;
+        fw1 fw1Var = rx1Var.D9;
+        if ((fw1Var == null || !fw1Var.z) && !rx1Var.J7()) {
+            z = ((e) rx1Var).inPreviewMode;
+            if (!z && !rx1Var.yb) {
+                rx1Var.W4 = true;
+                if (view instanceof zn1) {
+                    zn1 zn1Var = (zn1) view;
+                    vh7 messageObject = zn1Var.getMessageObject();
+                    if (messageObject != null) {
+                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && zn1Var.getMessageObject().D != 21 && !zn1Var.getMessageObject().j5() && zn1Var.getMessageObject().D != 30) {
+                            z2 = false;
+                            aVar = ((e) rx1Var).actionBar;
+                            if (!aVar.D() || (rx1Var.m8() && !z2)) {
+                                view2 = view;
+                                rx1Var.cb(view2, f, f2, view2 instanceof wf2 ? !((wf2) view2).O2(f) : false);
+                                z3 = true;
+                            } else {
+                                z3 = rx1Var.f6(view, false, true, f, f2, true, true, false);
+                                view2 = view;
+                            }
+                            if (view2 instanceof wf2) {
+                                wf2 wf2Var = (wf2) view2;
+                                if (wf2Var.getMessageObject() != null && wf2Var.getMessageObject().D != 27) {
+                                    rx1Var.Vc(i);
+                                    return true;
+                                }
+                            }
+                            return z3;
+                        }
+                    }
+                }
+                z2 = true;
+                aVar = ((e) rx1Var).actionBar;
+                if (aVar.D()) {
+                }
+                view2 = view;
+                rx1Var.cb(view2, f, f2, view2 instanceof wf2 ? !((wf2) view2).O2(f) : false);
+                z3 = true;
+                if (view2 instanceof wf2) {
+                }
+                return z3;
+            }
+        }
+        return false;
     }
 
-    @Override // w3d
-    public final void b(float f, int i, int i2) {
-        HorizontalScrollView horizontalScrollView;
-        if (this.a.get()) {
-            return;
-        }
-        float f2 = -1.0f;
-        float f3 = -1.0f;
-        int i3 = 0;
-        while (true) {
-            LinearLayout linearLayout = this.b;
-            int childCount = linearLayout.getChildCount();
-            horizontalScrollView = this.d;
-            if (i3 >= childCount) {
-                break;
-            }
-            lk9 lk9Var = (lk9) linearLayout.getChildAt(i3);
-            lk9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
-            if (i3 == i) {
-                f2 = lk9Var.getX() - ((horizontalScrollView.getWidth() - lk9Var.getWidth()) / 2.0f);
-            }
-            if (i3 == i + 1) {
-                f3 = lk9Var.getX() - ((horizontalScrollView.getWidth() - lk9Var.getWidth()) / 2.0f);
-            }
-            i3++;
-        }
-        if (f2 != -1.0f && f3 != -1.0f) {
-            horizontalScrollView.setScrollX((int) pl4.z(f3, f2, f, f2));
-        }
-        SparseIntArray sparseIntArray = this.e;
-        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
+    @Override // fo9
+    public final void g() {
     }
 
-    @Override // w3d
-    public final void c(int i) {
-        if (i == 0) {
-            this.a.set(false);
-        }
+    @Override // fo9
+    public final void j(float f) {
     }
 }

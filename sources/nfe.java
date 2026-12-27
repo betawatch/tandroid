@@ -1,36 +1,41 @@
 // default package
 
-import java.nio.ByteBuffer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public abstract class nfe {
-    public static ByteBuffer a(p68 p68Var) {
-        ByteBuffer byteBuffer = p68Var.b;
-        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 9);
-        allocate.put((byte) ((p68Var.a << 3) | 2));
-        int remaining = byteBuffer.remaining();
-        tjf.f(remaining > 0);
-        int i = remaining;
-        int i2 = 0;
-        do {
-            i2++;
-            i >>= 7;
-        } while (i != 0);
-        ByteBuffer allocate2 = ByteBuffer.allocate(i2);
-        tjf.q(i2 < 8);
-        for (int i3 = 0; i3 < i2; i3++) {
-            int i4 = (byte) (remaining & v28.K1);
-            remaining >>= 7;
-            if (remaining != 0) {
-                i4 |= 128;
-            }
-            allocate2.put((byte) i4);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nfe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
+
+    public /* synthetic */ nfe(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                break;
+            case 1:
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                    break;
+                }
+                break;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
+                break;
+            default:
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
+                break;
         }
-        allocate2.flip();
-        allocate.put(allocate2);
-        allocate.put(byteBuffer.duplicate());
-        allocate.flip();
-        return allocate;
     }
 }

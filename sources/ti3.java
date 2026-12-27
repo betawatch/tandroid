@@ -1,29 +1,24 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.lang.reflect.InvocationTargetException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ti3 extends enf {
-    public final Object a = new Object();
-    public final ExecutorService b = Executors.newFixedThreadPool(4, new si3());
-    public volatile Handler c;
+public final class ti3 extends zi3 implements Comparable {
+    public final int e;
+    public final int f;
 
-    public static Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return hq.c(looper);
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
-            return new Handler(looper);
-        } catch (InvocationTargetException unused2) {
-            return new Handler(looper);
-        }
+    public ti3(int i, v5e v5eVar, int i2, wi3 wi3Var, int i3) {
+        super(i, v5eVar, i2);
+        this.e = de9.c(i3, wi3Var.B0) ? 1 : 0;
+        this.f = this.d.b();
+    }
+
+    @Override // zi3
+    public final int a() {
+        return this.e;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.f, ((ti3) obj).f);
     }
 }

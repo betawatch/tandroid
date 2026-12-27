@@ -1,31 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class j9c implements q9c {
-    public boolean a;
-    public final /* synthetic */ wx1 b;
+public final class j9c extends TLObject {
+    public double current;
+    public double previous;
 
-    public j9c(wx1 wx1Var, boolean z) {
-        this.b = wx1Var;
-        this.a = z;
+    public static j9c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (j9c) TLObject.TLdeserialize("statsAbsValueAndPrev", -884757282 != i ? null : new j9c(), inputSerializedData, i, z);
     }
 
-    @Override // q9c
-    public final boolean a() {
-        return this.a;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "statsAbsValueAndPrev";
     }
 
-    @Override // q9c
-    public final boolean o() {
-        return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.current = inputSerializedData.readDouble(z);
+        this.previous = inputSerializedData.readDouble(z);
     }
 
-    @Override // q9c
-    public final void u(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        ux1 ux1Var = this.b.Ma;
-        ux1Var.s(ux1Var.f, ux1Var.g, z, Boolean.valueOf(z2), false);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-884757282);
+        outputSerializedData.writeDouble(this.current);
+        outputSerializedData.writeDouble(this.previous);
     }
 }

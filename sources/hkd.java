@@ -1,85 +1,30 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class hkd {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public np1 l;
-    public final ArrayList m = new ArrayList();
+public final class hkd extends TLMethod {
+    public ArrayList<String> id;
 
-    public hkd(int i) {
-        this.a = i;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return crc.a(inputSerializedData, i, z);
     }
 
-    public final void a() {
-        np1 np1Var;
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        if (!this.g) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
-        }
-        if (this.i || (np1Var = this.l) == null) {
-            return;
-        }
-        np1Var.run();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.getTransactionsByIDs";
     }
 
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!xwa.r0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(gy0 gy0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            jkd.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = gy0Var.getUrl();
-        this.e = gy0Var.getProgress();
-        this.f = gy0Var.b;
-        np1 np1Var = this.l;
-        if (np1Var != null) {
-            np1Var.run();
-        }
-        this.l = jkd.e(gy0Var, new gkd(this, (byte) 1));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2128811338);
+        Vector.serializeString(outputSerializedData, this.id);
     }
 }

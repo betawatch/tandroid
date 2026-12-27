@@ -1,95 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes2.dex */
-public final class ukd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bld b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public final class ukd extends TLMethod {
+    public String client_id;
+    public long session_id;
 
-    public /* synthetic */ ukd(bld bldVar, byte b) {
-        this.a = b;
-        this.b = bldVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zqc) TLObject.TLdeserialize("wallet.tonConnectChallenge", 1271436947 != i ? null : new zqc(), inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bld bldVar = this.b;
-        switch (b) {
-            case 0:
-                xkd xkdVar = bldVar.j0;
-                a1d a1dVar = bldVar.a;
-                if (a1dVar != null && a1dVar.c0()) {
-                    xkdVar.c((int) (a1dVar.S() / 1000));
-                    xkdVar.x = (int) (a1dVar.J() / 1000);
-                    xkdVar.invalidate();
-                    cn.h3(bldVar.m0, 1000L);
-                    break;
-                }
-                break;
-            default:
-                xkd xkdVar2 = bldVar.j0;
-                ImageView imageView = bldVar.e;
-                TextureView textureView = bldVar.d;
-                bldVar.d0 = false;
-                Bitmap bitmap = bldVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    bldVar.h = null;
-                }
-                bldVar.W = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = of1.a(width, height);
-                        bldVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = bldVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            bldVar.h = null;
-                        }
-                        rk4.g(th, true);
-                    }
-                    if (bldVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(bldVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                bldVar.b0 = true;
-                bldVar.n();
-                bldVar.o();
-                bldVar.k();
-                bldVar.m();
-                ViewGroup viewGroup = (ViewGroup) xkdVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(xkdVar2);
-                }
-                ykd ykdVar = bldVar.w;
-                xkd xkdVar3 = bldVar.j0;
-                boolean z = bldVar.b0;
-                int i = bldVar.k0;
-                int i2 = bldVar.l0;
-                bldVar.c.getVideoRotation();
-                TextureView f = ykdVar.f(xkdVar3, z, i, i2, bldVar.M);
-                bldVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                xkdVar2.d(false, false);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.tonConnectRegisterKey";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(864800540);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeString(this.client_id);
     }
 }

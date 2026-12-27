@@ -1,80 +1,54 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.SpannableString;
+import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final class ly9 implements c0a {
-    public final /* synthetic */ ld7 a;
-    public final /* synthetic */ mn0 b;
-    public final /* synthetic */ az9 c;
+public final /* synthetic */ class ly9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p3a b;
 
-    public ly9(az9 az9Var, ld7 ld7Var, mn0 mn0Var) {
-        this.c = az9Var;
-        this.a = ld7Var;
-        this.b = mn0Var;
+    public /* synthetic */ ly9(p3a p3aVar, byte b) {
+        this.a = b;
+        this.b = p3aVar;
     }
 
-    @Override // c0a
-    public final void a() {
-        ld7 ld7Var = this.a;
-        ld7Var.a = (byte) 3;
-        az9 az9Var = this.c;
-        az9Var.k4.remove(ld7Var);
-        ArrayList arrayList = az9Var.w3;
-        int indexOf = arrayList.indexOf(this.b);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-            az9Var.j3.O(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.w();
+                break;
+            default:
+                p3a p3aVar = this.b;
+                p3aVar.K = null;
+                jn0 jn0Var = p3aVar.y;
+                if (jn0Var != null) {
+                    TL_iv.PageBlock pageBlock = jn0Var.b;
+                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
+                        String obj = p3aVar.f.getText().toString();
+                        if (!obj.equals(p3aVar.L)) {
+                            jn0 jn0Var2 = p3aVar.y;
+                            String str = ((TL_iv.pageBlockPreformatted) jn0Var2.b).language;
+                            int i = p3aVar.M + 1;
+                            p3aVar.M = i;
+                            kt2 kt2Var = new kt2(p3aVar, i, jn0Var2, obj, (byte) 6);
+                            x39 x39Var = uo2.a;
+                            SpannableString spannableString = new SpannableString(obj);
+                            String b = x39.b(str);
+                            if (!b.isEmpty() && spannableString.length() != 0) {
+                                uo2.a.e(spannableString.toString(), b, new eb2((Object) spannableString, (Object) kt2Var, (byte) 8));
+                                break;
+                            } else {
+                                an.h3(new ce2(kt2Var, spannableString, (byte) 20));
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        az9Var.s3.onContentChanged();
-    }
-
-    @Override // c0a
-    public final void f(TLRPC.Document document) {
-        ld7 ld7Var = this.a;
-        ld7Var.h = document;
-        ld7Var.i = document;
-        ld7Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockAudio) {
-            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
-        }
-        az9 az9Var = this.c;
-        az9Var.k4.remove(ld7Var);
-        az9Var.j3.O(false);
-        az9Var.s3.onContentChanged();
-    }
-
-    @Override // c0a
-    public final void g(float f) {
-        this.a.f = f;
-        mn0 mn0Var = this.b;
-        az9 az9Var = this.c;
-        View L1 = az9Var.L1(mn0Var);
-        if (L1 instanceof kv9) {
-            ((kv9) L1).o(false);
-            L1.invalidate();
-        }
-        az9Var.s3.onContentChanged();
-    }
-
-    @Override // c0a
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override // c0a
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // c0a
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // c0a
-    public final void b(int i, int i2) {
     }
 }

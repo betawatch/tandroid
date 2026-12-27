@@ -1,84 +1,34 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class fx6 extends f6f {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ nx6 l;
+public final class fx6 extends bxa {
+    public final /* synthetic */ gx6 T2;
 
-    public fx6(nx6 nx6Var) {
-        this.l = nx6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fx6(gx6 gx6Var, Context context, String str, String str2, krd krdVar) {
+        super(context, null, str, false, str2, false, krdVar);
+        this.T2 = gx6Var;
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    @Override // bxa
+    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        jx6 jx6Var = this.T2.O;
+        if (z) {
+            if (fv6Var == null || fv6Var.m() != 1) {
+                a0 = qo6.a0(null, null, 2131748829, qo6.G(i, "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) fv6Var.n(0)).id;
+                a0 = (j == 0 || j == jx6Var.getUserConfig().e()) ? qo6.M0(2131748827, null) : qo6.a0(null, null, 2131748826, jx6Var.getMessagesController().E1(j, true));
+            }
+            q51 Q = x51.b0(jx6Var).Q(R.raw.forward, 36, an.X2(a0));
+            Q.s = false;
+            Q.k(true);
         }
-    }
-
-    @Override // f6f
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // f6f
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        nx6 nx6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = nx6Var.H) && i2 < nx6Var.I) || (i2 >= nx6Var.L && i2 < nx6Var.M))) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= nx6Var.I) ? (TLRPC.TL_chatInviteExported) nx6Var.n0.get(i2 - nx6Var.L) : (TLRPC.TL_chatInviteExported) nx6Var.m0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
-        }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = nx6Var.Y) && i2 < nx6Var.Z) {
-            return i - i7 == i2 - i3;
-        }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
-    }
-
-    @Override // f6f
-    public final int c() {
-        return this.l.b0;
-    }
-
-    @Override // f6f
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        nx6 nx6Var = this.l;
-        f(1, nx6Var.r, sparseIntArray);
-        f(2, nx6Var.s, sparseIntArray);
-        f(3, nx6Var.w, sparseIntArray);
-        f(4, nx6Var.x, sparseIntArray);
-        f(5, nx6Var.y, sparseIntArray);
-        f(6, nx6Var.P, sparseIntArray);
-        f(7, nx6Var.R, sparseIntArray);
-        f(8, nx6Var.S, sparseIntArray);
-        f(9, nx6Var.U, sparseIntArray);
-        f(10, nx6Var.V, sparseIntArray);
-        f(11, nx6Var.W, sparseIntArray);
-        f(12, nx6Var.T, sparseIntArray);
-        f(13, nx6Var.J, sparseIntArray);
     }
 }

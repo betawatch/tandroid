@@ -1,39 +1,22 @@
 // default package
 
-import android.content.ComponentName;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class d97 {
-    public final w87 a;
-    public final ArrayList b = new ArrayList();
-    public final boolean c;
-    public final jo4 d;
-    public bx4 e;
+public abstract class d97 {
+    public abstract void f(int i);
 
-    public d97(w87 w87Var, boolean z) {
-        this.a = w87Var;
-        this.d = (jo4) w87Var.d;
-        this.c = z;
+    public void h(int i) {
+        g();
     }
 
-    public final e97 a(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            e97 e97Var = (e97) obj;
-            if (e97Var.b.equals(str)) {
-                return e97Var;
-            }
-        }
-        return null;
+    public abstract void i(int i);
+
+    public void d() {
     }
 
-    public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    public void e() {
+    }
+
+    public void g() {
     }
 }

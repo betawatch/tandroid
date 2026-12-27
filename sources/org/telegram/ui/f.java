@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public final class f extends AnimatorListenerAdapter {
     public final /* synthetic */ o a;
@@ -17,7 +17,7 @@ public final class f extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.a;
         ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
-        sy syVar = oVar.O;
+        qy qyVar = oVar.O;
         if (articleViewer$WindowView.e) {
             oVar.y0[0].setBackgroundDrawable(null);
             m[] mVarArr = oVar.y0;
@@ -27,26 +27,26 @@ public final class f extends AnimatorListenerAdapter {
             oVar.l0.i();
             oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
             oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
-            if (syVar != null) {
-                syVar.z();
+            if (qyVar != null) {
+                qyVar.z();
             }
-            Object n = pl4.n(1, oVar.h0);
+            Object n = kl4.n(1, oVar.h0);
             oVar.T0.Q(oVar.y0[0].b);
-            f5c f5cVar = oVar.T0;
-            f5cVar.z0 = oVar.y0[0].d;
-            f5cVar.e(true);
+            qpd qpdVar = oVar.T0;
+            qpdVar.z0 = oVar.y0[0].d;
+            qpdVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.y0[1].a();
             oVar.y0[1].setVisibility(8);
-            if (n instanceof yx) {
-                ((yx) n).a();
+            if (n instanceof wx) {
+                ((wx) n).a();
             }
             if (n instanceof TLRPC.WebPage) {
-                jkd.o((TLRPC.WebPage) n);
+                z4f.o((TLRPC.WebPage) n);
             }
-        } else if (syVar != null) {
-            syVar.release();
+        } else if (qyVar != null) {
+            qyVar.release();
             oVar.p();
         } else {
             oVar.S();

@@ -1,36 +1,31 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ci7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mi7 b;
-    public final /* synthetic */ Context c;
+public final class ci7 extends xoe {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ xi7 b;
 
-    public /* synthetic */ ci7(mi7 mi7Var, Context context, byte b) {
-        this.a = b;
-        this.b = mi7Var;
-        this.c = context;
+    public ci7(xi7 xi7Var, Context context) {
+        this.b = xi7Var;
+        this.a = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Context context = this.c;
-        mi7 mi7Var = this.b;
-        switch (b) {
-            case 0:
-                mi7Var.g0.a(false);
-                cn.g3(new ci7(mi7Var, context, (byte) 1));
-                break;
-            default:
-                if (cn.G1(context)) {
-                    new a19(43, mi7Var.g0.J, context).show();
-                    break;
-                }
-                break;
-        }
+    @Override // xoe
+    public final View d(int i) {
+        return new ri7(this.b, this.a, i);
+    }
+
+    @Override // xoe
+    public final int e() {
+        return this.b.e.a.size();
+    }
+
+    @Override // xoe
+    public final int h(int i) {
+        return ((ui7) this.b.e.a.get(i)).a;
     }
 }

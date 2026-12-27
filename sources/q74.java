@@ -1,29 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class q74 extends zq {
-    public final /* synthetic */ n94 c;
-
-    public q74(n94 n94Var) {
-        this.c = n94Var;
-    }
-
-    @Override // zq
-    public final int i(int i) {
-        n94 n94Var = this.c;
-        y74 y74Var = n94Var.V;
-        p74 p74Var = n94Var.U;
-        zn9 adapter = n94Var.T.getAdapter();
-        n84 n84Var = n94Var.W;
-        if (adapter == n84Var) {
-            int d = n84Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return p74Var.J;
-            }
-        } else if ((n94Var.h0 && i == 0) || i == y74Var.d || i == y74Var.c || i == y74Var.f || y74Var.r.indexOfKey(i) >= 0 || y74Var.w.indexOfKey(i) >= 0) {
-            return p74Var.J;
-        }
-        return 1;
-    }
+public final class q74 {
+    public TLRPC.TL_messages_stickerSet a;
+    public long b;
 }

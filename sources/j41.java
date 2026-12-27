@@ -1,51 +1,65 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u51 b;
+public final class j41 extends Dialog {
+    public final i41 a;
+    public final WindowManager.LayoutParams b;
 
-    public /* synthetic */ j41(u51 u51Var, byte b) {
-        this.a = b;
-        this.b = u51Var;
+    public j41(Context context, d10 d10Var) {
+        super(context);
+        an.T(getWindow());
+        i41 i41Var = new i41(this, context);
+        this.a = i41Var;
+        setContentView(i41Var, new ViewGroup.LayoutParams(-1, -1));
+        tg0 tg0Var = new tg0(this, (byte) 20);
+        WeakHashMap weakHashMap = sne.a;
+        kne.i(i41Var, tg0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            i41Var.setSystemUiVisibility(1792);
+        } else {
+            i41Var.setSystemUiVisibility(1280);
+        }
+        i41Var.setTag(R.id.bulletin_delegate_tag, new i00(d10Var, (byte) 4));
+        try {
+            Window window = getWindow();
+            window.setWindowAnimations(R.style.DialogNoAnimation);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
+            }
+            window.setAttributes(attributes);
+            an.n3(this, an.B(ord.v0(null, ord.U6, false)) > 0.721f);
+        } catch (Exception unused) {
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u51 u51Var = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = u51Var.h;
-                y41 y41Var = u51Var.e;
-                q41 q41Var = u51Var.q;
-                if (q41Var != null && !y41Var.top) {
-                    q41Var.b(0.0f);
-                    u51Var.q.c(u51Var);
-                }
-                y41Var.transitionRunningExit = false;
-                y41Var.onExitTransitionEnd();
-                y41Var.onHide();
-                frameLayout.removeView(u51Var.f);
-                frameLayout.removeOnLayoutChangeListener(u51Var.c);
-                y41Var.onDetach();
-                Runnable runnable = u51Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                FrameLayout frameLayout2 = u51Var.h;
-                frameLayout2.removeView(u51Var.f);
-                frameLayout2.removeOnLayoutChangeListener(u51Var.c);
-                break;
-            default:
-                u51Var.b();
-                break;
+    public static i41 a(Context context) {
+        return new j41(context, null).a;
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (an.O1(getContext())) {
+            super.show();
         }
     }
 }

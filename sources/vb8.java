@@ -1,31 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vb8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ytb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-    public /* synthetic */ vb8(ytb ytbVar, byte b) {
-        this.a = b;
-        this.b = ytbVar;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class vb8 extends View {
+    public final Paint a;
+    public float b;
+
+    public vb8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(an.M(2.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ytb ytbVar = this.b;
-        switch (b) {
-            case 0:
-                nc8 nc8Var = ytbVar.U1;
-                if (nc8Var != null) {
-                    nc8Var.E0();
-                    break;
-                }
-                break;
-            default:
-                ytbVar.k2.t1.setVisibility(8);
-                break;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(4.79f, 0.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-4.27f, -7.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

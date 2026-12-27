@@ -1,34 +1,14 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
+import android.view.textclassifier.TextClassificationManager;
+import android.view.textclassifier.TextClassifier;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public interface fs {
-    boolean a();
-
-    int b();
-
-    void c(int i);
-
-    void dismiss();
-
-    CharSequence e();
-
-    Drawable f();
-
-    void h(CharSequence charSequence);
-
-    void j(Drawable drawable);
-
-    void k(int i);
-
-    void l(int i);
-
-    void m(int i, int i2);
-
-    int n();
-
-    void o(ListAdapter listAdapter);
+public abstract class fs {
+    public static TextClassifier a(TextView textView) {
+        TextClassificationManager textClassificationManager = (TextClassificationManager) textView.getContext().getSystemService(TextClassificationManager.class);
+        return textClassificationManager != null ? textClassificationManager.getTextClassifier() : TextClassifier.NO_OP;
+    }
 }

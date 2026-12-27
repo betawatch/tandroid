@@ -1,63 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class x7c extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y7c b;
+public final class x7c extends w7c {
+    public byte[] salt;
 
-    public /* synthetic */ x7c(y7c y7cVar, byte b) {
-        this.a = b;
-        this.b = y7cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "securePasswordKdfAlgoPBKDF2HMACSHA512iter100000";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        y7c y7cVar = this.b;
-        switch (b) {
-            case 0:
-                if (y7cVar.H == animator) {
-                    y7cVar.H = null;
-                    Bitmap bitmap = y7cVar.n;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        y7cVar.n = null;
-                    }
-                    if (y7cVar.w >= 0) {
-                        y7cVar.w = -1;
-                        y7cVar.requestLayout();
-                    }
-                    y7cVar.invalidate();
-                    break;
-                }
-                break;
-            default:
-                if (y7cVar.h == animator) {
-                    y7cVar.h = null;
-                    dac dacVar = y7cVar.a;
-                    if (dacVar.J != null) {
-                        dacVar.J = null;
-                        rg0 rg0Var = dacVar.b;
-                        if (rg0Var != null) {
-                            rg0Var.dispose();
-                            dacVar.b = null;
-                        }
-                        dacVar.d = null;
-                        dacVar.h = false;
-                        dacVar.invalidate();
-                    }
-                    if (y7cVar.w >= 0) {
-                        y7cVar.w = -1;
-                        y7cVar.requestLayout();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.salt = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1141711456);
+        outputSerializedData.writeByteArray(this.salt);
     }
 }

@@ -1,94 +1,91 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class ko8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+public final class ko8 implements zp8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ no8 d;
 
-    public ko8(vf4 vf4Var, Bitmap bitmap, d5b d5bVar, boolean z) {
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (bc6 bc6Var : vf4Var.b) {
-            PointF pointF5 = bc6Var.a;
-            int i = bc6Var.b;
-            if (i == 4) {
-                pointF = b(pointF5, bitmap, d5bVar, z);
-            } else if (i == 5) {
-                pointF3 = b(pointF5, bitmap, d5bVar, z);
-            } else if (i == 10) {
-                pointF2 = b(pointF5, bitmap, d5bVar, z);
-            } else if (i == 11) {
-                pointF4 = b(pointF5, bitmap, d5bVar, z);
-            }
-        }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
-            }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            double radians = (float) Math.toRadians(r0 - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
-        }
-        if (pointF3 == null || pointF4 == null) {
-            return;
-        }
-        if (pointF3.x < pointF4.x) {
-            PointF pointF8 = pointF4;
-            pointF4 = pointF3;
-            pointF3 = pointF8;
-        }
-        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-        this.f = pointF9;
-        float f2 = this.e * 0.7f;
-        double radians2 = (float) Math.toRadians(this.b + 90.0f);
-        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
+    public /* synthetic */ ko8(no8 no8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = no8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    public static PointF b(PointF pointF, Bitmap bitmap, d5b d5bVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
-        }
-        return new PointF((d5bVar.a * pointF.x) / width, (d5bVar.b * pointF.y) / height);
+    @Override // zp8
+    public final void Q() {
+        byte b = this.a;
     }
 
-    public final PointF a(int i) {
-        if (i == 0) {
-            return this.c;
+    @Override // zp8
+    public final void U(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        no8 no8Var = this.d;
+        switch (b) {
+            case 0:
+                no8Var.removeSelfFromStack();
+                if (!z) {
+                    no8Var.i0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+            default:
+                no8Var.removeSelfFromStack();
+                if (!z) {
+                    no8Var.i0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
         }
-        if (i == 1) {
-            return this.d;
+    }
+
+    @Override // zp8
+    public final boolean g() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // zp8
+    public final void u() {
+        byte b = this.a;
+    }
+
+    @Override // zp8
+    public final void x(Editable editable) {
+        byte b = this.a;
+        no8 no8Var = this.d;
+        switch (b) {
+            case 0:
+                b14 b14Var = no8Var.S;
+                no8Var.a = editable;
+                b14Var.setText(editable);
+                break;
+            default:
+                b14 b14Var2 = no8Var.S;
+                no8Var.a = editable;
+                b14Var2.setText(editable);
+                break;
         }
-        if (i == 2) {
-            return this.f;
-        }
-        if (i != 3) {
-            return null;
-        }
-        return this.g;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

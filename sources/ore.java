@@ -1,19 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class ore implements k68 {
-    public static final ore a = new ore();
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)));
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ore extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public upe n;
+    public TextPaint r;
+
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        nre nreVar = new nre(getContext(), this.n, i);
+        nreVar.a = str2;
+        int M = an.q.x - an.M(120.0f);
+        TextView textView = nreVar.c;
+        StaticLayout c = xjb.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        nreVar.b.setImageResource(i);
+        hashMap.put(str2, nreVar);
+        if (this.e) {
+            this.b.add(nreVar);
+        } else {
+            this.f = true;
+            addView(nreVar, tzg.t(-2, -2, 1, 4, 0, 0, 4));
+        }
     }
 
-    @Override // la4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final CharSequence b(String str) {
+        return str == null ? "" : TextUtils.ellipsize(str, this.r, an.M(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        nre nreVar = (nre) this.a.remove(str);
+        this.n.m.remove(nreVar);
+        if (nreVar != null) {
+            if (!this.e) {
+                this.f = true;
+                removeView(nreVar);
+            } else {
+                if (this.b.remove(nreVar)) {
+                    return;
+                }
+                this.c.add(nreVar);
+            }
         }
-        throw null;
+    }
+
+    public int getChildsHight() {
+        int childCount = getChildCount();
+        return de9.x(32.0f, childCount, childCount > 0 ? an.M(16.0f) : 0);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

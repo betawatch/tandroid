@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import android.view.View;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ry0 implements q52, j45, we {
-    public final /* synthetic */ rz0 a;
+public final /* synthetic */ class ry0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nz0 b;
 
-    public /* synthetic */ ry0(rz0 rz0Var) {
-        this.a = rz0Var;
+    public /* synthetic */ ry0(nz0 nz0Var, byte b) {
+        this.a = b;
+        this.b = nz0Var;
     }
 
-    @Override // q52
-    public final void d(boolean z) {
-        rz0 rz0Var = this.a;
-        if (rz0Var.i0 && z) {
-            return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        nz0 nz0Var = this.b;
+        switch (b) {
+            case 0:
+                cy0 webView = nz0Var.H.getWebView();
+                if (webView != null) {
+                    webView.reload();
+                    break;
+                }
+                break;
+            default:
+                nz0Var.w();
+                break;
         }
-        rz0Var.m(true);
-    }
-
-    @Override // j45
-    public final Object l(Object obj) {
-        return Boolean.valueOf(this.a.f.getKeyboardHeight() >= cn.M(20.0f));
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        this.a.m(false);
     }
 }

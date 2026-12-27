@@ -1,37 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final class b0g extends y5g {
-    private static final b0g zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+import android.os.Build;
 
-    static {
-        b0g b0gVar = new b0g();
-        zzb = b0gVar;
-        y5g.e(b0g.class, b0gVar);
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes3.dex */
+public abstract class b0g {
+    public static int a(am0 am0Var, zl0 zl0Var) {
+        byte b = am0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (zl0Var != null) {
+            return 15;
+        }
+        return e38.d4;
     }
 
-    @Override // y5g
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        if (i2 == 2) {
-            return new v7g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
         }
-        if (i2 == 3) {
-            return new b0g();
+        if (i != 32783) {
+            return i == 33023 || i == 0;
         }
-        if (i2 == 4) {
-            return new zzf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

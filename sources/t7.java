@@ -40,11 +40,11 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
 public class t7 extends FrameLayout {
-    public e4b A0;
-    public c4b B0;
+    public w4b A0;
+    public u4b B0;
     public AnimatorSet C0;
     public ArrayList D0;
     public HashMap E0;
@@ -56,7 +56,7 @@ public class t7 extends FrameLayout {
     public Rect M;
     public int[] N;
     public View O;
-    public xuc P;
+    public lfe P;
     public int Q;
     public int R;
     public int S;
@@ -83,12 +83,12 @@ public class t7 extends FrameLayout {
     public boolean j0;
     public final ArrayList k0;
     public int l0;
-    public final rp m0;
+    public final pp m0;
     public CharSequence n;
     public float n0;
     public float o0;
     public t7 p0;
-    public final z6c q0;
+    public final krd q0;
     public CharSequence r;
     public int r0;
     public e7 s;
@@ -99,12 +99,12 @@ public class t7 extends FrameLayout {
     public AnimatorSet w;
     public int w0;
     public View x;
-    public jo0 x0;
-    public final yi9 y;
-    public mo0 y0;
-    public uwc z0;
+    public go0 x0;
+    public final tj9 y;
+    public jo0 y0;
+    public ihe z0;
 
-    public t7(Context context, s6 s6Var, int i, int i2, boolean z, z6c z6cVar) {
+    public t7(Context context, s6 s6Var, int i, int i2, boolean z, krd krdVar) {
         super(context);
         this.V = true;
         this.c0 = true;
@@ -112,20 +112,20 @@ public class t7 extends FrameLayout {
         this.j0 = true;
         this.k0 = new ArrayList();
         this.l0 = -1;
-        this.m0 = new rp((int[]) null);
-        this.q0 = z6cVar;
+        this.m0 = new pp((int[]) null);
+        this.q0 = krdVar;
         if (i != 0) {
-            setBackgroundDrawable(d7c.d0(i, z ? 5 : 1, -1));
+            setBackgroundDrawable(ord.d0(i, z ? 5 : 1, -1));
         }
         this.c = s6Var;
         if (!z) {
-            yi9 yi9Var = new yi9(context);
-            this.y = yi9Var;
-            yi9Var.setScaleType(ImageView.ScaleType.CENTER);
-            yi9Var.setImportantForAccessibility(2);
-            addView(yi9Var, eff.c(-1.0f, -1));
+            tj9 tj9Var = new tj9(context);
+            this.y = tj9Var;
+            tj9Var.setScaleType(ImageView.ScaleType.CENTER);
+            tj9Var.setImportantForAccessibility(2);
+            addView(tj9Var, tzg.c(-1.0f, -1));
             if (i2 != 0) {
-                yi9Var.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+                tj9Var.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
                 return;
             }
             return;
@@ -133,38 +133,38 @@ public class t7 extends FrameLayout {
         TextView textView = new TextView(context);
         this.I = textView;
         textView.setTextSize(1, 15.0f);
-        textView.setTypeface(cn.o());
+        textView.setTypeface(an.o());
         textView.setGravity(17);
-        textView.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
+        textView.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
         textView.setImportantForAccessibility(2);
         if (i2 != 0) {
             textView.setTextColor(i2);
         }
-        addView(textView, eff.c(-1.0f, -2));
+        addView(textView, tzg.c(-1.0f, -2));
     }
 
-    public static c8 c(boolean z, boolean z2, ViewGroup viewGroup, int i, CharSequence charSequence, boolean z3, z6c z6cVar) {
-        c8 c8Var = new c8(z3 ? 1 : 0, z6cVar, viewGroup.getContext(), z, z2);
+    public static c8 c(boolean z, boolean z2, ViewGroup viewGroup, int i, CharSequence charSequence, boolean z3, krd krdVar) {
+        c8 c8Var = new c8(z3 ? 1 : 0, krdVar, viewGroup.getContext(), z, z2);
         c8Var.k(charSequence, i, null);
-        c8Var.setMinimumWidth(cn.M(196.0f));
+        c8Var.setMinimumWidth(an.M(196.0f));
         viewGroup.addView(c8Var);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) c8Var.getLayoutParams();
-        if (uo6.a0) {
+        if (qo6.a0) {
             layoutParams.gravity = 5;
         }
         layoutParams.width = -1;
-        layoutParams.height = cn.M(48.0f);
+        layoutParams.height = an.M(48.0f);
         c8Var.setLayoutParams(layoutParams);
         return c8Var;
     }
 
-    private e4b getShownSubMenuOverlay() {
-        e4b e4bVar = this.A0;
-        if (e4bVar != null && e4bVar.f(this.B0)) {
+    private w4b getShownSubMenuOverlay() {
+        w4b w4bVar = this.A0;
+        if (w4bVar != null && w4bVar.f(this.B0)) {
             return this.A0;
         }
-        kf7 subMenuOverlayHost = getSubMenuOverlayHost();
-        e4b openMenuOverlay = subMenuOverlayHost != null ? subMenuOverlayHost.getOpenMenuOverlay() : null;
+        qf7 subMenuOverlayHost = getSubMenuOverlayHost();
+        w4b openMenuOverlay = subMenuOverlayHost != null ? subMenuOverlayHost.getOpenMenuOverlay() : null;
         if (openMenuOverlay == null || !openMenuOverlay.f(this)) {
             return null;
         }
@@ -183,23 +183,23 @@ public class t7 extends FrameLayout {
         return r7Var;
     }
 
-    public final void B(vi9 vi9Var, String str) {
+    public final void B(qj9 qj9Var, String str) {
         r7 r7Var = new r7(0);
         r7Var.b = (byte) 29;
         r7Var.c = 0;
-        r7Var.d = vi9Var;
+        r7Var.d = qj9Var;
         r7Var.e = str;
         r7Var.f = true;
         H(r7Var);
     }
 
-    public final r7 C(wr1 wr1Var) {
+    public final r7 C(sr1 sr1Var) {
         r7 r7Var = new r7(2);
         r7Var.c = R.drawable.msg_mute;
         r7Var.d = null;
         r7Var.e = null;
         r7Var.g = null;
-        r7Var.h = wr1Var;
+        r7Var.h = sr1Var;
         H(r7Var);
         return r7Var;
     }
@@ -224,7 +224,7 @@ public class t7 extends FrameLayout {
             changeBounds.setDuration(150L);
             transitionSet.addTransition(new j7(b).setDuration(150L)).addTransition(changeBounds);
             transitionSet.setOrdering(0);
-            transitionSet.setInterpolator((TimeInterpolator) k93.g);
+            transitionSet.setInterpolator((TimeInterpolator) d93.g);
             transitionSet.addListener((Transition.TransitionListener) new k7(this, b));
             TransitionManager.beginDelayedTransition(this.f, transitionSet);
         }
@@ -239,12 +239,12 @@ public class t7 extends FrameLayout {
             }
         }
         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            lq4 lq4Var = (lq4) arrayList2.get(i2);
-            lq4Var.getClass();
+            eq4 eq4Var = (eq4) arrayList2.get(i2);
+            eq4Var.getClass();
             s7 s7Var = new s7(getContext(), this.q0);
-            s7Var.setData(lq4Var);
+            s7Var.setData(eq4Var);
             s7Var.setOnClickListener(new s(this, s7Var, (byte) 4));
-            this.f.addView(s7Var, eff.t(-2, -1, 0, 0, 0, 6, 0));
+            this.f.addView(s7Var, tzg.t(-2, -1, 0, 0, 0, 6, 0));
         }
         if (this.f != null) {
             int i3 = 0;
@@ -278,7 +278,7 @@ public class t7 extends FrameLayout {
         if (m7Var == null || m7Var.getVisibility() == 0 || (s6Var = this.c) == null) {
             return;
         }
-        s6Var.b.H(T(z));
+        s6Var.b.G(T(z));
     }
 
     public final r7 H(r7 r7Var) {
@@ -310,9 +310,9 @@ public class t7 extends FrameLayout {
         this.b.invalidate();
     }
 
-    public final void J(lq4 lq4Var) {
-        if (lq4Var.h) {
-            this.k0.remove(lq4Var);
+    public final void J(eq4 eq4Var) {
+        if (eq4Var.h) {
+            this.k0.remove(eq4Var);
             int i = this.l0;
             if (i < 0 || i > r0.size() - 1) {
                 this.l0 = r0.size() - 1;
@@ -327,17 +327,17 @@ public class t7 extends FrameLayout {
         return this;
     }
 
-    public final void L(jo0 jo0Var, mo0 mo0Var) {
-        this.x0 = jo0Var;
-        this.y0 = mo0Var;
+    public final void L(go0 go0Var, jo0 jo0Var) {
+        this.x0 = go0Var;
+        this.y0 = jo0Var;
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout == null || jo0Var == null) {
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout == null || go0Var == null) {
             return;
         }
-        ho0 c = jo0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, true);
-        c.q(mo0Var);
-        c.s(cn.M(12.0f));
-        c.r(cn.M(8.0f));
+        eo0 c = go0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, true);
+        c.q(jo0Var);
+        c.s(an.M(12.0f));
+        c.r(an.M(8.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
     }
 
@@ -356,10 +356,10 @@ public class t7 extends FrameLayout {
     public final void O(int i, boolean z) {
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
         if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-            r7c r7cVar = actionBarPopupWindow$ActionBarPopupWindowLayout.P;
-            int childCount = r7cVar.getChildCount();
+            csd csdVar = actionBarPopupWindow$ActionBarPopupWindowLayout.P;
+            int childCount = csdVar.getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = r7cVar.getChildAt(i2);
+                View childAt = csdVar.getChildAt(i2);
                 if (childAt instanceof TextView) {
                     ((TextView) childAt).setTextColor(i);
                 } else if (childAt instanceof c8) {
@@ -409,14 +409,14 @@ public class t7 extends FrameLayout {
             return;
         }
         findViewWithTag.setAlpha(0.0f);
-        k09.u(findViewWithTag.animate().alpha(1.0f), k93.f, 150L);
+        g19.u(findViewWithTag.animate().alpha(1.0f), d93.f, 150L);
         findViewWithTag.setVisibility(0);
     }
 
     public boolean T(boolean z) {
         s6 s6Var;
         AnimatorSet animatorSet;
-        yi9 iconView;
+        tj9 iconView;
         Animator e;
         l();
         p7 p7Var = this.L;
@@ -476,7 +476,7 @@ public class t7 extends FrameLayout {
             this.e.setText("");
             this.e.requestFocus();
             if (z) {
-                cn.I3(this.e);
+                an.J3(this.e);
             }
             this.J.setTag(1);
             p7 p7Var3 = this.L;
@@ -507,8 +507,8 @@ public class t7 extends FrameLayout {
         ArrayList arrayList2 = this.k0;
         if (!arrayList2.isEmpty() && this.L != null) {
             for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                if (((lq4) arrayList2.get(i4)).h) {
-                    this.L.j((lq4) arrayList2.get(i4));
+                if (((eq4) arrayList2.get(i4)).h) {
+                    this.L.j((eq4) arrayList2.get(i4));
                 }
             }
         }
@@ -517,7 +517,7 @@ public class t7 extends FrameLayout {
             p7Var4.h();
         }
         if (z) {
-            cn.x1(this.e);
+            an.x1(this.e);
         }
         s6Var.requestLayout();
         requestLayout();
@@ -534,8 +534,8 @@ public class t7 extends FrameLayout {
         FrameLayout frameLayout = null;
         byte b = 0;
         if (view == null) {
-            kf7 subMenuOverlayHost = getSubMenuOverlayHost();
-            e4b subMenuOverlay = subMenuOverlayHost != null ? getSubMenuOverlay() : null;
+            qf7 subMenuOverlayHost = getSubMenuOverlayHost();
+            w4b subMenuOverlay = subMenuOverlayHost != null ? getSubMenuOverlay() : null;
             if (subMenuOverlay != null && ((o8Var = this.d) == null || !o8Var.isShowing())) {
                 z();
                 if (t() && j()) {
@@ -546,7 +546,7 @@ public class t7 extends FrameLayout {
                     this.a0 = false;
                     q7 q7Var = this.U;
                     if (q7Var != null) {
-                        q7Var.t();
+                        q7Var.f();
                     }
                     subMenuOverlay.h(subMenuOverlayHost, this, getPopupLayout());
                     return;
@@ -560,10 +560,10 @@ public class t7 extends FrameLayout {
         }
         if (this.b != null) {
             s6 s6Var = this.c;
-            if (s6Var == null || !s6Var.c || (aVar = s6Var.b) == null || aVar.E()) {
-                xuc xucVar = this.P;
-                if (xucVar != null) {
-                    cn.r(xucVar);
+            if (s6Var == null || !s6Var.c || (aVar = s6Var.b) == null || aVar.D()) {
+                lfe lfeVar = this.P;
+                if (lfeVar != null) {
+                    an.r(lfeVar);
                     this.P = null;
                 }
                 o8 o8Var3 = this.d;
@@ -574,7 +574,7 @@ public class t7 extends FrameLayout {
                 this.p0 = t7Var;
                 q7 q7Var2 = this.U;
                 if (q7Var2 != null) {
-                    q7Var2.t();
+                    q7Var2.f();
                 }
                 if (this.b.getParent() != null) {
                     ((ViewGroup) this.b.getParent()).removeView(this.b);
@@ -590,11 +590,11 @@ public class t7 extends FrameLayout {
                         ((ViewGroup) view.getParent()).removeView(view);
                     }
                     if ((view instanceof c8) || (view instanceof LinearLayout)) {
-                        jo0 jo0Var = this.x0;
-                        if (jo0Var != null) {
-                            ho0 c = jo0Var.c(this.b, null, true);
+                        go0 go0Var = this.x0;
+                        if (go0Var != null) {
+                            eo0 c = go0Var.c(this.b, null, true);
                             c.q(this.y0);
-                            k09.s(c, cn.M(12.0f), 8.0f);
+                            g19.s(c, an.M(12.0f), 8.0f);
                             c.V.e = true;
                             frameLayout2.setBackground(c);
                         } else {
@@ -603,9 +603,9 @@ public class t7 extends FrameLayout {
                             frameLayout2.setBackground(mutate);
                         }
                     }
-                    frameLayout2.addView(view, eff.c(-2.0f, -1));
-                    h7Var.addView(frameLayout2, eff.o(-1, -2));
-                    h7Var.addView(this.b, eff.t(-2, -2, 0, 0, -10, 0, 0));
+                    frameLayout2.addView(view, tzg.c(-2.0f, -1));
+                    h7Var.addView(frameLayout2, tzg.o(-1, -2));
+                    h7Var.addView(this.b, tzg.t(-2, -2, 0, 0, -10, 0, 0));
                     this.b.setTopView(frameLayout2);
                     frameLayout = frameLayout2;
                     actionBarPopupWindow$ActionBarPopupWindowLayout = h7Var;
@@ -614,7 +614,7 @@ public class t7 extends FrameLayout {
                     actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
                 }
                 if (this.x0 != null) {
-                    d76.X(this.b, d7c.q1(0.06f, d7c.u0(d7c.y8, this.q0)));
+                    y66.X(this.b, ord.q1(0.06f, ord.u0(ord.y8, this.q0)));
                 }
                 o8 o8Var4 = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
                 this.d = o8Var4;
@@ -637,10 +637,10 @@ public class t7 extends FrameLayout {
                 actionBarPopupWindow$ActionBarPopupWindowLayout.setFocusableInTouchMode(true);
                 actionBarPopupWindow$ActionBarPopupWindowLayout.setOnKeyListener(new y6(this, b));
                 this.d.setOnDismissListener(new z6(this, b));
-                Point point = cn.q;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.measure(k09.g(40.0f, point.x, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
+                Point point = an.q;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.measure(g19.g(40.0f, point.x, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
                 if (frameLayout != null && frameLayout.getLayoutParams() != null && this.b.getSwipeBack() != null && (childAt = this.b.getSwipeBack().getChildAt(0)) != null && childAt.getMeasuredWidth() > 0) {
-                    frameLayout.getLayoutParams().width = cn.M(16.0f) + childAt.getMeasuredWidth();
+                    frameLayout.getLayoutParams().width = an.M(16.0f) + childAt.getMeasuredWidth();
                 }
                 this.a0 = false;
                 this.d.setFocusable(true);
@@ -667,22 +667,22 @@ public class t7 extends FrameLayout {
             }
         }
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        z6c z6cVar = this.q0;
+        krd krdVar = this.q0;
         if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
             for (int i2 = 0; i2 < this.b.getItemsCount(); i2++) {
                 if (this.b.P.getChildAt(i2) instanceof c8) {
-                    ((c8) this.b.P.getChildAt(i2)).setSelectorColor(d7c.u0(d7c.C5, z6cVar));
+                    ((c8) this.b.P.getChildAt(i2)).setSelectorColor(ord.u0(ord.C5, krdVar));
                 }
             }
         }
         n7 n7Var = this.e;
         if (n7Var != null) {
-            int i3 = d7c.w8;
-            f8c.l(n7Var, 30, i3, z6cVar);
-            f8c.D(this.e, d7c.x8, z6cVar);
-            f8c.X(this.e, i3, z6cVar);
-            f8c.C(this.e, d7c.fg, z6cVar);
-            f8c.y(this.e, d7c.gg, z6cVar);
+            int i3 = ord.w8;
+            qsd.l(n7Var, 30, i3, krdVar);
+            qsd.D(this.e, ord.x8, krdVar);
+            qsd.X(this.e, i3, krdVar);
+            qsd.C(this.e, ord.fg, krdVar);
+            qsd.y(this.e, ord.gg, krdVar);
         }
     }
 
@@ -723,13 +723,13 @@ public class t7 extends FrameLayout {
                 boolean z3 = this.i0;
                 o8 o8Var = this.d;
                 if (z3) {
-                    o8Var.showAtLocation(aVar, 51, (getLeft() - cn.M(8.0f)) + ((int) getTranslationX()) + this.S, i3);
+                    o8Var.showAtLocation(aVar, 51, (getLeft() - an.M(8.0f)) + ((int) getTranslationX()) + this.S, i3);
                 } else {
-                    o8Var.showAsDropDown(aVar, (getLeft() - cn.M(8.0f)) + ((int) getTranslationX()) + this.S, i3);
+                    o8Var.showAsDropDown(aVar, (getLeft() - an.M(8.0f)) + ((int) getTranslationX()) + this.S, i3);
                 }
             }
             if (z2) {
-                this.d.update(aVar, (getLeft() - cn.M(8.0f)) + ((int) getTranslationX()) + this.S, i3, -1, -1);
+                this.d.update(aVar, (getLeft() - an.M(8.0f)) + ((int) getTranslationX()) + this.S, i3, -1, -1);
                 return;
             }
             return;
@@ -751,10 +751,10 @@ public class t7 extends FrameLayout {
         }
         if (i4 == 1) {
             if (z) {
-                this.d.showAsDropDown(this, (-cn.M(8.0f)) + this.f0 + this.S, i3);
+                this.d.showAsDropDown(this, (-an.M(8.0f)) + this.f0 + this.S, i3);
             }
             if (z2) {
-                this.d.update(this, (-cn.M(8.0f)) + this.f0 + this.S, i3, -1, -1);
+                this.d.update(this, (-an.M(8.0f)) + this.f0 + this.S, i3, -1, -1);
                 return;
             }
             return;
@@ -770,12 +770,12 @@ public class t7 extends FrameLayout {
     public final l8 a(int i) {
         q();
         Context context = getContext();
-        l8 l8Var = new l8(d7c.B8, this.q0, context);
+        l8 l8Var = new l8(ord.B8, this.q0, context);
         if (i != -1) {
             l8Var.setTag(Integer.valueOf(i));
         }
         l8Var.setTag(R.id.fit_width_tag, 1);
-        this.b.a(l8Var, eff.o(-1, 8));
+        this.b.a(l8Var, tzg.o(-1, 8));
         return l8Var;
     }
 
@@ -783,31 +783,31 @@ public class t7 extends FrameLayout {
         q();
         TextView textView = new TextView(getContext());
         textView.setBackgroundColor(i);
-        textView.setMinimumWidth(cn.M(196.0f));
+        textView.setMinimumWidth(an.M(196.0f));
         this.b.addView(textView);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) textView.getLayoutParams();
         layoutParams.width = -1;
         layoutParams.height = 1;
-        int M = cn.M(3.0f);
+        int M = an.M(3.0f);
         layoutParams.bottomMargin = M;
         layoutParams.topMargin = M;
         textView.setLayoutParams(layoutParams);
         return textView;
     }
 
-    public final c8 d(int i, int i2, Drawable drawable, String str, boolean z, boolean z2, z6c z6cVar) {
+    public final c8 d(int i, int i2, Drawable drawable, String str, boolean z, boolean z2, krd krdVar) {
         q();
-        c8 c8Var = new c8(z2 ? 1 : 0, z6cVar, getContext(), false, false);
+        c8 c8Var = new c8(z2 ? 1 : 0, krdVar, getContext(), false, false);
         c8Var.k(str, i2, drawable);
-        c8Var.setMinimumWidth(cn.M(196.0f));
+        c8Var.setMinimumWidth(an.M(196.0f));
         c8Var.setTag(Integer.valueOf(i));
         this.b.addView(c8Var);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) c8Var.getLayoutParams();
-        if (uo6.a0) {
+        if (qo6.a0) {
             layoutParams.gravity = 5;
         }
         layoutParams.width = -1;
-        layoutParams.height = cn.M(48.0f);
+        layoutParams.height = an.M(48.0f);
         c8Var.setLayoutParams(layoutParams);
         c8Var.setOnClickListener(new x6((byte) 0, this, z));
         return c8Var;
@@ -832,37 +832,37 @@ public class t7 extends FrameLayout {
     public final void g(int i, String str) {
         q();
         TextView textView = new TextView(getContext());
-        f8c.X(textView, d7c.y8, this.q0);
-        textView.setBackgroundDrawable(d7c.L0(false));
-        if (uo6.a0) {
+        qsd.X(textView, ord.y8, this.q0);
+        textView.setBackgroundDrawable(ord.L0(false));
+        if (qo6.a0) {
             textView.setGravity(21);
         } else {
             textView.setGravity(16);
         }
-        textView.setPadding(cn.M(16.0f), 0, cn.M(16.0f), 0);
+        textView.setPadding(an.M(16.0f), 0, an.M(16.0f), 0);
         textView.setTextSize(1, 16.0f);
-        textView.setMinWidth(cn.M(196.0f));
+        textView.setMinWidth(an.M(196.0f));
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTag(Integer.valueOf(i));
         textView.setText(str);
         this.b.addView(textView);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) textView.getLayoutParams();
-        if (uo6.a0) {
+        if (qo6.a0) {
             layoutParams.gravity = 5;
         }
         layoutParams.width = -1;
-        layoutParams.height = cn.M(48.0f);
+        layoutParams.height = an.M(48.0f);
         textView.setLayoutParams(layoutParams);
         textView.setOnClickListener(new u6(this, (byte) 2));
     }
 
     public View getContentView() {
-        yi9 yi9Var = this.y;
-        return yi9Var != null ? yi9Var : this.I;
+        tj9 tj9Var = this.y;
+        return tj9Var != null ? tj9Var : this.I;
     }
 
-    public yi9 getIconView() {
+    public tj9 getIconView() {
         return this.y;
     }
 
@@ -890,15 +890,15 @@ public class t7 extends FrameLayout {
         return this.e;
     }
 
-    public e4b getSubMenuOverlay() {
-        uwc uwcVar = this.z0;
-        if (uwcVar != null) {
-            return (e4b) uwcVar.run();
+    public w4b getSubMenuOverlay() {
+        ihe iheVar = this.z0;
+        if (iheVar != null) {
+            return (w4b) iheVar.run();
         }
         return null;
     }
 
-    public kf7 getSubMenuOverlayHost() {
+    public qf7 getSubMenuOverlayHost() {
         s6 s6Var;
         if (this.z0 == null || (s6Var = this.c) == null) {
             return null;
@@ -927,22 +927,22 @@ public class t7 extends FrameLayout {
         this.b.addView(l5Var);
         l5Var.setTag(8);
         l5Var.setOnClickListener(new u6(this, (byte) 1));
-        l5Var.setBackgroundDrawable(d7c.L0(false));
+        l5Var.setBackgroundDrawable(ord.L0(false));
     }
 
-    public final c8 i(int i, hcc hccVar, String str, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+    public final c8 i(int i, vwd vwdVar, String str, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
         q();
         c8 c8Var = new c8(0, this.q0, getContext(), false, false);
-        c8Var.k(str, i, hccVar);
-        c8Var.setMinimumWidth(cn.M(196.0f));
+        c8Var.k(str, i, vwdVar);
+        c8Var.setMinimumWidth(an.M(196.0f));
         c8Var.setRightIcon(R.drawable.msg_arrowright);
         this.b.addView(c8Var);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) c8Var.getLayoutParams();
-        if (uo6.a0) {
+        if (qo6.a0) {
             layoutParams.gravity = 5;
         }
         layoutParams.width = -1;
-        layoutParams.height = cn.M(48.0f);
+        layoutParams.height = an.M(48.0f);
         c8Var.setLayoutParams(layoutParams);
         byte b = 0;
         c8Var.T = new a7(this, this.b.b(actionBarPopupWindow$ActionBarPopupWindowLayout), b);
@@ -954,7 +954,7 @@ public class t7 extends FrameLayout {
     public boolean j() {
         a aVar;
         s6 s6Var = this.c;
-        return s6Var == null || !s6Var.c || (aVar = s6Var.b) == null || aVar.E();
+        return s6Var == null || !s6Var.c || (aVar = s6Var.b) == null || aVar.D();
     }
 
     public final void k() {
@@ -1004,7 +1004,7 @@ public class t7 extends FrameLayout {
                                     float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                     View view = t7Var.x;
                                     if (view != null) {
-                                        view.setTranslationX(cn.M(32.0f) * floatValue);
+                                        view.setTranslationX(an.M(32.0f) * floatValue);
                                         break;
                                     }
                                     break;
@@ -1012,7 +1012,7 @@ public class t7 extends FrameLayout {
                                     float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                     View view2 = t7Var.x;
                                     if (view2 != null) {
-                                        view2.setTranslationX(cn.M(32.0f) * floatValue2);
+                                        view2.setTranslationX(an.M(32.0f) * floatValue2);
                                         break;
                                     }
                                     break;
@@ -1054,7 +1054,7 @@ public class t7 extends FrameLayout {
                                     float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                     View view = t7Var.x;
                                     if (view != null) {
-                                        view.setTranslationX(cn.M(32.0f) * floatValue);
+                                        view.setTranslationX(an.M(32.0f) * floatValue);
                                         break;
                                     }
                                     break;
@@ -1062,7 +1062,7 @@ public class t7 extends FrameLayout {
                                     float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                     View view2 = t7Var.x;
                                     if (view2 != null) {
-                                        view2.setTranslationX(cn.M(32.0f) * floatValue2);
+                                        view2.setTranslationX(an.M(32.0f) * floatValue2);
                                         break;
                                     }
                                     break;
@@ -1096,7 +1096,7 @@ public class t7 extends FrameLayout {
             m7Var.setClipChildren(this.r0 != 0);
             this.a = null;
             m7 m7Var2 = this.J;
-            LinearLayout.LayoutParams m = eff.m(1.0f, 0, -1, this.r0 + 6, 0, 0);
+            LinearLayout.LayoutParams m = tzg.m(1.0f, 0, -1, this.r0 + 6, 0, 0);
             s6 s6Var = this.c;
             s6Var.addView(m7Var2, 0, m);
             this.J.setVisibility(8);
@@ -1104,21 +1104,21 @@ public class t7 extends FrameLayout {
             this.h = textView;
             textView.setTextSize(1, 18.0f);
             TextView textView2 = this.h;
-            int i = d7c.w8;
-            z6c z6cVar = this.q0;
-            f8c.X(textView2, i, z6cVar);
+            int i = ord.w8;
+            krd krdVar = this.q0;
+            qsd.X(textView2, i, krdVar);
             this.h.setSingleLine(true);
             this.h.setEllipsize(TextUtils.TruncateAt.END);
             this.h.setVisibility(8);
-            this.h.setGravity(uo6.a0 ? 5 : 3);
+            this.h.setGravity(qo6.a0 ? 5 : 3);
             n7 n7Var = new n7(b, getContext(), this);
             this.e = n7Var;
             n7Var.setScrollContainer(false);
             this.e.setCursorWidth(1.5f);
-            f8c.v(this.e, i, z6cVar);
+            qsd.v(this.e, i, krdVar);
             this.e.setTextSize(1, 18.0f);
-            f8c.D(this.e, d7c.x8, z6cVar);
-            f8c.X(this.e, i, z6cVar);
+            qsd.D(this.e, ord.x8, krdVar);
+            qsd.X(this.e, i, krdVar);
             this.e.setSingleLine(true);
             this.e.setBackgroundResource(0);
             this.e.setPadding(0, 0, 0, 0);
@@ -1127,8 +1127,8 @@ public class t7 extends FrameLayout {
             this.e.addTextChangedListener(new d7(this, b));
             this.e.setImeOptions(234881027);
             this.e.setTextIsSelectable(false);
-            f8c.C(this.e, d7c.fg, z6cVar);
-            f8c.y(this.e, d7c.gg, z6cVar);
+            qsd.C(this.e, ord.fg, krdVar);
+            qsd.y(this.e, ord.gg, krdVar);
             CharSequence charSequence = this.n;
             if (charSequence != null) {
                 this.e.setHint(charSequence);
@@ -1142,16 +1142,16 @@ public class t7 extends FrameLayout {
             this.f = linearLayout;
             linearLayout.setOrientation(0);
             this.f.setVisibility(0);
-            boolean z = uo6.a0;
+            boolean z = qo6.a0;
             m7 m7Var3 = this.J;
             if (z) {
-                m7Var3.addView(this.f, eff.d(-2, 32.0f, 16, 0.0f, 0.0f, 48.0f, 0.0f));
-                this.J.addView(this.e, eff.d(-1, 36.0f, 16, 0.0f, 0.0f, 48.0f, 0.0f));
-                this.J.addView(this.h, eff.d(-2, 36.0f, 21, 0.0f, 5.5f, 48.0f, 0.0f));
+                m7Var3.addView(this.f, tzg.d(-2, 32.0f, 16, 0.0f, 0.0f, 48.0f, 0.0f));
+                this.J.addView(this.e, tzg.d(-1, 36.0f, 16, 0.0f, 0.0f, 48.0f, 0.0f));
+                this.J.addView(this.h, tzg.d(-2, 36.0f, 21, 0.0f, 5.5f, 48.0f, 0.0f));
             } else {
-                m7Var3.addView(this.h, eff.d(-2, 36.0f, 19, 0.0f, 5.5f, 0.0f, 0.0f));
-                this.J.addView(this.e, eff.d(-1, 36.0f, 16, 6.0f, 0.0f, 48.0f, 0.0f));
-                this.J.addView(this.f, eff.d(-2, 32.0f, 16, 0.0f, 0.0f, 48.0f, 0.0f));
+                m7Var3.addView(this.h, tzg.d(-2, 36.0f, 19, 0.0f, 5.5f, 0.0f, 0.0f));
+                this.J.addView(this.e, tzg.d(-1, 36.0f, 16, 6.0f, 0.0f, 48.0f, 0.0f));
+                this.J.addView(this.f, tzg.d(-2, 32.0f, 16, 0.0f, 0.0f, 48.0f, 0.0f));
             }
             this.f.setClipChildren(false);
             e7 e7Var = new e7((byte) 0, getContext(), this);
@@ -1159,15 +1159,15 @@ public class t7 extends FrameLayout {
             f7 f7Var = new f7(this, b);
             this.d0 = f7Var;
             e7Var.setImageDrawable(f7Var);
-            this.s.setBackground(d7c.d0(s6Var.b.u0, 1, -1));
+            this.s.setBackground(ord.d0(s6Var.b.u0, 1, -1));
             this.s.setScaleType(ImageView.ScaleType.CENTER);
             this.s.setAlpha(0.0f);
             this.s.setRotation(45.0f);
             this.s.setScaleX(0.0f);
             this.s.setScaleY(0.0f);
             this.s.setOnClickListener(new u6(this, b));
-            this.s.setContentDescription(uo6.M0(2131752022, null));
-            this.J.addView(this.s, eff.e(48, -1, 21));
+            this.s.setContentDescription(qo6.M0(2131752022, null));
+            this.J.addView(this.s, tzg.e(48, -1, 21));
         }
     }
 
@@ -1197,7 +1197,7 @@ public class t7 extends FrameLayout {
                 E();
                 return;
             }
-            if (((lq4) arrayList.get(i)).h) {
+            if (((eq4) arrayList.get(i)).h) {
                 arrayList.remove(i);
                 i--;
             }
@@ -1245,10 +1245,10 @@ public class t7 extends FrameLayout {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xuc xucVar;
+        lfe lfeVar;
         int i;
-        xuc xucVar2;
-        e4b shownSubMenuOverlay = getShownSubMenuOverlay();
+        lfe lfeVar2;
+        w4b shownSubMenuOverlay = getShownSubMenuOverlay();
         boolean z = shownSubMenuOverlay != null && shownSubMenuOverlay.L;
         boolean z2 = getSubMenuOverlayHost() != null;
         o8 o8Var = this.d;
@@ -1257,21 +1257,21 @@ public class t7 extends FrameLayout {
         if (motionEvent.getActionMasked() == 0) {
             this.u0 = false;
             if ((this.g0 || z2) && t() && !z3 && !z) {
-                xuc xucVar3 = this.P;
-                if (xucVar3 != null) {
-                    cn.r(xucVar3);
+                lfe lfeVar3 = this.P;
+                if (lfeVar3 != null) {
+                    an.r(lfeVar3);
                     this.P = null;
                 }
-                xuc xucVar4 = new xuc(b, this, z2);
-                this.P = xucVar4;
-                cn.h3(xucVar4, z2 ? ViewConfiguration.getLongPressTimeout() : 200L);
+                lfe lfeVar4 = new lfe(b, this, z2);
+                this.P = lfeVar4;
+                an.i3(lfeVar4, z2 ? ViewConfiguration.getLongPressTimeout() : 200L);
             }
         } else if (motionEvent.getActionMasked() == 2) {
             if (this.P != null) {
                 float scaledTouchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
                 float f = -scaledTouchSlop;
-                if ((motionEvent.getX() < f || motionEvent.getY() < f || motionEvent.getX() >= getWidth() + scaledTouchSlop || motionEvent.getY() >= getHeight() + scaledTouchSlop) && (xucVar2 = this.P) != null) {
-                    cn.r(xucVar2);
+                if ((motionEvent.getX() < f || motionEvent.getY() < f || motionEvent.getX() >= getWidth() + scaledTouchSlop || motionEvent.getY() >= getHeight() + scaledTouchSlop) && (lfeVar2 = this.P) != null) {
+                    an.r(lfeVar2);
                     this.P = null;
                 }
             }
@@ -1324,9 +1324,9 @@ public class t7 extends FrameLayout {
                 return true;
             }
         } else if (motionEvent.getActionMasked() == 1 && (z3 || z)) {
-            xuc xucVar5 = this.P;
-            if (xucVar5 != null) {
-                cn.r(xucVar5);
+            lfe lfeVar5 = this.P;
+            if (lfeVar5 != null) {
+                an.r(lfeVar5);
                 this.P = null;
             }
             View view = this.O;
@@ -1343,7 +1343,7 @@ public class t7 extends FrameLayout {
                     } else {
                         o7 o7Var = this.T;
                         if (o7Var != null) {
-                            o7Var.h(((Integer) tag2).intValue());
+                            o7Var.l(((Integer) tag2).intValue());
                         }
                     }
                     if (z) {
@@ -1369,8 +1369,8 @@ public class t7 extends FrameLayout {
                 return true;
             }
         } else {
-            if ((motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) && (xucVar = this.P) != null) {
-                cn.r(xucVar);
+            if ((motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) && (lfeVar = this.P) != null) {
+                an.r(lfeVar);
                 this.P = null;
             }
             View view3 = this.O;
@@ -1384,7 +1384,7 @@ public class t7 extends FrameLayout {
     }
 
     public final void p() {
-        e4b shownSubMenuOverlay = getShownSubMenuOverlay();
+        w4b shownSubMenuOverlay = getShownSubMenuOverlay();
         if (shownSubMenuOverlay != null) {
             shownSubMenuOverlay.a(true);
             return;
@@ -1405,12 +1405,12 @@ public class t7 extends FrameLayout {
         this.N = new int[2];
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, 1, this.q0, getContext());
         this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        jo0 jo0Var = this.x0;
-        if (jo0Var != null) {
-            ho0 c = jo0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, true);
+        go0 go0Var = this.x0;
+        if (go0Var != null) {
+            eo0 c = go0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, true);
             c.q(this.y0);
-            c.s(cn.M(12.0f));
-            c.r(cn.M(8.0f));
+            c.s(an.M(12.0f));
+            c.r(an.M(8.0f));
             actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
         }
         this.b.setOnTouchListener(new c7(this, (byte) 0));
@@ -1418,7 +1418,7 @@ public class t7 extends FrameLayout {
     }
 
     public final void r() {
-        e4b shownSubMenuOverlay = getShownSubMenuOverlay();
+        w4b shownSubMenuOverlay = getShownSubMenuOverlay();
         if (shownSubMenuOverlay != null) {
             shownSubMenuOverlay.a(true);
             return;
@@ -1433,7 +1433,7 @@ public class t7 extends FrameLayout {
         ArrayList arrayList = this.k0;
         if (!arrayList.isEmpty()) {
             for (int i = 0; i < arrayList.size(); i++) {
-                if (((lq4) arrayList.get(i)).h) {
+                if (((eq4) arrayList.get(i)).h) {
                     return true;
                 }
             }
@@ -1471,14 +1471,14 @@ public class t7 extends FrameLayout {
     }
 
     public void setIcon(Drawable drawable) {
-        yi9 yi9Var = this.y;
-        if (yi9Var == null) {
+        tj9 tj9Var = this.y;
+        if (tj9Var == null) {
             return;
         }
-        if (drawable instanceof vi9) {
-            yi9Var.setAnimation((vi9) drawable);
+        if (drawable instanceof qj9) {
+            tj9Var.setAnimation((qj9) drawable);
         } else {
-            yi9Var.setImageDrawable(drawable);
+            tj9Var.setImageDrawable(drawable);
         }
         this.H = 0;
     }
@@ -1488,12 +1488,12 @@ public class t7 extends FrameLayout {
             this.v0 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
             this.w0 = i;
         }
-        yi9 yi9Var = this.y;
-        if (yi9Var != null) {
-            ColorFilter colorFilter = yi9Var.getColorFilter();
+        tj9 tj9Var = this.y;
+        if (tj9Var != null) {
+            ColorFilter colorFilter = tj9Var.getColorFilter();
             PorterDuffColorFilter porterDuffColorFilter = this.v0;
             if (colorFilter != porterDuffColorFilter) {
-                yi9Var.setColorFilter(porterDuffColorFilter);
+                tj9Var.setColorFilter(porterDuffColorFilter);
             }
         }
         TextView textView = this.I;
@@ -1532,15 +1532,15 @@ public class t7 extends FrameLayout {
         super.setOnClickListener(onClickListener);
     }
 
-    public void setOnMenuDismiss(final cxc cxcVar) {
+    public void setOnMenuDismiss(final qhe qheVar) {
         o8 o8Var = this.d;
         if (o8Var != null) {
             o8Var.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: v6
                 @Override // android.widget.PopupWindow.OnDismissListener
                 public final void onDismiss() {
-                    cxc cxcVar2 = cxcVar;
-                    if (cxcVar2 != null) {
-                        cxcVar2.a(Boolean.valueOf(t7.this.a0));
+                    qhe qheVar2 = qheVar;
+                    if (qheVar2 != null) {
+                        qheVar2.a(Boolean.valueOf(t7.this.a0));
                     }
                 }
             });
@@ -1558,10 +1558,10 @@ public class t7 extends FrameLayout {
     public void setPopupItemsSelectorColor(int i) {
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
         if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-            r7c r7cVar = actionBarPopupWindow$ActionBarPopupWindowLayout.P;
-            int childCount = r7cVar.getChildCount();
+            csd csdVar = actionBarPopupWindow$ActionBarPopupWindowLayout.P;
+            int childCount = csdVar.getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = r7cVar.getChildAt(i2);
+                View childAt = csdVar.getChildAt(i2);
                 if (childAt instanceof c8) {
                     ((c8) childAt).setSelectorColor(i);
                 }
@@ -1600,7 +1600,7 @@ public class t7 extends FrameLayout {
         this.r0 = i;
         m7 m7Var = this.J;
         if (m7Var != null) {
-            ((ViewGroup.MarginLayoutParams) m7Var.getLayoutParams()).leftMargin = cn.M(i);
+            ((ViewGroup.MarginLayoutParams) m7Var.getLayoutParams()).leftMargin = an.M(i);
             this.J.setClipChildren(this.r0 != 0);
             m7 m7Var2 = this.J;
             m7Var2.setLayoutParams(m7Var2.getLayoutParams());
@@ -1641,8 +1641,8 @@ public class t7 extends FrameLayout {
         this.Q = i;
     }
 
-    public void setSubMenuOverlayProvider(uwc uwcVar) {
-        this.z0 = uwcVar;
+    public void setSubMenuOverlayProvider(ihe iheVar) {
+        this.z0 = iheVar;
     }
 
     public void setText(CharSequence charSequence) {
@@ -1707,7 +1707,7 @@ public class t7 extends FrameLayout {
     }
 
     public final boolean y() {
-        e4b shownSubMenuOverlay = getShownSubMenuOverlay();
+        w4b shownSubMenuOverlay = getShownSubMenuOverlay();
         if (shownSubMenuOverlay != null) {
             return shownSubMenuOverlay.L;
         }
@@ -1740,15 +1740,15 @@ public class t7 extends FrameLayout {
                 if (b2 == 0) {
                     c8 c8Var = new c8(0, this.q0, getContext(), false, false);
                     c8Var.k(r7Var.e, r7Var.c, r7Var.d);
-                    c8Var.setMinimumWidth(cn.M(196.0f));
+                    c8Var.setMinimumWidth(an.M(196.0f));
                     c8Var.setTag(Integer.valueOf(r7Var.b));
                     this.b.addView(c8Var);
                     LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) c8Var.getLayoutParams();
-                    if (uo6.a0) {
+                    if (qo6.a0) {
                         layoutParams.gravity = 5;
                     }
                     layoutParams.width = -1;
-                    layoutParams.height = cn.M(48.0f);
+                    layoutParams.height = an.M(48.0f);
                     c8Var.setLayoutParams(layoutParams);
                     c8Var.setOnClickListener(new s(r7Var, this, b3));
                     Integer num = r7Var.n;
@@ -1757,27 +1757,27 @@ public class t7 extends FrameLayout {
                     }
                     r7Var.j = c8Var;
                 } else if (b2 == 1) {
-                    l8 l8Var = new l8(d7c.B8, this.q0, getContext());
+                    l8 l8Var = new l8(ord.B8, this.q0, getContext());
                     l8Var.setTag(R.id.fit_width_tag, 1);
-                    this.b.a(l8Var, eff.o(-1, 8));
+                    this.b.a(l8Var, tzg.o(-1, 8));
                     r7Var.j = l8Var;
                 } else if (b2 == 2) {
                     c8 c8Var2 = new c8(0, this.q0, getContext(), false, false);
                     c8Var2.k(r7Var.e, r7Var.c, r7Var.d);
-                    c8Var2.setMinimumWidth(cn.M(196.0f));
+                    c8Var2.setMinimumWidth(an.M(196.0f));
                     c8Var2.setRightIcon(R.drawable.msg_arrowright);
                     c8Var2.getRightIcon().setVisibility(r7Var.m);
                     this.b.addView(c8Var2);
                     LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) c8Var2.getLayoutParams();
-                    if (uo6.a0) {
+                    if (qo6.a0) {
                         layoutParams2.gravity = 5;
                     }
                     layoutParams2.width = -1;
-                    layoutParams2.height = cn.M(48.0f);
+                    layoutParams2.height = an.M(48.0f);
                     c8Var2.setLayoutParams(layoutParams2);
-                    wr1 wr1Var = r7Var.h;
-                    if (wr1Var != null) {
-                        r7Var.g = (View) wr1Var.run();
+                    sr1 sr1Var = r7Var.h;
+                    if (sr1Var != null) {
+                        r7Var.g = (View) sr1Var.run();
                         r7Var.h = null;
                     }
                     c8Var2.T = new a7(this, this.b.b(r7Var.g), b);
@@ -1789,25 +1789,25 @@ public class t7 extends FrameLayout {
                     }
                     r7Var.j = c8Var2;
                 } else if (b2 == 3) {
-                    tj6 tj6Var = new tj6(getContext(), null);
-                    tj6Var.setTag(R.id.fit_width_tag, 1);
-                    tj6Var.setPadding(cn.M(13.0f), 0, cn.M(13.0f), cn.M(8.0f));
-                    tj6Var.setTextSize(1, r7Var.i);
-                    f8c.X(tj6Var, d7c.y8, null);
-                    tj6Var.setMovementMethod(LinkMovementMethod.getInstance());
-                    f8c.G(tj6Var, d7c.D6, null);
-                    tj6Var.setText(r7Var.e);
-                    tj6Var.setMaxWidth(cn.M(200.0f));
-                    this.b.a(tj6Var, eff.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
-                    r7Var.j = tj6Var;
+                    pj6 pj6Var = new pj6(getContext(), null);
+                    pj6Var.setTag(R.id.fit_width_tag, 1);
+                    pj6Var.setPadding(an.M(13.0f), 0, an.M(13.0f), an.M(8.0f));
+                    pj6Var.setTextSize(1, r7Var.i);
+                    qsd.X(pj6Var, ord.y8, null);
+                    pj6Var.setMovementMethod(LinkMovementMethod.getInstance());
+                    qsd.G(pj6Var, ord.D6, null);
+                    pj6Var.setText(r7Var.e);
+                    pj6Var.setMaxWidth(an.M(200.0f));
+                    this.b.a(pj6Var, tzg.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+                    r7Var.j = pj6Var;
                 }
             }
             View view2 = r7Var.j;
             if (view2 != null) {
                 view2.setVisibility(r7Var.l);
-                tr1 tr1Var = r7Var.k;
-                if (tr1Var != null) {
-                    r7Var.j.setOnClickListener(tr1Var);
+                pr1 pr1Var = r7Var.k;
+                if (pr1Var != null) {
+                    r7Var.j.setOnClickListener(pr1Var);
                 }
             }
             i++;
@@ -1815,12 +1815,12 @@ public class t7 extends FrameLayout {
     }
 
     public void setIcon(int i) {
-        yi9 yi9Var = this.y;
-        if (yi9Var == null) {
+        tj9 tj9Var = this.y;
+        if (tj9Var == null) {
             return;
         }
         this.H = i;
-        yi9Var.setImageResource(i);
+        tj9Var.setImageResource(i);
     }
 
     public t7(Context context, s6 s6Var, int i) {

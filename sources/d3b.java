@@ -1,76 +1,641 @@
 // default package
 
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
+import androidx.appcompat.widget.ActionMenuView;
+import androidx.appcompat.widget.Toolbar;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.Objects;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.locks.ReentrantLock;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.ShutterButton;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class d3b implements Runnable {
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class d3b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e3b b;
+    public final Object b;
 
-    public /* synthetic */ d3b(e3b e3bVar, byte b) {
-        this.a = b;
-        this.b = e3bVar;
+    public d3b(ief iefVar) {
+        this.a = (byte) 24;
+        Objects.requireNonNull(iefVar);
+        this.b = iefVar;
     }
 
+    private final void a() {
+        ive iveVar = (ive) this.b;
+        synchronized (iveVar.a) {
+            if (iveVar.b()) {
+                Log.e("WakeLock", String.valueOf(iveVar.j).concat(" ** IS FORCE-RELEASED ON TIMEOUT **"));
+                iveVar.d();
+                if (iveVar.b()) {
+                    iveVar.c = 1;
+                    iveVar.e();
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r0v21, types: [n82] */
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        e3b e3bVar = this.b;
-        switch (b) {
+        frb frbVar;
+        lpb lpbVar;
+        e9 e9Var;
+        de8 de8Var;
+        qt8 qt8Var;
+        int i;
+        grb grbVar = null;
+        char c = 1;
+        final byte b = 0;
+        switch (this.a) {
             case 0:
-                e3bVar.k0();
-                break;
+                ShutterButton shutterButton = (ShutterButton) this.b;
+                e3b e3bVar = shutterButton.e;
+                if (e3bVar != null) {
+                    final o82 o82Var = (o82) e3bVar;
+                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = o82Var.e;
+                    t42 t42Var = chatAttachAlertPhotoLayout.d;
+                    z82 z82Var = chatAttachAlertPhotoLayout.j0;
+                    byte b2 = t42Var.c2;
+                    e eVar = t42Var.n1;
+                    if ((b2 == 2 || (eVar instanceof rx1)) && !chatAttachAlertPhotoLayout.H0 && !t42Var.Z0 && chatAttachAlertPhotoLayout.h0 != null && !t42Var.K0) {
+                        if (eVar == null) {
+                            eVar = LaunchActivity.R();
+                        }
+                        if (eVar != null && eVar.getParentActivity() != null) {
+                            if (!chatAttachAlertPhotoLayout.L0) {
+                                ayb.v(null, 2131749197, new x51(chatAttachAlertPhotoLayout.h0, o82Var.c), null);
+                            } else {
+                                if (chatAttachAlertPhotoLayout.getContext().checkSelfPermission("android.permission.RECORD_AUDIO") == 0) {
+                                    for (int i2 = 0; i2 < 2; i2++) {
+                                        chatAttachAlertPhotoLayout.k0[i2].animate().alpha(0.0f).translationX(an.M(30.0f)).setDuration(150L).setInterpolator(d93.f).start();
+                                    }
+                                    ViewPropertyAnimator duration = chatAttachAlertPhotoLayout.G0.animate().alpha(0.0f).translationX(-an.M(30.0f)).setDuration(150L);
+                                    d93 d93Var = d93.f;
+                                    duration.setInterpolator(d93Var).start();
+                                    chatAttachAlertPhotoLayout.F0.animate().alpha(0.0f).setDuration(150L).setInterpolator(d93Var).start();
+                                    e eVar2 = t42Var.n1;
+                                    o82Var.a = an.t0((eVar2 instanceof rx1) && ((rx1) eVar2).B());
+                                    an.W3(z82Var, true);
+                                    z82Var.setText(an.h0(0, true, false));
+                                    chatAttachAlertPhotoLayout.v0 = 0;
+                                    chatAttachAlertPhotoLayout.w0 = new Runnable() { // from class: n82
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b3 = b;
+                                            o82 o82Var2 = o82Var;
+                                            switch (b3) {
+                                                case 0:
+                                                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = o82Var2.e;
+                                                    if (chatAttachAlertPhotoLayout2.w0 != null) {
+                                                        int i3 = chatAttachAlertPhotoLayout2.v0 + 1;
+                                                        chatAttachAlertPhotoLayout2.v0 = i3;
+                                                        chatAttachAlertPhotoLayout2.j0.setText(an.h0(i3, true, false));
+                                                        an.i3(chatAttachAlertPhotoLayout2.w0, 1000L);
+                                                        break;
+                                                    }
+                                                    break;
+                                                default:
+                                                    an.i3(o82Var2.e.w0, 1000L);
+                                                    break;
+                                            }
+                                        }
+                                    };
+                                    an.h2(eVar.getParentActivity());
+                                    CameraController cameraController = CameraController.getInstance();
+                                    Object cameraSessionObject = chatAttachAlertPhotoLayout.h0.getCameraSessionObject();
+                                    File file = o82Var.a;
+                                    boolean z = t42Var.c2 != 0;
+                                    ue1 ue1Var = new ue1((Object) o82Var, (byte) 18);
+                                    final char c2 = c == true ? 1 : 0;
+                                    cameraController.recordVideo(cameraSessionObject, file, z, ue1Var, new Runnable() { // from class: n82
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b3 = c2;
+                                            o82 o82Var2 = o82Var;
+                                            switch (b3) {
+                                                case 0:
+                                                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = o82Var2.e;
+                                                    if (chatAttachAlertPhotoLayout2.w0 != null) {
+                                                        int i3 = chatAttachAlertPhotoLayout2.v0 + 1;
+                                                        chatAttachAlertPhotoLayout2.v0 = i3;
+                                                        chatAttachAlertPhotoLayout2.j0.setText(an.h0(i3, true, false));
+                                                        an.i3(chatAttachAlertPhotoLayout2.w0, 1000L);
+                                                        break;
+                                                    }
+                                                    break;
+                                                default:
+                                                    an.i3(o82Var2.e.w0, 1000L);
+                                                    break;
+                                            }
+                                        }
+                                    }, chatAttachAlertPhotoLayout.h0);
+                                    chatAttachAlertPhotoLayout.z0.a(f3b.b);
+                                    chatAttachAlertPhotoLayout.h0.runHaptic();
+                                    return;
+                                }
+                                chatAttachAlertPhotoLayout.l1 = true;
+                                eVar.getParentActivity().requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 21);
+                            }
+                        }
+                    }
+                    shutterButton.w = false;
+                    return;
+                }
+                return;
             case 1:
-                e3bVar.presentFragment(new SessionsActivity(0));
-                break;
+                neb nebVar = (neb) this.b;
+                try {
+                    meb mebVar = nebVar.a;
+                    if (mebVar != null) {
+                        mebVar.g();
+                        nebVar.invalidate();
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
             case 2:
-                ArrayList i0 = e3bVar.i0();
-                if (!i0.isEmpty() && e3bVar.getParentActivity() != null) {
-                    int size = i0.size();
-                    CharSequence[] charSequenceArr = new CharSequence[size];
-                    for (int i = 0; i < size; i++) {
-                        TLRPC.User f = yuc.h(((Integer) i0.get(i)).intValue()).f();
-                        charSequenceArr[i] = f != null ? lvc.r(f) : "";
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(e3bVar.getParentActivity());
-                    String M0 = uo6.M0(2131744855, null);
-                    ef efVar = alertDialog$Builder.a;
-                    efVar.V = M0;
-                    alertDialog$Builder.e(charSequenceArr, new jj((Object) e3bVar, i0, (byte) 14));
-                    e3bVar.showDialog(efVar);
-                    break;
-                }
-                break;
+                ((elb) this.b).e0.animate().alpha(1.0f).setDuration(230L);
+                return;
             case 3:
-                if (e3bVar.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(e3bVar.getParentActivity());
-                    String M02 = uo6.M0(2131748382, null);
-                    ef efVar2 = alertDialog$Builder2.a;
-                    efVar2.V = M02;
-                    efVar2.X = uo6.M0(2131754035, null);
-                    alertDialog$Builder2.j(uo6.M0(2131748382, null), new cka(e3bVar, (byte) 6));
-                    alertDialog$Builder2.g(uo6.M0(2131752532, null), null);
-                    e3bVar.showDialog(efVar2);
-                    TextView textView = (TextView) efVar2.d(-1);
-                    if (textView != null) {
-                        textView.setTextColor(d7c.v0(null, d7c.k7, false));
-                        break;
+                long currentTimeMillis = System.currentTimeMillis();
+                ilb ilbVar = (ilb) this.b;
+                int[][] iArr = ilbVar.f;
+                int[][] iArr2 = ilbVar.e;
+                long[][] jArr = ilbVar.d;
+                long[][] jArr2 = ilbVar.c;
+                RandomAccessFile randomAccessFile = ilbVar.r;
+                l06 l06Var = ilbVar.s;
+                if (Math.abs(currentTimeMillis - ilbVar.b) < 2000) {
+                    return;
+                }
+                ilbVar.b = currentTimeMillis;
+                try {
+                    l06Var.b();
+                    int i3 = 0;
+                    while (true) {
+                        int i4 = 7;
+                        if (i3 >= 3) {
+                            int[][] iArr3 = iArr;
+                            for (int i5 = 0; i5 < 3; i5++) {
+                                l06Var.write(ilbVar.k(jArr2[i5][7]), 0, 8);
+                                l06Var.write(ilbVar.k(jArr[i5][7]), 0, 8);
+                                l06Var.write(ilbVar.j(iArr2[i5][7]), 0, 4);
+                                l06Var.write(ilbVar.j(iArr3[i5][7]), 0, 4);
+                            }
+                            randomAccessFile.seek(0L);
+                            randomAccessFile.write(l06Var.a, 0, l06Var.b);
+                            randomAccessFile.getFD().sync();
+                            return;
+                        }
+                        int i6 = 0;
+                        while (i6 < i4) {
+                            int[][] iArr4 = iArr;
+                            l06Var.write(ilbVar.k(jArr2[i3][i6]), 0, 8);
+                            l06Var.write(ilbVar.k(jArr[i3][i6]), 0, 8);
+                            l06Var.write(ilbVar.j(iArr2[i3][i6]), 0, 4);
+                            l06Var.write(ilbVar.j(iArr4[i3][i6]), 0, 4);
+                            i6++;
+                            i4 = i4;
+                            iArr = iArr4;
+                        }
+                        l06Var.write(ilbVar.j(ilbVar.n[i3]), 0, 4);
+                        l06Var.write(ilbVar.k(ilbVar.h[i3]), 0, 8);
+                        i3++;
+                        iArr = iArr;
+                    }
+                } catch (Exception unused) {
+                    return;
+                }
+            case 4:
+                hmb hmbVar = (hmb) this.b;
+                View view = hmbVar.s;
+                if (view == null) {
+                    hmbVar.c.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(150L).start();
+                    return;
+                }
+                if (view.getVisibility() != 0) {
+                    view.setVisibility(0);
+                    view.setAlpha(0.0f);
+                }
+                view.animate().setListener(null).cancel();
+                view.animate().alpha(1.0f).setDuration(150L).start();
+                return;
+            case 5:
+                ((uvb) this.b).P0 = false;
+                return;
+            case 6:
+                iqb iqbVar = (iqb) this.b;
+                iqbVar.b = false;
+                iqbVar.invalidate();
+                return;
+            case 7:
+                jrb jrbVar = (jrb) this.b;
+                TreeMap treeMap = jrbVar.t;
+                if (jrbVar.i || (frbVar = jrbVar.y) == null || jrbVar.m < 0) {
+                    return;
+                }
+                int b3 = jrb.b(frbVar.get());
+                boolean z2 = jrbVar.n;
+                int i7 = jrbVar.m;
+                if (!z2 ? i7 < b3 || i7 > Math.max(0, jrbVar.d) + b3 : i7 != b3) {
+                    an.i3(this, 100L);
+                    return;
+                }
+                mk4.b("Dictation: captions: chunk " + jrbVar.m + " dropped, the video is in " + b3);
+                AtomicBoolean atomicBoolean = jrbVar.o;
+                if (atomicBoolean != null) {
+                    atomicBoolean.set(true);
+                    jrbVar.o = null;
+                    return;
+                }
+                if (jrbVar.n || (lpbVar = jrbVar.I) == null) {
+                    an.i3(this, 100L);
+                    return;
+                }
+                lpbVar.run();
+                jrbVar.I = null;
+                arb arbVar = (arb) treeMap.get(Integer.valueOf(jrbVar.m));
+                if (arbVar != null && !arbVar.c) {
+                    treeMap.remove(Integer.valueOf(jrbVar.m));
+                }
+                jrbVar.m = -1;
+                jrbVar.A = false;
+                jrbVar.q();
+                jrbVar.o();
+                return;
+            case 8:
+                ((ThemeEditorView) this.b).a = false;
+                try {
+                    ord.k();
+                    ord.n();
+                    ord.p();
+                    ord.j(false, false);
+                    qsd.b0(null, true);
+                    LaunchActivity launchActivity = LaunchActivity.N1;
+                    if (launchActivity != null) {
+                        launchActivity.c0();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                    return;
+                }
+            case 9:
+                dwd dwdVar = (dwd) this.b;
+                View view2 = dwdVar.a;
+                if (dwdVar.j) {
+                    float e3 = dwdVar.e();
+                    if (!dwdVar.d || e3 == 0.0f) {
+                        dwdVar.j = false;
+                        return;
+                    }
+                    float min = Math.min(r4 - dwdVar.k, 32L) / 1000.0f;
+                    dwdVar.k = SystemClock.uptimeMillis();
+                    float f = dwdVar.f;
+                    float i8 = Utilities.i(xr1.f(e3, 1.0f, min, f), 0.0f, 1.0f - dwdVar.e);
+                    dwdVar.f = i8;
+                    float f2 = i8 - f;
+                    if (f2 != 0.0f) {
+                        dwdVar.q = f;
+                        ryb rybVar = dwdVar.b;
+                        float f3 = (-f2) * dwdVar.c.c * dwdVar.i;
+                        switch (rybVar.a) {
+                            case 7:
+                                owd owdVar = (owd) rybVar.b;
+                                float f4 = owdVar.k1;
+                                dwd dwdVar2 = owdVar.z1;
+                                owdVar.b(f4, f3 / dwdVar2.a(), true);
+                                owdVar.j();
+                                if (dwdVar2.d && owdVar.q(owdVar.l1)) {
+                                    dwdVar2.d(owdVar.D1, true);
+                                }
+                                owdVar.y();
+                                break;
+                            default:
+                                xme xmeVar = (xme) rybVar.b;
+                                xmeVar.b(xmeVar.y);
+                                xmeVar.f();
+                                xmeVar.O.d(xmeVar.e(), true);
+                                xmeVar.m();
+                                break;
+                        }
+                        dwdVar.q = Float.NaN;
+                    }
+                    if (dwdVar.f == f) {
+                        dwdVar.j = false;
+                        return;
+                    } else {
+                        view2.invalidate();
+                        view2.postOnAnimation(this);
+                        return;
                     }
                 }
-                break;
-            default:
-                e3bVar.h = false;
-                d81 d81Var = e3bVar.d;
-                if (d81Var != null) {
-                    d81Var.setLoading(false);
-                    break;
+                return;
+            case 10:
+                d1e d1eVar = (d1e) this.b;
+                d1eVar.J.setVisibility(0);
+                d1eVar.J.setAlpha(0.0f);
+                d1eVar.J.animate().alpha(1.0f).start();
+                return;
+            case 11:
+                ActionMenuView actionMenuView = ((Toolbar) this.b).a;
+                if (actionMenuView == null || (e9Var = actionMenuView.N) == null) {
+                    return;
                 }
-                break;
+                e9Var.l();
+                return;
+            case 12:
+                gge ggeVar = (gge) this.b;
+                String str = ggeVar.h2;
+                if (str != null) {
+                    if (ggeVar.p2 >= 0) {
+                        ConnectionsManager.getInstance(ggeVar.a).cancelRequest(ggeVar.p2, true);
+                        ggeVar.p2 = -1;
+                    }
+                    o1d o1dVar = new o1d();
+                    o1dVar.q = str;
+                    ggeVar.p2 = ConnectionsManager.getInstance(ggeVar.a).sendRequest(o1dVar, new sja(ggeVar, (byte) 22));
+                    return;
+                }
+                return;
+            case 13:
+                tle tleVar = (tle) this.b;
+                if (tleVar.d && (de8Var = tleVar.f) != null && de8Var.isAttachedToWindow()) {
+                    tleVar.k();
+                    PhotoViewer photoViewer = tleVar.a.a;
+                    rle rleVar = photoViewer.J2;
+                    long S = rleVar != null ? rleVar.S() : 0L;
+                    jrb jrbVar2 = tleVar.b;
+                    if (jrbVar2 != null) {
+                        jrbVar2.m(S);
+                    }
+                    if (tleVar.g != null) {
+                        int i9 = 0;
+                        while (true) {
+                            if (i9 < tleVar.g.size()) {
+                                grb grbVar2 = (grb) tleVar.g.get(i9);
+                                if (S < grbVar2.a || S >= grbVar2.b) {
+                                    i9++;
+                                } else {
+                                    grbVar = grbVar2;
+                                }
+                            }
+                        }
+                    }
+                    boolean z3 = (grbVar == null || TextUtils.isEmpty(grbVar.c)) ? false : true;
+                    if (z3) {
+                        if (grbVar != tleVar.h || !TextUtils.equals(grbVar.c, tleVar.f.getText())) {
+                            tleVar.h = grbVar;
+                            tleVar.f.setText(grbVar.c);
+                        }
+                        tleVar.f.setSpokenWords(grbVar.d);
+                        tleVar.f.B(S);
+                    }
+                    if (z3 != tleVar.i) {
+                        tleVar.i = z3;
+                        tleVar.f.animate().cancel();
+                        tleVar.f.animate().alpha(z3 ? 1.0f : 0.0f).setDuration(z3 ? 120L : 180L).start();
+                    }
+                    float height = (photoViewer.i0.getHeight() - photoViewer.w2.bottom) - an.M(8.0f);
+                    eu8 eu8Var = photoViewer.l3;
+                    if (eu8Var != null && eu8Var.getVisibility() == 0) {
+                        height = an.V1(height, Math.min(height, photoViewer.l3.getY()), Utilities.i(photoViewer.l3.getAlpha(), 1.0f, 0.0f));
+                    }
+                    ct8 ct8Var = photoViewer.X1;
+                    if (ct8Var != null && photoViewer.d2 != null && ct8Var.getVisibility() == 0 && (qt8Var = photoViewer.U1) != null && qt8Var.getVisibility() == 0) {
+                        height = an.V1(height, Math.min(height, photoViewer.U1.getTranslationY() + ((photoViewer.X1.getY() + photoViewer.d2.getTop()) - photoViewer.X1.getScrollY())), Utilities.i(photoViewer.X1.getAlpha(), 1.0f, 0.0f));
+                    }
+                    for (int i10 = 0; i10 < photoViewer.i0.getChildCount(); i10++) {
+                        View childAt = photoViewer.i0.getChildAt(i10);
+                        if (childAt instanceof ViewGroup) {
+                            ViewGroup viewGroup = (ViewGroup) childAt;
+                            if (viewGroup.getChildCount() > 0) {
+                                View childAt2 = viewGroup.getChildAt(0);
+                                if ((childAt2 instanceof u41) && !((u41) childAt2).top && childAt2.getVisibility() == 0 && childAt2.getHeight() > 0) {
+                                    float y = childAt2.getY() + childAt.getY();
+                                    if (y < photoViewer.i0.getHeight()) {
+                                        height = Math.min(height, y);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    float M = (height - an.M(8.0f)) - photoViewer.i0.getHeight();
+                    if (tleVar.f.getTranslationY() != M) {
+                        tleVar.f.setTranslationY(M);
+                    }
+                    tleVar.f.postOnAnimation(this);
+                    return;
+                }
+                return;
+            case 14:
+                poe poeVar = (poe) this.b;
+                poeVar.setScrollState(0);
+                poeVar.s();
+                return;
+            case 15:
+                epe epeVar = (epe) this.b;
+                if (epeVar.N) {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    if (elapsedRealtime > 17) {
+                        elapsedRealtime = 17;
+                    }
+                    float f5 = (elapsedRealtime / 200.0f) + epeVar.j0;
+                    epeVar.j0 = f5;
+                    epeVar.setAnimationIdicatorProgress(epeVar.e0.getInterpolation(f5));
+                    float f6 = epeVar.j0;
+                    if (f6 > 1.0f) {
+                        epeVar.j0 = 1.0f;
+                        f6 = 1.0f;
+                    }
+                    if (f6 < 1.0f) {
+                        an.h3(epeVar.m0);
+                        return;
+                    }
+                    epeVar.N = false;
+                    epeVar.setEnabled(true);
+                    dpe dpeVar = epeVar.H;
+                    if (dpeVar != null) {
+                        dpeVar.a(1.0f);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 16:
+                tre treVar = (tre) this.b;
+                oc1 oc1Var = treVar.b;
+                if (oc1Var != null) {
+                    oc1Var.b();
+                }
+                long c3 = ic1.c();
+                boolean a = oc1.a(VoIPService.getSharedInstance());
+                if (c3 != treVar.c || a != treVar.d) {
+                    treVar.c = c3;
+                    treVar.d = a;
+                    hv8 hv8Var = treVar.a;
+                    if (hv8Var != null) {
+                        hv8Var.e();
+                    }
+                }
+                an.i3(this, 500L);
+                return;
+            case 17:
+                pxe pxeVar = (pxe) this.b;
+                if (pxeVar.a == null || pxeVar.e == null) {
+                    return;
+                }
+                pxeVar.p1();
+                if (pxeVar.s) {
+                    pxeVar.a.postOnAnimation(this);
+                    return;
+                }
+                return;
+            case 18:
+                vxe vxeVar = (vxe) this.b;
+                fye fyeVar = vxeVar.K;
+                if (vxeVar.e0) {
+                    long nanoTime = System.nanoTime();
+                    if (fyeVar.a) {
+                        if (fyeVar.j == 0) {
+                            fyeVar.j = nanoTime;
+                        } else {
+                            float min2 = Math.min(0.1f, Math.max(0.0f, (nanoTime - r11) * 1.0E-9f));
+                            fyeVar.j = nanoTime;
+                            if (fyeVar.i - fyeVar.h >= 1000000000) {
+                                float exp = 1.0f - ((float) Math.exp((-min2) / 1.0f));
+                                float f7 = fyeVar.d;
+                                fyeVar.d = kl4.z(fyeVar.b, f7, exp, f7);
+                                float f8 = fyeVar.e;
+                                fyeVar.e = kl4.z(fyeVar.c, f8, exp, f8);
+                            }
+                        }
+                    }
+                    vxeVar.O = fyeVar.a ? ayb.z(fyeVar.b, fyeVar.d, 15.0f, -15.0f) : 0.0f;
+                    float c4 = vxe.c((fyeVar.a ? ayb.z(fyeVar.c, fyeVar.e, 15.0f, -15.0f) : 0.0f) * 1.5f, -15.0f, 15.0f);
+                    float f9 = vxeVar.P;
+                    float z4 = kl4.z(vxeVar.O, f9, 1.0f, f9);
+                    vxeVar.P = z4;
+                    float f10 = vxeVar.Q;
+                    float z5 = kl4.z(c4, f10, 1.0f, f10);
+                    vxeVar.Q = z5;
+                    float f11 = vxeVar.i0;
+                    vxeVar.b((z4 * f11) + vxeVar.R + vxeVar.h0, (z5 * f11) + vxeVar.S);
+                    vxeVar.postOnAnimation(this);
+                    return;
+                }
+                return;
+            case 19:
+                r6f r6fVar = (r6f) this.b;
+                vh7 vh7Var = r6fVar.n;
+                if (vh7Var == null || r6fVar.getParentActivity() == null || r6fVar.s == null) {
+                    return;
+                }
+                i = ((e) r6fVar).currentAccount;
+                kq7.w1(i).W4(6, 0, vh7.E0(vh7Var.k), 0L, null);
+                an.i3(r6fVar.s, 25000L);
+                return;
+            case 20:
+                if (v7f.h.remove(this)) {
+                    an.r(this);
+                    ((ro1) this.b).run();
+                    return;
+                }
+                return;
+            case 21:
+                jdf jdfVar = (jdf) this.b;
+                xb5 xb5Var = jdfVar.d;
+                Context context = jdfVar.c;
+                xb5Var.getClass();
+                if (rc5.a.getAndSet(true)) {
+                    return;
+                }
+                try {
+                    NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
+                    if (notificationManager != null) {
+                        notificationManager.cancel(10436);
+                        return;
+                    }
+                    return;
+                } catch (SecurityException e4) {
+                    Log.d("GooglePlayServicesUtil", "Suppressing Security Exception %s in cancelAvailabilityErrorNotifications.", e4);
+                    return;
+                }
+            case 22:
+                ((udf) this.b).a();
+                return;
+            case 23:
+                sb5 sb5Var = ((udf) ((c89) this.b).b).b;
+                sb5Var.d(sb5Var.getClass().getName().concat(" disconnecting because it was signed out."));
+                return;
+            case 24:
+                ((ief) this.b).k.b(new nx2(4, null, null));
+                return;
+            case 25:
+                return;
+            case 26:
+                mff mffVar = (mff) this.b;
+                ReentrantLock reentrantLock = mffVar.o;
+                reentrantLock.lock();
+                try {
+                    mffVar.j();
+                    return;
+                } finally {
+                    reentrantLock.unlock();
+                }
+            case 27:
+                a();
+                return;
+            case 28:
+                if (((TaskCompletionSource) this.b).trySetException(new IOException("TIMEOUT"))) {
+                    Log.w("Rpc", "No response");
+                    return;
+                }
+                return;
+            default:
+                vlf vlfVar = (vlf) this.b;
+                synchronized (vlf.i) {
+                    if (vlfVar.d()) {
+                        vlfVar.f(15);
+                        return;
+                    }
+                    return;
+                }
         }
+    }
+
+    public /* synthetic */ d3b(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public d3b(fff fffVar, re reVar) {
+        this.a = (byte) 25;
+        this.b = reVar;
     }
 }

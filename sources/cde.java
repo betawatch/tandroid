@@ -1,43 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class cde {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b != w3Var) {
-                return false;
-            }
-            b4Var.b = w3Var2;
-            return true;
+public final /* synthetic */ class cde implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dde b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ f91 d;
+    public final /* synthetic */ TLRPC.TL_error e;
+
+    public /* synthetic */ cde(dde ddeVar, TLObject tLObject, f91 f91Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = ddeVar;
+        this.c = tLObject;
+        this.d = f91Var;
+        this.e = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        f91 f91Var = this.d;
+        dde ddeVar = this.b;
+        switch (b) {
+            case 0:
+                ede edeVar = ddeVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    edeVar.getClass();
+                    r1 = false;
+                }
+                f91Var.a(Boolean.valueOf(r1));
+                edeVar.getClass();
+                break;
+            case 1:
+                ede edeVar2 = ddeVar.i;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                if (z) {
+                    kq7.w1(edeVar2.a).f4((TLRPC.Updates) tLObject, false);
+                }
+                s61.a(edeVar2.a).b();
+                f91Var.a(Boolean.valueOf(z && tL_error == null));
+                break;
+            default:
+                ede edeVar3 = ddeVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    edeVar3.getClass();
+                    r1 = false;
+                }
+                f91Var.a(Boolean.valueOf(r1));
+                edeVar3.getClass();
+                break;
         }
     }
 
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a != obj) {
-                return false;
-            }
-            b4Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c != a4Var) {
-                return false;
-            }
-            b4Var.c = a4Var2;
-            return true;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+    public /* synthetic */ cde(dde ddeVar, f91 f91Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = ddeVar;
+        this.d = f91Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

@@ -1,61 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public abstract class xrc {
-    public final int a;
-
-    public xrc() {
-        int i = yrc.K;
-        yrc.K = i + 1;
-        this.a = i;
+public final class xrc extends TLMethod {
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static void h(xrc xrcVar) {
-        if (yrc.M == null) {
-            yrc.M = new HashMap();
-        }
-        if (yrc.L == null) {
-            yrc.L = new LongSparseArray();
-        }
-        Class<?> cls = xrcVar.getClass();
-        if (yrc.M.containsKey(cls)) {
-            return;
-        }
-        yrc.M.put(cls, xrcVar);
-        yrc.L.put(xrcVar.a, xrcVar);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.deleteWebBrowserSettingsExceptions";
     }
 
-    public boolean c(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.K(yrcVar2);
-    }
-
-    public View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        o5 o5Var = new o5(i, z6cVar, context);
-        o5Var.setLayoutParams(eff.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(yrc yrcVar, yrc yrcVar2) {
-        return yrcVar.L(yrcVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof j0a);
-    }
-
-    public boolean g() {
-        return this instanceof g52;
-    }
-
-    public void a(un9 un9Var, View view, yrc yrcVar) {
-    }
-
-    public void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2036304291);
     }
 }

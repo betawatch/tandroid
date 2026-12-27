@@ -2,246 +2,146 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
+import android.text.Layout;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class gx extends View implements e5c, dy {
-    public final ev5 a;
-    public final dz b;
-    public ay c;
-    public ay d;
+public final class gx extends View implements ppd, ay {
+    public final zu5 a;
+    public final bz b;
+    public yx c;
+    public final int d;
     public int e;
-    public int f;
-    public int h;
-    public TL_iv.pageBlockPullquote n;
+    public TL_iv.pageBlockRelatedArticles f;
 
-    public gx(Activity activity, ev5 ev5Var, dz dzVar) {
+    public gx(Activity activity, zu5 zu5Var, bz bzVar) {
         super(activity);
-        this.a = ev5Var;
-        this.b = dzVar;
+        this.d = an.M(18.0f);
+        this.a = zu5Var;
+        this.b = bzVar;
     }
 
-    @Override // e5c
+    @Override // ppd
     public final void g(ArrayList arrayList) {
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            arrayList.add(ayVar);
-        }
-        ay ayVar2 = this.d;
-        if (ayVar2 != null) {
-            arrayList.add(ayVar2);
+        yx yxVar = this.c;
+        if (yxVar != null) {
+            arrayList.add(yxVar);
         }
     }
 
-    @Override // dy
+    @Override // ay
     public int getBoundLeft() {
-        int i;
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            i = Math.min(ConnectionsManager.DEFAULT_DATACENTER_ID, ayVar.m() + ayVar.s);
-        } else {
-            i = Integer.MAX_VALUE;
-        }
-        ay ayVar2 = this.d;
-        if (ayVar2 != null) {
-            i = Math.min(i, ayVar2.m() + ayVar2.s);
-        }
-        if (i == Integer.MAX_VALUE) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return -1;
         }
-        return k09.i(this.a, 18.0f, i);
+        return g19.i(this.a, 18.0f, yxVar.m() + yxVar.s);
     }
 
-    @Override // dy
+    @Override // ay
     public int getBoundRight() {
-        int i;
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            i = Math.max(TLObject.FLAG_31, ayVar.n() + ayVar.s);
-        } else {
-            i = Integer.MIN_VALUE;
-        }
-        ay ayVar2 = this.d;
-        if (ayVar2 != null) {
-            i = Math.max(i, ayVar2.n() + ayVar2.s);
-        }
-        if (i == Integer.MIN_VALUE) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return -1;
         }
-        return k09.D(this.a, 18.0f, i);
+        return g19.D(this.a, 18.0f, yxVar.n() + yxVar.s);
     }
 
-    @Override // dy
+    @Override // ay
     public int getLastLineBoundRight() {
-        ay ayVar = this.d;
-        ev5 ev5Var = this.a;
-        if (ayVar != null) {
-            int o = ayVar.o() + ayVar.s;
-            ev5Var.getClass();
-            return cn.M(18.0f) + o;
-        }
-        ay ayVar2 = this.c;
-        if (ayVar2 == null) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return -1;
         }
-        int o2 = ayVar2.o() + ayVar2.s;
-        ev5Var.getClass();
-        return cn.M(18.0f) + o2;
+        return g19.D(this.a, 18.0f, yxVar.o() + yxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return k09.a(this);
+        return g19.a(this);
     }
 
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            ayVar.k(this);
-        }
-        ay ayVar2 = this.d;
-        if (ayVar2 != null) {
-            ayVar2.k(this);
+        yx yxVar = this.c;
+        if (yxVar != null) {
+            yxVar.k(this);
         }
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            ayVar.h(this);
-        }
-        ay ayVar2 = this.d;
-        if (ayVar2 != null) {
-            ayVar2.h(this);
+        yx yxVar = this.c;
+        if (yxVar != null) {
+            yxVar.h(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.n != null) {
-            ay ayVar = this.c;
-            ev5 ev5Var = this.a;
-            int i = 0;
-            if (ayVar != null) {
-                canvas.save();
-                canvas.translate(this.f, this.h);
-                o.s(ev5Var, canvas, this, 0);
-                this.c.d(canvas, this);
-                canvas.restore();
-                i = 1;
-            }
-            if (this.d != null) {
-                canvas.save();
-                canvas.translate(this.f, this.e);
-                o.s(ev5Var, canvas, this, i);
-                this.d.d(canvas, this);
-                canvas.restore();
-            }
+        if (this.f == null || this.c == null) {
+            return;
         }
+        canvas.save();
+        canvas.translate(this.d, this.e);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence g;
-        CharSequence g2;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
         accessibilityNodeInfo.setClickable(false);
         accessibilityNodeInfo.setLongClickable(false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        ay ayVar = this.c;
-        dz dzVar = this.b;
-        ev5 ev5Var = this.a;
-        if (ayVar != null && (g2 = o.g(ev5Var, dzVar, ayVar)) != null) {
-            spannableStringBuilder.append(g2);
-        }
-        ay ayVar2 = this.d;
-        if (ayVar2 != null && (g = o.g(ev5Var, dzVar, ayVar2)) != null) {
-            if (spannableStringBuilder.length() > 0) {
-                spannableStringBuilder.append((CharSequence) ", ");
-            }
-            spannableStringBuilder.append(g);
-        }
-        if (spannableStringBuilder.length() == 0) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) uo6.M0(2131754854, null));
-        accessibilityNodeInfo.setText(spannableStringBuilder);
+        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, yxVar)));
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
         gx gxVar;
-        int i3;
-        int i4;
         int size = View.MeasureSpec.getSize(i);
-        ev5 ev5Var = this.a;
-        ev5Var.getClass();
-        this.f = cn.M(18.0f);
-        ev5Var.getClass();
-        this.h = cn.M(8.0f);
-        TL_iv.pageBlockPullquote pageblockpullquote = this.n;
-        if (pageblockpullquote != null) {
-            TL_iv.RichText richText = pageblockpullquote.text;
-            ev5 ev5Var2 = this.a;
+        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
+        if (pageblockrelatedarticles != null) {
             gxVar = this;
-            ay m = o.m(ev5Var2, gxVar, null, richText, k09.i(ev5Var2, 36.0f, size), this.h, this.n, this.b);
-            gxVar.c = m;
-            if (m != null) {
-                ev5Var.getClass();
-                i4 = gxVar.c.d.getHeight() + cn.M(8.0f);
-                ay ayVar = gxVar.c;
-                ayVar.s = gxVar.f;
-                ayVar.w = gxVar.h;
-            } else {
-                i4 = 0;
-            }
-            i3 = i4;
-            gxVar.e = cn.M(2.0f) + i3;
-            TL_iv.RichText richText2 = gxVar.n.caption;
-            ev5 ev5Var3 = gxVar.a;
-            ay m2 = o.m(ev5Var3, gxVar, null, richText2, k09.i(ev5Var3, 36.0f, size), gxVar.e, gxVar.n, gxVar.b);
-            gxVar.d = m2;
-            if (m2 != null) {
-                ev5Var.getClass();
-                i3 += gxVar.d.d.getHeight() + cn.M(8.0f);
-                ay ayVar2 = gxVar.d;
-                ayVar2.s = gxVar.f;
-                ayVar2.w = gxVar.e;
-            }
-            if (i3 != 0) {
-                i3 = k09.D(ev5Var, 8.0f, i3);
+            yx n = o.n(this.a, gxVar, null, pageblockrelatedarticles.title, size - an.M(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
+            gxVar.c = n;
+            if (n != null) {
+                gxVar.e = ((an.M(32.0f) - gxVar.c.d.getHeight()) / 2) + an.M(6.0f);
             }
         } else {
             gxVar = this;
-            i3 = 1;
         }
-        gxVar.setMeasuredDimension(size, i3);
+        if (gxVar.c == null) {
+            gxVar.setMeasuredDimension(size, 1);
+            return;
+        }
+        gxVar.setMeasuredDimension(size, an.M(38.0f));
+        yx yxVar = gxVar.c;
+        yxVar.s = gxVar.d;
+        yxVar.w = gxVar.e;
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (o.i(this.a, this.b, motionEvent, this, this.c, this.f, this.h)) {
-            return true;
-        }
-        return o.i(this.a, this.b, motionEvent, this, this.d, this.f, this.e) || super.onTouchEvent(motionEvent);
+        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(TL_iv.pageBlockPullquote pageblockpullquote) {
-        this.n = pageblockpullquote;
+    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
+        this.f = pageblockrelatedarticles;
         requestLayout();
     }
 }

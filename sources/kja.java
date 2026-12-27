@@ -1,39 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class kja extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final /* synthetic */ mja d;
+public final class kja extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ jja b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ jja e;
+    public final /* synthetic */ lja f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kja(mja mjaVar, Context context) {
-        super(context);
-        this.d = mjaVar;
-        this.a = new Paint(1);
-        this.b = d7c.u0(d7c.b5, mjaVar.K0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(68.0f), new int[]{d7c.q1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public kja(lja ljaVar, boolean z, jja jjaVar, boolean[] zArr, boolean z2, jja jjaVar2) {
+        this.f = ljaVar;
+        this.a = z;
+        this.b = jjaVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = jjaVar2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int u0 = d7c.u0(d7c.b5, this.d.K0);
-        if (u0 != this.b) {
-            this.b = u0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(68.0f), new int[]{d7c.q1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        jja jjaVar;
+        lja ljaVar = this.f;
+        af6 af6Var = ljaVar.s;
+        boolean z = this.a;
+        float f = z ? 1.0f : 0.0f;
+        ljaVar.M = f;
+        an.a2(ljaVar.c, ljaVar.d, f, ljaVar.e);
+        af6Var.invalidate();
+        if (!z) {
+            ljaVar.w.setAlpha(ljaVar.M);
         }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        if (ljaVar.M < 0.5f && !z && (jjaVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                jjaVar.run();
+            }
+        }
+        if (!z) {
+            if (this.d) {
+                ljaVar.a.b = false;
+                ljaVar.T.l0.invalidate();
+            }
+            e38.e().k(e38.m1, 4);
+        }
+        ljaVar.O = null;
+        af6Var.invalidate();
+        jja jjaVar2 = this.e;
+        if (jjaVar2 != null) {
+            jjaVar2.run();
+        }
     }
 }

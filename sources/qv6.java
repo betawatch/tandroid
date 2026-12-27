@@ -1,22 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class qv6 extends c4 {
-    public static final Parcelable.Creator<qv6> CREATOR = new w8f((byte) 10);
-    public String a;
-    public rv6 b;
-    public zac c;
+public abstract class qv6 {
+    public final int a;
+    public final int b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.k(parcel, 3, this.b, i);
-        nlf.k(parcel, 5, this.c, i);
-        nlf.s(parcel, r);
+    public qv6(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public abstract byte[] a();
+
+    public abstract byte[] b(int i, byte[] bArr);
+
+    public final String toString() {
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                sb.append(i5 < 64 ? '#' : i5 < 128 ? '+' : i5 < 192 ? '.' : ' ');
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
     }
 }

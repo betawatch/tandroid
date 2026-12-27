@@ -1,63 +1,40 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ol0 implements n68 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wl0 b;
-
-    public /* synthetic */ ol0(wl0 wl0Var, byte b) {
-        this.a = b;
-        this.b = wl0Var;
+public abstract class ol0 {
+    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    @Override // n68
-    public final void j1(Object obj) {
-        byte b = this.a;
-        String str = null;
-        wl0 wl0Var = this.b;
-        switch (b) {
-            case 0:
-                bm0 bm0Var = (bm0) obj;
-                if (bm0Var != null) {
-                    wl0Var.W(bm0Var);
-                    hm0 hm0Var = wl0Var.p0;
-                    bx7 bx7Var = hm0Var.p;
-                    if (bx7Var == null) {
-                        bx7Var = new bx7();
-                        hm0Var.p = bx7Var;
-                    }
-                    hm0.f(bx7Var, null);
-                    break;
-                }
-                break;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    if (wl0Var.R()) {
-                        wl0Var.T();
-                    } else {
-                        hm0 hm0Var2 = wl0Var.p0;
-                        String str2 = hm0Var2.i;
-                        if (str2 != null) {
-                            str = str2;
-                        } else {
-                            dm0 dm0Var = hm0Var2.d;
-                            if (dm0Var != null && (str = dm0Var.c) == null) {
-                                str = "";
-                            }
-                        }
-                        if (str == null) {
-                            str = wl0Var.q(R.string.default_error_msg);
-                        }
-                        wl0Var.U(13, str);
-                        wl0Var.O(2);
-                    }
-                    wl0Var.p0.e(false);
-                    break;
-                }
-                break;
-        }
+    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+    }
+
+    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
+        return builder.build();
+    }
+
+    public static BiometricPrompt.Builder d(Context context) {
+        return new BiometricPrompt.Builder(context);
+    }
+
+    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
+        builder.setNegativeButton(charSequence, executor, onClickListener);
+    }
+
+    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

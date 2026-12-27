@@ -1,49 +1,80 @@
 // default package
 
-import android.os.Build;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes2.dex */
-public final class g00 extends fod {
-    public final /* synthetic */ o00 g;
+public final class g00 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t42 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g00(o00 o00Var, l00 l00Var) {
-        super(l00Var);
-        this.g = o00Var;
+    public /* synthetic */ g00(t42 t42Var, byte b) {
+        this.a = b;
+        this.b = t42Var;
     }
 
-    @Override // fod
-    public final void b(tod todVar) {
-        if ((todVar.a.c() & 8) != 0) {
-            o00 o00Var = this.g;
-            o00Var.X = false;
-            o00Var.b.removeCallbacks(o00Var.Y);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        t42 t42Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = t42Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    t42Var.y = null;
+                    t42Var.H = (byte) 0;
+                    break;
+                }
+                break;
+            case 1:
+            default:
+                super.onAnimationCancel(animator);
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = t42Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    t42Var.y = null;
+                    t42Var.H = (byte) 0;
+                    break;
+                }
+                break;
         }
-        super.b(todVar);
     }
 
-    @Override // fod
-    public final void c(tod todVar) {
-        o00 o00Var = this.g;
-        e00 e00Var = o00Var.Y;
-        l00 l00Var = o00Var.b;
-        if (Build.VERSION.SDK_INT < 30 || (todVar.a.c() & 8) == 0) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        z8b z8bVar;
+        byte b = this.a;
+        t42 t42Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = t42Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    t42Var.y = null;
+                    t42Var.H = (byte) 0;
+                    an.h3(new f00(this, (byte) 1));
+                }
+                e38.e().k(e38.m1, 512);
+                break;
+            case 1:
+                if (t42Var.D3 == animator) {
+                    t42Var.D3 = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = t42Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (z8bVar = t42Var.U3) != null && !z8bVar.f) {
+                    dr1 dr1Var = t42Var.W3;
+                    t42Var.W3 = null;
+                    if (dr1Var != null) {
+                        dr1Var.run();
+                        break;
+                    }
+                }
+                break;
         }
-        o00Var.X = true;
-        l00Var.removeCallbacks(e00Var);
-        l00Var.postDelayed(e00Var, 150L);
-    }
-
-    @Override // fod
-    public final f5b e(tod todVar, f5b f5bVar) {
-        if ((todVar.a.c() & 8) != 0) {
-            o00 o00Var = this.g;
-            o00Var.X = false;
-            o00Var.b.removeCallbacks(o00Var.Y);
-        }
-        super.e(todVar, f5bVar);
-        return f5bVar;
     }
 }

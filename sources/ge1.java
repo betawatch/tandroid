@@ -1,46 +1,68 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ge1 implements OnFailureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ie1 b;
+/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* loaded from: classes2.dex */
+public final class ge1 extends xn0 {
+    public final /* synthetic */ byte s;
 
-    public /* synthetic */ ge1(ie1 ie1Var, byte b) {
-        this.a = b;
-        this.b = ie1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ge1(int i, krd krdVar) {
+        super(i, krdVar);
+        this.s = (byte) 2;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        String str = "MSG_NULL";
-        ie1 ie1Var = this.b;
-        switch (b) {
-            case 0:
-                rk4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+    @Override // xn0, wn0
+    public final int E1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
                 }
-                sb.append(str);
-                ie1Var.a(sb.toString());
-                break;
+                return TLObject.FLAG_29;
             default:
-                rk4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb2.append(str);
-                ie1Var.a(sb2.toString());
-                break;
+                return super.E1();
         }
+    }
+
+    @Override // xn0, wn0
+    public final int G0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.G0();
+        }
+    }
+
+    @Override // xn0
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override // xn0, wn0
+    public final int m0() {
+        switch (this.s) {
+            case 2:
+                return c() ? 117440511 : 285212672;
+            default:
+                return super.m0();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ge1(krd krdVar, int i, float f, byte b) {
+        super(f, i, krdVar);
+        this.s = b;
     }
 }
